@@ -1,0 +1,165 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.2 board: the Fossilised Sample and the Personnel Record; an excavated sniffer egg brushed out by real input and
+# its tooltip; a pictogram on a barrel face (the site, the Clipboard's Drop-Off and the sherd by real input); a cow head
+# turning to its Family Photo; the egg hatched on the site (time by /tick sprint: setup) and Jade over No. 0000.
+# Setup: noon frozen, mobs off, items given, blocks set, the find put in the sand by command (the brushing is real).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+# --- the two new items, held, with their tooltips ---
+item replace entity @s hotbar.0 with headinajar:fossilised_sample[custom_data={Site:"desert_well"}]
+item replace entity @s hotbar.1 with headinajar:personnel_record[custom_data={Fragment:9}]
+tp @s 0.5 -60 0.5 0 30
+hotbar 1
+wait 10
+tooltip on
+shot i_fossil
+hotbar 2
+wait 10
+shot i_record
+tooltip off
+press e
+wait 10
+shot i_inventory
+press escape
+wait 5
+# --- an excavated egg: a sniffer egg in suspicious sand from a warm ocean ruin, brushed out by real input ---
+setblock 0 -61 3 minecraft:suspicious_sand{item:{id:"minecraft:sniffer_egg",count:1},headinajar_site:"minecraft:archaeology/ocean_ruin_warm"}
+item replace entity @s hotbar.2 with minecraft:brush
+tp @s 0.5 -60 1.5 0 0
+wait 3
+lookpos 0.5 -60.0 3.5
+hotbar 3
+observe 40
+key use hold 140
+observe 20
+wait 20
+inspect near item 6
+tp @s 0.5 -60 3.5 0 30
+wait 20
+inspect me
+# hold the egg (whatever slot it went to) with its tooltip
+clear @s minecraft:brush
+wait 2
+press e
+wait 8
+slot item:minecraft:sniffer_egg
+wait 2
+slot inv:3
+wait 2
+press escape
+wait 3
+hotbar 4
+wait 10
+tooltip on
+shot i_egg
+tooltip off
+# --- the site: a Time Clock and a Clipboard by real use; a barrel marked as a Drop-Off ---
+item replace entity @s hotbar.4 with headinajar:time_clock
+item replace entity @s hotbar.5 with headinajar:clipboard
+item replace entity @s hotbar.6 with minecraft:mourner_pottery_sherd
+item replace entity @s hotbar.7 with minecraft:skull_pottery_sherd
+setblock 4 -60 6 minecraft:barrel[facing=north]
+setblock 6 -60 6 minecraft:barrel[facing=up]
+tp @s 2.5 -60 0.5 0 0
+wait 3
+lookpos 2.5 -60.0 2.5
+hotbar 5
+key use
+wait 10
+inspect blocks time_clock -8 -62 -8 8 -58 12
+hotbar 6
+tp @s 1.5 -60 2.5 90 0
+wait 3
+lookpos 2.5 -59.5 2.5
+key use
+wait 10
+tp @s 4.5 -60 4.5 0 0
+wait 3
+lookpos 4.5 -59.5 5.95
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+tp @s 6.5 -60 4.5 0 0
+wait 3
+lookpos 6.5 -59.05 6.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+# the sherds by real use: the Mourner on the barrel's front, the Skull on the other's top
+tp @s 4.5 -60 4.5 0 0
+wait 3
+lookpos 4.5 -59.5 5.95
+hotbar 7
+key use
+wait 20
+tp @s 6.5 -60 4.5 0 30
+wait 3
+lookpos 6.5 -59.05 6.5
+hotbar 8
+key use
+wait 20
+hud off
+tp @s 5.5 -59.4 3.6 0 20
+wait 10
+shot p_barrels
+tp @s 3.0 -59.6 4.4 -30 10
+wait 10
+shot p_mourner_angle
+tp @s 6.5 -58 4.2 0 55
+wait 10
+shot p_skull_top
+hud on
+inspect block 4 -60 6
+# --- the cow head and its Family Photo (a Heart sherd: "a letter from home") ---
+jarhead minecraft:cow -4 -60 4
+setblock -6 -60 4 minecraft:decorated_pot[facing=east]{sherds:["minecraft:heart_pottery_sherd","minecraft:brick","minecraft:brick","minecraft:brick"]}
+item replace entity @s hotbar.8 with minecraft:wheat 4
+tp @s -4.5 -60 1.5 0 20
+wait 3
+lookpos -3.5 -59.5 4.5
+hotbar 9
+key use
+wait 20
+inspect block -4 -60 4
+tp @s -2.5 -59 1.0 30 15
+wait 240
+hud off
+burst photo 90
+hud on
+# --- the egg placed on moss in the site; it hatches (time: /tick sprint, setup); Jade over the snifflet ---
+setblock 1 -61 5 minecraft:moss_block
+tp @s 1.5 -60 3.5 0 30
+wait 3
+lookpos 1.5 -60.0 5.5
+hotbar 4
+key use
+wait 20
+inspect blocks sniffer_egg -4 -62 0 6 -58 10
+cmdout tick sprint 13200
+wait 400
+inspect near sniffer 12
+lookat sniffer 0.4
+wait 30
+shot j_snifflet
+memos
+cmdout data get entity @e[type=minecraft:sniffer,limit=1] neoforge:attachments
+lang pt_br
+wait 20
+lookat sniffer 0.4
+wait 10
+shot j_snifflet_pt
+lang en_us
+wait 10

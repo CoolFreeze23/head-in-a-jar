@@ -93,6 +93,11 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
     public static final int CONFETTI = 32;
     /** A Promotion begins (0.7.2): entityA the candidate, entityB the presser, arg its length in ticks. */
     public static final int CEREMONY_LOOK = 33;
+    /**
+     * A truffle pig roots (0.8.2): a = the spot's top, entityA = the pig, arg = the stroke (0, 1, 2...). Each client dips
+     * the jar on its collar in time and kicks up a burst of the spot's soil. An older client ignores it.
+     */
+    public static final int ROOT = 34;
 
     public static final int TOOL_SYRINGE = 1, TOOL_SUTURE = 2, TOOL_WRENCH = 3;
 

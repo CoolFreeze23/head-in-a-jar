@@ -1,0 +1,35 @@
+# The Personnel Record (Fragment): a page of an old personnel file, yellowed manila card torn off at the right and the
+# bottom (a ragged edge, a step darker where it tore), ruled in faded blue ink, with the corner of a faded red
+# company stamp where the tear went through it. Older and browner than the Performance Review's clean white sheet.
+# Light from the top left; outlines selective (T11): the card's darkest step on the bottom, right and the tear.
+texture: item/personnel_record.png
+size: 16x16
+key:
+  .  clear
+  o  manila.2
+  O  manila.1
+  T  manila.0
+  W  manila.6
+  w  manila.5
+  e  manila.4
+  l  ink.2
+  k  ink.1
+  R  red_ink.1
+  r  red_ink.2
+pixels:
+................
+.oooooooooooO...
+.oWWWWWWWWWWeO..
+.oWlklllklWweO..
+.oWwwwwwwwwweO..
+.oWllkllllllwO..
+.oWwwwwwwwwwwO..
+.oWlllklllwweeO.
+.oWwwwwwwwwwwwO.
+.oWllklllllwwTO.
+.oWwwwwwwwwrRT..
+.oWlllklwwrRRO..
+.oWwwwwwwwRReO..
+.oWwwwwweeeO....
+.oeeweTTOO......
+..TTTO..........

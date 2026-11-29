@@ -1,0 +1,26 @@
+{
+  "values": [
+    "#minecraft:flowers",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    "#minecraft:leaves",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:vine",
+    "minecraft:lily_pad",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "minecraft:dead_bush",
+    "minecraft:cactus",
+    "minecraft:kelp",
+    "minecraft:seagrass",
+    "minecraft:sea_pickle",
+    "minecraft:glow_lichen",
+    "minecraft:hanging_roots",
+    "minecraft:big_dripleaf",
+    "minecraft:small_dripleaf",
+    "minecraft:spore_blossom"
+  ]
+}

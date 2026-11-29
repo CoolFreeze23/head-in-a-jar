@@ -55,6 +55,16 @@ public final class WorkerNet {
      * the Union Rep's rosette ({@link #REP}) and a grievance ({@link #GRIEVANCE}). An older game ignores them.
      */
     public static final int GRADE_SHIFT = 5, GRADE_MASK = 3 << GRADE_SHIFT, PICKET = 1 << 7, REP = 1 << 8, GRIEVANCE = 1 << 9;
+    /**
+     * 0.8.2: the buttonhole's flower (Desk Dressing) in four bits at {@link #FLOWER_SHIFT}: 0 none, else 1 + its place in
+     * {@code DeskDressing.FLOWERS} (15 any other). An older game ignores them.
+     */
+    public static final int FLOWER_SHIFT = 24, FLOWER_MASK = 15 << FLOWER_SHIFT;
+
+    /** The buttonhole's flower in a look's bits (0 none). */
+    public static int flower(int bits) {
+        return (bits & FLOWER_MASK) >>> FLOWER_SHIFT;
+    }
 
     /** The grade in a look's bits. */
     public static int grade(int bits) {

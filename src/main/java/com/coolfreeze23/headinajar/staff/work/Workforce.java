@@ -347,6 +347,8 @@ public final class Workforce {
         player.displayClientMessage(Component.translatable("message.headinajar.lanyard.hired", name(mob)), true);
         // 0.8.1: a creature the Talent Scout pointed out joins in better spirits
         com.coolfreeze23.headinajar.sniffer.TalentScout.hired(player, mob, f, fresh);
+        // 0.8.2: hatched on site and hired within a day of growing up, it joins as an Associate
+        com.coolfreeze23.headinajar.heritage.Hatchery.hired(level, mob, f, fresh);
         d.status = "staff.headinajar.status.awaiting";
         return d;
     }

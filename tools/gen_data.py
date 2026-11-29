@@ -140,6 +140,7 @@ import gen_p13_followups; gen_p13_followups.run(EN, PT, write, shaped)  # follow
 import gen_p15_repairs2; gen_p15_repairs2.run(EN, PT, write, shaped)  # what a new player's playthrough found
 import gen_p16_decisions; gen_p16_decisions.run(EN, PT, write, shaped)  # what a bare jar may work, the handbook, power lines
 import gen_p39_dna; gen_p39_dna.early(EN, PT)  # the 0.6.2 genes' names and carriers, before the lists of who carries what
+import gen_p46_heritage; gen_p46_heritage.early(EN, PT)  # the 0.8.2 fossil genes' names and carriers, likewise
 import gen_p16_repairs3; gen_p16_repairs3.run(EN, PT, write, shaped)  # warnings before a costly knock, deaths, lab and chair repairs
 import gen_p13_chair
 gen_p13_chair.run(EN, PT, write, shaped)
@@ -173,6 +174,7 @@ import gen_p42_secondment; gen_p42_secondment.run(EN, PT, write, shaped)  # the 
 import gen_p43_moments; gen_p43_moments.run(EN, PT, write, shaped)  # the 0.7.2 release: grades, the Review, the Promotion, grievances, strikes
 import gen_p44_supplier; gen_p44_supplier.run(EN, PT, write, shaped)  # the 0.8.0 release: the supplier contract, the new arrivals' rows, the plumbing
 import gen_p45_sniffer; gen_p45_sniffer.run(EN, PT, write, shaped)  # the 0.8.1 release: the sniffer host, sniffer staff, the sniffer head's new jobs
+import gen_p46_heritage; gen_p46_heritage.run(EN, PT, write, shaped)  # the 0.8.2 release: archaeology done by the company
 import gen_p27_clarity; gen_p27_clarity.run(EN, PT, write, shaped)  # HUD, tooltips, memos, career advancements, the handbook
 assert set(EN) == set(PT), set(EN) ^ set(PT)
 write('assets/headinajar/lang/en_us.json', EN)

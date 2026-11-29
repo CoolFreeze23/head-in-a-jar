@@ -61,6 +61,8 @@ public final class MechaLogic {
         int cooldown;
         /** This press has already been refused (one refusal per press, however long it is held). */
         boolean refused;
+        /** 0.8.2: this press has said it skipped suspicious blocks (once a press, however many sweeps). */
+        boolean skipSaid;
         /** A tap tool's blow or shot waiting for its arm clip's contact (game time, -1 for none), and its strength. */
         long contactAt = -1;
         float contactPower;
@@ -147,6 +149,10 @@ public final class MechaLogic {
         if (servos >= 0 && m.battery() > 0) speed *= 1 + 0.8 * m.sliderAt(servos) / 100.0;
         // the Wheelhouse's Rush Hour, from its synced moment (the pilot's client moves it, so both sides must agree)
         speed *= Wheelhouse.boost(m, m.level().getGameTime());
+        // 0.8.2: Big Boned's cost on a mecha (both sides read the synced genes)
+        if (com.coolfreeze23.headinajar.genetics.GeneEffects.has(m, com.coolfreeze23.headinajar.genetics.Gene.BIG_BONED)) {
+            speed *= 1 + com.coolfreeze23.headinajar.genetics.GeneNumbers.BIG_BONED_SLOW;
+        }
         return (float) speed;
     }
 
@@ -550,6 +556,8 @@ public final class MechaLogic {
         ServerLevel level = m.serverLevel();
         BlockState state = level.getBlockState(pos);
         if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !level.mayInteract(pilot, pos)) return false;
+        // 0.8.2, Heritage Protection, for every tool that breaks through here: never a find, nor the ground one rests on
+        if (com.coolfreeze23.headinajar.heritage.Heritage.find(state) || com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) return false;
         if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, pilot)).isCanceled()) return false;
         var be = level.getBlockEntity(pos);
         var drops = Block.getDrops(state, level, pos, be, pilot, new ItemStack(Items.IRON_PICKAXE));

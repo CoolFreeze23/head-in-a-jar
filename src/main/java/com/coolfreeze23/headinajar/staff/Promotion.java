@@ -267,6 +267,8 @@ public final class Promotion {
         if (t == CONFETTI && !c.silenced && mob != null) {
             Fx.send(c.level, Fx.of(Fx.CONFETTI, mob.position().add(0, mob.getBbHeight() + 0.3, 0), mob.position(), mob.getId(), -1, 0));
             note(c, "confetti");
+            // 0.8.2: its buttonhole goes up with the confetti
+            if (DeskDressing.confetti(mob)) note(c, "buttonhole");
         }
         if (t == JINGLE && !c.silenced && mob != null) {
             c.level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), SoundSource.NEUTRAL, 1, 1);

@@ -108,6 +108,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public boolean snug;
     /** 0.8.1, a sniffer head: Engaged dawns running toward its grandmother's picture. */
     public int engagedDawns;
+    /** 0.8.2, Desk Dressing's own state on this desk (DeskDressing reads and writes its keys). */
+    private CompoundTag dressing = new CompoundTag();
     // not saved
     /** When it was last rung (game time). */
     public long rungAt = Long.MIN_VALUE / 2;
@@ -132,6 +134,10 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     private final VibrationSystem.User vibrationUser = new DeskJobs.WardenEars(this);
     /** Where the warden last heard something (client and server; -1 none). */
     private long heard = -1;
+    /** 0.8.2: where its family photo stands, which it looks at now and then (client and server; -1 none). */
+    private long photo = -1;
+    /** The photo is looked at for this many ticks of every cycle. */
+    public static final int PHOTO_CYCLE = 240, PHOTO_GAZE = 70;
 
     // --- what it says (server and client) ---------------------------------------------------------------------------
     private Component sayFirst, saySecond;
@@ -300,6 +306,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (toldDisengaged) d.putBoolean("ToldDisengaged", true);
         if (snug) d.putBoolean("Snug", true);
         if (engagedDawns > 0) d.putInt("EngagedDawns", engagedDawns);
+        if (!dressing.isEmpty()) d.put("Dressing", dressing.copy());
         if (!noiseLog.isEmpty()) {
             ListTag log = new ListTag();
             for (String s : noiseLog) log.add(StringTag.valueOf(s));
@@ -325,6 +332,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         toldDisengaged = d.getBoolean("ToldDisengaged");
         snug = d.getBoolean("Snug");
         engagedDawns = d.getInt("EngagedDawns");
+        dressing = d.getCompound("Dressing").copy();
         noiseLog.clear();
         for (Tag t : d.getList("NoiseLog", Tag.TAG_STRING)) noiseLog.add(t.getAsString());
     }
@@ -570,6 +578,9 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         } else if (entityType() == EntityType.SNIFFER && heard != -1) {
             // 0.8.1: a Talent Scout turns to the creature it smelt (its spot rides the warden's)
             eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
+        } else if (photo != -1 && Math.floorMod(level.getGameTime() + worldPosition.asLong(), (long) PHOTO_CYCLE) < PHOTO_GAZE) {
+            // 0.8.2: now and then it looks at its family photo (Desk Dressing)
+            eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(photo));
         } else {
             net.minecraft.world.entity.player.Player p = level.getNearestPlayer(c.x, c.y, c.z, LOOK, false);
             if (p != null) eye = p.getEyePosition();
@@ -603,6 +614,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         }
         // its Personnel File: registered on the first tick after a load, its dawn, its badge
         com.coolfreeze23.headinajar.staff.StaffBlocks.tick(level, pos, head);
+        // 0.8.2: its family photo, and an open eyeblossom watching it (Desk Dressing)
+        com.coolfreeze23.headinajar.staff.DeskDressing.tick((ServerLevel) level, pos, head);
         // lunch and the desk job (an unfed head returns after a field read or two)
         DeskJobs.tick((ServerLevel) level, pos, head);
     }
@@ -703,6 +716,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (entityType() == EntityType.MOOSHROOM && entity.contains("Type")) look.putString("Type", entity.getString("Type"));
         if (!look.isEmpty()) tag.put("Look", look);
         if (heard != -1) tag.putLong("Heard", heard);
+        // 0.8.2: its family photo's spot (an older game never reads it)
+        if (photo != -1) tag.putLong("Photo", photo);
         if (sayFirst != null && level != null && level.getGameTime() - sayT < SAY_TICKS) {
             tag.putString("Say", Component.Serializer.toJson(sayFirst, registries));
             if (saySecond != null) tag.putString("Say2", Component.Serializer.toJson(saySecond, registries));
@@ -724,6 +739,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         bowlStep = tag.getByte("BowlStep");
         look = tag.getCompound("Look");
         heard = tag.contains("Heard") ? tag.getLong("Heard") : -1;
+        photo = tag.contains("Photo") ? tag.getLong("Photo") : -1;
         if (tag.contains("SayT") && tag.getLong("SayT") != sayT) {
             sayT = tag.getLong("SayT");
             sayFirst = Component.Serializer.fromJson(tag.getString("Say"), registries);
@@ -742,6 +758,23 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** 0.8.2: Desk Dressing's saved state on this desk (kept in the item with the rest of the desk). */
+    public CompoundTag dressing() {
+        return dressing;
+    }
+
+    /** Where its family photo stands (-1 none). */
+    public long photo() {
+        return photo;
+    }
+
+    /** Server: its family photo is here now (-1 none); clients are told when it moves. */
+    public void setPhoto(long at) {
+        if (photo == at) return;
+        photo = at;
+        sync();
     }
 
     /** The client-side entity record (for drawing). */

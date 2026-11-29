@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:pay_grade",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "green_fingers"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:torchflower"
+    },
+    "title": {
+      "translate": "advancements.headinajar.green_fingers.title",
+      "fallback": "Green Fingers"
+    },
+    "description": {
+      "translate": "advancements.headinajar.green_fingers.description",
+      "fallback": "Cheer a head up with a potted torchflower"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

@@ -347,9 +347,13 @@ def emit_handbook(EN, PT, write):
         for e in entries:
             raw = expand(e, lang, tables[lang])
             parts = entry_pages(e, lang, tables[lang])
+            pages = [short_title(patchouli_page(p, *parts[n]), p, lang) for n, p in enumerate(raw)]
+            # a page locked behind an advancement shows once its reader has it (0.8.2: the appendix's fragments)
+            for n, adv in e.get('locks', {}).items():
+                pages[n]['advancement'] = adv
             write(f'{base}/entries/{e["cat"]}/{e["id"]}.json', {
                 'name': e[lang], 'icon': e['icon'], 'category': f'headinajar:{e["cat"]}', 'sortnum': e.get('sort', 0),
-                'pages': [short_title(patchouli_page(p, *parts[n]), p, lang) for n, p in enumerate(raw)]})
+                'pages': pages})
     for item, (en, pt) in jei.items():
         key = 'jei.headinajar.' + item.split(':', 1)[1]
         EN[key], PT[key] = en, pt
@@ -367,6 +371,9 @@ def emit_handbook(EN, PT, write):
         raw = expand(e, 'en', EN)
         en_parts, pt_parts = entry_pages(e, 'en', EN), entry_pages(e, 'pt', PT)
         for n, p in enumerate(raw):
+            # a printed book cannot unlock a page: the locked ones are Patchouli's alone
+            if n in e.get('locks', {}):
+                continue
             first_of.setdefault(e['cat'], len(pages) + 1)
             key = f'book.headinajar.written2.{e["cat"]}.{e["id"]}.{n + 1}'
             (kind, en_title, en_text), (_k, pt_title, pt_text) = en_parts[n], pt_parts[n]

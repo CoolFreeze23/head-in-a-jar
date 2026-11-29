@@ -180,6 +180,13 @@ public final class TalentScout {
         DeskJobs.said().add(head.getBlockPos().toShortString() + "|scout.unfiled");
     }
 
+    /** 0.8.2: whether a ring now would report someone (an unfiled creature in range, the head not too low to care). */
+    public static boolean hasReport(ServerLevel level, JarredHeadBlockEntity head) {
+        if (Band.of(head.staff()).low()) return false;
+        Mob found = sniff(level, head);
+        return found != null && !Directory.REDACTED.contains(Directory.id(found.getType()));
+    }
+
     /** The point of the compass of a flat offset (north is -z), one of {@link #POINTS}. */
     public static String point(double dx, double dz) {
         double deg = Math.toDegrees(Math.atan2(dx, -dz));

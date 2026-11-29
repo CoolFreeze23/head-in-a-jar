@@ -182,4 +182,15 @@ public final class GeneNumbers {
     /** Stone Lungs: stone, deepslate and cobblestone mine this much faster; one in this many lets out a silverfish. */
     public static final float STONE_MINE = 1.2f;
     public static final int STONE_SILVERFISH_ODDS = 100;
+
+    // --- 0.8.2, the Fossil Record: the [REDACTED] genes (load 4: hosts and mecha only) ----------------------------------
+    /** Big Boned: extra health and knockback resistance (scaled), and its cost, a share off the walking pace (unscaled). */
+    public static final double BIG_BONED_HEALTH = 4, BIG_BONED_KNOCKBACK = 0.3, BIG_BONED_SLOW = -0.1;
+    /** Mirror Image (active): how many decoys, how long they stand, the cooldown, how far beside you they stand. */
+    public static final int MIRROR_COUNT = 2, MIRROR_TICKS = 100, MIRROR_COOLDOWN = 240;
+    public static final double MIRROR_SPACING = 2;
+    /** Mirror Image: hostiles within this many blocks that had you in mind turn on the decoys instead. */
+    public static final double MIRROR_REACH = 24;
+    /** Mirror Image's cost: when the decoys go, the pilot sees double for this long. */
+    public static final int MIRROR_DOUBLE_TICKS = 20;
 }

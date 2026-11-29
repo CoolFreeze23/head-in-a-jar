@@ -62,7 +62,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Levitation Bolt$(): Shulker$(br)$(item)Stone Lungs$(): Silverfish$(br)$(item)Fetch$(): Allay"
+      "text": "$(item)Levitation Bolt$(): Shulker$(br)$(item)Stone Lungs$(): Silverfish$(br)$(item)Fetch$(): Allay$(br)$(item)Big Boned$(): Giant$(br)$(item)Mirror Image$(): Illusioner"
     }
   ]
 }

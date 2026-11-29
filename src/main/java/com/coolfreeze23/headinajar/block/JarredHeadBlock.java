@@ -127,6 +127,11 @@ public class JarredHeadBlock extends BaseEntityBlock {
             if (player instanceof ServerPlayer server) DeskJobs.cake((ServerLevel) level, head, server, stack);
             return ok;
         }
+        // 0.8.2: a brush dusts the jar's glass (Desk Dressing)
+        if (stack.getItem() instanceof net.minecraft.world.item.BrushItem) {
+            if (player instanceof ServerPlayer server) com.coolfreeze23.headinajar.staff.DeskDressing.brush((ServerLevel) level, head, server, stack, hand);
+            return ok;
+        }
         if (type == net.minecraft.world.entity.EntityType.VILLAGER) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         // (5) the wage, and the wrong wage
         var wage = com.coolfreeze23.headinajar.staff.StaffTable.wage(type);

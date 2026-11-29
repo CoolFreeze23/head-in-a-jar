@@ -62,7 +62,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Disparo Levitante$(): Shulker$(br)$(item)Pulmões de Pedra$(): Traça$(br)$(item)Leva e Traz$(): Sereno"
+      "text": "$(item)Disparo Levitante$(): Shulker$(br)$(item)Pulmões de Pedra$(): Traça$(br)$(item)Leva e Traz$(): Sereno$(br)$(item)Ossatura Larga$(): Gigante$(br)$(item)Imagem e Semelhança$(): Ilusionista"
     }
   ]
 }

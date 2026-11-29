@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:pay_grade",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "family_values"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:decorated_pot"
+    },
+    "title": {
+      "translate": "advancements.headinajar.family_values.title",
+      "fallback": "Family Values"
+    },
+    "description": {
+      "translate": "advancements.headinajar.family_values.description",
+      "fallback": "Give a head a family photo"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

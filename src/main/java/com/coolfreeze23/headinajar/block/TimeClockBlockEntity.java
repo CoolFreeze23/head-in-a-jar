@@ -450,7 +450,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
             }
             // it punches at the slot: on its spot in front of the clock; one that cannot get there punches from within
             // reach once it has had its time to step up
-            BlockPos spot = com.coolfreeze23.headinajar.staff.work.Shifts.punchSpot(this);
+            BlockPos spot = com.coolfreeze23.headinajar.staff.work.Shifts.punchSpot(this, mob);
             boolean atSlot = horizontal(mob.position(), Vec3.atBottomCenterOf(spot)) <= AT_SLOT && Math.abs(mob.getY() - spot.getY()) < 1.5;
             boolean inReach = horizontal(mob.position(), at) <= PUNCH_REACH && Math.abs(mob.getY() - worldPosition.getY()) < 2.5;
             if (atSlot || inReach && headSince >= 0 && now - headSince > STEP_UP_TICKS) {
@@ -574,7 +574,11 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
                 // 0.7.2: the strike test, once a clock, after everyone's dawn
                 com.coolfreeze23.headinajar.staff.SiteState.afterDawn(this);
             }
+            // 0.8.2: the night's eyeblossom and fireflies have been had (Desk Dressing)
+            com.coolfreeze23.headinajar.staff.DeskDressing.afterClockDawn(this);
         }
+        // 0.8.2: now and then it looks round for an open eyeblossom and, on the Night shift, fireflies
+        com.coolfreeze23.headinajar.staff.DeskDressing.clockTick(this, server, now);
         punchTick(server, now);
         // 0.7.2: a strike's ring and chant (nothing while there is none)
         com.coolfreeze23.headinajar.staff.Strikes.tick(this, server, now);

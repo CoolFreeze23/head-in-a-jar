@@ -37,6 +37,7 @@ public final class MechaArms {
         if (arm == null) return;
         float eff = MechaLogic.effectiveness(m);
         if (pressed) s.refused = false;
+        if (pressed) s.skipSaid = false;
         if (pressed) MechaSystems.revealed(m);
         if (released) release(m, side);
         if (eff <= 0) return;
@@ -221,17 +222,39 @@ public final class MechaArms {
     private static void scoop(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s) {
         BlockHitResult hit = MechaLogic.lookBlock(pilot, 6);
         if (MechaLogic.miss(hit)) return;
-        int dug = 0;
+        int dug = 0, skipped = 0, held = 0;
         for (BlockPos p : square(hit.getBlockPos(), hit.getDirection())) {
             BlockState state = m.serverLevel().getBlockState(p);
+            // 0.8.2, Heritage Protection: a suspicious block is left where it lies (scooped, its find is lost)
+            if (com.coolfreeze23.headinajar.heritage.Heritage.find(state)) {
+                skipped++;
+                continue;
+            }
             if (!state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL) || m.battery() < 20) continue;
+            // ... and so is the ground it rests on (undermined, it falls and its find is lost)
+            if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(m.serverLevel(), p)) {
+                held++;
+                continue;
+            }
             if (MechaLogic.breakAs(m, pilot, p)) {
                 m.spend(20);
                 dug++;
             }
         }
         if (dug > 0) m.playSound(SoundEvents.GRAVEL_BREAK, 1, 0.7f);
-        else if (m.battery() >= 20 && m.serverLevel().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) refuse(m, pilot, s, "mecha.arm.protected");
+        if (skipped > 0 || held > 0) skipped(m, pilot, s, skipped);
+        else if (dug == 0 && m.battery() >= 20 && m.serverLevel().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) refuse(m, pilot, s, "mecha.arm.protected");
+    }
+
+    /**
+     * 0.8.2: suspicious blocks left in a sweep (or, with none, the ground under one), said once a press (the sweep's
+     * dust and sound go on as ever).
+     */
+    private static void skipped(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s, int count) {
+        if (s.skipSaid) return;
+        s.skipSaid = true;
+        if (count > 0) com.coolfreeze23.headinajar.heritage.Heritage.skipped(pilot, count);
+        else com.coolfreeze23.headinajar.heritage.Heritage.heldUp(pilot);
     }
 
     /** Flamethrower: a 6-block cone that sets creatures alight. */
@@ -473,10 +496,24 @@ public final class MechaArms {
         }
         ServerLevel level = m.serverLevel();
         BlockState state = level.getBlockState(pos);
+        // 0.8.2, Heritage Protection: aimed straight at a find, the Drill will not start on it
+        if (com.coolfreeze23.headinajar.heritage.Heritage.find(state)) {
+            s.target = null;
+            s.progress = 0;
+            refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.FIND);
+            return;
+        }
         float hardness = state.getDestroySpeed(level, pos);
         if (hardness < 0) return;
         int torque = m.armSlider(side);
         boolean area = torque >= 50;
+        // ... nor, with the single bit, on the ground one rests on (undermined, a find falls and is lost)
+        if (!area && com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) {
+            s.target = null;
+            s.progress = 0;
+            refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.HOLDING);
+            return;
+        }
         // torque buys speed; the 3x3 head is half as fast per block
         float speed = (4 + 12 * (torque / 100f)) * eff * (area ? 0.5f : 1f);
         s.progress += speed / Math.max(0.5f, hardness * 30f);
@@ -484,15 +521,25 @@ public final class MechaArms {
         if (s.progress < 1) return;
         s.progress = 0;
         s.target = null;
-        int broken = 0;
+        int broken = 0, skipped = 0, held = 0;
         for (BlockPos p : area ? square(pos, hit.getDirection()) : java.util.List.of(pos)) {
             if (m.battery() < 50) break;
+            // the 3x3 head goes round a find in its square, and round the ground one rests on
+            if (com.coolfreeze23.headinajar.heritage.Heritage.find(level.getBlockState(p))) {
+                skipped++;
+                continue;
+            }
+            if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, p)) {
+                held++;
+                continue;
+            }
             if (MechaLogic.breakAs(m, pilot, p)) {
                 m.spend(50);
                 broken++;
             }
         }
-        if (broken == 0 && m.battery() >= 50 && !m.serverLevel().getBlockState(pos).isAir()) refuse(m, pilot, s, "mecha.arm.protected");
+        if (skipped > 0 || held > 0) skipped(m, pilot, s, skipped);
+        else if (broken == 0 && m.battery() >= 50 && !m.serverLevel().getBlockState(pos).isAir()) refuse(m, pilot, s, "mecha.arm.protected");
         m.setHeat(m.heat() + broken);
     }
 
@@ -544,6 +591,16 @@ public final class MechaArms {
             Entity target = MechaLogic.lookEntity(pilot, m, 24);
             if (target == null) {
                 BlockHitResult hit = MechaLogic.lookBlock(pilot, 24);
+                if (hit.getType() == HitResult.Type.BLOCK && com.coolfreeze23.headinajar.heritage.Heritage.find(level.getBlockState(hit.getBlockPos()))) {
+                    // 0.8.2, Heritage Protection: a find is brushed where it lies, never carried off
+                    refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.EVIDENCE);
+                    return;
+                }
+                if (hit.getType() == HitResult.Type.BLOCK && com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, hit.getBlockPos())) {
+                    // ... nor the ground one rests on (lifted, the find falls and is lost)
+                    refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.HOLDING);
+                    return;
+                }
                 if (hit.getType() == HitResult.Type.BLOCK) {
                     BlockState state = level.getBlockState(hit.getBlockPos());
                     if (!state.hasBlockEntity() && state.getDestroySpeed(level, hit.getBlockPos()) >= 0 && state.getDestroySpeed(level, hit.getBlockPos()) <= 50

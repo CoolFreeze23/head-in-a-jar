@@ -41,7 +41,12 @@ public final class LabMachines {
 
     // --- Centrifuge ----------------------------------------------------------------------------------
 
-    /** Spins a Blood Sample into a DNA Fraction (same creature and quality) and a Plasma Vial. 3,000 FE over 8 s. */
+    /**
+     * Spins a Blood Sample into a DNA Fraction (same creature and quality) and a Plasma Vial. 3,000 FE over 8 s. A
+     * Fossilised Sample (0.8.2) spins into a fossil fraction of a creature fitting its site and its glass back, 3,000 FE
+     * over 12 s; its creature is chosen as the spin starts, for the team of whoever last opened the machine (else the
+     * fossil's finder's).
+     */
     public static class Centrifuge extends LabMachine implements com.coolfreeze23.headinajar.machine.KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity {
         public static final int TICKS = 160, FE_PER_TICK = 19;
         private final com.coolfreeze23.headinajar.machine.MachineKit kit = new com.coolfreeze23.headinajar.machine.MachineKit(this);
@@ -49,6 +54,10 @@ public final class LabMachines {
         // each), the vials are plain bottles (dragon's breath)
         private int samples, dna, vials;
         private boolean follows, bottles;
+        /** 0.8.2: a fossil is in the spin (it runs 12 s, so the rotor eases off later); synced for drawing. */
+        private boolean fossil;
+        /** 0.8.2: the fraction the fossil in the input will give, chosen as its spin starts (saved with the machine). */
+        private ItemStack pending = ItemStack.EMPTY;
         /** Client: rotor speed (0-1), angle (degrees), the hangers' swing (degrees) and its velocity; last tick's too. */
         public float speed, angle, anglePrev, swing, swingPrev, swingVel;
         public Object whine;
@@ -61,7 +70,8 @@ public final class LabMachines {
 
         @Override
         protected boolean valid(int slot, ItemStack stack) {
-            return slot == 0 && (stack.is(ModRegistry.BLOOD_SAMPLE.get()) && GeneticsItems.species(stack) != null || stack.is(Items.DRAGON_BREATH));
+            return slot == 0 && (stack.is(ModRegistry.BLOOD_SAMPLE.get()) && GeneticsItems.species(stack) != null || stack.is(Items.DRAGON_BREATH)
+                    || com.coolfreeze23.headinajar.heritage.FossilRecord.spinnable(stack));
         }
 
         @Override
@@ -74,6 +84,20 @@ public final class LabMachines {
             // the one boss you can sample from a bottle: dragon's breath spins down to quality 60
             if (in.is(Items.DRAGON_BREATH)) {
                 return new ItemStack[]{GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.ENDER_DRAGON, 60), new ItemStack(Items.GLASS_BOTTLE)};
+            }
+            // 0.8.2: a fossil gives the fraction chosen for it as its spin started, and its glass back
+            if (com.coolfreeze23.headinajar.heritage.FossilRecord.spinnable(in)) {
+                if (!pending.isEmpty() && !com.coolfreeze23.headinajar.heritage.FossilRecord.sameSite(pending, in)) {
+                    pending = ItemStack.EMPTY;
+                    progress = 0;
+                }
+                if (pending.isEmpty() && getLevel() instanceof net.minecraft.server.level.ServerLevel server) {
+                    ItemStack chosen = com.coolfreeze23.headinajar.heritage.FossilRecord.spin(in, server.getServer(), team(in), server.random);
+                    if (chosen == null) return null;
+                    pending = chosen;
+                    setChanged();
+                }
+                return pending.isEmpty() ? null : new ItemStack[]{pending.copy(), new ItemStack(Items.GLASS_BOTTLE)};
             }
             EntityType<?> species = GeneticsItems.species(in);
             if (species == null) return null;
@@ -90,8 +114,39 @@ public final class LabMachines {
 
         private boolean advanced;
 
+        /** The team a fossil's creature is chosen for: whoever last opened the machine, else its finder's. */
+        private String team(ItemStack fossil) {
+            return owner.isEmpty() ? com.coolfreeze23.headinajar.heritage.FossilRecord.finder(fossil) : owner;
+        }
+
+        /** Whether a Fossilised Sample is what is spinning. */
+        private boolean spinningFossil() {
+            return com.coolfreeze23.headinajar.heritage.FossilRecord.spinnable(items.getStackInSlot(0));
+        }
+
+        /** The spin's length: 8 s for a sample, 12 for a fossil. */
+        public int ticks() {
+            return spinningFossil() ? com.coolfreeze23.headinajar.heritage.FossilRecord.SPIN_TICKS : TICKS;
+        }
+
+        /** FE this tick of the spin: 19, or for a fossil 13 and 12 turn about (3,000 over its 240 ticks). */
+        private int cost() {
+            return spinningFossil() ? (progress % 2 == 0 ? 13 : 12) : FE_PER_TICK;
+        }
+
+        @Override
+        protected int shownProgress() {
+            // the screen's arrow is drawn for TICKS: a fossil's longer spin is shown to scale
+            return spinningFossil() ? progress * TICKS / com.coolfreeze23.headinajar.heritage.FossilRecord.SPIN_TICKS : progress;
+        }
+
         private void spin(Level level, BlockPos pos) {
             advanced = false;
+            if (!spinningFossil() && !pending.isEmpty()) {
+                // the fossil was taken out before it finished: its creature is chosen again next time
+                pending = ItemStack.EMPTY;
+                setChanged();
+            }
             ItemStack[] out = results();
             if (out == null) {
                 // nothing to spin (or a sample of a creature this world doesn't have): start again from zero
@@ -104,15 +159,22 @@ public final class LabMachines {
                 stall = MachineMenu.OUTPUT_BLOCKED;
                 return;
             }
-            if (!spend(FE_PER_TICK)) {
+            if (!spend(cost())) {
                 stall = MachineMenu.NO_POWER;
                 return;
             }
             stall = MachineMenu.RUNNING;
             advanced = true;
-            if (++progress >= TICKS) {
+            if (++progress >= ticks()) {
                 progress = 0;
+                boolean wasFossil = spinningFossil();
+                ItemStack in = items.getStackInSlot(0).copy();
                 items.extractItem(0, 1, false);
+                if (wasFossil) {
+                    pending = ItemStack.EMPTY;
+                    setChanged();
+                    if (level instanceof net.minecraft.server.level.ServerLevel server) com.coolfreeze23.headinajar.heritage.FossilRecord.spun(server.getServer(), team(in));
+                }
                 place(1, out[0], false);
                 place(2, out[1], false);
                 level.playSound(null, pos, com.coolfreeze23.headinajar.fx.HouseSounds.CENTRIFUGE_SETTLE.get(), SoundSource.BLOCKS, 0.6f, 1.6f);
@@ -138,6 +200,7 @@ public final class LabMachines {
             dna = Math.min(2, items.getStackInSlot(1).getCount());
             vials = Math.min(2, items.getStackInSlot(2).getCount());
             bottles = items.getStackInSlot(2).is(Items.GLASS_BOTTLE);
+            fossil = spinningFossil();
             boolean active = progress > 0 || advanced;
             kit.tick(lamp, advanced, active, progress);
         }
@@ -154,6 +217,7 @@ public final class LabMachines {
             if (dna != 0) tag.putByte("dna", (byte) dna);
             if (vials != 0) tag.putByte("vials", (byte) vials);
             if (bottles) tag.putBoolean("bottles", true);
+            if (fossil) tag.putBoolean("fossil", true);
         }
 
         @Override
@@ -163,6 +227,7 @@ public final class LabMachines {
             dna = tag.getByte("dna");
             vials = tag.getByte("vials");
             bottles = tag.getBoolean("bottles");
+            fossil = tag.getBoolean("fossil");
         }
 
         public int samples() {
@@ -203,7 +268,9 @@ public final class LabMachines {
             Level level = getLevel();
             if (level == null) return;
             double e = kit.elapsed(level.getGameTime());
-            float target = e >= 0 && kit.advancing() && (e < 130 || follows) ? kit.rate() / 4f : 0;
+            // a fossil's spin is 80 ticks longer: the rotor eases off as much later
+            int easeAt = fossil ? 130 + com.coolfreeze23.headinajar.heritage.FossilRecord.SPIN_TICKS - TICKS : 130;
+            float target = e >= 0 && kit.advancing() && (e < easeAt || follows) ? kit.rate() / 4f : 0;
             if (e >= 0 && !kit.advancing() && getBlockState().getValue(com.coolfreeze23.headinajar.machine.MachineLamp.LAMP) == com.coolfreeze23.headinajar.machine.MachineLamp.LOW) target = 0.15f;
             speed += (target - speed) * 0.0625f;
             if (target == 0 && speed < 0.005f) speed = 0;
@@ -245,7 +312,29 @@ public final class LabMachines {
         @Override
         public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inventory, net.minecraft.world.entity.player.Player player) {
             kit.startOpen(player);
+            // 0.8.2: whoever opened it last spins for their team (a fossil's creature is chosen for them)
+            if (!player.level().isClientSide && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+                owner = GeneArchive.key(player);
+                setChanged();
+            }
             return super.createMenu(id, inventory, player);
+        }
+
+        @Override
+        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+            super.saveAdditional(tag, registries);
+            if (!pending.isEmpty()) tag.put("Pending", pending.save(registries));
+        }
+
+        @Override
+        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+            super.loadAdditional(tag, registries);
+            pending = tag.contains("Pending") ? ItemStack.parseOptional(registries, tag.getCompound("Pending")) : ItemStack.EMPTY;
+        }
+
+        /** Tests: the fraction chosen for the fossil now spinning (empty when none is). */
+        public ItemStack pending() {
+            return pending;
         }
 
         @Override
@@ -386,15 +475,21 @@ public final class LabMachines {
                 if (com.coolfreeze23.headinajar.form.FormActions.state(player).has(com.coolfreeze23.headinajar.module.ModuleType.CORTEX_COPROCESSOR)) {
                     right = Math.min(BASES, right + 1);
                 }
-                read(player.serverLevel(), 0.5f + 0.5f * right / BASES);
+                // a read by hand is filed in the caller's name (0.8.2; an auto-read stays the machine's)
+                read(player.serverLevel(), 0.5f + 0.5f * right / BASES, player.getGameProfile().getName());
                 tell(player, Component.translatable("message.headinajar.called", right, BASES));
                 return true;
             }
             return false;
         }
 
-        /** Files one fraction's genes with the owner's library. */
+        /** Files one fraction's genes with the owner's library (an auto-read: filed by the machine). */
         public boolean read(ServerLevel level, float accuracy) {
+            return read(level, accuracy, null);
+        }
+
+        /** Files one fraction's genes with the owner's library; {@code by} is the caller's name, or null for the machine. */
+        public boolean read(ServerLevel level, float accuracy, String by) {
             ItemStack in = items.getStackInSlot(0);
             EntityType<?> species = GeneticsItems.species(in);
             if (species == null) return false;
@@ -402,7 +497,9 @@ public final class LabMachines {
             GeneArchive archive = GeneArchive.get(level.getServer());
             float gain = Genetics.readGain(GeneticsItems.quality(in), accuracy, genes.size());
             // a read files the species with the owner's Staff Directory (automation's samples come by no hand)
-            com.coolfreeze23.headinajar.genetics.Directory.file(level.getServer(), owner, species, com.coolfreeze23.headinajar.genetics.Directory.Stamp.SAMPLED, null);
+            com.coolfreeze23.headinajar.genetics.Directory.file(level.getServer(), owner, species, com.coolfreeze23.headinajar.genetics.Directory.Stamp.SAMPLED, by);
+            // 0.8.2: a fossil's giant brings its memo
+            com.coolfreeze23.headinajar.heritage.FossilRecord.read(level.getServer(), owner, in);
             for (Gene g : genes) archive.add(owner, g, gain);
             for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
                 if (!GeneArchive.key(p).equals(owner)) continue;

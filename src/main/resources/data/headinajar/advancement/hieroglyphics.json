@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:in_writing",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "hieroglyphics"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:skull_pottery_sherd"
+    },
+    "title": {
+      "translate": "advancements.headinajar.hieroglyphics.title",
+      "fallback": "Hieroglyphics"
+    },
+    "description": {
+      "translate": "advancements.headinajar.hieroglyphics.description",
+      "fallback": "Have a zombie sort an item into a pictogram Drop-Off"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

@@ -46,10 +46,18 @@ public final class Sorting {
         return k;
     }
 
-    /** A random Drop-Off of the order that is not one of {@code right} and has room for the stack; null for none. */
+    /**
+     * A random Drop-Off of the order that is not one of {@code right} and has room for the stack; null for none. 0.8.2:
+     * where there are pictures, into the wrong picture, where it can be seen.
+     */
     static Order.Stop elsewhere(ServerLevel level, Mob mob, Order o, ItemStack stack, List<Order.Stop> right) {
-        List<Order.Stop> others = new ArrayList<>();
-        for (Order.Stop s : o.dropOffs()) if (!right.contains(s) && Hauling.room(level, s, stack) > 0) others.add(s);
+        List<Order.Stop> others = new ArrayList<>(), pictured = new ArrayList<>();
+        for (Order.Stop s : o.dropOffs()) {
+            if (right.contains(s) || Hauling.room(level, s, stack) <= 0) continue;
+            others.add(s);
+            if (com.coolfreeze23.headinajar.heritage.Pictograms.pictured(level, s)) pictured.add(s);
+        }
+        if (!pictured.isEmpty()) others = pictured;
         return others.isEmpty() ? null : others.get(mob.getRandom().nextInt(others.size()));
     }
 }

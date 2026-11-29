@@ -102,7 +102,9 @@ public class PrinterScreen extends MachineScreen<BodyPrinterMenu> {
         if (!templateSlot().hasItem()) {
             need = Component.translatable("gui.headinajar.printer.need");
         } else if (reason > 0 && reason < PrintCatalogue.REASONS.length) {
-            need = Refusals.line(PrintCatalogue.REASONS[reason], reasonArgs(reason, type));
+            // 0.8.2: a sniffer's "too wide" is the antique line
+            String key = type == EntityType.SNIFFER && "printer.too_wide".equals(PrintCatalogue.REASONS[reason]) ? PrintCatalogue.ANTIQUE : PrintCatalogue.REASONS[reason];
+            need = Refusals.line(key, reasonArgs(reason, type));
             color = 0x902020;
         } else {
             PrintCatalogue.Size size = size();

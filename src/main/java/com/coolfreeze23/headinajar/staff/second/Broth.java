@@ -150,7 +150,7 @@ public final class Broth {
             return true;
         }
         // a swimmer comes to the water by the clock (it tops up from within reach of it)
-        BlockPos spot = Shifts.swimmer(mob) ? Shifts.wetSpot(mob, c) : Shifts.lineSpot(c, Math.max(0, c.roster().indexOf(mob.getUUID())));
+        BlockPos spot = Shifts.swimmer(mob) ? Shifts.wetSpot(mob, c) : Shifts.clear(mob, c, Shifts.lineSpot(c, Math.max(0, c.roster().indexOf(mob.getUUID()))));
         if (spot == null) {
             standBy(mob, w);
             return true;

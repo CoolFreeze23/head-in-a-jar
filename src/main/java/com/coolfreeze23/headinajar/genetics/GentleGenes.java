@@ -427,7 +427,9 @@ public final class GentleGenes {
         if (e.tickCount % 200 == 0 && e.getRandom().nextInt(3) == 0) {
             BlockPos c = e.blockPosition();
             for (BlockPos p : BlockPos.betweenClosed(c.offset(-2, -1, -2), c.offset(2, 1, 2))) {
-                if (level.getBlockState(p).is(BlockTags.FLOWERS)) {
+                // 0.8.2: and the office plants in their pots (Desk Dressing)
+                net.minecraft.world.level.block.state.BlockState near = level.getBlockState(p);
+                if (near.is(BlockTags.FLOWERS) || com.coolfreeze23.headinajar.staff.DeskDressing.potted(near)) {
                     level.playSound(null, e.getX(), e.getY(), e.getZ(), GeneSounds.SNEEZE.get(), e.getSoundSource(), 1, 0.9f + e.getRandom().nextFloat() * 0.2f);
                     level.sendParticles(ParticleTypes.SNEEZE, e.getX(), e.getEyeY(), e.getZ(), 4, 0.1, 0.1, 0.1, 0.02);
                     break;

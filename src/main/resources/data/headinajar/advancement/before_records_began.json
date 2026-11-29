@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:staff_number",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "before_records_began"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:sniffer_egg"
+    },
+    "title": {
+      "translate": "advancements.headinajar.before_records_began.title",
+      "fallback": "Before Records Began"
+    },
+    "description": {
+      "translate": "advancements.headinajar.before_records_began.description",
+      "fallback": "Hatch an excavated sniffer egg on a site of yours"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

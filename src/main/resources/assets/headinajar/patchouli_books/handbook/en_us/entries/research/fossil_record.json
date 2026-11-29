@@ -1,0 +1,32 @@
+{
+  "name": "The Fossil Record",
+  "icon": "headinajar:fossilised_sample",
+  "category": "headinajar:research",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Brush a suspicious block from a desert well or pyramid, trail ruins or ocean ruins: one time in 15 a $(item)Fossilised Sample$() pops out beside the find. A block placed by hand, or opened before this edition, gives none."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(item)Centrifuge$() spins it in 12 s for 3,000 FE: a DNA Fraction of quality 30 to 50, and the vial back. What it was fits where it was found."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Deserts: a husk, a camel or a rabbit.$(br)Warm ocean ruins: a sniffer, a turtle or a dolphin.$(br)Cold ones: a drowned, a cod or a squid.$(br)Trail ruins: a land creature your team has not sampled yet."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One fossil in 20 is a creature Head Office has no record of: a $(l)giant$() from a desert; from trail ruins an $(l)illusioner$(), or a $(l)zombie horse$() where none walk the world. Read it, and its [REDACTED] cell is filed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fossils are for reading: the Body Printer will not print the extinct.$(br2)$(item)Big Boned$() (the giant's, load 4): +4 health and 30%% more knockback resistance; 10%% slower, and you duck."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Mirror Image$() (the illusioner's, load 4, active): two images of you for 5 s, which hostiles go for; 12 s cooldown; you see double after. Load 4 fits a host or a Gene Port.$(br2)$(o)Its employer has not responded to our letters.$()"
+    }
+  ]
+}

@@ -54,5 +54,9 @@ public class HeadInAJar {
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.staff.work.DetailEvents.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.clarity.MemoQueue.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.staff.work.WorkerLooks.class); // what others see of a worker
+        // 0.8.2: Pictogram Filing (the sherds' data map, the use, the sync) and Hatched on Site
+        com.coolfreeze23.headinajar.heritage.Pictograms.register(modBus);
+        com.coolfreeze23.headinajar.heritage.Hatchery.register();
+        com.coolfreeze23.headinajar.staff.DeskDressing.register(); // 0.8.2: Desk Dressing
     }
 }

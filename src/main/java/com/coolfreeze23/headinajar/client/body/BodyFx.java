@@ -19,6 +19,7 @@ public final class BodyFx {
             case Fx.GENE_PHASE, Fx.GENE_TONGUE, Fx.GENE_POUNCE, Fx.GENE_SPIT, Fx.GENE_FANGS, Fx.GENE_WEEP, Fx.GENE_SPARE_D ->
                     com.coolfreeze23.headinajar.client.genes.ActivesClient.fx(fx);
             case Fx.PRINTED -> com.coolfreeze23.headinajar.client.PrintedFx.fx(fx);
+            case Fx.ROOT -> com.coolfreeze23.headinajar.client.second.TruffleRoot.stroke(fx);
             default -> {
             }
         }

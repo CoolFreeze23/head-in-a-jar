@@ -1,0 +1,227 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.2 board, after rel81's truffle script (in English): Truffle Season's root, with the jar's dip and the soil burst;
+# then an excavated egg hatched on the same site and Jade over No. 0000.
+# rel81 wk item 5: a fenced meadow (built by setup), a site by real use
+# (clock, Clipboard, area, Drop-Off chest, Survey card), a pig made a host by the saw (real use, no jar), the collar,
+# broth, a sniffer's head taken by the saw into a jar (real use) and seated on the pig, the Clipboard assigns it, the
+# card by hand. Filmed: the first find (cold head on a warm body). Then team sync set to 55 (setup: no press raises it
+# in a run this short), the cooldown run by /tick sprint (setup: time only): DOLORES's second line, a find every 4 min.
+# Setup: noon frozen, mobs off, items given, the meadow, creatures summoned NoAI for the saw and collar, low health for
+# the saw (its own rule).
+time set 6000
+fpscap 30
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+kill @e[type=minecraft:slime]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s hotbar.1 with headinajar:time_clock
+item replace entity @s hotbar.2 with headinajar:clipboard
+item replace entity @s hotbar.3 with paper 8
+item replace entity @s hotbar.5 with headinajar:secondment_collar
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+# the meadow: an oak fence ring 11 by 11, tufts and flowers, the chest by the east fence
+fill -5 -60 -5 5 -60 5 minecraft:oak_fence outline
+fill -4 -60 -4 4 -60 4 minecraft:air
+setblock -3 -60 2 minecraft:short_grass
+setblock -1 -60 3 minecraft:short_grass
+setblock 2 -60 -3 minecraft:short_grass
+setblock -4 -60 -1 minecraft:poppy
+setblock 1 -60 4 minecraft:dandelion
+setblock -2 -60 -4 minecraft:short_grass
+setblock 3 -60 1 minecraft:short_grass
+setblock 0 -60 -2 minecraft:cornflower
+setblock 3 -60 -4 minecraft:chest[facing=south]
+setblock 3 -58 7 minecraft:barrier
+wait 10
+# --- the site by real use: the clock in the meadow's west corner (the pig punches in inside the fence) ---
+tp @s -2.5 -60 3.5 0 60
+hotbar 2
+key use
+wait 10
+inspect blocks time_clock -10 -62 -10 10 -58 20
+hotbar 3
+tp @s -1.5 -60 4.5 90 0
+wait 3
+lookpos -2.5 -59.5 4.5
+key use
+wait 10
+tp @s -2.5 -60 -2.5 0 0
+wait 3
+lookpos -3.5 -60.05 -3.5
+key use
+wait 10
+tp @s 2.5 -60 2.5 0 0
+wait 3
+lookpos 3.5 -60.05 3.5
+key use
+wait 10
+tp @s 3.5 -60 -2.5 180 0
+wait 3
+lookpos 3.5 -59.5 -3.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+shot t_marks_en
+# --- the pig: a host by the saw, collar, broth ---
+summon minecraft:pig -2 -60 -2 {NoAI:1b,Health:2f,Rotation:[90f,0f]}
+summon minecraft:sniffer 0 -60 18 {NoAI:1b,Health:3f,Rotation:[180f,0f]}
+wait 10
+tp @s 0.5 -60 -2.5 90 0
+lookat pig 0.5
+hotbar 1
+key use
+wait 30
+hotbar 6
+lookat pig 0.5
+key use
+wait 20
+hotbar 7
+lookat pig 0.5
+key use
+wait 20
+# --- the sniffer's head into a jar (the saw, a jar in the off hand) ---
+item replace entity @s weapon.offhand with headinajar:reinforced_life_support_jar
+tp @s 0.5 -60 15.5 0 0
+lookat sniffer 1.0
+hotbar 1
+key use
+wait 30
+item replace entity @s weapon.offhand with air
+inspect me
+clear @s minecraft:bucket
+wait 2
+press e
+wait 8
+slot item:headinajar:jarred_head
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+# --- seated on the pig ---
+tp @s 0.5 -60 -2.5 90 0
+lookat pig 0.5
+hotbar 8
+key use
+wait 30
+shot t_seated_en
+inspect near pig 10
+# --- the Clipboard assigns the pig; it punches in at the clock; the Survey card printed (Portuguese labels) ---
+hotbar 3
+lookat pig 0.5
+key use
+wait 30
+execute as @e[type=minecraft:pig] run data merge entity @s {NoAI:0b}
+wait 300
+inspect block -3 -60 4
+inspect near pig 10
+hotbar 3
+look 0 -90
+key use
+wait 10
+widgets
+widget "Survey"
+wait 5
+widget "Print"
+wait 10
+shot t_printed_en
+press escape
+wait 5
+clear @s minecraft:bucket
+wait 2
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+inspect me
+# --- the card by hand, then the camera, then the film ---
+inspect near pig 10
+execute at @e[type=minecraft:pig,limit=1] run tp @s ~1.6 ~ ~ 90 0
+wait 3
+hotbar 7
+lookat pig 0.5
+report HAND: the Survey card to the truffle pig
+key use
+wait 5
+tp @s 3.5 -57 7.5 180 28
+wait 2
+lookpos -1 -60 0.5
+kill @e[type=minecraft:slime]
+hud off
+observe 700
+frames truffle1 560
+wait 565
+hud on
+observe 20
+shot t_after1
+inspect near pig 12
+inspect block 3 -60 -4
+# --- an excavated egg (brushed by real input) hatched on the site; Jade over No. 0000 ---
+setblock 0 -61 9 minecraft:suspicious_sand{item:{id:"minecraft:sniffer_egg",count:1},headinajar_site:"minecraft:archaeology/ocean_ruin_warm"}
+setblock 2 -61 9 minecraft:moss_block
+fill -2 -60 11 4 -60 11 minecraft:oak_fence
+fill -2 -60 7 -2 -60 10 minecraft:oak_fence
+fill 4 -60 7 4 -60 10 minecraft:oak_fence
+item replace entity @s hotbar.4 with minecraft:brush
+tp @s 0.5 -60 7.5 0 0
+wait 3
+lookpos 0.5 -60.0 9.5
+hotbar 5
+observe 40
+key use hold 140
+observe 20
+wait 20
+tp @s 0.5 -60 9.5 0 30
+wait 20
+clear @s minecraft:brush
+wait 2
+press e
+wait 8
+slot item:minecraft:sniffer_egg
+wait 2
+slot inv:4
+wait 2
+press escape
+wait 3
+tp @s 2.5 -60 7.5 0 30
+wait 3
+lookpos 2.5 -60.0 9.5
+hotbar 5
+key use
+wait 20
+inspect blocks sniffer_egg -4 -62 6 6 -58 12
+cmdout tick sprint 13200
+wait 400
+inspect near sniffer 16
+execute positioned 2.5 -60 9.5 as @e[type=minecraft:sniffer,limit=1,sort=nearest] run data merge entity @s {NoAI:1b}
+execute positioned 2.5 -60 9.5 as @e[type=minecraft:sniffer,limit=1,sort=nearest] at @s run tp @p ~ ~ ~-2.5 0 15
+wait 10
+lookat sniffer 0.4
+wait 20
+shot j_zero
+lang pt_br
+wait 20
+lookat sniffer 0.4
+wait 10
+shot j_zero_pt
+lang en_us
+wait 10
+item replace entity @s hotbar.4 with headinajar:staff_lanyard
+hotbar 5
+lookat sniffer 0.4
+key use
+wait 20

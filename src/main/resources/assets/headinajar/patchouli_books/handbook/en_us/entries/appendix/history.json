@@ -1,0 +1,88 @@
+{
+  "name": "Noggin & Sons",
+  "icon": "headinajar:personnel_record",
+  "category": "headinajar:appendix",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The records of $(l)Noggin & Sons (Holdings) Ltd., in liquidation$(), the firm here before us, kept by $(l)DORIS$(), the system before DOLORES. They are filed below as they turn up. Head Office accepts no liability for them."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They turn up in $(l)trail ruins$(): one brushing in 20, or one dig in 10 by a sniffer host inside a ruin. Use a $(item)Personnel Record$() to read it: the first reading files it here, for you alone. There are twelve. A printed handbook cannot grow: keep the paper."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Welcome to Noggin & Sons. Please keep your head.",
+      "title": "Fragment 1",
+      "advancement": "headinajar:fragment_1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Head Office has opened. For now it is one head, in one office. Growth is expected.",
+      "title": "Fragment 2",
+      "advancement": "headinajar:fragment_2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Staff are reminded that the jars are not for pickling.",
+      "title": "Fragment 3",
+      "advancement": "headinajar:fragment_3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The founder has stepped back from day-to-day management. He has kept his head. It is on the third shelf, and still takes calls.",
+      "title": "Fragment 4",
+      "advancement": "headinajar:fragment_4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The new chair has been delayed. Staff may keep their heads until further notice.",
+      "title": "Fragment 5",
+      "advancement": "headinajar:fragment_5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The new chair has arrived. This is further notice.",
+      "title": "Fragment 6",
+      "advancement": "headinajar:fragment_6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Board has voted to dissolve the Board. Carried 5 to 4.",
+      "title": "Fragment 7",
+      "advancement": "headinajar:fragment_7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Payroll has been simplified. Staff without bodies will be paid half. Staff without heads will not be told.",
+      "title": "Fragment 8",
+      "advancement": "headinajar:fragment_8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The sniffer is on probation.",
+      "title": "Fragment 9",
+      "advancement": "headinajar:fragment_9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A successor system has been ordered. It is called DOLORES. DORIS has been asked to train it.",
+      "title": "Fragment 10",
+      "advancement": "headinajar:fragment_10"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The receivers have arrived. They have asked to see the books, and the bodies. Only one of these is in order.",
+      "title": "Fragment 11",
+      "advancement": "headinajar:fragment_11"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "DORIS has been replaced. DORIS was not consulted.$(br2)$(o)I am nothing like DORIS.$()",
+      "title": "Fragment 12",
+      "advancement": "headinajar:fragment_12"
+    }
+  ]
+}

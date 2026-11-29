@@ -449,6 +449,9 @@ public final class Survey {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, soil), spot.getX() + 0.5, spot.getY() + 1.05, spot.getZ() + 0.5,
                     6, 0.2, 0.05, 0.2, 0.05);
             level.playSound(null, spot, soil.getSoundType(level, spot, mob).getHitSound(), SoundSource.NEUTRAL, 0.5f, 0.6f);
+            // 0.8.2: the root reads on film: the jar on the collar dips with each stroke and the soil bursts up
+            com.coolfreeze23.headinajar.fx.Fx.send(level, com.coolfreeze23.headinajar.fx.Fx.of(com.coolfreeze23.headinajar.fx.Fx.ROOT,
+                    Vec3.atBottomCenterOf(spot.above()), null, mob.getId(), -1, (float) (age / 10)));
             return;
         }
         if (!p.rootPaid) {

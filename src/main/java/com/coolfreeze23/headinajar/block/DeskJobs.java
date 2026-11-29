@@ -161,14 +161,18 @@ public final class DeskJobs {
         level.addFreshEntity(tear);
     }
 
-    /** Rate jobs: Engaged a fifth faster, Disengaged (and the Grievance label) at half speed. */
+    /**
+     * Rate jobs: Engaged a fifth faster, Disengaged (and the Grievance label) at half speed; 0.8.2, watched by an open
+     * eyeblossom a fifth faster again (not Desk Dressing: never capped).
+     */
     public static float rate(JarredHeadBlockEntity head) {
         Band b = Band.of(head.staff());
-        return switch (b) {
+        float band = switch (b) {
             case ENGAGED -> 1.2f;
             case DISENGAGED, GRIEVANCE -> 0.5f;
             default -> 1f;
         };
+        return band * com.coolfreeze23.headinajar.staff.DeskDressing.speed(head);
     }
 
     private static void line(JarredHeadBlockEntity head, ServerPlayer to, String key, Object... args) {
@@ -309,17 +313,19 @@ public final class DeskJobs {
         level.blockEvent(pos, head.getBlockState().getBlock(), JarredHeadBlockEntity.EV_BELL, 0);
         level.blockEvent(pos, head.getBlockState().getBlock(), JarredHeadBlockEntity.EV_NOD, 1);
         level.playSound(null, pos, HeadSounds.NOD.get(), SoundSource.BLOCKS, 0.4f, 1f);
-        // a big head in a big jar: its first line, ever, is always the same (before any job answers the bell)
-        if (!head.snug && HeadSpeak.snug(type, head.record(), head.jar())) {
+        long day = Staff.day(level);
+        boolean fed = head.fed() && on();
+        String job = StaffTable.desk(type);
+        // a big head in a big jar: its first line, ever, is always the same (before any job answers the bell); 0.8.2: a
+        // Talent Scout with someone to report reports first, and says it is a snug fit at a later ring
+        boolean report = fed && "sniffer".equals(job) && com.coolfreeze23.headinajar.sniffer.TalentScout.hasReport(level, head);
+        if (!head.snug && !report && HeadSpeak.snug(type, head.record(), head.jar())) {
             head.snug = true;
             head.setChanged();
             HeadSpeak.say(head, player, HeadSpeak.noise(type), Component.translatable(HeadSpeak.SNUG));
             SAID.add(pos.toShortString() + "|snug");
             return true;
         }
-        long day = Staff.day(level);
-        boolean fed = head.fed() && on();
-        String job = StaffTable.desk(type);
         // the jobs that answer a ring
         if (fed && "warden".equals(job)) {
             level.playSound(null, pos, HeadSounds.WARDEN_SHUSH.get(), SoundSource.BLOCKS, 1f, 1f);
@@ -633,6 +639,8 @@ public final class DeskJobs {
         }
         // a villager head on staff near a fed iron golem head feels safer
         if (type == EntityType.VILLAGER && DeskIndex.any(level, "iron_golem", pos.getCenter(), GOLEM)) StaffBlocks.adjust(f, GOLEM_CHEER);
+        // 0.8.2: Desk Dressing (photos, plants, the brush, and by id fireflies, eyeblossoms, cinnabar and sulfur), capped at +5
+        com.coolfreeze23.headinajar.staff.DeskDressing.dawn(level, pos, head, f);
         // a sheep's fleece grows back overnight
         if (head.record().getBoolean("Sheared")) {
             head.record().remove("Sheared");

@@ -634,10 +634,11 @@ materiais que ela consumiu e o molde. Com o espaço vazio, a impressora imprime 
 antes.
 
 Recusas: "Molde é Fração de DNA. Centrifugue uma Amostra de Sangue antes.", "Fração fraca demais para imprimir
-(qualidade 32). Mínimo: 40.", "Esse modelo não passa pela porta." (aranha, panda, tartaruga), "Esse modelo é alto
-demais para a cabine.", "Chefões não são impressos. O Jurídico foi muito claro.", "Nossa licença não cobre esse
-modelo." (warden, guardião ancião), "Imprimimos carne. Golens e espíritos são assunto das Instalações.", "Slime é só
-cabeça. Não há corpo para imprimir.", "Esse modelo não consta da nossa lista de homologados." (criaturas de outros
+(qualidade 32). Mínimo: 40.", "Esse modelo não passa pela porta." (aranha, panda, tartaruga), "Não imprimimos
+antiguidades. Choque um." (um farejador), "Fóssil é para ler. Não imprimimos extintos." (uma fração fóssil), "Esse
+modelo é alto demais para a cabine.", "Chefões não são impressos. O Jurídico foi muito claro.", "Nossa licença não cobre
+esse modelo." (warden, guardião ancião), "Imprimimos carne. Golens e espíritos são assunto das Instalações.", "Slime é
+só cabeça. Não há corpo para imprimir.", "Esse modelo não consta da nossa lista de homologados." (criaturas de outros
 mods) e, com `genetics.specimenPrinting` desligado, "A impressão de espécimes não tem licença neste servidor."
 
 ---
@@ -1033,6 +1034,7 @@ a dureza da obsidiana (config `telekinesisMaxHardness`). O que não dá, e o que
 |---|---|
 | nada, ar ou um líquido | "Nada ao alcance para erguer. Olhe direto para o alvo." |
 | um baú, uma fornalha, qualquer máquina | "Máquinas e baús não saem do lugar. Erga um bloco simples." |
+| areia ou cascalho suspeito | "Isso é prova. Aqui jaz: pincele aqui mesmo." |
 | rocha-matriz, qualquer coisa mais dura que obsidiana | "Duro demais para mexer. Escolha algo mais macio." |
 | uma porta, uma flor alta, uma cama | "Desajeitado demais para erguer inteiro. Tente um bloco só." |
 | um bloco que você não pode quebrar ali | "Você não pode mover isso aqui. Não é seu." |
@@ -1399,7 +1401,8 @@ Habilidades com mira sem nada à vista: "Nada para mirar aí. Olhe para um alvo.
 lembra onde cavou como um farejador selvagem (os últimos 20 lugares, salvos com ele), e é o único corpo com um traço do
 próprio focinho: a partir de 25% de sincronia, a fumacinha do Faro Fino na areia e no cascalho suspeitos é sua. A
 primeira montaria traz um memorando: "Farejador é espécie ameaçada. Este agora é veículo da empresa. Dirija com
-carinho: é patrimônio tombado."
+carinho: é patrimônio tombado." Dentro de uma ruína da trilha, uma escavação em 10 também desenterra uma **Ficha
+Funcional (Fragmento)** (veja [O Manual do Funcionário](#o-manual-do-funcionário)).
 
 <details><summary>Todos os hospedeiros vanilla</summary>
 
@@ -1692,6 +1695,15 @@ perdemos funcionários. Às vezes os extraviamos."
   Nada muda no funcionamento de Torreta, Matriz, Suporte ou Soquete.
 - **O Jade** mostra a qualquer um "Nº 0012 · Pecuária · equipe de Steve" (ou "Empregador: em arquivo") numa criatura,
   numa cabeça colocada ou numa estação; o nome, "Mimosa (Vaca)", só ao empregador e aos jogadores em quem ele confia.
+- **Chocado na firma:** um ovo de farejador que choca dentro de um dos locais do seu Relógio de Ponto (veja
+  [A força de trabalho](#a-força-de-trabalho)) já choca no cadastro: o filhote ganha número e ficha na hora, "Chocou em
+  pleno expediente, dia 12.", com quem pôs o ovo como empregador, e fica como **Jovem Aprendiz** ("Nº 0042 · Trabalho
+  de Campo · Jovem Aprendiz" no Jade) até crescer, 40 minutos depois. O Crachá continua recusando o filhote como
+  criança. Contratado em até um dia depois de crescer, ele começa como Associado: "Fim do Jovem Aprendiz, dia 15.
+  Efetivado como Associado." Um ovo pincelado de uma ruína oceânica morna diz "Escavado. Procedência: do tempo em que
+  nem o RH existia." O primeiro desses a chocar num local, num mundo, é o **Funcionário Nº 0000**: "Admissão: antes dos
+  registros. Empregador anterior: desconhecido." O RH não emitiu o número e nunca mais o emite; quando ele morre, o
+  empregador recebe "Só houve um. O número foi junto." Conquista **Antes dos Registros**.
 - **A ficha:** **Agache** e **Use** uma cabeça colocada com a mão principal vazia (seja lá o que estiver na outra mão):
   número, nome, espécie, departamento, empregador, dia de entrada, moral, salário, pote, genes e histórico. O
   empregador, ou alguém em quem ele confia, pode renomeá-la ali (16 caracteres; o nome fica na ficha e nunca é uma
@@ -1748,7 +1760,8 @@ e o Jade dá o cargo.*
   de duas a quatro frases e nunca repete a mesma duas vezes seguidas; um segundo toque em menos de um segundo é
   ignorado. Qualquer um pode tocar a cabeça de qualquer um. Uma cabeça que precisou de um Pote Reforçado ou Executivo
   diz o seu som e "Coube. O RH chama de aconchegante." na primeiríssima vez que é tocada (uma vez só, onde quer que seja
-  colocada depois).
+  colocada depois); uma cabeça de farejador com um relatório de Caça-Talentos para dar dá o relatório primeiro e diz
+  isso numa campainha seguinte.
 - **Almoço:** o pedestal tem uma tigela no canto da frente. **Use** um Balde de Caldo Nutritivo no pedestal: a tigela
   enche (1.000 mB) e o balde vazio volta. Uma cabeça come 1 mB a cada 72 ticks, então um balde dá três dias de almoço no
   jogo; uma colher bate na tigela mais ou menos uma vez por minuto enquanto ela come. O primeiro almoço contrata um
@@ -1800,6 +1813,31 @@ e o Jade dá o cargo.*
   para lavagante, fungo distorcido a até 8 para hoglin). A qualquer hora: um bolo usado nela +40, uma vez por dia ("Não
   está com fome de bolo."; numa cabeça de estação, "O Conselho não come bolo. Toma caldo."); uma amostra de sangue
   -10. Cabeças em estações ficam Satisfeitas.
+- A **Decoração de Mesa** também mexe nela, ao amanhecer, numa cabeça colocada da equipe (e, no caso das plantas, na
+  equipe de um Relógio de Ponto). Todos os bônus juntos dão no máximo +5 por amanhecer ("Decoração tem teto de +5. O
+  resto é só mobília."); as penalidades sempre contam inteiras.
+  - **Foto de família:** um vaso decorado a até 4 blocos com um fragmento de cerâmica da espécie da cabeça (Farejador
+    para farejador, Lobo para lobo, Arco ou Caveira para esqueleto, errante ou pantanoso, Creeper para creeper, Vórtice
+    para vórtice, Pesca para peixe, Amigo para aldeão, Coração para qualquer um): +3, uma foto por cabeça, e a cabeça
+    se vira para olhar a foto de vez em quando. Um fragmento Coração Partido no vaso: -3, "Alguém deixa a foto do ex em
+    cima da mesa." Uma foto quebrada com ferramenta ou projétil (à mão, ou com Toque Suave, ela sai inteira) custa 10 na
+    hora à cabeça dona dela: "Alguém quebrou a foto de Mimosa. Mimosa viu. Mimosa não esquece." Conquista
+    **Porta-Retrato de Família**.
+  - **Plantas de escritório:** uma planta num vaso a até 4 blocos de uma cabeça ou de um Relógio de Ponto +2, uma
+    flor-tocha num vaso +4 no lugar ("Um espécime ancestral.", conquista **Dedo Verde**), um arbusto morto num vaso -2
+    ("A Zeladoria foi comunicada."). Uma planta boa conta.
+  - **O pincel:** use um pincel numa cabeça colocada da equipe uma vez por dia: poeira, um brilho no vidro, um ponto de
+    desgaste do pincel, "Espanado. Ele agradece a atenção." e +2 no amanhecer seguinte. De novo no mesmo dia: "Já foi
+    espanado hoje. Mais que isso é puxa-saquismo." Um troféu: "Espanado. Troféu não agradece nada."
+  - **A flor na lapela:** uma flor pequena no seu próprio Líder de Equipe vivo, uma vez por dia: ele a usa no crachá
+    até o amanhecer, +5 ("Mimosa está com Papoula na lapela. Disseram que ficou bonito."). Abaixo de Líder de Equipe:
+    "Flor na lapela é coisa de Líder de Equipe. Mimosa que sonhe alto."
+  - **Com o Vanilla Backport:** um arbusto-vaga-lume a até 8 de um Relógio de Ponto anima o turno da Noite dele, +2 ("O
+    turno da noite gosta dos vaga-lumes. É a única coisa de que ele gosta."); uma olhoquídea aberta num vaso a até 2 de
+    uma cabeça ou 8 de um relógio faz a equipe que ela vigia trabalhar 1,2 vez mais rápido e custa 3 a ela ("Ela me
+    encarou a noite inteira."); cinábrio polido, tijolos de cinábrio ou cinábrio talhado a até 4 de uma cabeça
+    promovida ou de um Líder de Equipe +2 ("À altura do cargo."); enxofre ou enxofre potente a até 4 -2 ("Cheira a
+    ovo."), mas +2 para um cubo de enxofre ("Cheira a lar, doce lar.").
 - **Despedidas:** um funcionário arrancado do pedestal, ou tirado de um Pedestal de Torreta, se despede onde estava:
   "Esvaziando minha mesa." (um zumbi: "Cérebrooos." (O RH traduz: "Pode deixar, eu saio sozinho.")).
 - O valor de servidor `heads.deskJobs` desliga os serviços de mesa (cargos, campainhas e almoço continuam).
@@ -2005,7 +2043,7 @@ Os detalhes, e o que cada estrutura diz quando não quer:
   em você e não é da sua equipe), "Sem espaço acima para carregar Vaca. Procure céu aberto." Ele solta sozinho com
   "Carga solta: o teto é baixo demais para carregá-la.", "Carga solta: sem energia para segurar." ou "Carga solta: os
   punhos expelem calor com o resto." Blocos seguem as regras da Telecinese, e um bloco arremessado pode ferir o que
-  atingir.
+  atingir. Areia e cascalho suspeitos ficam onde estão: "Isso é prova. Aqui jaz: pincele aqui mesmo."
 - **Colosso:** "O Cerco começa parado. Pare primeiro.", "Sem apoio para o Cerco. Pouse primeiro.", "O Planejamento
   recusa obra na água. Ache chão seco.", "O chão não segura as pás. Ache chão firme.", "Sem espaço atrás para os apoios.
   Procure terreno aberto atrás." (ele precisa de 2,4 blocos livres de cada lado e 3,5 atrás), "Carga insuficiente para o
@@ -2083,6 +2121,13 @@ Escavadeira e a Hemosseringa golpeiam; o Escudo de Choque e a Mão Manipuladora 
 erguida joga o braço para trás. O golpe do punho e a picada da seringa acertam quando o braço chega lá, um instante
 depois do aperto, e o Canhão de Arco dispara no recuo; o custo é pago no aperto. A Mão Manipuladora segura o item
 selecionado na garra.
+
+**Proteção ao Patrimônio.** Nenhuma ferramenta de mecha destrói um achado. A Pá Escavadeira e a cabeça 3x3 do Braço
+Broca contornam areia e cascalho suspeitos e avisam uma vez por apertada: "Pulei 2 blocos suspeitos. Isso é serviço de
+pincel, não de pá." O Braço Broca mirado direto num deles não começa ("Isso é um achado. Aqui jaz: pincele aqui
+mesmo."), e o Raio Trator e o Baluarte não erguem nenhum ("Isso é prova. Aqui jaz: pincele aqui mesmo."). O chão em que
+um achado se apoia também fica de pé, então cavar por baixo nunca o derruba ("Isso está segurando um achado. Primeiro o
+pincel, depois a pá."). O caminho é o pincel; o Braço Manipulador de um pote pode usar um à mão.
 
 ### Energia, calor e massa
 
@@ -2315,15 +2360,15 @@ ao alcance. Mire em algo." e "Esse braço ainda está recarregando. Um instante.
 
 | Módulo | Massa | Receita | O que faz | Tecla | Regulagem |
 |---|---|---|---|---|---|
-| **Braço Broca** | 70 kg | 3 Diamante, 1 Bloco de Ferro, 1 Servo | Minera o bloco a até 6 como uma picareta de ferro, 50 FE e 1 de calor por bloco, para o Compartimento de Carga se houver. "Este terreno é protegido. Cave em outro lugar." | segurar | Torque: velocidade; a partir de 50%, uma cabeça 3x3 na metade da velocidade |
+| **Braço Broca** | 70 kg | 3 Diamante, 1 Bloco de Ferro, 1 Servo | Minera o bloco a até 6 como uma picareta de ferro, 50 FE e 1 de calor por bloco, para o Compartimento de Carga se houver. "Este terreno é protegido. Cave em outro lugar." Nunca um bloco suspeito: "Isso é um achado. Aqui jaz: pincele aqui mesmo." | segurar | Torque: velocidade; a partir de 50%, uma cabeça 3x3 na metade da velocidade |
 | **Braço Motosserra** | 60 kg | 3 Lingote de Ferro, 2 Tesoura, 1 Servo | Numa criatura a até 4: 8 de dano, 40 FE. Segurado num tronco por menos de um segundo: derruba a árvore inteira (até 128 troncos), 40 FE e 0,5 de calor por tronco. "A motosserra quer uma criatura ou um tronco. Mire num." | apertar, segurar | nenhuma |
 | **Punho Hidráulico** | 90 kg | 5 Pistão, 1 Servo | Numa criatura a até 4,5: 10 a 22 de dano e repulsão. 300 a 1.500 FE, até 4 de calor. Uma vez a cada 0,6 segundo. | apertar | Força: dano, repulsão e custo |
 | **Gancho** | 30 kg | 2 Gancho de Armadilha, 1 Servo | Uma criatura a até 32 é puxada até você; senão, você é puxado até o bloco para onde mira. 800 FE por lançamento, acertando ou não, uma vez por segundo. Um jogador só é puxado se confiar em você (colegas de equipe contam); senão, o gancho fica parado e não custa nada: "... não autorizou o manuseio. Peça que confie em você." | apertar | nenhuma |
-| **Raio Trator** | 50 kg | 1 Módulo de Telecinese, 1 Servo | Agarre uma criatura ou um bloco solto a até 24, segure para carregar, solte para largar. 80 FE por tick. "O feixe não pega isso. Não é seu para mover." Um jogador só é pego se confiar em você (colegas de equipe contam): "... não autorizou o manuseio. Peça que confie em você." | apertar, segurar | nenhuma |
+| **Raio Trator** | 50 kg | 1 Módulo de Telecinese, 1 Servo | Agarre uma criatura ou um bloco solto a até 24, segure para carregar, solte para largar. 80 FE por tick. "O feixe não pega isso. Não é seu para mover." Um bloco suspeito: "Isso é prova. Aqui jaz: pincele aqui mesmo." Um jogador só é pego se confiar em você (colegas de equipe contam): "... não autorizou o manuseio. Peça que confie em você." | apertar, segurar | nenhuma |
 | **Rebitadeira** | 45 kg | 2 Lingote de Ferro, 1 Besta, 1 Servo | Cinco rebites por segundo, uma Pepita de Ferro (Compartimento de Carga ou inventário), 30 FE e 0,5 de calor cada. "Sem rebites. Leve pepitas de ferro." | segurar | nenhuma |
 | **Escudo de Choque** | 80 kg | 5 Placa de Mecha, 1 Escudo | Golpes pela frente causam um quinto do dano. | segurar | nenhuma |
 | **Mão Manipuladora** | 30 kg | 3 Lingote de Ferro, 1 Servo | Usa o item selecionado na sua barra de atalhos como uma mão, num bloco a até 6 ou no ar; uma criatura a até 6 é atingida com ele. 50 FE. | apertar | nenhuma |
-| **Pá Escavadeira** | 80 kg | 4 Pá de Ferro, 1 Servo | Cava 3x3 de terra, areia e cascalho de uma vez, 20 FE por bloco, para o Compartimento de Carga se houver. | segurar | nenhuma |
+| **Pá Escavadeira** | 80 kg | 4 Pá de Ferro, 1 Servo | Cava 3x3 de terra, areia e cascalho de uma vez, 20 FE por bloco, para o Compartimento de Carga se houver. Areia e cascalho suspeitos ficam de pé: "Pulei 2 blocos suspeitos. Isso é serviço de pincel, não de pá." | segurar | nenhuma |
 | **Lança-Chamas** | 50 kg | 2 Pó de Blaze, 1 Bola de Fogo, 1 Servo | Um cone de fogo de 7 blocos. Incendeia criaturas por 4 segundos, 1 de dano de fogo por acerto. 60 FE e 8 de calor por tick. | segurar | Abertura: cone estreito a largo |
 | **Canhão de Arco** | 85 kg | 2 Para-raios, 1 Nó de Tesla, 1 Servo | Um raio na primeira criatura a até 16 que salta para até três hostis próximos. 6.000 FE, 25 de calor. "Esse braço precisa de 6 kFE. Recarregue no Pórtico de Montagem." | apertar | Carga: 8 a 16 de dano, 0,5 a 2 segundos entre disparos |
 | **Hemosseringa** | 25 kg | 1 Seringa de Precisão, 1 Servo | Numa criatura a até 4: 4 de dano, a estrutura recupera um décimo disso, e uma Amostra de Sangue (qualidade até 80, menos de uma criatura ferida, envenenada ou em chamas) vai para o Compartimento de Carga ou o seu inventário. 20 FE. "Jogador não doa sangue aqui. Mire numa criatura." Como as seringas de mão, ela não atravessa o couro grosso de um chefão, do Guardião-ancião ou do Warden: "O couro é grosso demais: use uma Agulha Leviatã". Uma criatura sem sangue também não é picada; a linha cita a ferramenta certa, "Ferramenta errada para esta criatura. Use a Torneira de Óleo." para um golem de ferro. | apertar | nenhuma |
@@ -2425,7 +2470,7 @@ nenhuma amostra custa a vida de um espécime. A coleta leva um instante na sua m
 
 A descrição de uma amostra mostra a qualidade, o tipo sanguíneo da criatura, os genes que ela carrega e quantas
 leituras automáticas de amostras desse nível são necessárias para ler cada gene até um Rascunho. Uma criatura sem genes
-(um gigante, ou uma criatura de um mod que não tem nenhum) diz "Não carrega genes legíveis".
+(um cavalo-zumbi, ou uma criatura de um mod que não tem nenhum) diz "Não carrega genes legíveis".
 
 **Tipos sanguíneos.** Sangue quente, sangue frio e icor são todos carne e se misturam. Sangue do Ender, de enxofre, de
 cova e arcano só combinam consigo mesmos. Medula, óleo e ecto são sem sangue. Jogadores têm sangue quente. Um soro pode
@@ -2471,6 +2516,19 @@ O rotor acelera e os quatro suportes se abrem para fora conforme ganha velocidad
 ela roda desequilibrada, bambeando, com "PLEASE BALANCE ROTOR" na lateral; com quatro, roda lisa. A gaveta desliza para
 fora enquanto a tela está aberta, e uma bandeira sobe quando há algo para retirar.
 
+**Fósseis.** Pincelar areia ou cascalho suspeitos num poço do deserto, numa pirâmide do deserto, em ruínas da trilha ou
+numa ruína oceânica desenterra uma **Amostra Fossilizada** uma vez em 15, ao lado do achado ("Amostra (Desconhecida).
+Idade estimada: anterior à empresa."). Um bloco posto à mão, ou cujo achado foi sorteado antes da 0.8.2, não dá
+nenhuma. A Centrífuga gira uma em 12 segundos por 3.000 FE numa Fração de DNA de qualidade 30 a 50, marcada com o
+lugar, e devolve a garrafa de vidro. O que era combina com onde foi achada: um cascoso, um camelo ou um coelho do
+deserto; um farejador, uma tartaruga ou um golfinho de uma ruína oceânica morna; um afogado, um bacalhau ou uma lula de
+uma fria; e das ruínas da trilha uma criatura de terra de que a sua equipe ainda não colheu amostra. Uma em 20 é
+criatura de que a Sede não tem registro: o gigante, do deserto; o ilusionista, das ruínas da trilha; ou (num mundo sem
+o conteúdo Mounts of Mayhem do Vanilla Backport) o cavalo-zumbi. A máquina gira para quem a abriu por último, ou para
+quem pincelou o fóssil quando um funil a abastece; cada membro daquela equipe que estiver online ganha **Datado a
+Carbono**. Fóssil é para ler: a Impressora de Corpos não imprime um, e uma seringa numa Amostra Fossilizada diz "Já doou
+sangue. No Cretáceo."
+
 ### Sequenciador de DNA
 
 ![Um Sequenciador de DNA registrando bases: teclas apertadas uma a uma e a bandeira de chamada mudando de cor](docs/images/dna_sequencer.gif)
@@ -2509,9 +2567,10 @@ porcentagem atual.
 | 60% ou mais | **Funcional** | 75% | x1,2 |
 | 100% | **Completo** | 100% | x1 |
 
-A biblioteca pertence à sua equipe do placar, ou só a você, se não tiver equipe. Colegas de equipe compartilham todas
-as porcentagens. Uma leitura é registrada em nome de quem apertou um botão da máquina por último. Ler qualquer gene
-lendário até 100% rende **Genes Lendários**.
+A biblioteca pertence à sua equipe do placar, ou só a você, se não tiver equipe. Colegas de equipe compartilham todas as
+porcentagens. Uma leitura é registrada em nome de quem apertou um botão da máquina por último. No Cadastro de Pessoal,
+uma leitura em que você mesmo chama as bases é cadastrada no seu nome; uma leitura automática, pela máquina. Ler
+qualquer gene lendário até 100% rende **Genes Lendários**.
 
 Recusas: "Nada para ler. Coloque uma Fração de DNA no espaço." e "Essa criatura não existe neste mundo. Tire a fração."
 (uma fração de um mod que não está instalado; nada é gasto).
@@ -2524,12 +2583,14 @@ Recusas: "Nada para ler. Coloque uma Fração de DNA no espaço." e "Essa criatu
 dela.*
 
 A tela do Sequenciador tem duas abas: **Sequenciador** e **Cadastro de Pessoal**. O Cadastro traz todas as criaturas
-vanilla, 82 ao todo, em fileiras por departamento, cada uma representada pelo seu ovo gerador (uma pasta de pessoal
-para as duas que não têm). Uma célula recebe carimbo quando alguém da sua equipe **tira amostra** da espécie, **põe a
-cabeça dela num pote** ou a **monta** como hospedeiro. Aponte para uma célula para ver o tipo sanguíneo, a ferramenta
-que ela pede, os genes e a leitura da sua equipe em cada um, o cargo dela como cabeça e o pote de que a cabeça precisa;
-uma célula em branco dá uma pista de onde encontrá-la. Três criaturas aparecem como **[SIGILOSO]** até serem
-cadastradas: "A Sede não tem registro desta criatura." Criaturas de outros mods ganham uma fileira própria por mod.
+vanilla, 82 ao todo, em fileiras por departamento, cada uma representada pelo seu ovo gerador (uma pasta de pessoal para
+as duas que não têm). Uma célula recebe carimbo quando alguém da sua equipe **tira amostra** da espécie, **põe a cabeça
+dela num pote** ou a **monta** como hospedeiro. Aponte para uma célula para ver o tipo sanguíneo, a ferramenta que ela
+pede, os genes e a leitura da sua equipe em cada um, o cargo dela como cabeça e o pote de que a cabeça precisa; uma
+célula em branco dá uma pista de onde encontrá-la. Três criaturas aparecem como **[SIGILOSO]** até serem cadastradas: "A
+Sede não tem registro desta criatura." São o gigante, o ilusionista e o cavalo-zumbi, e um fóssil da Centrífuga pode ser
+qualquer um deles; cadastradas, as células do gigante e do ilusionista mostram uma pasta de pessoal, já que nenhum dos
+dois tem ovo gerador ("Gigante: cadastrado por você"). Criaturas de outros mods ganham uma fileira própria por mod.
 Quando um colega cadastra uma espécie enquanto você está com a aba aberta, o topo da grade avisa: "Baiacu: cadastrado
 por Alex".
 
@@ -2640,7 +2701,7 @@ de algo ao alcance para mirar."
 
 *O selo de departamento de uma fileira apertado departamento a departamento: a faixa do título nomeia cada um.*
 
-Oitenta e nove genes precisam de organização, então cada fileira do Emendador começa com um **selo de departamento**:
+Noventa e um genes precisam de organização, então cada fileira do Emendador começa com um **selo de departamento**:
 aperte para ir ao próximo departamento que tenha um gene utilizável (o outro botão do mouse volta), depois **<** e **>**
 para os genes daquele departamento. A faixa do título nomeia o departamento enquanto você aponta para o selo
 ("Jurídico: Presas, contratos, machados."). Aponte para o nome de um gene para ver a ficha dele: nome completo,
@@ -2666,8 +2727,8 @@ Toda criatura vanilla natural agora carrega pelo menos um gene: quarenta novos, 
 constatou-se que a vaca carrega genes, sim. O RH pede desculpas à vaca." (a conquista oculta **Desculpas à Vaca**).
 Amostras e frações antigas são sequenciadas nos genes novos: uma amostra de vaca guardada num baú desde uma versão
 anterior é lida como Pança Ruminante. A amostra de um Bobo diz "Não carrega genes legíveis. O RH conferiu duas vezes.";
-todos os outros aldeões continuam carregando Sangue de Herói. O gigante, o ilusionista e o cavalo zumbi continuam sem
-nenhum.
+todos os outros aldeões continuam carregando Sangue de Herói. O cavalo-zumbi continua sem nenhum; o gigante e o
+ilusionista cederam um gene cada na 0.8.2, por fóssil (abaixo), o que dá noventa e um.
 
 Os genes novos seguem as regras antigas: estabilidade 5 por peso, peso de 1 a 3 cabe num corpo, peso 4 (Atravessar,
 Fileira de Presas, Trator, Glândulas Chorosas, Disparo Levitante) só num hospedeiro ou numa Porta Genética, e os
@@ -2729,6 +2790,21 @@ velocidade de nado cada uma, e se acumulam com Graça do Golfinho.
 | **Leva e Traz** | sereno (Armadilha de Ecto) | passivo | Itens no chão iguais ao da sua mão secundária vêm até você, de até 12 blocos, ou vão a um bloco musical tocado nos últimos 30 s. | com jukebox tocando, você dança em vez de bater. | 2 | C H M |
 
 C = corpo, H = hospedeiro, M = mecha.
+
+</details>
+
+<details><summary>Os 2 genes de fósseis (0.8.2)</summary>
+
+Os dois só vêm de uma fração fóssil (veja [Centrífuga](#centrífuga)), pesam 4 e por isso só cabem num hospedeiro ou
+numa Porta Genética.
+
+| Gene | Carregado por | Tipo | O que faz | Custo | Peso | Aceita |
+|---|---|---|---|---|---|---|
+| **Ossatura Larga** | gigante | passivo | +4 de vida e 30% a mais de resistência a empurrão. É do gigante, cadastrado por fóssil. | 10% mais lento. Porta é um problema: você se abaixa. | 4 | H M |
+| **Imagem e Semelhança** | ilusionista | ativo | Ativo: duas imagens suas ficam ao seu lado por 5 s, e os hostis vão nelas. Imagem tocada some. Recarga de 12 s. | quando somem, você vê em dobro por um segundo. | 4 | H M |
+
+As imagens têm o tamanho e a pose do seu corpo; os hostis a até 24 que estavam atrás de você vão nelas. Ler a fração de
+um gigante traz um memorando: "Ossatura Larga. Achado num poço do deserto. O RH não sabe como coube."
 
 </details>
 
@@ -2968,8 +3044,8 @@ mostrado na urna). Sem caldo, sem energia.
   Rejeitada: 1 a favor, 4 contra." Dá para ouvir o Conselho murmurando.
 - **Antiguidade.** Uma cabeça de farejador no Conselho decide um empate: "Aprovada pelo voto de minerva do membro mais
   antigo." ou "Rejeitada. O membro mais antigo se absteve do progresso." (com dois farejadores, o menor número de
-  funcionário). Enquanto ela está sentada, duas moções dela entram na pauta: "tombar o musgo como patrimônio histórico"
-  e "restaurar os jardins de antigamente".
+  funcionário; o Funcionário Nº 0000 é sempre o mais antigo). Enquanto ela está sentada, duas moções dela entram na
+  pauta: "tombar o musgo como patrimônio histórico" e "restaurar os jardins de antigamente".
 - A **Cabeça de Dragão** é a vanilla. Não gera nada sem um Núcleo da Sala de Reuniões, e só uma se senta à cabeceira da
   mesa: uma segunda não gera nada.
 - A Matriz comporta 500.000 FE e empurra energia para todas as máquinas encostadas na metade de baixo. A tela mostra o
@@ -3121,7 +3197,8 @@ dono, ou alguém de confiança dele) abre quatro abas:
 
 A cada turno, os funcionários fazem fila na frente do relógio e sobem para bater o ponto um de cada vez (o relógio toca o
 sino para quem chega mais de 30 segundos atrasado), pegam um cartão e vão. Fora do turno, ficam em volta do relógio, a
-até 2 blocos dele, de frente para ele. O mostrador marca a hora do dia. Mortos-vivos a até 2 blocos do próprio relógio
+até 2 blocos dele, de frente para ele; funcionários mais largos que um bloco, como o farejador, ficam afastados o
+bastante para deixar o relógio à vista. O mostrador marca a hora do dia. Mortos-vivos a até 2 blocos do próprio relógio
 não queimam: o relógio tem um toldo. A lâmpada fica verde com funcionários e nada de errado, âmbar quando alguém está
 travado, âmbar piscando enquanto trabalham e vermelha numa recusa. Um relógio quebrado deixa cair a gaveta e o quadro;
 seus funcionários ficam fora do local até outro relógio a até 16 blocos recebê-los.
@@ -3137,6 +3214,8 @@ relógio para vinculá-la ("Prancheta vinculada a este local."). Depois, dentro 
   máximo 16 por 16).
 - **Usar** de novo numa parada marcada a desmarca. Um recipiente que você não pode abrir (terrenos protegidos,
   trancas) é recusado.
+- **Usar** um fragmento de cerâmica numa Entrega marcada a etiqueta com um pictograma (veja Arquivo por Pictograma
+  abaixo).
 - **Usar** no ar: a tela de pedido. Escolha a tarefa, defina um filtro para cada Entrega, marque uma como "Todo o resto",
   dê nome ao pedido e **Imprimir**: um Papel do seu inventário vira um **Cartão de Tarefa**.
 
@@ -3148,19 +3227,41 @@ linhas de giz; ninguém mais as vê.
 | Tarefa | O que faz |
 |---|---|
 | **Transporte** | uma viagem por vez de uma Coleta até uma Entrega que aceite a carga, até o limite do funcionário; espera numa Entrega cheia ("Entrega cheia. Esperando.") e quando há um gato no baú |
-| **Triagem** | esvazia uma Coleta nas Entregas por filtro, o resto em "Todo o resto"; funcionários Desmotivados arquivam errado 1 item em 20 (um Bibliotecário, nunca) |
+| **Triagem** | esvazia uma Coleta nas Entregas por filtro, o resto em "Todo o resto"; um pictograma numa Entrega é um dos filtros dela; funcionários Desmotivados arquivam errado 1 item em 20 (um Bibliotecário, nunca), numa outra figura se o cartão tiver uma |
 | **Lavoura** | colhe as plantações maduras do seu campo e replanta, semeando a terra arada vazia com sementes da Coleta; num cercado, tosquia ovelhas e ordenha vacas com tesouras e baldes da Coleta; nunca pisoteia |
 | **Segurança** | patrulha sua área ou o local inteiro e expulsa hostis com o próprio ataque; funcionários de longo alcance pegam flechas da Coleta; nunca sai do local ("Fora do local. Não é problema nosso."). Um farejador (ou uma cabeça de farejador destacada) fareja em vez disso: a cada 10 segundos o hostil mais próximo a até 12 blocos, através de paredes, brilha por 5 segundos e ele aponta o focinho para ele; nunca briga, e os seguranças vão primeiro no que ele apontou |
-| **Garimpo** | um farejador cava a área dele (grama, terra, musgo ou lama, até 16 por 16) como um farejador selvagem, uma vez a cada 8 minutos, nunca num dos últimos 20 lugares, e leva cada achado à Entrega; cada achado e cada 10 minutos no cartão contam como tarefa. Só um focinho lê: "Ninguém aqui lê um cartão de Garimpo. Precisa de focinho." Uma cabeça de farejador destacada num porco também lê (**Temporada de Trufas**), achando a cada 4 minutos a partir de 50% de sincronia de equipe |
+| **Garimpo** | um farejador cava a área dele (grama, terra, musgo ou lama, até 16 por 16) como um farejador selvagem, uma vez a cada 8 minutos, nunca num dos últimos 20 lugares, e leva cada achado à Entrega; cada achado e cada 10 minutos no cartão contam como tarefa. Só um focinho lê: "Ninguém aqui lê um cartão de Garimpo. Precisa de focinho." Uma cabeça de farejador destacada num porco também lê (**Temporada de Trufas**), achando a cada 4 minutos a partir de 50% de sincronia de equipe; o pote na coleira dele mergulha a cada fuçada e a terra espirra para cima |
 
 O que cada espécie pode fazer vem da ficha de funcionário dela (um pacote de dados pode mudar isso): aldeões fazem as
-quatro primeiras (um Agricultor colhe mais rápido, um Bibliotecário faz triagem, um Flecheiro atira), zumbis transportam e vigiam,
-mas "não leem etiqueta", esqueletos vigiam com arcos, endermen se teleportam entre as paradas, slimes levam a carga
-dentro de si, aranhas escalam até paradas altas, ghasts e allays voam, golfinhos e lulas trabalham na água, gatos e
-jaguatiricas mantêm creepers e phantoms longe do local sem cartão nenhum ("Gato tem uma função."). Quando um funcionário
-para, ele diz o motivo acima da cabeça ("Nada no quadro para mim.", "Não consigo chegar lá. Seguindo em frente.").
-Nadadores (uma lula, um golfinho, um destacado com corpo de lula) batem o ponto da água, ao alcance do relógio; num
-relógio sem água por perto, dizem "O relógio fica em terra firme. Eu não."
+quatro primeiras (um Agricultor colhe mais rápido, um Bibliotecário faz triagem, um Flecheiro atira), zumbis transportam
+e vigiam, mas "não leem etiqueta" (fazem triagem por pictograma), esqueletos vigiam com arcos, endermen se teleportam
+entre as paradas, slimes levam a carga dentro de si, aranhas escalam até paradas altas, ghasts e allays voam, golfinhos
+e lulas trabalham na água, gatos e jaguatiricas mantêm creepers e phantoms longe do local sem cartão nenhum ("Gato tem
+uma função."). Quando um funcionário para, ele diz o motivo acima da cabeça ("Nada no quadro para mim.", "Não consigo
+chegar lá. Seguindo em frente."). Nadadores (uma lula, um golfinho, um destacado com corpo de lula) batem o ponto da
+água, ao alcance do relógio; num relógio sem água por perto, dizem "O relógio fica em terra firme. Eu não."
+
+**Arquivo por Pictograma.** Segure um fragmento de cerâmica e **Use** numa Entrega marcada (numa Prancheta ou Cartão de
+Tarefa que você carrega, num cartão no Quadro de Tarefas do seu relógio, ou num cartão que um funcionário dele leva): o
+desenho do fragmento vai na face em que você clicou, uma plaquinha de barro, e a Entrega passa a receber o tipo de
+coisa daquele fragmento: "Arquivado em Defensor: a papelada da empresa." As 23 figuras são Picareta (minério, metal
+bruto, carvão e pedra), Trigo (colheita e semente), Árvore (tronco, tábua e muda), Farejador (flores, sementes antigas
+e outras plantas), Caveira (restos mortais de criatura), Creeper (pólvora, TNT e cargas de fogo), Arco (arcos, bestas e
+flechas), Espada (espadas e machados), Machado (picaretas, pás, enxadas, tesouras e pincéis), Figura (armadura), Poção
+(poções e o que vai nelas), Fogo (tudo que queima na fornalha), Coração (comida), Coração Partido (comida que ninguém
+quer), Pesca (peixe), Joia (gemas e ouro), Mapa (mapas, bússolas e relógios), Fluxo (baldes, cheios ou vazios), Vórtice
+(cargas de vento e varas de brisa), Lobo (osso e carne, para os bichos), Amigo (a folha: tudo com que a equipe é paga),
+Defensor (a papelada da empresa) e Baú (todo o resto); cada uma é uma tag de item, `#headinajar:pictogram/<nome>`, e um
+pacote de dados pode acrescentar a ela ou ligar os fragmentos de outro jeito (o mapa de dados `headinajar:pictogram`).
+Uma por recipiente ("Um pictograma por contêiner. Arranque o velho primeiro."); **Agachar** + **Usar** com a mão vazia
+tira de volta ("Pictograma retirado. O contêiner voltou a ser analfabeto."), e quebrar o recipiente solta o fragmento.
+"Tijolo não é pictograma. É só mais um tijolo no muro."
+
+Num cartão de Triagem, uma figura é o primeiro dos filtros de uma Entrega, antes dos escritos que o cargo permite, então
+um Estagiário faz triagem por figura. Um item que duas figuras aceitam vai para a mais perto da Coleta. Quem não sabe
+ler (zumbis, cascosos, afogados e a família toda) pega um cartão de Triagem que tenha uma figura numa Entrega, e só
+arquiva em figuras, nunca numa Entrega cuja única etiqueta é escrita; um cartão sem figura continua com "Zumbi não lê
+etiqueta. Dê a Triagem para outro." O primeiro zumbi a arquivar numa figura rende ao empregador **Hieróglifos**.
 
 ### O Capacete de Obra
 
@@ -3340,8 +3441,8 @@ Um Líder de Equipe faz a equipe do local dele a até 8 blocos trabalhar 10% mai
 avaliação: "Colocado em Plano de Desempenho" se abriu uma queixa desde a última avaliação; senão, "Acima das
 Expectativas" com 100 tarefas ou mais e Engajado, "Dentro das Expectativas" com 25 ou mais, senão "Precisa Melhorar".
 Cartões de triagem impressos a partir da 0.7.2 abrem mais filtros por Entrega (o **+** verde na Prancheta); a Prancheta
-se recusa a imprimir um que ninguém do local saiba ler. Os cartões impressos antes continuam funcionando. Estagiário não
-faz greve.
+se recusa a imprimir um que ninguém do local saiba ler. Os cartões impressos antes continuam funcionando. Um pictograma
+numa Entrega ocupa o primeiro dos filtros dela (veja Arquivo por Pictograma). Estagiário não faz greve.
 
 ### Promoção ao Conselho
 
@@ -3563,7 +3664,7 @@ cliente ficam em `config/headinajar-client.toml`.
 
 ## Conquistas
 
-Setenta e três (setenta e cinco com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
+Oitenta (oitenta e duas com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
 chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada um diz o que fazer em seguida.
 
 <details><summary>Todas as conquistas</summary>
@@ -3605,7 +3706,9 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Pesada É a Cabeça** | Subindo na Carreira | Subir num Colosso ou num Executivo. |
 | **Presidente do Conselho** | Pesada É a Cabeça | Montar um Executivo. |
 | **Sede de Sangue** | Dia de Integração | Coletar 10 Amostras de Sangue. |
+| **Datado a Carbono** | Sede de Sangue | Centrifugar uma Amostra Fossilizada. Cada membro da equipe dela que estiver online ganha. |
 | **Número de Matrícula** | Sede de Sangue | Ter qualquer criatura inscrita no registro: colher amostra dela, serrá-la, ou colocar ou instalar a cabeça dela. |
+| **Antes dos Registros** | Número de Matrícula | Chocar um ovo de farejador escavado num local seu. |
 | **Banco de Sangue** | Sede de Sangue | Sangrar a mesma cabeça colocada em sete dias diferentes. |
 | **Emenda Perfeita** | Sede de Sangue | Fazer um Emendador de Genes terminar um soro da sua biblioteca enquanto você está a até 16 blocos. |
 | **Mutação Garantida** | Emenda Perfeita | Sofrer uma mutação por causa de um soro. |
@@ -3619,10 +3722,13 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Caça-Talentos** | Número de Matrícula | Pôr no pote as cabeças de 25 espécies diferentes. |
 | **Sob Encomenda** | Emenda Perfeita | Imprimir um hospedeiro a partir de uma Fração de DNA. |
 | **Recursos Não Humanos** | Dia de Integração | Contratar o seu primeiro funcionário com um **Crachá de Funcionário**. |
+| **Arte Rupestre** | Recursos Não Humanos | Achar uma Ficha Funcional (Fragmento), ou ler uma que outra pessoa achou. |
+| **Arquivo Morto** | Arte Rupestre | Ler os doze fragmentos dos registros da DORIS. |
 | **Olheiro** | Recursos Não Humanos | Contratar uma criatura que o Caça-Talentos indicou. |
 | **Reestruturação** | Recursos Não Humanos | Dispensar um funcionário. |
 | **Batendo o Ponto** | Recursos Não Humanos | Ver um funcionário bater o ponto num **Relógio de Ponto**. |
 | **Por Escrito** | Batendo o Ponto | Entregar um **Cartão de Tarefa** em mãos a um funcionário. |
+| **Hieróglifos** | Por Escrito | Fazer um zumbi arquivar um item numa Entrega com pictograma. |
 | **Trabalho de Campo** | Por Escrito | Fazer um farejador da equipe levar um achado a uma Entrega. |
 | **Passeio da Firma** | Batendo o Ponto | Levar uma equipe de seis a mais de 16 blocos dos seus locais. |
 | **Destacamento** | Aquisição Hostil | Encaixar uma cabeça de criatura num hospedeiro com uma **Coleira de Destacamento**. |
@@ -3638,6 +3744,8 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Funcionário do Mês** | Dia de Integração | Pendurar um aldeão no pote num **Suporte de Funcionário**. |
 | **Faixa Salarial** | Funcionário do Mês | Pagar em mãos o salário de uma cabeça no pote colocada que não seja de aldeão. |
 | **Autofinanciado** (oculta) | Faixa Salarial | Pagar uma cabeça de farejador com uma semente que ela mesma achou. |
+| **Porta-Retrato de Família** | Faixa Salarial | Dar a uma cabeça uma foto de família: um vaso decorado com um fragmento da espécie dela. |
+| **Dedo Verde** | Faixa Salarial | Animar uma cabeça com uma flor-tocha num vaso. |
 | **O Almoço Está Servido** | Funcionário do Mês | Alimentar uma cabeça no pote no pedestal dela com um Balde de Caldo Nutritivo. |
 | **Vizinhança Solidária** | O Almoço Está Servido | Fazer um Vigia dar o alarme. |
 | **Faro para Encrenca** | Vizinhança Solidária | Fazer um farejador dar o alarme por um hostil que ele não vê. |
@@ -3648,7 +3756,8 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 
 </details>
 
-Conquistas obtidas num mundo mais antigo são mantidas.
+Mais doze, uma para cada fragmento dos registros da DORIS, não têm ícone e nunca aparecem: elas liberam as páginas do
+apêndice do manual. Conquistas obtidas num mundo mais antigo são mantidas.
 
 ## O Manual do Funcionário
 
@@ -3657,19 +3766,28 @@ da barra de atalhos, nunca o da sua mão (depois o inventário; só um inventár
 cópia perdida é fabricada com um Livro e uma **Mistura de Aço Cirúrgico** (sem formato, em qualquer grade de fabricação).
 
 Esta é a Segunda Edição: dez capítulos na ordem em que você vai precisar deles (Integração, Instalações, Suporte Vital,
-Separação, A Vida num Pote, De Volta para Casa, Pessoal Temporário, Divisão de Mechas, Pesquisa, Recursos Humanos), 52
-entradas. Junto com as explicações, ele traz a papelada da empresa: o Formulário 1-A, a lista de compras de uma operação;
-o Formulário 27-B, o checklist da cadeira; o Formulário 12-M, quantos de cada módulo cabem em cada estrutura; o
-Formulário 3-P, os avisos ao piloto; o Formulário 9-H, o que cada hospedeiro faz; o Formulário 31-E, funcionários
-aldeões. Dois memorandos da DOLORES, cinco Ocorrências e uma ou outra nota de rodapé da DOLORES. Toda tecla aparece como
-você a configurou.
+Separação, A Vida num Pote, De Volta para Casa, Pessoal Temporário, Divisão de Mechas, Pesquisa, Recursos Humanos) e um
+apêndice, 69 entradas. Junto com as explicações, ele traz a papelada da empresa: o Formulário 1-A, a lista de compras de
+uma operação; o Formulário 27-B, o checklist da cadeira; o Formulário 12-M, quantos de cada módulo cabem em cada
+estrutura; o Formulário 3-P, os avisos ao piloto; o Formulário 9-H, o que cada hospedeiro faz; o Formulário 31-E,
+funcionários aldeões. Dois memorandos da DOLORES, cinco Ocorrências e uma ou outra nota de rodapé da DOLORES. Toda tecla
+aparece como você a configurou.
 
-Com o Patchouli instalado, é um livro do Patchouli de 95 páginas, com páginas de receita para o que se fabrica à mão e
+Com o Patchouli instalado, é um livro do Patchouli de 231 páginas, com páginas de receita para o que se fabrica à mão e
 os próprios itens à mostra. Os memorandos da DOLORES passam a terminar num link "[Manual]" que o abre na página certa
 (`/headinajar_handbook <entry>` faz o mesmo).
 
-Sem o Patchouli, é um livro escrito da Noggin & Sons com o mesmo texto em 97 páginas, receitas por extenso e um sumário
+Sem o Patchouli, é um livro escrito da Noggin & Sons com o mesmo texto em 221 páginas, receitas por extenso e um sumário
 cujos nomes de capítulo levam até eles quando clicados.
+
+**O apêndice, Uma Breve História da Empresa** (no manual, a categoria História da Empresa), guarda os registros da
+Noggin & Sons (Holdings) Ltda., em liquidação, a firma de antes, mantidos pela DORIS, o sistema antes da DOLORES. Eles
+aparecem nas ruínas da trilha: uma pincelada em 20, ou uma escavação em 10 de um farejador hospedeiro dentro de uma
+ruína, dá uma **Ficha Funcional (Fragmento)**, uma de doze. Use para ler: "[Registro] DORIS: Fragmento 7: ..." no chat e
+"Arquivado: Fragmento 7. 3 de 12 no acervo." Com o Patchouli, cada fragmento que você lê vira uma página do apêndice, só
+sua; o manual impresso tem só as duas páginas de abertura do apêndice ("Manual impresso não cresce: guarde o papel.").
+Uma cópia repetida: "O Fragmento 7 já está arquivado. Cópia é só papel." O capítulo Pesquisa ganha também O Registro
+Fóssil.
 
 Os dois aparecem no idioma do seu jogo, inglês ou português do Brasil.
 
@@ -3746,6 +3864,9 @@ Com ele instalado:
 - Baús de cobre e estantes funcionam como Coleta e Entrega para a equipe.
 - Uma lança em carga pode derrubar um pote do hospedeiro (a Política de Desmontagem; `combat.lanceUnseatsHosts`).
 - `/headoffice status` lista os novos contratados em arquivo.
+- A Decoração de Mesa ganha quatro linhas: o arbusto-vaga-lume, a olhoquídea aberta num vaso, o cinábrio e o enxofre
+  (veja [Cabeças no trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)). Com o conteúdo Mounts
+  of Mayhem dele, um fóssil das ruínas da trilha nunca é cavalo-zumbi.
 
 Tudo é arquivado com os nomes `minecraft:` das criaturas e só carrega quando elas existem, então um mundo que perde o
 fornecedor guarda as cabeças como "Modelo fora de linha" até ele voltar.
@@ -3815,6 +3936,270 @@ ou bigornas fazendo as vezes). Abaixo, os sons são chamados pelas legendas.
 ## Notas de versão
 
 As notas de cada versão também ficam em [CHANGELOG.md](CHANGELOG.md).
+
+### Novidades da 0.8.2 · O Departamento de Patrimônio Histórico
+
+A arqueologia entra para a empresa. Pincelar ruínas antigas agora desenterra fósseis para virar DNA, os registros da
+firma que estava aqui antes da Noggin & Sons e ovos de farejador que já chocam na folha de pagamento. Fragmentos de
+cerâmica etiquetam os seus baús, o que você põe em cima de uma mesa muda o humor da cabeça e os mechas deixam o achado
+onde ele está. Nada disso precisa de outro mod: arqueologia, fragmentos de cerâmica, vasos decorados e ovos de farejador
+já estão no Minecraft 1.21.1.
+
+<img src="docs/images/fossil_brush.gif" width="480" alt="Primeira pessoa numa ruína da trilha escavada: um pincel trabalha num bloco de cascalho suspeito entre o cascalho e a terracota da ruína até ele virar cascalho comum e saltarem dois itens, um fragmento de cerâmica e uma Amostra Fossilizada; o rótulo sobre ela diz (em inglês) Fossilised Sample, Sample (Unknown), Found at: Trail Ruins">
+
+#### Novidades
+
+- **O Registro Fóssil.** Pincele areia ou cascalho suspeitos num poço do deserto, numa pirâmide do deserto, em ruínas da
+  trilha ou numa ruína oceânica: uma vez em 15 salta uma **Amostra Fossilizada** ao lado do achado. A Centrífuga a gira
+  em 12 segundos numa Fração de DNA de algo que viveu ali: um cascoso ou um camelo do deserto, um farejador ou uma
+  tartaruga de uma ruína oceânica morna, e das ruínas da trilha uma criatura de terra de que a sua equipe ainda não
+  colheu amostra. "Chegou uma amostra de antes da empresa. O empregador dela não respondeu às nossas cartas, nem com
+  aviso de recebimento."
+
+  <img src="docs/images/centrifuge_fossil.gif" width="440" alt="A tela da Centrífuga (em inglês): uma Amostra Fossilizada, com a dica Sample (Unknown), Found at: Desert Well, entra; a seta enche de verde em doze segundos e saem uma Fração de DNA e um frasco de vidro vazio">
+
+- **[SIGILOSO], cadastrado.** Um fóssil em 20 é criatura de que a Sede não tem registro: o gigante, do deserto; o
+  ilusionista, das ruínas da trilha; ou, num mundo sem o conteúdo Mounts of Mayhem do Vanilla Backport, o cavalo-zumbi.
+  Leia no Sequenciador de DNA e a célula [SIGILOSO] dele no Cadastro de Pessoal é cadastrada: "Gigante: cadastrado por
+  você".
+
+  <img src="docs/images/redacted_filed.gif" width="420" alt="A aba Cadastro de Pessoal do Sequenciador de DNA (em inglês): apontada, a célula do gigante, com uma tarja preta, diz [REDACTED], a Sede não tem registro desta criatura. Na aba do Sequenciador, uma Fração de DNA de gigante é lida chamando doze bases; de volta ao Cadastro aparecem &#x27;Called 12 of 12 bases&#x27; e &#x27;Giant: filed by you&#x27;, a célula vira uma pasta de pessoal e, apontada, diz que o gigante foi cadastrado por você, com o carimbo Sampled, Ossatura Larga 10% lida e o título Clerk, Oversized">
+
+- **Dois genes de antes da empresa.** **Ossatura Larga**, do gigante: +4 de vida e 30% a mais de resistência a
+  empurrão, 10% mais lento. **Imagem e Semelhança**, do ilusionista: duas imagens suas ficam ao seu lado por 5
+  segundos e os hostis vão nelas; quando elas somem, você vê em dobro por um segundo. Os dois são de peso 4, então só
+  em hospedeiros e Portas Genéticas.
+
+  <img src="docs/images/mirror_image.gif" width="480" alt="Terceira pessoa atrás de um mecha Quimera com Imagem e Semelhança numa Porta Genética: duas cópias da máquina aparecem dos lados e zumbis em chamas vão nas cópias; as cópias somem numa nuvem e por um segundo a imagem toda fica dobrada, cada borda vista duas vezes, e então os zumbis se voltam para o verdadeiro">
+
+- **Os Inquilinos Anteriores.** Nas ruínas da trilha, uma pincelada em 20, ou uma escavação em 10 de um farejador
+  hospedeiro, desenterra uma **Ficha Funcional (Fragmento)**: um de doze memorandos da Noggin & Sons (Holdings) Ltda.,
+  em liquidação, guardados pela DORIS, o sistema antes da DOLORES. Use para ler. Cada um que você lê vira uma página do
+  novo apêndice do Manual do Funcionário, **Uma Breve História da Empresa**, arquivado em História da Empresa. "O
+  Conselho votou pela dissolução do Conselho. Aprovado por 5 a 4."
+
+  <img src="docs/images/record_appendix.gif" width="560" alt="Uma Ficha Funcional é usada: o chat mostra (em inglês) a linha da DORIS do Fragmento 7, sobre o Conselho que votou pela dissolução do Conselho, a barra de ação diz que o Fragmento 7 foi arquivado, 1 de 12, e aparece Arte Rupestre. O Manual do Funcionário abre na nova categoria Company History, cuja página começa com Appendix: A Short History of the Company; depois a entrada Noggin &amp; Sons com duas páginas sobre os registros, e depois uma página Fragment 7 com essa linha. O Fragmento 3 é lido do mesmo jeito, e o livro aberto de novo mostra Fragment 3 e Fragment 7 lado a lado">
+
+- **Arquivo por Pictograma.** Use um fragmento de cerâmica numa Entrega que você marcou com a Prancheta: o desenho vai
+  na face em que você clicou, e a Entrega passa a receber o tipo de coisa daquele fragmento. Picareta recebe minério e
+  pedra, Árvore troncos, Pesca peixe, Defensor a papelada da empresa, Baú todo o resto. Num cartão de Triagem, um
+  desenho é um dos filtros do funcionário, então até um Estagiário faz triagem por figura. Agache e use com a mão vazia
+  para pegar o fragmento de volta.
+
+  <img src="docs/images/mourner_barrel.gif" width="480" alt="Três barris com plaquinhas de fragmento de cerâmica na frente, da esquerda Árvore, Picareta e Defensor, uma figura de braços erguidos, e um baú da papelada da empresa ao lado: um aldeão bibliotecário de crachá leva Cartões de Condolências e Avaliações de Desempenho do baú e os guarda no barril Defensor">
+
+- **Zumbi faz triagem.** Zumbis, cascosos, afogados e a família toda continuam sem ler etiqueta, mas leem figura: agora
+  pegam um cartão de Triagem que tenha um pictograma numa Entrega, e só arquivam em figuras. Conquista **Hieróglifos**.
+
+  <img src="docs/images/zombie_sort.gif" width="480" alt="Três barris com plaquinhas de fragmento de cerâmica na frente e um baú ao lado: um zumbi de Capacete de Obra amarelo e crachá vai e volta entre o baú e os barris, guardando carvão no barril Picareta e toras no barril Árvore, e aparece o progresso Hieróglifos">
+
+- **Chocado na Firma.** Um ovo de farejador pincelado de uma ruína oceânica morna vem "Escavado. Procedência: do tempo
+  em que nem o RH existia." Ponha o ovo dentro de um dos locais do seu Relógio de Ponto e o filhote que chocar já
+  sai fichado, como **Jovem Aprendiz**. Contrate em até um dia depois que ele crescer e ele começa como Associado.
+
+  <img src="docs/images/excavated_egg_pt.png" width="608" alt="A dica de um ovo de farejador pincelado da areia de uma ruína oceânica morna: Ovo de Farejador e, em cinza, Escavado. Procedência: do tempo em que nem o RH existia.">
+
+- **Funcionário Nº 0000.** O primeiro ovo escavado a chocar num local, num mundo, é o **Funcionário Nº 0000**:
+  "Admissão: antes dos registros. Empregador anterior: desconhecido." Só existe um, e no Conselho ele é sempre o membro
+  mais antigo.
+
+  <img src="docs/images/staff_zero.gif" width="480" alt="De perto, num cercadinho do canteiro: um filhote de farejador chocado de um ovo escavado anda bamboleando e se vira, e o Jade sobre ele mostra (em inglês) Sniffer, No. 0000 · Field Office · Work Experience, Bessie (Sniffer), Growing time: 38m 58s">
+
+- **Decoração de Mesa.** O que você põe em volta da equipe agora conta ao amanhecer. Um vaso decorado com um fragmento
+  da própria espécie a até 4 blocos de uma cabeça pousada é a foto de família dela: +3, e a cabeça olha para ele de vez
+  em quando. Uma planta num vaso perto de uma cabeça ou de um Relógio de Ponto +2, uma flor-tocha num vaso +4. Pincele
+  uma cabeça uma vez por dia para +2, e ponha uma flor na lapela do seu próprio Líder de Equipe para +5. Por mais que
+  você decore, uma mesa ganha no máximo +5 por amanhecer: "Decoração tem teto de +5. O resto é só mobília."
+
+  <img src="docs/images/family_photo.gif" width="440" alt="Uma cabeça de vaca no pote, sobre o pedestal, com um vaso decorado de fragmento Coração ao lado: a cabeça olha para o jogador, vira para o vaso por alguns segundos e volta">
+
+- **O ex em cima da mesa.** Algumas coisas custam moral, e penalidade nunca tem teto. Um fragmento Coração Partido num
+  vaso dá -3: "Alguém deixa a foto do ex em cima da mesa." Um arbusto morto num vaso dá -2. Uma foto quebrada com
+  ferramenta ou flecha custa 10 à cabeça na hora; à mão ela sai inteira.
+
+  <img src="docs/images/heartbreak.gif" width="480" alt="Uma cabeça de jaguatirica no pote, sobre o pedestal, com um vaso decorado ao lado, o fragmento Coração Partido em todos os lados; a cabeça não para de se virar para o vaso. A luz muda ao amanhecer e sobre o pote aparece (em inglês) Someone keeps a picture of their ex on the desk.">
+
+- **Com o Vanilla Backport**, mais quatro: um arbusto-vaga-lume perto de um Relógio de Ponto anima o turno da Noite,
+  uma olhoquídea aberta num vaso faz a equipe trabalhar mais rápido e gostar menos, o cinábrio fica à altura de uma
+  cabeça promovida ou de um Líder de Equipe, e o enxofre cheira a ovo para todo mundo menos para um cubo de enxofre.
+
+  <img src="docs/images/eyeblossom.gif" width="480" alt="Com o Vanilla Backport, à noite junto a uma lanterna: uma cabeça de piglin no pote, sobre o pedestal, virada para uma olhoquídea aberta num vaso ao lado. Amanhece, e sobre o pote aparece (em inglês) It looked at me all night.">
+
+- **Proteção ao Patrimônio.** A Pá Escavadeira e a cabeça 3x3 do Braço Broca agora contornam areia e cascalho
+  suspeitos e avisam: "Pulei 2 blocos suspeitos. Isso é serviço de pincel, não de pá." O Braço Broca mirado direto num
+  deles se recusa, e a Telecinese, o levantamento do Baluarte e o Raio Trator não pegam nenhum: "Isso é prova. Aqui jaz:
+  pincele aqui mesmo." Antes, um bloco escavado ou perfurado perdia o achado. Eles também deixam de pé o chão em que
+  um achado se apoia, então cavar por baixo não o derruba mais: "Deixei o chão debaixo de um achado. Isso é serviço de
+  pincel, não de pá." O Braço Manipulador de um pote ainda pincela à mão.
+
+  <img src="docs/images/scoop_heritage.gif" width="400" alt="Terceira pessoa atrás de um mecha Saltador com uma Pá Escavadeira varrendo um trecho de areia de três de fundo: a areia sai em mordidas de 3x3, o cascalho e a areia suspeitos ficam de pé, cada um sobre um pilar da areia de baixo, enquanto a barra de ação diz (em inglês) que pulou 1 bloco suspeito e depois que deixou o chão debaixo de um achado">
+
+- Sete memorandos novos da DOLORES, e um verbete novo no Manual do Funcionário, O Registro Fóssil.
+
+#### Mudanças
+
+- A Impressora de Corpos tem uma fala para o farejador, "Não imprimimos antiguidades. Choque um.", e não imprime uma
+  fração fóssil: "Fóssil é para ler. Não imprimimos extintos."
+- Uma leitura do Sequenciador de DNA em que você mesmo chama as bases é cadastrada no seu nome, e o Cadastro de Pessoal
+  diz "cadastrado por você".
+- Corpos com Faro Fino espirram perto de plantas em vaso, além de flores.
+
+#### Corrigido
+
+- Funcionários mais largos que um bloco, como o farejador, ficam ao lado do Relógio de Ponto e não mais em cima dele.
+- Uma cabeça de farejador recém-pousada com alguém para indicar dá o relatório de Caça-Talentos na primeira campainha,
+  e diz "Coube. O RH chama de aconchegante." numa das seguintes.
+- O fuçar do porco trufeiro agora aparece: o pote na coleira dele mergulha a cada fuçada e a terra espirra para cima.
+
+  <img src="docs/images/truffle_root.gif" width="420" alt="Um porco com uma cabeça de farejador num pote na coleira, ao lado de um Relógio de Ponto num pasto cercado: enquanto fuça, o pote mergulha para a frente e para baixo a cada fuçada e torrões de terra saltam em volta do focinho">
+
+#### Atualizando
+
+- Mundos da 0.8.1 abrem sem nada mudado, com ou sem o Vanilla Backport. Um jogo 0.8.2 entra num servidor 0.8.1,
+  desde que os dois tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.1: um fragmento de cerâmica
+  abre a Entrega como sempre abriu, as cabeças não olham para as fotos, e a Pá Escavadeira e o Braço Broca ainda
+  cavam blocos suspeitos, com achado e tudo. Um jogo 0.8.1 não entra num servidor 0.8.2: para em "Conexão perdida" (o
+  servidor tem itens novos e uma criatura nova: o chamariz da Imagem e Semelhança). Atualize os dois.
+- A arqueologia funciona sem o Vanilla Backport. Só o arbusto-vaga-lume, a olhoquídea aberta, o cinábrio e o enxofre da
+  Decoração de Mesa precisam dele.
+
+<details><summary>Todos os detalhes</summary>
+
+**O Registro Fóssil**
+
+| Onde foi pincelado | O que o fóssil era | Um em 20 |
+|---|---|---|
+| Poço do deserto, pirâmide do deserto | um cascoso, um camelo ou um coelho | o gigante |
+| Ruínas da trilha | uma criatura de terra de que a sua equipe não colheu amostra (qualquer uma, depois que tiver todas) | o ilusionista; sem o Mounts of Mayhem, metade das vezes o cavalo-zumbi |
+| Ruínas oceânicas mornas | um farejador, uma tartaruga ou um golfinho | - |
+| Ruínas oceânicas frias | um afogado, um bacalhau ou uma lula | - |
+
+- Só os seis lugares de arqueologia do próprio jogo dão fósseis, e só pela pincelada do próprio jogo: a amostra cai ao
+  lado do achado, nunca no lugar dele. Um bloco posto à mão, ou cujo achado foi sorteado antes da 0.8.2, não dá nada a
+  mais. A dica dela: "Amostra (Desconhecida). Idade estimada: anterior à empresa." e onde foi achada.
+- A centrifugação: 12 segundos e 3.000 FE, uma Fração de DNA de qualidade 30 a 50 marcada com o lugar, e a garrafa de
+  vidro de volta. A fração é escolhida quando o giro começa e fica a mesma enquanto gira. A Centrífuga trabalha para
+  quem a abriu por último (abastecida por funil, para quem pincelou o fóssil), e **Datado a Carbono** vai para cada
+  membro daquela equipe que estiver online. Uma Amostra de Sangue gira como antes.
+- A leitura de uma fração de gigante traz "Ossatura Larga. Achado num poço do deserto. O RH não sabe como coube."
+  Cadastrar qualquer criatura [SIGILOSO] rende a conquista oculta **Por Fora**. Um gigante ou um ilusionista cadastrado
+  aparece como uma pasta de pessoal (o jogo não tem ovo gerador de nenhum dos dois); o cavalo-zumbi aparece com o ovo
+  dele. O cavalo-zumbi continua sem gene.
+- Uma seringa usada numa Amostra Fossilizada, na outra mão ou largada sobre ela no inventário: "Já doou sangue. No
+  Cretáceo."
+- Uma leitura em que você chama as bases no Sequenciador é cadastrada no seu nome; uma leitura automática continua
+  cadastrada pela máquina.
+
+**Os dois genes** (noventa e um ao todo)
+
+| Gene | De quem | Peso | O que faz | Custo |
+|---|---|---|---|---|
+| **Ossatura Larga** | gigante | 4 | +4 de vida e 30% a mais de resistência a empurrão (70% disso num hospedeiro) | 10% mais lento. "Porta é um problema: você se abaixa." |
+| **Imagem e Semelhança** | ilusionista | 4, ativo | duas imagens suas, do seu tamanho e na sua pose, ficam uma de cada lado por 5 s; os hostis a até 24 que estavam atrás de você vão nelas, e uma imagem tocada some numa nuvenzinha; recarga de 12 s | você vê em dobro por um segundo quando elas somem |
+
+**Os Inquilinos Anteriores**
+
+- Uma ficha achada é uma que quem achou ainda não leu, enquanto houver alguma. A leitura põe "[Registro] DORIS:
+  Fragmento 7: ..." no chat com um som de página e "Arquivado: Fragmento 7. 3 de 12 no acervo." na barra de ação; a
+  ficha nunca se gasta. De novo: "O Fragmento 7 já está arquivado. Cópia é só papel." A leitura de cada jogador é só
+  dele, e fica mesmo depois da morte.
+- A DOLORES na primeira: "Este registro é anterior a mim. Favor arquivar em Não É Problema Nosso."; nas doze: "Li a
+  ficha da DORIS. Gostaria que constasse em ata que não tenho nada a ver com a DORIS." e **Arquivo Morto**. Achar ou
+  ler uma ficha rende **Arte Rupestre**.
+- Com o Patchouli, o apêndice (verbete Noggin & Sons) abre com duas páginas e depois mostra cada fragmento conforme você
+  lê. O manual impresso tem só as duas páginas de abertura: "Manual impresso não cresce: guarde o papel."
+- A escavação de um farejador hospedeiro conta em qualquer lugar dentro dos limites de uma ruína da trilha, que chegam
+  até a grama por cima de uma ruína enterrada.
+
+**Arquivo por Pictograma**
+
+- As 23 figuras: Picareta (minério, metal bruto, carvão e pedra), Trigo (colheita e semente), Árvore (tronco, tábua e
+  muda), Farejador (flores, sementes antigas e outras plantas), Caveira (restos mortais de criatura), Creeper (pólvora,
+  TNT e cargas de fogo), Arco (arcos, bestas e flechas), Espada (espadas e machados), Machado (picaretas, pás, enxadas,
+  tesouras e pincéis), Figura (armadura), Poção (poções e o que vai nelas), Fogo (tudo que queima na fornalha), Coração
+  (comida), Coração Partido (comida que ninguém quer), Pesca (peixe), Joia (gemas e ouro), Mapa (mapas, bússolas e
+  relógios), Fluxo (baldes, cheios ou vazios), Vórtice (cargas de vento e varas de brisa), Lobo (osso e carne, para os
+  bichos), Amigo (a folha: tudo com que a equipe é paga), Defensor (Cartões de Condolências, Avisos de Desligamento e
+  Avaliações de Desempenho), Baú (todo o resto). Cada uma é uma tag de item, `#headinajar:pictogram/<nome>`, e os
+  fragmentos são ligados a elas no mapa de dados `headinajar:pictogram`, então um pacote de dados pode mudar os dois.
+- Uma Entrega conta como marcada quando está numa Prancheta ou Cartão de Tarefa que você carrega, num cartão no
+  Quadro de Tarefas do seu Relógio de Ponto, ou num cartão que um funcionário dele leva. Uma figura por contêiner: "Um
+  pictograma por contêiner. Arranque o velho primeiro." Retirada: "Pictograma retirado. O contêiner voltou a ser
+  analfabeto." Um contêiner quebrado solta o fragmento. Recusas: "Pictograma vai em Entrega marcada. Marque com a
+  Prancheta antes." (só enquanto você carrega uma Prancheta ou um cartão, ou está num local seu; fora isso o baú só
+  abre), "Tijolo não é pictograma. É só mais um tijolo no muro.", "Esse contêiner não é seu para etiquetar. Fale com o
+  dono." Memorando, uma vez: "O arquivo agora é por figurinhas. Quem não sabe ler adorou. Quem sabe ler não foi
+  consultado."
+- Uma figura é o primeiro dos filtros de uma Entrega; os escritos vêm depois, conforme o cargo permite. Um item que duas
+  figuras aceitam vai para a mais perto da Coleta. O erro de arquivo de um funcionário Desmotivado vai para a figura
+  errada, onde dá para ver. Uma Entrega sem figura faz a triagem exatamente como antes.
+- Quem não sabe ler nunca enche uma Entrega cuja única etiqueta é escrita; uma sem etiqueta fica aberta para eles. Um
+  cartão sem figura continua com "Zumbi não lê etiqueta. Dê a Triagem para outro." **Hieróglifos** vai para o
+  empregador quando um deles arquiva numa figura.
+
+**Chocado na Firma e o Funcionário Nº 0000**
+
+- O ovo choca quando o jogo manda (20 minutos, 10 em cima de musgo); o local é aquele em que ele está quando choca.
+  Fora de um local, choca como sempre, sem ficha. A ficha dele diz "Chocou em pleno expediente, dia 12." O Jade
+  mostra "Nº 0042 · Trabalho de Campo · Jovem Aprendiz", e o Crachá de Funcionário continua dizendo "Trabalho infantil
+  é contra a política da empresa. Volte quando crescer." O filhote cresce em 40 minutos; contratado em até um dia
+  depois disso: "Fim do Jovem Aprendiz, dia 15. Efetivado como Associado."; mais tarde, Estagiário.
+- Ovos que os seus próprios farejadores botam, chocados num local, ganham a mesma ficha, sem a marca de escavado. Só
+  um ovo escavado pode ser o Nº 0000.
+- O Nº 0000 traz um memorando: "O funcionário Nº 0000 entrou no cadastro. O RH não emitiu este número e gostaria de
+  saber quem foi o engraçadinho." A ficha dele diz que entrou "Antes dos registros". Quando ele morre, o empregador
+  recebe "Só houve um. O número foi junto.", e o número nunca mais é dado. **Antes dos Registros**: choque qualquer ovo
+  escavado num local seu.
+
+**Decoração de Mesa**
+
+| O quê | Onde | Ao amanhecer |
+|---|---|---|
+| Uma foto de família: um vaso decorado com um fragmento da espécie da cabeça (Farejador para farejadores, Lobo lobos, Arco ou Caveira esqueletos, errantes e pantanosos, Creeper creepers, Vórtice vórtices, Pesca peixes, Amigo aldeões, Coração qualquer um) | a até 4 de uma cabeça pousada | +3, uma foto por cabeça |
+| Um fragmento Coração Partido em qualquer face do vaso | a até 4 de uma cabeça pousada | -3 |
+| Uma planta num vaso | a até 4 de uma cabeça pousada ou de um Relógio de Ponto | +2; uma flor-tocha num vaso +4 no lugar ("Um espécime ancestral."); uma planta conta |
+| Um arbusto morto num vaso | o mesmo | -2, "A Zeladoria foi comunicada." |
+| Um pincel numa cabeça pousada | uma vez por dia, um ponto de desgaste do pincel | +2, "Espanado. Ele agradece a atenção." |
+| Uma flor pequena no seu próprio Líder de Equipe | uma vez por dia, usada no crachá até o amanhecer | +5 |
+| Com o Vanilla Backport: um arbusto-vaga-lume | a até 8 de um Relógio de Ponto, com os vaga-lumes aparecendo (luz 13 ou menos) durante o turno da Noite | +2 para o turno da Noite: "O turno da noite gosta dos vaga-lumes. É a única coisa de que ele gosta." |
+| Com o Vanilla Backport: uma olhoquídea aberta num vaso | a até 2 de uma cabeça ou 8 de um Relógio de Ponto | quem ela vigia trabalha 1,2 vez mais rápido, e perde 3: "Ela me encarou a noite inteira." |
+| Com o Vanilla Backport: cinábrio polido, tijolos de cinábrio ou cinábrio talhado | a até 4 de uma cabeça que já foi promovida, ou de um Líder de Equipe no relógio dele | +2, "À altura do cargo." |
+| Com o Vanilla Backport: enxofre ou enxofre potente | a até 4 | -2, "Cheira a ovo."; um cubo de enxofre +2, "Cheira a lar, doce lar." |
+
+- Os bônus somam no máximo +5 por amanhecer; as penalidades sempre contam inteiras. A velocidade da olhoquídea não é
+  decoração.
+- Uma foto quebrada com ferramenta ou projétil (à mão, ou com Toque Suave, ela sai inteira) custa 10 na hora à cabeça
+  dona dela: "Alguém quebrou a foto de Bessie. Bessie viu. Bessie não esquece."
+- O pincel no resto: um troféu "Espanado. Troféu não agradece nada."; um hospedeiro "Escovado. Continua apodrecendo.";
+  um mecha ou um Casco Utilitário "Escovar não é conserto. Mas conta como carinho."; o seu próprio corpo sem cabeça "O
+  de cujus foi devidamente penteado." Uma segunda vez no mesmo dia: "Já foi espanado hoje. Mais que isso é
+  puxa-saquismo." Um tatu de crachá continua dando a escama dele.
+- A flor na lapela: "Bessie está com Papoula na lapela. Disseram que ficou bonito." De novo: "Já está de flor na lapela
+  hoje." Um funcionário seu abaixo de Líder de Equipe: "Flor na lapela é coisa de Líder de Equipe. Bessie que sonhe
+  alto." Na Promoção dele, a flor sobe junto com o confete.
+- O memorando da olhoquídea, na primeira vez: "Uma planta está supervisionando sua equipe. Trabalham mais rápido e
+  gostam menos. Isso é gestão à vista."
+- Conquistas: **Porta-Retrato de Família** (dê a uma cabeça uma foto de família) e **Dedo Verde** (anime uma cabeça
+  com uma flor-tocha num vaso).
+
+**Proteção ao Patrimônio**
+
+- A cabeça 3x3 do Braço Broca é a que vem com Torque a partir de 50%. A fala de blocos pulados sai uma vez por
+  apertada, por mais que você segure; o Braço Broca mirado num deles diz "Isso é um achado. Aqui jaz: pincele aqui
+  mesmo."
+- Um bloco suspeito cai quando o bloco de baixo some, e o que cai perde o achado. Por isso o bloco em que um achado se
+  apoia, e qualquer areia ou cascalho entre os dois, conta como parte dele: a Pá e a cabeça 3x3 o contornam, e o Braço
+  Broca mirado nele, o Raio Trator, o Baluarte e a Telecinese se recusam: "Isso está segurando um achado. Primeiro o
+  pincel, depois a pá."
+
+**Conquistas**
+
+- Sete novas: Datado a Carbono, Arte Rupestre, Arquivo Morto, Hieróglifos, Antes dos Registros, Porta-Retrato de
+  Família e Dedo Verde. Oitenta ao todo, oitenta e duas com o Vanilla Backport.
+
+</details>
+
+<details><summary>O que mudou na 0.8.1</summary>
 
 ### Novidades da 0.8.1 · A Divisão de Farejadores
 
@@ -3941,6 +4326,8 @@ estão no Minecraft 1.21.1.
 
 - Semente de flor-tocha +8 de estabilidade, vagem de planta-jarro +8 e semente crioula: as mutações raras na injeção
   passam de 8% para 16%. A fita diz "Catalisador: semente crioula."
+
+</details>
 
 </details>
 

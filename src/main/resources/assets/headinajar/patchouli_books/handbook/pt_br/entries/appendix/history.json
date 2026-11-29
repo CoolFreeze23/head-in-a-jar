@@ -1,0 +1,88 @@
+{
+  "name": "Noggin & Sons",
+  "icon": "headinajar:personnel_record",
+  "category": "headinajar:appendix",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Os registros da $(l)Noggin & Sons (Holdings) Ltda., em liquidação$(), a firma de antes, mantidos pela $(l)DORIS$(), o sistema antes da DOLORES. Arquivados abaixo conforme aparecem. A Sede não responde por eles."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aparecem nas $(l)ruínas da trilha$(): uma pincelada em 20, ou uma escavação em 10 de farejador hospedeiro. Leia a $(item)Ficha Funcional$() (use-a): a primeira leitura a arquiva aqui, só sua. São doze. Manual impresso não cresce: guarde o papel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Bem-vindo à Noggin & Sons. Por favor, mantenha sua cabeça.",
+      "title": "Fragmento 1",
+      "advancement": "headinajar:fragment_1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Sede foi inaugurada. Por enquanto, é uma cabeça numa sala. Esperamos crescer.",
+      "title": "Fragmento 2",
+      "advancement": "headinajar:fragment_2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lembramos aos funcionários que os potes não são para conserva. Nem para deixar a cabeça de molho.",
+      "title": "Fragmento 3",
+      "advancement": "headinajar:fragment_3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "O fundador se afastou da gestão do dia a dia. Manteve a cabeça. Está na terceira prateleira e ainda atende o telefone.",
+      "title": "Fragmento 4",
+      "advancement": "headinajar:fragment_4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A nova cadeira atrasou. Os funcionários podem manter a cabeça até segunda ordem.",
+      "title": "Fragmento 5",
+      "advancement": "headinajar:fragment_5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A nova cadeira chegou. Esta é a segunda ordem.",
+      "title": "Fragmento 6",
+      "advancement": "headinajar:fragment_6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "O Conselho votou pela dissolução do Conselho. Aprovado por 5 a 4.",
+      "title": "Fragmento 7",
+      "advancement": "headinajar:fragment_7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A folha de pagamento foi simplificada. Quem não tem corpo recebe metade. Quem não tem cabeça não vai ficar sabendo.",
+      "title": "Fragmento 8",
+      "advancement": "headinajar:fragment_8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "O farejador está em período de experiência.",
+      "title": "Fragmento 9",
+      "advancement": "headinajar:fragment_9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Um sistema sucessor foi encomendado. Chama-se DOLORES. Pediram à DORIS que a treinasse.",
+      "title": "Fragmento 10",
+      "advancement": "headinajar:fragment_10"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Os liquidantes chegaram. Pediram para ver os livros e os corpos. Só um dos dois está em ordem.",
+      "title": "Fragmento 11",
+      "advancement": "headinajar:fragment_11"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "DORIS foi substituída. DORIS não foi consultada.$(br2)$(o)Não tenho nada a ver com a DORIS.$()",
+      "title": "Fragmento 12",
+      "advancement": "headinajar:fragment_12"
+    }
+  ]
+}

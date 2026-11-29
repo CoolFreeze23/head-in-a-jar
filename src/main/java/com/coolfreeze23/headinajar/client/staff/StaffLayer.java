@@ -203,6 +203,9 @@ public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extend
         boolean miniDrawn = l.mini() && artSheet;
         badge(v, pose.last(), l.badgeAt(), l.mini(), grades && (!miniDrawn || gradedMini) ? grade : 0, tint, light, overlay);
         if (grades && grade == Grades.TEAM_LEAD && l.tie() != null) tie(v, pose.last(), l.tie(), light, overlay);
+        // 0.8.2: a buttonhole on the badge (Desk Dressing)
+        int flower = WorkerNet.flower(look.bits);
+        if (flower != 0) buttonhole(v, pose.last(), l.badgeAt(), l.mini(), flower, light, overlay);
         // 0.7.2 strikes: the Union Rep's rosette beside the badge (the fit's hang frame; not on the fallback hang)
         if (on) com.coolfreeze23.headinajar.client.StrikeClient.rosette(v, pose.last(), entity, look, light, overlay);
         pose.popPose();
@@ -286,6 +289,19 @@ public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extend
         float x0 = at[0] - w * s / 2, y0 = at[1];
         quad(v, m, x0, y0, x0 + w * s, y0 + w * s, at[2], frame, 0xFFFFFFFF, light, overlay);
         quad(v, m, x0 + fx * s, y0 + fy * s, x0 + (fx + fw) * s, y0 + (fy + fh) * s, at[2] - 0.02f, face, tint, light, overlay);
+    }
+
+    /** A flat texel of the face row, on either sheet (tinted to draw the buttonhole). */
+    private static final float[] FLAT = {6, 0, 7, 1};
+
+    /** 0.8.2: the buttonhole, a 2x2 flower over the badge's top right corner on a 1 px stem, a hair in front of the face. */
+    private static void buttonhole(VertexConsumer v, PoseStack.Pose m, float[] at, boolean mini, int flower, int light, int overlay) {
+        float w = mini && artSheet ? 3 : 5, s = (mini && !artSheet) ? 0.6f : 1;
+        float x1 = at[0] + w * s / 2 + 0.5f, x0 = x1 - 2, y0 = at[1] - 0.5f;
+        int[] colours = com.coolfreeze23.headinajar.staff.DeskDressing.FLOWER_COLOURS;
+        int petals = 0xFF000000 | colours[Mth.clamp(flower - 1, 0, colours.length - 1)];
+        quad(v, m, x0 + 0.5f, y0 + 2, x0 + 1.5f, y0 + 3, at[2] - 0.05f, FLAT, 0xFF3E7B2C, light, overlay);
+        quad(v, m, x0, y0, x1, y0 + 2, at[2] - 0.06f, FLAT, petals, light, overlay);
     }
 
     /**

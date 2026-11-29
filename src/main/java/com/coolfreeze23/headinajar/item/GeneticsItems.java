@@ -217,7 +217,12 @@ public final class GeneticsItems {
         /** Used in the air: say what it is for. */
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            if (player instanceof ServerPlayer server) com.coolfreeze23.headinajar.feedback.Refusals.deny(server, "gene.syringe_air");
+            if (player instanceof ServerPlayer server) {
+                // 0.8.2: with a Fossilised Sample in the other hand, the sample is what it was brought to
+                ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+                if (other.is(com.coolfreeze23.headinajar.registry.ArchiveRegistry.FOSSILISED_SAMPLE.get())) com.coolfreeze23.headinajar.heritage.FossilSampleItem.refuse(server);
+                else com.coolfreeze23.headinajar.feedback.Refusals.deny(server, "gene.syringe_air");
+            }
             return InteractionResultHolder.fail(player.getItemInHand(hand));
         }
 

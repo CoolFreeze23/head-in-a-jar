@@ -30,7 +30,8 @@
     "QuirkPiglinAccessor",
     "QuirkVillagerAccessor",
     "StaffHorseGrazeMixin",
-    "DiscontinuedRecordMixin"
+    "DiscontinuedRecordMixin",
+    "BrushableFindMixin"
   ],
   "injectors": {
     "defaultRequire": 1

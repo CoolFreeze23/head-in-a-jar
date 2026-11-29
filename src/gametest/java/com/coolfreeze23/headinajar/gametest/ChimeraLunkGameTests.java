@@ -259,8 +259,8 @@ public class ChimeraLunkGameTests {
         h.runAfterDelay(26, () -> {
             press(p);
             h.assertTrue(count(p, "mecha.graft.legendary") == 1, "a Legendary gene was not refused: " + Refusals.delivered(p));
-            // every natural creature carries a gene since 0.6.2; the giant is one of the three that still carry none
-            m.tasted = EntityType.GIANT;
+            // every natural creature carries a gene since 0.6.2; the zombie horse is the one that still carries none (0.8.2)
+            m.tasted = EntityType.ZOMBIE_HORSE;
             m.tastedAt = now(h);
         });
         h.runAfterDelay(38, () -> {

@@ -262,6 +262,8 @@ public final class Network {
         com.coolfreeze23.headinajar.staff.work.WorkerNet.register(registrar.optional());
         // what sits on a collared host's neck (added in 0.7.1), optional too: a game without it draws a plain host
         com.coolfreeze23.headinajar.staff.second.SecondeeSync.registerPayload(registrar.optional());
+        // the pictures on containers (added in 0.8.2), optional too: a game without it draws none
+        com.coolfreeze23.headinajar.heritage.PictoNet.register(registrar.optional());
     }
 
     /** The mecha arm buttons a pilot holds (the ArmInput payload's handler). */

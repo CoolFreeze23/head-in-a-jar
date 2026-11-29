@@ -1,0 +1,73 @@
+{
+  "values": {
+    "minecraft:miner_pottery_sherd": {
+      "category": "miner"
+    },
+    "minecraft:sheaf_pottery_sherd": {
+      "category": "sheaf"
+    },
+    "minecraft:shelter_pottery_sherd": {
+      "category": "shelter"
+    },
+    "minecraft:snort_pottery_sherd": {
+      "category": "snort"
+    },
+    "minecraft:skull_pottery_sherd": {
+      "category": "skull"
+    },
+    "minecraft:danger_pottery_sherd": {
+      "category": "danger"
+    },
+    "minecraft:archer_pottery_sherd": {
+      "category": "archer"
+    },
+    "minecraft:blade_pottery_sherd": {
+      "category": "blade"
+    },
+    "minecraft:scrape_pottery_sherd": {
+      "category": "scrape"
+    },
+    "minecraft:arms_up_pottery_sherd": {
+      "category": "arms_up"
+    },
+    "minecraft:brewer_pottery_sherd": {
+      "category": "brewer"
+    },
+    "minecraft:burn_pottery_sherd": {
+      "category": "burn"
+    },
+    "minecraft:heart_pottery_sherd": {
+      "category": "heart"
+    },
+    "minecraft:heartbreak_pottery_sherd": {
+      "category": "heartbreak"
+    },
+    "minecraft:angler_pottery_sherd": {
+      "category": "angler"
+    },
+    "minecraft:prize_pottery_sherd": {
+      "category": "prize"
+    },
+    "minecraft:explorer_pottery_sherd": {
+      "category": "explorer"
+    },
+    "minecraft:flow_pottery_sherd": {
+      "category": "flow"
+    },
+    "minecraft:guster_pottery_sherd": {
+      "category": "guster"
+    },
+    "minecraft:howl_pottery_sherd": {
+      "category": "howl"
+    },
+    "minecraft:friend_pottery_sherd": {
+      "category": "friend"
+    },
+    "minecraft:mourner_pottery_sherd": {
+      "category": "mourner"
+    },
+    "minecraft:plenty_pottery_sherd": {
+      "category": "plenty"
+    }
+  }
+}

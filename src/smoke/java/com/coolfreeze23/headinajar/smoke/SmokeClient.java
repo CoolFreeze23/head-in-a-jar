@@ -765,7 +765,7 @@ public class SmokeClient {
                     furnace.resize(mc, furnace.width, furnace.height);
                 }
             }
-            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote" -> {
+            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote", "odds", "headfile" -> {
                 // jar | jar5 (take the head off) | body (put it back on the nearest own body) | fit MODULE,MODULE | charge N | grab | throw
                 var server = mc.getSingleplayerServer();
                 var uuid = mc.player.getUUID();
@@ -824,7 +824,7 @@ public class SmokeClient {
                             report.add("pickup -> " + (!heads.isEmpty() && FormActions.pickUpHead(player, heads.get(0))));
                         }
                         case "hostify", "jarhead" -> {
-                            // hostify ENTITY X Y Z: spawn a mob there and saw it into a host; jarhead ENTITY X Y Z: saw off its head into a placed jar
+                            // hostify ENTITY X Y Z: spawn a mob there and saw it into a host; jarhead ENTITY X Y Z [reinforced]: saw off its head into a placed jar
                             String[] a = parts[1].split(" ");
                             var type = net.minecraft.world.entity.EntityType.byString(a[0]).orElseThrow();
                             var at = new net.minecraft.core.BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]));
@@ -836,7 +836,7 @@ public class SmokeClient {
                             mob.setYRot(180);
                             mob.setYBodyRot(180);
                             mob.setHealth(1);
-                            if (parts[0].equals("jarhead")) player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()));
+                            if (parts[0].equals("jarhead")) player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(a.length > 4 && a[4].equals("reinforced") ? ModRegistry.REINFORCED_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get()));
                             var result = com.coolfreeze23.headinajar.item.SurgicalSawItem.saw(player, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob,
                                     net.minecraft.world.InteractionHand.MAIN_HAND);
                             report.add(parts[0] + " " + a[0] + " -> " + result);
@@ -858,17 +858,21 @@ public class SmokeClient {
                         }
                         case "mecha" -> {
                             // mecha FRAME X Y Z module,module,...: a fitted mecha owned by the player, battery full
+                            // (module@N: that module with its Gantry slider at N, e.g. drill@20 for a low-torque Drill)
                             String[] a = parts[1].split(" ");
                             var frame = com.coolfreeze23.headinajar.mecha.MechaFrame.valueOf(a[0].toUpperCase(java.util.Locale.ROOT));
                             var m = ModRegistry.mechaType(frame).create(player.serverLevel());
                             java.util.List<ItemStack> slots = new java.util.ArrayList<>();
                             for (int i = 0; i < frame.totalSlots(); i++) slots.add(ItemStack.EMPTY);
-                            for (String name : a.length < 5 || a[4].equals("-") ? new String[0] : a[4].split(",")) {
+                            for (String spec : a.length < 5 || a[4].equals("-") ? new String[0] : a[4].split(",")) {
+                                String name = spec.contains("@") ? spec.substring(0, spec.indexOf('@')) : spec;
                                 var type = com.coolfreeze23.headinajar.mecha.MechaModule.valueOf(name.toUpperCase(java.util.Locale.ROOT));
                                 int first = frame.firstIndex(type.slot);
                                 for (int i = first; i < first + frame.slots(type.slot); i++) {
                                     if (slots.get(i).isEmpty()) {
-                                        slots.set(i, new ItemStack(ModRegistry.mechaModule(type)));
+                                        ItemStack module = new ItemStack(ModRegistry.mechaModule(type));
+                                        if (spec.contains("@")) com.coolfreeze23.headinajar.item.MechaModuleItem.setSlider(module, Integer.parseInt(spec.substring(spec.indexOf('@') + 1)));
+                                        slots.set(i, module);
                                         break;
                                     }
                                 }
@@ -1202,6 +1206,23 @@ public class SmokeClient {
                                 arr.callVote(player.serverLevel(), Integer.parseInt(a[3]), Integer.parseInt(a[4]));
                                 report.add("boardvote -> called");
                             } else report.add("boardvote -> no board");
+                        }
+                        case "odds" -> {
+                            // odds KIND X Y Z true|false: settles the archive's one-in-N roll of KIND (fossil, fragment,
+                            // fragment_dig) at that block, as the GameTests do (setup: a find that is 1 in 15 or 20)
+                            String[] a = parts[1].trim().split(" +");
+                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]));
+                            com.coolfreeze23.headinajar.heritage.Odds.force(a[0], pos, Boolean.parseBoolean(a[4]));
+                            report.add("odds " + a[0] + " at " + pos.toShortString() + " -> " + a[4]);
+                        }
+                        case "headfile" -> {
+                            // headfile X Y Z: reads (changes nothing) the staff file of the placed head there: morale, grade
+                            String[] a = parts[1].trim().split(" +");
+                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            if (player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.JarredHeadBlockEntity head && head.staff() != null) {
+                                var f = head.staff();
+                                report.add("headfile " + pos.toShortString() + " -> morale " + f.morale + ", lowDawns " + f.lowDawns + ", grade " + f.career.grade);
+                            } else report.add("headfile " + pos.toShortString() + " -> none");
                         }
                         case "memos" -> {
                             // memos: reads (changes nothing) the player's memos: each one had or waiting, and whether one may go now

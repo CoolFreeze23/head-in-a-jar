@@ -490,6 +490,8 @@ public final class ModRegistry {
         WorkRegistry.register(bus);
         // and the secondment's (0.7.1)
         SecondRegistry.register(bus);
+        // and the archive's (0.8.2)
+        ArchiveRegistry.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);

@@ -102,7 +102,11 @@ public enum Gene {
     PEARL_DIGESTION(Category.MOVEMENT, 2, 10, false, "minecraft:endermite"),
     LEVITATION_BOLT(Category.OFFENCE, 4, 20, true, "minecraft:shulker"),
     STONE_LUNGS(Category.DEFENCE, 2, 10, false, "minecraft:silverfish"),
-    FETCH(Category.SENSES, 2, 10, false, "minecraft:allay");
+    FETCH(Category.SENSES, 2, 10, false, "minecraft:allay"),
+    // 0.8.2, the Fossil Record: the [REDACTED] creatures' genes, read from fossils (appended: the ordinals above never
+    // move). Load 4, so a host or a mecha only. Numbers are in GeneNumbers.
+    BIG_BONED(Category.DEFENCE, 4, 20, false, "minecraft:giant"),
+    MIRROR_IMAGE(Category.DEFENCE, 4, 20, true, "minecraft:illusioner");
 
     public enum Category { MOVEMENT, DEFENCE, SENSES, OFFENCE, METABOLISM, LEGENDARY, MUTATION }
 

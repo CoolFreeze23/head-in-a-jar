@@ -389,7 +389,7 @@ public final class Shifts {
 
     /** Walks to its spot in the line; true when it is there (or as near as it will get). */
     private static boolean toLine(Mob mob, WorkerData d, TimeClockBlockEntity c) {
-        boolean there = walk(mob, d, lineSpot(c, Math.max(0, c.roster().indexOf(mob.getUUID()))), c.box());
+        boolean there = walk(mob, d, clear(mob, c, lineSpot(c, Math.max(0, c.roster().indexOf(mob.getUUID())))), c.box());
         if (there) face(mob, c);
         return there;
     }
@@ -413,13 +413,49 @@ public final class Shifts {
         return queueSpot(c, 0);
     }
 
+    /** Where this worker stands to punch in (one wider than a block stands back from the clock, {@link #clear}). */
+    public static BlockPos punchSpot(TimeClockBlockEntity c, Mob mob) {
+        return clear(mob, c, punchSpot(c));
+    }
+
+    /**
+     * 0.8.2: a spot by the clock for a worker wider than a block. Centred on a spot beside the clock, a sniffer (1.9
+     * wide) would stand on the clock and hide it; so it stands back, along the line from the clock out through the spot,
+     * the fewest blocks that keep its box off the clock (still within the clock's reach). Anyone a block wide or less,
+     * or with nowhere to stand back to: the spot as it was.
+     */
+    public static BlockPos clear(Mob mob, TimeClockBlockEntity c, BlockPos spot) {
+        if (spot == null || mob.getBbWidth() <= 1.0f || c.getLevel() == null) return spot;
+        BlockPos clock = c.getBlockPos();
+        int dx = Integer.signum(spot.getX() - clock.getX()), dz = Integer.signum(spot.getZ() - clock.getZ());
+        if (dx == 0 && dz == 0) {
+            dx = c.facing().getStepX();
+            dz = c.facing().getStepZ();
+        }
+        for (int step = 0; step <= 3; step++) {
+            BlockPos p = spot.offset(dx * step, 0, dz * step);
+            BlockPos s = step == 0 ? p : standable(c.getLevel(), p);
+            if (s == null || !Workforce.inBox(clock, s)) continue;
+            if (!covers(mob, s, clock)) return s;
+        }
+        return spot;
+    }
+
+    /** Whether this mob, standing centred on {@code at}, would overlap the clock's block or the block above it. */
+    public static boolean covers(Mob mob, BlockPos at, BlockPos clock) {
+        double half = mob.getBbWidth() / 2.0;
+        double x = at.getX() + 0.5, z = at.getZ() + 0.5;
+        AABB body = new AABB(x - half, at.getY(), z - half, x + half, at.getY() + mob.getBbHeight(), z + half);
+        return body.intersects(new AABB(clock.getX(), clock.getY(), clock.getZ(), clock.getX() + 1, clock.getY() + 2, clock.getZ() + 1));
+    }
+
     /**
      * Where this worker waits its turn to punch: its place in the queue in front of the clock, or for a swimmer (a squid
      * body, a fish in the water) the water by the clock, from where it punches once it has had its time to step up (the
      * clock takes a punch from anyone within reach of it). Null: a swimmer at a clock with no water within reach.
      */
     static BlockPos waitSpot(Mob mob, TimeClockBlockEntity c, int place) {
-        if (!swimmer(mob)) return queueSpot(c, place);
+        if (!swimmer(mob)) return clear(mob, c, queueSpot(c, place));
         return wetSpot(mob, c);
     }
 
@@ -572,6 +608,8 @@ public final class Shifts {
         }
         WorkTable.Spec spec = WorkTable.of(mob);
         if (spec != null && (spec.quirk("pleasant") || spec.quirk("nitwit"))) StaffBlocks.adjust(f, PLEASANT);
+        // 0.8.2: Desk Dressing round its clock (plants, the buttonhole, and by id fireflies, eyeblossoms, cinnabar, sulfur)
+        com.coolfreeze23.headinajar.staff.DeskDressing.dawn(c, mob, f);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
         mob.setData(ModRegistry.STAFF, f);
         // 0.7.2: under 15 two dawns running files Form 66-G

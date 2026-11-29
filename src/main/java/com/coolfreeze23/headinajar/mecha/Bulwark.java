@@ -266,6 +266,9 @@ public final class Bulwark {
     /** The Telekinesis module's rules for lifting a block (the same refusal reasons), applied to the Bulwark's fists. */
     static String whyNot(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState block) {
         if (block.isAir() || !block.getFluidState().isEmpty() && block.getFluidState().isSource()) return "mecha.lift.nothing";
+        // 0.8.2, Heritage Protection: lifted, a suspicious block loses its find
+        if (com.coolfreeze23.headinajar.heritage.Heritage.find(block)) return com.coolfreeze23.headinajar.heritage.Heritage.EVIDENCE;
+        if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) return com.coolfreeze23.headinajar.heritage.Heritage.HOLDING;
         if (block.hasBlockEntity()) return "tk.machine";
         float hardness = block.getDestroySpeed(level, pos);
         if (hardness < 0 || hardness > Config.TELEKINESIS_MAX_HARDNESS.get()) return "tk.too_hard";

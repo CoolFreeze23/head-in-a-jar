@@ -102,6 +102,7 @@ public final class GeneActives {
     /** Puts this class's event handlers on the game's bus (called once, from the mod's constructor). */
     public static void register() {
         NeoForge.EVENT_BUS.register(Events.class);
+        MirrorImages.register();
     }
 
     /** Every tick, both sides; {@code on} false: take every modifier of this class off. None of these genes has one. */
@@ -134,6 +135,8 @@ public final class GeneActives {
             case SPIT_GLAND -> spit(body, aim, level, GeneEffects.target(aim, body, GeneNumbers.SPIT_REACH), false);
             case FANG_LINE -> fangs(body, aim, level);
             case LEVITATION_BOLT -> bolt(body, aim, level);
+            // 0.8.2, from a fossil
+            case MIRROR_IMAGE -> MirrorImages.cast(body, aim, level);
             default -> NOT_MINE;
         };
         if (why == null) cd[which] = switch (gene) {
@@ -142,6 +145,7 @@ public final class GeneActives {
             case TONGUE -> GeneNumbers.TONGUE_COOLDOWN;
             case SPIT_GLAND -> GeneNumbers.SPIT_COOLDOWN;
             case FANG_LINE -> GeneNumbers.FANG_COOLDOWN;
+            case MIRROR_IMAGE -> GeneNumbers.MIRROR_COOLDOWN;
             default -> GeneNumbers.BOLT_COOLDOWN;
         };
         return why;

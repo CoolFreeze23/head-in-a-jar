@@ -34,7 +34,7 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider, Ha
     protected final ContainerData data = new ContainerData() {
         @Override
         public int get(int i) {
-            return i == 0 ? energy.getEnergyStored() / 10 : i == 1 ? progress : i == kind.data ? stall : value(i);
+            return i == 0 ? energy.getEnergyStored() / 10 : i == 1 ? shownProgress() : i == kind.data ? stall : value(i);
         }
 
         @Override
@@ -66,6 +66,11 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider, Ha
                 setChanged();
             }
         };
+    }
+
+    /** The progress the screen's arrow shows (a run longer than the arrow's own length shows it to scale). */
+    protected int shownProgress() {
+        return progress;
     }
 
     /** Synced number {@code i} (2 and up). */

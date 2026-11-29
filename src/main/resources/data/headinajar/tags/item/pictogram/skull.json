@@ -1,0 +1,31 @@
+{
+  "values": [
+    "minecraft:bone",
+    "minecraft:bone_meal",
+    "minecraft:rotten_flesh",
+    "minecraft:string",
+    "minecraft:spider_eye",
+    "minecraft:slime_ball",
+    "minecraft:ender_pearl",
+    "minecraft:blaze_rod",
+    "minecraft:ghast_tear",
+    "minecraft:phantom_membrane",
+    "minecraft:leather",
+    "minecraft:feather",
+    "minecraft:ink_sac",
+    "minecraft:glow_ink_sac",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:rabbit_hide",
+    "minecraft:rabbit_foot",
+    "minecraft:shulker_shell",
+    "minecraft:nautilus_shell",
+    "minecraft:turtle_scute",
+    "minecraft:armadillo_scute",
+    "minecraft:skeleton_skull",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:zombie_head",
+    "minecraft:creeper_head",
+    "minecraft:piglin_head"
+  ]
+}

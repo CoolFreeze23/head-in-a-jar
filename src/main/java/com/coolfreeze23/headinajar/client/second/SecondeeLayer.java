@@ -162,6 +162,15 @@ public final class SecondeeLayer {
             extra = new JarredHeadRenderer.Extra(0, 0, -DRY_SAG, 0, JarredHeadRenderer.Dress.NONE);
         }
         float age = host.tickCount + pt;
+        // 0.8.2: a truffle pig's root dips the jar forward and down with each stroke
+        float dip = TruffleRoot.dip(host, pt);
+        if (dip > 0) {
+            pose.pushPose();
+            pose.translate(0, -TruffleRoot.DROP * dip, -TruffleRoot.REACH * dip);
+            JarredHeadRenderer.drawJar(s.head, s.villager, s.size, s.jar, pose, buffers, light, age, yaw, pitch + TruffleRoot.PITCH * dip, 1, extra);
+            pose.popPose();
+            return;
+        }
         JarredHeadRenderer.drawJar(s.head, s.villager, s.size, s.jar, pose, buffers, light, age, yaw, pitch, 1, extra);
     }
 

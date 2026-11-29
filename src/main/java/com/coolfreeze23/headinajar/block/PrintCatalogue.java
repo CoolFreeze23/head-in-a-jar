@@ -140,6 +140,8 @@ public final class PrintCatalogue {
         if (!template.is(ModRegistry.DNA_FRACTION.get())) return Verdict.no(null, 0, "printer.not_fraction");
         int quality = GeneticsItems.quality(template);
         EntityType<?> type = GeneticsItems.species(template);
+        // 0.8.2: a fraction spun from a fossil is for reading only
+        if (com.coolfreeze23.headinajar.heritage.FossilRecord.fossil(template)) return Verdict.no(type, quality, "printer.fossil");
         if (quality < MIN_QUALITY) return Verdict.no(type, quality, "printer.poor", quality);
         if (type == EntityType.PLAYER) return Verdict.no(type, quality, "printer.player");
         if (type != null) {
@@ -150,6 +152,8 @@ public final class PrintCatalogue {
             if (type.is(SawTable.HEAD_ONLY)) return Verdict.no(type, quality, "printer.all_head", type.getDescription());
         }
         if (type == null) return Verdict.no(null, quality, "lab.sequencer.unreadable");
+        // 0.8.2: the sniffer is the one creature the company cannot print: it comes out of the ground
+        if (type == EntityType.SNIFFER) return Verdict.no(type, quality, ANTIQUE);
         EntityDimensions box = type.getDimensions();
         if (box.height() > DOOR_HEIGHT) return Verdict.no(type, quality, "printer.too_tall");
         if (box.width() > DOOR_WIDTH) return Verdict.no(type, quality, "printer.too_wide");
@@ -171,10 +175,19 @@ public final class PrintCatalogue {
     /** The refusal keys the screen can show from a synced number (index 0 is "no refusal"). */
     public static final String[] REASONS = {"", "printer.not_licensed", "printer.not_fraction", "printer.poor", "printer.player",
             "printer.boss", "printer.licence", "printer.facilities", "printer.all_head", "lab.sequencer.unreadable",
-            "printer.too_tall", "printer.too_wide", "printer.not_approved"};
+            "printer.too_tall", "printer.too_wide", "printer.not_approved",
+            // 0.8.2 (appended: the screen reads them by number)
+            "printer.fossil"};
+
+    /**
+     * 0.8.2: the sniffer's own refusal. Not in {@link #REASONS}, whose numbers older screens read: it is synced as "too
+     * wide" (true of a sniffer, and what an older screen says), and a screen that knows it says this instead.
+     */
+    public static final String ANTIQUE = "printer.antique";
 
     public static int reasonCode(String reason) {
         if (reason == null) return 0;
+        if (ANTIQUE.equals(reason)) reason = "printer.too_wide";
         for (int i = 1; i < REASONS.length; i++) if (REASONS[i].equals(reason)) return i;
         return 0;
     }

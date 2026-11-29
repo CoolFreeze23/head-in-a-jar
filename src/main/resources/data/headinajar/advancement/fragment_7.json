@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "fragment_7"
+      }
+    }
+  }
+}

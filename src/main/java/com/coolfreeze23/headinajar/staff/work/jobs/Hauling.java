@@ -50,6 +50,9 @@ final class Hauling {
         /** Sorting's extra filters on the card (null: printed before 0.7.2, or Hauling) and how many a stop the worker reads. */
         CardFilters filters;
         int allowance = 1;
+        /** 0.8.2: where the card's pictures are, and whether the worker reads words or only pictures. */
+        ServerLevel level;
+        boolean literate = true;
 
         Trip(Order.Card card) {
             this.card = card;
@@ -57,7 +60,7 @@ final class Hauling {
 
         /** Where a stack may go on this card, read with the worker's grade on a 0.7.2 Sorting card. */
         List<Order.Stop> to(ItemStack stack, boolean sorting) {
-            return CardFilters.destinations(card.order(), stack, sorting, filters, allowance);
+            return com.coolfreeze23.headinajar.heritage.Pictograms.destinations(level, card.order(), stack, sorting, filters, allowance, literate);
         }
 
         void aim(Order.Stop s) {
@@ -74,14 +77,19 @@ final class Hauling {
         // a 0.7.2 Sorting card's extra filters, read from the card each think, and the worker's grade's share of them
         CardFilters filters = sorting ? CardFilters.of(stackOf(level, d)) : null;
         int allowance = filters == null ? 1 : CardFilters.allowance(mob);
+        boolean literate = !com.coolfreeze23.headinajar.heritage.Pictograms.illiterate(spec);
         if (t != null) {
             t.filters = filters;
             t.allowance = allowance;
+            t.level = level;
+            t.literate = literate;
         }
         if (t == null) {
             t = new Trip(card);
             t.filters = filters;
             t.allowance = allowance;
+            t.level = level;
+            t.literate = literate;
             d.task = t;
             // a load carried over from before (another card, a reload): where it goes on this card
             for (ItemStack s : d.carried) {
@@ -302,6 +310,8 @@ final class Hauling {
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, load.copy(), false);
         mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         if (rest.getCount() < load.getCount() && wrong) com.coolfreeze23.headinajar.staff.work.Workforce.say(mob, "misfiled");
+        // 0.8.2: a zombie filing into a picture (Hieroglyphics)
+        if (sorting && !wrong && rest.getCount() < load.getCount()) com.coolfreeze23.headinajar.heritage.Pictograms.delivered(level, mob, dest, load);
         if (rest.isEmpty()) {
             pop(d, t);
             if (!d.carrying()) {

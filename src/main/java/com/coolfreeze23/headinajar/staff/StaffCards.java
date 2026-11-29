@@ -84,7 +84,9 @@ public final class StaffCards {
         row(rows, "species", type.getDescription(), registries);
         row(rows, "department", department(type), registries);
         row(rows, "employer", Staff.employer(f), registries);
-        row(rows, "joined", Component.translatable("screen.headinajar.file.joined_value", Staff.shown(f.joined), Math.max(0, day - f.joined)), registries);
+        // 0.8.2: No. 0000 joined before records began
+        row(rows, "joined", f.zero() ? com.coolfreeze23.headinajar.supplier.Lines.of("screen.headinajar.file.joined_before")
+                : Component.translatable("screen.headinajar.file.joined_value", Staff.shown(f.joined), Math.max(0, day - f.joined)), registries);
         row(rows, "morale", morale(f, type), registries);
         row(rows, "wage", wage(f, type, day), registries);
         // the bowl: what is in it, and how many days of lunch that is

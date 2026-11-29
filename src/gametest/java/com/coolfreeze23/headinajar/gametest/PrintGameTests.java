@@ -224,7 +224,7 @@ public class PrintGameTests {
     public static void aSpiderWillNotFitThroughTheDoor(GameTestHelper h) {
         ServerPlayer p = player(h, FLOOR.east(3));
         refused(h, p, EntityType.SPIDER, 80, "printer.too_wide");
-        for (EntityType<?> type : List.of(EntityType.PANDA, EntityType.TURTLE, EntityType.HORSE, EntityType.POLAR_BEAR, EntityType.SNIFFER)) {
+        for (EntityType<?> type : List.of(EntityType.PANDA, EntityType.TURTLE, EntityType.HORSE, EntityType.POLAR_BEAR)) {
             h.assertValueEqual(verdict(type), "printer.too_wide", String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(type)));
         }
         done(h, p);

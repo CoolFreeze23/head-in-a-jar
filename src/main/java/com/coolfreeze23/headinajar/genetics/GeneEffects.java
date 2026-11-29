@@ -104,6 +104,11 @@ public final class GeneEffects {
         set(e, Attributes.ATTACK_KNOCKBACK, "mutant_might", on ? 0.5 * s(e, Gene.MUTANT_MIGHT) * k : 0, AttributeModifier.Operation.ADD_VALUE);
         set(e, Attributes.ARMOR, "pachyderm_hide", on ? 3 * s(e, Gene.PACHYDERM_HIDE) * k : 0, AttributeModifier.Operation.ADD_VALUE);
         set(e, Attributes.KNOCKBACK_RESISTANCE, "pachyderm_hide", on ? 0.3 * s(e, Gene.PACHYDERM_HIDE) * k : 0, AttributeModifier.Operation.ADD_VALUE);
+        // 0.8.2, Big Boned (the giant, from a fossil): more of you and harder to shift; the cost, a slower walk (a mecha's
+        // walk is MechaLogic.riddenSpeed's). "You duck" is the cost line's.
+        set(e, Attributes.MAX_HEALTH, "big_boned", on ? GeneNumbers.BIG_BONED_HEALTH * s(e, Gene.BIG_BONED) * k : 0, AttributeModifier.Operation.ADD_VALUE);
+        set(e, Attributes.KNOCKBACK_RESISTANCE, "big_boned", on ? GeneNumbers.BIG_BONED_KNOCKBACK * s(e, Gene.BIG_BONED) * k : 0, AttributeModifier.Operation.ADD_VALUE);
+        set(e, Attributes.MOVEMENT_SPEED, "big_boned", on && has(e, Gene.BIG_BONED) ? GeneNumbers.BIG_BONED_SLOW : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         boolean daylight = e.level().isDay() && e.level().canSeeSky(e.blockPosition());
         set(e, Attributes.MOVEMENT_SPEED, "photophobia", on && has(e, Gene.PHOTOPHOBIA) && daylight ? -0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (e instanceof Player p) set(e, NeoForgeMod.CREATIVE_FLIGHT, "draconic_wings", on && has(e, Gene.DRACONIC_WINGS) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);

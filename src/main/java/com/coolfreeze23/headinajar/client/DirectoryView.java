@@ -331,9 +331,11 @@ public final class DirectoryView {
         return type == null ? Component.literal(id) : type.getDescription();
     }
 
-    /** Who filed it: a name, or the DNA Sequencer for a machine's read. */
+    /** Who filed it: a name ("you" for this player's own, 0.8.2), or the DNA Sequencer for a machine's read. */
     static Component filer(String by) {
-        return by == null || by.isEmpty() ? Component.translatable("block.headinajar.dna_sequencer") : Component.literal(by);
+        if (by == null || by.isEmpty()) return Component.translatable("block.headinajar.dna_sequencer");
+        var me = Minecraft.getInstance().player;
+        return me != null && by.equals(me.getGameProfile().getName()) ? Component.translatable("gui.headinajar.directory.you") : Component.literal(by);
     }
 
     // --- input ---------------------------------------------------------------------------------------------------

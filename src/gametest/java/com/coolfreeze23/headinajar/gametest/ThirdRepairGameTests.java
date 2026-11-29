@@ -428,12 +428,12 @@ public class ThirdRepairGameTests {
         // and the library agrees: three auto-reads take Spider Climb to a Draft, two don't
         float gain = Genetics.readGain(80, LabMachines.Sequencer.AUTO_ACCURACY, 1);
         h.assertTrue(gain * 2 < 30 && gain * 3 >= 30, "gain " + gain);
-        // every natural creature carries a gene since 0.6.2: the giant is one of the three that still carry none
-        ItemStack giant = GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.GIANT, 80);
+        // every natural creature carries a gene since 0.6.2: the zombie horse is the one that still carries none (0.8.2)
+        ItemStack giant = GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.ZOMBIE_HORSE, 80);
         tip.clear();
         giant.getItem().appendHoverText(giant, net.minecraft.world.item.Item.TooltipContext.EMPTY, tip, TooltipFlag.NORMAL);
         h.assertTrue(tip.stream().anyMatch(c -> c.getContents() instanceof TranslatableContents t && t.getKey().equals("item.headinajar.sample.no_genes")),
-                "a giant's fraction does not say it carries nothing");
+                "a zombie horse's fraction does not say it carries nothing");
         h.succeed();
     }
 

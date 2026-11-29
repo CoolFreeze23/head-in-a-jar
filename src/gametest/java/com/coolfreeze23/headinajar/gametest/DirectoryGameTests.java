@@ -134,7 +134,11 @@ public class DirectoryGameTests {
             h.assertTrue(s.button(r, LabMachines.Sequencer.CALL + LabMachines.Sequencer.encode(LabMachines.Sequencer.bases(seed))), "setup: the read was refused");
             h.assertTrue(alone.has(Stamp.SAMPLED, "minecraft:rabbit"), "a Sequencer's read did not file the species for its owner");
             h.assertFalse(team.has(Stamp.SAMPLED, "minecraft:rabbit"), "a Sequencer's read filed for someone else's key");
-            h.assertTrue("".equals(alone.filedBy().get("minecraft:rabbit")), "a machine's read was filed under a name: " + alone.filedBy().get("minecraft:rabbit"));
+            // 0.8.2: a read by hand is filed in the caller's name; an auto-read is the machine's ("")
+            h.assertTrue(r.getGameProfile().getName().equals(alone.filedBy().get("minecraft:rabbit")), "a read by hand was not filed in the caller's name: " + alone.filedBy().get("minecraft:rabbit"));
+            s.items().setStackInSlot(0, GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.FOX, 80));
+            h.assertTrue(s.read(h.getLevel(), LabMachines.Sequencer.AUTO_ACCURACY), "setup: the auto-read failed");
+            h.assertTrue("".equals(alone.filedBy().get("minecraft:fox")), "a machine's read was filed under a name: " + alone.filedBy().get("minecraft:fox"));
         } finally {
             disband(h, name);
         }

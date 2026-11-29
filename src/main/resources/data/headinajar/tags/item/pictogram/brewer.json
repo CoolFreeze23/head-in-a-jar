@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:potion",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion",
+    "minecraft:glass_bottle",
+    "minecraft:nether_wart",
+    "minecraft:blaze_powder",
+    "minecraft:fermented_spider_eye",
+    "minecraft:sugar",
+    "minecraft:glistering_melon_slice",
+    "minecraft:magma_cream",
+    "minecraft:glowstone_dust",
+    "minecraft:dragon_breath",
+    "minecraft:brewing_stand"
+  ]
+}

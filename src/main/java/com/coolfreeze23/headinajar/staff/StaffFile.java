@@ -17,13 +17,18 @@ import java.util.UUID;
  * the day it joined, its last eight history lines, and for staff on the payroll its morale and pay record. It lives on
  * the creature (an attachment), in a jarred head item's data ({@code "Staff"}), on a placed head, or in the data of a
  * head at a station. History lines are language keys with a day and an argument, so each reader sees their own
- * language. A file with number 0 is no file.
+ * language. A file with number 0 is no file; {@link #ZERO} is No. 0000 (0.8.2), the one number HR never issued.
  */
 public final class StaffFile {
     /** History lines kept; the oldest is dropped first. */
     public static final int HISTORY = 8;
     /** Longest given name, in characters. */
     public static final int NAME = 16;
+    /**
+     * 0.8.2: Staff No. 0000, the first sniffer hatched from an excavated egg in a world. Not 0 (that is "no file"), and
+     * never reached by the register's counter: it is printed "0000" ({@code Staff.number}) and ranks before No. 0001.
+     */
+    public static final int ZERO = Integer.MAX_VALUE;
 
     /** One history line: its key ({@code staff.headinajar.history.<k>}), the day and one argument (a name, a station). */
     public record Entry(String k, long d, String a) {
@@ -90,6 +95,10 @@ public final class StaffFile {
         public boolean grievance;
         /** The last day a living worker had cake (-1 never): one a day, as a plinth head's. */
         public long cakeDay = -1;
+        /** 0.8.2: the game time it hatched on a site of its employer's (-1 never): Work Experience until it is hired. */
+        public long hatched = -1;
+        /** 0.8.2: the game time a creature hatched on site grew up (-1 not yet, or not known). */
+        public long grown = -1;
 
         public static final Codec<Career> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("grade", 0).forGetter(c -> c.grade),
@@ -101,8 +110,10 @@ public final class StaffFile {
                 Codec.LONG.optionalFieldOf("promotedDay", -1L).forGetter(c -> c.promotedDay),
                 Codec.INT.optionalFieldOf("link", 0).forGetter(c -> c.link),
                 Codec.BOOL.optionalFieldOf("grievance", false).forGetter(c -> c.grievance),
-                Codec.LONG.optionalFieldOf("cakeDay", -1L).forGetter(c -> c.cakeDay)
-        ).apply(i, (grade, tasksAtReview, reviewedDay, grievances, unpaid, unpaidRun, promotedDay, link, grievance, cakeDay) -> {
+                Codec.LONG.optionalFieldOf("cakeDay", -1L).forGetter(c -> c.cakeDay),
+                Codec.LONG.optionalFieldOf("hatched", -1L).forGetter(c -> c.hatched),
+                Codec.LONG.optionalFieldOf("grown", -1L).forGetter(c -> c.grown)
+        ).apply(i, (grade, tasksAtReview, reviewedDay, grievances, unpaid, unpaidRun, promotedDay, link, grievance, cakeDay, hatched, grown) -> {
             Career c = new Career();
             c.grade = Math.max(0, Math.min(3, grade));
             c.tasksAtReview = tasksAtReview;
@@ -114,13 +125,15 @@ public final class StaffFile {
             c.link = link;
             c.grievance = grievance;
             c.cakeDay = cakeDay;
+            c.hatched = hatched;
+            c.grown = grown;
             return c;
         }));
 
         /** Whether every value is its default (then nothing is saved: an old file stays byte for byte as it was). */
         public boolean blank() {
             return grade == 0 && tasksAtReview == 0 && reviewedDay == -1 && grievancesSinceReview == 0 && unpaidSinceReview == 0
-                    && unpaidRun == 0 && promotedDay == -1 && link == 0 && !grievance && cakeDay == -1;
+                    && unpaidRun == 0 && promotedDay == -1 && link == 0 && !grievance && cakeDay == -1 && hatched == -1 && grown == -1;
         }
     }
 
@@ -171,6 +184,21 @@ public final class StaffFile {
     /** A file is real once it has a number. */
     public boolean filed() {
         return number > 0;
+    }
+
+    /** 0.8.2: Staff No. 0000. */
+    public boolean zero() {
+        return number == ZERO;
+    }
+
+    /** 0.8.2: hatched on site and never yet on the payroll: its status is Work Experience. */
+    public boolean workExperience() {
+        return career != null && career.hatched >= 0 && !staff();
+    }
+
+    /** Its place in seniority, lowest first: its number, with No. 0000 before No. 0001. */
+    public long seniority() {
+        return zero() ? 0 : number;
     }
 
     /** On the payroll: it has been paid by hand once (a trophy has no morale). */

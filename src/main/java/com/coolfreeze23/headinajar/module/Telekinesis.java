@@ -179,6 +179,9 @@ public final class Telekinesis {
     /** Why this block can't be lifted (a refusal reason), or null when it can. */
     private static String whyNot(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState block) {
         if (block.isAir() || !block.getFluidState().isEmpty() && block.getFluidState().isSource()) return "tk.nothing";
+        // 0.8.2, Heritage Protection: lifted, a suspicious block loses its find
+        if (com.coolfreeze23.headinajar.heritage.Heritage.find(block)) return com.coolfreeze23.headinajar.heritage.Heritage.EVIDENCE;
+        if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) return com.coolfreeze23.headinajar.heritage.Heritage.HOLDING;
         if (block.hasBlockEntity()) return "tk.machine";
         float hardness = block.getDestroySpeed(level, pos);
         if (hardness < 0 || hardness > Config.TELEKINESIS_MAX_HARDNESS.get()) return "tk.too_hard";

@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:non_human_resources",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "prior_art"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:personnel_record"
+    },
+    "title": {
+      "translate": "advancements.headinajar.prior_art.title",
+      "fallback": "Prior Art"
+    },
+    "description": {
+      "translate": "advancements.headinajar.prior_art.description",
+      "fallback": "Find a record from before the company"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

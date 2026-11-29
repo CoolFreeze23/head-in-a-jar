@@ -595,10 +595,11 @@ Collect it after dark, or under a roof." Breaking the printer mid-print gives ba
 template. With the slot empty the printer prints your own body exactly as before.
 
 Refusals: "Templates are DNA Fractions. Spin a Blood Sample first.", "Too poor a fraction to print from (quality 32).
-Bring 40 or more.", "That model will not fit through the door." (spider, panda, turtle), "That model is too tall for
-the booth.", "Bosses are not printed. Legal has been very clear.", "Our licence does not cover that model." (warden,
-elder guardian), "We print flesh. Golems and spirits are Facilities' business.", "A Slime is all head. There is no
-body to print.", "That model is not on our approved list." (creatures from other mods), and, with
+Bring 40 or more.", "That model will not fit through the door." (spider, panda, turtle), "We do not print antiques.
+Hatch one." (a sniffer), "Fossils are for reading. We do not print the extinct." (a fossil fraction), "That model is too
+tall for the booth.", "Bosses are not printed. Legal has been very clear.", "Our licence does not cover that model."
+(warden, elder guardian), "We print flesh. Golems and spirits are Facilities' business.", "A Slime is all head. There is
+no body to print.", "That model is not on our approved list." (creatures from other mods), and, with
 `genetics.specimenPrinting` off, "Specimen printing is not licensed on this server."
 
 ---
@@ -978,6 +979,7 @@ What you can lift: any creature, a dropped item, a placed head jar, and any sing
 |---|---|
 | nothing, air or a liquid | "Nothing in reach to lift. Look straight at it." |
 | a chest, a furnace, any machine | "Machines and chests stay put. Lift a plain block." |
+| suspicious sand or gravel | "That is evidence. Brush it where it lies." |
 | bedrock, anything harder than obsidian | "Too hard to budge. Pick something softer." |
 | a door, a tall flower, a bed | "Too awkward to lift in one piece. Try a single block." |
 | a block you may not break there | "You may not move that here. It isn't yours to move." |
@@ -1323,9 +1325,10 @@ sync and abilities (see [Other mods](#other-mods)).
 Aimed abilities with nothing in sight: "Nothing there to aim at. Look at a target." Times below are the cooldowns.
 
 **The sniffer** digs only from dry ground and stands still while it digs, your jar going down with its front. It
-remembers where it dug as a wild sniffer does (its last 20 spots, saved with it), and it is the one body with a trait
-of its own nose: from 25% sync, Keen Nose's puffs off suspicious sand and gravel are yours. The first ride brings a
-memo: "Sniffers are an endangered species. This one is now a company vehicle. Please drive it gently."
+remembers where it dug as a wild sniffer does (its last 20 spots, saved with it), and it is the one body with a trait of
+its own nose: from 25% sync, Keen Nose's puffs off suspicious sand and gravel are yours. The first ride brings a memo:
+"Sniffers are an endangered species. This one is now a company vehicle. Please drive it gently." Inside a trail ruin,
+one dig in 10 also turns up a **Personnel Record (Fragment)** (see [The Employee Handbook](#the-employee-handbook)).
 
 <details><summary>Every vanilla host</summary>
 
@@ -1601,6 +1604,15 @@ occasionally misplace them."
   "on file" until it is fitted or paid again. Nothing about how a Turret, Array, Mount or Socket works changes.
 - **Jade** shows anyone "No. 0012 · Livestock · Steve's staff" (or "Employer: on file") on a creature, a placed head
   or a station; the name, "Bessie (Cow)", only to the employer and players they trust.
+- **Hatched on site:** a sniffer egg that hatches inside one of your Time Clock sites (see [The
+  workforce](#the-workforce)) hatches onto the register: the snifflet has a number and a file at once, "Hatched on site,
+  day 12.", with whoever set the egg down as its employer, and is on **Work Experience** ("No. 0042 · Field Office ·
+  Work Experience" on Jade) until it grows up, 40 minutes later. The Lanyard still refuses it as a baby. Hired within a
+  day of growing up, it starts as an Associate: "Work Experience complete, day 15. Joined as an Associate." An egg
+  brushed out of a warm ocean ruin says "Excavated. Provenance: before records began." The first of those to hatch on a
+  site in a world is **Staff No. 0000**: "Joined: before records began. Previous employer: unknown." HR did not issue
+  the number and never issues it again; when it dies its employer is told "There was only ever one." Advancement
+  **Before Records Began**.
 - **The file card:** **Sneak** and **Use** a placed head with an empty main hand (whatever is in your other hand): its
   number, name, species, department, employer, the day it joined, morale, wage, jar, genes and history. Its employer, or
   someone they trust, can rename it there (16 characters; the name lives in the file and is never a name tag, so it
@@ -1651,7 +1663,8 @@ occasionally misplace them."
   in their own language) and on your action bar: "Moo." (HR translates: "Is there a canteen?"). Every species has two
   to four lines and never says the same one twice running; a second ring within a second is ignored. Anyone may ring
   anyone's head. A head that needed a Reinforced or Executive Jar says its noise and "It is a snug fit." the first time
-  it is ever rung (once, wherever it is set down after).
+  it is ever rung (once, wherever it is set down after); a sniffer head with a Talent Scout report to give gives that
+  first, and says it at a later ring.
 - **Lunch:** the plinth has a bowl on its front corner. **Use** a Nutrient Broth Bucket on the plinth: the bowl fills
   (1,000 mB) and the empty bucket comes back. A head eats 1 mB every 72 ticks, so a bucket is three in-game days of
   lunch; a spoon taps the bowl about once a minute while it eats. The first lunch hires a trophy, its feeder the
@@ -1699,6 +1712,29 @@ occasionally misplace them."
   panda, open sky for a zombie, skeleton or phantom, a hot biome for a polar bear, the Overworld for a strider, warped
   fungus within 8 for a hoglin). Any time: a cake used on it +40, once a day ("It is not hungry for cake."; on a station
   head "The Board does not eat cake. It takes broth."); a blood sample -10. Heads at stations stay Content.
+- **Desk Dressing** moves it too, at dawn, for a placed head on staff (and, for plants, staff at a Time Clock). All the
+  bonuses together give at most +5 a dawn ("Decor is capped at +5. The rest is just furniture."); the penalties always
+  count in full.
+  - **Family photo:** a decorated pot within 4 blocks with a pottery sherd of the head's own kind (Snort for a sniffer,
+    Howl a wolf, Archer or Skull a skeleton, stray or bogged, Danger a creeper, Guster a breeze, Angler a fish, Friend a
+    villager, Heart anyone): +3, one photo a head, and the head turns to look at it now and then. A Heartbreak sherd on
+    the pot: -3, "Someone keeps a picture of their ex on the desk." A photo broken with a tool or a projectile (by
+    hand, or with Silk Touch, it comes away whole) costs its head 10 at once: "Someone broke Bessie's photo. Bessie has
+    noticed. Bessie will remember." Advancement **Family Values**.
+  - **Office plants:** a potted plant within 4 blocks of a head or a Time Clock +2, a potted torchflower +4 instead ("An
+    ancient specimen.", advancement **Green Fingers**), a potted dead bush -2 ("Facilities has been informed."). One
+    good plant counts.
+  - **The brush:** use a brush on a placed head on staff once a day: dust, a glint on the glass, one point of the
+    brush's wear, "Dusted. It appreciates the attention." and +2 at the next dawn. Again the same day: "Already dusted
+    today. Any more would be polishing." A trophy: "Dusted. Trophies appreciate nothing."
+  - **The buttonhole:** a small flower on your own living Team Lead, once a day: it wears it on its badge until dawn,
+    +5 ("Buttonhole for Bessie: Poppy. It has been told it looks nice."). Below Team Lead: "Buttonholes are for Team
+    Leads. Bessie has been told to aspire."
+  - **With Vanilla Backport:** a firefly bush within 8 of a Time Clock cheers its Night shift, +2 ("The night shift
+    likes the fireflies. It is the only thing it likes."); a potted open eyeblossom within 2 of a head or 8 of a clock
+    makes the staff it watches work 1.2 times as fast and costs them 3 ("It looked at me all night."); polished
+    cinnabar, cinnabar bricks or chiseled cinnabar within 4 of a promoted head or a Team Lead +2 ("Befitting."); sulfur
+    or potent sulfur within 4 -2 ("It smells of eggs."), but +2 for a sulfur cube ("It smells of home.").
 - **Goodbyes:** a member of staff broken off its plinth, or taken out of a Turret Pedestal, says goodbye where it stood:
   "Clearing my desk." (a zombie: "Braaains." (HR translates: "I'll see myself out.")).
 - The server value `heads.deskJobs` turns desk jobs off (titles, bells and lunch stay).
@@ -1893,7 +1929,8 @@ The details, and what each frame says when it won't:
   (bosses), "... has not authorised handling. Ask them to trust you." (a player who has not trusted you and is not on
   your team), "No room overhead to carry Cow. Find open sky." It lets go by itself with "Load released: the ceiling is
   too low to carry it.", "Load released: no charge left to hold it." or "Load released: the fists vent with the rest."
-  Blocks follow the Telekinesis rules, and a thrown block can hurt what it lands on.
+  Blocks follow the Telekinesis rules, and a thrown block can hurt what it lands on. Suspicious sand and gravel stay
+  where they are: "That is evidence. Brush it where it lies."
 - **Colossus:** "Siege starts from a standstill. Stop first.", "No footing for Siege. Land first.", "Planning refuses a
   site under water. Find dry ground.", "The ground won't take the spades. Find solid ground.", "No room behind for the
   outriggers. Find open ground behind." (it needs 2.4 blocks clear to each side and 3.5 behind), "Not enough charge
@@ -1970,6 +2007,13 @@ Fist, Grapple Hook, Excavator Scoop and Hemo-Syringe strike; the Riot Shield and
 a raised guard jolts the arm back. The fist's blow and the syringe's jab land when the arm gets there, a moment after
 the press, and the Arc Cannon fires on its recoil; the cost is paid at the press. The Manipulator Hand holds your
 selected item in its claw.
+
+**Heritage Protection.** No mecha tool destroys a find. The Excavator Scoop and the Drill Arm's 3x3 head go round
+suspicious sand and gravel and say so once a press: "Skipped 2 suspicious blocks. Those are for a brush." The Drill
+aimed straight at one will not start on it ("That is a find. Brush it where it lies."), and the Tractor Beam and the
+Bulwark will not lift one ("That is evidence. Brush it where it lies."). The ground a find rests on stands too, so
+digging under one never drops it ("That is holding up a find. Brush the find first."). A brush is the way in; a jar's
+Manipulator Arm can use one by hand.
 
 ### Power, heat and mass
 
@@ -2189,15 +2233,15 @@ something." and "That arm is still cycling. One moment." apply throughout.
 
 | Module | Mass | Recipe | What it does | Key | Slider |
 |---|---|---|---|---|---|
-| **Drill Arm** | 70 kg | 3 Diamond, 1 Iron Block, 1 Servo | Mines the block within 6 as an iron pickaxe would, 50 FE and 1 heat a block, into the Cargo Hold if fitted. "This ground is protected. Dig somewhere else." | hold | Torque: speed; from 50% a 3x3 head at half speed |
+| **Drill Arm** | 70 kg | 3 Diamond, 1 Iron Block, 1 Servo | Mines the block within 6 as an iron pickaxe would, 50 FE and 1 heat a block, into the Cargo Hold if fitted. "This ground is protected. Dig somewhere else." Never a suspicious block: "That is a find. Brush it where it lies." | hold | Torque: speed; from 50% a 3x3 head at half speed |
 | **Chainsaw Arm** | 60 kg | 3 Iron Ingot, 2 Shears, 1 Servo | On a creature within 4: 8 damage, 40 FE. Held on a log for under a second: fells the whole tree (up to 128 logs), 40 FE and 0.5 heat a log. "The chainsaw wants a creature or a log. Aim at one." | press, hold | none |
 | **Hydraulic Fist** | 90 kg | 5 Piston, 1 Servo | On a creature within 4.5: 10 to 22 damage and knockback. 300 to 1,500 FE, up to 4 heat. Once every 0.6 seconds. | press | Force: damage, knockback and cost |
 | **Grapple Hook** | 30 kg | 2 Tripwire Hook, 1 Servo | A creature within 32 is yanked to you; otherwise you are pulled to the block you aim at. 800 FE a throw, hit or miss, once a second. A player is yanked only if they trust you (teammates count); otherwise the hook stays put and costs nothing: "... has not authorised handling. Ask them to trust you." | press | none |
-| **Tractor Beam** | 50 kg | 1 Telekinesis Module, 1 Servo | Grab a creature or a loose block within 24, hold to carry it, let go to drop it. 80 FE a tick. "The beam won't take that. It isn't yours to move." A player is taken only if they trust you (teammates count): "... has not authorised handling. Ask them to trust you." | press, hold | none |
+| **Tractor Beam** | 50 kg | 1 Telekinesis Module, 1 Servo | Grab a creature or a loose block within 24, hold to carry it, let go to drop it. 80 FE a tick. "The beam won't take that. It isn't yours to move." A suspicious block: "That is evidence. Brush it where it lies." A player is taken only if they trust you (teammates count): "... has not authorised handling. Ask them to trust you." | press, hold | none |
 | **Rivet Gun** | 45 kg | 2 Iron Ingot, 1 Crossbow, 1 Servo | Five rivets a second, one Iron Nugget (Cargo Hold or inventory), 30 FE and 0.5 heat each. "Out of rivets. Carry iron nuggets." | hold | none |
 | **Riot Shield** | 80 kg | 5 Mecha Plating, 1 Shield | Hits from the front do a fifth of their damage. | hold | none |
 | **Manipulator Hand** | 30 kg | 3 Iron Ingot, 1 Servo | Uses your selected hotbar item like a hand on a block within 6 or in the air; a creature within 6 is hit with it. 50 FE. | press | none |
-| **Excavator Scoop** | 80 kg | 4 Iron Shovel, 1 Servo | Digs 3x3 of dirt, sand and gravel at a time, 20 FE a block, into the Cargo Hold if fitted. | hold | none |
+| **Excavator Scoop** | 80 kg | 4 Iron Shovel, 1 Servo | Digs 3x3 of dirt, sand and gravel at a time, 20 FE a block, into the Cargo Hold if fitted. Suspicious sand and gravel are left standing: "Skipped 2 suspicious blocks. Those are for a brush." | hold | none |
 | **Flamethrower** | 50 kg | 2 Blaze Powder, 1 Fire Charge, 1 Servo | A cone of fire 7 blocks long. Sets creatures alight for 4 seconds, 1 fire damage a hit. 60 FE and 8 heat a tick. | hold | Spread: narrow to wide cone |
 | **Arc Cannon** | 85 kg | 2 Lightning Rod, 1 Tesla Node, 1 Servo | A bolt to the first creature within 16 that jumps on to up to three hostiles nearby. 6,000 FE, 25 heat. "That arm needs 6 kFE. Recharge at the Assembly Gantry." | press | Charge: 8 to 16 damage, 0.5 to 2 seconds between shots |
 | **Hemo-Syringe** | 25 kg | 1 Precision Syringe, 1 Servo | On a creature within 4: 4 damage, the frame mends a tenth of it, and a Blood Sample (quality up to 80, less from a hurt, poisoned or burning creature) goes to the Cargo Hold or your inventory. 20 FE. "Players don't give blood here. Aim at a creature." Like the hand syringes it does not get through the thick hide of a boss, the Elder Guardian or the Warden: "Its hide is too thick: use a Leviathan Needle". A bloodless creature is not jabbed either; the line names the tool it takes, "Wrong tool for this creature. Use the Oil Tap." for an iron golem. | press | none |
@@ -2293,8 +2337,8 @@ and comes back out.
   **Blood Bank**. The server value `heads.livingLibrary` turns it off.
 
 A sample's tooltip shows its quality, the creature's blood type, the genes it carries, and how many auto-reads of
-samples this good it takes to read each gene to a Draft. A creature with no genes (a giant, or a creature from a mod
-with none) says "Carries no readable genes".
+samples this good it takes to read each gene to a Draft. A creature with no genes (a zombie horse, or a creature from
+a mod with none) says "Carries no readable genes".
 
 **Blood types.** Warm, cold and ichor are all flesh and mix. Ender, brimstone, grave and arcane match only
 themselves. Marrow, oil and ecto are bloodless. Players are warm. A serum can be rejected when a gene in it comes only
@@ -2338,6 +2382,18 @@ The rotor spins up and its four hangers swing out as it gathers speed. Load one 
 wobbling, with "PLEASE BALANCE ROTOR" on its side; four run smooth. The drawer slides out while its screen is open, and
 a flag goes up when there is something to collect.
 
+**Fossils.** Brushing suspicious sand or gravel at a desert well, a desert pyramid, trail ruins or an ocean ruin turns
+up a **Fossilised Sample** one time in 15, beside the find ("Sample (Unknown). Estimated age: before the company."). A
+block placed by hand, or one whose find was rolled before 0.8.2, gives none. The Centrifuge spins one in 12 seconds for
+3,000 FE into a DNA Fraction of quality 30 to 50, marked with its site, and gives the glass bottle back. What it was
+fits where it was found: a husk, a camel or a rabbit from a desert, a sniffer, a turtle or a dolphin from a warm ocean
+ruin, a drowned, a cod or a squid from a cold one, and from trail ruins a land creature your team has not sampled yet.
+One in 20 is a creature Head Office has no record of: the giant from a desert, the illusioner from trail ruins, or
+(in a world without Vanilla Backport's Mounts of Mayhem content) the zombie horse. The machine spins for whoever last
+opened it, or for whoever brushed the fossil out when a hopper feeds it; every member of that team online earns
+**Carbon Dated**. Fossils are for reading: the Body Printer will not print one, and a syringe at a Fossilised Sample
+says "It gave blood a very long time ago."
+
 ### DNA Sequencer
 
 ![A DNA Sequencer ringing up bases: keys pressed one by one and the call flag changing colour](docs/images/dna_sequencer.gif)
@@ -2376,7 +2432,8 @@ So an auto-read adds 15% of the sample's quality, a perfect call 25%. A quality-
 | 100% | **Complete** | 100% | x1 |
 
 The library belongs to your scoreboard team, or to you alone if you have none. Teammates share every percentage. A
-read is filed with whoever last pressed a button on the machine. Reading any legendary gene to 100% earns **Legendary
+read is filed with whoever last pressed a button on the machine. In the Staff Directory a read you call yourself is
+filed in your name; an auto-read is filed by the machine. Reading any legendary gene to 100% earns **Legendary
 Genes**.
 
 Refusals: "Nothing to read. Put a DNA Fraction in the slot." and "This creature isn't in this world. Take the
@@ -2393,7 +2450,9 @@ them, in rows by department, each shown by its spawn egg (a personnel folder for
 stamped when anyone on your team **samples** the species, **jars** its head or **rides** it as a host. Point at a cell
 for its blood type, the tool it wants, its genes and your team's read of each, its title as a head and the jar its
 head needs; a blank cell gives a hint on where to find it. Three creatures show as **[REDACTED]** until filed: "Head
-Office has no record of this creature." Creatures from other mods get a row of their own per mod. When a teammate
+Office has no record of this creature." They are the giant, the illusioner and the zombie horse, and a fossil from the
+Centrifuge can be any of them; once filed, the giant's and the illusioner's cells show a personnel folder, as neither
+has a spawn egg ("Giant: filed by you"). Creatures from other mods get a row of their own per mod. When a teammate
 files a species while you have the tab open, the top of the grid says so: "Pufferfish: filed by Alex".
 
 Ten species stamped brings a memo ("Your directory is filling up. Lunch is your problem."), 25 species jarred earns
@@ -2499,7 +2558,7 @@ a moment.", "Guardian Eye needs something in reach to aim at."
 
 *A row's department chip pressed through the departments: the title strip names each one.*
 
-Eighty-nine genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
+Ninety-one genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
 department that has a gene you can use (the other mouse button goes back), then **<** and **>** for that department's
 genes. The title strip names the department while you point at its chip ("Legal: Fangs, contracts, axes.").
 Point at a gene's name for its card: full name, department, load and stability, where it fits and, for the forty new
@@ -2523,7 +2582,8 @@ Every natural vanilla creature now carries at least one gene: forty new ones, ei
 the cow has been found to carry genes after all. HR apologises to the cow." (the hidden advancement **An Apology to
 the Cow**). Old samples and fractions sequence into the new genes: a cow sample kept in a chest since an earlier
 release reads into Ruminant Gut. A Nitwit's sample "Carries no readable genes. HR has checked twice."; every other
-villager still carries Hero's Blood. The giant, the illusioner and the zombie horse still carry none.
+villager still carries Hero's Blood. The zombie horse still carries none; the giant and the illusioner each gave up a
+gene in 0.8.2, from fossils (below), which makes ninety-one.
 
 The new genes keep the old rules: stability 5 per load, load 1 to 3 fits a body, load 4 (Phase, Fang Line, Bulldoze,
 Weeping Glands, Levitation Bolt) only a host or a Gene Port, and numbers work at 70% in bodies and hosts. Food, bows,
@@ -2583,6 +2643,20 @@ up close). Arctic Coat and Tadpole Tail each add 30% swim speed, and they stack 
 | **Fetch** | allay (Ecto Trap) | passive | Dropped items like the one in your off hand drift to you from 12 blocks, or to a note block played in the last 30 s. | near a playing jukebox, you dance instead of attacking. | 2 | B H M |
 
 B = body, H = host, M = mecha.
+
+</details>
+
+<details><summary>The 2 genes from fossils (0.8.2)</summary>
+
+Both come only from a fossil fraction (see [Centrifuge](#centrifuge)), weigh 4, and so fit only a host or a Gene Port.
+
+| Gene | Carried by | Kind | What it does | Cost | Load | Takes it |
+|---|---|---|---|---|---|---|
+| **Big Boned** | giant | passive | +4 health and 30% more knockback resistance. The giant's, filed from a fossil. | 10% slower. Doors are a problem: you duck. | 4 | H M |
+| **Mirror Image** | illusioner | active | Active: two images of you stand beside you for 5 s, and hostiles go for them. One touched is gone. 12 s cooldown. | when they go, you see double for a second. | 4 | H M |
+
+The images are your body's size and pose; hostiles within 24 that were after you turn on them. Reading a giant's
+fraction brings a memo: "Big Boned. Found in a desert well. HR does not know how it fitted."
 
 </details>
 
@@ -2813,8 +2887,9 @@ a second; **Use** a broth bucket on the Array or pipe it in (tank 8,000 mB, show
   says when it falls: "[Board Meeting] Motion: a team picnic. Not carried: 1 for, 4 against." The Board can be heard
   murmuring.
 - **Seniority.** A sniffer head on the Board decides a tied vote: "Carried on the casting vote of the oldest member." or
-  "Not carried. The oldest member abstained from progress." (two sniffers: the lower staff number). While it sits, two
-  motions of its own join the agenda, "a heritage listing for the moss" and "restore the old gardens".
+  "Not carried. The oldest member abstained from progress." (two sniffers: the lower staff number; Staff No. 0000 is
+  always the oldest). While it sits, two motions of its own join the agenda, "a heritage listing for the moss" and
+  "restore the old gardens".
 - The **Dragon Head** is the vanilla one. It makes nothing without a Board Room Core, and only one sits at the head of
   the table: a second makes nothing.
 - The Array holds 500,000 FE and pushes power into every machine touching its lower half. The screen shows broth, FE/t
@@ -2961,11 +3036,11 @@ with room; a clock takes 8 ("Site full: %s staff."). **Use** it (its owner, or s
 | **Shifts** | Day (1,000 to 11,000), Night (13,000 to 23,000) or Redstone (while the clock is powered) for each worker, by the Overworld's time in every dimension. Undead and foxes start on Night; undead on Day need a Hard Hat |
 
 At each shift staff queue in front of the clock and step up to punch in one at a time (the clock rings its bell for one
-more than 30 seconds late), take a card and go. Off shift they stand round the clock, within 2 blocks of it, facing it.
-The dial shows the time of day. Undead
-within 2 blocks of their own clock do not burn: the clock has an awning. The lamp is green with staff and nothing
-wrong, amber when someone is held up, pulsing amber while they work, red for a refusal. A broken clock drops its drawer
-and rack; its staff stand off site until another clock within 16 blocks takes them.
+more than 30 seconds late), take a card and go. Off shift they stand round the clock, within 2 blocks of it, facing it;
+staff wider than a block, such as a sniffer, stand back far enough to leave the clock in view. The dial shows the time
+of day. Undead within 2 blocks of their own clock do not burn: the clock has an awning. The lamp is green with staff and
+nothing wrong, amber when someone is held up, pulsing amber while they work, red for a refusal. A broken clock drops its
+drawer and rack; its staff stand off site until another clock within 16 blocks takes them.
 
 ### The Clipboard and Job Cards
 
@@ -2976,6 +3051,7 @@ clock to bind it ("Clipboard bound to this site."). Then, inside the site:
   furnace's top, side or bottom).
 - **Use** two blocks that are not containers: the corners of an **area** (a field, a pen or a patrol; at most 16 by 16).
 - **Use** a marked stop again to unmark it. A container you may not open (claims, locks) is refused.
+- **Use** a pottery sherd on a marked Drop-Off to label it with a pictogram (see Pictogram Filing below).
 - **Use** it in the air: the order screen. Choose the job, set one filter for each Drop-Off, mark one "Everything
   else", name the order, and **Print**: one Paper from your inventory becomes a **Job Card**.
 
@@ -2986,18 +3062,40 @@ it alone. While you hold the Clipboard its marks show as chalk lines; nobody els
 | Job | What it does |
 |---|---|
 | **Hauling** | a trip at a time from a Pick-Up to a Drop-Off that accepts it, up to the worker's carry; it waits at a full Drop-Off ("Drop-off full. Waiting.") and for a cat on the chest |
-| **Sorting** | empties one Pick-Up into Drop-Offs by filter, the rest to "Everything else"; Disengaged staff misfile 1 item in 20 (a Librarian never) |
+| **Sorting** | empties one Pick-Up into Drop-Offs by filter, the rest to "Everything else"; a pictogram on a Drop-Off is one of its filters; Disengaged staff misfile 1 item in 20 (a Librarian never), into another picture if the card has one |
 | **Farming** | harvests ripe crops in its field and replants, planting bare farmland from the Pick-Up's seeds; in a pen, shears sheep and milks cows with shears and buckets from the Pick-Up; never tramples |
 | **Security** | patrols its area or the whole site and sees hostiles off with its own attack; ranged staff take arrows from the Pick-Up; it never leaves the site ("Off site. Not our problem."). A sniffer (or a seconded sniffer head) smells instead: every 10 seconds the nearest hostile within 12 blocks, through walls, glows for 5 seconds and it points its nose at it; it never fights, and the guards go for what it pointed at first |
-| **Survey** | a sniffer digs its area (grass, dirt, moss or mud, up to 16 by 16) as a wild sniffer does, once every 8 minutes, never in one of its last 20 spots, and carries each find to the Drop-Off; each find and each 10 minutes on the card is a task. Only a nose reads it: "Nobody here can read a Survey card. It takes a nose." A sniffer head seconded onto a pig reads it too (**Truffle Season**), finding every 4 minutes from 50% team sync |
+| **Survey** | a sniffer digs its area (grass, dirt, moss or mud, up to 16 by 16) as a wild sniffer does, once every 8 minutes, never in one of its last 20 spots, and carries each find to the Drop-Off; each find and each 10 minutes on the card is a task. Only a nose reads it: "Nobody here can read a Survey card. It takes a nose." A sniffer head seconded onto a pig reads it too (**Truffle Season**), finding every 4 minutes from 50% team sync; the jar on its collar dips with each stroke and the soil bursts up |
 
-What each species can do comes from its staff file (a data pack can change it): villagers do the first four (a Farmer farms
-faster, a Librarian sorts, a Fletcher shoots), zombies haul and guard but "cannot read the labels", skeletons guard
-with bows, endermen teleport between stops, slimes carry their load inside them, spiders climb to high stops, ghasts
-and allays fly, dolphins and squid work in water, cats and ocelots keep creepers and phantoms off the site with no
-card at all ("Cats have one job."). When a worker stops it says why over its head ("Nothing on the rack for me.",
-"Can't get there. Moving on."). Swimmers (a squid, a dolphin, a squid-bodied secondee) punch in from the water within reach
-of the clock; at a clock with no water by it they say "The clock is on dry land. I am not."
+What each species can do comes from its staff file (a data pack can change it): villagers do the first four (a Farmer
+farms faster, a Librarian sorts, a Fletcher shoots), zombies haul and guard but "cannot read the labels" (they sort by
+pictogram), skeletons guard with bows, endermen teleport between stops, slimes carry their load inside them, spiders
+climb to high stops, ghasts and allays fly, dolphins and squid work in water, cats and ocelots keep creepers and
+phantoms off the site with no card at all ("Cats have one job."). When a worker stops it says why over its head
+("Nothing on the rack for me.", "Can't get there. Moving on."). Swimmers (a squid, a dolphin, a squid-bodied secondee)
+punch in from the water within reach of the clock; at a clock with no water by it they say "The clock is on dry land. I
+am not."
+
+**Pictogram Filing.** Hold a pottery sherd and **Use** a Drop-Off you have marked (on a Clipboard or Job Card you
+carry, on a card in your clock's rack, or on a card one of its staff holds): the sherd's picture goes on the face you
+clicked, a small clay plaque, and the Drop-Off takes that sherd's kind of thing: "Filed under Mourner: the company's
+paperwork." The 23 pictures are Miner (ores, raw metal, coal and stone), Sheaf (crops and seeds), Shelter (logs,
+planks and saplings), Snort (flowers, ancient seeds and other plants), Skull (mob drops), Danger (gunpowder, TNT and
+fire charges), Archer (bows, crossbows and arrows), Blade (swords and axes), Scrape (pickaxes, shovels, hoes, shears
+and brushes), Arms Up (armour), Brewer (potions and what goes in them), Burn (anything that burns in a furnace), Heart
+(food), Heartbreak (food nobody wants), Angler (fish), Prize (gems and gold), Explorer (maps, compasses and clocks),
+Flow (buckets, full or empty), Guster (wind charges and breeze rods), Howl (bones and meat, for the pets), Friend (the
+payroll: anything staff are paid in), Mourner (the company's paperwork) and Plenty (everything else); each is an item
+tag, `#headinajar:pictogram/<name>`, and a data pack can add to it or match sherds differently (the data map
+`headinajar:pictogram`). One a container ("One pictogram a container. Take the old one off first."); **Sneak** +
+**Use** with an empty hand takes it back ("Pictogram taken down. The container is illiterate again."), and breaking the
+container drops it. "A brick is not a pictogram. It is a brick."
+
+On a Sorting card a picture is the first of a Drop-Off's filters, before the written ones the grade allows, so an
+Intern sorts by picture. An item two pictures take goes to the one nearer the Pick-Up. Staff who cannot read (zombies,
+husks, drowned and their kin) take a Sorting card that has a picture on a Drop-Off, and file only into pictures, never
+into a Drop-Off whose only label is written; a card with no picture still gets "Zombies cannot read the labels. Give
+Sorting to someone else." The first zombie to file into a picture earns its employer **Hieroglyphics**.
 
 ### The Hard Hat
 
@@ -3166,11 +3264,12 @@ gets +5 morale. Once a day per worker, by its employer or someone they trust. Ho
 | **Senior Associate** | 300 | x1.2 | 6 | half again | x1 | two stripes |
 | **Team Lead** | 1,000 | x1.3 | 9 | half again | x2 | a gold card and a navy tie |
 
-A Team Lead makes staff of its site within 8 blocks work 10% faster (two do not add up). The rating on the slip:
-"Placed on a Performance Plan" if it filed a grievance since its last review, else "Exceeds Expectations" at 100
-tasks or more and Engaged, "Meets Expectations" at 25 or more, else "Needs Improvement". Sorting cards printed from
-0.7.2 open more filters per Drop-Off (the green **+** on the Clipboard); the Clipboard refuses to print one nobody on
-the site can read. Cards printed before keep working. Interns never strike.
+A Team Lead makes staff of its site within 8 blocks work 10% faster (two do not add up). The rating on the slip: "Placed
+on a Performance Plan" if it filed a grievance since its last review, else "Exceeds Expectations" at 100 tasks or more
+and Engaged, "Meets Expectations" at 25 or more, else "Needs Improvement". Sorting cards printed from 0.7.2 open more
+filters per Drop-Off (the green **+** on the Clipboard); the Clipboard refuses to print one nobody on the site can read.
+Cards printed before keep working. A pictogram on a Drop-Off takes the first of its filters (see Pictogram Filing).
+Interns never strike.
 
 ### Promotion to the Board
 
@@ -3386,7 +3485,7 @@ are in `config/headinajar-client.toml`.
 
 ## Advancements
 
-Seventy-three (seventy-five with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
+Eighty (eighty-two with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
 arrive. The steps from there to your first mecha are a career ladder: each says what to do next.
 
 <details><summary>All advancements</summary>
@@ -3428,7 +3527,9 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Heavy Is the Head** | Corporate Ladder | Board a Colossus or an Executive. |
 | **Chairman of the Board** | Heavy Is the Head | Assemble an Executive. |
 | **Out for Blood** | Orientation Day | Draw 10 Blood Samples. |
+| **Carbon Dated** | Out for Blood | Spin a Fossilised Sample in a Centrifuge. Every member of its team online earns it. |
 | **Staff Number** | Out for Blood | Have any creature entered in the register: sample it, saw it, or place or fit its head. |
+| **Before Records Began** | Staff Number | Hatch an excavated sniffer egg on a site of yours. |
 | **Blood Bank** | Out for Blood | Bleed the same placed head on seven different days. |
 | **Splice of Life** | Out for Blood | Have a Gene Splicer finish a serum from your library while you are within 16 blocks. |
 | **Mutually Assured** | Splice of Life | Suffer a mutation from a serum. |
@@ -3442,10 +3543,13 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Headhunter** | Staff Number | Jar the heads of 25 different species. |
 | **Made to Order** | Splice of Life | Print a host from a DNA Fraction. |
 | **Non-Human Resources** | Orientation Day | Hire your first member of staff with a **Staff Lanyard**. |
+| **Prior Art** | Non-Human Resources | Find a Personnel Record (Fragment), or read one someone else found. |
+| **Company History** | Prior Art | Read all twelve fragments of DORIS's records. |
 | **Scouted** | Non-Human Resources | Hire a creature the Talent Scout pointed out. |
 | **Restructuring** | Non-Human Resources | Let a member of staff go. |
 | **Clocking In** | Non-Human Resources | Have a worker punch in at a **Time Clock**. |
 | **In Writing** | Clocking In | Give a worker a **Job Card** by hand. |
+| **Hieroglyphics** | In Writing | Have a zombie sort an item into a pictogram Drop-Off. |
 | **Field Work** | In Writing | Have a sniffer on staff deliver a find to a Drop-Off. |
 | **Away Day** | Clocking In | Take a detail of six more than 16 blocks out of their sites. |
 | **Secondment** | Hostile Takeover | Seat a mob head on a host with a **Secondment Collar**. |
@@ -3461,6 +3565,8 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Employee of the Month** | Orientation Day | Hang a jarred villager on an **Employee Mount**. |
 | **Pay Grade** | Employee of the Month | Pay a placed jarred head that is not a villager its wage by hand. |
 | **Self-Funding** (hidden) | Pay Grade | Pay a sniffer head its wage with a seed it found. |
+| **Family Values** | Pay Grade | Give a head a family photo: a decorated pot with a sherd of its kind. |
+| **Green Fingers** | Pay Grade | Cheer a head up with a potted torchflower. |
 | **Lunch Is Served** | Employee of the Month | Feed a jarred head on its plinth a Nutrient Broth Bucket. |
 | **Neighbourhood Watch** | Lunch Is Served | Have a Lookout raise the alarm. |
 | **Nose for Trouble** | Neighbourhood Watch | Have a sniffer raise the alarm on a hostile it cannot see. |
@@ -3471,7 +3577,8 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 
 </details>
 
-Advancements earned in an older world are kept.
+Twelve more, one for each fragment of DORIS's records, have no display and never show: they unlock the handbook's
+appendix pages. Advancements earned in an older world are kept.
 
 ## The Employee Handbook
 
@@ -3480,18 +3587,27 @@ the hotbar, never the one in your hand (then your inventory; only a full one dro
 crafted from a Book and a **Surgical Steel Blend** (shapeless, any crafting grid).
 
 This is the Second Edition: ten chapters in the order you will need them (Orientation, Facilities, Life Support,
-Separation, Life as a Jar, Getting Home, Temporary Staffing, Mecha Division, Research, Human Resources), 52 entries.
+Separation, Life as a Jar, Getting Home, Temporary Staffing, Mecha Division, Research, Human Resources) and an
+appendix, 69 entries.
 Alongside the explanations it carries the company's paperwork: Form 1-A, the shopping list for one operation; Form
 27-B, the chair's checklist; Form 12-M, which frame takes how many of each module; Form 3-P, the pilot's warnings;
 Form 9-H, which host does what; Form 31-E, villager staff. Two memos from DOLORES, five Incident Reports, and the odd
 footnote from DOLORES. Every key is shown as you have bound it.
 
-With Patchouli installed it is a Patchouli book of 95 pages, with crafting pages for the things you make by hand and
+With Patchouli installed it is a Patchouli book of 231 pages, with crafting pages for the things you make by hand and
 the items themselves on show. DOLORES's memos then end in a "[Handbook]" link that opens it at the right page
 (`/headinajar_handbook <entry>` does the same).
 
-Without Patchouli it is a written book from Noggin & Sons with the same text in 97 pages, recipes in
+Without Patchouli it is a written book from Noggin & Sons with the same text in 221 pages, recipes in
 words, and a contents page whose chapter names take you there when clicked.
+
+**The appendix, A Short History of the Company** (in the book, the category Company History), holds the records of
+Noggin & Sons (Holdings) Ltd., in liquidation, the firm here before us, kept by DORIS, the system before DOLORES. They
+turn up in trail ruins: one brushing in 20, or one dig in 10 by a sniffer host inside a ruin, gives a **Personnel Record
+(Fragment)**, one of twelve. Use it to read it: "[Record] DORIS: Fragment 7: ..." in chat and "Filed: Fragment 7. 3 of
+12 on record." With Patchouli, each fragment you read becomes a page of the appendix, for you alone; the printed
+handbook has the appendix's two opening pages only ("A printed handbook cannot grow: keep the paper."). A duplicate:
+"Fragment 7 is already on file. Duplicates are paper." The Research chapter also gains The Fossil Record.
 
 Both read in your game's language, English or Brazilian Portuguese.
 
@@ -3560,6 +3676,9 @@ With it installed:
 - Copper chests and shelves work as Pick-Ups and Drop-Offs for staff.
 - A charging spear can unseat a jar from its host (the Unseating Policy; `combat.lanceUnseatsHosts`).
 - `/headoffice status` lists the new arrivals on file.
+- Desk Dressing gains four rows: the firefly bush, the potted open eyeblossom, cinnabar and sulfur (see
+  [Heads at work](#heads-at-work-the-bell-lunch-and-desk-jobs)). With its Mounts of Mayhem content, a trail-ruin fossil
+  is never a zombie horse.
 
 Everything is filed under the creatures' `minecraft:` names and loads only when they exist, so a world that drops the
 supplier keeps its heads as "Discontinued model" until it comes back.
@@ -3625,6 +3744,257 @@ hear (no bees, beacons or anvils standing in). Below, sounds are named by their 
 ## Release notes
 
 The notes for every release are also kept in [CHANGELOG.md](CHANGELOG.md).
+
+### What's new in 0.8.2 · The Heritage Department
+
+Archaeology joins the company. Brushing old ruins now turns up fossils to spin into DNA, the records of the firm
+that was here before Noggin & Sons, and sniffer eggs that hatch straight onto the payroll. Pottery sherds label your
+chests, what you put on a desk changes how its head feels, and the mecha leave a find where it lies. None of it needs
+another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Minecraft 1.21.1.
+
+<img src="docs/images/fossil_brush.gif" width="480" alt="First person in a dug-open trail ruin: a brush works at a block of suspicious gravel among the ruin&#x27;s gravel and terracotta until it turns to plain gravel and two things pop out on top, a pottery sherd and a Fossilised Sample; the label over it reads Fossilised Sample, Sample (Unknown). Estimated age: before the company. Found at: Trail Ruins">
+
+#### New
+
+- **The Fossil Record.** Brush suspicious sand or gravel at a desert well, a desert pyramid, trail ruins or an ocean
+  ruin: one time in 15 a **Fossilised Sample** pops out beside the find. A Centrifuge spins it in 12 seconds into a DNA
+  Fraction of something that lived there: a husk or a camel from the desert, a sniffer or a turtle from a warm ocean
+  ruin, and from trail ruins a land creature your team has not sampled yet. "A sample has arrived from before the
+  company. Its employer has not responded to our letters."
+
+  <img src="docs/images/centrifuge_fossil.gif" width="440" alt="The Centrifuge&#x27;s screen: a Fossilised Sample, its tooltip reading Sample (Unknown). Estimated age: before the company. Found at: Desert Well, goes in; the arrow fills green over twelve seconds and a DNA Fraction and an empty glass bottle come out">
+
+- **[REDACTED], filed.** One fossil in 20 is a creature Head Office has no record of: the giant from a desert, the
+  illusioner from trail ruins, or, in a world without Vanilla Backport's Mounts of Mayhem content, the zombie horse.
+  Read it in the DNA Sequencer and its [REDACTED] cell in the Staff Directory is filed: "Giant: filed by you".
+
+  <img src="docs/images/redacted_filed.gif" width="420" alt="The DNA Sequencer&#x27;s Staff Directory tab: pointed at, the giant&#x27;s black-barred cell reads [REDACTED], Head Office has no record of this creature. On the Sequencer tab a giant&#x27;s DNA Fraction is read by calling twelve bases; back on the Directory, &#x27;Called 12 of 12 bases&#x27; and &#x27;Giant: filed by you&#x27; come up, the cell is now a personnel folder, and pointed at it reads Giant: filed by you, Sampled, Big Boned 10% read, Title: Clerk, Oversized">
+
+- **Two genes from before the company.** **Big Boned**, the giant's: +4 health and 30% more knockback resistance, 10%
+  slower. **Mirror Image**, the illusioner's: two images of you stand beside you for 5 seconds and hostiles go for
+  them; when they go, you see double for a second. Both are load 4, so hosts and Gene Ports only.
+
+  <img src="docs/images/mirror_image.gif" width="480" alt="Third person behind a Chimera mecha with Mirror Image in a Gene Port: two copies of the machine appear either side of it and burning zombies go for the copies; the copies vanish in a puff and for a second the whole picture is doubled, every edge seen twice, then the zombies turn on the real one">
+
+- **The Previous Tenants.** In trail ruins one brushing in 20, or one dig in 10 by a sniffer host, turns up a
+  **Personnel Record (Fragment)**: one of twelve memos of Noggin & Sons (Holdings) Ltd., in liquidation, kept by DORIS,
+  the system before DOLORES. Use it to read it. Each one you read becomes a page of the Employee Handbook's new
+  appendix, **A Short History of the Company**, filed under Company History. "The Board has voted to dissolve the
+  Board. Carried 5 to 4."
+
+  <img src="docs/images/record_appendix.gif" width="560" alt="A Personnel Record is used: the chat reads [Record] DORIS: Fragment 7: The Board has voted to dissolve the Board. Carried 5 to 4., the action bar Filed: Fragment 7. 1 of 12 on record., and Prior Art pops up. The Employee Handbook opens on its new category Company History, whose page begins Appendix: A Short History of the Company; then the entry Noggin &amp; Sons with two pages about the records, then a page Fragment 7 with that line. Fragment 3 is read the same way, and the book opened again shows Fragment 3 and Fragment 7 side by side">
+
+- **Pictogram Filing.** Use a pottery sherd on a Drop-Off you marked with the Clipboard: its picture goes on the face
+  you clicked, and the Drop-Off takes that sherd's kind of thing. Miner takes ores and stone, Shelter logs, Angler
+  fish, Mourner the company's paperwork, Plenty everything else. On a Sorting card a picture is one of the worker's
+  filters, so even an Intern sorts by picture. Sneak and use it with an empty hand to take the sherd back.
+
+  <img src="docs/images/mourner_barrel.gif" width="480" alt="Three barrels with pottery-sherd plaques on their fronts, from left Shelter, Miner and Mourner, a figure with raised arms, and a chest of company paperwork beside them: a lanyarded librarian villager carries Condolence Cards and Performance Reviews from the chest and files them into the Mourner barrel">
+
+- **Zombies can sort.** Zombies, husks, drowned and their kin still cannot read the labels, but they can read
+  pictures: they now take a Sorting card that has a pictogram on a Drop-Off, and file only into pictures. Advancement
+  **Hieroglyphics**.
+
+  <img src="docs/images/zombie_sort.gif" width="480" alt="Three barrels with pottery-sherd plaques on their fronts and a chest beside them: a zombie in a yellow Hard Hat with a staff lanyard walks between the chest and the barrels, filing coal into the Miner barrel and logs into the Shelter barrel, and the Hieroglyphics advancement pops up">
+
+- **Hatched on Site.** A sniffer egg brushed out of a warm ocean ruin is "Excavated. Provenance: before records
+  began." Set it down inside one of your Time Clock sites and the snifflet that hatches is on file at once, on **Work
+  Experience**. Hire it within a day of growing up and it starts as an Associate.
+
+  <img src="docs/images/excavated_egg.png" width="510" alt="The tooltip of a sniffer egg brushed out of a warm ocean ruin&#x27;s sand: Sniffer Egg, and in gray, Excavated. Provenance: before records began.">
+
+- **Staff No. 0000.** The first excavated egg to hatch on a site in a world is **Staff No. 0000**: "Joined: before
+  records began. Previous employer: unknown." There is only ever one, and at the Board it is always the oldest member.
+
+  <img src="docs/images/staff_zero.gif" width="480" alt="Close up in a small pen on a site: a snifflet hatched from an excavated egg waddles and turns about, and Jade over it reads Sniffer, No. 0000 · Field Office · Work Experience, Bessie (Sniffer), Growing time: 38m 58s">
+
+- **Desk Dressing.** What you put round your staff now counts at dawn. A decorated pot with a sherd of a head's own
+  kind within 4 blocks is its family photo: +3, and the head looks at it now and then. A potted plant by a head or a
+  Time Clock +2, a potted torchflower +4. Brush a head once a day for +2, and put a flower in your own Team Lead's
+  buttonhole for +5. However much you dress a desk, it gains at most +5 a dawn: "Decor is capped at +5. The rest is
+  just furniture."
+
+  <img src="docs/images/family_photo.gif" width="440" alt="A cow head in its jar on a plinth, a decorated pot with the Heart sherd beside it: the head looks up at the player, turns aside to the pot for a few seconds, and turns back">
+
+- **The ex on the desk.** Some things cost morale, and penalties are never capped. A Heartbreak sherd on a pot is -3:
+  "Someone keeps a picture of their ex on the desk." A potted dead bush is -2. A photo broken with a tool or an arrow
+  costs its head 10 at once; by hand it comes away whole.
+
+  <img src="docs/images/heartbreak.gif" width="480" alt="An ocelot head in its jar on a plinth with a decorated pot beside it, the Heartbreak sherd&#x27;s broken heart on every side; the head keeps turning toward the pot. The light changes at dawn and over the jar comes Someone keeps a picture of their ex on the desk.">
+
+- **With Vanilla Backport**, four more: a firefly bush by a Time Clock cheers its Night shift, a potted open eyeblossom
+  makes staff work faster and like it less, cinnabar befits a promoted head or a Team Lead, and sulfur smells of eggs
+  to everyone but a sulfur cube.
+
+  <img src="docs/images/eyeblossom.gif" width="480" alt="With Vanilla Backport, at night by a lantern: a piglin head in its jar on a plinth, turned toward a potted open eyeblossom beside it. Day comes, and over the jar: It looked at me all night.">
+
+- **Heritage Protection.** The Excavator Scoop and the Drill's 3x3 head now go round suspicious sand and gravel and
+  say so: "Skipped 2 suspicious blocks. Those are for a brush." The Drill aimed straight at one refuses, and
+  Telekinesis, the Bulwark's lift and the Tractor Beam will not take one: "That is evidence. Brush it where it lies."
+  Before, a scooped or drilled one lost its find. They also leave standing the ground a find rests on, so digging
+  under one no longer drops it: "Left the ground under a find. That is for a brush." A jar's Manipulator Arm can still
+  brush by hand.
+
+  <img src="docs/images/scoop_heritage.gif" width="400" alt="Third person behind a Hopper mecha with an Excavator Scoop sweeping a patch of sand three deep: the sand goes in 3x3 bites, the suspicious gravel and sand stay standing, each on a pillar of the sand under it, while the action bar says Skipped 1 suspicious block. That is for a brush. and then Left the ground under a find. That is for a brush.">
+
+- Seven new memos from DOLORES, and a new Employee Handbook entry, The Fossil Record.
+
+#### Changed
+
+- The Body Printer has a line for a sniffer, "We do not print antiques. Hatch one.", and will not print a fossil
+  fraction: "Fossils are for reading. We do not print the extinct."
+- A DNA Sequencer read you call yourself is filed in your name, and the Staff Directory says "filed by you".
+- Keen Nose bodies sneeze near potted plants as well as flowers.
+
+#### Fixed
+
+- Staff wider than a block, such as a sniffer, stand beside their Time Clock instead of on it.
+- A newly placed sniffer head with someone to report gives its Talent Scout report on the first ring, and says "It is a
+  snug fit." at a later one.
+- A truffle pig's rooting now shows: the jar on its collar dips with each stroke and the soil bursts up.
+
+  <img src="docs/images/truffle_root.gif" width="420" alt="A pig with a sniffer head in a jar on its collar, beside a Time Clock in a fenced meadow: as it roots, the jar dips forward and down with each stroke and clods of dirt spring up round its snout">
+
+#### Updating
+
+- 0.8.1 worlds load with nothing changed, with or without Vanilla Backport. A 0.8.2 game can join a 0.8.1 server, as
+  long as both have Vanilla Backport or neither does; there it plays as 0.8.1 does: a sherd opens a Drop-Off as it
+  always did, heads do not look at their photos, and the Scoop and the Drill still dig suspicious blocks, finds and
+  all. A 0.8.1 game cannot join a 0.8.2 server: it stops at "Connection Lost" (the server has new items, and a new
+  creature: the Mirror Image's decoy). Update both.
+- Archaeology works without Vanilla Backport. Only Desk Dressing's firefly bush, open eyeblossom, cinnabar and sulfur
+  need it.
+
+<details><summary>Full details</summary>
+
+**The Fossil Record**
+
+| Where it was brushed | What the fossil was | One in 20 |
+|---|---|---|
+| Desert well, desert pyramid | a husk, a camel or a rabbit | the giant |
+| Trail ruins | a land creature your team has not sampled (any, once you have them all) | the illusioner; without Mounts of Mayhem, half the time the zombie horse |
+| Warm ocean ruins | a sniffer, a turtle or a dolphin | - |
+| Cold ocean ruins | a drowned, a cod or a squid | - |
+
+- Only the game's own six archaeology sites give fossils, and only from the game's own brushing: the sample drops beside
+  the find, never instead of it. A block placed by hand, or one whose find was rolled before 0.8.2, gives nothing
+  extra. Its tooltip: "Sample (Unknown). Estimated age: before the company." and where it was found.
+- The spin: 12 seconds and 3,000 FE, a DNA Fraction of quality 30 to 50 marked with its site, and the glass bottle
+  back. The fraction is chosen as the spin starts and kept while it spins. The Centrifuge works for whoever last opened
+  it (fed by a hopper, for whoever brushed the fossil out), and **Carbon Dated** goes to every member of that team
+  online. A Blood Sample spins as before.
+- A giant's fraction read brings "Big Boned. Found in a desert well. HR does not know how it fitted." Filing any
+  [REDACTED] creature earns the hidden **Off the Books**. A filed giant or illusioner shows a personnel folder (the
+  game has no spawn egg for either); the zombie horse shows its egg. A zombie horse still carries no gene.
+- A syringe used on a Fossilised Sample, in the other hand or dropped on it in your inventory: "It gave blood a very
+  long time ago."
+- A read you call at the Sequencer is filed in your name; an auto-read is still filed by the machine.
+
+**The two genes** (ninety-one in all)
+
+| Gene | Carried by | Load | What it does | Cost |
+|---|---|---|---|---|
+| **Big Boned** | giant | 4 | +4 health and 30% more knockback resistance (70% of that on a host) | 10% slower. "Doors are a problem: you duck." |
+| **Mirror Image** | illusioner | 4, active | two images of you, your size and in your pose, stand either side for 5 s; hostiles within 24 that were after you go for them instead, and one that is touched vanishes in a puff; 12 s cooldown | you see double for a second when they go |
+
+**The Previous Tenants**
+
+- A record found is one its finder has not read yet, while there is one. Reading it puts "[Record] DORIS: Fragment 7:
+  ..." in chat with a page turn and "Filed: Fragment 7. 3 of 12 on record." on the action bar; the record is never
+  used up. Again: "Fragment 7 is already on file. Duplicates are paper." Each player's reading is their own, kept
+  through death.
+- DOLORES on the first: "This record predates me. Please file it under Not Our Problem."; on all twelve: "I have read
+  DORIS's file. I would like it noted that I am nothing like DORIS." and **Company History**. Finding or reading a
+  record earns **Prior Art**.
+- With Patchouli, the appendix (entry Noggin & Sons) opens with two pages and then shows each fragment as you read it.
+  The printed handbook has the two opening pages only: "A printed handbook cannot grow: keep the paper."
+- A sniffer host's dig counts anywhere inside a trail ruin's bounds, which reach the grass over a buried one.
+
+**Pictogram Filing**
+
+- The 23 pictures: Miner (ores, raw metal, coal and stone), Sheaf (crops and seeds), Shelter (logs, planks and
+  saplings), Snort (flowers, ancient seeds and other plants), Skull (mob drops), Danger (gunpowder, TNT and fire
+  charges), Archer (bows, crossbows and arrows), Blade (swords and axes), Scrape (pickaxes, shovels, hoes, shears and
+  brushes), Arms Up (armour), Brewer (potions and what goes in them), Burn (anything that burns in a furnace), Heart
+  (food), Heartbreak (food nobody wants), Angler (fish), Prize (gems and gold), Explorer (maps, compasses and clocks),
+  Flow (buckets, full or empty), Guster (wind charges and breeze rods), Howl (bones and meat, for the pets), Friend
+  (the payroll: anything staff are paid in), Mourner (Condolence Cards, Notices of Separation and Performance Reviews),
+  Plenty (everything else). Each is an item tag, `#headinajar:pictogram/<name>`, and the sherds are matched to them in
+  the data map `headinajar:pictogram`, so a data pack can change either.
+- A Drop-Off counts as marked when it is on a Clipboard or Job Card you carry, on a card in the rack of your Time Clock,
+  or on a card one of its staff holds. One picture a container: "One pictogram a container. Take the old one off
+  first." Taken back: "Pictogram taken down. The container is illiterate again." A broken container drops its sherd.
+  Refusals: "Pictograms go on marked Drop-Offs. Mark it with the Clipboard first." (only while you carry a Clipboard or
+  card, or stand in a site of yours; otherwise the chest just opens), "A brick is not a pictogram. It is a brick.",
+  "That container isn't yours to label. Ask its owner." Memo, once: "The filing system now uses pictures. Staff who
+  cannot read are delighted. Staff who can read are not consulted."
+- A picture is the first of a Drop-Off's filters; the written ones follow as the grade allows. An item two pictures
+  take goes to the one nearer the Pick-Up. A Disengaged worker's misfile goes into the wrong picture, where you can see
+  it. A Drop-Off with no picture sorts exactly as before.
+- Staff who cannot read never fill a Drop-Off whose only label is written; an unlabelled one is open to them. A card
+  with no picture still gets "Zombies cannot read the labels. Give Sorting to someone else." **Hieroglyphics** goes to
+  the employer when one of them files into a picture.
+
+**Hatched on Site and Staff No. 0000**
+
+- The egg hatches when the game says (20 minutes, 10 on moss); the site is the one it is in when it hatches. Off site
+  it hatches as it always did, with no file. Its file reads "Hatched on site, day 12." Jade shows "No. 0042 · Field
+  Office · Work Experience", and the Staff Lanyard still says "Child labour is against company policy. Come back when
+  it's grown." The snifflet grows up in 40 minutes; hired within a day of that: "Work Experience complete, day 15.
+  Joined as an Associate."; later, an Intern.
+- Eggs your own sniffers lay, hatched on a site, get the same file, without the excavated mark. Only an excavated egg
+  can be No. 0000.
+- No. 0000 brings a memo: "Staff No. 0000 has been entered in the register. HR did not issue this number. HR would
+  like to know who did." Its file card says it joined "Before records began". When it dies its employer is told "There
+  was only ever one.", and the number is never given out again. **Before Records Began**: hatch any excavated egg on
+  a site of yours.
+
+**Desk Dressing**
+
+| What | Where | At dawn |
+|---|---|---|
+| A family photo: a decorated pot with a sherd of the head's kind (Snort for sniffers, Howl wolves, Archer or Skull skeletons, strays and bogged, Danger creepers, Guster breezes, Angler fish, Friend villagers, Heart anyone) | within 4 of a placed head | +3, one photo a head |
+| A Heartbreak sherd on any face of the pot | within 4 of a placed head | -3 |
+| A potted plant | within 4 of a placed head or a Time Clock | +2; a potted torchflower +4 instead ("An ancient specimen."); one plant counts |
+| A potted dead bush | the same | -2, "Facilities has been informed." |
+| A brush on a placed head | once a day, one point of the brush's wear | +2, "Dusted. It appreciates the attention." |
+| A small flower on your own Team Lead | once a day, worn on its badge until dawn | +5 |
+| With Vanilla Backport: a firefly bush | within 8 of a Time Clock, its fireflies showing (light 13 or less) during the Night shift | +2 to the Night shift: "The night shift likes the fireflies. It is the only thing it likes." |
+| With Vanilla Backport: a potted open eyeblossom | within 2 of a head or 8 of a Time Clock | staff it watches work 1.2 times as fast, and lose 3: "It looked at me all night." |
+| With Vanilla Backport: polished cinnabar, cinnabar bricks or chiseled cinnabar | within 4 of a head that has been promoted, or a Team Lead at its clock | +2, "Befitting." |
+| With Vanilla Backport: sulfur or potent sulfur | within 4 | -2, "It smells of eggs."; a sulfur cube +2, "It smells of home." |
+
+- The bonuses add up to at most +5 a dawn; the penalties always count in full. The eyeblossom's speed is not dressing.
+- A photo broken with a tool or a projectile (by hand, or with Silk Touch, it comes away whole) costs the head it was
+  for 10 at once: "Someone broke Bessie's photo. Bessie has noticed. Bessie will remember."
+- The brush on anything else: a trophy "Dusted. Trophies appreciate nothing."; a host "Groomed. It still rots."; a
+  mecha or a Utility Shell "Brushing is not repair. It does count as care."; your own headless body "The deceased has
+  been tidied." A second time the same day: "Already dusted today. Any more would be polishing." A lanyarded armadillo
+  still gives its scute.
+- The buttonhole: "Buttonhole for Bessie: Poppy. It has been told it looks nice." Again: "It has a flower today." Your
+  staff below Team Lead: "Buttonholes are for Team Leads. Bessie has been told to aspire." At its Promotion the flower
+  goes up with the confetti.
+- The eyeblossom's memo, the first time: "A plant is supervising your staff. They work faster and like it less. This
+  is management."
+- Advancements: **Family Values** (give a head a family photo) and **Green Fingers** (cheer a head up with a potted
+  torchflower).
+
+**Heritage Protection**
+
+- The Drill's 3x3 head is the one from Torque 50% up. The skipped line comes once a press, however long it is held;
+  the Drill aimed at one says "That is a find. Brush it where it lies."
+- A suspicious block falls when the block under it goes, and a fallen one keeps no find. So the block a find rests on,
+  and any sand or gravel between them, counts as part of it: the Scoop and the 3x3 head go round it, and the Drill aimed
+  at it, the Tractor Beam, the Bulwark and Telekinesis refuse it: "That is holding up a find. Brush the find first."
+
+**Advancements**
+
+- Seven new: Carbon Dated, Prior Art, Company History, Hieroglyphics, Before Records Began, Family Values and Green
+  Fingers. Eighty in all, eighty-two with Vanilla Backport.
+
+</details>
+
+<details><summary>What changed in 0.8.1, 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.1 · The Sniffer Division
 
@@ -3743,8 +4113,6 @@ it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all i
   cassette says "Catalyst: heirloom stock."
 
 </details>
-
-<details><summary>What changed in 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.0 · The Supplier Contract
 

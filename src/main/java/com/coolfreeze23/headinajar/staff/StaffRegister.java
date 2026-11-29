@@ -16,12 +16,16 @@ import java.util.UUID;
 
 /**
  * The staff register: one counter per world (the next staff number, from 1), and the Exit Interview lines waiting for
- * employers who were offline when their staff left (at most {@value #WAITING} each, sent at their next login).
+ * employers who were offline when their staff left (at most {@value #WAITING} each, sent at their next login). 0.8.2:
+ * whether Staff No. 0000 has been entered (once per world, ever; saved only once it has, so an older world reads as
+ * never).
  */
 public final class StaffRegister extends SavedData {
     private static final String NAME = "headinajar_staff";
     public static final int WAITING = 8;
     private int next = 1;
+    /** 0.8.2: Staff No. 0000 has been entered in the register (it is never freed, not even by a death). */
+    private boolean zero;
     /** Waiting lines per employer, as component JSON, oldest first. */
     private final Map<UUID, List<String>> waiting = new HashMap<>();
 
@@ -33,6 +37,22 @@ public final class StaffRegister extends SavedData {
     public int take() {
         setDirty();
         return next++;
+    }
+
+    /**
+     * 0.8.2: takes Staff No. 0000 if it has never been taken in this world (true), else false. The counter is not
+     * touched: HR did not issue this number.
+     */
+    public boolean takeZero() {
+        if (zero) return false;
+        zero = true;
+        setDirty();
+        return true;
+    }
+
+    /** 0.8.2: whether Staff No. 0000 has been entered. */
+    public boolean zeroTaken() {
+        return zero;
     }
 
     /** The number the next creature will get (tests). */
@@ -57,6 +77,7 @@ public final class StaffRegister extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("next", next);
+        if (zero) tag.putBoolean("zero", true);
         if (!waiting.isEmpty()) {
             CompoundTag w = new CompoundTag();
             waiting.forEach((id, lines) -> {
@@ -72,6 +93,7 @@ public final class StaffRegister extends SavedData {
     public static StaffRegister load(CompoundTag tag, HolderLookup.Provider registries) {
         StaffRegister r = new StaffRegister();
         r.next = Math.max(1, tag.getInt("next"));
+        r.zero = tag.getBoolean("zero");
         CompoundTag w = tag.getCompound("waiting");
         for (String key : w.getAllKeys()) {
             try {

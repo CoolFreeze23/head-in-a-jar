@@ -74,7 +74,19 @@ public final class Memos {
         TALENT_SCOUT("staffing/desk"),
         HEAD_GARDENER("staffing/desk"),
         SURVEYING("staffing/workforce"),
-        SNIFFER_HOST("staffing/riding");
+        SNIFFER_HOST("staffing/riding"),
+        // 0.8.2, the Fossil Record and the Previous Tenants
+        FOSSIL("research/fossil_record"),
+        BIG_BONED("research/fossil_record"),
+        DORIS_FIRST("appendix/history"),
+        DORIS_FILE("appendix/history"),
+        // 0.8.2, Pictogram Filing and Hatched on Site
+        /** The first pictogram glued to a Drop-Off (2.10). */
+        PICTOGRAMS("staffing/workforce"),
+        /** Staff No. 0000 hatched (2.11). */
+        STAFF_ZERO("staffing/personnel"),
+        // 0.8.2, Desk Dressing
+        EYEBLOSSOM("staffing/desk");
 
         public final String entry;
 

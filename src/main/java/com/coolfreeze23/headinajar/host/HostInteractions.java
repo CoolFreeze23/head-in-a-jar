@@ -149,6 +149,10 @@ public final class HostInteractions {
         }
         // a bare jar has no hands to use anything else with: it climbs on
         if (FormEvents.lockedOut(clicker)) return null;
+        // 0.8.2: a brush grooms a host, cares for a machine, and dusts a seconded head on its collar (Desk Dressing)
+        if (held.getItem() instanceof net.minecraft.world.item.BrushItem && hand == InteractionHand.MAIN_HAND) {
+            return com.coolfreeze23.headinajar.staff.DeskDressing.brushBody(player, held, host, hand);
+        }
         if (held.getItem() instanceof GeneticsItems.SyringeItem syringe) {
             return player == null ? InteractionResult.SUCCESS : syringe.draw(player, held, host, hand);
         }

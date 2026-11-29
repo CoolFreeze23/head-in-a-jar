@@ -1,0 +1,18 @@
+{
+  "values": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:lapis_lazuli",
+    "minecraft:amethyst_shard",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:nether_star",
+    "minecraft:heart_of_the_sea",
+    {
+      "id": "#c:gems",
+      "required": false
+    }
+  ]
+}

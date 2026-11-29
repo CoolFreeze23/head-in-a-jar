@@ -456,6 +456,27 @@ public final class Harness {
                 // shift-clicks the result. Expands into slot lines at the front of the script.
                 return craft(a[1], a.length > 2 && a[2].matches("x[0-9]+") ? Integer.parseInt(a[2].substring(1)) : 1, script);
             }
+            case "callstrand" -> {
+                // callstrand [GAP]: reads the strand the open DNA Sequencer screen shows (as a player reads it off the
+                // screen) and queues one real key press a base ("press a" ...), GAP ticks apart (default 4)
+                int gap = a.length > 1 ? Integer.parseInt(a[1]) : 4;
+                if (!(mc.screen instanceof com.coolfreeze23.headinajar.client.LabScreens.SequencerScreen s)) {
+                    report.add("callstrand -> no Sequencer screen open");
+                    return 1;
+                }
+                int[] bases = com.coolfreeze23.headinajar.block.LabMachines.Sequencer.bases(s.getMenu().data(2));
+                List<String> lines = new ArrayList<>();
+                StringBuilder shown = new StringBuilder();
+                for (int b : bases) {
+                    char c = "acgt".charAt(b);
+                    shown.append(Character.toUpperCase(c));
+                    lines.add("press " + c);
+                    lines.add("wait " + gap);
+                }
+                for (int i = lines.size() - 1; i >= 0; i--) script.addFirst(lines.get(i));
+                report.add("callstrand -> " + shown);
+                return 1;
+            }
             case "observe" -> {
                 // observe N: the window, in ticks, an input is watched for
                 observer.window = Integer.parseInt(a[1]);

@@ -228,14 +228,16 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     /**
      * 0.8.1, Seniority: the seat of the oldest member, a jarred sniffer (of two, the older staff number; a head with no
-     * file comes after any with one), or -1 when no sniffer sits.
+     * file comes after any with one), or -1 when no sniffer sits. 0.8.2: No. 0000 is older than anyone, so it always
+     * casts.
      */
     public int oldest() {
-        int best = -1, bestNumber = Integer.MAX_VALUE;
+        int best = -1;
+        long bestNumber = Long.MAX_VALUE;
         for (int i = 0; i < HEAD_SLOTS; i++) {
             if (headInfo(i).type() != net.minecraft.world.entity.EntityType.SNIFFER) continue;
             var f = com.coolfreeze23.headinajar.staff.Staff.of(items.getStackInSlot(i));
-            int n = f != null ? f.number : Integer.MAX_VALUE - 1;
+            long n = f != null ? f.seniority() : Long.MAX_VALUE - 1;
             if (best < 0 || n < bestNumber) {
                 best = i;
                 bestNumber = n;

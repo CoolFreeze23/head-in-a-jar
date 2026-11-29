@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:prior_art",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "company_history"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:personnel_record"
+    },
+    "title": {
+      "translate": "advancements.headinajar.company_history.title",
+      "fallback": "Company History"
+    },
+    "description": {
+      "translate": "advancements.headinajar.company_history.description",
+      "fallback": "Read all twelve fragments of DORIS's records"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

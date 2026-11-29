@@ -44,6 +44,8 @@ final class JadeStaffData {
         data.putString("Species", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
         if (f.employer != null && !f.employerName.isEmpty()) data.putString("Emp", f.employerName);
         if (band != Band.NONE) data.putString("Band", band.key());
+        // 0.8.2: hatched on site, not yet on the payroll (an older client reads the line it always did)
+        if (f.workExperience()) data.putBoolean("WorkExp", true);
         if (Staff.maySeeName(f, viewer)) {
             if (f.customName != null && !f.customName.isEmpty()) data.putString("Name", f.customName);
             else data.putInt("NameIndex", Math.floorMod(f.nameIndex, Staff.NAMES));
@@ -234,7 +236,8 @@ final class JadeStaffData {
     private static void staff(CompoundTag data, java.util.List<Component> out) {
         if (!data.contains("No")) return;
         Component dept = Staff.departmentName(data.getString("Dept"));
-        out.add(data.contains("Emp") ? Component.translatable("jade.headinajar.staff.employer", data.getString("No"), dept, data.getString("Emp"))
+        if (data.getBoolean("WorkExp")) out.add(Component.translatable("jade.headinajar.staff.work_experience", data.getString("No"), dept));
+        else out.add(data.contains("Emp") ? Component.translatable("jade.headinajar.staff.employer", data.getString("No"), dept, data.getString("Emp"))
                 : Component.translatable("jade.headinajar.staff.on_file", data.getString("No"), dept));
         ResourceLocation id = ResourceLocation.tryParse(data.getString("Species"));
         Component species = id == null ? Component.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(id).map(EntityType::getDescription).orElse(Component.empty());

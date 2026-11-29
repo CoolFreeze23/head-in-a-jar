@@ -70,8 +70,12 @@ public final class SnifferHost {
         return SnifferDig.start(sniffer, new SnifferDig.Listener() {
             @Override
             public void found(Sniffer s, List<ItemEntity> finds) {
-                if (finds.isEmpty() || !(s.level() instanceof ServerLevel level)) return;
+                if (!(s.level() instanceof ServerLevel level)) return;
                 ServerPlayer p = level.getServer().getPlayerList().getPlayer(who);
+                // 0.8.2: inside a trail ruin, the dig may turn up one of DORIS's records too
+                com.coolfreeze23.headinajar.heritage.PreviousTenants.dug(level, spot, finds.isEmpty()
+                        ? net.minecraft.world.phys.Vec3.atCenterOf(spot.above()) : finds.get(0).position(), p);
+                if (finds.isEmpty()) return;
                 if (p == null) return;
                 p.displayClientMessage(Lines.of("message.headinajar.host.dig_found", finds.get(0).getItem().getHoverName()), true);
                 com.coolfreeze23.headinajar.Advance.grant(p, DUG);

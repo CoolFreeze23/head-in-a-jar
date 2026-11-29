@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:out_for_blood",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "carbon_dated"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:fossilised_sample"
+    },
+    "title": {
+      "translate": "advancements.headinajar.carbon_dated.title",
+      "fallback": "Carbon Dated"
+    },
+    "description": {
+      "translate": "advancements.headinajar.carbon_dated.description",
+      "fallback": "Spin a Fossilised Sample in a Centrifuge"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

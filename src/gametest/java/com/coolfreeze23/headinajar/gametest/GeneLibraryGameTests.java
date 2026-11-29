@@ -41,7 +41,8 @@ import java.util.Set;
 public class GeneLibraryGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     /** The three vanilla creatures that carry no gene: never natural, or off the books. */
-    private static final Set<EntityType<?>> NONE = Set.of(EntityType.GIANT, EntityType.ILLUSIONER, EntityType.ZOMBIE_HORSE);
+    // 0.8.2: the giant and the illusioner carry the fossil genes; the zombie horse waits for Night Mare
+    private static final Set<EntityType<?>> NONE = Set.of(EntityType.ZOMBIE_HORSE);
 
     private static ServerPlayer player(GameTestHelper h, BlockPos at) {
         return SawTableGameTests.player(h, at);
@@ -77,7 +78,7 @@ public class GeneLibraryGameTests {
         }
         h.assertTrue(bare.isEmpty(), "carry no gene: " + bare);
         h.assertTrue(wrong.isEmpty(), "should carry none: " + wrong);
-        h.assertValueEqual(Gene.values().length, 89, "genes in the library");
+        h.assertValueEqual(Gene.values().length, 91, "genes in the library (89, and 0.8.2's two from fossils)");
         // the 49 genes of 0.6.1 keep their ordinals (the Splicer and saved strands use them)
         h.assertValueEqual(Gene.CHIMERIC_HARMONY.ordinal(), 48, "Chimeric Harmony's ordinal");
         h.assertValueEqual(Gene.RUMINANT_GUT.ordinal(), 49, "the first new gene's ordinal");

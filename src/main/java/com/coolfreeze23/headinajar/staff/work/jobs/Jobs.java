@@ -186,7 +186,8 @@ public final class Jobs {
             String no = Survey.refusal(mob, spec);
             if (no != null) return new Object[]{no};
         }
-        if (!spec.card() || !spec.can(job)) {
+        // 0.8.2: staff who cannot read the labels read pictures: a Sorting card with a pictogram on a Drop-Off
+        if ((!spec.card() || !spec.can(job)) && !com.coolfreeze23.headinajar.heritage.Pictograms.readsPictures(mob, spec, card.order())) {
             String key = spec.cannotKey(job);
             return key.equals("card.cannot") ? new Object[]{key, species, jobName} : new Object[]{key};
         }
@@ -255,10 +256,14 @@ public final class Jobs {
         return b == Band.DISENGAGED || b == Band.GRIEVANCE;
     }
 
-    /** How fast it does a job: its aptitude times its morale's speed, and (0.7.2) its grade's and a Team Lead's near by. */
+    /**
+     * How fast it does a job: its aptitude times its morale's speed, and (0.7.2) its grade's and a Team Lead's near by;
+     * 0.8.2, a fifth faster while an open eyeblossom watches its clock.
+     */
     static float pace(Mob mob, WorkTable.Spec spec, String job) {
         float a = spec.speed(job);
-        return Math.max(0.1f, (a <= 0 ? 1 : a) * morale(mob) * com.coolfreeze23.headinajar.staff.work.GradeWork.speed(mob));
+        return Math.max(0.1f, (a <= 0 ? 1 : a) * morale(mob) * com.coolfreeze23.headinajar.staff.work.GradeWork.speed(mob)
+                * com.coolfreeze23.headinajar.staff.DeskDressing.speed(mob));
     }
 
     /** Ticks an action takes at this pace. */

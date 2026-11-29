@@ -77,6 +77,8 @@ public final class WorkerLooks {
         if (com.coolfreeze23.headinajar.staff.SiteState.striker.test(mob)) bits |= WorkerNet.PICKET;
         if (com.coolfreeze23.headinajar.staff.SiteState.rep.test(mob)) bits |= WorkerNet.REP;
         if (com.coolfreeze23.headinajar.staff.SiteState.grievance.test(mob)) bits |= WorkerNet.GRIEVANCE;
+        // 0.8.2: a buttonhole on its lanyard
+        bits |= com.coolfreeze23.headinajar.staff.DeskDressing.flower(mob) << WorkerNet.FLOWER_SHIFT;
         return bits;
     }
 

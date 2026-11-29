@@ -67,8 +67,9 @@ public final class Staff {
         return day + 1;
     }
 
-    /** A staff number as it is printed: four digits up to 9999, then as it is. */
+    /** A staff number as it is printed: four digits up to 9999, then as it is; No. 0000 (0.8.2) as 0000. */
     public static String number(int n) {
+        if (n == StaffFile.ZERO) return "0000";
         return n <= 9999 ? String.format(java.util.Locale.ROOT, "%04d", n) : Integer.toString(n);
     }
 
@@ -252,6 +253,9 @@ public final class Staff {
             case "seconded", "unseconded", "redundancy" -> Component.translatable(key, Component.translatable(e.a()), day);
             // 0.8.1: hired on the Talent Scout's recommendation (the scout's name as it was kept)
             case "scouted" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, com.coolfreeze23.headinajar.sniffer.TalentScout.scoutName(e.a()), day);
+            // 0.8.2: hatched on site, Work Experience done, and No. 0000's first line
+            case "hatched", "graduated" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, day);
+            case "before_records" -> com.coolfreeze23.headinajar.supplier.Lines.of(key);
             default -> Component.translatable(key, day);
         };
     }
