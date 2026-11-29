@@ -234,6 +234,8 @@ public final class DeskJobs {
             }
             case "warden" -> wardenPass(level, head);
             case "zombie" -> zombie(level, head);
+            // 0.8.1: the Talent Scout sniffs the creatures nearby for the Directory's blanks
+            case "sniffer" -> com.coolfreeze23.headinajar.sniffer.TalentScout.pass(level, head);
             default -> {
             }
         }
@@ -325,6 +327,11 @@ public final class DeskJobs {
             return true;
         }
         if (fed && "goat".equals(job) && goatRam(level, head, player)) return true;
+        // 0.8.1: the Talent Scout reports what it smells instead of a bell line
+        if (fed && "sniffer".equals(job)) {
+            com.coolfreeze23.headinajar.sniffer.TalentScout.ring(level, head, player);
+            return true;
+        }
         if (fed && "iron_golem".equals(job) && head.poppyDay != day) {
             head.poppyDay = day;
             head.setChanged();
@@ -649,13 +656,9 @@ public final class DeskJobs {
                     line(head, null, two ? "ghast.two_tears" : "ghast.tear");
                 }
             }
-            case "sniffer" -> {
-                if (level.getBlockState(pos.below()).is(BlockTags.SNIFFER_DIGGABLE_BLOCK)) {
-                    for (ItemStack s : roll(level, BuiltInLootTables.SNIFFER_DIGGING, EntityType.SNIFFER, head, LootContextParamSets.GIFT)) give(level, head, s);
-                    level.playSound(null, pos, SoundEvents.SNIFFER_DROP_SEED, SoundSource.BLOCKS, 1, 1);
-                    line(head, null, "sniffer.found");
-                }
-            }
+            // 0.8.1: the Head Gardener puts its find away (a touching container, farmland, the bowl) and the Talent Scout
+            // files its shortlist
+            case "sniffer" -> com.coolfreeze23.headinajar.sniffer.HeadGardener.dawn(level, pos, head, f);
             case "cat" -> {
                 if (head.giftDue) {
                     head.giftDue = false;
@@ -757,7 +760,7 @@ public final class DeskJobs {
     }
 
     /** One roll of a vanilla gift table, with a stand-in creature of the head's kind as the table's creature. */
-    static List<ItemStack> roll(ServerLevel level, net.minecraft.resources.ResourceKey<LootTable> table, EntityType<?> kind, JarredHeadBlockEntity head,
+    public static List<ItemStack> roll(ServerLevel level, net.minecraft.resources.ResourceKey<LootTable> table, EntityType<?> kind, JarredHeadBlockEntity head,
                                 net.minecraft.world.level.storage.loot.parameters.LootContextParamSet set) {
         Entity standIn = kind.create(level);
         if (standIn == null) return List.of();

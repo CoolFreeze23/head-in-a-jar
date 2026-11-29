@@ -420,6 +420,30 @@ public class StrikeGameTests {
         });
     }
 
+    /** 0.8.1, Seniority: a 3-3 tie on "unionise" carried on a sniffer's casting vote really walks the site out. */
+    @GameTest(template = "platform32", timeoutTicks = 200)
+    public static void aTieOnUnioniseCarriedByTheOldestMemberWalksThemOut(GameTestHelper h) {
+        ServerPlayer p = boss(h, new BlockPos(2, 6, 2));
+        TimeClockBlockEntity c = clock(h, CLOCK, p);
+        List<Mob> cows = new ArrayList<>(hires(h, p, EntityType.COW, 2, Grades.ASSOCIATE));
+        h.runAfterDelay(30, () -> {
+            joined(h, c, cows);
+            for (Mob m : cows) file(m, f -> f.morale = 10);
+            BlockPos at = CLOCK.east(10);
+            h.setBlock(at, ModRegistry.CEREBRAL_ARRAY.get());
+            CerebralArrayBlockEntity a = (CerebralArrayBlockEntity) h.getBlockEntity(at);
+            for (int i = 0; i < 5; i++) a.items().setStackInSlot(i, JarredHeadItem.of(EntityType.COW.create(h.getLevel())));
+            a.items().setStackInSlot(5, JarredHeadItem.of(EntityType.SNIFFER.create(h.getLevel())));
+            a.callVote(h.getLevel(), 3, UNION, true);
+            h.runAfterDelay(15, () -> {
+                h.assertTrue(c.strike.active(), "a tie carried on the casting vote walked nobody out");
+                h.assertValueEqual(a.lastVote(), "array.headinajar.vote_casting_walkout", "the vote's line");
+                h.assertTrue(noted(c, "start board 3 to 3"), "not the vote's own count");
+                done(h, p);
+            });
+        });
+    }
+
     @GameTest(template = "platform32", timeoutTicks = 200)
     public static void theBoardWalksThemOut(GameTestHelper h) {
         boardCase(h, 3, UNION, true, true, "unionise carried 3 to 2");

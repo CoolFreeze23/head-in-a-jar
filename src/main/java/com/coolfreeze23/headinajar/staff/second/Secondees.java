@@ -119,12 +119,17 @@ public final class Secondees {
         MERGED.clear();
     }
 
+    /** Stacks a sniffer body carries on secondment (a living sniffer carries its staff row's one). */
+    public static final int SNIFFER_BODY_CARRY = 3;
+
     /** Quirks that belong to a body, not a head: a seconded head leaves them behind and takes on its body's. */
     static final Set<String> BODY_QUIRKS = Set.of("burns", "zombifies", "witch_regen", "surfaces", "out_of_the_rain", "mouth",
             "carried_inside", "spits_unpaid", "pollinates", "poppy", "trader_stays", "keeps_creepers_out", "sits_on_chests");
 
     static WorkTable.Spec merge(WorkTable.Spec head, WorkTable.Spec body, Mob host) {
         int carry = body == null ? 1 : body.carry();
+        // 0.8.1, the Removals Van: the biggest gentle body the company fields carries three stacks
+        if (host.getType() == EntityType.SNIFFER) carry = Math.max(carry, SNIFFER_BODY_CARRY);
         int carryItems = body == null ? 0 : body.carryItems();
         boolean hands = body == null ? host.getBbHeight() > host.getBbWidth() * 1.5f : body.hands();
         float walk = body == null ? 1f : body.walk();

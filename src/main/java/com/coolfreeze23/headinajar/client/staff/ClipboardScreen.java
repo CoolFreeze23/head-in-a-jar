@@ -39,7 +39,9 @@ public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
     static final int W = 412, H = 240;
     /** The left column (site, jobs, areas, name) and the right one (stops); a stop row's text starts after its cross. */
     private static final int LX = 8, LW = 190, RX = 206, TEXT_X = RX + 13, RIGHT_END = W - 8;
-    private static final int SITE_Y = 18, JOB_Y = 38, JOB_W = 94, JOB_H = 13, DESC_Y = 69, AREAS_Y = 90, NAME_Y = 142, NAME_H = 14, LINE = 9;
+    private static final int SITE_Y = 18, JOB_Y = 38, JOB_H = 13, DESC_Y = 69, AREAS_Y = 90, NAME_Y = 142, NAME_H = 14, LINE = 9;
+    /** The job tabs: three to a row (0.8.1: five jobs), two rows above the description. */
+    private static final int JOB_COLUMNS = 3, JOB_W = (LW - 2 * (JOB_COLUMNS - 1)) / JOB_COLUMNS;
     /** The "Everything else" box and where a row's text must stop (the box, then the ghost slot's frame). */
     private static final int CHECK = 12, CHECK_X = ClipboardMenu.FILTER_X - 15, TEXT_END = ClipboardMenu.FILTER_X - 18;
     /** A Sorting Drop-Off's "more filters" box, left of its "Everything else" box; its line then stops before it. */
@@ -79,7 +81,7 @@ public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
         for (int i = 0; i < jobs.length; i++) {
             String id = WorkTable.JOBS.get(i);
             int button = ClipboardMenu.JOB + i;
-            jobs[i] = addRenderableWidget(new Tab(leftPos + LX + (i % 2) * (JOB_W + 2), topPos + JOB_Y + (i / 2) * (JOB_H + 2), JOB_W, JOB_H,
+            jobs[i] = addRenderableWidget(new Tab(leftPos + LX + (i % JOB_COLUMNS) * (JOB_W + 2), topPos + JOB_Y + (i / JOB_COLUMNS) * (JOB_H + 2), JOB_W, JOB_H,
                     Component.translatable("staff.headinajar.job." + id), Tab.TAB, () -> press(button)));
             jobs[i].setTooltip(Tooltip.create(Component.translatable("gui.headinajar.clipboard.job." + id)));
         }

@@ -432,7 +432,7 @@ public class StaffJobGameTests {
         });
     }
 
-    @GameTest(template = "platform32", timeoutTicks = 1200)
+    @GameTest(template = "platform32", timeoutTicks = 1200, batch = "hauling_filters_alone")
     public static void haulingObeysFilters(GameTestHelper h) {
         ServerPlayer p = boss(h);
         TimeClockBlockEntity clock = clock(h, p, CLOCK);
@@ -578,7 +578,7 @@ public class StaffJobGameTests {
 
     // --- Sorting ------------------------------------------------------------------------------------------------------
 
-    @GameTest(template = "platform32", timeoutTicks = 1600)
+    @GameTest(template = "platform32", timeoutTicks = 1600, batch = "sorting_filters_alone")
     public static void sortingFiltersAndEverythingElse(GameTestHelper h) {
         ServerPlayer p = boss(h);
         TimeClockBlockEntity clock = clock(h, p, CLOCK);

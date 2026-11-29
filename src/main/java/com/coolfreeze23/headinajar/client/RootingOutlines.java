@@ -52,6 +52,8 @@ public final class RootingOutlines {
     private static final List<Find> FINDS = new ArrayList<>();
     private static BlockPos centre;
     private static int radius, step = -1, ticksLeft, total;
+    /** 0.8.1: a sniffer host's Scent is showing (its finds, not a pig's roots). */
+    private static boolean scent;
 
     private RootingOutlines() {
     }
@@ -71,6 +73,26 @@ public final class RootingOutlines {
         step = 0;
         ticksLeft = ticks;
         total = ticks;
+        scent = false;
+    }
+
+    /**
+     * A sniffer host's Scent: every suspicious block and sniffer egg this client holds within the radius, outlined at
+     * once (the server has already said how many). Suspicious blocks in sand's colour, eggs in moss green.
+     */
+    public static void startScent(int ticks, int r) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        FINDS.clear();
+        centre = mc.player.blockPosition();
+        radius = Math.max(1, Math.min(r, 32));
+        for (BlockPos p : com.coolfreeze23.headinajar.host.SnifferHost.finds(mc.level, centre, radius, CAP)) {
+            FINDS.add(new Find(p, mc.level.getBlockState(p).is(Blocks.SNIFFER_EGG) ? 0x8FD05A : 0xF0D890));
+        }
+        step = 4;
+        ticksLeft = ticks;
+        total = ticks;
+        scent = true;
     }
 
     /** Whether any outlines are showing (for tests and the bench). */
@@ -115,14 +137,16 @@ public final class RootingOutlines {
             }
         }
         // dug up or eaten meanwhile: its outline goes
-        if (level.getGameTime() % 10 == 0) FINDS.removeIf(f -> !HostTricks.rootable(level.getBlockState(f.pos())));
+        if (level.getGameTime() % 10 == 0) FINDS.removeIf(f -> scent ? !com.coolfreeze23.headinajar.host.SnifferHost.find(level.getBlockState(f.pos()))
+                : !HostTricks.rootable(level.getBlockState(f.pos())));
         if (ticksLeft == 0) FINDS.clear();
     }
 
     private static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || FINDS.isEmpty() || ticksLeft <= 0) return;
         var mc = Minecraft.getInstance();
-        if (mc.level == null || mc.options.hideGui) return;
+        // world information, like vanilla's glowing outline: drawn with the HUD hidden too
+        if (mc.level == null) return;
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         float t = mc.level.getGameTime() + pt;
         // breathing slowly, never flashing; the last second fades out

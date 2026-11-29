@@ -250,6 +250,8 @@ public final class Staff {
             case "left" -> Component.translatable(key, day, reason(e.a()));
             // a secondment: the body's species (its name's key)
             case "seconded", "unseconded", "redundancy" -> Component.translatable(key, Component.translatable(e.a()), day);
+            // 0.8.1: hired on the Talent Scout's recommendation (the scout's name as it was kept)
+            case "scouted" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, com.coolfreeze23.headinajar.sniffer.TalentScout.scoutName(e.a()), day);
             default -> Component.translatable(key, day);
         };
     }

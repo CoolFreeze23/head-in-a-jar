@@ -102,6 +102,8 @@ public final class HostControl {
             if (base > LAND_PACE) speed *= LAND_PACE / base;
         }
         if (Hosts.data(host).effectiveSync() >= 100) speed *= 1.1;
+        // 0.8.1: a sniffer digging stands still (its nose is in the ground)
+        if (SnifferHost.lowered(host) < 0) return 0;
         if (host instanceof com.coolfreeze23.headinajar.entity.ShellEntity) speed *= com.coolfreeze23.headinajar.entity.ShellEntity.RIDDEN_SCALE;
         return (float) Math.max(0.05, speed);
     }
@@ -111,6 +113,8 @@ public final class HostControl {
         Vec3 neck = Hosts.neck(host);
         // the Colossus's seat goes down with its torso as it kneels into Siege, and back up as it rises
         if (host instanceof com.coolfreeze23.headinajar.entity.MechaEntity m) neck = neck.add(com.coolfreeze23.headinajar.mecha.Siege.seatOffset(m));
+        // a sniffer's seat goes down with its front as it digs (on a client, in time with the body as drawn)
+        neck = neck.add(0, SnifferHost.seatDrop(host), 0);
         return host.position().add(neck.yRot(-host.yBodyRot * ((float) Math.PI / 180f)));
     }
 }

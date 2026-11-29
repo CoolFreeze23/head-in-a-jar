@@ -77,7 +77,8 @@ public final class WorkerData {
             Codec.INT.optionalFieldOf("old_despawn_delay", 0).forGetter(d -> d.oldDespawnDelay),
             UUIDUtil.CODEC.optionalFieldOf("detail").forGetter(d -> Optional.ofNullable(d.detail)),
             Codec.LONG.optionalFieldOf("hired_day", 0L).forGetter(d -> d.hiredDay),
-            Codec.INT.optionalFieldOf("flags", 0).forGetter(d -> d.flags)
+            Codec.INT.optionalFieldOf("flags", 0).forGetter(d -> d.flags),
+            Codec.LONG.optionalFieldOf("survey_ready", 0L).forGetter(d -> d.surveyReady)
     ).apply(i, WorkerData::new));
 
     public UUID employer;
@@ -105,6 +106,11 @@ public final class WorkerData {
     public long hiredDay;
     /** Small saved facts, one bit each ({@link #FLAG_HAT_THANKED} ...). New bits go at the end. */
     public int flags;
+    /**
+     * 0.8.1: the game time a surveying nose may dig again ({@code jobs.Survey}): its own cooldown, since vanilla's sniff
+     * cooldown is a brain memory that never counts down on staff. 0: it may dig now.
+     */
+    public long surveyReady;
 
     /** It has been given a Hard Hat once (the "Health and Safety thanks you." line is said once). */
     public static final int FLAG_HAT_THANKED = 1;
@@ -136,7 +142,8 @@ public final class WorkerData {
     }
 
     private WorkerData(UUID employer, Optional<GlobalPos> clock, State state, Shift shift, ItemStack card, List<ItemStack> carried, ItemStack tool,
-                       ItemStack pocket, long noticeUntil, boolean wasPersistent, int oldDespawnDelay, Optional<UUID> detail, long hiredDay, int flags) {
+                       ItemStack pocket, long noticeUntil, boolean wasPersistent, int oldDespawnDelay, Optional<UUID> detail, long hiredDay, int flags,
+                       long surveyReady) {
         this.employer = employer;
         this.clock = clock.orElse(null);
         this.state = state;
@@ -151,6 +158,7 @@ public final class WorkerData {
         this.detail = detail.orElse(null);
         this.hiredDay = hiredDay;
         this.flags = flags;
+        this.surveyReady = surveyReady;
     }
 
     public boolean has(int flag) {

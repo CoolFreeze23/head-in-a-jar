@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:synced",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "nose_job"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:sniffer_egg"
+    },
+    "title": {
+      "translate": "advancements.headinajar.nose_job.title",
+      "fallback": "Nose Job"
+    },
+    "description": {
+      "translate": "advancements.headinajar.nose_job.description",
+      "fallback": "Reach 100% sync with a sniffer host"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  }
+}

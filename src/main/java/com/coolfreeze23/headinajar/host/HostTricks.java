@@ -184,6 +184,9 @@ public final class HostTricks {
         HostData data = Hosts.data(host);
         return switch (a.type()) {
             case "herd" -> herd(pilot, host, a, level, time);
+            // 0.8.1: the sniffer host
+            case "dig" -> SnifferHost.dig(pilot, host, a);
+            case "scent" -> SnifferHost.scent(pilot, host, a);
             case "rooting" -> {
                 int radius = (int) a.param("radius", 16);
                 if (!TrickNet.cueRooting(pilot, (int) a.param("duration", 200), radius)) {

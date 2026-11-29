@@ -99,6 +99,14 @@ public final class GentleClient {
         return false;
     }
 
+    /** Whether the player rides a host whose file has the {@code keen_nose} trait, at 25% sync or more. */
+    static boolean hostNose(Player me) {
+        var host = me.getVehicle();
+        if (host == null || !com.coolfreeze23.headinajar.host.Hosts.isHost(host)) return false;
+        var def = com.coolfreeze23.headinajar.host.Hosts.definition(host);
+        return def != null && def.has("keen_nose") && com.coolfreeze23.headinajar.host.Hosts.data(host).effectiveSync() >= 25;
+    }
+
     /** Keen Nose, every 2 s: a scent where each creature with an unfinished gene stands, and dust off suspicious blocks. */
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
@@ -106,9 +114,11 @@ public final class GentleClient {
         Player me = mc.player;
         var level = mc.level;
         if (me == null || level == null || mc.isPaused() || me.tickCount % GeneNumbers.NOSE_EVERY != 0) return;
-        if (!GeneEffects.has(me, Gene.KEEN_NOSE)) return;
+        // 0.8.1: a host whose file gives it Keen Nose (the sniffer) lends its pilot the gene's puffs from 25% sync
+        boolean gene = GeneEffects.has(me, Gene.KEEN_NOSE);
+        if (!gene && !hostNose(me)) return;
         var scent = GentleGenes.SCENT.get();
-        for (LivingEntity c : level.getEntitiesOfClass(LivingEntity.class, me.getBoundingBox().inflate(GeneNumbers.NOSE_CREATURES),
+        if (gene) for (LivingEntity c : level.getEntitiesOfClass(LivingEntity.class, me.getBoundingBox().inflate(GeneNumbers.NOSE_CREATURES),
                 o -> o != me && o.isAlive() && !(o instanceof Player) && o.distanceToSqr(me) <= GeneNumbers.NOSE_CREATURES * GeneNumbers.NOSE_CREATURES)) {
             if (!unread(c)) continue;
             for (int i = 0; i < 3; i++) {

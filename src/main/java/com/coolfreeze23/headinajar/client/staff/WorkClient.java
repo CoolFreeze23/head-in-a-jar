@@ -79,12 +79,13 @@ public final class WorkClient {
     }
 
     private static void properties() {
-        // a Job Card's look: 0 blank, then hauling, sorting, farming, security in quarters
+        // a Job Card's look: 0 blank, then hauling, sorting, farming, security and (0.8.1) survey in fifths, as the card's
+        // model reads them (art/item/job_card/paint_job_card.py); a job this game does not know is the blank card
         ItemProperties.register(WorkRegistry.JOB_CARD.get(), HeadInAJar.id("job"), (stack, level, entity, seed) -> {
             Order.Card c = Order.card(stack);
             if (c == null) return 0;
             int i = WorkTable.JOBS.indexOf(c.order().job());
-            return i < 0 ? 0 : (i + 1) * 0.25f;
+            return i < 0 ? 0 : (i + 1) / (float) WorkTable.JOBS.size();
         });
         // the Whistle held to the lips while it blows, as vanilla's goat horn
         ItemProperties.register(WorkRegistry.SUPERVISORS_WHISTLE.get(), HeadInAJar.id("tooting"),

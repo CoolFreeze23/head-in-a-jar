@@ -1,0 +1,78 @@
+@world flat
+@difficulty peaceful
+@gamemode creative
+# the sniffer host: the jar on its neck, the dig pose, the saline clouding, Scent's outlines, Keen Nose's puffs
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 6000
+weather clear
+tp @s 0 -60 0 0 10
+wait 30
+# finds for Scent and Keen Nose (suspicious blocks in the ground, an egg on it)
+setblock 10 -61 14 minecraft:suspicious_sand
+setblock 4 -61 16 minecraft:suspicious_gravel
+setblock 14 -60 8 minecraft:sniffer_egg
+setblock -12 -61 20 minecraft:suspicious_sand
+hostify minecraft:sniffer 6 -60 6
+wait 10
+jar
+wait 10
+tp @s 6.5 -60 3 0 0
+lookat sniffer 1
+observe 30
+key use
+wait 30
+riding sniffer
+inspect me
+# the jar on its neck, from both sides
+hud off
+view 2
+wait 10
+shot s_host_front
+view 1
+wait 10
+shot s_host_back
+view 0
+hud on
+wait 5
+shot s_host_hud
+# below 50%: Dig is locked
+sync 40
+key ability
+wait 10
+sync 60
+look 0 30
+wait 5
+observe 60
+key ability
+wait 3
+hud off
+view 2
+burst s_dig_front 12
+view 1
+burst s_dig_back 12
+wait 60
+view 0
+hud on
+wait 40
+inspect near item 6
+shot s_dig_after
+# again: cooling down
+key ability
+wait 10
+# Scent at 75%
+sync 80
+observe 40
+key secondary
+wait 5
+shot s_scent_fp
+view 1
+wait 5
+shot s_scent_back
+view 0
+wait 40
+# Keen Nose's puffs near the suspicious sand (built in at 25%)
+look 30 25
+wait 50
+burst s_keen 10
+inspect me

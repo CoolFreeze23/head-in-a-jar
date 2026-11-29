@@ -919,7 +919,7 @@ public final class LabMachines {
         /** Makes the cassette now (the tick calls this when the run ends; tests call it directly). */
         public ItemStack finish() {
             refresh();
-            Serum serum = Genetics.splice(strand(), readouts(), catalyst());
+            Serum serum = Genetics.splice(strand(), readouts(), catalyst(), Genetics.heirloom(items.getStackInSlot(SLOT_CATALYST)));
             ItemStack cassette = new ItemStack(ModRegistry.SERUM_CASSETTE.get());
             serum.writeTo(cassette);
             items.extractItem(SLOT_CATALYST, 1, false);

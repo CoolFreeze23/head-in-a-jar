@@ -85,9 +85,7 @@ public final class MemoQueue {
         LAST.remove(player.getUUID());
         if (q == null || q.isEmpty()) return;
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        int bits = kept.getInt(Memos.SENT);
-        for (Pending p : q) bits &= ~(1 << p.memo().ordinal());
-        kept.putInt(Memos.SENT, bits);
+        for (Pending p : q) kept.putInt(Memos.field(p.memo()), kept.getInt(Memos.field(p.memo())) & ~Memos.bit(p.memo()));
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 }

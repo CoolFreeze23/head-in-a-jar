@@ -350,10 +350,27 @@ public final class MachineRenderers3 {
         private static boolean aye(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int seat) {
             java.util.List<Integer> occupied = new java.util.ArrayList<>();
             for (int i = 0; i < com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS; i++) if (!a.items().getStackInSlot(i).isEmpty()) occupied.add(i);
+            int ayes = MachineAnimations3.ayes(a);
+            // 0.8.1, Seniority: a tie decided by the oldest member comes with its casting vote counted (one more than the
+            // seats); its card votes the way the motion went, and the others split the tie between them
+            int elder = elder(a, occupied);
+            if (elder >= 0) {
+                boolean carried = ayes > MachineAnimations3.nays(a);
+                if (seat == elder) return carried;
+                occupied.remove(Integer.valueOf(elder));
+                ayes = carried ? ayes - 2 : ayes;
+            }
             double at = MachineAnimations.now(a) - MachineAnimations3.vote(a, MachineAnimations.now(a));
             java.util.Collections.shuffle(occupied, new java.util.Random((long) at * 31 + a.getBlockPos().asLong()));
             int index = occupied.indexOf(seat);
-            return index >= 0 && index < MachineAnimations3.ayes(a);
+            return index >= 0 && index < ayes;
+        }
+
+        /** The seat of the sniffer whose casting vote decided this tie (the first sniffer seated), or -1 for no casting vote. */
+        private static int elder(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, java.util.List<Integer> occupied) {
+            if (MachineAnimations3.ayes(a) + MachineAnimations3.nays(a) != occupied.size() + 1) return -1;
+            for (int i : occupied) if (a.headInfo(i).type() == net.minecraft.world.entity.EntityType.SNIFFER) return i;
+            return -1;
         }
 
         private static int seat(GeoBone bone) {
@@ -374,7 +391,11 @@ public final class MachineRenderers3 {
             int seat = seat(bone);
             if (seat < 0) return -1;
             double t = MachineAnimations3.vote(a, MachineAnimations.now(a));
-            if (t >= 14 + 3 * seat && t < 56) return aye(a, seat) ? AYE : NAY;
+            // the oldest member's card turns last of all (after the ninth seat's)
+            java.util.List<Integer> occupied = new java.util.ArrayList<>();
+            for (int i = 0; i < com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS; i++) if (!a.items().getStackInSlot(i).isEmpty()) occupied.add(i);
+            int turn = seat == elder(a, occupied) ? com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS + 1 : seat;
+            if (t >= 14 + 3 * turn && t < 56) return aye(a, seat) ? AYE : NAY;
             return BUFF;
         }
 

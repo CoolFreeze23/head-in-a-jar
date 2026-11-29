@@ -45,7 +45,7 @@ public class SpeciesRowGameTests {
             h.assertValueEqual(HeadJobs.arrayOutput(type), HeadJobs.arrayTable(type), "the Array rate of " + id);
             h.assertValueEqual(HeadJobs.turretAttack(type), HeadJobs.turretTable(type), "the turret attack of " + id);
             h.assertValueEqual(HeadJobs.socketProgram(type), HeadJobs.socketTable(type), "the socket program of " + id);
-            h.assertValueEqual(HeadJobs.turretJob(type), !HeadJobs.LOOKOUT.equals(HeadJobs.turretTable(type)), "the turret job of " + id);
+            h.assertValueEqual(HeadJobs.turretJob(type), HeadJobs.attacks(HeadJobs.turretTable(type)), "the turret job of " + id);
             StaffTable.Row row = StaffTable.row(type);
             if (row != null && id.startsWith("minecraft:")) {
                 rows++;

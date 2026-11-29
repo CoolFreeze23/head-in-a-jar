@@ -32,7 +32,8 @@ import java.util.WeakHashMap;
  * first, line of sight for the nearest three; then fights with its species' attack ({@code Combat.fight}). It never
  * paths out of the box: a target that leaves is dropped ("Off site. Not our problem."). Ranged staff take arrows from
  * the card's Pick-Up into their carry ({@code Combat} shoots from it). A task is one hostile seen off (killed or driven
- * out of the site) or 1,000 ticks of patrol.
+ * out of the site) or 1,000 ticks of patrol. A nose (0.8.1, {@link Noses}) patrols the same way but never fights: it
+ * sniffs every 10 seconds and points; other guards go for what a nose has pointed at first.
  */
 final class Security {
     /** How far it looks for trouble. */
@@ -81,7 +82,13 @@ final class Security {
         p.lastThink = now;
         AABB box = Jobs.box(d);
         UUID owner = d.employer;
-        LivingEntity target = target(level, mob, owner, box);
+        // 0.8.1: a nose never fights: it sniffs, and while it points it does nothing else
+        boolean nose = Noses.nose(mob);
+        if (nose && Noses.sniff(level, mob, d)) {
+            Jobs.working(d);
+            return;
+        }
+        LivingEntity target = nose ? null : target(level, mob, owner, box);
         if (target != null) {
             Jobs.working(d);
             if (!Combat.fight(mob, d, target, box)) mob.getLookControl().setLookAt(target, 30, 30);
@@ -130,7 +137,8 @@ final class Security {
         List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, look,
                 e -> e != mob && e.distanceToSqr(mob) <= SIGHT * SIGHT && box.contains(e.position()) && FriendOrFoe.mayTarget(owner, level, e));
         if (near.isEmpty()) return null;
-        near.sort(Comparator.comparingDouble(e -> e.distanceToSqr(mob)));
+        // 0.8.1: a hostile a nose has pointed at first, then the nearest
+        near.sort(Comparator.<LivingEntity>comparingInt(e -> Noses.marked(e) ? 0 : 1).thenComparingDouble(e -> e.distanceToSqr(mob)));
         for (int i = 0; i < Math.min(LOOKS, near.size()); i++) {
             LivingEntity e = near.get(i);
             if (mob.hasLineOfSight(e)) {

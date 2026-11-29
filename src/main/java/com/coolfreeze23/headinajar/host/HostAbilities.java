@@ -74,8 +74,9 @@ public final class HostAbilities {
         if ((secondary ? data.secondaryCooldown : data.primaryCooldown) > 0) return Refusals.deny(pilot, Refuser.at(host), "host.cooling");
         String refused = fire(pilot, host, ability.get());
         if (refused != null) return refused.equals(SAID) ? false : Refusals.deny(pilot, Refuser.at(host), refused);
-        if (secondary) data.secondaryCooldown = ability.get().cooldown();
-        else data.primaryCooldown = ability.get().cooldown();
+        // a cooldown may be shorter at 100% sync (the sniffer's Dig: 2 minutes, 1 at full sync)
+        if (secondary) data.secondaryCooldown = SnifferHost.cooldown(ability.get(), data);
+        else data.primaryCooldown = SnifferHost.cooldown(ability.get(), data);
         return true;
     }
 

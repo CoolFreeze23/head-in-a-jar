@@ -138,9 +138,9 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
         return new ArrayList<>(SENT);
     }
 
+    /** Forgets the last 64 memos (for tests). The counts are kept: they are "since the server started" ({@link #count}). */
     public static synchronized void clearSent() {
         SENT.clear();
-        COUNTS.clear();
     }
 
     /**

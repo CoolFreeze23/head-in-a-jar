@@ -1,0 +1,31 @@
+{
+  "entity": "minecraft:sniffer",
+  "neck": [
+    0,
+    2.05,
+    0.7
+  ],
+  "blood": "cold",
+  "decay_per_minute": 2.0,
+  "attributes": {},
+  "flags": [
+    "keen_nose"
+  ],
+  "drawbacks": [],
+  "neutral_to": [],
+  "primary": {
+    "type": "dig",
+    "cooldown": 2400,
+    "params": {
+      "cooldown_full": 1200.0
+    }
+  },
+  "secondary": {
+    "type": "scent",
+    "cooldown": 600,
+    "params": {
+      "radius": 32.0,
+      "duration": 200.0
+    }
+  }
+}

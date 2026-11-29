@@ -765,7 +765,7 @@ public class SmokeClient {
                     furnace.resize(mc, furnace.width, furnace.height);
                 }
             }
-            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos" -> {
+            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote" -> {
                 // jar | jar5 (take the head off) | body (put it back on the nearest own body) | fit MODULE,MODULE | charge N | grab | throw
                 var server = mc.getSingleplayerServer();
                 var uuid = mc.player.getUUID();
@@ -1192,6 +1192,16 @@ public class SmokeClient {
                                 }
                                 report.add(out.toString());
                             }
+                        }
+                        case "boardvote" -> {
+                            // boardvote X Y Z AYES MOTION: setup, the Board at X Y Z calls a vote now with that many ayes on that
+                            // motion index (a vote comes every 5 minutes by itself; this picks the count, e.g. a tie)
+                            String[] a = parts[1].trim().split(" +");
+                            var at = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            if (player.serverLevel().getBlockEntity(at) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity arr) {
+                                arr.callVote(player.serverLevel(), Integer.parseInt(a[3]), Integer.parseInt(a[4]));
+                                report.add("boardvote -> called");
+                            } else report.add("boardvote -> no board");
                         }
                         case "memos" -> {
                             // memos: reads (changes nothing) the player's memos: each one had or waiting, and whether one may go now

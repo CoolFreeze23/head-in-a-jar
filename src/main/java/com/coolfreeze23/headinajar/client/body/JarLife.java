@@ -227,11 +227,21 @@ public final class JarLife {
      */
     public static void contents(PoseStack pose, MultiBufferSource buffers, int light, int overlay, int tint, ModelPart full,
                                 JarRenderer.Vitals v, float yaw, float age) {
+        contents(pose, buffers, light, overlay, tint, full, v, yaw, age, JarRenderer.TEXTURE, true);
+    }
+
+    /**
+     * The saline's shape drawn with another texture (a sniffer host's sniff fog is the saline's shape in plain white, so
+     * the tint's colour is what shows), with or without its bubbles.
+     */
+    public static void contents(PoseStack pose, MultiBufferSource buffers, int light, int overlay, int tint, ModelPart full,
+                                JarRenderer.Vitals v, float yaw, float age, net.minecraft.resources.ResourceLocation texture,
+                                boolean withBubbles) {
         if (levels == null) bake();
         int h = levelPixels(v.saline());
         if (h == 0) return;
         float top = h > LEVELS ? 16.5f : 23 - h;
-        var buffer = buffers.getBuffer(RenderType.entityTranslucent(JarRenderer.TEXTURE));
+        var buffer = buffers.getBuffer(RenderType.entityTranslucent(texture));
         pose.pushPose();
         float[] tilt = SLOSH_SHOWN ? tilt(v.sloshId(), yaw, age - (int) age) : new float[]{0, 0};
         if (tilt[0] != 0 || tilt[1] != 0) {
@@ -247,7 +257,7 @@ public final class JarLife {
         }
         (h > LEVELS ? full : levels[h]).render(pose, buffer, light, overlay, tint);
         // bubbles: a few always, more while topped up or when the glass is badly cracked; each a pure function of time
-        int n = bubbles(v);
+        int n = withBubbles ? bubbles(v) : 0;
         float depth = 23 - top - 1;
         if (n > 0 && depth >= 1) {
             for (int i = 0; i < n; i++) {

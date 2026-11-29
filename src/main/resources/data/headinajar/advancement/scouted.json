@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:non_human_resources",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "scouted"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.headinajar.scouted.title",
+      "fallback": "Scouted"
+    },
+    "description": {
+      "translate": "advancements.headinajar.scouted.description",
+      "fallback": "Hire a creature the Talent Scout pointed out"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

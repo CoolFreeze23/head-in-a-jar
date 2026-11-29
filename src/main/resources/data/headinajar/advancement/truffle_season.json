@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:secondment",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "truffle_season"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:pitcher_pod"
+    },
+    "title": {
+      "translate": "advancements.headinajar.truffle_season.title",
+      "fallback": "Truffle Season"
+    },
+    "description": {
+      "translate": "advancements.headinajar.truffle_season.description",
+      "fallback": "Have a sniffer head seconded onto a pig find something"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

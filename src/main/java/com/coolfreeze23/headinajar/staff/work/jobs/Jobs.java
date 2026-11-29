@@ -28,7 +28,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The four jobs (Hauling, Sorting, Farming, Security): a worker on the job does its card's next step.
+ * The jobs (Hauling, Sorting, Farming, Security, and from 0.8.1 Survey): a worker on the job does its card's next step.
  * <p>
  * Every container is read through {@code Capabilities.ItemHandler.BLOCK} at the face its stop was marked on, only after
  * {@code level.isLoaded} (a stop in a chunk that is not loaded is skipped: "Can't get there"), and every take is
@@ -49,6 +49,11 @@ public final class Jobs {
     private static final java.util.Map<Mob, ItemStack> SHOWN = new java.util.WeakHashMap<>();
     /** The card each worker last read (a new one is read: held up to the face, or sniffed). */
     private static final java.util.Map<Mob, Order.Card> READ = new java.util.WeakHashMap<>();
+    /**
+     * The cost bench (0.8.1, tests only): for each worker put here, its job thinks and the nanoseconds they took. Empty
+     * in play, so a think pays one look at an empty map.
+     */
+    public static final java.util.Map<Mob, long[]> BENCH = new java.util.WeakHashMap<>();
 
     private Jobs() {
     }
@@ -73,18 +78,25 @@ public final class Jobs {
         if (Quirks.holds(mob, d)) return;
         WorkTable.Spec spec = WorkTable.of(mob);
         if (spec == null) return;
+        long[] bench = BENCH.isEmpty() ? null : BENCH.get(mob);
+        long t0 = bench == null ? 0 : System.nanoTime();
         try {
             switch (card.order().job()) {
                 case WorkTable.HAULING -> Hauling.think(level, mob, d, spec, card, false);
                 case WorkTable.SORTING -> Hauling.think(level, mob, d, spec, card, true);
                 case WorkTable.FARMING -> Farming.think(level, mob, d, spec, card);
                 case WorkTable.SECURITY -> Security.think(level, mob, d, spec, card);
+                case WorkTable.SURVEY -> Survey.think(level, mob, d, spec, card);
                 default -> {
                 }
             }
         } finally {
             // whatever the step did to the carry, others see it
             showCarry(mob, d);
+            if (bench != null) {
+                bench[0]++;
+                bench[1] += System.nanoTime() - t0;
+            }
         }
     }
 
@@ -167,8 +179,13 @@ public final class Jobs {
         if (card == null) return new Object[]{"card.blank"};
         WorkTable.Spec spec = WorkTable.of(mob);
         String job = card.order().job();
-        Component species = mob.getType().getDescription(), jobName = Component.translatable("staff.headinajar.job." + job);
+        Component species = mob.getType().getDescription(), jobName = com.coolfreeze23.headinajar.supplier.Lines.of("staff.headinajar.job." + job);
         if (spec == null) return new Object[]{"card.cannot", species, jobName};
+        // 0.8.1: a Survey card takes a nose, and a seconded nose a pig to root for it
+        if (job.equals(WorkTable.SURVEY)) {
+            String no = Survey.refusal(mob, spec);
+            if (no != null) return new Object[]{no};
+        }
         if (!spec.card() || !spec.can(job)) {
             String key = spec.cannotKey(job);
             return key.equals("card.cannot") ? new Object[]{key, species, jobName} : new Object[]{key};
@@ -211,6 +228,8 @@ public final class Jobs {
     public static void end(Mob mob, WorkerData d) {
         Farming.release(mob);
         Security.forget(mob);
+        Survey.forget(mob);
+        Noses.forget(mob);
         d.task = null;
         d.heldUp = false;
         d.pathFails = 0;

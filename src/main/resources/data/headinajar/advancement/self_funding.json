@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:pay_grade",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "self_funding"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:torchflower_seeds"
+    },
+    "title": {
+      "translate": "advancements.headinajar.self_funding.title",
+      "fallback": "Self-Funding"
+    },
+    "description": {
+      "translate": "advancements.headinajar.self_funding.description",
+      "fallback": "Pay a sniffer head its wage with a seed it found"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  }
+}

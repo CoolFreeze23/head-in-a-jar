@@ -304,11 +304,13 @@ public final class Workforce {
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
         StaffFile f = Staff.register(mob, player, "hired", true);
+        boolean fresh = false;
         if (f != null) {
             f.left = null;
             if (!f.staff()) {
                 f.morale = StaffBlocks.START;
                 f.lowDawns = 0;
+                fresh = true;
             }
             f.paidThrough = Math.max(f.paidThrough, day);
             f.lastDawn = Math.max(f.lastDawn, day);
@@ -343,6 +345,8 @@ public final class Workforce {
         com.coolfreeze23.headinajar.Advance.grant(player, "non_human_resources");
         com.coolfreeze23.headinajar.clarity.Memos.send(player, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_HIRE);
         player.displayClientMessage(Component.translatable("message.headinajar.lanyard.hired", name(mob)), true);
+        // 0.8.1: a creature the Talent Scout pointed out joins in better spirits
+        com.coolfreeze23.headinajar.sniffer.TalentScout.hired(player, mob, f, fresh);
         d.status = "staff.headinajar.status.awaiting";
         return d;
     }

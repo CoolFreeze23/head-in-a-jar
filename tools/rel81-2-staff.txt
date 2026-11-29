@@ -1,0 +1,47 @@
+@world flat
+@difficulty easy
+@gamemode creative
+# the sniffer at work: a sniffer head on a Turret Pedestal smelling a zombie behind a wall; a jarred sniffer head on a
+# plinth; a hired sniffer; a sniffer head on the Board
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 18000
+weather clear
+tp @s 0 -60 0 0 10
+wait 30
+# the nose at a Turret Pedestal (powered, the head by setup), a stone wall, a zombie (helmeted, still) behind it
+setblock 0 -60 6 headinajar:turret_pedestal[facing=north]
+headblock 0 -60 6 minecraft:sniffer
+fill -3 -60 10 3 -57 10 minecraft:stone
+summon minecraft:zombie 0 -60 13 {NoAI:1b,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+wait 60
+tp @s 4 -59 3 30 15
+lookat turret 1
+wait 30
+hud off
+shot t_nose_wall
+tp @s 6 -58 16 135 20
+wait 10
+shot t_zombie_glows
+inspect near zombie 20
+hud on
+# a jarred sniffer head on a plinth over grass (for the board)
+jarhead minecraft:sniffer 8 -60 0
+jarhead minecraft:cow 10 -60 0
+wait 20
+tp @s 9 -59 -3 0 15
+wait 10
+hud off
+shot t_heads
+hud on
+# a living sniffer, hired by the Lanyard (real use)
+summon minecraft:sniffer -8 -60 0 {NoAI:1b}
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+tp @s -8 -60 -3 0 10
+lookat sniffer 1
+observe 30
+key use
+wait 30
+hud on
+shot t_hired

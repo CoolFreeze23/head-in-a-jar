@@ -355,11 +355,11 @@ ENTRIES = [
      'pages': [
          ('text',
           'Up to three Draft genes, Bio-Gel and a glass bottle: 60 s. Stability starts at 100; genes and clashing '
-          'pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, amethyst 10, echo shard 20, nether '
-          'star 40. Below 60 a serum may mutate.',
+          'pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, torchflower seed or pitcher pod 8 '
+          '(a pod is heirloom stock), amethyst 10, echo shard 20, nether star 40. Below 60 a serum may mutate.',
           'Até 3 genes Rascunho, Biogel e garrafa: 60 s. Estabilidade: 100, menos genes e pares em conflito; pares '
-          'afins, +10. Catalisadores: bola de slime 5, ametista 10, fragmento de eco 20, estrela do Nether 40. '
-          'Abaixo de 60, pode mutar.'),
+          'afins, +10. Catalisadores: bola de slime 5, semente de flor-tocha ou vagem 8 (vagem é crioula), ametista '
+          '10, fragmento de eco 20, estrela do Nether 40. Abaixo de 60, pode mutar.'),
          ('text',
           'Use a serum by hand on a host or a Chimera. Your body takes two serums of load 3 or less; a host, one '
           'up to 6; each Gene Port, one up to 8. Bodies and hosts may reject the wrong blood; mecha never. Active '

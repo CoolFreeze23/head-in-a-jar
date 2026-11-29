@@ -58,6 +58,7 @@ public final class TrickNet {
         });
         registrar.playToClient(HostCue.TYPE, HostCue.CODEC, (msg, ctx) -> {
             if (msg.kind().equals("rooting")) com.coolfreeze23.headinajar.client.RootingOutlines.start(msg.ticks(), msg.radius());
+            else if (msg.kind().equals("scent")) com.coolfreeze23.headinajar.client.RootingOutlines.startScent(msg.ticks(), msg.radius());
         });
     }
 
@@ -95,8 +96,16 @@ public final class TrickNet {
 
     /** Sends the Rooting cue to the pilot's own client; false when its game has no channel for it (the server then does it). */
     static boolean cueRooting(ServerPlayer pilot, int ticks, int radius) {
+        return cue(pilot, "rooting", ticks, radius);
+    }
+
+    /**
+     * Sends a cue of this kind to the pilot's own client ({@code rooting}, or 0.8.1's {@code scent}: a sniffer's finds);
+     * false when its game has no channel for it. A 0.8.0 game has the channel and ignores a kind it does not know.
+     */
+    static boolean cue(ServerPlayer pilot, String kind, int ticks, int radius) {
         if (!open(pilot, HostCue.TYPE)) return false;
-        PacketDistributor.sendToPlayer(pilot, new HostCue("rooting", ticks, radius));
+        PacketDistributor.sendToPlayer(pilot, new HostCue(kind, ticks, radius));
         return true;
     }
 }

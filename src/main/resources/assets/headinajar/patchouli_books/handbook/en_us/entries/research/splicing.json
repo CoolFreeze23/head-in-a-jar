@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Up to three Draft genes, Bio-Gel and a glass bottle: 60 s. Stability starts at 100; genes and clashing pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, amethyst 10, echo shard 20, nether star 40. Below 60 a serum may mutate."
+      "text": "Up to three Draft genes, Bio-Gel and a glass bottle: 60 s. Stability starts at 100; genes and clashing pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, torchflower seed or pitcher pod 8 (a pod is heirloom stock), amethyst 10, echo shard 20, nether star 40. Below 60 a serum may mutate."
     },
     {
       "type": "patchouli:text",

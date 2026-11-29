@@ -521,6 +521,8 @@ public final class Detail {
         m.portal = false;
         Mode mode = mode(p);
         if (fight(mob, d, m, p, level)) return;
+        // 0.8.1: a nose on the detail points at what is coming
+        if (com.coolfreeze23.headinajar.staff.work.jobs.Noses.nose(mob) && com.coolfreeze23.headinajar.staff.work.jobs.Noses.sniff(level, mob, d)) return;
         if (mode == Mode.FOLLOW && dist > CATCH_UP) {
             if (shuttles() && Shuttle.catchUp(mob, d, p)) return;
             hold(mob);

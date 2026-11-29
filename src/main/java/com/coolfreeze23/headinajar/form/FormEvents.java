@@ -299,16 +299,24 @@ public final class FormEvents {
         JarState state = state(player);
         if (state.form().isJarred() && !state.has(ModuleType.MANIPULATOR_ARM) && !state.has(ModuleType.MAGNET)) {
             event.setCanPickup(TriState.FALSE);
-            // told once per item it rolls onto, not every tick it sits there
-            if (player instanceof ServerPlayer server && state.form() == Form.JAR
-                    && !Integer.valueOf(event.getItemEntity().getId()).equals(TOUCHED.put(player.getUUID(), event.getItemEntity().getId()))) {
+            // told once per item it rolls onto, not every tick it sits there (nor again and again while it sits on several)
+            if (player instanceof ServerPlayer server && state.form() == Form.JAR && touched(player.getUUID(), event.getItemEntity().getId())) {
                 Refusals.nudge(server, Nudge.PICKUP);
             }
         }
     }
 
-    /** The last item each bare jar was told it can't pick up. */
-    private static final java.util.Map<java.util.UUID, Integer> TOUCHED = new java.util.HashMap<>();
+    /** The items each bare jar was told it can't pick up (its last {@value #TOUCHED_KEPT}). */
+    private static final java.util.Map<java.util.UUID, java.util.LinkedHashSet<Integer>> TOUCHED = new java.util.HashMap<>();
+    private static final int TOUCHED_KEPT = 64;
+
+    /** Whether this is the first touch of this item by this jar (then it is remembered). */
+    private static boolean touched(java.util.UUID player, int item) {
+        var told = TOUCHED.computeIfAbsent(player, k -> new java.util.LinkedHashSet<>());
+        if (!told.add(item)) return false;
+        if (told.size() > TOUCHED_KEPT) told.remove(told.iterator().next());
+        return true;
+    }
 
     // --- what a jar is safe from ----------------------------------------------------------
 

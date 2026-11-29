@@ -34,6 +34,8 @@ public class HeadInAJar {
         com.coolfreeze23.headinajar.genetics.HostileGenes.register();
         com.coolfreeze23.headinajar.genetics.GeneActives.register();
         com.coolfreeze23.headinajar.host.HostTricks.register();
+        com.coolfreeze23.headinajar.sniffer.SnifferDig.register(); // 0.8.1: the sniffer's dig, for hosts and staff
+        com.coolfreeze23.headinajar.host.SnifferHost.register(); // 0.8.1: the sniffer host's Scent
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.block.Treadmills.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.form.BoardEvents.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.feedback.Refusals.class);

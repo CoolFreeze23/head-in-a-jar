@@ -1389,9 +1389,17 @@ habilidades dele (veja [Outros mods](#outros-mods)).
 | Empinar | o corpo empina; tudo a até 3 blocos é empurrado para trás (jogadores só onde o PvP está ativado) |
 | Remendo | uma lingote de ferro dos seus bolsos, +25 de vida. Sem ferro: "Nenhum ferro nos bolsos. Golens são exigentes." |
 | Uivo | os seus lobos domesticados a até 16 blocos se levantam e seguem você por um minuto, depois sentam onde estiverem |
+| Cavar | o farejador cava onde o focinho está, como um farejador selvagem: uma semente de flor-tocha ou uma vagem de planta-jarro sai aos 6 segundos, e o soro do seu pote turva a cada fungada. Só solo (grama, terra, podzol, musgo, lama): "Farejador cava solo: grama, terra, musgo ou lama. Procure um pouco."; nunca duas vezes num dos últimos 20 lugares dele: "Ele se lembra de ter cavado aí. Tente terreno novo." |
+| Faro | todo bloco suspeito e todo ovo de farejador a até 32 blocos ficam contornados só para você por 10 segundos, e são contados: "4 achados no raio. O focinho protocolou o relatório." |
 | Faro de Tesouro | uma trilha de bolhas sai do corpo rumo ao naufrágio, ruína oceânica ou tesouro enterrado mais próximo a até 4 chunks, por 10 segundos. Nenhum: "Nenhum tesouro por perto. Tente o mar." |
 
 Habilidades com mira sem nada à vista: "Nada para mirar aí. Olhe para um alvo." Os tempos abaixo são as recargas.
+
+**O farejador** só cava em chão seco e fica parado enquanto cava, com o seu pote descendo junto com a frente dele. Ele
+lembra onde cavou como um farejador selvagem (os últimos 20 lugares, salvos com ele), e é o único corpo com um traço do
+próprio focinho: a partir de 25% de sincronia, a fumacinha do Faro Fino na areia e no cascalho suspeitos é sua. A
+primeira montaria traz um memorando: "Farejador é espécie ameaçada. Este agora é veículo da empresa. Dirija com
+carinho: é patrimônio tombado."
 
 <details><summary>Todos os hospedeiros vanilla</summary>
 
@@ -1432,6 +1440,7 @@ de 25% de sincronia.
 | Devastador | Investida (12 de dano), 5 s | Rugido (6 blocos, 2 s), 10 s | – |
 | Ovelha | Desprender Lã (1 a 3 lãs), 60 s | – | metade do dano de queda |
 | Esqueleto | 3 flechas, 6 s | – | 2,5 corações a menos de vida |
+| Farejador | Cavar (uma semente de flor-tocha ou vagem de planta-jarro onde está o focinho), 2 min (1 com 100% de sincronia) | Faro (blocos suspeitos e ovos de farejador a até 32 contornados por 10 s), 30 s | Faro Fino: areia e cascalho suspeitos a até 12 soltam fumacinha para você |
 | Aranha | Teia (16 blocos), 3 s | – | escala, visão noturna |
 | Lula | Nuvem de Tinta, 10 s | – | respiração aquática |
 | Errante | 3 flechas, 6 s | – | – |
@@ -1772,7 +1781,7 @@ e o Jade dá o cargo.*
 | Sapo | Coaxa um minuto antes de chuva ou tempestade: "Sapo coaxando, chuva chegando: em um minuto." |
 | Lula | Um frasco de vidro: uma Bolsa de Tinta, uma vez por dia; o frasco fica na sua mão. |
 | Cabra | Tocada enquanto ainda tem chifre, dá uma cabeçada no vidro e cai um Chifre de Cabra do tipo dela: duas vezes, e só. Uma cabra gritadora grita às 3 da manhã. |
-| Farejador | Num pedestal sobre terra, grama, musgo ou lama, uma semente da própria lista do farejador ao amanhecer. |
+| Farejador | **O Jardineiro-Chefe.** Num pedestal sobre terra, grama, musgo ou lama, uma semente da própria lista do farejador ao amanhecer: num recipiente encostado no pedestal, senão plantada em terra arada vazia a até 4 blocos ("Plantou. A Manutenção não perguntou."), senão ao lado da tigela. Tudo o que ele acha diz quem achou. Sete amanheceres seguidos Engajado: um fragmento de cerâmica com o farejador ("Achou uma foto da avó."). **O Caça-Talentos.** A cada 30 segundos ele se vira para a criatura mais próxima a até 16 que o seu Cadastro ainda não carimbou; ao tocar a campainha, ele relata ("Sem ficha: Raposa, 10 blocos a norte."), e ao amanhecer entrega uma lista de candidatos com a dica do Cadastro. Uma criatura que ele apontou, contratada em até 5 minutos, começa com 60 de moral. |
 | Golem de Ferro | Cabeças de aldeão da equipe a até 16 ganham 2 de moral ao amanhecer. No primeiro toque do dia, ele entrega uma papoula a você. |
 | Invocador | A cada 30 segundos, deixa vermelha uma ovelha azul, ou cabeça de ovelha azul, a até 8 blocos. |
 | Warden | O Registro de Ruído: ouve toda vibração a até 16 blocos como um sensor de sculk (lã bloqueia) e se vira para a última. Tocado, ele faz *shh* e lê as cinco últimas ("Registrado: 3 passos, 1 abertura."). Mais de 20 num minuto custam 5 de moral; em Queixa Formal, ele grita uma vez e dá Escuridão por 10 segundos a todo jogador a até 16 (valor de servidor `heads.wardenDarkness`). |
@@ -2564,8 +2573,9 @@ o volante gira em falso, solta um soluço ou dois numa fita arriscada, e o cartu
 | Glândula de Creeper + Casco de Tartaruga | Células Brilhantes + Olhos de Gato |
 | Olhos de Gato + Ecolocalização | Estrutura de Golem + Presas de Hoglin |
 
-**Catalisadores:** Estrela do Nether +40, Fragmento de Eco +20, Fragmento de Ametista +10, Bola de Slime +5. Um Clérigo
-no quadro de funcionários soma mais 10.
+**Catalisadores:** Estrela do Nether +40, Fragmento de Eco +20, Fragmento de Ametista +10, Sementes de Flor-Tocha +8,
+Vagem de Planta-Jarro +8, Bola de Slime +5. Um Clérigo no quadro de funcionários soma mais 10. A vagem de planta-jarro é
+semente crioula: as mutações raras desse soro ficam duas vezes mais prováveis ("Catalisador: semente crioula.").
 
 **Biogel:** uma bola de slime entre dois Frascos de Plasma faz dois.
 
@@ -2909,6 +2919,11 @@ porco volta). Só o empregador e quem ele autoriza podem retirar uma cabeça que
 *Um Vigia vaca dando o alarme enquanto a cabeça de esqueleto ao lado cuida dos tiros; o comparador dele acende a
 lâmpada.*
 
+**O focinho.** Uma cabeça de farejador é um Vigia que fareja: dá o alarme pelo mais próximo entre um hostil que ela vê
+a até 16 blocos e um que ela fareja a até 12, através de paredes, até os invisíveis. Nunca fareja jogadores ("Não
+fareja colegas. O RH pediu encarecidamente."). O primeiro hostil que ela acha sem ver manda um memorando e a conquista
+**Faro para Encrenca**.
+
 **O comparador.** Um comparador encostado em qualquer uma das duas células de um Pedestal de Torreta lê **15** enquanto
 o Vigia está em alarme ou a cabeça tem um alvo, e por 2 segundos depois; 0 no resto do tempo.
 
@@ -2951,6 +2966,10 @@ mostrado na urna). Sem caldo, sem energia.
   Conselho] Moção: plano odontológico. Aprovada por 4 a 1." Uma moção só é aprovada quando os votos a favor superam os
   contra (empate não basta), e a frase avisa quando ela cai: "[Reunião do Conselho] Moção: um piquenique da equipe.
   Rejeitada: 1 a favor, 4 contra." Dá para ouvir o Conselho murmurando.
+- **Antiguidade.** Uma cabeça de farejador no Conselho decide um empate: "Aprovada pelo voto de minerva do membro mais
+  antigo." ou "Rejeitada. O membro mais antigo se absteve do progresso." (com dois farejadores, o menor número de
+  funcionário). Enquanto ela está sentada, duas moções dela entram na pauta: "tombar o musgo como patrimônio histórico"
+  e "restaurar os jardins de antigamente".
 - A **Cabeça de Dragão** é a vanilla. Não gera nada sem um Núcleo da Sala de Reuniões, e só uma se senta à cabeceira da
   mesa: uma segunda não gera nada.
 - A Matriz comporta 500.000 FE e empurra energia para todas as máquinas encostadas na metade de baixo. A tela mostra o
@@ -3131,10 +3150,11 @@ linhas de giz; ninguém mais as vê.
 | **Transporte** | uma viagem por vez de uma Coleta até uma Entrega que aceite a carga, até o limite do funcionário; espera numa Entrega cheia ("Entrega cheia. Esperando.") e quando há um gato no baú |
 | **Triagem** | esvazia uma Coleta nas Entregas por filtro, o resto em "Todo o resto"; funcionários Desmotivados arquivam errado 1 item em 20 (um Bibliotecário, nunca) |
 | **Lavoura** | colhe as plantações maduras do seu campo e replanta, semeando a terra arada vazia com sementes da Coleta; num cercado, tosquia ovelhas e ordenha vacas com tesouras e baldes da Coleta; nunca pisoteia |
-| **Segurança** | patrulha sua área ou o local inteiro e expulsa hostis com o próprio ataque; funcionários de longo alcance pegam flechas da Coleta; nunca sai do local ("Fora do local. Não é problema nosso.") |
+| **Segurança** | patrulha sua área ou o local inteiro e expulsa hostis com o próprio ataque; funcionários de longo alcance pegam flechas da Coleta; nunca sai do local ("Fora do local. Não é problema nosso."). Um farejador (ou uma cabeça de farejador destacada) fareja em vez disso: a cada 10 segundos o hostil mais próximo a até 12 blocos, através de paredes, brilha por 5 segundos e ele aponta o focinho para ele; nunca briga, e os seguranças vão primeiro no que ele apontou |
+| **Garimpo** | um farejador cava a área dele (grama, terra, musgo ou lama, até 16 por 16) como um farejador selvagem, uma vez a cada 8 minutos, nunca num dos últimos 20 lugares, e leva cada achado à Entrega; cada achado e cada 10 minutos no cartão contam como tarefa. Só um focinho lê: "Ninguém aqui lê um cartão de Garimpo. Precisa de focinho." Uma cabeça de farejador destacada num porco também lê (**Temporada de Trufas**), achando a cada 4 minutos a partir de 50% de sincronia de equipe |
 
 O que cada espécie pode fazer vem da ficha de funcionário dela (um pacote de dados pode mudar isso): aldeões fazem as
-quatro (um Agricultor colhe mais rápido, um Bibliotecário faz triagem, um Flecheiro atira), zumbis transportam e vigiam,
+quatro primeiras (um Agricultor colhe mais rápido, um Bibliotecário faz triagem, um Flecheiro atira), zumbis transportam e vigiam,
 mas "não leem etiqueta", esqueletos vigiam com arcos, endermen se teleportam entre as paradas, slimes levam a carga
 dentro de si, aranhas escalam até paradas altas, ghasts e allays voam, golfinhos e lulas trabalham na água, gatos e
 jaguatiricas mantêm creepers e phantoms longe do local sem cartão nenhum ("Gato tem uma função."). Quando um funcionário
@@ -3289,9 +3309,10 @@ Uma seringa usada normalmente tira sangue do corpo; segurada agachado, tira o da
 Um destacado tem a cabeça retirada, não é dispensado: a Prancheta avisa. Como corpo, de mão vazia, **Usar** mostra a
 sincronia de equipe e o caldo.
 
-A DOLORES tem um comentário para dezesseis duplas famosas, um de cada vez: "A Segurança subiu pelas escadas. Por todas."
-(uma cabeça de esqueleto numa aranha), "Por favor, não encare o porco." (uma cabeça de enderman num porco), e mais
-catorze.
+A DOLORES tem um comentário para vinte e três duplas famosas, um de cada vez: "A Segurança subiu pelas escadas. Por
+todas." (uma cabeça de esqueleto numa aranha), "Por favor, não encare o porco." (uma cabeça de enderman num porco),
+"Enfim, um cão farejador." (uma cabeça de farejador num lobo), "A Logística comprou uma van muito velha." (uma cabeça de
+zumbi num farejador), e mais dezenove. Um corpo de farejador carrega três pilhas.
 
 ## Carreiras: cargos, o Conselho, queixas e greves
 
@@ -3542,7 +3563,7 @@ cliente ficam em `config/headinajar-client.toml`.
 
 ## Conquistas
 
-Cinquenta e seis, numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
+Setenta e três (setenta e cinco com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
 chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada um diz o que fazer em seguida.
 
 <details><summary>Todas as conquistas</summary>
@@ -3570,6 +3591,9 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **De Cabeça Erguida** | Cabeça Fresca | Instalar uma **Haste de Periscópio** na sua Câmera de Colar. |
 | **Aquisição Hostil** | Cabeça Fresca | Subir num hospedeiro de criatura como pote (cascos e mechas não contam). |
 | **Sincronia Total** | Aquisição Hostil | Chegar a 100% de sincronia com um hospedeiro. A sincronia sobe 1% a cada 12 segundos montado. |
+| **Focinho na Massa** | Aquisição Hostil | Desenterrar uma semente montado num farejador hospedeiro. |
+| **Plástica no Nariz** (oculta) | Sincronia Total | Chegar a 100% de sincronia com um farejador hospedeiro. |
+| **Dispensado do Posto** (oculta, com o Vanilla Backport) | Aquisição Hostil | Ser desmontado de um hospedeiro por uma lança. O corpo ficou no posto. |
 | **Mula-sem-cabeça** | Aquisição Hostil | Subir na Mula-sem-cabeça. Precisa do mod Brazil Legends. |
 | **Feito Galinha sem Cabeça** (oculta) | Aquisição Hostil | Ver uma galinha sem cabeça correr por 10 segundos, a até 16 blocos. |
 | **Agência de Temporários** | Cabeça Fresca | Como pote, entrar num Brutamontes, Rover ou Andador Aranha. |
@@ -3590,15 +3614,19 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Genes Lendários** | Emenda Perfeita | Ler um gene Lendário até 100% na sua biblioteca. |
 | **Desculpas à Vaca** (oculta) | Sede de Sangue | Colher amostra de uma vaca, agora que ela conta. |
 | **Censo Completo** | Sede de Sangue | Colher amostra de todas as 77 espécies registradas. |
+| **Recém-Chegados** (oculta, com o Vanilla Backport) | Sede de Sangue | Colher sangue de cada novo contratado. A integração é obrigatória. |
 | **Por Fora** (oculta) | Censo Completo | Fichar uma criatura da qual a Matriz não tem registro. |
 | **Caça-Talentos** | Número de Matrícula | Pôr no pote as cabeças de 25 espécies diferentes. |
 | **Sob Encomenda** | Emenda Perfeita | Imprimir um hospedeiro a partir de uma Fração de DNA. |
 | **Recursos Não Humanos** | Dia de Integração | Contratar o seu primeiro funcionário com um **Crachá de Funcionário**. |
+| **Olheiro** | Recursos Não Humanos | Contratar uma criatura que o Caça-Talentos indicou. |
 | **Reestruturação** | Recursos Não Humanos | Dispensar um funcionário. |
 | **Batendo o Ponto** | Recursos Não Humanos | Ver um funcionário bater o ponto num **Relógio de Ponto**. |
 | **Por Escrito** | Batendo o Ponto | Entregar um **Cartão de Tarefa** em mãos a um funcionário. |
+| **Trabalho de Campo** | Por Escrito | Fazer um farejador da equipe levar um achado a uma Entrega. |
 | **Passeio da Firma** | Batendo o Ponto | Levar uma equipe de seis a mais de 16 blocos dos seus locais. |
 | **Destacamento** | Aquisição Hostil | Encaixar uma cabeça de criatura num hospedeiro com uma **Coleira de Destacamento**. |
+| **Temporada de Trufas** | Destacamento | Fazer uma cabeça de farejador destacada num porco achar alguma coisa. |
 | **Espírito de Equipe** | Destacamento | Um destacado chega a 100% de sincronia de equipe. |
 | **Pacote de Demissão** | Destacamento | Ver uma cabeça destacada pousar em segurança sob o seu velame. |
 | **Feedback Construtivo** | Batendo o Ponto | Imprimir uma Avaliação de Desempenho. |
@@ -3609,8 +3637,10 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Festa da Pizza** (oculta) | Ação Sindical | Dar um bolo ao Representante Sindical sem pagar os atrasados. |
 | **Funcionário do Mês** | Dia de Integração | Pendurar um aldeão no pote num **Suporte de Funcionário**. |
 | **Faixa Salarial** | Funcionário do Mês | Pagar em mãos o salário de uma cabeça no pote colocada que não seja de aldeão. |
+| **Autofinanciado** (oculta) | Faixa Salarial | Pagar uma cabeça de farejador com uma semente que ela mesma achou. |
 | **O Almoço Está Servido** | Funcionário do Mês | Alimentar uma cabeça no pote no pedestal dela com um Balde de Caldo Nutritivo. |
 | **Vizinhança Solidária** | O Almoço Está Servido | Fazer um Vigia dar o alarme. |
+| **Faro para Encrenca** | Vizinhança Solidária | Fazer um farejador dar o alarme por um hostil que ele não vê. |
 | **Que Comam Bolo** | Faixa Salarial | Encerrar uma Queixa Formal com um bolo. |
 | **Reunião do Conselho** | Funcionário do Mês | Estar a até 16 blocos de uma Matriz Cerebral alimentada com cinco cabeças ou mais. |
 | **Cérebros da Empresa** | Reunião do Conselho | Estar a até 16 blocos de uma Matriz Cerebral alimentada produzindo 500 FE/t. |
@@ -3786,6 +3816,136 @@ ou bigornas fazendo as vezes). Abaixo, os sons são chamados pelas legendas.
 
 As notas de cada versão também ficam em [CHANGELOG.md](CHANGELOG.md).
 
+### Novidades da 0.8.1 · A Divisão de Farejadores
+
+O farejador vai trabalhar. Monte num como hospedeiro, contrate um para cavar sementes, ponha a cabeça dele numa
+torreta ou no Conselho. Nada disso precisa de outro mod: o farejador, os ovos dele, a flor-tocha e a planta-jarro já
+estão no Minecraft 1.21.1.
+
+#### Novidades
+
+- **O farejador hospedeiro.** Serre um farejador com metade da vida e monte nele como pote. Com 25% de sincronia o Faro
+  Fino dele é seu: areia e cascalho suspeitos soltam fumacinha para você. Com 50%, **Cavar**: ele abaixa a frente e
+  cava onde o focinho está, como um farejador selvagem, e sai uma semente de flor-tocha ou uma vagem de planta-jarro,
+  enquanto o soro do seu pote turva a cada fungada. Ele lembra onde cavou. Com 75%, **Faro**: todo bloco suspeito e
+  todo ovo de farejador num raio de 32 blocos fica contornado só para você.
+
+  <img src="docs/images/scent.gif" width="480" alt="Ao pôr do sol numa floresta de pinheiros, por trás de um pote montado num farejador hospedeiro: ele anda uns passos e para, e contornos amarelo-claros de blocos suspeitos enterrados aparecem no chão à esquerda dele, vistos através da terra; a vista passa para dentro do pote, e os contornos aparecem além das costas verdes do farejador.">
+
+- **Enfim, um cão farejador.** Uma cabeça de farejador num Pedestal de Torreta fareja hostis num raio de 12 blocos
+  através de paredes, até os invisíveis, e faz todos brilharem para todo mundo. Nunca fareja jogadores: "Não fareja
+  colegas. O RH pediu encarecidamente." Um farejador contratado num cartão de Segurança, ou no seu destacamento do
+  Apito, faz o mesmo a cada 10 segundos e aponta o focinho; nunca briga, e os seus seguranças vão primeiro no que ele
+  apontou.
+
+  <img src="docs/images/sniffer_turret.gif" width="480" alt="Ao anoitecer, chegando perto de uma cabeça de farejador num pote sobre um Pedestal de Torreta diante de uma parede de pedra: um zumbi invisível atrás da parede aparece pela pedra como um contorno branco brilhante, e quando quem anda invisível se aproxima, uma fala sobre o pote diz Hfff. Não fareja colegas. O RH pediu encarecidamente.">
+
+- **O Caça-Talentos.** Uma cabeça de farejador alimentada se vira para a criatura mais próxima, num raio de 16 blocos,
+  que o seu Cadastro de Pessoal ainda não carimbou. Toque a campainha: "Sem ficha: Raposa, 10 blocos a norte." Ao
+  amanhecer ele entrega uma lista de candidatos. Contrate quem ele apontou em até 5 minutos e o contratado começa com
+  60 de moral em vez de 50.
+- **O Jardineiro-Chefe.** O achado do amanhecer da cabeça de farejador vai para um baú encostado no pedestal, ou ela
+  planta o achado em terra arada vazia ali perto. Sete amanheceres felizes seguidos: "Achou uma foto da avó."
+- **Garimpo.** Um Cartão de Tarefa novo para o único funcionário com focinho. Marque até 16 por 16 de grama, terra,
+  musgo ou lama e uma Entrega: um farejador contratado cava ali como um selvagem, uma vez a cada 8 minutos, nunca duas
+  vezes no mesmo lugar, e leva cada achado até a Entrega.
+- **Temporada de Trufas.** Uma cabeça de farejador destacada num porco também lê o cartão de Garimpo e fuça por
+  ele; a partir de 50% de sincronia de equipe acha duas vezes mais.
+- **Antiguidade.** Uma cabeça de farejador no Conselho desempata votações: "Aprovada pelo voto de minerva do membro
+  mais antigo." Ela propõe duas moções suas, e um empate em "sindicalizar" que ela aprova põe mesmo um canteiro em
+  greve.
+- **Semente Crioula.** Sementes de flor-tocha e vagens de planta-jarro vão no espaço de catalisador do Emendador de
+  Genes; a vagem é semente crioula e deixa as mutações raras duas vezes mais prováveis. Os fazendeiros agora plantam
+  vagens de planta-jarro além de flor-tocha.
+- Sete comentários novos da DOLORES para cabeças e corpos de farejador, e um corpo de farejador destacado carrega três
+  pilhas.
+
+#### Corrigido
+
+- O Cadastro em português voltou a mostrar o título ao lado da contagem.
+- A dica de uma cabeça fora de linha não a arquiva mais em Pessoal Geral: diz "Fora de linha".
+- Um pote em cima de itens no chão diz "Sem mãos para pegar isso." uma vez por item, e não sem parar.
+- Funcionários mais largos que um bloco não param mais antes de um ponto ao lado de um baú para desistir: "Não
+  consigo chegar lá. Seguindo em frente."
+- Os contornos do Fuçar do porco hospedeiro continuam na tela com o HUD escondido (F1), como os do Faro.
+
+#### Atualizando
+
+- Mundos da 0.8.0 abrem sem nada mudado. Um jogo 0.8.1 e um servidor 0.8.0 se conectam nos dois sentidos, desde que
+  os dois tenham o Vanilla Backport ou nenhum tenha. Num par misturado, o Cavar e o Faro do farejador hospedeiro e o
+  trabalho de Garimpo só funcionam quando os dois estão na 0.8.1; atualize os dois.
+
+<details><summary>Todos os detalhes</summary>
+
+**O farejador hospedeiro**
+
+| Sincronia | O que você ganha |
+|---|---|
+| 25% | Faro Fino: areia e cascalho suspeitos num raio de 12 blocos soltam fumacinha para você a cada 2 segundos |
+| 50% | Cavar, 2 minutos (1 com 100% de sincronia): o bloco debaixo do focinho, 2,25 blocos à frente, se for grama, terra, podzol, musgo, lama ou (com o Vanilla Backport) musgo-pálido. O achado sai aos 6 segundos, a escavação termina aos 8 e ele levanta em 2; enquanto isso ele fica parado e o seu pote desce junto com a frente dele |
+| 75% | Faro, 30 segundos: blocos suspeitos e ovos de farejador num raio de 32 contornados por 10 segundos e contados |
+
+- Cavar usa a própria escavação do farejador do jogo e a própria memória dele: um farejador lembra os últimos 20
+  lugares em que cavou e o mais novo, seja hospedeiro ou selvagem, e a memória é salva com ele. Recusas: "Farejador
+  cava solo: grama, terra, musgo ou lama. Procure um pouco." / "Areia é para o pincel, não para o focinho." / "Ele se
+  lembra de ter cavado aí. Tente terreno novo." / "Molhado demais para cavar. Saia da água." / "Pouse primeiro. Ele
+  cava com os pés no chão."
+- A primeira montaria traz um memorando ("Farejador é espécie ameaçada. Este agora é veículo da empresa. Dirija com
+  carinho: é patrimônio tombado."). Conquistas: Focinho na Massa (desenterrar uma semente) e uma oculta com 100% de
+  sincronia. Sangue frio, apodrece 2% por minuto, 20 FE/t na Esteira como antes.
+
+**Farejadores de vigia**
+
+- No Pedestal de Torreta a cabeça dá o alarme pelo mais próximo entre o que ela vê num raio de 16 e o que fareja num
+  raio de 12; o comparador marca 15 enquanto ela está em alarme. O primeiro hostil que ela acha sem ver manda um
+  memorando ("Seu farejador achou um intruso atrás de uma parede. Não sabe dizer qual parede. Tem faro, não tem GPS.
+  Apontou.") e a conquista Faro para Encrenca.
+- Na Segurança ou num destacamento do Apito, o farejador fareja a cada 10 segundos num raio de 12 blocos; o hostil mais
+  próximo brilha por 5 segundos e fica marcado, e o farejador ergue o focinho para ele. Uma cabeça de farejador
+  destacada mantém o mesmo posto em qualquer corpo.
+
+**O Caça-Talentos e o Jardineiro-Chefe**
+
+- O Caça-Talentos fareja a cada 30 segundos (24 quando Engajado, um minuto quando Desengajado: "Eu sentia cheiro de
+  potencial. Parei."). Nada novo: "Nada novo num raio de 16. Já cheirei todo mundo." Uma criatura sem ficha nenhuma:
+  "Tem algo aqui que não consta em ficha nenhuma." A lista do amanhecer nomeia uma espécie que falta no Cadastro, com a
+  dica de onde ela aparece. Um contratado indicado ganha "Indicado por Bessie (Farejador)" na ficha e a conquista
+  Olheiro.
+- O Jardineiro planta em terra arada vazia até 4 blocos de lado, de 2 abaixo a 1 acima do pedestal; na primeira vez:
+  "Plantou. A Manutenção não perguntou." e um memorando. Tudo o que ele acha leva "Achado por Bessie, nº 0042." Sete
+  amanheceres seguidos Engajado dão um fragmento de cerâmica com o farejador, e a conta recomeça. Conquista oculta
+  Autofinanciado: pague uma cabeça de farejador com uma semente que ela mesma achou.
+
+**Garimpo e Temporada de Trufas**
+
+- A Prancheta só imprime um cartão de Garimpo para uma área de solo com uma Entrega, num canteiro com um focinho na
+  equipe: "Ninguém aqui lê um cartão de Garimpo. Precisa de focinho." / "Nada aqui para garimpar. Marque grama,
+  terra, musgo ou lama." / "Um garimpo precisa de uma Entrega para os achados." Entregue na mão a outro qualquer:
+  "Só um focinho lê um cartão de Garimpo."; uma cabeça de farejador num corpo que não é de porco: "O focinho topa.
+  Só corpo de porco fuça por ele."
+- Cada achado entregue é uma tarefa, e cada 10 minutos no cartão também. A Avaliação dele: pontos fortes minucioso,
+  muito antigo; a melhorar velocidade. Memorando, uma vez: "Seu farejador está garimpando. Achado não é roubado: é
+  patrimônio da empresa. E é sempre semente." Conquista Trabalho de Campo.
+- Um porco trufeiro fuça a cada 8 minutos, a cada 4 com 50% de sincronia de equipe, e tem a própria memória de 20
+  lugares. DOLORES: "O porco encontrou sua vocação. O faro é do farejador." Conquista Temporada de Trufas.
+- Combinações, uma vez cada: uma cabeça de farejador num lobo ("Enfim, um cão farejador."), num camelo, numa galinha;
+  uma cabeça de zumbi ("A Logística comprou uma van muito velha."), aldeão, esqueleto ou warden num corpo de farejador.
+
+**O Conselho**
+
+- Com uma cabeça de farejador sentada, um empate é decidido pelo voto de minerva dela (o menor número de funcionário, se
+  houver duas): "Rejeitada. O membro mais antigo se absteve do progresso." quando vai contra. As moções dela: "tombar o
+  musgo como patrimônio histórico" e "restaurar os jardins de antigamente", que ela sempre apoia.
+
+**Semente Crioula**
+
+- Semente de flor-tocha +8 de estabilidade, vagem de planta-jarro +8 e semente crioula: as mutações raras na injeção
+  passam de 8% para 16%. A fita diz "Catalisador: semente crioula."
+
+</details>
+
+<details><summary>O que mudou na 0.8.0</summary>
+
 ### Novidades da 0.8.0 · O Contrato com o Fornecedor
 
 O Head in a Jar agora funciona com o Vanilla Backport, que traz as criaturas do Minecraft mais novo para a 1.21.1. A
@@ -3882,6 +4042,8 @@ ficha em vez de ser tratada como uma criatura qualquer.
   firma, as chegadas do Relógio de Ponto) agora leva carimbada a versão do jogo em que foi salvo, pronto para uma
   futura versão do Minecraft. Registros da 0.7.2 são lidos exatamente como antes.
 - Uma cabeça colocada de uma criatura que não está mais instalada aparece num pote vazio; o Jade diz "De licença."
+
+</details>
 
 </details>
 

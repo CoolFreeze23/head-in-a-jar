@@ -344,6 +344,7 @@ public final class GeneticsItems {
                 }
                 tooltip.add(Component.translatable("item.headinajar.serum.stats", serum.stability(), serum.load(),
                         Math.round(Genetics.mutationChance(serum.stability()) * 100)).withStyle(ChatFormatting.GRAY));
+                if (serum.heirloom()) tooltip.add(Component.translatable("item.headinajar.serum.heirloom").withStyle(ChatFormatting.GOLD));
             });
             tooltip.add(Component.translatable("item.headinajar.serum.how").withStyle(ChatFormatting.DARK_GRAY));
         }

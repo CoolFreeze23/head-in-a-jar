@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:in_writing",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "field_work"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:torchflower_seeds"
+    },
+    "title": {
+      "translate": "advancements.headinajar.field_work.title",
+      "fallback": "Field Work"
+    },
+    "description": {
+      "translate": "advancements.headinajar.field_work.description",
+      "fallback": "Have a sniffer on staff deliver a find to a Drop-Off"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

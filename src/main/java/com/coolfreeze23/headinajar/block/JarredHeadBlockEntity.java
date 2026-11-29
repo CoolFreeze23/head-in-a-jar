@@ -106,6 +106,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public boolean toldDisengaged;
     /** A big head in a big jar has said its first line, "It is a snug fit." (once per head). */
     public boolean snug;
+    /** 0.8.1, a sniffer head: Engaged dawns running toward its grandmother's picture. */
+    public int engagedDawns;
     // not saved
     /** When it was last rung (game time). */
     public long rungAt = Long.MIN_VALUE / 2;
@@ -297,6 +299,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (shrieked) d.putBoolean("Shrieked", true);
         if (toldDisengaged) d.putBoolean("ToldDisengaged", true);
         if (snug) d.putBoolean("Snug", true);
+        if (engagedDawns > 0) d.putInt("EngagedDawns", engagedDawns);
         if (!noiseLog.isEmpty()) {
             ListTag log = new ListTag();
             for (String s : noiseLog) log.add(StringTag.valueOf(s));
@@ -321,6 +324,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         shrieked = d.getBoolean("Shrieked");
         toldDisengaged = d.getBoolean("ToldDisengaged");
         snug = d.getBoolean("Snug");
+        engagedDawns = d.getInt("EngagedDawns");
         noiseLog.clear();
         for (Tag t : d.getList("NoiseLog", Tag.TAG_STRING)) noiseLog.add(t.getAsString());
     }
@@ -563,6 +567,9 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         net.minecraft.world.phys.Vec3 eye = null;
         if (entityType() == EntityType.WARDEN) {
             if (heard != -1) eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
+        } else if (entityType() == EntityType.SNIFFER && heard != -1) {
+            // 0.8.1: a Talent Scout turns to the creature it smelt (its spot rides the warden's)
+            eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
         } else {
             net.minecraft.world.entity.player.Player p = level.getNearestPlayer(c.x, c.y, c.z, LOOK, false);
             if (p != null) eye = p.getEyePosition();

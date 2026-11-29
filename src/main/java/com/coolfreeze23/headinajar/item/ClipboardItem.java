@@ -219,7 +219,8 @@ public class ClipboardItem extends Item {
     /**
      * Print: one Paper from the inventory becomes a Job Card of the order. Refused unbound, for a closed site, with
      * nothing a job needs marked (Hauling and Sorting: a Pick-Up and a Drop-Off, Sorting only one Pick-Up; Farming: a
-     * field and a Drop-Off for the harvest; Security may patrol the whole site with nothing marked), for a Sorting order
+     * field and a Drop-Off for the harvest; Security may patrol the whole site with nothing marked; Survey: an area with
+     * soil a sniffer digs, a Drop-Off for the finds and, when its clock is loaded, a nose on the roster), for a Sorting order
      * whose most filters on a Drop-Off need a grade nobody on the site's roster has (when its clock is loaded), or with no
      * paper. Every card printed carries {@code headinajar:filters} at version 1 (a Sorting order's extras with it).
      */
@@ -239,6 +240,17 @@ public class ClipboardItem extends Item {
                 if (nothing) return Refusals.deny(player, "clipboard.empty");
                 if (o.areas().isEmpty()) return Refusals.deny(player, "clipboard.no_field");
                 if (o.dropOffs().isEmpty()) return Refusals.deny(player, "clipboard.field_drop_off");
+            }
+            case WorkTable.SURVEY -> {
+                // 0.8.1: soil to dig, somewhere for the finds, and a nose on the site to read it
+                if (o.areas().isEmpty()) return Refusals.deny(player, "survey.no_soil");
+                if (o.dropOffs().isEmpty()) return Refusals.deny(player, "survey.drop_off");
+                boolean here = o.clock().get().dimension().equals(player.serverLevel().dimension());
+                if (here && !com.coolfreeze23.headinajar.staff.work.jobs.Survey.anySoil(player.serverLevel(), o, o.clock().get().pos())) {
+                    return Refusals.deny(player, "survey.no_soil");
+                }
+                TimeClockBlockEntity site = Sites.clock(player.serverLevel(), o.clock().get());
+                if (site != null && !noses(site)) return Refusals.deny(player, "survey.nobody");
             }
             default -> {
             }
@@ -270,6 +282,15 @@ public class ClipboardItem extends Item {
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), WorkSounds.CARD_PRINTED.get(), SoundSource.PLAYERS, 1, 1);
         player.displayClientMessage(Component.translatable(player.getAbilities().instabuild ? "message.headinajar.clipboard.printed_free" : "message.headinajar.clipboard.printed"), true);
         return true;
+    }
+
+    /** Whether anyone on a site's roster (here and loaded) can read a Survey card: a sniffer, or a truffle pig. */
+    static boolean noses(TimeClockBlockEntity clock) {
+        if (!(clock.getLevel() instanceof ServerLevel level)) return true;
+        for (java.util.UUID id : clock.roster()) {
+            if (level.getEntity(id) instanceof net.minecraft.world.entity.Mob mob && com.coolfreeze23.headinajar.staff.work.jobs.Survey.reader(mob)) return true;
+        }
+        return false;
     }
 
     // --- workers ----------------------------------------------------------------------------------------------------

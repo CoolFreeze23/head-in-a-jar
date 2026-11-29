@@ -1,0 +1,40 @@
+@world flat
+@difficulty peaceful
+@gamemode creative
+# the saline clouding in time with the sniffs, seen from beside the jar; then Scent's raised nose
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 6000
+weather clear
+tp @s 0 -60 0 0 10
+wait 30
+hostify minecraft:sniffer 6 -60 6
+wait 10
+jar
+wait 10
+tp @s 6.5 -60 3 0 0
+lookat sniffer 1
+key use
+wait 30
+# the Neural Handshake takes the first presses of the ability key
+sync 40
+key ability
+wait 15
+key ability
+wait 15
+key ability
+wait 15
+sync 60
+look 0 30
+wait 5
+key ability
+wait 20
+hud off
+view 1
+burst f_dig 20
+wait 140
+sync 80
+key secondary
+burst f_scent 20
+view 0
+hud on

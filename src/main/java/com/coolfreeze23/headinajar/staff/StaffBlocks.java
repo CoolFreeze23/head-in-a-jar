@@ -19,6 +19,7 @@ import net.minecraft.world.scores.PlayerTeam;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -111,7 +112,12 @@ public final class StaffBlocks {
         long day = Staff.day(level);
         f.lastDawn = day;
         StaffTable.Wage wage = StaffTable.wage(head.entityType());
-        boolean paid = f.paidThrough >= day || wage.none() || take(level, pos, wage);
+        List<ItemStack> took = new java.util.ArrayList<>();
+        boolean paid = f.paidThrough >= day || wage.none() || take(level, pos, wage, took);
+        // 0.8.1: a sniffer head paid from the chest with a seed it found itself (Self-Funding, for its employer)
+        if (!took.isEmpty() && f.employer != null && level.getServer() != null) {
+            com.coolfreeze23.headinajar.sniffer.HeadGardener.paid(level.getServer().getPlayerList().getPlayer(f.employer), f, took);
+        }
         if (paid) {
             f.paidThrough = Math.max(f.paidThrough, day);
             move(f, PAID);
@@ -154,6 +160,11 @@ public final class StaffBlocks {
 
     /** Takes one wage from any item handler on the six sides (as the Employee Mount takes its emerald). */
     static boolean take(Level level, BlockPos pos, StaffTable.Wage wage) {
+        return take(level, pos, wage, null);
+    }
+
+    /** The same, keeping what was taken in {@code took} (when not null). */
+    static boolean take(Level level, BlockPos pos, StaffTable.Wage wage, List<ItemStack> took) {
         for (Direction d : Direction.values()) {
             IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.relative(d), d.getOpposite());
             if (handler == null) continue;
@@ -166,7 +177,10 @@ public final class StaffBlocks {
             if (have < wage.count()) continue;
             int left = wage.count();
             for (int i = 0; i < handler.getSlots() && left > 0; i++) {
-                if (wage.matches(handler.getStackInSlot(i))) left -= handler.extractItem(i, left, false).getCount();
+                if (!wage.matches(handler.getStackInSlot(i))) continue;
+                ItemStack out = handler.extractItem(i, left, false);
+                left -= out.getCount();
+                if (took != null && !out.isEmpty()) took.add(out);
             }
             return true;
         }
@@ -202,6 +216,8 @@ public final class StaffBlocks {
             com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(head), "staff.wrong_wage", name, wageName(wage));
             return true;
         }
+        // 0.8.1: a sniffer head paid with a seed it found itself (Self-Funding)
+        com.coolfreeze23.headinajar.sniffer.HeadGardener.paid(player, f, List.of(stack));
         stack.consume(wage.count(), player);
         if (!f.staff()) {
             f.morale = START;

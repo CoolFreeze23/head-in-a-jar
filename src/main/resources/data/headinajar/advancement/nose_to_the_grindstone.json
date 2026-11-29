@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:hosted",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "nose_to_the_grindstone"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:torchflower_seeds"
+    },
+    "title": {
+      "translate": "advancements.headinajar.nose_to_the_grindstone.title",
+      "fallback": "Nose to the Grindstone"
+    },
+    "description": {
+      "translate": "advancements.headinajar.nose_to_the_grindstone.description",
+      "fallback": "Dig up a seed on a sniffer host"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

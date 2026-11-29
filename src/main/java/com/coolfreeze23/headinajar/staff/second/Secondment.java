@@ -65,7 +65,12 @@ public final class Secondment {
     public static final List<String> PAIRS = List.of(
             "villager_iron_golem", "skeleton_horse", "zombie_horse", "skeleton_spider", "enderman_pig", "cow_creeper",
             "chicken_ghast", "zombie_ghast", "blaze_strider", "wolf_spider", "cat_iron_golem", "warden_chicken",
-            "sniffer_pig", "villager_llama", "wandering_trader_camel", "piglin_strider");
+            "sniffer_pig", "villager_llama", "wandering_trader_camel", "piglin_strider",
+            // 0.8.1: the sniffer's head on other bodies, other heads on the sniffer's body, and Truffle Season's second line
+            "sniffer_wolf", "sniffer_camel", "sniffer_chicken", "zombie_sniffer", "villager_sniffer", "skeleton_sniffer",
+            "warden_sniffer", "sniffer_pig_truffle");
+    /** The second line of the sniffer head on a pig: said once, the first time its Rooting joins a Survey (0.8.1). */
+    public static final String TRUFFLE = "sniffer_pig_truffle";
     /** The vanilla heads that are trophies, not colleagues. */
     private static final List<net.minecraft.world.item.Item> TROPHIES = List.of(Items.SKELETON_SKULL, Items.WITHER_SKELETON_SKULL,
             Items.ZOMBIE_HEAD, Items.CREEPER_HEAD, Items.PIGLIN_HEAD);
@@ -299,7 +304,11 @@ public final class Secondment {
 
     /** DOLORES's remark on a famous pairing, once per player. */
     static void pairing(ServerPlayer player, EntityType<?> head, EntityType<?> body) {
-        String pair = BuiltInRegistries.ENTITY_TYPE.getKey(head).getPath() + "_" + BuiltInRegistries.ENTITY_TYPE.getKey(body).getPath();
+        remark(player, BuiltInRegistries.ENTITY_TYPE.getKey(head).getPath() + "_" + BuiltInRegistries.ENTITY_TYPE.getKey(body).getPath());
+    }
+
+    /** DOLORES's remark on one of {@link #PAIRS}, once per player (a line an older game lacks comes with its English). */
+    public static void remark(ServerPlayer player, String pair) {
         int bit = PAIRS.indexOf(pair);
         if (bit < 0) return;
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
@@ -308,7 +317,7 @@ public final class Secondment {
         kept.putInt(PAIRINGS, heard | (1 << bit));
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
         player.sendSystemMessage(Component.translatable("memo.headinajar.from").withStyle(ChatFormatting.GOLD).append(" ")
-                .append(Component.translatable("dolores.headinajar.pairing." + pair).withStyle(ChatFormatting.WHITE)));
+                .append(com.coolfreeze23.headinajar.supplier.Lines.of("dolores.headinajar.pairing." + pair).withStyle(ChatFormatting.WHITE)));
         SAID.add(player.getUUID() + "|" + pair);
     }
 

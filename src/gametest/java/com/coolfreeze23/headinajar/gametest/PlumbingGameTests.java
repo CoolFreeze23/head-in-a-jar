@@ -428,7 +428,12 @@ public class PlumbingGameTests {
         h.assertValueEqual(Memos.Memo.NEW_ARRIVAL.ordinal(), 28, "New Arrival");
         h.assertValueEqual(Memos.Memo.UNSEATED.ordinal(), 29, "Unseated");
         h.assertValueEqual(Memos.Memo.DISCONTINUED.ordinal(), 30, "Discontinued");
-        h.assertTrue(Memos.Memo.values().length <= 32, "more memos than bits");
+        // 0.8.1: memo 32 onwards keeps its bit in a second saved int
+        h.assertValueEqual(Memos.Memo.NOSE_FOR_TROUBLE.ordinal(), 31, "Nose for Trouble");
+        h.assertValueEqual(Memos.field(Memos.Memo.NOSE_FOR_TROUBLE), Memos.SENT, "the last memo of the first int");
+        h.assertValueEqual(Memos.field(Memos.Memo.TALENT_SCOUT), Memos.SENT_MORE, "memo 32's int");
+        h.assertValueEqual(Memos.bit(Memos.Memo.TALENT_SCOUT), 1, "memo 32's bit");
+        h.assertTrue(Memos.Memo.values().length <= 64, "more memos than bits");
         h.succeed();
     }
 

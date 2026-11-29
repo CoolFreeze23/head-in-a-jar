@@ -145,8 +145,10 @@ public class JarredHeadItem extends Item {
         var jar = BuiltInRegistries.ITEM.getOptional(ResourceLocation.tryParse(jar(stack)));
         jar.ifPresent(item -> tooltip.add(Component.translatable("item.headinajar.jarred_head.jar", item.getDescription()).withStyle(ChatFormatting.GRAY)));
         var file = com.coolfreeze23.headinajar.staff.Staff.of(stack);
+        // a discontinued model has no department on file any more (its row went with its creature): it says so
         if (file != null) tooltip.add(Component.translatable("item.headinajar.jarred_head.staff", com.coolfreeze23.headinajar.staff.Staff.number(file.number),
-                com.coolfreeze23.headinajar.staff.Staff.departmentName(com.coolfreeze23.headinajar.staff.Staff.department(type(stack)))).withStyle(ChatFormatting.GRAY));
+                type == null && discontinued(stack) ? Component.translatable("item.headinajar.jarred_head.discontinued_department")
+                        : com.coolfreeze23.headinajar.staff.Staff.departmentName(com.coolfreeze23.headinajar.staff.Staff.department(type(stack)))).withStyle(ChatFormatting.GRAY));
         // a discontinued model is not seated, so it is not told to be
         if (!(type == null && discontinued(stack))) tooltip.add(Component.translatable("item.headinajar.jarred_head.how").withStyle(ChatFormatting.DARK_GRAY));
     }

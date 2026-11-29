@@ -103,7 +103,7 @@ public final class StaffCommands {
         WorkerData d = Workforce.data(mob);
         StaffFile f = Staff.of(mob);
         String job = mob.level() instanceof ServerLevel level ? Order.jobOf(level, d) : null;
-        Component jobText = job == null ? Component.literal("-") : Component.translatable("staff.headinajar.job." + job);
+        Component jobText = job == null ? Component.literal("-") : com.coolfreeze23.headinajar.supplier.Lines.of("staff.headinajar.job." + job);
         Component status = d.status != null ? Component.translatable(d.status)
                 : Component.translatable("staff.headinajar.status." + switch (d.state) {
                     case TO_CLOCK -> "waiting";

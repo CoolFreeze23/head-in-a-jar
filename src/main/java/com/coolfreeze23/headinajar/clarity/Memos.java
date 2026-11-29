@@ -26,8 +26,10 @@ import java.util.List;
  * death, so a memo is never repeated.
  */
 public final class Memos {
-    /** Remembered with the handbook flag: a bit per memo. */
+    /** Remembered with the handbook flag: a bit per memo (the first 32 memos here, the rest in {@link #SENT_MORE}). */
     public static final String SENT = "headinajar_memos";
+    /** 0.8.1: memo 32 onwards, a bit each from bit 0 (an int holds 32 bits, and the first is full). */
+    public static final String SENT_MORE = "headinajar_memos2";
 
     /** The memos, in bit order (never reorder: the bits are saved). */
     public enum Memo {
@@ -66,7 +68,13 @@ public final class Memos {
         NEW_ARRIVAL("research/directory"),
         UNSEATED("staffing/riding"),
         /** Sent each time it is due (staff can go missing again), so its bit is never set. */
-        DISCONTINUED("staffing/personnel");
+        DISCONTINUED("staffing/personnel"),
+        // 0.8.1 (from here on the bits are kept in SENT_MORE)
+        NOSE_FOR_TROUBLE("staffing/desk"),
+        TALENT_SCOUT("staffing/desk"),
+        HEAD_GARDENER("staffing/desk"),
+        SURVEYING("staffing/workforce"),
+        SNIFFER_HOST("staffing/riding");
 
         public final String entry;
 
@@ -129,13 +137,25 @@ public final class Memos {
         }
         if (form == Form.HOSTED && player.getVehicle() != null && Hosts.isHost(player.getVehicle()) && !Hosts.data(player.getVehicle()).shell) {
             send(player, Memo.FIRST_HOST, Component.keybind("key.headinajar.ability"), Component.keybind("key.sneak"));
+            // 0.8.1: the first ride on a sniffer, an endangered species
+            if (player.getVehicle().getType() == net.minecraft.world.entity.EntityType.SNIFFER) send(player, Memo.SNIFFER_HOST);
         }
     }
 
 
+    /** The saved int that holds a memo's bit. */
+    public static String field(Memo memo) {
+        return memo.ordinal() < 32 ? SENT : SENT_MORE;
+    }
+
+    /** A memo's bit in its saved int ({@link #field}). */
+    public static int bit(Memo memo) {
+        return 1 << (memo.ordinal() % 32);
+    }
+
     /** Whether a player has had a memo. */
     public static boolean sent(Player player, Memo memo) {
-        return (player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getInt(SENT) & (1 << memo.ordinal())) != 0;
+        return (player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getInt(field(memo)) & bit(memo)) != 0;
     }
 
     /**
@@ -145,7 +165,7 @@ public final class Memos {
     public static boolean send(ServerPlayer player, Memo memo, Object... args) {
         if (player instanceof net.neoforged.neoforge.common.util.FakePlayer || sent(player, memo)) return false;
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        kept.putInt(SENT, kept.getInt(SENT) | (1 << memo.ordinal()));
+        kept.putInt(field(memo), kept.getInt(field(memo)) | bit(memo));
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
         if (MemoQueue.mustWait(player)) MemoQueue.hold(player, memo, args);
         else deliver(player, memo, args);

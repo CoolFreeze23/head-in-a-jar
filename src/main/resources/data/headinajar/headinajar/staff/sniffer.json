@@ -16,7 +16,9 @@
   "work": {
     "hire": true,
     "jobs": {
-      "hauling": 1.0
+      "hauling": 1.0,
+      "security": 1.0,
+      "survey": 1.0
     },
     "shift": "day",
     "carry": 1,
@@ -29,6 +31,6 @@
     ]
   },
   "array": 10,
-  "turret": "lookout",
+  "turret": "nose",
   "socket": "none"
 }

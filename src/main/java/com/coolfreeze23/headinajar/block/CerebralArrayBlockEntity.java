@@ -43,8 +43,14 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     /** A vote announced at the gavel's lift and taken at its strike: its tick and its numbers. */
     private long voteAt = -1;
     private int voteAyes, voteMotion;
+    /** 0.8.1, Seniority: a tie the oldest member decides, as it was decided at the gavel's lift (1 aye, -1 nay, 0 none). */
+    private int voteCasting;
+    /** The last vote's line key, for tests (server). */
+    private String lastVote;
     public static final int HEAD_SLOTS = 9, SLOT_CORE = 9, TANK = 8000, MEETING = 5, VOTE_TICKS = 6000;
-    private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic"};
+    private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic", "heritage", "gardens"};
+    /** The motions any board may table; the last two (0.8.1) only while a sniffer sits on it. */
+    public static final int OPEN_MOTIONS = 8;
     private final FluidTank broth = new FluidTank(TANK, f -> f.getFluid().isSame(ModFluids.BROTH.source.get())) {
         @Override
         protected void onContentsChanged() {
@@ -193,16 +199,64 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     /** The motion and its count, decided as the gavel lifts; the cards show them as it falls. Its mover votes aye. */
     private void callVote(Level level) {
-        callVote(level, 1 + level.random.nextInt(heads()), level.random.nextInt(MOTIONS.length));
+        callVote(level, 1 + level.random.nextInt(heads()), level.random.nextInt(oldest() >= 0 ? MOTIONS.length : OPEN_MOTIONS));
     }
 
     /** Lifts the gavel on motion {@code motion} with {@code ayes} for it and the other heads against; taken ten ticks on. */
     public void callVote(Level level, int ayes, int motion) {
+        callVote(level, ayes, motion, null);
+    }
+
+    /**
+     * The same, with the oldest member's casting vote on a tie given ({@code cast}: true aye, false nay; null: it makes up
+     * its own mind, always aye on the two motions it tables). The cards are told the counts with the casting vote added
+     * (one more than the seats, which no vote without it can be), so every game shows the motion going the right way.
+     */
+    public void callVote(Level level, int ayes, int motion, Boolean cast) {
         voteAyes = ayes;
         voteMotion = motion;
         voteAt = level.getGameTime() + 10;
         int nays = heads() - voteAyes;
-        kit.event(EV_VOTE, voteAyes | nays << 4 | voteMotion << 8);
+        voteCasting = 0;
+        if (ayes == nays && oldest() >= 0) {
+            boolean aye = cast != null ? cast : motion >= OPEN_MOTIONS || level.random.nextBoolean();
+            voteCasting = aye ? 1 : -1;
+        }
+        int shownAyes = voteAyes + (voteCasting > 0 ? 1 : 0), shownNays = nays + (voteCasting < 0 ? 1 : 0);
+        kit.event(EV_VOTE, shownAyes | shownNays << 4 | voteMotion << 8);
+    }
+
+    /**
+     * 0.8.1, Seniority: the seat of the oldest member, a jarred sniffer (of two, the older staff number; a head with no
+     * file comes after any with one), or -1 when no sniffer sits.
+     */
+    public int oldest() {
+        int best = -1, bestNumber = Integer.MAX_VALUE;
+        for (int i = 0; i < HEAD_SLOTS; i++) {
+            if (headInfo(i).type() != net.minecraft.world.entity.EntityType.SNIFFER) continue;
+            var f = com.coolfreeze23.headinajar.staff.Staff.of(items.getStackInSlot(i));
+            int n = f != null ? f.number : Integer.MAX_VALUE - 1;
+            if (best < 0 || n < bestNumber) {
+                best = i;
+                bestNumber = n;
+            }
+        }
+        return best;
+    }
+
+    /** Server (tests): the casting vote of the vote being taken (1 aye, -1 nay, 0 none). */
+    public int casting() {
+        return voteCasting;
+    }
+
+    /** Server (tests): the last vote's line key. */
+    public String lastVote() {
+        return lastVote;
+    }
+
+    /** A motion's id by its number. */
+    public static String motion(int i) {
+        return MOTIONS[i];
     }
 
     /** A motion carries with more ayes than nays; a tie does not carry. */
@@ -213,11 +267,20 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     private void vote(Level level) {
         voteAt = -1;
         int ayes = Math.min(voteAyes, heads()), nays = heads() - ayes;
-        // 0.7.2: "unionise", honestly carried, walks out every site within 48 that already meets the strike test
-        boolean walkout = carried(ayes, nays) && "union".equals(MOTIONS[voteMotion]) && level instanceof net.minecraft.server.level.ServerLevel server
+        // 0.8.1: a tie with the oldest member still seated goes its way
+        boolean cast = voteCasting != 0 && ayes == nays && oldest() >= 0;
+        boolean carried = cast ? voteCasting > 0 : carried(ayes, nays);
+        voteCasting = 0;
+        // 0.7.2: "unionise", honestly carried, walks out every site within 48 that already meets the strike test (0.8.1:
+        // carried on the casting vote counts)
+        boolean walkout = carried && "union".equals(MOTIONS[voteMotion]) && level instanceof net.minecraft.server.level.ServerLevel server
                 && com.coolfreeze23.headinajar.staff.Strikes.boardCarried(server, worldPosition, ayes, nays) > 0;
-        Component line = Component.translatable(walkout ? "array.headinajar.vote_walkout" : carried(ayes, nays) ? "array.headinajar.vote" : "array.headinajar.vote_lost",
-                Component.translatable("array.headinajar.motion." + MOTIONS[voteMotion]), ayes, nays);
+        String key = cast ? (walkout ? "array.headinajar.vote_casting_walkout" : carried ? "array.headinajar.vote_casting" : "array.headinajar.vote_abstained")
+                : walkout ? "array.headinajar.vote_walkout" : carried ? "array.headinajar.vote" : "array.headinajar.vote_lost";
+        lastVote = key;
+        String motionKey = "array.headinajar.motion." + MOTIONS[voteMotion];
+        Component motion = voteMotion >= OPEN_MOTIONS ? com.coolfreeze23.headinajar.supplier.Lines.of(motionKey) : Component.translatable(motionKey);
+        Component line = cast ? com.coolfreeze23.headinajar.supplier.Lines.of(key, motion, ayes, nays) : Component.translatable(key, motion, ayes, nays);
         for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(32))) p.displayClientMessage(line, false);
         // the gavel's strike and the room's murmur
         level.playSound(null, worldPosition, com.coolfreeze23.headinajar.machine.MachineSounds.ARRAY_GAVEL.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);

@@ -155,14 +155,24 @@ public final class Movers {
     /**
      * Whether it is there: beside a solid stop (a container: its centre within {@link #REACH} of the mob's box), or on an
      * open spot (a place to stand: within {@link #ON_SPOT} of its centre on the level, more for a mob wider than a block).
+     * A mob wider than a block plans by a footprint whose corner is the path's node, and its navigation calls a node
+     * reached within half its width; so its walk ends anywhere up to its width and a half off a spot beside a chest (a
+     * sniffer stopped 2.1 blocks off one and gave up). It is there that far out ({@link #wideReach}).
      */
     public static boolean arrived(Mob mob, BlockPos to) {
         if (solid(mob.level(), to)) return mob.getBoundingBox().inflate(REACH).contains(Vec3.atCenterOf(to));
         // a climber still on the wall below a spot at the top of it is not there: stopped there, it falls off
         if (clinging(mob)) return false;
         double dx = mob.getX() - (to.getX() + 0.5), dz = mob.getZ() - (to.getZ() + 0.5);
-        double r = ON_SPOT + Math.max(0, Mth.ceil(mob.getBbWidth()) - 1);
+        double r = ON_SPOT + wideReach(mob);
         return dx * dx + dz * dz <= r * r && Math.abs(mob.getY() - to.getY()) < 1.5;
+    }
+
+    /** How much farther than {@link #ON_SPOT} a mob is there: none for a block wide or less; for a wider one its extra
+     * blocks, half its width and half a block (where its navigation may leave it). */
+    public static double wideReach(Mob mob) {
+        double w = mob.getBbWidth();
+        return w <= 1 ? 0 : Mth.ceil(w) - 1 + w / 2 + 0.5;
     }
 
     /** Whether it is still on its way to {@code to} by its last request (no new one is needed). */

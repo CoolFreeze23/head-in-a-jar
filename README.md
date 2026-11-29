@@ -1316,9 +1316,16 @@ sync and abilities (see [Other mods](#other-mods)).
 | Rear | the body rears; everything within 3 blocks is knocked back (players only where PvP is on) |
 | Mend | an iron ingot from your pockets, +25 health. No iron: "No iron in your pockets. Golems are particular." |
 | Howl | your own tame wolves within 16 blocks get up and follow you for a minute, then sit where they are |
+| Dig | the sniffer digs where its nose is, as a wild sniffer does: a torchflower seed or a pitcher pod comes up 6 seconds in, and your jar's saline clouds with every sniff. Only soil (grass, dirt, podzol, moss, mud): "Sniffers dig soil: grass, dirt, moss or mud. Look at some."; never twice in one of its last 20 spots: "It remembers digging there. Try fresh ground." |
+| Scent | every suspicious block and sniffer egg within 32 blocks is outlined for you alone for 10 seconds, and counted: "4 finds in range. The nose has filed its report." |
 | Treasure Sense | a stream of bubbles from the body toward the nearest shipwreck, ocean ruin or buried treasure within 4 chunks, for 10 seconds. None: "No treasure in range. Try the sea." |
 
 Aimed abilities with nothing in sight: "Nothing there to aim at. Look at a target." Times below are the cooldowns.
+
+**The sniffer** digs only from dry ground and stands still while it digs, your jar going down with its front. It
+remembers where it dug as a wild sniffer does (its last 20 spots, saved with it), and it is the one body with a trait
+of its own nose: from 25% sync, Keen Nose's puffs off suspicious sand and gravel are yours. The first ride brings a
+memo: "Sniffers are an endangered species. This one is now a company vehicle. Please drive it gently."
 
 <details><summary>Every vanilla host</summary>
 
@@ -1358,6 +1365,7 @@ minute. Traits other than flight, climbing, slow fall and walking on lava need 2
 | Ravager | Charge (12 damage), 5 s | Roar (6 blocks, 2 s), 10 s | – |
 | Sheep | Shed (1 to 3 wool), 60 s | – | half fall damage |
 | Skeleton | 3 arrows, 6 s | – | 2.5 hearts less health |
+| Sniffer | Dig (a torchflower seed or pitcher pod where its nose is), 2 min (1 at 100% sync) | Scent (suspicious blocks and sniffer eggs within 32 outlined for 10 s), 30 s | Keen Nose: suspicious sand and gravel within 12 puff for you |
 | Spider | Web Shot (16 blocks), 3 s | – | climbs, night vision |
 | Squid | Ink, 10 s | – | water breathing |
 | Stray | 3 arrows, 6 s | – | – |
@@ -1674,7 +1682,7 @@ occasionally misplace them."
 | Frog | Croaks a minute before rain or a thunderstorm: "Frog head croaks: rain is due within the minute." |
 | Squid | A glass bottle: an Ink Sac, once a day; the bottle stays in your hand. |
 | Goat | Rung while it still has a horn, it rams its glass and a Goat Horn of its kind drops: twice, ever. A screaming goat screams at 3 a.m. |
-| Sniffer | On a plinth standing on dirt, grass, moss or mud, a seed from the sniffer's own list at dawn. |
+| Sniffer | **The Head Gardener.** On a plinth standing on dirt, grass, moss or mud, a seed from the sniffer's own list at dawn: into a container touching the plinth, else planted on empty farmland within 4 blocks ("It planted it. Facilities did not ask."), else by the bowl. Everything it finds says "Found by" it. Seven Engaged dawns in a row: a Snort Pottery Sherd ("It found a photograph of its grandmother."). **The Talent Scout.** Every 30 seconds it turns to the nearest creature within 16 your Directory has no stamp for; rung, it reports ("Unfiled: Fox, 10 blocks north."), and at dawn it files a shortlist with the Directory's hint. A creature it pointed at, hired within 5 minutes, starts at 60 morale. |
 | Iron Golem | Villager heads on staff within 16 gain 2 morale at dawn. On its first ring of the day it hands you a poppy. |
 | Evoker | Every 30 seconds turns one blue sheep, or blue sheep head, within 8 blocks red. |
 | Warden | The Noise Log: hears every vibration within 16 blocks as a sculk sensor does (wool blocks it) and turns to the last. Rung, it shushes and reads its last five ("Logged: 3 steps, 1 opening."). More than 20 in a minute costs it 5 morale; at a Grievance it shrieks once and gives Darkness for 10 seconds to every player within 16 (server value `heads.wardenDarkness`). |
@@ -2427,7 +2435,9 @@ wheel coasts, hiccups once or twice for a risky strand, and the cassette pops up
 | Creeper Gland + Turtle Shell | Glow Cells + Cat Eyes |
 | Cat Eyes + Echolocation | Golem Frame + Hoglin Tusks |
 
-**Catalysts:** Nether Star +40, Echo Shard +20, Amethyst Shard +10, Slime Ball +5. A Cleric on staff adds 10 more.
+**Catalysts:** Nether Star +40, Echo Shard +20, Amethyst Shard +10, Torchflower Seeds +8, Pitcher Pod +8, Slime Ball
++5. A Cleric on staff adds 10 more. A pitcher pod is heirloom stock: rare mutations from that serum are twice as likely
+("Catalyst: heirloom stock.").
 
 **Bio-Gel:** a slime ball between two Plasma Vials makes two.
 
@@ -2758,6 +2768,11 @@ back). Only the employer and those they trust may take a head with an employer o
 
 *A cow Lookout raising the alarm while the skeleton head next door does the shooting; its comparator lights the lamp.*
 
+**The nose.** A sniffer head is a Lookout that smells: it alarms on the nearer of a hostile it sees within 16 blocks and
+one it smells within 12, through walls, invisible ones included. It never smells players ("It does not smell
+colleagues. HR has asked it not to."). The first hostile it finds without seeing it sends a memo and the advancement
+**Nose for Trouble**.
+
 **The comparator.** A comparator against either cell of a Turret Pedestal reads **15** while its Lookout is alarmed or
 its head has a target, and for 2 seconds after; 0 otherwise.
 
@@ -2797,6 +2812,9 @@ a second; **Use** a broth bucket on the Array or pipe it in (tank 8,000 mB, show
   dental cover. Carried 4 to 1." A motion carries only when the ayes outnumber the nays (a tie does not), and the line
   says when it falls: "[Board Meeting] Motion: a team picnic. Not carried: 1 for, 4 against." The Board can be heard
   murmuring.
+- **Seniority.** A sniffer head on the Board decides a tied vote: "Carried on the casting vote of the oldest member." or
+  "Not carried. The oldest member abstained from progress." (two sniffers: the lower staff number). While it sits, two
+  motions of its own join the agenda, "a heritage listing for the moss" and "restore the old gardens".
 - The **Dragon Head** is the vanilla one. It makes nothing without a Board Room Core, and only one sits at the head of
   the table: a second makes nothing.
 - The Array holds 500,000 FE and pushes power into every machine touching its lower half. The screen shows broth, FE/t
@@ -2970,9 +2988,10 @@ it alone. While you hold the Clipboard its marks show as chalk lines; nobody els
 | **Hauling** | a trip at a time from a Pick-Up to a Drop-Off that accepts it, up to the worker's carry; it waits at a full Drop-Off ("Drop-off full. Waiting.") and for a cat on the chest |
 | **Sorting** | empties one Pick-Up into Drop-Offs by filter, the rest to "Everything else"; Disengaged staff misfile 1 item in 20 (a Librarian never) |
 | **Farming** | harvests ripe crops in its field and replants, planting bare farmland from the Pick-Up's seeds; in a pen, shears sheep and milks cows with shears and buckets from the Pick-Up; never tramples |
-| **Security** | patrols its area or the whole site and sees hostiles off with its own attack; ranged staff take arrows from the Pick-Up; it never leaves the site ("Off site. Not our problem.") |
+| **Security** | patrols its area or the whole site and sees hostiles off with its own attack; ranged staff take arrows from the Pick-Up; it never leaves the site ("Off site. Not our problem."). A sniffer (or a seconded sniffer head) smells instead: every 10 seconds the nearest hostile within 12 blocks, through walls, glows for 5 seconds and it points its nose at it; it never fights, and the guards go for what it pointed at first |
+| **Survey** | a sniffer digs its area (grass, dirt, moss or mud, up to 16 by 16) as a wild sniffer does, once every 8 minutes, never in one of its last 20 spots, and carries each find to the Drop-Off; each find and each 10 minutes on the card is a task. Only a nose reads it: "Nobody here can read a Survey card. It takes a nose." A sniffer head seconded onto a pig reads it too (**Truffle Season**), finding every 4 minutes from 50% team sync |
 
-What each species can do comes from its staff file (a data pack can change it): villagers do all four (a Farmer farms
+What each species can do comes from its staff file (a data pack can change it): villagers do the first four (a Farmer farms
 faster, a Librarian sorts, a Fletcher shoots), zombies haul and guard but "cannot read the labels", skeletons guard
 with bows, endermen teleport between stops, slimes carry their load inside them, spiders climb to high stops, ghasts
 and allays fly, dolphins and squid work in water, cats and ocelots keep creepers and phantoms off the site with no
@@ -3121,8 +3140,10 @@ syringe used normally draws the body's blood; held while sneaking, it draws the 
 A secondee is unseated, not let go: the Clipboard says so. As a body with an empty hand, **Use** shows team sync and
 broth.
 
-DOLORES has a remark for sixteen famous pairings, once each: "Security has taken the stairs. All of them." (a skeleton
-head on a spider), "Please do not make eye contact with the pig." (an enderman head on a pig), and fourteen more.
+DOLORES has a remark for twenty-three famous pairings, once each: "Security has taken the stairs. All of them." (a
+skeleton head on a spider), "Please do not make eye contact with the pig." (an enderman head on a pig), "It is finally
+a sniffer dog." (a sniffer head on a wolf), "Logistics has bought a very old van." (a zombie head on a sniffer), and
+nineteen more. A sniffer body carries three stacks.
 
 ## Careers: grades, the Board, grievances and strikes
 
@@ -3365,7 +3386,7 @@ are in `config/headinajar-client.toml`.
 
 ## Advancements
 
-Fifty-six, in their own tab, starting at **Orientation Day**, which every employee is given the moment they
+Seventy-three (seventy-five with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
 arrive. The steps from there to your first mecha are a career ladder: each says what to do next.
 
 <details><summary>All advancements</summary>
@@ -3393,6 +3414,9 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Head and Shoulders Above** | Head Start | Fit a **Periscope Stalk** to your Collar Cam. |
 | **Hostile Takeover** | Head Start | Board a mob host as a jar (shells and mecha don't count). |
 | **Fully Synced** | Hostile Takeover | Reach 100% sync with a host. Sync grows 1% per 12 seconds of riding. |
+| **Nose to the Grindstone** | Hostile Takeover | Dig up a seed on a sniffer host. |
+| **Nose Job** (hidden) | Fully Synced | Reach 100% sync with a sniffer host. |
+| **Relieved of Your Post** (hidden, with Vanilla Backport) | Hostile Takeover | Be unseated from a host by a lance. The body stayed on. |
 | **Mula-sem-cabeça** | Hostile Takeover | Board the Headless Mule. Needs the Brazil Legends mod. |
 | **Running Around Like a Headless Chicken** (hidden) | Hostile Takeover | Watch a headless chicken run for 10 seconds, within 16 blocks. |
 | **Temp Agency** | Head Start | As a jar, climb into a Lunk, Rover or Spider Walker. |
@@ -3413,15 +3437,19 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Legendary Genes** | Splice of Life | Read a Legendary gene to 100% in your library. |
 | **An Apology to the Cow** (hidden) | Out for Blood | Sample a cow, now that it counts. |
 | **Complete Census** | Out for Blood | Sample all 77 species on the books. |
+| **New Starters** (hidden, with Vanilla Backport) | Out for Blood | Sample every new arrival. Induction is mandatory. |
 | **Off the Books** (hidden) | Complete Census | File a creature Head Office has no record of. |
 | **Headhunter** | Staff Number | Jar the heads of 25 different species. |
 | **Made to Order** | Splice of Life | Print a host from a DNA Fraction. |
 | **Non-Human Resources** | Orientation Day | Hire your first member of staff with a **Staff Lanyard**. |
+| **Scouted** | Non-Human Resources | Hire a creature the Talent Scout pointed out. |
 | **Restructuring** | Non-Human Resources | Let a member of staff go. |
 | **Clocking In** | Non-Human Resources | Have a worker punch in at a **Time Clock**. |
 | **In Writing** | Clocking In | Give a worker a **Job Card** by hand. |
+| **Field Work** | In Writing | Have a sniffer on staff deliver a find to a Drop-Off. |
 | **Away Day** | Clocking In | Take a detail of six more than 16 blocks out of their sites. |
 | **Secondment** | Hostile Takeover | Seat a mob head on a host with a **Secondment Collar**. |
+| **Truffle Season** | Secondment | Have a sniffer head seconded onto a pig find something. |
 | **Team Spirit** | Secondment | A secondee reaches 100% team sync. |
 | **Redundancy Package** | Secondment | Have a seconded head land safely under its canopy. |
 | **Constructive Feedback** | Clocking In | Print a Performance Review. |
@@ -3432,8 +3460,10 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Pizza Party** (hidden) | Industrial Action | Give the Union Rep a cake without the back pay. |
 | **Employee of the Month** | Orientation Day | Hang a jarred villager on an **Employee Mount**. |
 | **Pay Grade** | Employee of the Month | Pay a placed jarred head that is not a villager its wage by hand. |
+| **Self-Funding** (hidden) | Pay Grade | Pay a sniffer head its wage with a seed it found. |
 | **Lunch Is Served** | Employee of the Month | Feed a jarred head on its plinth a Nutrient Broth Bucket. |
 | **Neighbourhood Watch** | Lunch Is Served | Have a Lookout raise the alarm. |
+| **Nose for Trouble** | Neighbourhood Watch | Have a sniffer raise the alarm on a hostile it cannot see. |
 | **Let Them Eat Cake** | Pay Grade | End a Grievance with a cake. |
 | **Board Meeting** | Employee of the Month | Be within 16 blocks of a fed Cerebral Array holding five or more heads. |
 | **Brain Trust** | Board Meeting | Be within 16 blocks of a fed Cerebral Array making 500 FE/t. |
@@ -3596,6 +3626,126 @@ hear (no bees, beacons or anvils standing in). Below, sounds are named by their 
 
 The notes for every release are also kept in [CHANGELOG.md](CHANGELOG.md).
 
+### What's new in 0.8.1 · The Sniffer Division
+
+The sniffer goes to work. Ride one as a host, hire one to dig for seeds, put its head on a turret or the Board. None of
+it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all in Minecraft 1.21.1.
+
+#### New
+
+- **The sniffer host.** Saw a sniffer at half health and ride it as a jar. From 25% sync its Keen Nose is yours:
+  suspicious sand and gravel puff for you. At 50%, **Dig**: it lowers its front and digs where its nose is, as a wild
+  sniffer does, and up comes a torchflower seed or a pitcher pod, while the saline in your jar clouds with every sniff.
+  It remembers where it dug. At 75%, **Scent**: every suspicious block and sniffer egg within 32 blocks is outlined
+  for you alone.
+
+  <img src="docs/images/scent.gif" width="480" alt="At sunset in a spruce forest, from behind a jar riding a sniffer host: it walks a few steps and stops, then pale yellow outlines of buried suspicious blocks appear in the ground to its left, seen through the earth; the view moves into the jar, and the outlines show past the sniffer's green back.">
+
+- **A sniffer dog at last.** A sniffer head on a Turret Pedestal smells hostiles within 12 blocks through walls,
+  invisible ones too, and makes them glow for everyone. It never smells players: "It does not smell colleagues. HR has
+  asked it not to." A hired sniffer on a Security card, or on your Whistle detail, does the same every 10 seconds and
+  points its nose; it never fights, and your guards go for what it pointed at first.
+
+  <img src="docs/images/sniffer_turret.gif" width="480" alt="At dusk, walking up to a sniffer head in a jar on a Turret Pedestal in front of a stone wall: an invisible zombie behind the wall shows through the stone as a glowing white outline, and as the invisible walker comes near, a line over the jar says Hfff. It does not smell colleagues. HR has asked it not to.">
+
+- **The Talent Scout.** A fed sniffer head turns to the nearest creature your Staff Directory has no stamp for, within
+  16 blocks. Ring it: "Unfiled: Fox, 10 blocks north." At dawn it files a shortlist. Hire what it pointed at within 5
+  minutes and it starts at 60 morale instead of 50.
+- **The Head Gardener.** The sniffer head's dawn find goes into a chest touching its plinth, or it plants it on empty
+  farmland nearby. Seven happy dawns in a row: "It found a photograph of its grandmother."
+- **Survey.** A new Job Card for the one member of staff with a nose. Mark up to 16 by 16 of grass, dirt, moss or mud
+  and a Drop-Off: a hired sniffer digs there as a wild one does, once every 8 minutes, never twice in the same spot,
+  and carries each find to the Drop-Off.
+- **Truffle Season.** A sniffer head seconded onto a pig reads the Survey card too and roots for it; from 50% team sync
+  it finds twice as often.
+- **Seniority.** A sniffer head on the Board breaks tied votes: "Carried on the casting vote of the oldest member." It
+  tables two motions of its own, and a tie on "unionise" that it carries really walks a site out.
+- **Ancient Stock.** Torchflower seeds and pitcher pods go in the Gene Splicer's catalyst slot; a pitcher pod is
+  heirloom stock, and makes rare mutations twice as likely. Farmers now plant pitcher pods as well as torchflowers.
+- Seven new remarks from DOLORES for sniffer heads and sniffer bodies, and a sniffer body on secondment carries three
+  stacks.
+
+#### Fixed
+
+- The Portuguese Directory shows its title beside the count again.
+- A discontinued head's tooltip no longer files it under General Staff: it says "Discontinued line".
+- A jar sitting on dropped items says "No hands to pick that up." once for each item, not over and over.
+- Staff wider than a block no longer stop short of a spot beside a chest and give up: "Can't get there. Moving on."
+- The pig host's Rooting outlines stay on screen with the HUD hidden (F1), as Scent's do.
+
+#### Updating
+
+- 0.8.0 worlds load with nothing changed. A 0.8.1 game and a 0.8.0 server can join each other either way, as long as
+  both have Vanilla Backport or neither does. On a mixed pair the sniffer host's Dig and Scent and the Survey job only
+  work when both are 0.8.1, so update both.
+
+<details><summary>Full details</summary>
+
+**The sniffer host**
+
+| Sync | What you get |
+|---|---|
+| 25% | Keen Nose: suspicious sand and gravel within 12 blocks puff for you every 2 seconds |
+| 50% | Dig, 2 minutes (1 at 100% sync): the block under its nose, 2.25 blocks ahead, if it is grass, dirt, podzol, moss, mud or (with Vanilla Backport) pale moss. The find comes 6 seconds in, the dig ends at 8 and it rises for 2; it stands still meanwhile and your jar goes down with its front |
+| 75% | Scent, 30 seconds: suspicious blocks and sniffer eggs within 32 outlined for 10 seconds and counted |
+
+- Dig uses the game's own sniffer dig and its own memory: a sniffer remembers its last 20 dug spots and the newest,
+  host or wild, and the memory is saved with it. Refusals: "Sniffers dig soil: grass, dirt, moss or mud. Look at some."
+  / "Sand is for the brush, not the nose." / "It remembers digging there. Try fresh ground." / "Too wet to dig. Get out
+  of the water." / "Land first. It digs from the ground."
+- The first ride brings a memo ("Sniffers are an endangered species. This one is now a company vehicle. Please drive
+  it gently."). Advancements: Nose to the Grindstone (dig up a seed), and a hidden one at 100% sync. Cold blood, rots
+  2% a minute, 20 FE/t on the Treadmill as before.
+
+**Sniffers on watch**
+
+- At a Turret Pedestal the head alarms on the nearer of what it sees within 16 and what it smells within 12; the
+  comparator reads 15 while it is alarmed. The first hostile it finds without seeing it sends a memo ("Your sniffer
+  has found an intruder behind a wall. It cannot tell you which wall. It has pointed.") and the advancement Nose for
+  Trouble.
+- On Security or a Whistle detail a sniffer sniffs every 10 seconds within 12 blocks; the nearest hostile glows for 5
+  seconds and is marked, and the sniffer raises its nose at it. A seconded sniffer head keeps the same post on any body.
+
+**The Talent Scout and the Head Gardener**
+
+- The Scout sniffs every 30 seconds (24 when Engaged, a minute when Disengaged: "I could smell potential. I have
+  stopped."). Nothing new: "Nothing new within 16. I have smelled everyone." A creature on no file: "Something here is
+  not on any file." The dawn shortlist names one species the Directory lacks with its "Found near" hint. A scouted hire
+  gets "Scouted by Bessie (Sniffer)" on its file and the advancement Scouted.
+- The Gardener plants on empty farmland within 4 blocks across, from 2 below to 1 above its plinth; the first time:
+  "It planted it. Facilities did not ask." and a memo. Everything it finds carries "Found by Bessie, No. 0042." Seven
+  Engaged dawns in a row give one Snort Pottery Sherd, then the count starts again. Hidden advancement Self-Funding: pay
+  a sniffer head its wage with a seed it found.
+
+**Survey and Truffle Season**
+
+- The Clipboard prints a Survey card only for an area of soil with a Drop-Off on a site with a nose on its roster:
+  "Nobody here can read a Survey card. It takes a nose." / "Nothing here to survey. Mark grass, dirt, moss or mud." /
+  "A survey needs a Drop-Off for the finds." Given by hand to anyone else: "Only a nose can read a Survey card."; a
+  sniffer head on a body other than a pig: "The nose is willing. Only a pig body roots for it."
+- A delivered find is a task, and so is every 10 minutes on the card. Its Review: "Strengths: thorough, very old.
+  Areas for growth: speed." Memo, once: "Your sniffer is surveying. Everything it finds is company property.
+  Everything it finds is a seed." Advancement Field Work.
+- A truffle pig roots every 8 minutes, every 4 from 50% team sync, and keeps its own 20-spot memory. DOLORES: "The pig
+  has found its calling. The calling is the sniffer's." Advancement Truffle Season.
+- Pairings, once each: a sniffer head on a wolf ("It is finally a sniffer dog."), a camel, a chicken; a zombie
+  ("Logistics has bought a very old van."), villager, skeleton or warden head on a sniffer body.
+
+**The Board**
+
+- With a sniffer head seated, a tie is decided by its casting vote (the lowest staff number, if there are two): "Not
+  carried. The oldest member abstained from progress." when it goes against. Its motions: "a heritage listing for the
+  moss" and "restore the old gardens", which it always backs.
+
+**Ancient Stock**
+
+- Torchflower seed +8 stability, pitcher pod +8 and heirloom: rare mutations at injection go from 8% to 16%. The
+  cassette says "Catalyst: heirloom stock."
+
+</details>
+
+<details><summary>What changed in 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
+
 ### What's new in 0.8.0 · The Supplier Contract
 
 Head in a Jar now works with Vanilla Backport, which brings the newer Minecraft creatures to 1.21.1. Head Office calls
@@ -3692,8 +3842,6 @@ instead of being treated as a generic one.
 - A placed head of a creature that is no longer installed draws an empty jar; Jade says "On leave."
 
 </details>
-
-<details><summary>What changed in 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.7.2 · The moments
 

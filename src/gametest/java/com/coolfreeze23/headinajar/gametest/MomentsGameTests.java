@@ -375,22 +375,22 @@ public class MomentsGameTests {
         });
     }
 
-    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
+    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40, batch = "ceremony_chair_at_10_alone")
     public static void theCeremonyNeverOverlapsAnOperationChairAt10(GameTestHelper h) {
         chairAt(h, 10);
     }
 
-    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
+    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40, batch = "ceremony_chair_at_119_alone")
     public static void theCeremonyNeverOverlapsAnOperationChairAt119(GameTestHelper h) {
         chairAt(h, 119);
     }
 
-    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
+    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40, batch = "ceremony_chair_at_121_alone")
     public static void theCeremonyNeverOverlapsAnOperationChairAt121(GameTestHelper h) {
         chairAt(h, 121);
     }
 
-    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
+    @GameTest(template = "platform", timeoutTicks = CEREMONY + 40, batch = "ceremony_chair_at_150_alone")
     public static void theCeremonyNeverOverlapsAnOperationChairAt150(GameTestHelper h) {
         chairAt(h, 150);
     }
@@ -454,7 +454,7 @@ public class MomentsGameTests {
 
     // --- 6. the candidate cannot be hurt --------------------------------------------------------------------------------
 
-    @GameTest(template = "platform", timeoutTicks = 100)
+    @GameTest(template = "platform", timeoutTicks = 100, batch = "candidate_unhurt_alone")
     public static void theCandidateCannotBeHurtDuringIt(GameTestHelper h) {
         ServerPlayer p = player(h), other = TestPlayers.at(h, "brute", FLOOR.east(2));
         Mob cow = staff(h, p, EntityType.COW, FLOOR, Grades.TEAM_LEAD);
@@ -464,7 +464,8 @@ public class MomentsGameTests {
             float health = cow.getHealth();
             cow.hurt(cow.damageSources().playerAttack(other), 6);
             cow.hurt(cow.damageSources().generic(), 6);
-            h.assertTrue(cow.getHealth() == health, "the candidate was hurt");
+            h.assertTrue(cow.getHealth() == health, "the candidate was hurt (" + health + " -> " + cow.getHealth() + "; its ceremony: "
+                    + Promotion.HISTORY.stream().filter(s -> s.contains(cow.getUUID().toString())).toList() + ")");
             Promotion.running().forEach(c -> {
                 if (c.candidate.equals(cow.getUUID())) c.cancelled = "test";
             });

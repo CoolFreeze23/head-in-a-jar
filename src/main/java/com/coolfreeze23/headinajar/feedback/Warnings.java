@@ -46,7 +46,7 @@ public final class Warnings {
     }
 
     public static Component line(String reason, Object... args) {
-        return Component.translatable(PREFIX + reason, args);
+        return com.coolfreeze23.headinajar.supplier.Lines.of(PREFIX + reason, args);
     }
 
     /** The warnings given to this player, oldest first (the last {@value #HISTORY}). For tests. */

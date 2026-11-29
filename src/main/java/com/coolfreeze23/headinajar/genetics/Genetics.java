@@ -54,7 +54,17 @@ public final class Genetics {
         if (catalyst.is(Items.ECHO_SHARD)) return 20;
         if (catalyst.is(Items.AMETHYST_SHARD)) return 10;
         if (catalyst.is(Items.SLIME_BALL)) return 5;
+        // 0.8.1, Ancient Stock: the sniffer's finds
+        if (catalyst.is(Items.TORCHFLOWER_SEEDS) || catalyst.is(Items.PITCHER_POD)) return ANCIENT_STOCK;
         return 0;
+    }
+
+    /** What a torchflower seed or a pitcher pod adds to stability as a catalyst. */
+    public static final int ANCIENT_STOCK = 8;
+
+    /** Heirloom stock (a pitcher pod): a serum spliced over it mutates rarely the same, but rare mutations twice as often. */
+    public static boolean heirloom(ItemStack catalyst) {
+        return catalyst.is(Items.PITCHER_POD);
     }
 
     /** Stability of a strand: 100, less each gene's cost at its band, -15 per conflict, +10 per synergy, plus the catalyst. */
@@ -74,9 +84,14 @@ public final class Genetics {
 
     /** Builds a serum from a strand at the potency of each gene's readout. */
     public static Serum splice(List<Gene> strand, Map<Gene, Float> readouts, int catalyst) {
+        return splice(strand, readouts, catalyst, false);
+    }
+
+    /** Builds a serum, marked as spliced over heirloom stock or not. */
+    public static Serum splice(List<Gene> strand, Map<Gene, Float> readouts, int catalyst, boolean heirloom) {
         List<Serum.Entry> entries = new ArrayList<>();
         for (Gene g : strand) entries.add(new Serum.Entry(g, GeneArchive.potency(readouts.getOrDefault(g, 0f))));
-        return new Serum(entries, stability(strand, readouts, catalyst));
+        return new Serum(entries, stability(strand, readouts, catalyst), heirloom);
     }
 
     /** Whether a gene's source creatures share a compatible blood type with the target. */
@@ -110,7 +125,7 @@ public final class Genetics {
         }
         Result result = Result.OK;
         if (random.nextFloat() < mutationChance(serum.stability())) {
-            Gene mutation = rollMutation(random);
+            Gene mutation = rollMutation(random, serum.heirloom());
             // the dud: the serum curdled and nothing took (not a rejection: the blood types did not fight)
             if (mutation == null) return Result.DUD;
             if (!set.mutations.contains(mutation)) set.mutations.add(mutation);
@@ -123,11 +138,17 @@ public final class Genetics {
 
     /** The mutation table: common silly/bad ones, an uncommon dud (null: the serum is inert), rare good ones. */
     public static Gene rollMutation(RandomSource random) {
+        return rollMutation(random, false);
+    }
+
+    /** The mutation table; over heirloom stock the rare share doubles (8 in 100 to 16) and the common one gives way. */
+    public static Gene rollMutation(RandomSource random, boolean heirloom) {
         int roll = random.nextInt(100);
         Gene[] common = {Gene.HICCUPS, Gene.CLUCKING, Gene.BIOLUMINESCENCE, Gene.BRITTLE_BONES, Gene.PHOTOPHOBIA, Gene.GLASS_JAW,
                 Gene.GIGANTISM, Gene.SHRINKAGE, Gene.MAGNETIC_PERSONALITY};
-        if (roll < 80) return common[random.nextInt(common.length)];
-        if (roll < 92) return null;
+        int shift = heirloom ? 8 : 0;
+        if (roll < 80 - shift) return common[random.nextInt(common.length)];
+        if (roll < 92 - shift) return null;
         return random.nextBoolean() ? Gene.HYBRID_VIGOUR : Gene.CHIMERIC_HARMONY;
     }
 

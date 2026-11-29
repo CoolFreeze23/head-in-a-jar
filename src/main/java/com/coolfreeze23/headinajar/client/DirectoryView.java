@@ -191,8 +191,9 @@ public final class DirectoryView {
         Component count = Component.translatable("gui.headinajar.directory.count", on, Directory.ON_THE_BOOKS.size());
         Component name = Component.translatable("gui.headinajar.sequencer.tab.directory");
         int countX = x + 169 - font.width(count);
-        // when the two do not fit side by side (Portuguese), the count is what matters: the tab already says where you are
-        if (x + 7 + font.width(name) + 6 <= countX) g.drawString(font, name, x + 7, y + 6, 0x404040, false);
+        // when the two do not fit side by side, the count is what matters: the tab already says where you are (the
+        // generator checks both languages fit with every count, gen_p45_sniffer.DIRECTORY_HEADER_PX)
+        if (x + 7 + font.width(name) + 4 <= countX) g.drawString(font, name, x + 7, y + 6, 0x404040, false);
         g.drawString(font, count, countX, y + 6, 0x404040, false);
     }
 

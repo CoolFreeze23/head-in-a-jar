@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:neighbourhood_watch",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "nose_for_trouble"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:sniffer_egg"
+    },
+    "title": {
+      "translate": "advancements.headinajar.nose_for_trouble.title",
+      "fallback": "Nose for Trouble"
+    },
+    "description": {
+      "translate": "advancements.headinajar.nose_for_trouble.description",
+      "fallback": "Have a sniffer raise the alarm on a hostile it cannot see"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

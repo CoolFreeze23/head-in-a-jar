@@ -11,8 +11,16 @@ import net.minecraft.world.item.component.CustomData;
 import java.util.List;
 import java.util.Optional;
 
-/** A spliced serum: genes at their potency, and the stability it was made with. Kept on a Serum Cassette and in bodies. */
-public record Serum(List<Entry> genes, int stability) {
+/**
+ * A spliced serum: genes at their potency, the stability it was made with, and (0.8.1) whether it was spliced over
+ * heirloom stock (a pitcher pod in the catalyst slot: its rare mutations are twice as likely). Kept on a Serum Cassette
+ * and in bodies.
+ */
+public record Serum(List<Entry> genes, int stability, boolean heirloom) {
+    public Serum(List<Entry> genes, int stability) {
+        this(genes, stability, false);
+    }
+
     public record Entry(Gene gene, float potency) {
         /** As saved: the gene by id. An id this version doesn't know decodes to a null gene, which {@link #CODEC} drops. */
         private record Saved(String gene, float potency) {
@@ -28,7 +36,9 @@ public record Serum(List<Entry> genes, int stability) {
     public static final Codec<Serum> CODEC = RecordCodecBuilder.create(i -> i.group(
             Entry.CODEC.listOf().<List<Entry>>xmap(list -> list.stream().filter(e -> e.gene() != null).toList(), list -> list)
                     .fieldOf("genes").forGetter(Serum::genes),
-            Codec.INT.fieldOf("stability").forGetter(Serum::stability)
+            Codec.INT.fieldOf("stability").forGetter(Serum::stability),
+            // 0.8.1: written only when true, so every other serum is saved as before
+            Codec.BOOL.optionalFieldOf("heirloom", false).forGetter(Serum::heirloom)
     ).apply(i, Serum::new));
 
     public int load() {

@@ -39,20 +39,31 @@ public final class HeadJobs {
     /**
      * The attacks a head can make on a Turret Pedestal (a staff row's {@code turret}), and {@link #LOOKOUT} for none:
      * arrows (plain, Slowness, Poison, Weakness), a fireball, the guardian's laser, the creeper's pulse, a bite, a
-     * snowball, a splash of Weakness, a line of fangs.
+     * snowball, a splash of Weakness, a line of fangs. 0.8.1: {@link #NOSE}, a Lookout that also smells through walls (the
+     * sniffer); like {@link #LOOKOUT} it is no attack.
      */
     public static final String LOOKOUT = "lookout", BOW = "bow", BOW_SLOWNESS = "bow_slowness", BOW_POISON = "bow_poison",
             BOW_WEAKNESS = "bow_weakness", FIREBALL = "fireball", LASER = "laser", PULSE = "pulse", BITE = "bite", SNOWBALL = "snowball",
-            POTION = "potion", FANGS = "fangs";
+            POTION = "potion", FANGS = "fangs", NOSE = "nose";
     public static final java.util.Set<String> TURRET_ATTACKS = java.util.Set.of(LOOKOUT, BOW, BOW_SLOWNESS, BOW_POISON, BOW_WEAKNESS, FIREBALL,
-            LASER, PULSE, BITE, SNOWBALL, POTION, FANGS);
+            LASER, PULSE, BITE, SNOWBALL, POTION, FANGS, NOSE);
     /** The Neural Socket programs (a staff row's {@code socket}): a beat, a count, a stare; {@link #NO_PROGRAM} for none. */
     public static final String NO_PROGRAM = "none", BEAT = "beat", COUNT = "count", STARE = "stare";
     public static final java.util.Set<String> SOCKET_PROGRAMS = java.util.Set.of(NO_PROGRAM, BEAT, COUNT, STARE);
 
-    /** What a head would do on a Turret Pedestal: false for heads with no attack (a pig, a cow). */
+    /** What a head would do on a Turret Pedestal: false for heads with no attack (a pig, a cow, a sniffer). */
     public static boolean turretJob(EntityType<?> type) {
-        return !LOOKOUT.equals(turretAttack(type));
+        return attacks(turretAttack(type));
+    }
+
+    /** Whether a turret value is an attack (not {@link #LOOKOUT} or {@link #NOSE}). */
+    public static boolean attacks(String turret) {
+        return !LOOKOUT.equals(turret) && !NOSE.equals(turret);
+    }
+
+    /** Whether a head keeps watch with its nose too (0.8.1: the sniffer smells hostiles through walls). */
+    public static boolean nose(EntityType<?> type) {
+        return type != null && NOSE.equals(turretAttack(type));
     }
 
     /** A head's attack on a Turret Pedestal ({@link #LOOKOUT} for none): its staff row's, else the old table's. */
@@ -73,6 +84,7 @@ public final class HeadJobs {
         if (type == EntityType.SNOW_GOLEM) return SNOWBALL;
         if (type == EntityType.WITCH) return POTION;
         if (type == EntityType.EVOKER) return FANGS;
+        if (type == EntityType.SNIFFER) return NOSE;
         return LOOKOUT;
     }
 

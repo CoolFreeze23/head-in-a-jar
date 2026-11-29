@@ -126,6 +126,8 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
     private long sayT = Long.MIN_VALUE / 2;
     /** How high above the pedestal's floor its head's line is drawn (blocks). */
     public static final double SAY_HEIGHT = 2.55;
+    /** 0.8.1, a nose (the sniffer): it has said it does not smell colleagues (once per pedestal; saved). */
+    private boolean toldColleagues;
 
     public TurretPedestalBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistry.TURRET_BE.get(), pos, state);
@@ -387,7 +389,9 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             return;
         }
         cooldown = 20;
-        LivingEntity target = findTarget();
+        boolean nose = HeadJobs.nose(type);
+        if (nose) colleagues(level, type);
+        LivingEntity target = nose ? sniff(level) : findTarget();
         targetId = target == null ? -1 : target.getId();
         if (target == null) {
             showAlarm(now < alarmUntil);
@@ -402,6 +406,11 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             level.playSound(null, worldPosition.above(), com.coolfreeze23.headinajar.fx.HeadSounds.LOOKOUT_ALARM.get(), SoundSource.BLOCKS, 1.5f, 1);
             dingAt = now + 4;
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW, 0, false, false));
+            // a nose reports what it found, and whether it could see it (the memo and the advancement are for a find it
+            // could not see: behind a wall, or invisible)
+            if (nose && target instanceof net.minecraft.world.entity.Mob mob) {
+                com.coolfreeze23.headinajar.sniffer.NoseReports.reported(level, employer(), mob, !sees(target) || target.isInvisible());
+            }
             if (quiet) {
                 var line = com.coolfreeze23.headinajar.block.HeadSpeak.lookout(type);
                 say(line[0], line[1]);
@@ -411,6 +420,54 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         }
         showAlarm(true);
         setChanged();
+    }
+
+    /**
+     * 0.8.1, a nose's scan: the nearest of what it sees as any Lookout does (16, in sight) and what it smells
+     * ({@link com.coolfreeze23.headinajar.sniffer.SnifferNose}: hostiles within 12, walls or no walls, invisible ones
+     * included, never a player, a colleague or a host).
+     */
+    LivingEntity sniff(ServerLevel level) {
+        LivingEntity seen = findTarget();
+        Vec3 c = Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+        LivingEntity smelt = com.coolfreeze23.headinajar.sniffer.SnifferNose.nearest(level, c, com.coolfreeze23.headinajar.sniffer.SnifferNose.REACH, this::mayTarget);
+        if (seen == null) return smelt;
+        if (smelt == null) return seen;
+        return smelt.distanceToSqr(c) < seen.distanceToSqr(c) ? smelt : seen;
+    }
+
+    /** Who the head works for: its file's employer, else whoever fitted the turret. */
+    private UUID employer() {
+        var f = com.coolfreeze23.headinajar.staff.Staff.of(head());
+        return f != null && f.employer != null ? f.employer : owner;
+    }
+
+    /**
+     * 0.8.1: the first time an invisible player walks through a nose's range, it says (once per pedestal) that it does
+     * not smell colleagues, over the jar and on that player's action bar.
+     */
+    private void colleagues(ServerLevel level, EntityType<?> type) {
+        if (toldColleagues) return;
+        Vec3 c = Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+        double r = com.coolfreeze23.headinajar.sniffer.SnifferNose.REACH;
+        for (ServerPlayer p : level.players()) {
+            if (p.isSpectator() || !p.isInvisible() || p.distanceToSqr(c) > r * r) continue;
+            toldColleagues = true;
+            setChanged();
+            Component noise = com.coolfreeze23.headinajar.block.HeadSpeak.noise(type);
+            Component hr = com.coolfreeze23.headinajar.supplier.Lines.of(COLLEAGUES);
+            say(noise, hr);
+            p.displayClientMessage(com.coolfreeze23.headinajar.block.HeadSpeak.framed(noise, hr), true);
+            return;
+        }
+    }
+
+    /** The nose's line for an invisible player walking through ({@code message.headinajar.} so its width is checked). */
+    public static final String COLLEAGUES = "message.headinajar.sniffer.colleagues";
+
+    /** Server (tests): whether this nose has said it does not smell colleagues. */
+    public boolean toldColleagues() {
+        return toldColleagues;
     }
 
     /** A species' alarm: its staff file's sound, else its own ambient sound (a creature from another mod), or none. */
@@ -568,6 +625,9 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
                 com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.no_arrows", Component.translatable("block.minecraft.chest"));
             } else if (HeadJobs.PULSE.equals(HeadJobs.turretAttack(type))) {
                 com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.creeper_once");
+            } else if (HeadJobs.nose(type)) {
+                // 0.8.1: a nose says what it does differently
+                com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.nose", type.getDescription());
             } else if (lookout) {
                 com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.lookout", type.getDescription());
             }
@@ -728,6 +788,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         tag.put("Items", items.serializeNBT(registries));
         tag.put("Energy", energy.serializeNBT(registries));
         if (owner != null) tag.putUUID("Owner", owner);
+        if (toldColleagues) tag.putBoolean("ToldColleagues", true);
     }
 
     @Override
@@ -736,6 +797,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         MachineItems.load(items, tag.getCompound("Items"), registries);
         if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        toldColleagues = tag.getBoolean("ToldColleagues");
     }
 
     @Override

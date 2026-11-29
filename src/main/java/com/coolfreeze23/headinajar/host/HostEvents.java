@@ -109,7 +109,11 @@ public final class HostEvents {
         // sync: 1% per 12 s of piloting
         if (pilot != null && !data.shell && data.sync < 100) {
             data.sync = Math.min(100, data.sync + 1f / 240f);
-            if (data.sync >= 100) com.coolfreeze23.headinajar.Advance.grant(pilot, "synced");
+            if (data.sync >= 100) {
+                com.coolfreeze23.headinajar.Advance.grant(pilot, "synced");
+                // 0.8.1: hidden, a sniffer at full sync
+                if (host.getType() == net.minecraft.world.entity.EntityType.SNIFFER) com.coolfreeze23.headinajar.Advance.grant(pilot, "nose_job");
+            }
         }
 
         // a collared host: the canister, team sync (0.7.1)

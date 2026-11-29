@@ -77,6 +77,15 @@ public final class JarRenderer {
 
     /** How far the lid is lifted for the jar being drawn now (blocks), and the frame split into body and lid for it. */
     private static float lidLift;
+    /** 0.8.1: how clouded the saline is now (0 clear to 1), set while a jar on a sniffer host sniffs. */
+    private static float fog;
+    /**
+     * The sniff fog's opacity at the height of a sniff (0-255); between sniffs it clears to nothing. Judged in a film
+     * from beside the jar: 140 is a faint veil, 255 hides the face at each peak, 170 clouds it and the face still shows.
+     */
+    private static final int FOG_ALPHA = 170;
+    /** The sniff fog's texture: vanilla's plain white, so the fog is the tint's milky colour. */
+    private static final ResourceLocation FOG_TEXTURE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
     private static ModelPart[] lidParts;
 
     /**
@@ -154,10 +163,12 @@ public final class JarRenderer {
         }
         // the saline, the charge light, the cracks and the slosh, from the state every watcher already has
         lidLift = com.coolfreeze23.headinajar.client.genes.ActivesClient.lidHop(player, partialTick); // a host's Tongue or Spit Gland hops the lid
+        fog = state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED ? sniffFog(player.getVehicle(), player.tickCount + partialTick) : 0;
         draw(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(player, 0), player.getSkin().texture(),
                 headYaw - bodyYaw, pitch, player.tickCount + partialTick, state.charge() > 0, !state.goggles().isEmpty(), shape, false,
                 Vitals.of(state, player.getId(), 180.0f - bodyYaw));
         lidLift = 0;
+        fog = 0;
         helmet(player, state, pose, buffers, light);
         pose.popPose();
         speech(state, pose, buffers, light);
@@ -257,6 +268,20 @@ public final class JarRenderer {
 
         int fluid = charged ? 0xFFFFFFFF : 0xFF707070;
         scaled(pose, shape);
+        if (fog > 0.02f) {
+            // the sniff clouds the saline from inside: a milky layer just within the fluid, as thick as the sniff. Drawn
+            // before the saline, which is seen through: drawn after, the saline's nearer faces hid it. In plain white:
+            // the saline's own texture is a pale green at 41% that a tint can only darken, so it read as more saline.
+            pose.pushPose();
+            pose.translate(0, 1.24f, 0);
+            pose.scale(0.93f, 0.97f, 0.93f);
+            pose.translate(0, -1.24f, 0);
+            int alpha = Math.round(Mth.clamp(fog, 0, 1) * FOG_ALPHA);
+            com.coolfreeze23.headinajar.client.body.JarLife.contents(pose, buffers, light, overlay, alpha << 24 | 0xE4ECEE, jar.fluid(),
+                    new Vitals(vitals.saline(), vitals.charge(), 0, false, vitals.sloshId(), vitals.yaw()), vitals.yaw() - (turn - inside), age,
+                    FOG_TEXTURE, false);
+            pose.popPose();
+        }
         // the saline stands at its level (the full jar is the fluid as it always was), sloshing with the jar's motion
         com.coolfreeze23.headinajar.client.body.JarLife.contents(pose, buffers, light, overlay, fluid, jar.fluid(), vitals,
                 vitals.yaw() - (turn - inside), age);
@@ -266,6 +291,25 @@ public final class JarRenderer {
         pose.popPose();
         pose.popPose();
         pose.popPose();
+    }
+
+    /**
+     * How clouded a riding jar's saline is (0 to 1): on a sniffer host it clouds with each sniff and clears between, in
+     * time with vanilla's own sniff (its synced digging, sniffing and scenting states), because the sniffing is being
+     * done from the jar.
+     */
+    static float sniffFog(net.minecraft.world.entity.Entity vehicle, float t) {
+        if (!(vehicle instanceof net.minecraft.world.entity.animal.sniffer.Sniffer s)) return 0;
+        if (s.diggingAnimationState.isStarted()) {
+            // a sniff every 10 ticks, as the dig sends its game event: a quick cloud, a slower clearing
+            float u = (t % 10) / 10f;
+            return u < 0.25f ? u / 0.25f : Math.max(0, 1 - (u - 0.25f) / 0.45f);
+        }
+        if (s.scentingAnimationState.isStarted() || s.sniffingAnimationState.isStarted()) {
+            float u = (t % 20) / 20f;
+            return 0.7f * Mth.sin(u * Mth.PI);
+        }
+        return 0;
     }
 
     /** Pushes the jar's size onto the pose, around the base underside (y = 24 px in jar model space). Pop it after. */

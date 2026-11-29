@@ -489,9 +489,13 @@ public final class Farming {
         return -1;
     }
 
-    /** A seed this job plants: an item that places a crop. */
+    /**
+     * A seed this job plants: an item that places a crop (a torchflower seed among them), or (0.8.1) a pitcher pod,
+     * whose crop is a double plant that starts as one block on farmland: vanilla's farmers plant both.
+     */
     static boolean seed(ItemStack s) {
-        return !s.isEmpty() && s.getItem() instanceof BlockItem bi && bi.getBlock() instanceof CropBlock;
+        return !s.isEmpty() && s.getItem() instanceof BlockItem bi
+                && (bi.getBlock() instanceof CropBlock || bi.getBlock() instanceof net.minecraft.world.level.block.PitcherCropBlock);
     }
 
     private static void plant(ServerLevel level, Mob mob, WorkerData d, Field f, float pace, AABB box) {

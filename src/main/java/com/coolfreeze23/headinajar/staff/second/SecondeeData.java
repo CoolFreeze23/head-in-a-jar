@@ -2,10 +2,13 @@ package com.coolfreeze23.headinajar.staff.second;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,7 +35,8 @@ public final class SecondeeData {
             Codec.INT.optionalFieldOf("glass_max", 10).forGetter(d -> d.glassMax),
             UUIDUtil.CODEC.optionalFieldOf("employer").forGetter(d -> Optional.ofNullable(d.employer)),
             CompoundTag.CODEC.optionalFieldOf("body_file").forGetter(d -> Optional.ofNullable(d.bodyFile)),
-            Codec.INT.optionalFieldOf("flags", 0).forGetter(d -> d.flags)
+            Codec.INT.optionalFieldOf("flags", 0).forGetter(d -> d.flags),
+            GlobalPos.CODEC.listOf().optionalFieldOf("explored", List.of()).forGetter(d -> d.explored)
     ).apply(i, SecondeeData::new));
 
     /** A collar is on the host's neck. */
@@ -53,6 +57,11 @@ public final class SecondeeData {
     public CompoundTag bodyFile;
     /** Small saved facts, one bit each. New bits go at the end. Reserved: brain 0-7, broth 8-11, package 12-15, look 16-19. */
     public int flags;
+    /**
+     * 0.8.1: where a seated sniffer head has had its body dig for a Survey card, newest first, kept as a sniffer keeps
+     * its own (the newest and the last 20 behind it): a pig body has no sniffer's memory of its own.
+     */
+    public final List<GlobalPos> explored = new ArrayList<>();
 
     // --- not saved ---------------------------------------------------------------------------------------------------
 
@@ -64,7 +73,7 @@ public final class SecondeeData {
     }
 
     private SecondeeData(boolean collar, ItemStack head, float teamSync, int teamSyncFor, int canister, int glass, int glassMax,
-                         Optional<UUID> employer, Optional<CompoundTag> bodyFile, int flags) {
+                         Optional<UUID> employer, Optional<CompoundTag> bodyFile, int flags, List<GlobalPos> explored) {
         this.collar = collar;
         this.head = head;
         this.teamSync = teamSync;
@@ -75,6 +84,7 @@ public final class SecondeeData {
         this.employer = employer.orElse(null);
         this.bodyFile = bodyFile.orElse(null);
         this.flags = flags;
+        this.explored.addAll(explored);
     }
 
     /** A head is seated on the collar. */
