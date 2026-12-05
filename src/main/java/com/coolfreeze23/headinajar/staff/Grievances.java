@@ -98,7 +98,9 @@ public final class Grievances {
             d.status = "staff.headinajar.status.grievance";
         }
         WorkerPaths.stop(mob);
-        Workforce.sayNow(mob, Component.translatable("staff.headinajar.say.grievance"));
+        // 0.8.3: a happy ghast's own line ("It is called a happy ghast. That is a job title, not a guarantee.")
+        Workforce.sayNow(mob, Component.translatable(com.coolfreeze23.headinajar.airship.Airship.isHappyGhast(mob)
+                ? "staff.headinajar.say.ghast_grievance" : "staff.headinajar.say.grievance"));
         WorkerLooks.changed(mob);
     }
 

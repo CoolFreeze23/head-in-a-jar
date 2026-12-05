@@ -644,9 +644,34 @@ public class MachineRenderers {
             return 64;
         }
 
-        /** The docked head, the real jar at 1:1 on the cushion, facing out. */
+        /**
+         * 0.8.3: the rehydration chart on the left arm shows one sheet: a tick a stage while a dried ghast is in therapy
+         * (and through the fling, until the blanket lands), the blank sheet otherwise.
+         */
+        @Override
+        protected void pose(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, Model<com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity> model, float partial) {
+            int sheet = c.drawTherapy() ? c.ghastStage() : chartAfterFling(c);
+            for (int n = 0; n <= 4; n++) {
+                GeoBone b = model.bone("chart_" + n);
+                if (b != null) b.setHidden(n != sheet);
+            }
+        }
+
+        /** The last stage's sheet stays up while the blanket is flung (the flump on tick 15 of the fling), then the blank. */
+        private static int chartAfterFling(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c) {
+            software.bernie.geckolib.animation.AnimationController<?> a = c.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get("dock");
+            if (a instanceof com.coolfreeze23.headinajar.machine.KitController<?> k && "fling".equals(k.clip())
+                    && MachineAnimations.now(c) - k.mark < 15) return 4;
+            return 0;
+        }
+
+        /** The docked head, the real jar at 1:1 on the cushion, facing out; or (0.8.3) the dried ghast in therapy. */
         @Override
         protected void contents(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+            if (c.drawTherapy() && c.getLevel() != null) {
+                driedGhast(c, pose, buffers, light, partial);
+                return;
+            }
             if (c.owner() == null || c.getLevel() == null) return;
             pose.pushPose();
             pose.translate(0, 6 / 16.0, -1 / 16.0);
@@ -660,6 +685,30 @@ public class MachineRenderers {
             MultiBufferSource ordered = type -> atlas.getBuffer(type == headLayer ? RenderType.entityCutoutNoCull(skin) : type);
             JarRenderer.draw(pose, ordered, light, OverlayTexture.NO_OVERLAY, skin, 0, 0, age, true,
                     !c.goggles().isEmpty(), c.compact() ? JarRenderer.COMPACT : JarRenderer.WIDE, c.upsideDown());
+            pose.popPose();
+        }
+
+        /** The dried ghast's place: its body's bottom front centre on the seat (art/machines/cradle/cradle_geo.py GHAST). */
+        private static final double GHAST_Y = 6, GHAST_FRONT_Z = -9;
+
+        /**
+         * 0.8.3, Stage by Stage: the dried ghast in therapy, tucked under the blanket, drawn as vanilla draws it: its own
+         * block model, by id ({@code minecraft:dried_ghast}, {@code hydration} = stage - 1, facing the chair's front), at
+         * 1:1. The four hydration models fill it out from the grimace to the smile; it floats 0-3 px off the seat by stage,
+         * eased over a second at each change, and at the last stage bobs half a pixel on a 2-second sine. Nothing is drawn
+         * when the supplier has no dried ghast (the key is never written then).
+         */
+        private static void driedGhast(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+            net.minecraft.world.level.block.state.BlockState state = com.coolfreeze23.headinajar.client.jars.DriedGhastLook.state(c.ghastStage());
+            if (state == null) return;
+            double now = c.getLevel().getGameTime() + partial;
+            double lift = c.lift(now);
+            if (c.ghastStage() == 4) lift += 0.5 * Math.sin(now * Math.PI * 2 / 40);
+            pose.pushPose();
+            // the block model spans the cell 0..16 with its face on north (-Z); its body is (3..13) in z
+            pose.translate(-0.5, (GHAST_Y + lift) / 16.0, (GHAST_FRONT_Z - 3) / 16.0);
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers, light, OverlayTexture.NO_OVERLAY,
+                    net.neoforged.neoforge.client.model.data.ModelData.EMPTY, RenderType.cutout());
             pose.popPose();
         }
 

@@ -1,0 +1,18 @@
+# The Warm Glass (0.8.3): the happy ghast's breath fogging its jar's front glass in front of its smile, drawn as one
+# decal quad at the jar's own texel (JarDecals); its opacity swells and fades on a 3 s breath in code (at most these).
+# A soft-edged patch, densest in the middle; no hard rim.
+texture: entity/jar_breath.png
+size: 8x6
+key:
+  ..  clear
+  f1  tint.5 @60
+  f2  tint.5 @110
+  f3  tint.5 @160
+  f4  tint.5 @195
+pixels:
+.. f1 f1 f2 f2 f1 f1 ..
+f1 f2 f3 f3 f3 f3 f2 f1
+f1 f3 f4 f4 f4 f4 f3 f1
+f1 f3 f4 f4 f4 f4 f3 f1
+f1 f2 f3 f3 f3 f3 f2 f1
+.. f1 f1 f2 f2 f1 f1 ..

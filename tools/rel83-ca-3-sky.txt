@@ -1,0 +1,283 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 3 (items 7, 10): Head in the Clouds by creative flight (real jump keys) with the link bar in view;
+# the Flight Deck (a Kite piloted down onto a hovering ghast and off again by the jump key); the Jar Barge (the boat led to
+# a ghast by real lead uses, the jar boards it by its Use, a snowball tempts the ghast up); the Executive's Entourage
+# (four ghasts led to it and tied by sneak-Use, the drive key's jingle filmed close with the ghasts held still, then the
+# walk down a road).
+# Setup (named): noon frozen, mobs off; ghasts summoned (NoAI to hold them for the leads and the close jingle film);
+# `separate quantum_goggles` (the Separation Chair's result with Quantum Goggles, so distance costs nothing and only the
+# cloud row moves the bar); a glass platform for the head; `mecha KITE` / `mecha EXECUTIVE ... hydraulic_legs` and
+# `mount` (the Gantry's and the seat's results); `jar`/`body` (the chair's result); the Bystander holding a snowball on a
+# pillar (it has no client to walk); the camera a spectator or the game's third person.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+# --- Head in the Clouds: the head left on a platform at y 140, the body flies up into the band ---
+fill -2 139 -2 2 139 2 minecraft:glass
+tp @s 0 140 0 0 0
+wait 40
+separate quantum_goggles
+wait 30
+inspect me
+look 0 -40
+hud on
+key jump
+wait 1
+key jump
+wait 5
+frames f_cloud_link 330
+wait 3
+key jump hold 160
+wait 20
+inspect me
+shot h_in_band
+wait 60
+inspect me
+key jump hold 30
+wait 40
+inspect me
+shot h_above_band
+key sneak hold 60
+wait 30
+inspect me
+shot h_back_in_band
+cmdout execute if entity @s[advancements={headinajar:head_in_the_clouds=true}]
+tp @s 0 140 1.5 180 30
+wait 20
+/headoffice restore Dev
+wait 30
+inspect me
+# --- the Flight Deck ---
+tp @s 0 -60 0 0 10
+wait 30
+summon minecraft:happy_ghast 0 -58 40 {NoAI:1b,PersistenceRequired:1b}
+jar
+wait 20
+mecha KITE 0 -49 40 -
+tp @s 0 -49 37 0 20
+mount
+wait 5
+view 2
+look 180 25
+hud off
+frames f_deck 260
+observe 120
+wait 110
+riding on_deck
+inspect near kite 6
+shot d_on_deck
+observe 80
+key jump down
+wait 60
+key jump up
+inspect near kite 12
+shot d_took_off
+wait 60
+hud on
+view 0
+sneak hold 10
+wait 20
+body
+wait 20
+# --- the Jar Barge ---
+tp @s 0 -60 20 0 10
+wait 20
+summon minecraft:happy_ghast 0 -57 28 {PersistenceRequired:1b,Rotation:[180f,0f],Tags:["BG"],NoAI:1b}
+summon minecraft:boat 0 -60 23 {Type:"oak",Rotation:[0f,0f]}
+wait 20
+item replace entity @s weapon.mainhand with minecraft:lead 2
+tp @s 2 -60 21 0 10
+lookat boat 0.3
+observe 20
+key use
+wait 20
+tp @s 1 -60 25 0 0
+lookat happy_ghast 2
+observe 20
+key use
+wait 20
+inspect near boat 6
+item replace entity @s weapon.mainhand with minecraft:air
+jar
+wait 30
+tp @s 2 -60 21 0 10
+wait 5
+lookat boat 0.3
+observe 30
+key use
+wait 30
+riding in_boat
+fill 0 -60 50 0 -40 50 minecraft:stone_bricks
+bystander spawn 0 -39 50 180
+bystander hold minecraft:snowball 1
+data merge entity @e[tag=BG,limit=1] {NoAI:0b}
+view 1
+look 0 -10
+hud off
+frames f_barge 400
+wait 100
+riding lifting
+inspect near boat 6
+wait 100
+riding lifted
+inspect near boat 6
+inspect near happy_ghast 30
+view 2
+look 0 -15
+wait 5
+shot b_lifted_front
+wait 200
+inspect near boat 6
+view 0
+hud on
+bystander remove
+wait 10
+tp @s 0 -60 15 0 10
+wait 20
+body
+wait 20
+# --- the Entourage: four ghasts led to the Executive one at a time, tied by sneak-Use ---
+kill @e[type=minecraft:happy_ghast]
+kill @e[type=minecraft:boat]
+kill @e[type=headinajar:kite]
+fill 28 -61 10 32 -61 -70 minecraft:dirt_path
+tp @s 30 -60 0 0 10
+wait 20
+mecha EXECUTIVE 30 -60 6 hydraulic_legs
+summon minecraft:happy_ghast 23 -57 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 28 -57 15 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 33 -57 15 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 38 -57 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+bystander spawn 36 -60 -14 160
+wait 25
+item replace entity @s weapon.mainhand with minecraft:lead 8
+tp @s 23 -60 8 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 27 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 28 -60 11 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 29 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 33 -60 11 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 31 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 38 -60 8 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 33 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+inspect near happy_ghast 20
+item replace entity @s weapon.mainhand with minecraft:air
+tp @s 30 -60 1 0 10
+jar
+wait 10
+mount
+wait 40
+riding pilot
+look 180 10
+# the jingle with the ghasts held still (NoAI), filmed close from the front at the ghasts' height
+watch 30 -52 -2 0 12
+wait 5
+hud off
+bystander mark
+frames f_jingle_still 80
+wait 8
+observe 60
+key drive
+wait 70
+observe 20
+bystander packets headinajar|sound
+# the shades from 30 blocks and from below, on two more jingles (the ghasts still held)
+watch 30 -54 -18 0 4
+wait 40
+observe 40
+key drive
+wait 14
+shot e_far30
+wait 30
+watch 31 -60.3 9 0 -75
+wait 10
+key drive
+wait 14
+shot e_below
+wait 30
+watch 30 -52 -2 0 12
+wait 5
+# then the walk: the ghasts' own AI back on, the Executive walks north down the road
+execute as @e[type=minecraft:happy_ghast,distance=..40] run data merge entity @s {NoAI:0b}
+watch follow 13 5 -7 62 18
+wait 5
+frames f_walk 330
+wait 5
+observe 20
+key forward down
+wait 100
+key forward up
+wait 15
+observe 50
+key drive
+wait 50
+observe 20
+key forward down
+wait 100
+key forward up
+wait 30
+inspect near happy_ghast 30
+cmdout execute if entity @s[advancements={headinajar:entourage=true}]
+
+watch off
+view 0
+hud on
+report done

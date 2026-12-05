@@ -1,0 +1,167 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 3: the Executive's Entourage (fl) with walking legs, the jingle's Executive Shades and the bob
+# in step (lk), walking down a road.
+# Real input: a lead put on each ghast by hand, each tied to the Executive by sneak-Use; the pilot's drive key (the
+# premium jingle) and forward held to walk.
+# Setup (named): noon frozen, mobs off; a dirt-path road; the Executive summoned fitted with Hydraulic Legs and a full
+# battery (mecha: what the Assembly Gantry delivers); the ghasts summoned held still (NoAI) for the leads, then woken
+# so they float after it; the head taken off into a jar and seated as the pilot (jar, mount); the camera by watch; the
+# Bystander as the second player.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+fill 28 -61 10 32 -61 -60 minecraft:dirt_path
+tp @s 30 -60 0 0 10
+wait 20
+mecha EXECUTIVE 30 -60 6 hydraulic_legs
+summon minecraft:happy_ghast 23 -57 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 28 -57 15 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 33 -57 15 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+summon minecraft:happy_ghast 38 -57 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+bystander spawn 36 -60 -14 160
+wait 25
+inspect near executive 10
+item replace entity @s weapon.mainhand with minecraft:lead 8
+# one ghast at a time: a lead on it, then sneak-Use the Executive to tie it there
+tp @s 23 -60 8 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 27 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 28 -60 11 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 29 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 33 -60 11 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 31 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 38 -60 8 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 33 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+inspect near happy_ghast 20
+# setup: the tied ghasts woken (their own AI back) so they float after the machine on their leads
+execute as @e[type=minecraft:happy_ghast,distance=..30] run data merge entity @s {NoAI:0b}
+# the pilot: the head off into a jar and seated (setup)
+item replace entity @s weapon.mainhand with minecraft:air
+tp @s 30 -60 1 0 10
+jar
+wait 10
+mount
+wait 40
+riding pilot
+look 180 10
+inspect near happy_ghast 24
+# --- the jingle standing (every frame): shades drop, all bob, lift off ---
+watch 30 -51 -9 0 22
+wait 5
+hud off
+bystander mark
+frames f_jingle 70
+wait 8
+observe 50
+key drive
+wait 15
+shot e_jingle_mid
+wait 50
+observe 20
+bystander packets headinajar|sound
+# --- walk down the road; stop; the jingle again; walk on (every frame, the camera riding along beside it) ---
+watch follow 13 5 -7 62 18
+wait 5
+frames f_walk 300
+wait 5
+observe 20
+key forward down
+wait 90
+key forward up
+wait 15
+observe 50
+key drive
+wait 50
+observe 20
+key forward down
+wait 120
+key forward up
+wait 20
+inspect near happy_ghast 30
+inspect near executive 30
+riding after_walk
+shot e_after_walk
+# from 30 blocks, by day and by night, with a jingle
+watch at 22 8 -22 45 14
+wait 5
+observe 50
+key drive
+wait 18
+shot e_far30_day
+wait 40
+time set 18000
+wait 30
+watch at 10 4 -10 45 16
+wait 3
+observe 50
+key drive
+wait 18
+shot e_night
+wait 40
+time set 6000
+wait 25
+watch off
+view 0
+hud on
+# did the four-ghast jingle earn the hidden Entourage? (reads, changes nothing)
+cmdout execute if entity @s[advancements={headinajar:entourage=true}]
+cmdout execute if entity @s[advancements={headinajar:boarded=true}]
+report done

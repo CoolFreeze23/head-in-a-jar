@@ -20,26 +20,76 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A wall notice. Use it to cycle through the company safety notices; each one reads out on the action bar. */
+/**
+ * A wall notice. Use it to cycle through the company safety notices; each one reads out on the action bar.
+ *
+ * <p>Notices 0..20 are this block's {@link #NOTICE} property, which is full. Widening it would move the block state
+ * ids of every block after it, so a newer game would draw the wrong blocks on an older server. From 0.8.3 the later
+ * notices are a second block, {@link SafetyPlacardAddendumBlock} ({@code safety_placard_addendum}), whose own property
+ * carries the notice's number itself (21 and on). Both blocks hang, drop and turn the same; a use on the last notice of
+ * one puts the next notice up, on whichever block holds it. Everything outside this class talks in notice numbers
+ * ({@link #notice}, {@link #withNotice}).
+ */
 public class SafetyPlacardBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     /**
-     * The notice shown. Widened once, in 0.6.2, to 0..20 so later notices need no new block states; a notice is in the
-     * cycle only once its release ships it ({@link #SHIPPED}).
+     * The notice shown. Widened once, in 0.6.2, to 0..20, and full from 0.7.2: it never changes again (0.8.3, the
+     * addendum block). A notice is in the cycle only once its release ships it ({@link #SHIPPED}).
      */
     public static final IntegerProperty NOTICE = IntegerProperty.create("notice", 0, 20);
     /** The notices the cycle steps through, in order: the twelve of 0.2.0, 12 of 0.6.3, 16 and 18 of 0.6.2, 13, 14, 19 and 20 of 0.7.0, 15 and 17 of 0.7.2. */
     public static final int[] SHIPPED = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+    /** 0.8.3, on the addendum: BRUSH, DO NOT BREAK; MIND THE TENTACLES; THE GHAST IS HAPPY. BE LIKE THE GHAST. */
+    public static final int[] ADDED = {21, 22, 23};
+    /** 0.8.3, on the addendum: the induction placard for new starters, in the cycle only while a new arrival is registered. */
+    public static final int[] INDUCTION = {24, 25, 26};
+    private static final int[] CYCLE = concat(SHIPPED, ADDED);
+    private static final int[] WITH_INDUCTION = concat(CYCLE, INDUCTION);
+
+    private static int[] concat(int[] a, int[] b) {
+        return java.util.stream.IntStream.concat(java.util.Arrays.stream(a), java.util.Arrays.stream(b)).toArray();
+    }
+
+    /** The cycle in use: the induction notices only while a new arrival (the supplier's creatures) is registered. */
+    public static int[] cycle() {
+        return com.coolfreeze23.headinajar.supplier.Supplier.delivered().isEmpty() ? CYCLE : WITH_INDUCTION;
+    }
 
     /** The notice after {@code now} in the cycle (a notice not in it, set by command, goes to the first). */
     public static int next(int now) {
-        for (int i = 0; i < SHIPPED.length; i++) if (SHIPPED[i] == now) return SHIPPED[(i + 1) % SHIPPED.length];
-        return SHIPPED[0];
+        int[] cycle = cycle();
+        for (int i = 0; i < cycle.length; i++) if (cycle[i] == now) return cycle[(i + 1) % cycle.length];
+        return cycle[0];
     }
+
+    /** The notice a placard state shows, on either block (-1: not a placard). */
+    public static int notice(BlockState state) {
+        if (state.getBlock() instanceof SafetyPlacardAddendumBlock) return state.getValue(SafetyPlacardAddendumBlock.NOTICE);
+        if (state.getBlock() instanceof SafetyPlacardBlock) return state.getValue(NOTICE);
+        return -1;
+    }
+
+    /** The placard state showing {@code notice}, facing as {@code state} does: this block up to 20, the addendum after. */
+    public static BlockState withNotice(BlockState state, int notice) {
+        Direction facing = state.hasProperty(FACING) ? state.getValue(FACING) : Direction.NORTH;
+        if (notice > NOTICE_MAX) {
+            return com.coolfreeze23.headinajar.registry.ModRegistry.SAFETY_PLACARD_ADDENDUM.get().defaultBlockState()
+                    .setValue(FACING, facing).setValue(SafetyPlacardAddendumBlock.NOTICE, notice);
+        }
+        return com.coolfreeze23.headinajar.registry.ModRegistry.SAFETY_PLACARD.get().defaultBlockState().setValue(FACING, facing).setValue(NOTICE, notice);
+    }
+
+    /** The last notice this block holds. */
+    public static final int NOTICE_MAX = 20;
 
     public SafetyPlacardBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(NOTICE, 0));
+        registerDefaultState(defaultNotice(stateDefinition.any().setValue(FACING, Direction.NORTH)));
+    }
+
+    /** This block's first notice on {@code state} (the addendum's is 21). */
+    protected BlockState defaultNotice(BlockState state) {
+        return state.setValue(NOTICE, 0);
     }
 
     @Override
@@ -82,9 +132,9 @@ public class SafetyPlacardBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        int next = next(state.getValue(NOTICE));
+        int next = next(notice(state));
         if (!level.isClientSide) {
-            level.setBlock(pos, state.setValue(NOTICE, next), 3);
+            level.setBlock(pos, withNotice(state, next), 3);
             player.displayClientMessage(Component.translatable("placard.headinajar." + next), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

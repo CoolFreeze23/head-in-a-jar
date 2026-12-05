@@ -74,6 +74,7 @@ ACCESS = {
     'drowned': (HUMANOID, 'DrownedModel'), 'enderman': (HUMANOID, 'EndermanModel'),
     'endermite': ('root', 'EndermiteModel'), 'evoker': ('root', 'IllagerModel'), 'fox': (QUAD, 'FoxModel'),
     'frog': ('root_child', 'FrogModel'), 'ghast': ('root', 'GhastModel'), 'glow_squid': ('root', 'SquidModel'),
+    'happy_ghast': ('root', 'HappyGhastModel'),
     'giant': (HUMANOID, 'GiantZombieModel'), 'goat': (QUAD, 'GoatModel'), 'hoglin': (QUAD, 'HoglinModel'),
     'horse': (('fields', {'head_parts': 'headParts', 'body': 'body'}), 'HorseModel'),
     'husk': (HUMANOID, 'ZombieModel'), 'illusioner': ('root', 'IllagerModel'),
@@ -433,6 +434,12 @@ def table():
                     hat=hat('bee', 'bone/body', (0, 15, -1), 'm'), crate=None)
     F['slime'] = dict(lanyard=lanyard('slime', 'cube', 'h', (0, 21, 0), (-4, 4, -4, 4), drop=0, badge='mini'),
                       hat=hat('slime', 'cube', None, 'm', at=(0, 16, 0)), crate=crate('slime', 'cube', (0, 16, 0), hat_lift=5))
+    # 0.8.3, the Lanyard, Ghast Size: the cord round the cube one texel under the smile (face rows 11.5-13.5 of 16), the
+    # card at the front centre. The renderer draws the model 4x, so these px are the ghast's own texels: the cord is a
+    # quarter block, the card 1.25 blocks, and no scale key is needed. No hat (a Hard Hat would sit in the saddle) and
+    # no crate (a hauling happy ghast slings its cargo net instead: GhastLooks draws it, and its Team Lead's tie).
+    F['happy_ghast'] = dict(lanyard=lanyard('happy_ghast', 'body', 'h', (0, 21, 0), (-8, 8, -8, 8), drop=1),
+                            hat=None, crate=None)
     F['magma_cube'] = dict(lanyard=lanyard('magma_cube', 'cube4', 'h', (0, 21, 0), (-4, 4, -4, 4), drop=0, badge='mini'),
                            hat=hat('magma_cube', 'cube4', None, 'm', at=(0, 16, 0)), crate=crate('magma_cube', 'cube4', (0, 16, 0), hat_lift=5))
     return F
@@ -591,9 +598,16 @@ def sign(species):
     return None
 
 
+# 0.8.3: species whose Team Lead's tie is a model of its own, not the lanyard's two quads: the happy ghast's card is
+# 5 x 5 ghast texels (1.25 blocks), and the 1 px blade with its 3 x 2 end, drawn that size, read as a hilt and a blade.
+# GhastLooks draws its tie (art/entity/ghast_looks/ghast_tie_geo.py) beside the card. No rosette: happy ghasts do not
+# strike, so they have no Union Rep.
+OWN_TIE = {'happy_ghast'}
+
+
 def moments(species, fit, out):
     """The 0.7.2 keys on a species file."""
-    if out.get('lanyard') is not None:
+    if out.get('lanyard') is not None and species not in OWN_TIE:
         tie, rosette = tie_and_rosette(fit['lanyard'])
         if tie is not None:
             out['lanyard']['hang']['tie'] = tie

@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:frequent_flyer",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "flight_deck"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:kite_frame"
+    },
+    "title": {
+      "translate": "advancements.headinajar.flight_deck.title",
+      "fallback": "Flight Deck"
+    },
+    "description": {
+      "translate": "advancements.headinajar.flight_deck.description",
+      "fallback": "Land a Kite on a happy ghast and take off from it again"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 20
+@clean
+# 0.8.3 client pass, run 5b (run 5 again: its camera showed the player and the HUD, and the joy was filmed during the
+# sprint; Easy so the zombie in the Hard Hat is not removed by Peaceful):
+# run 5 (items 4, 5, 8): Grief to Joy end to end by real input: a Grief Counsellor placed and fed by
+# hand cries at its dawns; its tears picked up and crafted into a dried ghast by clicks; a Life Support Cradle placed,
+# filled with saline by hand, the dried ghast admitted by its Use; Stage by Stage and the hatch filmed; the Counsellor
+# told at its dawn; the ghastling grown; the Counsellor's happy line at the next dawn with the grown ghast behind its jar.
+# Then a second ghastling between a zombie in a Hard Hat and a farmer villager, filmed from 20 blocks.
+# Setup (named): noon frozen, mobs off; the Counsellor's jar given (the saw's result); dawns by /time; the Cradle's power
+# (`data merge ... Energy`); the stages and the childhood by /tick sprint; the grown ghast held still (NoAI) and moved
+# behind the jar for the framing; the second scene's creatures summoned (the villager and zombie held still); the camera
+# a spectator (not followed: vanilla's sensor skips spectators).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+bystander spawn 24 -60 -20 0
+wait 10
+clear @s
+item replace entity @s hotbar.8 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{},Jar:"headinajar:executive_life_support_jar"}]
+item replace entity @s hotbar.0 with headinajar:nutrient_broth_bucket
+item replace entity @s hotbar.4 with headinajar:life_support_cradle
+item replace entity @s hotbar.5 with headinajar:saline_bottle 4
+give @s minecraft:soul_sand 1
+tp @s 12.5 -60 1.5 0 20
+wait 5
+lookpos 12.5 -60.0 4.5
+hotbar 9
+key use
+wait 20
+lookpos 12.5 -59.5 4.5
+hotbar 1
+key use
+wait 20
+headfile 12 -60 4
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+inspect near item 6
+headfile 12 -60 4
+gamemode spectator
+hud off
+tp @s 13.6 -60.2 3.4 25 55
+wait 10
+shot l_tears_ground
+gamemode survival
+hud on
+tp @s 12.5 -60 3.4 0 30
+wait 20
+inspect me
+# --- the dried ghast crafted by clicks ---
+setblock 4 -60 -6 minecraft:crafting_table
+tp @s 4.5 -60 -7.5 0 20
+wait 5
+lookpos 4.5 -59.5 -5.5
+key use
+wait 10
+craft ghast_tear,ghast_tear,ghast_tear/ghast_tear,soul_sand,ghast_tear/ghast_tear,ghast_tear,ghast_tear
+wait 10
+press escape
+wait 5
+inspect me
+press e
+wait 8
+slot item:minecraft:dried_ghast
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+hotbar 7
+tooltip on
+wait 5
+shot l_dried_tooltip
+tooltip off
+# --- the Cradle placed, powered (setup), filled by hand, the dried ghast admitted ---
+tp @s 0.5 -60 -2.5 0 20
+wait 5
+lookpos 0.5 -60.0 0.5
+hotbar 5
+key use
+wait 10
+data merge block 0 -60 0 {Energy:200000}
+lookpos 0.5 -59.6 0.5
+hotbar 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 10
+inspect block 0 -60 0
+tp @s -1.5 -60 -2.2 0 20
+wait 3
+hotbar 7
+lookpos 0.5 -59.6 0.5
+watch 2.4 -59.05 -3.0 30 8
+wait 5
+frames f_admit 70
+wait 8
+observe 40
+key use
+wait 60
+observe 20
+inspect block 0 -60 0
+hud off
+tp @s 8 -60 -12 0 0
+wait 5
+frames f_stage1 40
+wait 45
+cmdout tick sprint 1260
+wait 80
+frames f_stage2 40
+wait 45
+cmdout tick sprint 1260
+wait 80
+frames f_stage3 40
+wait 45
+cmdout tick sprint 1240
+wait 80
+frames f_stage4 60
+wait 65
+inspect block 0 -60 0
+bystander tp 0.5 -60 -12 180
+bystander mark
+cmdout tick sprint 780
+wait 60
+inspect block 0 -60 0
+frames f_hatch 200
+wait 205
+bystander packets headinajar|sound|actionbar|chat
+inspect near happy_ghast 20
+watch off
+view 0
+# --- the Counsellor told at its dawn; the ghastling grown; its next dawn filmed with the grown ghast behind its jar ---
+gamemode spectator
+hud on
+time set 215990
+wait 10
+gamerule doDaylightCycle true
+wait 40
+gamerule doDaylightCycle false
+headfile 12 -60 4
+stafffile happy_ghast
+cmdout tick sprint 24200
+wait 700
+inspect near happy_ghast 40
+stafffile happy_ghast
+data merge entity @e[type=minecraft:happy_ghast,limit=1] {NoAI:1b,NoGravity:1b}
+tp @e[type=minecraft:happy_ghast,limit=1] 12.5 -58 9 180 0
+wait 20
+inspect near happy_ghast 40
+hud off
+tp @s 12.5 -60.4 0.5 0 -8
+lookpos 12.5 -57.5 7
+time set 239930
+wait 25
+gamerule doDaylightCycle true
+bystander mark
+frames f_joy 140
+wait 145
+gamerule doDaylightCycle false
+shot j_after
+headfile 12 -60 4
+memos
+bystander packets headinajar|sound|actionbar|chat
+cmdout execute if entity @s[advancements={headinajar:turning_that_frown=true}]
+# --- the ghastling ignoring the zombie in a Hard Hat and following the villager, from 20 blocks, no player within 16 ---
+kill @e[type=minecraft:happy_ghast]
+bystander remove
+summon minecraft:villager 36 -60 14 {NoAI:1b,PersistenceRequired:1b,VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+summon minecraft:zombie 36 -60 8 {NoAI:1b,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"headinajar:hard_hat",count:1}]}
+summon minecraft:happy_ghast 36 -58 0 {Age:-24000,PersistenceRequired:1b,Tags:["F"]}
+gamemode spectator
+tp @s 8.5 -57 7.0 -90 6
+hud off
+wait 5
+frames f_follow 380
+wait 130
+inspect near happy_ghast 40
+wait 130
+inspect near happy_ghast 40
+wait 125
+inspect near happy_ghast 40
+shot f_after
+inspect near villager 40
+inspect near zombie 40
+hud on
+report done

@@ -1,0 +1,216 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 2: the Rideshare by real input (items 1, 10, 12): the harness by hand, the jar's Use, the booster
+# strap, flying, sneaking off; the refusals; the jar on a cloud (flown up through the layer from below); the Courier
+# booked by typing the command in chat aboard; a second jar refused.
+# Setup (named): noon frozen, mobs off; ghasts summoned held still (NoAI) so the aim stays true; NoGravity on the one
+# below the cloud layer until the jar boards (a ghast would sink); the head off into a jar (`jar`, the chair's result);
+# the Bystander as the friend in front (it boards by its own Use) and its trust (`/headoffice trust add`, run as it);
+# the camera the game's own third person (`watch` does nothing aboard a happy ghast).
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+tp @s 0 -60 0 0 10
+wait 30
+summon minecraft:happy_ghast 0 -58 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["R"]}
+summon minecraft:happy_ghast -12 -58 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["N"]}
+summon minecraft:happy_ghast 12 -59 7 {NoAI:1b,Age:-24000,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["K"]}
+bystander spawn 9 -60 1 45
+wait 25
+# --- the harness by hand, as a body ---
+item replace entity @s weapon.mainhand with minecraft:white_harness
+tp @s 0 -60 3 0 0
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+inspect near happy_ghast 12
+item replace entity @s weapon.mainhand with minecraft:air
+jar
+wait 30
+# --- refusals first: no harness (N), a ghastling (K) ---
+tp @s -12 -60 4 0 0
+wait 5
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+shot r_no_harness
+tp @s 12 -60 3 0 0
+wait 5
+lookat happy_ghast 0.4
+observe 30
+key use
+wait 30
+shot r_ghastling
+# --- boarding R: every frame from the front (the strap), then from behind as it flies ---
+tp @s 0 -60 4 0 0
+wait 5
+lookat happy_ghast 2
+bystander mark
+view 2
+wait 5
+hud off
+frames f_board 80
+wait 8
+observe 40
+key use
+wait 70
+observe 20
+riding after_board
+bystander packets headinajar|sound
+shot k_front
+view 1
+look 0 15
+wait 5
+frames f_fly 110
+wait 5
+observe 20
+key forward hold 90
+wait 15
+riding after_fly
+inspect me
+shot k_after_fly
+view 2
+look 0 -20
+wait 5
+shot k_after_fly_front
+time set 18000
+wait 30
+shot k_night_front
+time set 6000
+wait 30
+view 0
+hud on
+observe 30
+sneak
+wait 30
+riding after_sneak
+view 2
+wait 5
+hud off
+shot k_on_roof
+view 0
+hud on
+# --- a stranger in front: the Bystander (a body) boards R first by its own Use; then it trusts the jar ---
+tp @s 0 -60 -10 0 10
+wait 10
+body
+wait 20
+tp @e[tag=R] 0 -58 9 0 0
+wait 10
+bystander tp 0 -60 4 0 0
+bystander useentity nearest happy_ghast
+wait 20
+bystander state
+jar
+wait 30
+tp @s 2 -60 4 0 0
+wait 5
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+execute as Bystander run headoffice trust add Dev
+wait 10
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+riding after_trusted
+bystander tp 9 -60 1 45
+wait 10
+# --- the jar on a cloud: a harnessed ghast under the cloud layer, the jar boards from a glass block and flies up through it ---
+body
+wait 20
+fill 38 182 33 42 182 36 minecraft:glass
+summon minecraft:happy_ghast 40 182 41 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["S"]}
+tp @s 40 183 35 0 0
+wait 40
+item replace entity @s weapon.mainhand with minecraft:white_harness
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+item replace entity @s weapon.mainhand with minecraft:air
+jar
+wait 30
+tp @s 40.5 183 37.5 0 0
+wait 10
+lookat happy_ghast 2
+observe 40
+key use
+wait 50
+observe 20
+riding cloud_board
+data merge entity @e[tag=S,limit=1] {NoGravity:0b}
+hud off
+view 1
+look 0 25
+wait 10
+shot c_start_behind
+frames f_cloud_climb 420
+wait 5
+key jump down
+key forward down
+wait 200
+key forward up
+wait 100
+key jump up
+wait 110
+inspect me
+shot c_after_climb
+look 90 30
+wait 10
+shot c_after_side
+view 2
+look 0 -30
+wait 10
+shot c_after_front
+frames f_cloud_above 200
+wait 5
+key forward hold 150
+wait 50
+inspect me
+view 1
+look 0 35
+wait 10
+shot c_above_behind
+# --- In-Flight Delivery: the Courier booked by typing the command in chat, aboard ---
+view 0
+hud on
+observe 40
+key chat
+wait 5
+type /headoffice courier
+press enter
+wait 40
+observe 20
+view 1
+look 0 25
+hud off
+wait 520
+frames f_courier 220
+wait 225
+view 0
+hud on
+riding courier_seated
+inspect near headless_body 10
+view 1
+look 0 25
+wait 10
+hud off
+shot d_body_seat_two
+view 2
+look 0 -20
+wait 10
+shot d_body_seat_two_front
+view 0
+hud on
+report done

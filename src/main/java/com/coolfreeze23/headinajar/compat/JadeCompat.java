@@ -53,6 +53,8 @@ public class JadeCompat implements IWailaPlugin {
         registration.registerEntityComponent(new OwnHead(), com.coolfreeze23.headinajar.entity.HeadJarEntity.class);
         registration.registerEntityComponent(new Genes(), LivingEntity.class);
         registration.registerBlockComponent(new Heads(), Block.class);
+        // 0.8.3: a dried ghast is an applicant; a Cradle in Rehydration Therapy says its stage
+        registration.registerBlockComponent(new Applicants(), Block.class);
         // where Jade's box is drawn, so the link bar at the top centre can stand under it
         registration.addAfterRenderCallback((box, rect, graphics, accessor) -> com.coolfreeze23.headinajar.client.OverlayRoom.seen(
                 rect.rect.getX(), rect.rect.getY(), rect.rect.getWidth(), rect.rect.getHeight()));
@@ -180,6 +182,30 @@ public class JadeCompat implements IWailaPlugin {
         @Override
         public ResourceLocation getUid() {
             return JadeStaffData.STAFF;
+        }
+    }
+
+    /** 0.8.3: "Applicant. Add water." on any dried ghast; a Cradle in Rehydration Therapy, its stage (or that it is dry). */
+    static class Applicants implements IBlockComponentProvider {
+        static final ResourceLocation UID = HeadInAJar.id("applicants");
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            if (com.coolfreeze23.headinajar.airship.Airship.DRIED_GHAST.equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(accessor.getBlock()))) {
+                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.applicant").withStyle(ChatFormatting.GRAY));
+            } else if (accessor.getBlockEntity() instanceof com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity cradle && cradle.inTherapy()) {
+                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.therapy", cradle.ghastStage(),
+                        com.coolfreeze23.headinajar.airship.Therapy.STAGES).withStyle(ChatFormatting.GRAY));
+                var state = accessor.getBlockState();
+                if (state.hasProperty(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) && state.getValue(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) == 0) {
+                    tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.dry").withStyle(ChatFormatting.GRAY));
+                }
+            }
+        }
+
+        @Override
+        public ResourceLocation getUid() {
+            return UID;
         }
     }
 

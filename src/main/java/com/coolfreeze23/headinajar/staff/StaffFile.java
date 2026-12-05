@@ -99,6 +99,8 @@ public final class StaffFile {
         public long hatched = -1;
         /** 0.8.2: the game time a creature hatched on site grew up (-1 not yet, or not known). */
         public long grown = -1;
+        /** 0.8.3: the job a graduate learned shadowing a worker through its childhood ("" none), and that worker's name (a component's JSON). */
+        public String shadowed = "", mentor = "";
 
         public static final Codec<Career> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("grade", 0).forGetter(c -> c.grade),
@@ -112,8 +114,10 @@ public final class StaffFile {
                 Codec.BOOL.optionalFieldOf("grievance", false).forGetter(c -> c.grievance),
                 Codec.LONG.optionalFieldOf("cakeDay", -1L).forGetter(c -> c.cakeDay),
                 Codec.LONG.optionalFieldOf("hatched", -1L).forGetter(c -> c.hatched),
-                Codec.LONG.optionalFieldOf("grown", -1L).forGetter(c -> c.grown)
-        ).apply(i, (grade, tasksAtReview, reviewedDay, grievances, unpaid, unpaidRun, promotedDay, link, grievance, cakeDay, hatched, grown) -> {
+                Codec.LONG.optionalFieldOf("grown", -1L).forGetter(c -> c.grown),
+                Codec.STRING.optionalFieldOf("shadowed", "").forGetter(c -> c.shadowed),
+                Codec.STRING.optionalFieldOf("mentor", "").forGetter(c -> c.mentor)
+        ).apply(i, (grade, tasksAtReview, reviewedDay, grievances, unpaid, unpaidRun, promotedDay, link, grievance, cakeDay, hatched, grown, shadowed, mentor) -> {
             Career c = new Career();
             c.grade = Math.max(0, Math.min(3, grade));
             c.tasksAtReview = tasksAtReview;
@@ -127,13 +131,16 @@ public final class StaffFile {
             c.cakeDay = cakeDay;
             c.hatched = hatched;
             c.grown = grown;
+            c.shadowed = shadowed;
+            c.mentor = mentor;
             return c;
         }));
 
         /** Whether every value is its default (then nothing is saved: an old file stays byte for byte as it was). */
         public boolean blank() {
             return grade == 0 && tasksAtReview == 0 && reviewedDay == -1 && grievancesSinceReview == 0 && unpaidSinceReview == 0
-                    && unpaidRun == 0 && promotedDay == -1 && link == 0 && !grievance && cakeDay == -1 && hatched == -1 && grown == -1;
+                    && unpaidRun == 0 && promotedDay == -1 && link == 0 && !grievance && cakeDay == -1 && hatched == -1 && grown == -1
+                    && shadowed.isEmpty() && mentor.isEmpty();
         }
     }
 

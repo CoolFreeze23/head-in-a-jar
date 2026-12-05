@@ -1,0 +1,227 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 5: the Chief Happiness Officer's cure by a real snowball ring (af) drawn as the snowball to the
+# other jar's glass and the splat (jc); the Warm Glass (jc); Cloud Nine's steam on a mecha in the rain (gs); the placard
+# wall with the three new notices by day and night (pl).
+# Real input: the happy ghast sawn into an Executive jar, the jars placed and fed, the ring with a snowball, the jar
+# boarding the Hopper, a placard used to turn it onto the first new notice.
+# Setup (named): noon frozen, mobs off; items given; the ghast summoned held still and worn down (the saw's rule); the cow
+# head by jarhead and its gloom by grievanceforcheck (a grievance takes two dawns under 15); the Hopper summoned (mecha),
+# the head off into a jar (jar), the gene by genes mecha (the Gene Port's result), the hull worn by /damage so the gene
+# has something to heal; the rain by /weather; the wall and the other notices by setblock; cameras by watch and as a
+# spectator; the Bystander as the second player.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.4 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with minecraft:snowball 8
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.0 with headinajar:nutrient_broth_bucket
+# --- the Chief Happiness Officer: a happy ghast sawn into an Executive jar (real use), placed, fed ---
+summon minecraft:happy_ghast 22 -60 -2 {NoAI:1b,Health:2f,Rotation:[0f,0f]}
+bystander spawn 24 -60 11 160
+wait 10
+item replace entity @s weapon.offhand with headinajar:executive_life_support_jar
+tp @s 22.5 -60 2.0 180 0
+lookat happy_ghast 2
+hotbar 5
+observe 40
+key use
+wait 40
+observe 20
+item replace entity @s weapon.offhand with air
+press e
+wait 8
+slot item:headinajar:jarred_head@happy_ghast
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s 20.5 -60 7.5 180 40
+hotbar 8
+lookpos 20.5 -60.05 5.5
+key use
+wait 10
+inspect blocks jarred_head 15 -61 0 30 -58 10
+hotbar 7
+lookpos 20.5 -59.5 5.5
+key use
+wait 10
+# a cow head beside it (setup), fed by Use, made gloomy (setup)
+jarhead minecraft:cow 23 -60 5
+wait 10
+press e
+wait 8
+slot inv:9
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+tp @s 23.5 -60 7.5 180 40
+wait 5
+hotbar 7
+lookpos 23.5 -59.5 5.5
+key use
+wait 10
+grievanceforcheck head
+wait 30
+headfile 23 -60 5
+headfile 20 -60 5
+# --- the Warm Glass: the officer's jar from a block and a half, by day (every frame, 3.5 s) ---
+gamemode spectator
+hud off
+tp @s 20.5 -60.6 6.9 180 0
+wait 25
+shot w_day
+frames f_warm 72
+wait 76
+gamemode survival
+# --- the ring: a snowball used on the officer (real use); the snowball to the cow jar's glass, the splat (every frame) ---
+tp @s 19.3 -60 7.8 180 30
+wait 10
+hotbar 6
+lookpos 20.5 -59.5 5.5
+watch 22.4 -58.9 8.3 190 2
+wait 5
+bystander mark
+frames f_cure 120
+wait 8
+observe 60
+key use
+wait 60
+observe 20
+shot u_after
+bystander packets headinajar|sound|actionbar
+headfile 23 -60 5
+watch 22.2 -59.0 6.9 220 5
+wait 5
+shot u_splat_close
+watch off
+view 0
+# by night: the Warm Glass and a second ring the next day is a wage (not filmed)
+time set 18000
+wait 30
+gamemode spectator
+tp @s 20.5 -60.6 6.9 180 0
+wait 10
+shot w_night
+time set 6000
+wait 30
+gamemode survival
+# --- Cloud Nine: a pilot's Hopper in the rain, steaming ---
+mecha hopper 36 -60 3
+wait 20
+jar
+charge 100000
+tp @s 36.5 -60 -1.5 0 0
+wait 10
+aimat headinajar:hopper
+wait 3
+gamemode creative @s
+key use
+wait 75
+gamemode survival @s
+riding a
+genes mecha CLOUD_NINE
+damage @e[type=headinajar:hopper,limit=1,sort=nearest] 10
+weather rain
+wait 60
+inspect near hopper 6
+watch 42 -57 -4 45 12
+wait 5
+frames f_steam 80
+wait 85
+shot m_rain_day
+watch 50 -54 -10 50 8
+wait 5
+shot m_rain_far
+time set 18000
+wait 30
+watch 42 -57 -4 45 12
+wait 5
+shot m_rain_night
+time set 6000
+weather clear
+wait 30
+watch off
+view 0
+# (as run, the player is still the Hopper's pilot from here on: the camera of the next two parts is the pilot's, and
+# the placard's Use below does nothing; both are re-shot in rel83-bd-7-visit-placard.txt)
+# --- Visitor Hours with a real ghastling (its own AI): a row of jarred heads (setup), the ghastling summoned behind it,
+# the Bystander in front as the nearest player it drifts toward; every frame from in front of the row ---
+gamemode spectator
+hud off
+setblock 40 -60 20 headinajar:jarred_head[facing=north]
+data merge block 40 -60 20 {Type:"minecraft:villager",Entity:{}}
+setblock 42 -60 20 headinajar:jarred_head[facing=north]
+data merge block 42 -60 20 {Type:"minecraft:cow",Entity:{}}
+setblock 44 -60 20 headinajar:jarred_head[facing=north]
+data merge block 44 -60 20 {Type:"minecraft:zombie",Entity:{}}
+setblock 46 -60 20 headinajar:jarred_head[facing=north]
+data merge block 46 -60 20 {Type:"minecraft:pig",Entity:{}}
+bystander tp 43 -60 12 0
+tp @s 46.5 -60.0 14.5 0 0
+lookpos 43 -59.3 21
+wait 30
+shot v_before
+summon minecraft:happy_ghast 43 -58.5 28 {Age:-24000,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["V"]}
+wait 2
+frames f_visit 320
+wait 100
+inspect near happy_ghast 20
+wait 110
+inspect near happy_ghast 20
+wait 115
+inspect near happy_ghast 20
+shot v_after
+time set 18000
+wait 30
+shot v_night
+time set 6000
+wait 30
+# --- the placard wall: notices 20-23 by command, the first new one also by Use ---
+fill 54 -60 26 66 -55 26 minecraft:stone_bricks
+setblock 57 -57 25 headinajar:safety_placard[facing=north,notice=2]
+setblock 58 -57 25 headinajar:safety_placard_addendum[facing=north,notice=21]
+setblock 59 -57 25 headinajar:safety_placard_addendum[facing=north,notice=22]
+setblock 60 -57 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+setblock 61 -57 25 headinajar:safety_placard[facing=north,notice=14]
+setblock 59 -59 25 headinajar:safety_placard[facing=north,notice=20]
+tp @s 59.5 -60 23.5 0 0
+wait 20
+lookpos 59.5 -58.5 25.9
+wait 3
+observe 30
+key use
+wait 30
+observe 20
+inspect block 59 -59 25
+gamemode spectator
+hud off
+tp @s 59.5 -59 21.5 0 -12
+wait 20
+shot p_wall_day
+tp @s 59.5 -58.4 23.9 0 -20
+wait 20
+shot p_close_day
+time set 18000
+wait 30
+tp @s 59.5 -59 21.5 0 -12
+wait 20
+shot p_wall_night
+setblock 59 -60 24 minecraft:torch
+wait 20
+shot p_wall_torch
+hud on
+report done

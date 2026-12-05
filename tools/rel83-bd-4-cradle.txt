@@ -1,0 +1,267 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 4: Labelled Tears on a real Grief Counsellor's tears (gs + jc); Rehydration Therapy in the Life
+# Support Cradle drawn Stage by Stage (gs + jc): admit, the four stages, the hatch with the blanket fling and the
+# ghastling floating out; Visitor Hours with that real ghastling over a row of jarred heads.
+# Real input: the Counsellor's head placed and fed; the tears picked up, held, put in item frames; the dried ghast
+# crafted by clicks; the Cradle placed, its saline poured, the dried ghast admitted, all by Use.
+# Setup (named): noon frozen, mobs off; items given; the ghast's head given in its Executive jar (a live ghast in a flat
+# world shoots); nine dawns and the therapy's minutes passed by /time and /tick sprint; the Cradle's power buffer
+# filled (data merge); a stone-brick wall for the frames; the row of visitor heads set by command; the camera a
+# spectator between real uses; the Bystander as the second player and the ghastling's nearest player.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+bystander spawn 24 -60 -20 0
+wait 10
+# --- the Grief Counsellor: placed and fed by Use; eight dawns ---
+item replace entity @s hotbar.8 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{},Jar:"headinajar:executive_life_support_jar"}]
+item replace entity @s hotbar.0 with headinajar:nutrient_broth_bucket
+item replace entity @s hotbar.4 with headinajar:life_support_cradle
+item replace entity @s hotbar.5 with headinajar:saline_bottle 4
+item replace entity @s inventory.0 with minecraft:item_frame 2
+item replace entity @s inventory.1 with minecraft:ghast_tear 1
+give @s minecraft:soul_sand 1
+tp @s 12.5 -60 1.5 0 20
+wait 5
+lookpos 12.5 -60.0 4.5
+hotbar 9
+key use
+wait 20
+lookpos 12.5 -59.5 4.5
+hotbar 1
+key use
+wait 20
+inspect block 12 -60 4
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+inspect near item 6
+inspect block 12 -60 4
+gamemode spectator
+hud off
+tp @s 12.5 -59.3 2.0 0 30
+wait 10
+shot l_counsellor_tears
+tp @s 13.6 -60.2 3.4 25 55
+wait 10
+shot l_tears_ground_close
+gamemode survival
+hud on
+# pick the tears up (walk over them), hold one
+tp @s 12.5 -60 3.4 0 30
+wait 20
+inspect me
+press e
+wait 8
+slot item:minecraft:ghast_tear@Counsellor
+wait 2
+slot inv:2
+wait 2
+press escape
+wait 3
+hotbar 3
+wait 10
+shot l_tear_held
+tooltip on
+wait 5
+shot l_tear_tooltip
+tooltip off
+# two item frames on a wall: the Counsellor's tear and a plain tear side by side (by Use)
+fill 15 -60 8 18 -58 8 minecraft:stone_bricks
+press e
+wait 8
+slot inv:9
+wait 2
+slot inv:3
+wait 2
+slot inv:10
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+inspect me
+tp @s 16.5 -60 5.5 0 0
+wait 5
+hotbar 4
+lookpos 16.5 -59.5 8.0
+key use
+wait 10
+lookpos 17.5 -59.5 8.0
+key use
+wait 10
+hotbar 3
+lookpos 16.5 -59.5 7.95
+key use
+wait 10
+hotbar 8
+lookpos 17.5 -59.5 7.95
+key use
+wait 10
+inspect near item_frame 6
+gamemode spectator
+hud off
+tp @s 17.0 -60.3 6.1 0 5
+lookpos 17.0 -59.5 8
+wait 10
+shot l_frames_day
+# --- the dried ghast: the rest of the tears round soul sand, crafted by clicks ---
+gamemode survival
+hud on
+setblock 4 -60 -6 minecraft:crafting_table
+tp @s 4.5 -60 -7.5 0 20
+wait 5
+lookpos 4.5 -59.5 -5.5
+key use
+wait 10
+craft ghast_tear,ghast_tear,ghast_tear/ghast_tear,soul_sand,ghast_tear/ghast_tear,ghast_tear,ghast_tear
+wait 10
+press escape
+wait 5
+inspect me
+# (if fewer than eight tears are left, the craft says so; the next lines report what is held)
+press e
+wait 8
+slot item:minecraft:dried_ghast
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+# --- the Cradle by Use, power (setup), saline by Use ---
+tp @s 0.5 -60 -2.5 0 20
+wait 5
+lookpos 0.5 -60.0 0.5
+hotbar 5
+key use
+wait 10
+inspect blocks life_support_cradle -3 -62 -3 3 -58 3
+data merge block 0 -60 0 {Energy:50000}
+lookpos 0.5 -59.6 0.5
+hotbar 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 10
+inspect block 0 -60 0
+# --- the visitors' row (setup), and the Bystander moved to be the ghastling's nearest player later ---
+setblock -3 -60 -5 headinajar:jarred_head[facing=north]
+data merge block -3 -60 -5 {Type:"minecraft:villager",Entity:{}}
+setblock -1 -60 -5 headinajar:jarred_head[facing=north]
+data merge block -1 -60 -5 {Type:"minecraft:cow",Entity:{}}
+setblock 1 -60 -5 headinajar:jarred_head[facing=north]
+data merge block 1 -60 -5 {Type:"minecraft:zombie",Entity:{}}
+setblock 3 -60 -5 headinajar:jarred_head[facing=north]
+data merge block 3 -60 -5 {Type:"minecraft:pig",Entity:{}}
+# --- the admit by Use, filmed from a fixed camera (watch) ---
+tp @s -1.5 -60 -2.2 0 20
+wait 3
+hotbar 7
+lookpos 0.5 -59.6 0.5
+watch 3 -58.7 -2.8 38 10
+wait 5
+frames f_admit 70
+wait 8
+observe 40
+key use
+wait 60
+observe 20
+inspect block 0 -60 0
+watch off
+view 0
+gamemode spectator
+tp @s 2.6 -60.32 -2.4 0 0
+lookpos 0.5 -59.4 0.4
+wait 10
+shot s_stage1
+tp @s 0.5 -59.9 -3.6 0 18
+wait 10
+shot s_stage1_front
+lookpos 0.5 -59.5 0.5
+hud on
+wait 10
+shot s_stage1_jade
+hud off
+cmdout tick sprint 1260
+wait 60
+inspect block 0 -60 0
+tp @s 2.6 -60.32 -2.4 0 0
+lookpos 0.5 -59.4 0.4
+wait 10
+shot s_stage2
+cmdout tick sprint 1260
+wait 60
+inspect block 0 -60 0
+shot s_stage3
+cmdout tick sprint 1240
+wait 60
+inspect block 0 -60 0
+shot s_stage4
+frames f_breath4 70
+wait 75
+tp @s 6.5 -58.4 -6 35 10
+lookpos 0.5 -59.5 0.5
+wait 10
+shot s_stage4_room
+# --- the hatch: on to the last seconds, then every frame ---
+bystander tp 0.5 -60 -12 180
+bystander mark
+cmdout tick sprint 780
+wait 30
+inspect block 0 -60 0
+tp @s 3.4 -60.0 -3.6 0 0
+lookpos 0.5 -58.6 0.4
+wait 3
+frames f_hatch 220
+wait 225
+shot s_hatched
+bystander packets headinajar|sound|actionbar|chat
+inspect near happy_ghast 20
+# --- Visitor Hours: the ghastling drifts toward the Bystander over the row (every frame) ---
+tp @s 6.0 -59.6 -10.5 60 5
+lookpos 0 -59.2 -4
+wait 3
+frames f_visit 220
+wait 100
+inspect near happy_ghast 20
+wait 125
+inspect near happy_ghast 20
+shot v_after
+# --- by night: the tears in their frames, the Cradle ---
+time add 12000
+wait 30
+tp @s 17.0 -60.3 6.1 0 5
+lookpos 17.0 -59.5 8
+wait 10
+shot l_frames_night
+tp @s 12.5 -59.3 2.0 0 30
+wait 10
+shot l_counsellor_night
+report done

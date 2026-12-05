@@ -432,13 +432,29 @@ public final class Shifts {
             dx = c.facing().getStepX();
             dz = c.facing().getStepZ();
         }
+        boolean flier = Movers.wideFlier(mob);
         for (int step = 0; step <= 3; step++) {
             BlockPos p = spot.offset(dx * step, 0, dz * step);
             BlockPos s = step == 0 ? p : standable(c.getLevel(), p);
             if (s == null || !Workforce.inBox(clock, s)) continue;
-            if (!covers(mob, s, clock)) return s;
+            if (!covers(mob, s, clock) && (!flier || roomFor(mob, c, s))) return s;
+        }
+        // 0.8.3: a 4 x 4 x 4 flier with no room on that side (the clock against a wall) tries the clock's other sides
+        if (flier) {
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                for (int out = 1; out <= 4; out++) {
+                    BlockPos s = standable(c.getLevel(), clock.relative(dir, out));
+                    if (s == null || !Workforce.inBox(clock, s) || covers(mob, s, clock)) continue;
+                    if (roomFor(mob, c, s)) return s;
+                }
+            }
         }
         return spot;
+    }
+
+    /** Whether a flier's box fits standing on {@code s} (inside the site, touching no block). */
+    private static boolean roomFor(Mob mob, TimeClockBlockEntity c, BlockPos s) {
+        return Movers.fits(mob, Vec3.atBottomCenterOf(s), c.box());
     }
 
     /** Whether this mob, standing centred on {@code at}, would overlap the clock's block or the block above it. */
@@ -600,6 +616,8 @@ public final class Shifts {
             f.paidThrough = Math.max(f.paidThrough, day);
             StaffBlocks.adjust(f, StaffBlocks.PAID);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
+            // 0.8.3: a happy ghast's snowball is thrown to it (Payday)
+            com.coolfreeze23.headinajar.airship.AirFreight.paid(c, mob, level);
         } else {
             StaffBlocks.adjust(f, StaffBlocks.UNPAID);
             level.sendParticles(ParticleTypes.SMOKE, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 6, 0.2, 0.1, 0.2, 0.01);
@@ -608,6 +626,8 @@ public final class Shifts {
         }
         WorkTable.Spec spec = WorkTable.of(mob);
         if (spec != null && (spec.quirk("pleasant") || spec.quirk("nitwit"))) StaffBlocks.adjust(f, PLEASANT);
+        // 0.8.3: a fed Chief Happiness Officer within 8
+        com.coolfreeze23.headinajar.airship.ChiefHappiness.dawn(level, mob.position(), null, f);
         // 0.8.2: Desk Dressing round its clock (plants, the buttonhole, and by id fireflies, eyeblossoms, cinnabar, sulfur)
         com.coolfreeze23.headinajar.staff.DeskDressing.dawn(c, mob, f);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
@@ -631,6 +651,7 @@ public final class Shifts {
         f.paidThrough = Staff.day(level);
         mob.setData(ModRegistry.STAFF, f);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
+        com.coolfreeze23.headinajar.airship.AirFreight.paid(c, mob, level);
         return true;
     }
 

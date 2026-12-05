@@ -1,0 +1,360 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 3e (item 10, the Jar Barge, in the order a player meets it): the jar boards an oak boat by its
+# own Use; a friend (the Bystander, by its own Use with a lead) ties the boat to a happy ghast; the ghast rises and the
+# boat goes up under it on four ropes, the jar in it.
+# Setup (named): noon frozen; the ghast summoned and held still (NoAI); `jar`; the Bystander spawned with a lead; the
+# ghast's climb by small teleports, a stand-in for its own driver (the Bystander has no client to fly it); the camera
+# `watch follow` beside the boat.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+tp @s 0 -60 20 0 10
+wait 20
+summon minecraft:happy_ghast 0 -57 30 {PersistenceRequired:1b,Rotation:[180f,0f],Tags:["BG"],NoAI:1b}
+summon minecraft:boat 3 -60 26 {Type:"oak",Rotation:[0f,0f]}
+wait 20
+tp @s 6 -60 24 0 10
+wait 5
+jar
+wait 30
+tp @s 5.5 -60 24.5 0 10
+wait 5
+lookat boat 0.3
+observe 30
+key use
+wait 30
+riding in_boat
+bystander spawn 1.5 -60 27 0
+bystander hold minecraft:lead 1
+wait 10
+bystander useentity nearest boat
+wait 20
+bystander useentity nearest happy_ghast
+wait 20
+inspect near boat 8
+inspect near happy_ghast 8
+bystander remove
+wait 10
+hud off
+view 1
+watch follow 11 1.5 -3 75 -18
+wait 20
+shot b_before
+frames f_barge2 330
+wait 20
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+execute as @e[tag=BG,limit=1] at @s run tp @s ~ ~0.08 ~0.02
+wait 1
+wait 40
+riding lifted
+inspect near boat 8
+inspect near happy_ghast 30
+shot b_lifted
+watch off
+view 0
+hud on
+report done

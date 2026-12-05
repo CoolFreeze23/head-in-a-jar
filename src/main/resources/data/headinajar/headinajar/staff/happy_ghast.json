@@ -16,7 +16,13 @@
     "hands": false,
     "walk": 1.0,
     "move": "fly_free",
-    "attack": "none"
+    "attack": "none",
+    "quirks": [
+      "stood_on",
+      "rain_break",
+      "never_strikes",
+      "slow_whistle"
+    ]
   },
   "array": 20,
   "turret": "lookout",
@@ -27,5 +33,7 @@
       "registry": "entity_type",
       "id": "minecraft:happy_ghast"
     }
-  ]
+  ],
+  "bells": 4,
+  "desk": "happy_ghast"
 }

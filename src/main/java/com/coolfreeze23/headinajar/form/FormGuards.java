@@ -58,7 +58,9 @@ public final class FormGuards {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void inWall(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof Player player && player.hasData(ModRegistry.JAR_STATE) && event.getSource().is(DamageTypes.IN_WALL)
-                && (state(player).form() == Form.HOSTED || state(player).form() == Form.PILOT) && player.getVehicle() != null) {
+                && ((state(player).form() == Form.HOSTED || state(player).form() == Form.PILOT) && player.getVehicle() != null
+                || state(player).form() == Form.JAR && com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player) != null)) {
+            // 0.8.3: so is a jar in a happy ghast's front seat, on its top edge, when the ghast flies into a ceiling
             event.setCanceled(true);
         }
     }

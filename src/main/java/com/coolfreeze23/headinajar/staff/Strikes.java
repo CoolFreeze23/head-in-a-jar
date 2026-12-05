@@ -226,7 +226,8 @@ public final class Strikes {
     /** Whether it stands in a ring: anyone but an Intern or a wolf (a Nitwit joins it). */
     public static boolean walksOut(Mob mob) {
         StaffFile f = Staff.of(mob);
-        return f != null && Grades.of(f) > Grades.INTERN && !wolf(mob);
+        // 0.8.3: a happy ghast never strikes (it still files Form 66-G)
+        return f != null && Grades.of(f) > Grades.INTERN && !wolf(mob) && !com.coolfreeze23.headinajar.airship.AirFreight.neverStrikes(mob);
     }
 
     /** Whether it counts for the test, is owed back pay and may be the Rep: it walks out and is not a Nitwit. */
@@ -347,6 +348,8 @@ public final class Strikes {
             Picket.walkOut(mob, Workforce.data(mob), c);
         }
         for (Mob mob : ring) WorkerLooks.changed(mob);
+        // 0.8.3: "Happy ghasts do not strike. HR is studying this."
+        for (Mob mob : members(c)) if (com.coolfreeze23.headinajar.airship.AirFreight.neverStrikes(mob)) Workforce.say(mob, "no_strike");
         c.setChanged();
         synced(c, level);
         note(c, "start " + why + " " + ring.size());

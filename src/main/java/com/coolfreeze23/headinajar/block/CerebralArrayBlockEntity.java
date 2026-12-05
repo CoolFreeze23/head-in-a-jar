@@ -48,9 +48,12 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     /** The last vote's line key, for tests (server). */
     private String lastVote;
     public static final int HEAD_SLOTS = 9, SLOT_CORE = 9, TANK = 8000, MEETING = 5, VOTE_TICKS = 6000;
-    private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic", "heritage", "gardens"};
-    /** The motions any board may table; the last two (0.8.1) only while a sniffer sits on it. */
+    private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic", "heritage", "gardens",
+            "airship", "window_seat"};
+    /** The motions any board may table; the next two (0.8.1) only while a sniffer sits on it. */
     public static final int OPEN_MOTIONS = 8;
+    /** 0.8.3: the two motions any board may table while the company has happy ghasts to acquire (the supplier's). */
+    public static final int GHAST_MOTIONS = 10;
     private final FluidTank broth = new FluidTank(TANK, f -> f.getFluid().isSame(ModFluids.BROTH.source.get())) {
         @Override
         protected void onContentsChanged() {
@@ -124,7 +127,8 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
                 sum += boardRoom ? HeadJobs.DRAGON_HEAD : 0;
             } else {
                 HeadInfo info = headInfo(i);
-                int rate = HeadJobs.arrayOutput(info.type());
+                // 0.8.3: the Chief Happiness Officer thinks twice as hard in the rain
+                int rate = com.coolfreeze23.headinajar.airship.ChiefHappiness.arrayRate(info.type(), HeadJobs.arrayOutput(info.type()), wet());
                 if (info.promoted() && promotedLeft > 0) {
                     promotedLeft--;
                     rate = promotedRate(rate, bonus);
@@ -144,12 +148,21 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     /** Broth owed to the next draw (a fraction of a mB, from a cow head's saving; not saved). */
     private float brothCarry;
 
+    /** 0.8.3: rain or snow falls on the Array (looked at once a second; not saved). Tests may set {@link #wetOverride}. */
+    private boolean wet;
+    public Boolean wetOverride;
+
+    public boolean wet() {
+        return wetOverride != null ? wetOverride : wet;
+    }
+
     public int output() {
         return output;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CerebralArrayBlockEntity a) {
         int heads = a.heads();
+        if (heads > 0 && Math.floorMod(level.getGameTime() + pos.asLong(), 20L) == 0) a.wet = com.coolfreeze23.headinajar.airship.Airship.weatherAt(level, pos.above());
         // broth: 1 mB per head per second (a paid Farmer halves it)
         if (heads > 0 && level.getGameTime() % 20 == 0) {
             float farmer = HeadJobs.staff(level, pos, "farmer");
@@ -199,7 +212,31 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     /** The motion and its count, decided as the gavel lifts; the cards show them as it falls. Its mover votes aye. */
     private void callVote(Level level) {
-        callVote(level, 1 + level.random.nextInt(heads()), level.random.nextInt(oldest() >= 0 ? MOTIONS.length : OPEN_MOTIONS));
+        callVote(level, 1 + level.random.nextInt(heads()), tabled(level.random.nextInt(motions(oldest() >= 0, ghastsOnFile()))));
+    }
+
+    /**
+     * How many motions a board may table: the open ones, the sniffer's two while one sits, and (0.8.3) "a company airship"
+     * and "a window seat for every jar" while the happy ghast exists. A draw below that count is {@link #tabled}'s.
+     */
+    public static int motions(boolean sniffer, boolean ghasts) {
+        return OPEN_MOTIONS + (sniffer ? 2 : 0) + (ghasts ? 2 : 0);
+    }
+
+    /** The motion a draw of {@link #motions} stands for: past the open ones, the sniffer's first if one sits, then the ghasts'. */
+    private int tabled(int draw) {
+        return tabled(draw, oldest() >= 0);
+    }
+
+    /** The same, for a board with or without a sniffer seated (tests). */
+    public static int tabled(int draw, boolean sniffer) {
+        if (draw < OPEN_MOTIONS) return draw;
+        return sniffer ? draw : draw + 2;
+    }
+
+    /** 0.8.3: whether the happy ghast is in the game (the supplier's), so the Board may table the airship motions. */
+    public static boolean ghastsOnFile() {
+        return com.coolfreeze23.headinajar.airship.Airship.happyGhastType().isPresent();
     }
 
     /** Lifts the gavel on motion {@code motion} with {@code ayes} for it and the other heads against; taken ten ticks on. */
@@ -209,7 +246,7 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     /**
      * The same, with the oldest member's casting vote on a tie given ({@code cast}: true aye, false nay; null: it makes up
-     * its own mind, always aye on the two motions it tables). The cards are told the counts with the casting vote added
+     * its own mind, always aye on the two motions it tables, a coin on the rest). The cards are told the counts with the casting vote added
      * (one more than the seats, which no vote without it can be), so every game shows the motion going the right way.
      */
     public void callVote(Level level, int ayes, int motion, Boolean cast) {
@@ -219,7 +256,7 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         int nays = heads() - voteAyes;
         voteCasting = 0;
         if (ayes == nays && oldest() >= 0) {
-            boolean aye = cast != null ? cast : motion >= OPEN_MOTIONS || level.random.nextBoolean();
+            boolean aye = cast != null ? cast : motion >= OPEN_MOTIONS && motion < GHAST_MOTIONS || level.random.nextBoolean();
             voteCasting = aye ? 1 : -1;
         }
         int shownAyes = voteAyes + (voteCasting > 0 ? 1 : 0), shownNays = nays + (voteCasting < 0 ? 1 : 0);

@@ -25,6 +25,7 @@
     "headinajar:cerebral_array",
     "headinajar:neural_socket",
     "headinajar:treadmill",
-    "headinajar:time_clock"
+    "headinajar:time_clock",
+    "headinajar:safety_placard_addendum"
   ]
 }

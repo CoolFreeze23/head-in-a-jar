@@ -180,6 +180,11 @@ public final class DeskJobs {
         SAID.add(head.getBlockPos().toShortString() + "|" + key);
     }
 
+    /** A desk line ({@code desk.headinajar.<key>}) over the head and to {@code to}, kept for tests (0.8.3's desk jobs). */
+    public static void deskLine(JarredHeadBlockEntity head, ServerPlayer to, String key, Object... args) {
+        line(head, to, key, args);
+    }
+
     /** A desk moment said in the head's own voice: {@code desk.headinajar.<key>.noise} and {@code .hr}. */
     private static void voice(JarredHeadBlockEntity head, ServerPlayer to, String key) {
         HeadSpeak.say(head, to, Component.translatable("desk.headinajar." + key + ".noise"), Component.translatable("desk.headinajar." + key + ".hr"));
@@ -393,6 +398,8 @@ public final class DeskJobs {
             case "squid" -> stack.is(Items.GLASS_BOTTLE);
             // an allay takes anything but its own wage (that pays it)
             case "allay" -> !StaffTable.wage(head.entityType()).matches(stack);
+            // 0.8.3: a snowball for the Chief Happiness Officer's cheer, when it has someone to cheer today (else it pays)
+            case com.coolfreeze23.headinajar.airship.ChiefHappiness.DESK -> com.coolfreeze23.headinajar.airship.ChiefHappiness.wantsSnowball(head, stack);
             default -> false;
         };
     }
@@ -510,6 +517,7 @@ public final class DeskJobs {
                 if (held.isEmpty()) line(head, player, "allay.took", one.getHoverName());
                 else line(head, player, "allay.swapped", one.getHoverName(), held.getHoverName());
             }
+            case com.coolfreeze23.headinajar.airship.ChiefHappiness.DESK -> com.coolfreeze23.headinajar.airship.ChiefHappiness.cheer(level, head, player, stack);
             default -> {
             }
         }
@@ -629,6 +637,8 @@ public final class DeskJobs {
             }
         }
         neighbours(level, pos, head, f, type);
+        // 0.8.3: a fed Chief Happiness Officer within 8
+        com.coolfreeze23.headinajar.airship.ChiefHappiness.dawn(level, pos.getCenter(), pos, f);
         int seen = head.disliked | dislikedNow(level, pos, type);
         head.disliked = 0;
         for (String d : DISLIKES) {
@@ -647,23 +657,34 @@ public final class DeskJobs {
             head.recordChanged();
         }
         if (head.shrieked && f.morale > Band.CONTENT_AT) head.shrieked = false;
+        // 0.8.3: a ghastling visiting; a Grief Counsellor's ghastling born or grown up (Grief to Joy)
+        com.coolfreeze23.headinajar.airship.Graduates.visitors(level, pos, head, f);
+        boolean joyful = com.coolfreeze23.headinajar.airship.Tears.dawn(level, head, f);
         head.setChanged();
         if (!head.fed() || !on()) return;
         String job = StaffTable.desk(type);
         if (job == null) return;
         switch (job) {
             case "ghast" -> {
-                boolean two = Band.of(f).low();
-                weep(level, head, new ItemStack(Items.GHAST_TEAR, two ? 2 : 1));
+                // 0.8.3: beside a Chief Happiness Officer the Grief Counsellor never cries its second tear
+                boolean spared = Band.of(f).low() && com.coolfreeze23.headinajar.airship.ChiefHappiness.spares(level, pos);
+                boolean two = Band.of(f).low() && !spared;
+                // 0.8.3: each tear carries its donor (Grief to Joy)
+                weep(level, head, com.coolfreeze23.headinajar.airship.Tears.counsellor(head, f, two ? 2 : 1));
                 level.playSound(null, pos, HeadSounds.GHAST_WEEP.get(), SoundSource.BLOCKS, 1, 1);
                 level.sendParticles(ParticleTypes.FALLING_WATER, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.25, 0.2, 0.25, 0);
-                if (!head.firstTear) {
+                // 0.8.3: the morning it hears its ghastling has grown up, its happy line is the one over the jar
+                if (joyful) {
+                    head.firstTear = true;
+                } else if (!head.firstTear) {
                     head.firstTear = true;
                     line(head, null, "ghast.first_tear");
                 } else {
-                    line(head, null, two ? "ghast.two_tears" : "ghast.tear");
+                    line(head, null, spared ? "ghast.spared" : two ? "ghast.two_tears" : "ghast.tear");
                 }
             }
+            // 0.8.3: the Cold Room puts the day's snowball away
+            case "snow_golem" -> com.coolfreeze23.headinajar.airship.ColdRoom.dawn(level, pos, head);
             // 0.8.1: the Head Gardener puts its find away (a touching container, farmland, the bowl) and the Talent Scout
             // files its shortlist
             case "sniffer" -> com.coolfreeze23.headinajar.sniffer.HeadGardener.dawn(level, pos, head, f);

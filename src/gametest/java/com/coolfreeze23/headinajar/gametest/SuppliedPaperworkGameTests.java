@@ -1,0 +1,126 @@
+package com.coolfreeze23.headinajar.gametest;
+
+import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.airship.Airship;
+import com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity;
+import com.coolfreeze23.headinajar.block.SafetyPlacardBlock;
+import com.coolfreeze23.headinajar.block.TreadmillBlock;
+import com.coolfreeze23.headinajar.block.TreadmillBlockEntity;
+import com.coolfreeze23.headinajar.block.TreadmillRate;
+import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.host.HostData;
+import com.coolfreeze23.headinajar.host.Hosts;
+import com.coolfreeze23.headinajar.item.JarredHeadItem;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.supplier.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * 0.8.3's paperwork and placards with the supplier's creatures: the induction notices in the cycle, the Board's airship
+ * motions on the floor, the Treadmill's line for a happy ghast. Registered only when every new arrival is (as
+ * {@link SuppliedMachineGameTests} is). {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ */
+@EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@PrefixGameTestTemplate(false)
+public class SuppliedPaperworkGameTests {
+    private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
+
+    @SubscribeEvent
+    static void register(RegisterGameTestsEvent event) {
+        if (Supplier.delivered().size() == Supplier.NEW_ARRIVALS.size()) event.register(SuppliedPaperworkGameTests.class);
+    }
+
+    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
+        return SawTableGameTests.player(h, at);
+    }
+
+    private static void done(GameTestHelper h, ServerPlayer... players) {
+        SawTableGameTests.done(h, players);
+    }
+
+    private static EntityType<?> happyGhast() {
+        return Airship.happyGhastType().orElseThrow(() -> new GameTestAssertException("no happy ghast"));
+    }
+
+    /** With new arrivals on file, the induction notices 24 to 26 follow 23; real uses walk them and back to 0. */
+    @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
+    public static void theInductionNoticesFollowTheGhastOnes(GameTestHelper h) {
+        h.assertValueEqual(java.util.Arrays.toString(SafetyPlacardBlock.cycle()),
+                "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]", "the cycle");
+        BlockPos at = FLOOR;
+        h.setBlock(at.north(), Blocks.STONE);
+        h.setBlock(at, SafetyPlacardBlock.withNotice(ModRegistry.SAFETY_PLACARD.get().defaultBlockState().setValue(SafetyPlacardBlock.FACING, Direction.SOUTH), 23));
+        ServerPlayer p = player(h, FLOOR.south(2));
+        BlockPos abs = h.absolutePos(at);
+        StringBuilder seen = new StringBuilder();
+        for (int i = 0; i < 4; i++) {
+            h.getLevel().getBlockState(abs).useWithoutItem(h.getLevel(), p, new BlockHitResult(Vec3.atCenterOf(abs), Direction.SOUTH, abs, false));
+            BlockState now = h.getBlockState(at);
+            seen.append(SafetyPlacardBlock.notice(now)).append(now.is(ModRegistry.SAFETY_PLACARD.get()) ? "p " : "a ");
+        }
+        h.assertValueEqual(seen.toString(), "24a 25a 26a 0p ", "the notices after 23 (a: the addendum, p: the placard)");
+        done(h, p);
+    }
+
+    /** A Board votes on "a company airship" and carries it, with its line. */
+    @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 60)
+    public static void theBoardVotesOnACompanyAirship(GameTestHelper h) {
+        h.assertTrue(CerebralArrayBlockEntity.ghastsOnFile(), "the happy ghast is not on file");
+        h.setBlock(FLOOR, ModRegistry.CEREBRAL_ARRAY.get());
+        CerebralArrayBlockEntity a = (CerebralArrayBlockEntity) h.getBlockEntity(FLOOR);
+        for (int i = 0; i < 5; i++) a.items().setStackInSlot(i, JarredHeadItem.of(EntityType.COW.create(h.getLevel())));
+        a.callVote(h.getLevel(), 3, 10);
+        h.assertValueEqual(a.kit().eventParam(CerebralArrayBlockEntity.EV_VOTE) >> 8, 10, "the motion the cards were told");
+        h.assertValueEqual(Language.getInstance().getOrDefault("array.headinajar.motion.airship"), "a company airship", "the motion's line");
+        h.runAfterDelay(15, () -> {
+            h.assertValueEqual(a.lastVote(), "array.headinajar.vote", "the vote's line");
+            h.succeed();
+        });
+    }
+
+    /** The Treadmill answers a happy ghast's body with its own line, not the ghast's. */
+    @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
+    public static void aHappyGhastDoesNotDoCardio(GameTestHelper h) {
+        TreadmillRate row = TreadmillRate.of(happyGhast());
+        h.assertTrue(row != null && row.refuse().orElse("").equals("happy_ghast"), "the happy ghast's belt row: " + row);
+        h.assertValueEqual(Language.getInstance().getOrDefault("refusal.headinajar.treadmill.happy_ghast"),
+                "Happy ghasts do not do cardio either. They are already happy.", "the line");
+        BlockState state = ModRegistry.TREADMILL.get().defaultBlockState().setValue(TreadmillBlock.FACING, Direction.NORTH);
+        BlockPos foot = new BlockPos(7, 2, 9);
+        h.setBlock(foot, state);
+        h.setBlock(foot.north(), state.setValue(TreadmillBlock.PART, TreadmillBlock.Part.HEAD));
+        TreadmillBlockEntity belt = (TreadmillBlockEntity) h.getBlockEntity(foot);
+        ServerPlayer p = player(h, new BlockPos(7, 2, 13));
+        Vec3 seam = belt.seam();
+        Entity e = happyGhast().create(h.getLevel());
+        if (!(e instanceof Mob mob)) throw new GameTestAssertException("a happy ghast is not a mob");
+        mob.moveTo(seam.x, seam.y, seam.z, 0, 0);
+        mob.setPersistenceRequired();
+        h.getLevel().addFreshEntity(mob);
+        HostData data = Hosts.data(mob);
+        data.host = true;
+        data.freshness = 100;
+        belt.report(p);
+        h.assertTrue(belt.walker() == null, "the belt clocked in a happy ghast");
+        h.assertValueEqual(Refusals.lastDelivered(p), "treadmill.happy_ghast", "the line for a happy ghast");
+        mob.discard();
+        done(h, p);
+    }
+}

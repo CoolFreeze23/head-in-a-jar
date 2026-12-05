@@ -40,10 +40,14 @@ public final class FxManager {
             // 0.7.2: the Promotion's confetti
             case Fx.CONFETTI -> com.coolfreeze23.headinajar.client.staff.CeremonyClient.confetti(fx);
             case Fx.CHANT -> com.coolfreeze23.headinajar.client.StrikeClient.chant(fx);
+            // 0.8.3: the company ghast's looks (the entourage's shades, a wage caught)
+            case Fx.JINGLE, Fx.WAGE_THROW -> com.coolfreeze23.headinajar.client.airship.GhastLooks.fx(fx);
             case Fx.TURRET_SHOT -> {
                 FxParticle r = FxParticle.make(FxParticle.Look.RING, fx.a(), Vec3.ZERO);
                 if (r != null) r.color(FxColors.WARN).size(0.45f).grow(2f).life(7).add();
             }
+            // 0.8.3: the jars and the Cradle (the Cure's snowball, the ghastling leaving the chair)
+            case Fx.CHO_CHEER, Fx.GHAST_HATCH -> com.coolfreeze23.headinajar.client.jars.JarsClient.handle(fx);
             default -> com.coolfreeze23.headinajar.client.body.BodyFx.handle(fx);
         }
     }

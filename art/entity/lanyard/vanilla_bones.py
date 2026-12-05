@@ -25,6 +25,9 @@ BONES = {
     'fox': {'head': [[-1.0, 16.5, -3.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 16.0, -6.0, 90.0, 0.0, 0.0]]},
     'frog': {'root/body': [[0.0, 24.0, 0.0, 0.0, 0.0, 0.0], [0.0, -2.0, 4.0, 0.0, 0.0, 0.0]], 'root/body/head': [[0.0, 24.0, 0.0, 0.0, 0.0, 0.0], [0.0, -2.0, 4.0, 0.0, 0.0, 0.0], [0.0, -2.0, -1.0, 0.0, 0.0, 0.0]]},
     'ghast': {'body': [[0.0, 17.6, 0.0, 0.0, 0.0, 0.0]]},
+    # 0.8.3: the happy ghast exists only with the supplier; its layer definition (the supplier's, and vanilla 26.2's, which
+    # match): body at (0, 16, 0), the whole model drawn 4x by the renderer (so one px here is one ghast texel)
+    'happy_ghast': {'body': [[0.0, 16.0, 0.0, 0.0, 0.0, 0.0]]},
     'giant': {'head': [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]},
     'glow_squid': {'body': [[0.0, 8.0, 0.0, 0.0, 0.0, 0.0]]},
     'goat': {'head': [[1.0, 14.0, 0.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 24.0, 0.0, 0.0, 0.0, 0.0]]},

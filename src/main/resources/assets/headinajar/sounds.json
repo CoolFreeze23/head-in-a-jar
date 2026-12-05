@@ -8539,5 +8539,18 @@
       }
     ],
     "subtitle": "subtitles.headinajar.staff.grievance"
+  },
+  "gene.quirk.hum": {
+    "sounds": [
+      {
+        "name": "headinajar:gene/hum_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:gene/hum_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.headinajar.gene.quirk.hum"
   }
 }

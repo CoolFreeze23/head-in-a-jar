@@ -109,6 +109,8 @@ public final class WorkerNet {
             if (ctx.player() instanceof ServerPlayer player) Detail.point(player, msg.entity());
         });
         ClockNet.register(registrar);
+        // 0.8.3: what a hauling happy ghast's cargo net shows (the company ghast's looks)
+        com.coolfreeze23.headinajar.airship.CargoNet.register(registrar);
     }
 
     /** Whether this player's game hears the workforce's lines. */

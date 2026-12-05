@@ -1,0 +1,221 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 gs board: Grief to Joy (a Grief Counsellor cries a tear that names it; eight donor tears crafted into a dried
+# ghast that remembers), the Graduate Scheme (the dried ghast in a Life Support Cradle, stage by stage, the ghastling
+# out of the seat on Work Experience; a ghastling ignoring a zombie in a Hard Hat and following a villager, seen from
+# 20 blocks), Cloud Nine (a body and a mecha steaming and humming in the rain), each seen by the Bystander too.
+# Setup (named): noon frozen, mobs off, items given by command, blocks set, time skipped with /tick sprint; every
+# press of a player's is real input.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+bystander spawn 6 -60 -6 0
+wait 10
+# --- 1. the Grief Counsellor's tear names it ---------------------------------------------------------------------
+kill @e[type=minecraft:slime]
+# setup: a ghast's head in its Executive jar, given by command (a live ghast in a flat world shoots); placed and given
+# its lunch by real use
+item replace entity @s hotbar.8 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{},Jar:"headinajar:executive_life_support_jar"}]
+item replace entity @s hotbar.0 with headinajar:nutrient_broth_bucket
+tp @s 0.5 -60 1.5 0 20
+wait 5
+lookpos 0.5 -60.0 4.5
+hotbar 9
+key use
+wait 20
+lookpos 0.5 -59.5 4.5
+hotbar 1
+key use
+wait 20
+inspect block 0 -60 4
+# setup: eight dawns (the day turned over with /time add, noon kept), one tear a dawn at the plinth's foot
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+time add 24000
+wait 40
+inspect near item 6
+inspect block 0 -60 4
+hud off
+tp @s 0.5 -59.2 2.4 0 25
+wait 10
+shot a_counsellor_tears
+hud on
+# pick the tears up (walk over them) and hold them with their name
+tp @s 0.5 -60 3.4 0 30
+wait 20
+inspect me
+press e
+wait 8
+slot item:minecraft:ghast_tear
+wait 2
+slot inv:2
+wait 2
+press escape
+wait 3
+hotbar 3
+wait 10
+tooltip on
+shot a_tear_name
+tooltip off
+# --- 2. eight donor tears crafted round soul sand into a dried ghast that remembers -----------------------------
+setblock 4 -60 0 minecraft:crafting_table
+give @s minecraft:soul_sand 1
+tp @s 4.5 -60 -1.5 0 20
+wait 5
+lookpos 4.5 -59.5 0.5
+key use
+wait 10
+craft ghast_tear,ghast_tear,ghast_tear/ghast_tear,soul_sand,ghast_tear/ghast_tear,ghast_tear,ghast_tear
+wait 10
+press escape
+wait 5
+inspect me
+press e
+wait 8
+slot item:minecraft:dried_ghast
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+hotbar 7
+wait 10
+tooltip on
+shot b_dried_ghast_lore
+tooltip off
+# --- 3. Rehydration Therapy in the Life Support Cradle -------------------------------------------------------------
+item replace entity @s hotbar.4 with headinajar:life_support_cradle
+item replace entity @s hotbar.5 with headinajar:saline_bottle 4
+tp @s -4.5 -60 -0.5 0 20
+wait 5
+lookpos -4.5 -60.0 1.5
+hotbar 5
+key use
+wait 10
+inspect blocks life_support_cradle -8 -62 -3 0 -58 4
+# setup: power the Cradle (a full buffer), then saline by real use (four bottles, 1,000 mB)
+data merge block -5 -60 1 {Energy:50000}
+lookpos -4.5 -59.6 1.5
+hotbar 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 10
+# the dried ghast, by real use
+hotbar 7
+observe 40
+key use
+observe 20
+wait 25
+inspect block -5 -60 1
+hud off
+tp @s -4.5 -59.4 -1.2 0 25
+wait 10
+shot c_stage1
+hud on
+lookpos -4.5 -59.6 1.5
+wait 5
+shot c_stage1_jade
+bystander mark
+cmdout tick sprint 1260
+wait 80
+shot c_stage2_jade
+cmdout tick sprint 1260
+wait 80
+shot c_stage3_jade
+cmdout tick sprint 1240
+wait 80
+shot c_stage4_jade
+inspect block -5 -60 1
+# setup: on to the last seconds of stage 4 (5,000 ticks in all), then every frame of the hatch at the real rate
+cmdout tick sprint 780
+wait 40
+inspect block -5 -60 1
+hud off
+tp @s -6.8 -59.0 -1.0 -35 15
+wait 5
+frames hatch 170
+wait 175
+shot c_hatched
+hud on
+bystander packets sound|particle|payload|actionbar
+inspect near happy_ghast 6
+lookat happy_ghast 0.4
+wait 10
+shot c_ghastling_jade
+# (the ghastling following the villager past the zombie is in rel83-gs-2.txt)
+kill @e[type=minecraft:slime]
+# setup: no natural regeneration, so any health back is the gene
+gamerule naturalRegeneration false
+difficulty easy
+genes me CLOUD_NINE
+effect clear @s minecraft:resistance
+damage @s 8 minecraft:generic
+effect give @s minecraft:resistance infinite 4 true
+tp @s 20.5 -60 0.5 0 0
+weather rain
+wait 30
+inspect me
+observe 420
+view 1
+key jump
+observe 20
+wait 400
+inspect me
+hud off
+shot e_body_rain_back
+view 0
+hud on
+bystander tp 20 -60 6 180 0
+wait 5
+bystander mark
+wait 410
+bystander packets sound|particle
+# a mecha in the rain, steaming: the player as a jar (setup) boards it by real use
+mecha hopper 26 -60 3
+wait 20
+jar
+charge 100000
+tp @s 26.5 -60 -1.5 0 0
+wait 10
+aimat headinajar:hopper
+wait 3
+gamemode creative @s
+key use
+wait 75
+gamemode survival @s
+riding a
+genes mecha CLOUD_NINE
+damage @e[type=headinajar:hopper,limit=1,sort=nearest] 10
+inspect near hopper 6
+wait 120
+view 1
+hud off
+frames steam 60
+wait 70
+shot e_mecha_rain
+hud on
+view 0
+weather clear

@@ -99,9 +99,16 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
             pitch -= 4;
             bob = 1.4f;
         } else if (band.low()) {
-            pitch += 12;
-            yaw += away(head, yaw, partialTick);
+            // 0.8.3, Visitor Hours: a low head lifts its chin for a ghastling (the only thing that does it without cake)
+            float visit = 1 - Mth.lerp(partialTick, head.visitPrev, head.visit);
+            pitch += 12 * visit;
+            yaw += away(head, yaw, partialTick) * visit;
         }
+        // 0.8.3, the Cure: a cured head keeps its slump until the snowball lands, then snaps up
+        pitch += com.coolfreeze23.headinajar.client.jars.JarsClient.curePitch(head, now, band.low() || band == Band.GRIEVANCE);
+        // ... and one that faced the wall keeps facing it until then, and comes round as it snaps up
+        float wall = com.coolfreeze23.headinajar.client.jars.JarsClient.cureWall(head, now);
+        if (wall > 0 && band != Band.GRIEVANCE) yaw = Mth.lerp(wall, yaw, GRIEVANCE_YAW);
         if (nod >= 0 && nod < 10) pitch += (float) (20 * Math.sin(Math.PI * nod / 10));
         if (no >= 0 && no < 12) yaw += (float) (25 * Math.sin(2 * Math.PI * no / 6) * (1 - no / 12));
         // the desk's moments (curves M1-M5 in HeadMoments), on top of the turn and the nod
@@ -119,6 +126,9 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         Extra extra = m.roll() == 0 && m.forward() == 0 && m.rise() == 0 ? Extra.of(dress(head)) : new Extra(m.roll(), m.forward(), m.rise(), 0, dress(head));
         draw(type, record.contains("VillagerData") ? record.getCompound("VillagerData") : null, size(record), head.jar(),
                 pose, buffers, light, age, yaw, pitch, bob, true, extra);
+        // 0.8.3: the marks on the glass (the Cure's splat, the happy ghast's breath)
+        com.coolfreeze23.headinajar.client.jars.JarDecals.draw(head.getBlockPos(), head.getBlockState().getValue(JarredHeadBlock.FACING), type,
+                HeadInfo.COMPACT.equals(head.jar()), pose, buffers, light, now);
         pose.popPose();
     }
 

@@ -265,6 +265,42 @@ public class StaffMoverGameTests {
         travel(h, box(h, CLOCK), trips, true, p);
     }
 
+    /**
+     * 0.8.3: a wide free flier (a ghast is four blocks across) comes round to a stop behind it over about a second: never
+     * more than {@link Movers#WIDE_TURN_MAX} degrees in a tick, and facing its way by the time it is there.
+     */
+    @GameTest(template = "site34", timeoutTicks = 500)
+    public static void aWideFlierComesRoundWithoutSnapping(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(2, 5, 2));
+        Mob ghast = hired(h, p, EntityType.GHAST, new BlockPos(FROM_X, 5, 17));
+        h.assertTrue(Movers.wideFlier(ghast), "a ghast is not a wide flier (the test is wrong)");
+        ghast.setYRot(90);
+        ghast.setYBodyRot(90);
+        ghast.setYHeadRot(90);
+        BlockPos stop = stop(h, new BlockPos(TO_X, 5, 17));
+        AABB box = box(h, CLOCK);
+        float[] last = {90};
+        float[] most = {0};
+        float[] turned = {0};
+        h.onEachTick(() -> {
+            float yaw = ghast.getYRot();
+            float step = Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - last[0]));
+            most[0] = Math.max(most[0], step);
+            turned[0] += step;
+            last[0] = yaw;
+            WorkerData d = Workforce.data(ghast);
+            if (d != null && !WorkerPaths.arrived(ghast, stop)) WorkerPaths.go(ghast, d, stop, 1.0, box, false);
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(WorkerPaths.arrived(ghast, stop), "not there yet: " + ghast.position());
+            h.assertTrue(most[0] <= Movers.WIDE_TURN_MAX + 0.01f, "it turned " + most[0] + " degrees in one tick");
+            h.assertTrue(turned[0] >= 150, "it did not come round: " + turned[0] + " degrees in all");
+            float off = Math.abs(net.minecraft.util.Mth.wrapDegrees(ghast.getYRot() - -90));
+            h.assertTrue(off < 20, "it is not facing its way at the stop: " + ghast.getYRot());
+            h.getLevel().getServer().getPlayerList().remove(p);
+        });
+    }
+
     @GameTest(template = "site34", timeoutTicks = 600)
     public static void aFreeFlierGoesOverAWall(GameTestHelper h) {
         // a wall four high across the blaze's way: the straight line is blocked, up and over is not

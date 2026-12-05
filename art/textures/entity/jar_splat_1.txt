@@ -1,0 +1,17 @@
+# The Cure (0.8.3), frame 2 of 3: the snowball slumping down the glass, two drips running; 1.5-3.25 s.
+texture: entity/jar_splat_1.png
+size: 8x8
+key:
+  ..  clear
+  sr  glass.1 @225
+  sw  glass.3 @245
+  sc  tint.5 @245
+pixels:
+.. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. ..
+.. .. sr sw sw sr .. ..
+.. sr sw sc sw sw sr ..
+.. .. sw sw sw sw sr ..
+.. .. sw .. sr sw .. ..
+.. .. sr .. .. sw .. ..
+.. .. .. .. .. sr .. ..

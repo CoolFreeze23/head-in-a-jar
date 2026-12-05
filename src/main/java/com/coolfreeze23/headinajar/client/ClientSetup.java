@@ -77,9 +77,11 @@ public class ClientSetup {
         NeoForge.EVENT_BUS.addListener(PilotClient::cameraDistance);
         NeoForge.EVENT_BUS.addListener(com.coolfreeze23.headinajar.client.genes.NightShiftClient::movement); // Rampage: no sneaking on a streak
         com.coolfreeze23.headinajar.client.fx.FxClient.init(modBus);
+        com.coolfreeze23.headinajar.client.airship.GhastLooks.init(modBus); // 0.8.3: the company ghast's looks
         RootingOutlines.init(); // a pig's Rooting: outlines for its pilot alone (0.6.3)
         ArchiveClient.init(modBus); // the archive (0.8.2): the Mirror Image and its double vision
         PictogramClient.register(); // the pictures on containers (0.8.2)
+        com.coolfreeze23.headinajar.client.jars.JarsClient.init(modBus); // the jars and the Cradle (0.8.3)
     }
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {

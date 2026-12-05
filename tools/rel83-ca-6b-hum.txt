@@ -1,0 +1,56 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 6b (the hum run again with the camera at 5 blocks: run 6 was too far for the steam):
+# run 6 (items 6, 8): Cloud Nine on a Hopper in the rain, heard. Run with the game's mix written to a
+# wave file (OpenAL Soft's wave driver) and the sound on; a note-block pling at the start of each film marks its first
+# frame in the sound. The pilot boards by real use; the steam and the hum are the gene's own.
+# Setup (named): noon frozen; the Hopper (`mecha hopper`, the Gantry's result), the head off into a jar and charged; the
+# gene put in (`genes mecha CLOUD_NINE`, the Gene Port's result); the hull damaged so it has something to heal; rain by
+# /weather; the camera the game's third person and `watch`.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+mecha hopper 36 -60 3
+wait 20
+jar
+charge 100000
+tp @s 36.5 -60 -1.5 0 0
+wait 10
+aimat headinajar:hopper
+wait 3
+gamemode creative @s
+key use
+wait 75
+gamemode survival @s
+riding a
+genes mecha CLOUD_NINE
+damage @e[type=headinajar:hopper,limit=1,sort=nearest] 20
+inspect near hopper 6
+weather rain
+watch 40.2 -57.6 -0.3 45 -6
+hud off
+wait 40
+playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 2
+frames f_hum1 440
+wait 220
+inspect near hopper 6
+wait 225
+inspect near hopper 6
+playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 2
+frames f_hum2 440
+wait 445
+inspect near hopper 6
+weather clear
+wait 60
+watch off
+view 0
+hud on
+report done

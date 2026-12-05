@@ -1,0 +1,118 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 7 (VB loaded): Visitor Hours with a real ghastling (its own AI) drifting over a row of jarred
+# heads toward the nearest player; the placard wall's new notices reached by real use; the jar on a cloud from above.
+# Real input: a placard used on notice 20 and on through the new ones; the jar's Use boarding a harnessed ghast; the
+# harness by hand.
+# Setup (named): noon frozen, mobs off; the heads and the wall's other notices set by command; the ghastling summoned;
+# the Bystander as the nearest player (the camera is a spectator, which a ghastling does not follow); a glass platform
+# and the ghast at cloud height; the head off into a jar (jar).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+wait 10
+# --- the placards by real use ---
+fill 54 -60 26 66 -55 26 minecraft:stone_bricks
+setblock 59 -59 25 headinajar:safety_placard[facing=north,notice=20]
+setblock 61 -59 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+tp @s 59.5 -60 23.5 0 0
+wait 20
+lookpos 59.5 -58.5 25.9
+wait 3
+observe 30
+key use
+wait 30
+inspect block 59 -59 25
+key use
+wait 30
+inspect block 59 -59 25
+key use
+wait 30
+inspect block 59 -59 25
+lookpos 61.5 -58.5 25.9
+wait 3
+key use
+wait 30
+inspect block 61 -59 25
+observe 20
+gamemode spectator
+hud off
+tp @s 60.5 -60.3 23.6 0 0
+lookpos 60.5 -58.5 26
+wait 10
+shot p_used_close
+# --- Visitor Hours ---
+setblock 40 -60 20 headinajar:jarred_head[facing=north]
+data merge block 40 -60 20 {Type:"minecraft:villager",Entity:{}}
+setblock 42 -60 20 headinajar:jarred_head[facing=north]
+data merge block 42 -60 20 {Type:"minecraft:cow",Entity:{}}
+setblock 44 -60 20 headinajar:jarred_head[facing=north]
+data merge block 44 -60 20 {Type:"minecraft:zombie",Entity:{}}
+setblock 46 -60 20 headinajar:jarred_head[facing=north]
+data merge block 46 -60 20 {Type:"minecraft:pig",Entity:{}}
+bystander spawn 43 -60 13 180
+tp @s 47.5 -60.2 15.0 0 0
+lookpos 43 -59.4 20.5
+wait 30
+shot v_before
+summon minecraft:happy_ghast 43 -58.5 25 {Age:-24000,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["V"]}
+wait 2
+frames f_visit 400
+wait 100
+inspect near happy_ghast 20
+wait 100
+inspect near happy_ghast 20
+wait 100
+inspect near happy_ghast 20
+wait 105
+inspect near happy_ghast 20
+shot v_after
+time set 18000
+wait 30
+shot v_night
+time set 6000
+wait 30
+hud on
+# --- the jar on a cloud: the ghast just in the top of the cloud layer ---
+gamemode creative
+fill 38 194 35 42 194 38 minecraft:glass
+summon minecraft:happy_ghast 40 194 42 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["S"]}
+tp @s 40 195 37 0 0
+wait 40
+item replace entity @s weapon.mainhand with minecraft:white_harness
+lookat happy_ghast 2
+key use
+wait 30
+jar
+wait 30
+tp @s 41.5 195 38.6 0 0
+wait 10
+lookat happy_ghast 2
+key use
+wait 40
+riding cloud_board
+fill 38 194 35 42 194 38 minecraft:air
+hud off
+view 1
+look 0 40
+wait 20
+shot c_behind_above
+look 90 35
+wait 10
+shot c_side_above
+view 2
+look 0 -40
+wait 10
+shot c_front_above
+look -30 -20
+wait 10
+shot c_front_side
+hud on
+view 0
+report done

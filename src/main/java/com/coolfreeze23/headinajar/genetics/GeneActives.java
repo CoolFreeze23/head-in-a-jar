@@ -612,7 +612,8 @@ public final class GeneActives {
 
     /** A Ghast Tear: into a mecha's Cargo Hold (what does not fit falls out), else at the body's feet. */
     public static void tear(LivingEntity e, ServerLevel level) {
-        ItemStack tear = new ItemStack(Items.GHAST_TEAR);
+        // 0.8.3: the tear carries whoever wears the gene (Grief to Joy)
+        ItemStack tear = com.coolfreeze23.headinajar.airship.Tears.glands(e, new ItemStack(Items.GHAST_TEAR));
         if (e instanceof MechaEntity mecha && mecha.has(MechaModule.CARGO_HOLD)) tear = mecha.cargo().addItem(tear);
         if (!tear.isEmpty()) e.spawnAtLocation(tear);
         level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 1, 0.8f);

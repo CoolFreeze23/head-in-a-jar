@@ -1,0 +1,214 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@clean
+# 0.8.3 flight, run 2: the Flight Deck (3.19), the Jar Barge (3.21), the Executive's Entourage (3.20)
+# setup: a clear day, no spawns
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 1000
+weather clear
+tp @s 0 -60 0 0 10
+wait 30
+# --- the Flight Deck ---
+# setup: a happy ghast hovering (held still by NoAI so it waits), a Kite four blocks over its top, the jar aboard the Kite
+summon minecraft:happy_ghast 0 -58 40 {NoAI:1b,PersistenceRequired:1b}
+jar
+wait 20
+mecha KITE 0 -49 40 -
+tp @s 0 -49 37 0 20
+mount
+wait 5
+view 2
+look 180 25
+observe 120
+wait 100
+riding on_deck
+inspect near kite 6
+hud off
+shot fl2_a_kite_on_deck
+hud on
+observe 80
+key jump down
+wait 45
+inspect near kite 12
+hud off
+shot fl2_b_kite_took_off
+hud on
+key jump up
+wait 60
+view 0
+# out of the Kite (a teleport lets a pilot out)
+tp @s 0 -60 20 0 10
+wait 30
+# --- the Jar Barge ---
+# setup: a ghast with a known id, held still, and an oak boat on its lead (the lead put on by save data)
+summon minecraft:happy_ghast 0 -57 26 {UUID:[I;11,22,33,44],NoAI:1b,PersistenceRequired:1b}
+summon minecraft:boat 0 -60 24 {Type:"oak",leash:{UUID:[I;11,22,33,44]}}
+wait 25
+tp @s 2 -60 22 0 10
+lookat boat 0.3
+observe 30
+key use
+wait 30
+riding in_boat
+inspect near boat 4
+# setup: the ghast rises and drifts (a stand-in for its driver), the boat on its lead under it
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 3
+execute as @e[type=minecraft:happy_ghast,limit=1,sort=nearest] at @s run tp @s ~ ~0.5 ~0.1
+wait 40
+riding lifted
+inspect near boat 4
+inspect near happy_ghast 12
+view 2
+look 0 -10
+wait 5
+hud off
+shot fl2_c_barge_lifted
+view 1
+wait 5
+shot fl2_d_barge_from_behind
+hud on
+view 0
+# --- the Entourage ---
+# setup: back into the body left at the origin (out of the boat by teleport)
+tp @s 0 -60 1 0 10
+wait 20
+body
+wait 20
+tp @s 30 -60 0 0 10
+wait 20
+mecha EXECUTIVE 30 -60 6 -
+summon minecraft:happy_ghast 22 -57 14 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:happy_ghast 28 -57 16 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:happy_ghast 34 -57 16 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:happy_ghast 40 -57 14 {NoAI:1b,PersistenceRequired:1b}
+wait 25
+item replace entity @s weapon.mainhand with minecraft:lead 8
+# one ghast at a time: a lead on it (real input), then sneak-Use the Executive (real input) to tie it there
+tp @s 22 -60 10 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 30 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 28 -60 12 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 30 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 34 -60 12 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 30 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+tp @s 40 -60 10 0 0
+wait 5
+lookat happy_ghast 2
+observe 15
+key use
+wait 15
+tp @s 30 -60 2 0 0
+wait 5
+lookat executive 2
+key sneak down
+observe 20
+key use
+wait 20
+key sneak up
+wait 5
+inspect near happy_ghast 20
+view 2
+look 180 10
+wait 5
+hud off
+shot fl2_e_entourage_tied
+hud on
+view 0
+# setup: the tied ghasts wake up (their own AI back on), so they can float after the machine on their leads
+execute as @e[type=minecraft:happy_ghast,distance=..20] run data merge entity @s {NoAI:0b}
+# the pilot plays the jingle with four ghasts tied on
+jar
+wait 10
+mount
+wait 20
+observe 40
+key drive
+wait 15
+view 2
+hud off
+shot fl2_f_jingle
+hud on
+wait 40
+# walk the Executive down the road: the ghasts follow on their leads
+observe 20
+key forward down
+view 2
+look 180 15
+burst fl2_walk 30
+key forward up
+view 0
+wait 10
+inspect near happy_ghast 24
+hud off
+shot fl2_g_entourage_walking
+hud on
+report done

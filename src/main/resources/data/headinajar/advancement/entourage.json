@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:boarded",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "entourage"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:executive_frame"
+    },
+    "title": {
+      "translate": "advancements.headinajar.entourage.title",
+      "fallback": "Entourage"
+    },
+    "description": {
+      "translate": "advancements.headinajar.entourage.description",
+      "fallback": "Play the Executive's premium jingle with four happy ghasts on its leads"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

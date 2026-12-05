@@ -1,0 +1,66 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 20
+@clean
+# 0.8.3 gs board, part 2: a ghastling ignores a zombie in a Hard Hat and follows the villager beside it, with no
+# player within 16 (the camera 32 blocks off, then 20); and Cloud Nine's heal on a body in the rain, sampled every 3 s.
+# Setup (named): noon frozen, mobs off, the creatures summoned (the villager and the zombie held still with NoAI, the
+# ghastling a baby with its own AI), time and weather by command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule naturalRegeneration false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 20
+kill @e[type=!player]
+summon minecraft:villager -4 -60 14 {NoAI:1b,PersistenceRequired:1b,VillagerData:{profession:"minecraft:farmer",level:1,type:"minecraft:plains"}}
+summon minecraft:zombie -4 -60 8 {NoAI:1b,PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"headinajar:hard_hat",count:1}]}
+summon minecraft:happy_ghast -4 -58 0 {Age:-24000,PersistenceRequired:1b}
+tp @s -36.5 -60 8.5 -90 0
+wait 25
+inspect near happy_ghast 40
+inspect near villager 40
+inspect near zombie 40
+hud off
+shot d2_follow_0
+wait 200
+inspect near happy_ghast 40
+shot d2_follow_10s
+wait 200
+inspect near happy_ghast 40
+shot d2_follow_20s
+wait 200
+inspect near happy_ghast 40
+shot d2_follow_30s
+tp @s -24.5 -59 8.5 -90 5
+wait 60
+inspect near happy_ghast 40
+shot d2_follow_20blocks
+hud on
+lookat happy_ghast 0.4
+wait 10
+shot d2_ghastling_jade
+# --- Cloud Nine on a body in the rain: health every 3 s (no natural regeneration) ------------------------------------
+genes me CLOUD_NINE
+tp @s 30.5 -60 0.5 0 0
+effect clear @s minecraft:resistance
+damage @s 8 minecraft:generic
+weather rain
+wait 30
+inspect me
+wait 60
+inspect me
+wait 60
+inspect me
+wait 60
+inspect me
+wait 60
+inspect me
+weather clear
+wait 60
+inspect me
+wait 60
+inspect me

@@ -1,0 +1,93 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 4c (items 3, 8): the Warm Glass from in front of the smile, and Visitor Hours close: a ghastling's
+# own AI takes it along a row of five jarred heads toward the Bystander, past the camera's end of the row.
+# Setup (named): noon frozen; a happy ghast's head sawn into an Executive jar by real use and placed and fed by hand; the
+# five row heads placed by /setblock with their creature (the saw's result); the ghastling summoned; the Bystander (it
+# has no client to walk) where the ghastling will follow it; the camera a spectator at eye height.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.4 with headinajar:surgical_saw
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+summon minecraft:happy_ghast 22 -60 -2 {NoAI:1b,Health:2f,Rotation:[0f,0f]}
+wait 10
+item replace entity @s weapon.offhand with headinajar:executive_life_support_jar
+tp @s 22.5 -60 2.0 180 0
+lookat happy_ghast 2
+hotbar 5
+observe 40
+key use
+wait 40
+observe 20
+item replace entity @s weapon.offhand with air
+press e
+wait 8
+slot item:headinajar:jarred_head@happy_ghast
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s 20.5 -60 7.5 180 40
+hotbar 8
+lookpos 20.5 -60.05 5.5
+key use
+wait 10
+hotbar 7
+lookpos 20.5 -59.5 5.5
+key use
+wait 10
+gamemode spectator
+hud off
+tp @s 20.5 -61.15 7.1 180 0
+wait 30
+shot w_close
+frames f_warm 130
+wait 135
+tp @s 20.5 -61.0 8.6 180 0
+wait 10
+shot w_two_blocks
+time set 18000
+wait 30
+tp @s 20.5 -61.15 7.1 180 0
+wait 10
+shot w_night
+time set 6000
+wait 30
+# --- Visitor Hours ---
+setblock 40 -60 20 headinajar:jarred_head[facing=north]
+data merge block 40 -60 20 {Type:"minecraft:villager",Entity:{}}
+setblock 42 -60 20 headinajar:jarred_head[facing=north]
+data merge block 42 -60 20 {Type:"minecraft:cow",Entity:{}}
+setblock 44 -60 20 headinajar:jarred_head[facing=north]
+data merge block 44 -60 20 {Type:"minecraft:zombie",Entity:{}}
+setblock 46 -60 20 headinajar:jarred_head[facing=north]
+data merge block 46 -60 20 {Type:"minecraft:pig",Entity:{}}
+setblock 48 -60 20 headinajar:jarred_head[facing=north]
+data merge block 48 -60 20 {Type:"minecraft:sheep",Entity:{}}
+bystander spawn 35 -60 21 -90
+tp @s 37.8 -60.4 16.8 -62 6
+wait 40
+shot v_before
+summon minecraft:happy_ghast 50.5 -58 21.5 {Age:-24000,PersistenceRequired:1b,Rotation:[90f,0f],Tags:["V"]}
+wait 2
+frames f_visit 300
+wait 100
+inspect near happy_ghast 30
+wait 100
+inspect near happy_ghast 30
+wait 105
+inspect near happy_ghast 30
+shot v_after
+hud on
+report done

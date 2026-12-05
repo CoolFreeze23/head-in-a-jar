@@ -97,6 +97,7 @@ import java.util.function.Predicate;
  * <li>Wandering trader: never leaves (its despawn delay stays 0 while it is staff).</li>
  * <li>Iron golem: holds out a poppy to villager staff it passes.</li>
  * <li>Witch: every 600 ticks a splash potion of Regeneration at the most hurt colleague within 8, at no cost.</li>
+ * <li>Happy ghast (0.8.3): stops for a minute to stand in the rain, once a spell ({@code airship.AirFreight}).</li>
  * </ul>
  */
 public final class Quirks {
@@ -125,7 +126,8 @@ public final class Quirks {
 
     /** The quirks that do something at a think (the others are events, or another part's). */
     private static final Set<String> THINKING = Set.of("shy", "out_of_the_rain", "sits_on_chests", "keeps_creepers_out", "zombifies",
-            "personality", "rams", "eggs_into_carry", "surfaces", "no_trade_on_shift", "trader_stays", "poppy", "witch_regen");
+            "personality", "rams", "eggs_into_carry", "surfaces", "no_trade_on_shift", "trader_stays", "poppy", "witch_regen",
+            "rain_break");
 
     private static final Map<Mob, QuirkState> STATES = new WeakHashMap<>();
     /** Piglins whose time is up, converted after the server tick (never in the middle of their own). */
@@ -188,6 +190,8 @@ public final class Quirks {
         if (mob instanceof WanderingTrader trader && has.contains("trader_stays") && trader.getDespawnDelay() != 0) trader.setDespawnDelay(0);
         if (mob instanceof IronGolem golem && has.contains("poppy")) poppy(golem, q, level, now);
         if (mob instanceof Witch witch && has.contains("witch_regen")) splash(witch, q, level, now);
+        // 0.8.3: a happy ghast stops for a minute to stand in the rain (or snow), once a spell
+        if (hold == null && has.contains("rain_break")) hold = com.coolfreeze23.headinajar.airship.AirFreight.rainBreak(mob, d, q, level, now);
         q.hold(hold, now, Workforce.thinkTicks());
         if (hold != null) d.status = "staff.headinajar.say." + hold;
     }

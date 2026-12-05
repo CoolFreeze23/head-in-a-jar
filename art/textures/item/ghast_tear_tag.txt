@@ -1,0 +1,35 @@
+# Labelled Tears (0.8.3): the paper tag a Ghast Tear the company made wears, tied round the tear's neck with string.
+# Only the tag and its string: the tear itself is vanilla's (layer0 minecraft:item/ghast_tear, so a pack's tear shows
+# through). The tear spans x 5-10, y 4-11; the string leaves its neck (8,3), arcs over (row 2, lit) and drops into
+# the tag's top at (13,4); the tag hangs a pixel clear of the tear at x 12-15, y 5-10: manila card, outline selective
+# (m3 lit top and left, m2 the rest), the punched hole an m1 pixel, a k1 ink scrawl (the donor's staff number) down
+# its face. Lit from the top left.
+texture: item/ghast_tear_tag.png
+size: 16x16
+key:
+  ..  clear
+  s3  tint.3
+  s4  tint.4
+  m1  manila.1
+  m2  manila.2
+  m3  manila.3
+  m5  manila.5
+  m6  manila.6
+  k1  ink.1
+pixels:
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. s4 s4 s4 .. .. .. ..
+.. .. .. .. .. .. .. .. s3 .. .. .. s3 .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. s3 .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. m3 m3 ..
+.. .. .. .. .. .. .. .. .. .. .. .. m3 m1 m6 m2
+.. .. .. .. .. .. .. .. .. .. .. .. m3 m6 m5 m2
+.. .. .. .. .. .. .. .. .. .. .. .. m3 m6 k1 m2
+.. .. .. .. .. .. .. .. .. .. .. .. m3 m5 k1 m2
+.. .. .. .. .. .. .. .. .. .. .. .. .. m2 m2 ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..

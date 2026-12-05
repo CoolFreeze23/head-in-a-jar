@@ -1,0 +1,20 @@
+# The Cure (0.8.3), frame 1 of 3: a snowball fresh on a jar's glass. Drawn as one decal quad just outside the glass at
+# the jar's own texel (JarDecals), on the face the snowball came from; 0-1.5 s. Opaque snow (a near-white n5 core where
+# it struck, g3 body) with a g1 rim and thrown flecks, so it reads against the pale glass and a bright sky behind it
+# (a first take in g2/g3 at 200-235 alpha was all but invisible on the glass in the game).
+texture: entity/jar_splat_0.png
+size: 8x8
+key:
+  ..  clear
+  sr  glass.1 @235
+  sw  glass.3
+  sc  tint.5
+pixels:
+.. .. .. .. .. .. .. ..
+.. .. sr .. .. sr .. ..
+.. .. sr sw sw sr .. ..
+.. sr sw sc sc sw sr ..
+.. .. sw sc sc sw .. ..
+.. sr sw sw sw sw sr ..
+.. .. sr .. sw .. .. ..
+.. .. .. .. .. .. .. ..

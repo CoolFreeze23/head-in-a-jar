@@ -221,6 +221,11 @@ public final class FormEvents {
     public static void interactEntity(PlayerInteractEvent.EntityInteract event) {
         // your own body is the one thing a bare jar can reach for
         if (event.getTarget() instanceof HeadlessBody) return;
+        // 0.8.3, the Rideshare: a jar takes a happy ghast's front seat, or is told why not
+        if (com.coolfreeze23.headinajar.airship.Rideshare.answers(event.getEntity(), event.getTarget())) {
+            com.coolfreeze23.headinajar.airship.Rideshare.interact(event);
+            return;
+        }
         // sitting needs no hands: a jar rides along in a boat or a minecart
         if (jarCanBoard(event.getEntity(), event.getTarget())) return;
         // a creature that never had a head (the Headless Mule) takes a jar without the saw
@@ -249,9 +254,13 @@ public final class FormEvents {
         lockout(event.getEntity(), event, () -> Nudge.forEntity(event.getTarget(), false));
     }
 
-    /** A plain jar may climb into a vanilla boat or a rideable minecart (not a chest boat's chest). */
+    /**
+     * A plain jar may climb into a vanilla boat or a rideable minecart (not a chest boat's chest), and Use a creature in
+     * {@code headinajar:jar_boardable} (the Rideshare answers it: a seat, or why not).
+     */
     public static boolean jarCanBoard(Player player, net.minecraft.world.entity.Entity target) {
         if (state(player).form() != Form.JAR) return false;
+        if (com.coolfreeze23.headinajar.airship.Rideshare.answers(player, target)) return true;
         if (target instanceof net.minecraft.world.entity.vehicle.Minecart) return true;
         return target instanceof net.minecraft.world.entity.vehicle.Boat && !(target instanceof net.minecraft.world.entity.vehicle.ChestBoat && player.isSecondaryUseActive());
     }

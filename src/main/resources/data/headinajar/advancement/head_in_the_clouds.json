@@ -1,0 +1,28 @@
+{
+  "parent": "headinajar:separated",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "head_in_the_clouds"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:relay_goggles"
+    },
+    "title": {
+      "translate": "advancements.headinajar.head_in_the_clouds.title",
+      "fallback": "Head in the Clouds"
+    },
+    "description": {
+      "translate": "advancements.headinajar.head_in_the_clouds.description",
+      "fallback": "Fly linked through the clouds with your head far below, the link above 50%%"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

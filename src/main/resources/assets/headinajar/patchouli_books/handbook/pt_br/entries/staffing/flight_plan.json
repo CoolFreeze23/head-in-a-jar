@@ -1,0 +1,24 @@
+{
+  "name": "Formulário 7-A: Plano de Voo",
+  "icon": "minecraft:map",
+  "category": "headinajar:staffing",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Plano de Voo$()$(br)$(l)Acessórios:$() um arreio, de qualquer cor. Sem arreio, sem assento.$(br)$(l)Assentos:$() quatro. Quem senta na frente pilota. Um pote pode; pote não tem mãos para mostrar carteira, então ninguém pede.$(br)$(l)Política de Descida de Emergência:$() não há. Para descer, olhe para baixo. Para sair, $(k:key.sneak); você é deixado no teto.",
+      "title": "Formulário 7-A"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Altitude:$() as nuvens (a 192) são uma sala de reunião. Um ghast feliz se cura mais rápido lá, e na chuva ou na neve.$(br)$(l)Bolas de neve:$() um piloto segurando uma é seguido por todo ghast feliz num raio de 16 blocos. Favor não abanar no estacionamento.",
+      "title": "Formulário 7-A (2)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Incidente 0721: Pote no ghast$()$(br2)Um pote foi esquecido no teto de um ghast durante a noite. O ghast não se mexeu. Nem o pote. Os dois relatam uma ótima noite. Nenhuma providência.$(br2)$(o)Felicidade é um cargo.$()",
+      "title": "Ocorrência"
+    }
+  ],
+  "flag": "mod:vanillabackport"
+}

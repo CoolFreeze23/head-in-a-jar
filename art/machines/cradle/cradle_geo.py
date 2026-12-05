@@ -38,8 +38,27 @@ PATH = os.path.join(HERE, 'cradle.bbmodel')
 
 ANCHOR = (0, 6, -1)
 SHOWN_LEVEL = 3                              # the bag level drawn in the model (others are hidden alternatives)
+# 0.8.3: the dried ghast's place (body 10x10x10 with six 1 px tentacles, vanilla's dried_ghast model, 16 px to the
+# block like ours): its body's bottom front centre on the seat (y 6), its front face at z -9, the seat's front edge
+# overhung by the 1 px the front rail does, so the blanket's hem tucks against it; x centred, the side tentacles
+# reaching the arms' inner faces (+-8). Lifted 0, 1, 2, 3 px at stages 1-4: a dried ghast floats as it fills.
+GHAST = (0, 6, -9)
+STAGE_LIFT = (0, 1, 2, 3)
 BAG = (9, 13, 17, 24, -3, 0)                 # x0, x1, y0, y1, z0, z1 (v2: raised 4 and out 1, clear of the jar)
 LEVELS = {1: 2, 2: 3, 3: 5, 4: 7}            # saline height in the bag, px from its bottom; 0 = an empty bag
+
+
+def ghast_boxes(lift):
+    """The dried ghast's boxes (vanilla's block model, cell coordinates moved to the anchor) at a lift, px."""
+    gx, gy, gz = GHAST
+    # vanilla: body (3,0,3)-(13,10,13); tentacles 1 px tall on the floor at the sides and back
+    vb = [('body', (3, 0, 3), (13, 10, 13)), ('tl1', (0, 0, 5), (3, 1, 7)), ('tl2', (0, 0, 9), (3, 1, 11)),
+          ('tr1', (13, 0, 5), (16, 1, 7)), ('tr2', (13, 0, 9), (16, 1, 11)), ('tb1', (5, 0, 13), (7, 1, 16)),
+          ('tb2', (9, 0, 13), (11, 1, 16))]
+    out = []
+    for n, f, t in vb:
+        out.append((n, [f[0] - 8 + gx, f[1] + gy + lift, f[2] - 3 + gz], [t[0] - 8 + gx, t[1] + gy + lift, t[2] - 3 + gz]))
+    return out
 
 
 def F(m, name, f, t, mat='enamel'):
@@ -48,7 +67,7 @@ def F(m, name, f, t, mat='enamel'):
 
 
 def model():
-    m = kit.Model('life_support_cradle', budget=3)
+    m = kit.Model('life_support_cradle', budget=8)
 
     # ---- K1: dark plinth 16x1x16 inside the arms, feet inset 1 (the arms and back overhang them: a shadow gap) --
     kit.plinth(m, -8, 8, -8, 7)
@@ -144,16 +163,37 @@ def model():
     m.box('blanket_hang', [-10, 12, -12], [-9, 15, 0], 'enamel2', 'blanket', part='blanket')
     m.box('blanket_lip', [-11, 15, -12], [-9, 16, 0], 'enamel2', 'blanket', part='blanket')
 
+    # ---- 0.8.3 Rehydration Therapy (a dried ghast in the chair, `GhastStage` 1-4 in the sync tag) ---------------
+    # the rehydration chart: a clipboard hung on the left arm's front, below the blanket's fold, seen from the front
+    # at a room's width. A 6x8 hardboard (dark steel: the paper is the light thing on it), a 2 px brass bulldog clip
+    # 2 px proud standing 1 px over the board's top, and the 4x6 paper sheet 1 px proud of the board. The paper is one of five
+    # alternatives (`chart_0` blank: no applicant; `chart_1..4`: a tick a stage), each its own bone, hidden but the
+    # one the stage names (code: `MachineRenderers.Cradle.pose`); the chart is drawn on every Cradle, blank until a
+    # dried ghast is admitted. 1 px clear of the laid blanket's hang (x -6) and of the seat's front rail (z -9).
+    m.box('chart_board', [-13, 2, -10], [-7, 10, -9], 'dsteel', part='chart')
+    m.box('chart_clip', [-11, 9, -12], [-9, 11, -10], 'brass', part='chart')
+    for n in range(5):
+        g = 'chart_%d' % n
+        m.bone(g, [-10, 9, -10.5], hidden=(n != 0))
+        m.box('paper_%d' % n, [-12, 3, -11], [-8, 9, -10], 'enamel', g, part='paper_%d' % n)
+
     # ---- locators -----------------------------------------------------------------------------------------------
     m.locator('valve', [0, 22, -1])          # the hose's click, the upkeep drip (WIDE valve top; Compact 20.5)
     m.locator('crest', [0, 28, 5])           # the breath's sounds (front of the crest at rest)
     m.locator('lap', [0, 7, -10])            # the blanket's flump
     m.locator('bag', [11, 17, -1.5])         # under the bag (the refill gurgle)
     m.locator('terminal', [-13, 6, 0])       # the charge spark (if any)
+    m.locator('arm', [-10, 16, -6])          # the blanket landing back on the left arm (the fling's flump)
 
     # ---- the jar: BER anchor; and stand-ins (review only, materials for the injected real-size jar) ----------
     m.anchor('jar', list(ANCHOR), 'JarRenderer: the docked head in its jar, base centre here, facing -Z, scale 1.0; '
              'WIDE or COMPACT by the synced compact flag')
+    m.anchor('ghast', list(GHAST), "CradleRenderer: the dried ghast in therapy, vanilla's own hydration model by id "
+             "(minecraft:dried_ghast, hydration = stage - 1) at 1:1, its body's bottom front centre here, facing -Z, "
+             "lifted STAGE_LIFT px by stage (it floats as it fills)")
+    m.group('standin_ghast', None, hidden=True)
+    for n, f, t in ghast_boxes(0):
+        m.box('si_g_' + n, f, t, 'stand', 'standin_ghast')
     m.group('standin_mats', None, hidden=True)
     for i, (mat, n) in enumerate((('steel', 2), ('stand', 2), ('glass', 8), ('brass', 2), ('saline', 2))):
         m.box('si_mat_%s' % mat, [20 + 10 * i, 0, 20], [20 + 10 * i + n, n, 20 + n], mat, 'standin_mats')

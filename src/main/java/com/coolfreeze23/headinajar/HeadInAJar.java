@@ -54,9 +54,13 @@ public class HeadInAJar {
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.staff.work.DetailEvents.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.clarity.MemoQueue.class);
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.staff.work.WorkerLooks.class); // what others see of a worker
+        NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.airship.CargoNet.class); // 0.8.3: a hauling happy ghast's net
         // 0.8.2: Pictogram Filing (the sherds' data map, the use, the sync) and Hatched on Site
         com.coolfreeze23.headinajar.heritage.Pictograms.register(modBus);
         com.coolfreeze23.headinajar.heritage.Hatchery.register();
         com.coolfreeze23.headinajar.staff.DeskDressing.register(); // 0.8.2: Desk Dressing
+        // 0.8.3: Grief to Joy (tears that carry their donor, the dried ghast that remembers) and the Graduate Scheme
+        com.coolfreeze23.headinajar.airship.Tears.register(modBus);
+        com.coolfreeze23.headinajar.airship.Graduates.register();
     }
 }

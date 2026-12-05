@@ -62,9 +62,12 @@ public final class Executive {
         m.setVerbAt(now, JINGLE);
         // the jingle is the press's answer: played by the server, so everyone near hears it, a late arrival too
         Hopper.play(m, "premium_jingle");
+        // 0.8.3: with happy ghasts tied to it, their shades go on (each client draws them) and four is an Entourage
+        com.coolfreeze23.headinajar.airship.Entourage.jingle(m, pilot);
     }
 
     public static void serverTick(MechaEntity m) {
+        if (jingles(m)) com.coolfreeze23.headinajar.airship.Entourage.tick(m);
         if (m.genePorts() <= 0) return;
         // the vials whose active gene rests after firing (the client dims them; the rest of a gene's state is the server's)
         List<Gene> actives = GeneEffects.actives(m);

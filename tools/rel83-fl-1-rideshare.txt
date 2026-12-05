@@ -1,0 +1,126 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@clean
+# 0.8.3 flight, run 1: the Rideshare (3.1) by real input, its refusals, the jar on a cloud, In-Flight Delivery (3.17)
+# setup: a clear day, no spawns, the player at the origin facing south
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 1000
+weather clear
+tp @s 0 -60 0 0 10
+wait 30
+# setup: ghast A (no harness), ghast B (to be harnessed by hand), ghastling C; all held still (NoAI) so the aim stays true
+summon minecraft:happy_ghast -8 -58 9 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:happy_ghast 0 -58 9 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:happy_ghast 8 -59 7 {NoAI:1b,Age:-24000,PersistenceRequired:1b}
+wait 25
+# a body fits the harness on B by hand (real input)
+item replace entity @s weapon.mainhand with minecraft:white_harness
+tp @s 0 -60 3 0 0
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+inspect near happy_ghast 12
+# setup: the head comes off into a plain jar (the Separation Chair's result)
+jar
+wait 30
+# the jar Uses B: lifted into the front seat
+tp @s 0 -60 4 0 0
+lookat happy_ghast 2
+observe 40
+key use
+wait 40
+riding after_board
+view 1
+look 0 -20
+wait 10
+hud off
+shot fl1_a_jar_in_front_seat
+hud on
+# drive it: forward, looking up a little
+observe 20
+key forward hold 60
+wait 10
+riding after_drive
+inspect me
+hud off
+shot fl1_b_after_flight
+view 2
+wait 5
+shot fl1_c_front_view
+view 0
+hud on
+# sneak: off on top
+observe 30
+sneak
+wait 30
+riding after_sneak
+inspect me
+view 2
+wait 10
+hud off
+shot fl1_d_on_top
+hud on
+view 0
+# the refusals: A (no harness), C (a ghastling)
+tp @s -8 -60 4 0 0
+wait 10
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+hud off
+shot fl1_e_no_harness
+hud on
+tp @s 8 -60 3 0 0
+wait 10
+lookat happy_ghast 0.4
+observe 30
+key use
+wait 30
+shot fl1_f_ghastling
+# the jar on a cloud: ghast D harnessed (setup NBT), hovering in the cloud band; the jar boards from a glass block
+summon minecraft:happy_ghast 40 189 40 {PersistenceRequired:1b,NoAI:1b,ArmorItems:[{},{},{id:"minecraft:white_harness",count:1},{}]}
+setblock 40 192 35 minecraft:glass
+tp @s 40 193 35 0 0
+wait 40
+lookat happy_ghast 2
+observe 40
+key use
+wait 40
+riding cloud_board
+view 2
+look 180 10
+wait 10
+hud off
+shot fl1_g_jar_on_a_cloud
+view 1
+look 0 0
+wait 10
+shot fl1_h_cloud_behind
+hud on
+observe 20
+key forward hold 40
+wait 5
+hud off
+view 2
+look 160 15
+wait 5
+shot fl1_i_in_the_clouds
+hud on
+view 0
+inspect me
+# In-Flight Delivery: book the Courier aboard; the body arrives in a seat behind the jar
+/headoffice courier
+wait 640
+riding courier_seated
+inspect near headless_body 10
+view 2
+look 180 20
+wait 10
+hud off
+shot fl1_j_body_seat_two
+hud on
+report done

@@ -1,0 +1,51 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 7p (item 11): the placard wall in Brazilian Portuguese (the notices are pictures, so the language
+# switch reloads the resources and needs time), and a real use in Portuguese.
+# Setup (named): noon frozen; the wall and the notices placed by /setblock; the language by `lang pt_br full`.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+fill 24 -60 26 36 -55 26 minecraft:stone_bricks
+setblock 26 -57 25 headinajar:safety_placard[facing=north,notice=20]
+setblock 27 -57 25 headinajar:safety_placard_addendum[facing=north,notice=21]
+setblock 28 -57 25 headinajar:safety_placard_addendum[facing=north,notice=22]
+setblock 29 -57 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+setblock 30 -57 25 headinajar:safety_placard_addendum[facing=north,notice=24]
+setblock 31 -57 25 headinajar:safety_placard_addendum[facing=north,notice=25]
+setblock 32 -57 25 headinajar:safety_placard_addendum[facing=north,notice=26]
+setblock 29 -59 25 headinajar:safety_placard[facing=north,notice=20]
+lang pt_br full
+wait 400
+tp @s 29.5 -60 23.6 0 0
+wait 20
+lookpos 29.5 -58.5 25.9
+wait 5
+observe 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+observe 20
+gamemode spectator
+hud off
+tp @s 29 -58.3 21.0 0 -5
+wait 20
+shot p_wall_day_pt
+tp @s 27.5 -57.0 23.3 0 0
+wait 10
+shot p_close_left_pt
+tp @s 30.5 -57.0 23.3 0 0
+wait 10
+shot p_close_right_pt
+lang en_us full
+wait 300
+report done

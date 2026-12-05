@@ -66,6 +66,8 @@ public final class WorkRules {
         NeoForge.EVENT_BUS.register(Quirks.class);
         NeoForge.EVENT_BUS.register(HardHatItem.class);
         NeoForge.EVENT_BUS.register(WorkPause.class);
+        // 0.8.3: Air Freight (a working happy ghast is not for steering)
+        NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.airship.AirFreight.class);
     }
 
     // --- no block is ever broken, nothing picked up -----------------------------------------------------------------

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/ghast_tear",
+    "layer1": "headinajar:item/ghast_tear_tag"
+  }
+}

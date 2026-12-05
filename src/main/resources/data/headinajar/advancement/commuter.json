@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:separated",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "commuter"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:white_harness"
+    },
+    "title": {
+      "translate": "advancements.headinajar.commuter.title",
+      "fallback": "Commuter"
+    },
+    "description": {
+      "translate": "advancements.headinajar.commuter.description",
+      "fallback": "Fly 500 blocks as a jar in the front seat of a happy ghast"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

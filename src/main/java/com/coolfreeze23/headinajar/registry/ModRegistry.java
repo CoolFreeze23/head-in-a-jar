@@ -137,6 +137,10 @@ public final class ModRegistry {
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.SafetyPlacardBlock> SAFETY_PLACARD = BLOCKS.register("safety_placard",
             () -> new com.coolfreeze23.headinajar.block.SafetyPlacardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW)
                     .strength(0.5f).sound(SoundType.METAL).noCollission()));
+    /** 0.8.3: the placard's later notices (21 and on), a second block so the first one's block states never move; no item of its own. */
+    public static final DeferredBlock<com.coolfreeze23.headinajar.block.SafetyPlacardAddendumBlock> SAFETY_PLACARD_ADDENDUM = BLOCKS.register("safety_placard_addendum",
+            () -> new com.coolfreeze23.headinajar.block.SafetyPlacardAddendumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW)
+                    .strength(0.5f).sound(SoundType.METAL).noCollission()));
 
     // P3: Hostile Takeover
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.JarredHeadBlock> JARRED_HEAD_BLOCK = BLOCKS.register("jarred_head",

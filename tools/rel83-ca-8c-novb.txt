@@ -1,0 +1,187 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 8c (8b's golem hire missed: the golem had not reached this client yet; the tether filmed
+# closer; only the golem and the post this time). Run 8b (run 8 again with the Clipboard put on the golem and the cow, which run 8 left out):
+# run 8 (item 13): WITHOUT Vanilla Backport (SMOKE_MODS=novb). The snow golem's jobs (hired and carded
+# by real input; its 8 snowballs at a filmed dawn), the Tethered Post (a cow on staff tied to a fence by real lead uses,
+# working within 5, a stop 10 off refused), the Cold Room, Labelled Tears from a fed Grief Counsellor, Head in the Clouds
+# by creative flight, and the placard's cycle 23 -> 0.
+# Setup (named): noon frozen, mobs off, items given; creatures summoned and held for the hires; the Counsellor's jar
+# given (the saw's result); dawns by /time with the daylight cycle across the filmed one; the camera a spectator;
+# `separate quantum_goggles` (the chair's result).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:staff_lanyard 3
+item replace entity @s hotbar.1 with headinajar:time_clock
+item replace entity @s hotbar.2 with headinajar:clipboard
+item replace entity @s hotbar.3 with minecraft:paper 8
+item replace entity @s hotbar.4 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with minecraft:lead 2
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.0 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.1 with minecraft:oak_fence 2
+cmdout execute if entity @e[type=minecraft:happy_ghast]
+tp @s 0.5 -60 -1.5 0 60
+wait 5
+hotbar 2
+lookpos 0.5 -60.05 0.5
+key use
+wait 10
+hotbar 3
+lookpos 0.5 -59.7 0.5
+key use
+wait 10
+setblock 7 -60 -8 minecraft:chest[facing=north]
+setblock -10 -60 -8 minecraft:chest[facing=north]
+item replace block 7 -60 -8 container.0 with minecraft:cobblestone 16
+tp @s 7.5 -60 -10.5 0 30
+wait 3
+lookpos 7.5 -59.5 -7.5
+key use
+wait 10
+tp @s -9.5 -60 -10.5 0 30
+wait 3
+lookpos -9.5 -59.5 -7.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+tp @s -7.5 -60 1.5 0 30
+wait 3
+lookpos -7.5 -60.0 3.5
+key use
+wait 10
+lookpos -5.5 -60.0 4.5
+key use
+wait 10
+summon minecraft:snow_golem -4 -60 4 {NoAI:1b,Rotation:[180f,0f],Tags:["G"],PersistenceRequired:1b}
+summon minecraft:cow 3 -60 -9 {NoAI:1b,Rotation:[0f,0f],Tags:["C"],PersistenceRequired:1b}
+wait 40
+tp @s -3.5 -60 1.5 0 0
+lookat snow_golem 1
+hotbar 1
+key use
+wait 20
+hotbar 3
+lookat snow_golem 1
+key use
+wait 10
+tp @s -3.5 -60 -1.5 0 0
+look 0 -90
+hotbar 3
+key use
+wait 10
+widget "Farming"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s -3.5 -60 1.5 0 0
+lookat snow_golem 1
+hotbar 8
+key use
+wait 10
+stafffile snow_golem
+execute as @e[tag=G] run data merge entity @s {NoAI:0b}
+# --- the cow: hired, tied to a fence post by the lead (real uses), given a Hauling card ---
+setblock 4 -60 -6 minecraft:oak_fence
+tp @s 3.5 -60 -5.5 180 0
+lookat cow 1
+hotbar 1
+key use
+wait 20
+lookat cow 1
+hotbar 6
+key use
+wait 10
+lookpos 4.5 -59.5 -5.5
+key use
+wait 10
+inspect near leash 12
+hotbar 3
+lookat cow 1
+key use
+wait 10
+look 0 -90
+hotbar 3
+key use
+wait 10
+widget "Hauling"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+lookat cow 1
+hotbar 8
+key use
+wait 10
+execute as @e[tag=C] run data merge entity @s {NoAI:0b}
+gamemode spectator
+hud on
+tp @s -1.5 -57.6 -12.5 -40 18
+wait 5
+frames f_tether 300
+wait 60
+inspect near cow 16
+wait 70
+inspect near cow 16
+wait 70
+shot t_tethered
+wait 65
+inspect near cow 16
+inspect block 7 -60 -8
+inspect block -10 -60 -8
+gamemode survival
+# --- the dawn at the clock, filmed: the golem's 8 snowballs into the Pay Drawer ---
+data merge entity @e[tag=G,limit=1] {NoAI:1b}
+tp @e[tag=G] -1.5 -60 2.5 160 0
+gamemode spectator
+hud off
+tp @s 2.5 -58.6 -3.0 25 22
+lookpos 0.5 -59.5 0.8
+time set 23930
+wait 25
+gamerule doDaylightCycle true
+frames f_golem_dawn 110
+wait 115
+gamerule doDaylightCycle false
+inspect block 0 -60 0
+inspect block -12 -60 -18
+inspect near item 40
+stafffile snow_golem
+time add 24000
+wait 60
+inspect block 0 -60 0
+inspect block -12 -60 -18
+inspect near item 40
+hud on
+report done

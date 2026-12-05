@@ -1,0 +1,157 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 2: the Rideshare by real use (fl) with the Jar Booster Seat's strap (lk), the flight, and the
+# jar on a cloud above the cloud layer.
+# Real input: the harness put on by hand (as a body), the jar's Use on the ghast (boarding), forward held and the mouse
+# turned to fly, sneak to get off; the same at cloud height.
+# Setup (named): noon frozen, mobs off; the ghasts summoned held still (NoAI, so the aim stays true; NoGravity at cloud
+# height); the head taken off into a plain jar (jar: the Separation Chair's result) and put back (body); a glass
+# platform at cloud height and the player moved there by /tp; the camera is the game's own third person (front and
+# back; the harness's free camera cannot be used aboard a happy ghast, see the notes), aimed by look; the Bystander as
+# the second player.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+tp @s 0 -60 0 0 10
+wait 30
+summon minecraft:happy_ghast 0 -58 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["R"]}
+bystander spawn 9 -60 1 45
+wait 25
+# --- a body fits the harness by hand ---
+item replace entity @s weapon.mainhand with minecraft:white_harness
+tp @s 0 -60 3 0 0
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+inspect near happy_ghast 12
+# --- the head off into a jar (setup), then the jar Uses the ghast: boarding, the strap buckles (every frame) ---
+jar
+wait 30
+tp @s 0 -60 4 0 0
+wait 5
+lookat happy_ghast 2
+bystander mark
+inspect near happy_ghast 12
+view 2
+wait 5
+frames f_board 70
+wait 8
+observe 40
+key use
+wait 5
+inspect near happy_ghast 12
+wait 50
+inspect near happy_ghast 12
+observe 20
+riding after_board
+bystander packets headinajar|sound
+hud off
+shot k_front_above
+look 0 -10
+wait 5
+shot k_front
+look 40 -25
+wait 5
+shot k_front_side
+view 1
+look 0 25
+wait 5
+shot k_behind
+# --- the flight: forward held, the mouse turned up a little (every frame, from the side) ---
+view 1
+look 0 10
+wait 5
+frames f_fly 90
+wait 5
+turn 0 -12 5
+observe 20
+key forward hold 70
+wait 15
+riding after_fly
+inspect me
+shot k_after_fly
+# from the second player's place
+view 2
+look 0 -25
+wait 5
+shot k_after_fly_front
+# by night, close
+time set 18000
+wait 30
+view 2
+look 0 -25
+wait 5
+shot k_night_front
+time set 6000
+wait 30
+# --- off on top (sneak), back into the body ---
+watch off
+view 0
+observe 30
+sneak
+wait 30
+riding after_sneak
+tp @s 0 -60 4 0 0
+wait 10
+body
+wait 20
+inspect me
+# --- the jar on a cloud: a ghast over the cloud layer (y 192-196), harnessed by hand from a glass platform ---
+fill 38 196 35 42 196 38 minecraft:glass
+summon minecraft:happy_ghast 40 197 42 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["S"]}
+tp @s 40 197 37 0 0
+wait 40
+item replace entity @s weapon.mainhand with minecraft:white_harness
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+jar
+wait 30
+tp @s 41.5 197 38.6 0 0
+wait 10
+lookat happy_ghast 2
+observe 40
+key use
+wait 50
+observe 20
+riding cloud_board
+view 1
+look 0 35
+wait 10
+shot c_behind_above
+look 60 30
+wait 10
+shot c_behind_side
+view 2
+look 0 -35
+wait 10
+shot c_front_above
+look -40 -15
+wait 10
+shot c_front_side
+# fly over the clouds (every frame, the camera riding along beside it)
+view 1
+look 20 8
+wait 5
+frames f_cloud_fly 90
+wait 5
+observe 20
+key forward hold 80
+wait 10
+inspect me
+shot c_after_fly
+view 2
+look 0 -30
+wait 5
+shot c_after_fly_2
+view 0
+hud on
+report done

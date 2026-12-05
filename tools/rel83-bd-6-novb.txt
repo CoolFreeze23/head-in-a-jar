@@ -1,0 +1,294 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 6, WITHOUT Vanilla Backport (run with SMOKE_MODS=novb): the game plays as 0.8.2 plus what
+# works anyway: a lanyarded snow golem on a Farming card drops snowballs in the Pay Drawer at dawn; the Cold Room (a
+# snow golem's head by a chest) puts a snowball in it; the Tethered Post (a cow on staff tied to a fence inside its
+# site, a stop beyond 5 blocks skipped); Labelled Tears on a Grief Counsellor's tear; the three new placard notices.
+# Real input: the clock placed, the Clipboard bound and the stops marked, the hires by Lanyard, the cards printed and
+# given by hand, the saw into a jar, heads placed and fed, the lead on the cow and on the fence, a placard used.
+# Setup (named): noon frozen, mobs off; items given; creatures summoned held still (NoAI; the golem worn down for the
+# saw's rule); the ghast's head given in its Executive jar (no live ghast in a flat world); the dawns by /time; the
+# wall and the other notices by setblock.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:staff_lanyard 3
+item replace entity @s hotbar.1 with headinajar:time_clock
+item replace entity @s hotbar.2 with headinajar:clipboard
+item replace entity @s hotbar.3 with minecraft:paper 8
+item replace entity @s hotbar.4 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with minecraft:lead 2
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.0 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.1 with minecraft:oak_fence 2
+# --- the clock by Use; the Clipboard bound; a Pick-Up near the post and a Drop-Off far from it ---
+tp @s 0.5 -60 -1.5 0 60
+wait 5
+hotbar 2
+lookpos 0.5 -60.05 0.5
+key use
+wait 10
+inspect blocks time_clock -3 -62 -3 3 -58 3
+hotbar 3
+lookpos 0.5 -59.7 0.5
+key use
+wait 10
+setblock 7 -60 -8 minecraft:chest[facing=north]
+setblock -10 -60 -8 minecraft:chest[facing=north]
+item replace block 7 -60 -8 container.0 with minecraft:cobblestone 16
+tp @s 7.5 -60 -10.5 0 30
+wait 3
+lookpos 7.5 -59.5 -7.5
+key use
+wait 10
+tp @s -9.5 -60 -10.5 0 30
+wait 3
+lookpos -9.5 -59.5 -7.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+# a field: two corner blocks by Use of the Clipboard
+tp @s -7.5 -60 1.5 0 30
+wait 3
+lookpos -7.5 -60.0 3.5
+key use
+wait 10
+lookpos -5.5 -60.0 4.5
+key use
+wait 10
+# --- the snow golem: hired by the Lanyard, a Farming card printed and given by hand ---
+summon minecraft:snow_golem -4 -60 4 {NoAI:1b,Rotation:[180f,0f],Tags:["G"],PersistenceRequired:1b}
+summon minecraft:cow 3 -60 -9 {NoAI:1b,Rotation:[0f,0f],Tags:["C"],PersistenceRequired:1b}
+wait 10
+tp @s -3.5 -60 1.5 0 0
+lookat snow_golem 1
+hotbar 1
+key use
+wait 20
+stafffile snow_golem
+hotbar 3
+lookat snow_golem 1
+key use
+wait 10
+tp @s -3.5 -60 -1.5 0 0
+look 0 -90
+hotbar 3
+key use
+wait 10
+widgets
+widget "Farming"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s -3.5 -60 1.5 0 0
+lookat snow_golem 1
+hotbar 8
+key use
+wait 10
+stafffile snow_golem
+execute as @e[tag=G] run data merge entity @s {NoAI:0b}
+# --- the cow: hired, a Hauling card, tied to a fence knot inside the site (the Tethered Post) ---
+setblock 4 -60 -6 minecraft:oak_fence
+tp @s 3.5 -60 -5.5 180 0
+lookat cow 1
+hotbar 1
+key use
+wait 20
+lookat cow 1
+hotbar 6
+key use
+wait 10
+lookpos 4.5 -59.5 -5.5
+key use
+wait 10
+inspect near leash 12
+hotbar 3
+lookat cow 1
+key use
+wait 10
+look 0 -90
+hotbar 3
+key use
+wait 10
+widget "Hauling"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+lookat cow 1
+hotbar 8
+key use
+wait 10
+execute as @e[tag=C] run data merge entity @s {NoAI:0b}
+inspect near cow 12
+inspect near leash 12
+gamemode spectator
+hud off
+tp @s 0 -56 -16 -20 25
+wait 5
+frames f_tether 200
+wait 60
+inspect near cow 16
+wait 70
+inspect near cow 16
+wait 75
+shot t_tethered
+inspect near cow 16
+inspect block 7 -60 -8
+inspect block -10 -60 -8
+gamemode survival
+hud on
+# --- the Cold Room: a snow golem's head by the saw (a jar in the off hand), placed by a chest, fed ---
+summon minecraft:snow_golem -14 -60 -14 {NoAI:1b,Health:2f,Pumpkin:0b,Rotation:[0f,0f]}
+setblock -12 -60 -18 minecraft:chest[facing=south]
+wait 10
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+tp @s -13.5 -60 -12.2 180 10
+lookat snow_golem 1
+hotbar 5
+key use
+wait 30
+item replace entity @s weapon.offhand with air
+press e
+wait 8
+slot item:headinajar:jarred_head@snow_golem
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s -12.5 -60 -15.5 180 40
+hotbar 8
+lookpos -12.5 -60.05 -17.5
+key use
+wait 10
+inspect blocks jarred_head -16 -61 -20 -9 -58 -14
+hotbar 7
+lookpos -12.5 -59.5 -17.5
+key use
+wait 10
+headfile -13 -60 -18
+# --- a Grief Counsellor: a ghast's head in its Executive jar (given), placed and fed ---
+press e
+wait 8
+slot inv:9
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+item replace entity @s hotbar.8 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{},Jar:"headinajar:executive_life_support_jar"}]
+tp @s 12.5 -60 -14.5 0 20
+wait 5
+lookpos 12.5 -60.0 -11.5
+hotbar 9
+key use
+wait 20
+lookpos 12.5 -59.5 -11.5
+hotbar 7
+key use
+wait 20
+inspect block 12 -60 -12
+# --- three dawns (the Cold Room head and the Counsellor read after each) ---
+inspect block 0 -60 0
+time add 24000
+wait 60
+inspect block 0 -60 0
+inspect block -12 -60 -18
+inspect block -13 -60 -18
+inspect near item 40
+stafffile snow_golem
+time add 24000
+wait 60
+inspect block 0 -60 0
+inspect block -12 -60 -18
+inspect block -13 -60 -18
+inspect near item 40
+time add 24000
+wait 60
+inspect block 0 -60 0
+inspect block -12 -60 -18
+inspect block -13 -60 -18
+inspect near item 40
+# the Counsellor's tears picked up and held with their name
+tp @s 12.5 -60 -12.6 0 30
+wait 20
+inspect me
+press e
+wait 8
+slot item:minecraft:ghast_tear
+wait 2
+slot inv:2
+wait 2
+press escape
+wait 3
+hotbar 3
+wait 10
+tooltip on
+shot n_tear_held
+tooltip off
+# the Pay Drawer and the Cold Room's chest, open by Use
+tp @s -11.5 -60 -20.5 0 20
+lookpos -11.5 -59.5 -17.5
+key use
+wait 15
+shot n_coldroom_chest
+press escape
+wait 5
+# --- the placard wall ---
+fill 24 -60 26 36 -55 26 minecraft:stone_bricks
+setblock 27 -57 25 headinajar:safety_placard[facing=north,notice=2]
+setblock 28 -57 25 headinajar:safety_placard_addendum[facing=north,notice=21]
+setblock 29 -57 25 headinajar:safety_placard_addendum[facing=north,notice=22]
+setblock 30 -57 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+setblock 31 -57 25 headinajar:safety_placard[facing=north,notice=14]
+setblock 29 -59 25 headinajar:safety_placard[facing=north,notice=20]
+tp @s 29.5 -60 23.5 0 0
+wait 20
+lookpos 29.5 -58.5 25.9
+wait 3
+observe 30
+key use
+wait 30
+observe 20
+inspect block 29 -59 25
+gamemode spectator
+hud off
+tp @s 29.5 -59 21.5 0 -12
+wait 20
+shot n_wall_day
+time set 18000
+wait 30
+shot n_wall_night
+hud on
+report done

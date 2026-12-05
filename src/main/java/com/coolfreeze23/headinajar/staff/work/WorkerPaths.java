@@ -64,6 +64,17 @@ public final class WorkerPaths {
             giveUp(mob, d, urgent);
             return Result.FAILED;
         }
+        // 0.8.3, the Tethered Post: tied to a fence knot inside its site, it works within reach of the knot
+        BlockPos knot = Tether.knot(mob, d);
+        if (knot != null) {
+            if (!Tether.reaches(knot, to)) {
+                boolean was = givenUp(d);
+                d.pathFails = RETRIES + 1;
+                if (!was && !urgent) Workforce.say(mob, "tethered");
+                return Result.FAILED;
+            }
+            box = Tether.clip(knot, box);
+        }
         if (Movers.arrived(mob, to) || Movers.onTheWay(mob, to)) return Result.WALKING;
         if (!Movers.canPlanNow(mob)) return Result.WAIT;
         if (givenUp(d)) {

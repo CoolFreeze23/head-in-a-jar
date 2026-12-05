@@ -28,6 +28,16 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     private boolean compact;
     /** A botched cut piped its head here upside down; it rights itself at this game time (0: upright). */
     private long upsideDownUntil;
+    /**
+     * 0.8.3, Rehydration Therapy (the Graduate Scheme): a dried ghast in the seat, its stage 1-4 (0: none), how far into
+     * the stage it is, whether this stage's saline has been drawn, the item it came as (its donation goes with it), and
+     * who admitted it ({@code airship.Therapy}).
+     */
+    private int ghastStage, stageTicks;
+    private boolean stageFed;
+    private ItemStack patient = ItemStack.EMPTY;
+    private UUID admitter;
+    private String admitterName = "";
     private final Buffer energy = new Buffer(50_000, 2_000, 0, this::setChanged);
     private final net.neoforged.neoforge.fluids.capability.templates.FluidTank saline =
             new net.neoforged.neoforge.fluids.capability.templates.FluidTank(4000, f -> f.getFluid().isSame(com.coolfreeze23.headinajar.registry.ModFluids.SALINE.source.get())) {
@@ -104,12 +114,22 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         else if (wantsSaline && saline.getFluidAmount() == 0) lamp = com.coolfreeze23.headinajar.machine.MachineLamp.WAIT;
         else if (toppingUp) lamp = com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
         else lamp = com.coolfreeze23.headinajar.machine.MachineLamp.READY;
+        // 0.8.3: a dried ghast in therapy: working while it hydrates, waiting with no saline for the next stage
+        boolean working = toppingUp;
+        if (ghastStage > 0) {
+            boolean dry = !stageFed && saline.getFluidAmount() < com.coolfreeze23.headinajar.airship.Therapy.STAGE_SALINE;
+            lamp = !powered ? com.coolfreeze23.headinajar.machine.MachineLamp.LOW : dry ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT
+                    : com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
+            working = powered && !dry;
+        }
         kit.level(LifeSupportCradleBlock.SALINE, com.coolfreeze23.headinajar.machine.MachineLamp.step(saline.getFluidAmount(), saline.getCapacity()));
-        kit.tick(lamp, toppingUp, false, 0);
+        kit.tick(lamp, working, false, 0);
     }
 
     @Override
     public void writeSync(CompoundTag tag) {
+        // 0.8.3: a dried ghast in therapy, its stage (an older client ignores the key)
+        if (ghastStage > 0) tag.putInt("GhastStage", ghastStage);
         if (owner == null) return;
         tag.putUUID("Owner", owner);
         tag.putString("OwnerName", ownerName);
@@ -133,6 +153,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         toppingUp = tag.getBoolean("Topping");
         dockedAt = tag.contains("DockedAt") ? tag.getLong("DockedAt") : Long.MIN_VALUE / 2;
         upsideDownUntil = tag.getLong("UpsideDownUntil");
+        readTherapy(tag);
     }
 
     @Override
@@ -181,7 +202,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         LifeSupportCradleBlockEntity best = null;
         double bestDist = Double.MAX_VALUE;
         for (BlockPos p : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
-            if (level.getBlockEntity(p) instanceof LifeSupportCradleBlockEntity cradle && cradle.isEmpty()) {
+            if (level.getBlockEntity(p) instanceof LifeSupportCradleBlockEntity cradle && cradle.free()) {
                 double d = p.distSqr(center);
                 if (d < bestDist) {
                     bestDist = d;
@@ -194,6 +215,65 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     public boolean isEmpty() {
         return owner == null;
+    }
+
+    /** No head docked and no dried ghast in therapy: a head may be docked here. */
+    public boolean free() {
+        return owner == null && ghastStage == 0;
+    }
+
+    // --- 0.8.3, Rehydration Therapy (airship.Therapy holds the rules) -----------------------------------------------
+
+    /** The dried ghast's stage, 1 to 4, while one is in therapy here; 0 otherwise (synced as {@code GhastStage}). */
+    public int ghastStage() {
+        return ghastStage;
+    }
+
+    public boolean inTherapy() {
+        return ghastStage > 0;
+    }
+
+    public int stageTicks() {
+        return stageTicks;
+    }
+
+    public boolean stageFed() {
+        return stageFed;
+    }
+
+    public ItemStack patient() {
+        return patient;
+    }
+
+    public UUID admitter() {
+        return admitter;
+    }
+
+    public String admitterName() {
+        return admitterName;
+    }
+
+    /** Sets where the therapy is (the server's {@code Therapy}); stage 0 ends it and forgets the patient. */
+    public void therapy(int stage, int ticks, boolean fed) {
+        boolean shown = stage != ghastStage;
+        ghastStage = stage;
+        stageTicks = ticks;
+        stageFed = fed;
+        if (stage == 0) {
+            patient = ItemStack.EMPTY;
+            admitter = null;
+            admitterName = "";
+        }
+        if (shown) changed();
+        else setChanged();
+    }
+
+    /** A dried ghast is admitted: stage 1, nothing drawn yet. */
+    public void admit(ItemStack driedGhast, UUID by, String byName) {
+        patient = driedGhast.copyWithCount(1);
+        admitter = by;
+        admitterName = byName == null ? "" : byName;
+        therapy(1, 0, false);
     }
 
     public UUID owner() {
@@ -260,6 +340,11 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, LifeSupportCradleBlockEntity cradle) {
+        // 0.8.3: a dried ghast in therapy hydrates (no head can be docked meanwhile)
+        if (cradle.ghastStage > 0) {
+            if (level.getGameTime() % 20 == 0 && level instanceof ServerLevel server) com.coolfreeze23.headinajar.airship.Therapy.tick(server, cradle);
+            return;
+        }
         if (cradle.owner == null && level.getGameTime() % 20 == 0) cradle.restSitter(level, pos);
         if (cradle.owner == null || level.getGameTime() % 20 != 0 || level.getServer() == null) return;
         cradle.upkeep(level.getServer().getPlayerList().getPlayer(cradle.owner), level.getGameTime());
@@ -344,6 +429,16 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             if (compact) tag.putBoolean("Compact", true);
             if (upsideDownUntil > 0) tag.putLong("UpsideDownUntil", upsideDownUntil);
         }
+        if (ghastStage > 0) {
+            CompoundTag t = new CompoundTag();
+            t.putInt("Stage", ghastStage);
+            t.putInt("Ticks", stageTicks);
+            if (stageFed) t.putBoolean("Fed", true);
+            if (!patient.isEmpty()) t.put("Patient", patient.save(registries));
+            if (admitter != null) t.putUUID("By", admitter);
+            t.putString("ByName", admitterName);
+            tag.put("Therapy", t);
+        }
     }
 
     @Override
@@ -356,6 +451,13 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         goggles = ItemStack.parseOptional(registries, tag.getCompound("Goggles"));
         compact = tag.getBoolean("Compact");
         upsideDownUntil = tag.getLong("UpsideDownUntil");
+        CompoundTag t = tag.getCompound("Therapy");
+        ghastStage = Math.max(0, Math.min(4, t.getInt("Stage")));
+        stageTicks = t.getInt("Ticks");
+        stageFed = t.getBoolean("Fed");
+        patient = t.contains("Patient") ? ItemStack.parseOptional(registries, t.getCompound("Patient")) : ItemStack.EMPTY;
+        admitter = t.hasUUID("By") ? t.getUUID("By") : null;
+        admitterName = t.getString("ByName");
     }
 
     /** Only what a client draws (never the save); never empty: an empty update is skipped by the client, which would keep drawing a head that left. */
@@ -369,5 +471,64 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    // --- 0.8.3, Stage by Stage: what a client draws of a dried ghast in Rehydration Therapy ------------------------
+
+    /** How far the dried ghast floats off the seat at each stage (px): it fills, and a filled ghast floats. */
+    public static final int[] STAGE_LIFT = {0, 1, 2, 3};
+    /** The bellows' breath at each stage (ticks): faster as the chair fills it. */
+    public static final int[] STAGE_BREATH = {60, 50, 40, 30};
+    /** Client: when this client saw the therapy begin, and when it saw the ghastling leave ({@code Fx.GHAST_HATCH}). */
+    private long ghastSeenAt = Long.MIN_VALUE / 2, hatchSeenAt = Long.MIN_VALUE / 2;
+    /** Client: the dried ghast's lift easing from one stage's to the next over {@link #LIFT_TICKS}. */
+    private float liftFrom, liftTo;
+    private long liftStart = Long.MIN_VALUE / 2;
+    private static final int LIFT_TICKS = 20;
+
+    /** Client: reads {@code GhastStage} (written into the sync tag by the therapy; absent: no dried ghast). */
+    private void readTherapy(CompoundTag tag) {
+        setGhastStage(tag.getInt("GhastStage"));
+    }
+
+    /** Client: a stage seen (from the sync tag, or a setup verb that drives the look before the therapy exists). */
+    public void setGhastStage(int stage) {
+        stage = Math.max(0, Math.min(4, stage));
+        long now = level == null ? 0 : level.getGameTime();
+        if (stage > 0 && ghastStage == 0) {
+            ghastSeenAt = now;
+            liftFrom = liftTo = STAGE_LIFT[stage - 1];
+            liftStart = Long.MIN_VALUE / 2;
+        } else if (stage > 0 && stage != ghastStage) {
+            liftFrom = lift(now);
+            liftTo = STAGE_LIFT[stage - 1];
+            liftStart = now;
+        }
+        ghastStage = stage;
+    }
+
+    /** Client: the ghastling left the chair (the blanket is flung off now, whether or not the stage has gone yet). */
+    public void hatchSeen() {
+        if (level != null) hatchSeenAt = level.getGameTime();
+    }
+
+    /**
+     * Client: a dried ghast sits in the chair now (in therapy, not yet seen to hatch, and there is a dried ghast in this
+     * game to draw: without the supplier the chair stays as it was, whatever a server says).
+     */
+    public boolean drawTherapy() {
+        return ghastStage > 0 && hatchSeenAt < ghastSeenAt && com.coolfreeze23.headinajar.airship.Airship.driedGhast().isPresent();
+    }
+
+    /** Client: when the therapy was first seen here (the admit clip runs from it). */
+    public long ghastSeenAt() {
+        return ghastSeenAt;
+    }
+
+    /** Client: the dried ghast's lift off the seat now (px), eased between stages (easeInOutSine). */
+    public float lift(double now) {
+        double t = Math.max(0, Math.min(1, (now - liftStart) / LIFT_TICKS));
+        double e = -(Math.cos(Math.PI * t) - 1) / 2;
+        return (float) (liftFrom + (liftTo - liftFrom) * e);
     }
 }

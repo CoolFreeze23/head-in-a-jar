@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:non_human_resources",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "airmail"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "advancements.headinajar.airmail.title",
+      "fallback": "Airmail"
+    },
+    "description": {
+      "translate": "advancements.headinajar.airmail.description",
+      "fallback": "Have a happy ghast make 50 trips. It did not ask where to."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

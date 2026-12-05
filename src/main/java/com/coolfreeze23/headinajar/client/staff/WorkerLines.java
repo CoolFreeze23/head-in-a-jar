@@ -213,6 +213,8 @@ public final class WorkerLines {
             double y = at.y + (tag == null ? e.getBbHeight() : tag.y) + 0.5 + (named(e) ? 0.3 : 0.05);
             // over a seated secondee's jar (0.7.1)
             y += com.coolfreeze23.headinajar.client.second.SecondeeLayer.lift(e);
+            // over anyone standing on it (0.8.3: "Please do not stand on colleagues." is not hidden behind the colleague)
+            y += standingOn(e);
             double dx = at.x - cam.x, dy = y - cam.y, dz = at.z - cam.z;
             if (dx * dx + dy * dy + dz * dz > RANGE * RANGE) continue;
             Wrapped w = wrap(line, font, language);
@@ -257,5 +259,16 @@ public final class WorkerLines {
     private static int argb(float alpha, int rgb) {
         int a = Math.max(5, Math.round(255 * alpha));
         return a << 24 | rgb;
+    }
+
+    /** How far to lift a line over the players standing on this creature's top (a happy ghast's back): none if nobody. */
+    static double standingOn(Entity e) {
+        net.minecraft.world.phys.AABB top = e.getBoundingBox();
+        net.minecraft.world.phys.AABB probe = new net.minecraft.world.phys.AABB(top.minX, top.maxY - 0.1, top.minZ, top.maxX, top.maxY + 0.6, top.maxZ);
+        double lift = 0;
+        for (net.minecraft.world.entity.player.Player p : e.level().getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, probe)) {
+            if (p.getVehicle() != e) lift = Math.max(lift, p.getBbHeight() + 0.2);
+        }
+        return lift;
     }
 }

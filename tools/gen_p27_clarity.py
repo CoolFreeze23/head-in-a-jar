@@ -351,9 +351,12 @@ def emit_handbook(EN, PT, write):
             # a page locked behind an advancement shows once its reader has it (0.8.2: the appendix's fragments)
             for n, adv in e.get('locks', {}).items():
                 pages[n]['advancement'] = adv
-            write(f'{base}/entries/{e["cat"]}/{e["id"]}.json', {
-                'name': e[lang], 'icon': e['icon'], 'category': f'headinajar:{e["cat"]}', 'sortnum': e.get('sort', 0),
-                'pages': pages})
+            # an entry that exists only with another mod (0.8.3: the supplier's ghast paperwork) carries Patchouli's flag
+            entry = {'name': e[lang], 'icon': e['icon'], 'category': f'headinajar:{e["cat"]}', 'sortnum': e.get('sort', 0),
+                     'pages': pages}
+            if 'flag' in e:
+                entry['flag'] = e['flag']
+            write(f'{base}/entries/{e["cat"]}/{e["id"]}.json', entry)
     for item, (en, pt) in jei.items():
         key = 'jei.headinajar.' + item.split(':', 1)[1]
         EN[key], PT[key] = en, pt
@@ -368,6 +371,9 @@ def emit_handbook(EN, PT, write):
     pages.append(contents)
     first_of = {}
     for e in entries:
+        # a printed book cannot tell which mods are loaded: a flagged entry is Patchouli's alone
+        if 'flag' in e:
+            continue
         raw = expand(e, 'en', EN)
         en_parts, pt_parts = entry_pages(e, 'en', EN), entry_pages(e, 'pt', PT)
         for n, p in enumerate(raw):

@@ -1,0 +1,159 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 4b (the Cure again: run 4's gloom went on the wrong head):
+# run 4 (items 3, 8, 9): the Chief Happiness Officer by real input: a worn happy ghast sawn into an
+# Executive jar, placed and fed by hand; its four bells; the Cure filmed twice (from the side: valve, arc, splat, the head
+# sitting up; then face-on to the struck glass); the Warm Glass close; Visitor Hours close with a real ghastling; a second
+# happy ghast head in a Cerebral Array by its screen, its energy by clear weather and in rain.
+# Setup (named): noon frozen, mobs off, items given; the ghasts summoned at 2 health (a worn ghast, the saw's rule) and
+# held still; the cow head's jar (`jarhead`, the saw's result) and its gloom (`grievanceforcheck head`: a grievance takes
+# two dawns under 15); a second day by /time for the second cure; the ghastling summoned; the Array's energy read by
+# `inspect block`; the camera a spectator or `watch`.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.4 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with minecraft:snowball 8
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.0 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.1 with headinajar:nutrient_broth_bucket
+item replace entity @s inventory.2 with headinajar:cerebral_array
+summon minecraft:happy_ghast 22 -60 -2 {NoAI:1b,Health:2f,Rotation:[0f,0f]}
+summon minecraft:happy_ghast 32 -60 -2 {NoAI:1b,Health:2f,Rotation:[0f,0f]}
+bystander spawn 24 -60 11 160
+wait 10
+# --- the saw, an Executive jar in the off hand, twice ---
+item replace entity @s weapon.offhand with headinajar:executive_life_support_jar
+tp @s 22.5 -60 2.0 180 0
+lookat happy_ghast 2
+hotbar 5
+observe 40
+key use
+wait 40
+item replace entity @s weapon.offhand with headinajar:executive_life_support_jar
+tp @s 32.5 -60 2.0 180 0
+lookat happy_ghast 2
+key use
+wait 40
+observe 20
+item replace entity @s weapon.offhand with air
+# --- the officer placed on a plinth by hand and fed; the cow head raised a block, 4 north of it ---
+press e
+wait 8
+slot item:headinajar:jarred_head@happy_ghast
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s 20.5 -60 7.5 180 40
+hotbar 8
+lookpos 20.5 -60.05 5.5
+key use
+wait 10
+hotbar 7
+lookpos 20.5 -59.5 5.5
+key use
+wait 10
+setblock 20 -60 1 minecraft:polished_andesite
+jarhead minecraft:cow 20 -59 1
+wait 10
+press e
+wait 8
+slot inv:9
+wait 2
+slot inv:6
+wait 2
+press escape
+wait 3
+tp @s 20.5 -59 -1.5 0 40
+wait 5
+hotbar 7
+lookpos 20.5 -58.5 1.5
+key use
+wait 10
+inspect blocks jarred_head 15 -61 -3 30 -57 10
+headfile 20 -60 5
+headfile 20 -59 1
+# --- the four bells (empty hand on the officer) ---
+tp @s 20.5 -60 7.5 180 30
+wait 5
+hotbar 9
+lookpos 20.5 -59.4 5.5
+observe 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+observe 20
+gamemode spectator
+hud off
+# --- the Cure, day 1: from the side ---
+tp @s 20.5 -59 -1.5 0 40
+wait 5
+grievanceforcheck head
+wait 30
+headfile 20 -59 1
+gamemode survival
+tp @s 20.5 -60 7.5 180 30
+wait 5
+hotbar 6
+lookpos 20.5 -59.4 5.5
+watch 24.6 -58.3 3.4 90 10
+wait 5
+bystander mark
+frames f_cure_side 110
+wait 8
+observe 60
+key use
+wait 60
+observe 20
+shot u_after_side
+bystander packets headinajar|sound|actionbar
+headfile 20 -59 1
+watch off
+view 0
+# --- the Cure, day 2: face-on to the struck glass (the cow jar's south face), from just north of the officer ---
+time add 24000
+wait 30
+tp @s 20.5 -59 -1.5 0 40
+wait 5
+grievanceforcheck head
+wait 30
+headfile 20 -59 1
+tp @s 20.5 -60 7.5 180 30
+wait 5
+hotbar 6
+lookpos 20.5 -59.4 5.5
+watch 20.5 -58.45 3.9 180 8
+wait 5
+bystander mark
+frames f_cure_face 110
+wait 8
+observe 60
+key use
+wait 60
+observe 20
+shot u_after_face
+bystander packets headinajar|sound|actionbar
+headfile 20 -59 1
+watch 20.5 -58.6 2.9 180 10
+wait 5
+shot u_splat_close
+watch off
+view 0
+hud on
+report done

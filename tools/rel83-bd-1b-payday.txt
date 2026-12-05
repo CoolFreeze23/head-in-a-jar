@@ -1,0 +1,100 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 1b: Payday Catch from a real dawn pay (af's Fx.WAGE_THROW) with a lanyarded snow golem on the
+# site: the golem throws the wage, the Team Lead ghast catches it. Two dawns, two cameras.
+# Real input: the clock placed, both hires by the Staff Lanyard.
+# Setup (named): noon frozen, mobs off; items given; the hopper of snowballs that stocks the Pay Drawer; the creatures
+# summoned held still for the hires, then given their AI so they join and punch in at the clock, then held still
+# (NoAI) in framed places for the films; the Team Lead grade (teamleadforpromotion: it takes 1,000 tasks); the days
+# passed by /time with the daylight cycle on across each dawn (the clock's own dawn); the camera a spectator; the
+# Bystander as the second player.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:staff_lanyard 2
+item replace entity @s hotbar.1 with headinajar:time_clock
+tp @s 0.5 -60 -1.5 0 60
+wait 5
+hotbar 2
+lookpos 0.5 -60.05 0.5
+key use
+wait 10
+setblock 0 -59 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:snowball",count:16}]}
+summon minecraft:happy_ghast 0 -60 -9 {NoAI:1b,Rotation:[180f,0f],Tags:["A"],PersistenceRequired:1b}
+summon minecraft:snow_golem -3 -60 -15 {NoAI:1b,Rotation:[0f,0f],Tags:["G"],PersistenceRequired:1b}
+wait 20
+tp @s 0.5 -60 -12.8 0 0
+wait 3
+lookat happy_ghast 2
+hotbar 1
+observe 40
+key use
+wait 40
+observe 20
+teamleadforpromotion
+tp @s -2.5 -60 -17.0 0 0
+wait 3
+lookat snow_golem 1
+observe 30
+key use
+wait 30
+observe 20
+execute as @e[tag=A] run data merge entity @s {NoAI:0b}
+execute as @e[tag=G] run data merge entity @s {NoAI:0b}
+gamemode spectator
+wait 300
+inspect block 0 -60 0
+stafffile happy_ghast
+stafffile snow_golem
+# frozen in framed places: the ghast's face north, the golem in front of it to the east
+data merge entity @e[tag=A,limit=1] {NoAI:1b,NoGravity:1b}
+tp @e[tag=A] -8 -55 -9 180 0
+data merge entity @e[tag=G,limit=1] {NoAI:1b}
+tp @e[tag=G] -4 -60 -15 30 0
+bystander spawn -10 -60 -20 0
+hud off
+wait 30
+# --- dawn 1, from the front-left at about 11 blocks ---
+tp @s -15 -56 -20 0 0
+lookpos -6.5 -56 -12.5
+wait 5
+shot p_before_1
+time set 23930
+wait 25
+gamerule doDaylightCycle true
+bystander mark
+frames f_payday1 110
+wait 115
+gamerule doDaylightCycle false
+bystander packets headinajar|sound
+stafffile happy_ghast
+# --- dawn 2, from in front of the face at about 7 blocks ---
+tp @s -7.5 -54.6 -18 0 0
+lookpos -7 -55.5 -11
+wait 5
+time set 47930
+wait 25
+gamerule doDaylightCycle true
+bystander mark
+frames f_payday2 110
+wait 115
+gamerule doDaylightCycle false
+bystander packets headinajar|sound
+stafffile happy_ghast
+time set 54000
+wait 30
+shot p_after_day
+time set 66000
+wait 30
+shot p_after_night
+hud on
+report done

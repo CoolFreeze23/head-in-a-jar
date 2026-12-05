@@ -1,0 +1,111 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ghast_tie",
+        "texture_width": 256,
+        "texture_height": 32,
+        "visible_bounds_width": 5,
+        "visible_bounds_height": 6,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tie",
+          "pivot": [
+            16,
+            12,
+            -34
+          ],
+          "cubes": [
+            {
+              "origin": [
+                12,
+                4,
+                -36
+              ],
+              "size": [
+                8,
+                8,
+                4
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                13,
+                -4,
+                -34
+              ],
+              "size": [
+                6,
+                8,
+                2
+              ],
+              "uv": [
+                20,
+                0
+              ]
+            },
+            {
+              "origin": [
+                12,
+                -18,
+                -34
+              ],
+              "size": [
+                8,
+                14,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                14,
+                -22,
+                -34
+              ],
+              "size": [
+                4,
+                4,
+                2
+              ],
+              "uv": [
+                36,
+                0
+              ]
+            },
+            {
+              "origin": [
+                15,
+                -24,
+                -34
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                48,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -26,12 +26,15 @@
     "genes.EndermanSightMixin",
     "SunBurnMixin",
     "StaffLeashMixin",
+    "StaffTetherMixin",
     "VillagerAccessor",
     "QuirkPiglinAccessor",
     "QuirkVillagerAccessor",
     "StaffHorseGrazeMixin",
     "DiscontinuedRecordMixin",
-    "BrushableFindMixin"
+    "BrushableFindMixin",
+    "BargeMixin",
+    "DriedGhastCraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

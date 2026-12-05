@@ -1,0 +1,17 @@
+# The Cure (0.8.3), frame 3 of 3: what is left, a thin ring of melt and a run down the glass; 3.25-5 s, fading out
+# over its last second in code.
+texture: entity/jar_splat_2.png
+size: 8x8
+key:
+  ..  clear
+  sr  glass.1 @200
+  sw  glass.3 @180
+pixels:
+.. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. ..
+.. .. sr sw sw sr .. ..
+.. sr .. .. .. .. sr ..
+.. .. sw .. .. sw sr ..
+.. .. sr sw sr .. sw ..
+.. .. .. .. .. .. sr ..
+.. .. .. .. .. .. .. ..

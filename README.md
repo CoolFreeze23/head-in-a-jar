@@ -17,7 +17,7 @@ Prospective employees may tour the premises first at the
 *The operation, seen by a colleague (shown at double speed). Sit down with **Use** and hold the Sign button on its screen.*
 
 Fully playable in **English** and **Brazilian Portuguese** (every line of text, the handbook, the advancements and
-DOLORES's voice). This page describes release **0.7.2**.
+DOLORES's voice). This page describes release **0.8.3**.
 
 ## Requirements
 
@@ -187,7 +187,8 @@ A jar never gets hungry and cannot drown. A linked body cannot wear a helmet: it
 Without an Arm, a jar can still work every Noggin & Sons block with a menu or a status: the Body Printer, Saline Mixer,
 Charging Dock, Life Support Cradle, Galvanic Pile, Leyden Jar, Tesla Node, Relay Masts, Signal Jammer, Safety Placard,
 Separation Chair and the other departments' machines. It can read them, not pour things into them: whatever it holds is
-not used on the block. It can also **Use** its own body, a host or shell to climb onto, a boat or a minecart.
+not used on the block. It can also **Use** its own body, a host or shell to climb onto, a boat or a minecart, or a
+harnessed happy ghast (front seat; with Vanilla Backport, see [Getting about as a jar](#getting-about-as-a-jar)).
 
 A **real death** in jar form ends the arrangement. Your modules, goggles and Collar Cam drop where you were. The jar
 itself is not returned. Your idle body falls down for good. You respawn with your head on. A real death also happens
@@ -325,6 +326,11 @@ saline and glass. With Jade showing its box at the top centre, the bar moves dow
 - **What surrounds you** multiplies it: under water x0.6 (not with a Waterproof Seal), deep underground with no sky
   above and more than 16 blocks below the surface x0.8, a thunderstorm x0.85, a Nether portal within 8 blocks x0.7,
   the Warden's Darkness x0.5, Mining Fatigue III or worse x0.5.
+- **Head in the Clouds**: flying through the cloud layer (about y 192 to 196) x0.9, by creative or Propeller flight,
+  an elytra, a happy ghast, a flying host or a mecha in the air. Standing on a peak in the clouds changes nothing. The
+  first time: "Staff are reminded that the link is measured in a straight line, and up is a direction." Advancement
+  **Head in the Clouds**: fly linked through the clouds with your head at least 48 blocks below, out of the clouds,
+  and the link above 50%.
 - **Signal Jammer**: someone else's, within 16 blocks, x0.3.
 - **Relay Masts**: your head reaches a mast within your goggles' range, masts reach each other, and the last mast
   reaches your body within its radius (96 blocks, Mk II 192). Each mast in the chain costs 3%.
@@ -497,13 +503,30 @@ first."
 again sits it up. With the **Wheels** module, **Drive** drops the wheels instead (see Jar modules). A jar may also ride
 a boat or a minecart.
 
+**The Rideshare** (with Vanilla Backport). **Use** an adult happy ghast in a harness as a bare jar and you take its
+front seat: a booster seat buckles you in, its goggles come down, and it flies where you look, exactly as it would for
+a player in front (**Jump** climbs). **Sneak** sets you down on its roof, where it holds still and solid under you. "A
+happy ghast has agreed to carry you. It has not signed anything. Please keep it that way." It refuses with no harness
+("No harness, no seat. Fit one with your hands, or ask a colleague."), as a ghastling ("That one is still learning to
+float. Wait until it has grown."), on staff ("That ghast is on the clock. Staff are not company cars."), or with
+someone in front: a stranger ("That ghast is giving someone else a lift. Ask them to trust you.") or a friend ("The
+front seat is taken. Jars ride at the front, or not at all."). Boarding ends a Propeller's flight, and a seated jar
+takes no harm from the walls the ghast flies into. Whichever half of you is left aboard after a **Swap** keeps its
+seat. 500 blocks flown earn **Commuter**.
+
+A jar in a boat tied to a happy ghast's lead is cargo: it cannot paddle, and the lead lifts the boat, jar and all.
+"Air freight for heads. Please keep your lid inside the boat." 100 blocks flown that way earn the hidden **Cargo
+Class**.
+
 ### The Courier
 
 From the **Jar menu** (or `/headoffice courier`), as a jar or in a socket. Thirty seconds later Noggin & Sons sets
 your body down beside you, from anywhere, another dimension included. The fee is 20,000 FE, or all your charge if you
 have less: it never refuses for charge. Refunded if the body can't be found, or if you stop being a jar first. Refusals:
 "Your body is right here. Use it." (under 8 blocks away), "The Courier is already on its way. Thank you for waiting."
-A corpse is delivered too: "one body, deceased".
+A corpse is delivered too: "one body, deceased". Aboard a happy ghast with a free seat, the body is delivered to the
+seat behind you: "Delivered to seat 2, a little damp. Please keep your arms inside the ghast." With none: "No free seat
+aboard. The Courier will deliver once you land."
 
 ### Body death and corpses
 
@@ -886,6 +909,14 @@ alive.
   your head here in a Head Satchel and use it.", "Your head is docked here. Bring a Head Satchel to take it out.", "The
   Cradle's tank is full. Keep the bottle.", "The Cradle takes Cranial Saline only.", "No room to climb in. Clear the
   space above the Cradle."
+- **Rehydration Therapy** (with Vanilla Backport): **Use** a dried ghast on a Cradle with no head, power and at least
+  100 mB of saline. It sits in the chair under the blanket for four stages of about a minute (100 mB of saline a
+  stage, 100 FE a second), going from grey and grimacing to white and smiling and floating a little higher each stage,
+  while the bellows quicken and the chart on the arm gets a red tick. Then the blanket is flung onto the arm and a
+  ghastling floats out, on Work Experience: "Your new colleague is ready. It is a little damp." Dry or unpowered, it
+  waits; broken, the dried ghast comes back ("Therapy interrupted. It will have to start again."). With an empty hand:
+  "In rehydration: stage 2 of 4. Please do not tap the glass." No head docks while a ghast is in therapy. The chart
+  hangs on every Cradle, blank when nobody is in.
 
 ### Safety Placard
 
@@ -894,8 +925,11 @@ alive.
 *A Safety Placard changing notices: **Use** it.*
 
 **Safety Placard**: yellow dye, black dye, yellow dye; yellow dye, ingot, yellow dye (makes 4). Hangs on a wall.
-**Use** it to show the next of nineteen company notices, from "HEADS MUST BE SECURED AT ALL TIMES" to "PLEASE DO NOT
-TAP THE GLASS", "A HEALTHY BODY IS A PRODUCTIVE BODY" among them. The notice is painted on the board in your game's language, and read out above your hotbar.
+**Use** it to show the next of twenty-four company notices, from "HEADS MUST BE SECURED AT ALL TIMES" to "THE GHAST IS
+HAPPY. BE LIKE THE GHAST", "A HEALTHY BODY IS A PRODUCTIVE BODY" among them; with Vanilla Backport, three more for new
+starters. The last three have pictures: a brush and a struck-out pickaxe for "BRUSH, DO NOT BREAK", a tentacle patting
+a head for "MIND THE TENTACLES", and a jarred head pushed into a smile. The notice is painted on the board in your
+game's language, and read out above your hotbar.
 
 ### Materials
 
@@ -1479,12 +1513,13 @@ keep the belt clear and the body fresh.") and **Corporate Wellness**; 100 FE/t f
 **Cardio Department**. Whatever falls from a body on the belt lands at the near end, so a hopper under it collects.
 
 Some bodies refuse: fliers ("A Bat doesn't walk. Try a cow."), swimmers ("Out of its depth."), the ghast ("Ghasts do
-not do cardio."), the strider ("It won't walk on anything but lava."), slimes and magma cubes ("A Slime bounces. The
-belt needs feet."), the iron golem, ravager, warden, hoglin and zoglin ("Iron Golem needs the Industrial Treadmill.
-Head Office has it on order."), Utility Shells and mechas ("Shells run on charge, not cardio."), and any creature with
-its head still on ("Staff with heads use the stairs."). The rates and refusals are a data map,
-`data/<namespace>/data_maps/entity_type/treadmill.json` (`{"fe": 10}` or `{"refuse": "flier"}`), so a modpack can
-add its own creatures; the server value `bodies.treadmillOutput` (100%) scales every rate.
+not do cardio."; a happy ghast: "Happy ghasts do not do cardio either. They are already happy."), the strider ("It
+won't walk on anything but lava."), slimes and magma cubes ("A Slime bounces. The belt needs feet."), the iron golem,
+ravager, warden, hoglin and zoglin ("Iron Golem needs the Industrial Treadmill. Head Office has it on order."),
+Utility Shells and mechas ("Shells run on charge, not cardio."), and any creature with its head still on ("Staff with
+heads use the stairs."). The rates and refusals are a data map,
+`data/<namespace>/data_maps/entity_type/treadmill.json` (`{"fe": 10}` or `{"refuse": "flier"}`), so a modpack can add
+its own creatures; the server value `bodies.treadmillOutput` (100%) scales every rate.
 
 ### The Headless Mule
 
@@ -1613,6 +1648,13 @@ occasionally misplace them."
   site in a world is **Staff No. 0000**: "Joined: before records began. Previous employer: unknown." HR did not issue
   the number and never issues it again; when it dies its employer is told "There was only ever one." Advancement
   **Before Records Began**.
+- **Hydrated on site** (with Vanilla Backport): a ghastling from a dried ghast made of a staff member's tears, or out
+  of a Life Support Cradle, is on file at once, on Work Experience ("Hydrated day 14, from the tears of Gerald
+  (Ghast)."), its employer whoever set it down; a dried ghast with no donor only on its placer's site, as an egg. With
+  no player in sight it shadows the nearest grown creature it can see; if that is your worker with a Job Card, after
+  half its childhood it has learnt the job ("Shadowed Bessie (Cow), Farming. Grown up day 9."), and hired within a day
+  of growing up it joins as an Associate and keeps it (**Graduate Scheme**). Jade: "Graduate. Shadowing Bessie (Cow).
+  Not on the payroll." Zombies and golems are never shadowed.
 - **The file card:** **Sneak** and **Use** a placed head with an empty main hand (whatever is in your other hand): its
   number, name, species, department, employer, the day it joined, morale, wage, jar, genes and history. Its employer, or
   someone they trust, can rename it there (16 characters; the name lives in the file and is never a name tag, so it
@@ -1657,7 +1699,8 @@ occasionally misplace them."
 *A row of staff rung in turn: each nods, says its line over the jar and on your action bar, and Jade gives its title.*
 
 - **A title:** every placed head has a job title, on its tooltip, on Jade and on its file card: a cow is the Canteen
-  Supervisor, a ghast the Grief Counsellor, a phantom the Sleep Auditor; a villager's title is its profession.
+  Supervisor, a ghast the Grief Counsellor, a happy ghast the Chief Happiness Officer, a snow golem the Cold Room, a
+  phantom the Sleep Auditor; a villager's title is its profession.
 - **The bell:** **Use** a placed head with an empty hand. The bell on its plinth rings, the head looks up and nods, and
   it says a line in its own noise with HR's translation, over the jar for 5 seconds for everyone within 16 blocks (each
   in their own language) and on your action bar: "Moo." (HR translates: "Is there a canteen?"). Every species has two
@@ -1689,7 +1732,9 @@ occasionally misplace them."
 | Chicken | Clucks every in-game hour (heard 16 blocks off) and lays a feather at dawn. |
 | Cat | Creepers keep 6 blocks away and phantoms break off their swoop within 16, as from a live cat. At dawn, if its employer slept, a morning gift from the cat's own list. |
 | Blaze | Furnaces, smokers and blast furnaces touching the plinth cook a quarter faster; one blaze per furnace counts. Dislikes rain and water. |
-| Ghast | A Ghast Tear at dawn (two when Disengaged). Wails once a night, heard far off. |
+| Ghast | A Ghast Tear at dawn (two when Disengaged). Wails once a night, heard far off. Each tear carries the Counsellor's number and name, "Ghast Tear (Grief Counsellor No. 0042)", and a paper tag; with Vanilla Backport a dried ghast crafted from them remembers its donor, and the dawn after the ghastling grows up the Counsellor gains 15: "Ooooooh." (HR translates: "Is that mine? It looks like me. It looks happy."). Within 8 of a fed Chief Happiness Officer it cries one tear, never two: "The Grief Counsellor still cries. It cries less." |
+| Happy Ghast (Vanilla Backport) | **The Chief Happiness Officer.** Staff within 8 gain 2 at dawn. A snowball on it, once a day, with a Disengaged or aggrieved head within 8: it throws the snowball at the gloomiest one's jar, which is Content again (40) and its grievance over: "The Chief Happiness Officer has spoken to Sandra. Sandra is fine now. Please do not ask how." With nobody gloomy, the snowball is its wage. Its own morale never falls under 40 ("It refuses to be disengaged. HR has tried."), and its glass fogs from inside every 3 seconds. |
+| Snow Golem | **The Cold Room.** A snowball at dawn into a container touching the plinth ("One snowball, filed in the cold store."), two where it snows, none where a snow golem melts ("It is melting. Slowly. Professionally."). |
 | Piglin | A gold ingot: it inspects it for 6 seconds, then one vanilla barter. Outside the Nether, off a Nether block (netherrack, nylium, soul sand or soil, blackstone, basalt), a fed piglin head turns into a zombified piglin's after 15 seconds, for good; you are warned as you feed it. |
 | Allay | Use any item on it: it takes one (another swaps, the old one back to you). Every 30 seconds it calls one dropped item of that kind within 16 blocks into a container touching the plinth. |
 | Frog | Croaks a minute before rain or a thunderstorm: "Frog head croaks: rain is due within the minute." |
@@ -1706,7 +1751,8 @@ occasionally misplace them."
   head complains over its jar every two minutes in its own voice ("Moo." (HR translates: "I was promised dental.")),
   never in chat; the first time, DOLORES tells its employer. The server value `staff.complaints` silences them.
 - **What moves morale** for a placed head on staff, at dawn: fed +5 (never above 60 from lunch alone); on lunch with an
-  empty bowl -5 (never below 30 from hunger alone); a colleague of its department within 8 blocks +2; a rival within 4
+  empty bowl -5 (never below 30 from hunger alone); a colleague of its department within 8 blocks +2; a ghastling it
+  can see within 8 +1 ("A visitor. How lovely."; heads also turn to watch one go by); a rival within 4
   (villager and zombie villager, pillager or vindicator; skeleton and wolf; piglin and wither skeleton; creeper and cat
   or ocelot; spider and armadillo) -5; something its species dislikes -5 (rain for a bee or an enderman, thunder for a
   panda, open sky for a zombie, skeleton or phantom, a hot biome for a polar bear, the Overworld for a strider, warped
@@ -2375,8 +2421,9 @@ Like the syringes, the leeches never take a creature's last point of health: a f
 
 Put a Blood Sample in. Eight seconds and about 3,000 FE later you have a **DNA Fraction** of the same creature and
 quality, and a **Plasma Vial**. Dragon's Breath spins into an Ender Dragon DNA Fraction of quality 60 and an empty
-bottle. It holds 20,000 FE (up to 1,000 FE a tick). A full output or a flicker of power pauses it ("Paused: output
-full", "Paused: no power"); it carries on where it stopped. Hoppers can feed and empty it.
+bottle. A dried ghast (with Vanilla Backport) spins into a happy ghast DNA Fraction of quality 50, with no vial: "It
+rehydrates slightly." It holds 20,000 FE (up to 1,000 FE a tick). A full output or a flicker of power pauses it
+("Paused: output full", "Paused: no power"); it carries on where it stopped. Hoppers can feed and empty it.
 
 The rotor spins up and its four hangers swing out as it gathers speed. Load one to three samples and it runs lopsided,
 wobbling, with "PLEASE BALANCE ROTOR" on its side; four run smooth. The drawer slides out while its screen is open, and
@@ -2558,7 +2605,7 @@ a moment.", "Guardian Eye needs something in reach to aim at."
 
 *A row's department chip pressed through the departments: the title strip names each one.*
 
-Ninety-one genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
+Ninety-two genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
 department that has a gene you can use (the other mouse button goes back), then **<** and **>** for that department's
 genes. The title strip names the department while you point at its chip ("Legal: Fangs, contracts, axes.").
 Point at a gene's name for its card: full name, department, load and stability, where it fits and, for the forty new
@@ -2583,7 +2630,8 @@ the cow has been found to carry genes after all. HR apologises to the cow." (the
 the Cow**). Old samples and fractions sequence into the new genes: a cow sample kept in a chest since an earlier
 release reads into Ruminant Gut. A Nitwit's sample "Carries no readable genes. HR has checked twice."; every other
 villager still carries Hero's Blood. The zombie horse still carries none; the giant and the illusioner each gave up a
-gene in 0.8.2, from fossils (below), which makes ninety-one.
+gene in 0.8.2, from fossils (below), which makes ninety-one, and the happy ghast's Cloud Nine (0.8.3, below) makes
+ninety-two.
 
 The new genes keep the old rules: stability 5 per load, load 1 to 3 fits a body, load 4 (Phase, Fang Line, Bulldoze,
 Weeping Glands, Levitation Bolt) only a host or a Gene Port, and numbers work at 70% in bodies and hosts. Food, bows,
@@ -2660,6 +2708,21 @@ fraction brings a memo: "Big Boned. Found in a desert well. HR does not know how
 
 </details>
 
+<details><summary>The gene from the happy ghast (0.8.3)</summary>
+
+With Vanilla Backport: sample a happy ghast, or spin a dried ghast in the Centrifuge. A Syringe on a ghastling draws
+half a sample: "Small, and mostly air. Half a sample."
+
+| Gene | Carried by | Kind | What it does | Cost | Load | Takes it |
+|---|---|---|---|---|---|---|
+| **Cloud Nine** | happy ghast | passive | In rain, snow or the cloud band, 1 health every 2 s in a mecha, every 3 s in a body or host. The happy ghast's. | you hum when it rains. It is the company jingle. You do not know the words. There are no words. | 3 | B H M |
+
+Rain or snow counts where it falls on you under open sky; the cloud band is about y 192 to 196. You steam as it heals,
+and a mecha's column of steam shows from far off. The hum comes every 20 seconds in its weather, each carrier on its
+own note ("Someone hums the jingle"); the client option `geneQuirks` mutes other people's.
+
+</details>
+
 <details><summary>Named pairs</summary>
 
 A pair in one strand is named: a synergy adds 10 stability, a conflict takes 15. Most of the new pairs only fit a host
@@ -2695,6 +2758,7 @@ or a Gene Port. Two synergies do something extra: **Spitting Cobra** (Spit Gland
 | **Seabed Survey** | Undertow Stride + Gills | +10 | Walks the seabed. Breathes down there. |
 | **Waterworks** | Weeping Glands + Guardian Eye | +10 | Turns on the waterworks, then the laser. |
 | **Alpine** | Mountain Hooves + Rabbit Spring | +10 | Up the cliff, and down it again. |
+| **Closure** | Cloud Nine + Weeping Glands | +10 | Tears and rain. HR calls it closure. |
 | **Steam** | Blaze Core + Gills | -15 | Fire and water. Pick one. |
 | **Dry Heat** | Blaze Core + Axolotl Regrowth | -15 | The axolotl dries out next to the furnace. |
 | **Excess Baggage** | Ender Blink + Golem Frame | -15 | Iron does not teleport well. |
@@ -2713,6 +2777,7 @@ or a Gene Port. Two synergies do something extra: **Spitting Cobra** (Spit Gland
 | **Job Description** | Tongue + Spit Gland | -15 | One mouth, one job. |
 | **Land Dispute** | Bulldoze + Pollinator | -15 | One grows them, one flattens them. |
 | **Health and Safety** | Phase + Golem Frame | -15 | Mass and phasing do not mix. |
+| **Fire and Rain** | Cloud Nine + Blaze Core | -15 | Rain and fire do not share a desk. |
 
 </details>
 
@@ -2890,6 +2955,8 @@ a second; **Use** a broth bucket on the Array or pipe it in (tank 8,000 mB, show
   "Not carried. The oldest member abstained from progress." (two sniffers: the lower staff number; Staff No. 0000 is
   always the oldest). While it sits, two motions of its own join the agenda, "a heritage listing for the moss" and
   "restore the old gardens".
+- **With Vanilla Backport**, two more motions join the agenda, "a company airship" and "a window seat for every jar",
+  and a Chief Happiness Officer on the Board makes 40 FE/t instead of 20 while rain or snow falls on the Array.
 - The **Dragon Head** is the vanilla one. It makes nothing without a Board Room Core, and only one sits at the head of
   the table: a second makes nothing.
 - The Array holds 500,000 FE and pushes power into every machine touching its lower half. The screen shows broth, FE/t
@@ -3037,7 +3104,8 @@ with room; a clock takes 8 ("Site full: %s staff."). **Use** it (its owner, or s
 
 At each shift staff queue in front of the clock and step up to punch in one at a time (the clock rings its bell for one
 more than 30 seconds late), take a card and go. Off shift they stand round the clock, within 2 blocks of it, facing it;
-staff wider than a block, such as a sniffer, stand back far enough to leave the clock in view. The dial shows the time
+staff wider than a block, such as a sniffer, stand back far enough to leave the clock in view, and a ghast with no
+room in front punches in from another side. The dial shows the time
 of day. Undead within 2 blocks of their own clock do not burn: the clock has an awning. The lamp is green with staff and
 nothing wrong, amber when someone is held up, pulsing amber while they work, red for a refusal. A broken clock drops its
 drawer and rack; its staff stand off site until another clock within 16 blocks takes them.
@@ -3070,11 +3138,30 @@ it alone. While you hold the Clipboard its marks show as chalk lines; nobody els
 What each species can do comes from its staff file (a data pack can change it): villagers do the first four (a Farmer
 farms faster, a Librarian sorts, a Fletcher shoots), zombies haul and guard but "cannot read the labels" (they sort by
 pictogram), skeletons guard with bows, endermen teleport between stops, slimes carry their load inside them, spiders
-climb to high stops, ghasts and allays fly, dolphins and squid work in water, cats and ocelots keep creepers and
-phantoms off the site with no card at all ("Cats have one job."). When a worker stops it says why over its head
-("Nothing on the rack for me.", "Can't get there. Moving on."). Swimmers (a squid, a dolphin, a squid-bodied secondee)
-punch in from the water within reach of the clock; at a clock with no water by it they say "The clock is on dry land. I
-am not."
+climb to high stops, ghasts and allays fly (a happy ghast is Air Freight, below), dolphins and squid work in water,
+cats and ocelots keep creepers and phantoms off the site with no card at all ("Cats have one job."). When a worker
+stops it says why over its head ("Nothing on the rack for me.", "Can't get there. Moving on."). Swimmers (a squid, a
+dolphin, a squid-bodied secondee) punch in from the water within reach of the clock; at a clock with no water by it
+they say "The clock is on dry land. I am not."
+
+**Air Freight** (with Vanilla Backport). A happy ghast hired with the Lanyard is in Logistics: it hauls only, up to
+six stacks a trip, flying over whatever is in the way, for a snowball a day, thrown to it at dawn from the clock or by
+a snow golem of its site and caught in its mouth. It wears a hi-vis band that glows at night, the lanyard and card at
+its own size (with a navy tie at Team Lead), and, while it carries something, a cargo net showing what. It never
+strikes ("Happy ghasts do not strike. HR is studying this."), takes a minute's break when rain or snow starts on it on
+the job ("It is standing in the rain. This is its break."), holds still while anyone stands on it ("Please do not
+stand on colleagues."), follows the Whistle slowly, and cannot be ridden while it works ("Staff may give lifts. Staff
+may not be steered."). On a grievance a tear runs down its face: "It is called a happy ghast. That is a job title, not
+a guarantee." Fifty trips earn **Airmail**.
+
+**The snow golem's jobs.** A lanyarded snow golem on a Farming card puts 8 snowballs in its clock's Pay Drawer at
+dawn, before the wages: "8 snowballs, filed under Payroll." Its head on a plinth is the Cold Room (see [Heads at
+work](#heads-at-work-the-bell-lunch-and-desk-jobs)).
+
+**The Tethered Post.** Tie a worker with a lead to a fence post inside its own site and it stays within 5 blocks of
+the post, on the job, off shift and on its way to the clock; a stop farther off is refused ("Every member of staff has
+a line manager. Some have a line."), and the lead no longer walks it back to the post. A post off site, a lead in a
+player's hand or a Whistle detail is no tether.
 
 **Pictogram Filing.** Hold a pottery sherd and **Use** a Drop-Off you have marked (on a Clipboard or Job Card you
 carry, on a card in your clock's rack, or on a card one of its staff holds): the sherd's picture goes on the face you
@@ -3485,7 +3572,7 @@ are in `config/headinajar-client.toml`.
 
 ## Advancements
 
-Eighty (eighty-two with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
+Eighty-one (ninety-one with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
 arrive. The steps from there to your first mecha are a career ladder: each says what to do next.
 
 <details><summary>All advancements</summary>
@@ -3510,6 +3597,10 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Cutting Remarks** | Head Start | Get a botched cut. |
 | **Have You Tried Turning It Off and On Again** | Head Start | Lose the neuro-link while linked. |
 | **Headless Horseman** | Head Start | Mount a horse, donkey, mule, llama or camel while linked. |
+| **Headless Aviator** (hidden, with Vanilla Backport) | Headless Horseman | Ride a happy ghast into the clouds while linked. |
+| **Head in the Clouds** | Head Start | Fly linked through the clouds with your head at least 48 blocks below and out of them, the link above 50%. |
+| **Commuter** (with Vanilla Backport) | Head Start | Fly 500 blocks as a jar in the front seat of a happy ghast. |
+| **Cargo Class** (hidden, with Vanilla Backport) | Commuter | Fly 100 blocks as a jar in a boat on a happy ghast's lead. |
 | **Head and Shoulders Above** | Head Start | Fit a **Periscope Stalk** to your Collar Cam. |
 | **Hostile Takeover** | Head Start | Board a mob host as a jar (shells and mecha don't count). |
 | **Fully Synced** | Hostile Takeover | Reach 100% sync with a host. Sync grows 1% per 12 seconds of riding. |
@@ -3522,14 +3613,17 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Facilities Request** | Steel Yourself | Place an **Assembly Gantry**. |
 | **Corporate Ladder** | Facilities Request | Assemble a mecha at the Assembly Gantry. |
 | **Corner Office** | Corporate Ladder | Climb into a mecha's cockpit. |
+| **Entourage** (hidden, with Vanilla Backport) | Corner Office | Play the Executive's premium jingle with four happy ghasts on its leads. |
 | **Golden Parachute** | Corporate Ladder | Be thrown clear by your mecha's Golden Parachute: below 10% health, or wrecked. |
 | **Frequent Flyer** | Corporate Ladder | Pilot a Kite in the air for 30 seconds in all. The time adds up over every flight of that Kite and does not reset when you land. |
+| **Flight Deck** (with Vanilla Backport) | Frequent Flyer | Land a Kite on a happy ghast and take off from it again. |
 | **Heavy Is the Head** | Corporate Ladder | Board a Colossus or an Executive. |
 | **Chairman of the Board** | Heavy Is the Head | Assemble an Executive. |
 | **Out for Blood** | Orientation Day | Draw 10 Blood Samples. |
 | **Carbon Dated** | Out for Blood | Spin a Fossilised Sample in a Centrifuge. Every member of its team online earns it. |
 | **Staff Number** | Out for Blood | Have any creature entered in the register: sample it, saw it, or place or fit its head. |
 | **Before Records Began** | Staff Number | Hatch an excavated sniffer egg on a site of yours. |
+| **Turning That Frown** (hidden, with Vanilla Backport) | Staff Number | Raise a ghastling to adulthood from the tears of one Grief Counsellor. |
 | **Blood Bank** | Out for Blood | Bleed the same placed head on seven different days. |
 | **Splice of Life** | Out for Blood | Have a Gene Splicer finish a serum from your library while you are within 16 blocks. |
 | **Mutually Assured** | Splice of Life | Suffer a mutation from a serum. |
@@ -3546,6 +3640,8 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Prior Art** | Non-Human Resources | Find a Personnel Record (Fragment), or read one someone else found. |
 | **Company History** | Prior Art | Read all twelve fragments of DORIS's records. |
 | **Scouted** | Non-Human Resources | Hire a creature the Talent Scout pointed out. |
+| **Airmail** (with Vanilla Backport) | Non-Human Resources | Have a happy ghast make 50 trips. It did not ask where to. |
+| **Graduate Scheme** (with Vanilla Backport) | Non-Human Resources | Hire a grown happy ghast that shadowed one of your staff as a ghastling. |
 | **Restructuring** | Non-Human Resources | Let a member of staff go. |
 | **Clocking In** | Non-Human Resources | Have a worker punch in at a **Time Clock**. |
 | **In Writing** | Clocking In | Give a worker a **Job Card** by hand. |
@@ -3608,6 +3704,12 @@ turn up in trail ruins: one brushing in 20, or one dig in 10 by a sniffer host i
 12 on record." With Patchouli, each fragment you read becomes a page of the appendix, for you alone; the printed
 handbook has the appendix's two opening pages only ("A printed handbook cannot grow: keep the paper."). A duplicate:
 "Fragment 7 is already on file. Duplicates are paper." The Research chapter also gains The Fossil Record.
+
+With Vanilla Backport and Patchouli, the Temporary Staffing chapter also files **Form 7-A: The Flight Plan** after
+Riding a Host: one harness, four seats (the first steers, and a jar may take it), an Emergency Descent Policy (there
+is none), altitude and snowballs, and Incident 0721: "A jar was left on the roof of a ghast overnight. The ghast did
+not move. Neither did the jar. Both report this as a good night. No action required." DOLORES adds: "Happiness is a
+job title." The printed handbook leaves it out.
 
 Both read in your game's language, English or Brazilian Portuguese.
 
@@ -3679,6 +3781,22 @@ With it installed:
 - Desk Dressing gains four rows: the firefly bush, the potted open eyeblossom, cinnabar and sulfur (see
   [Heads at work](#heads-at-work-the-bell-lunch-and-desk-jobs)). With its Mounts of Mayhem content, a trail-ruin fossil
   is never a zombie horse.
+- **The company ghast** (0.8.3). A jar rides a harnessed happy ghast in the front seat, and the Courier delivers your
+  body to the seat behind (see [Getting about as a jar](#getting-about-as-a-jar)). A hired one is **Air Freight** in
+  Logistics, in a hi-vis band, the lanyard and, at Team Lead, a navy tie, with a cargo net under it (see [The
+  workforce](#the-workforce)). Its head is the Chief Happiness Officer (see [Heads at
+  work](#heads-at-work-the-bell-lunch-and-desk-jobs)). A dried ghast made of a Grief Counsellor's tears hatches a
+  ghastling on file, in water or in a Life Support Cradle (see [Life Support Cradle](#life-support-cradle)); it can
+  shadow your staff and graduate as an Associate. Its gene is Cloud Nine (see [Genetics
+  Department](#genetics-department)).
+- A Kite can land on a hovering happy ghast and take off again (**Flight Deck**); the Executive keeps an entourage of
+  up to four happy ghasts on its leads, tied on with **Sneak** + **Use**, which put on Executive Shades and bob in
+  step when it plays its jingle (**Entourage**: "Four is an entourage. Five is a parade."); a jar in a boat on a happy
+  ghast's lead is lifted with it (**Cargo Class**).
+- Form 7-A in the handbook, two Board motions, three placard notices for new starters, and the Treadmill's line for
+  the happy ghast.
+- Without it, 0.8.3 still brings the snow golem's jobs, tears that carry their donor, Head in the Clouds for any
+  flier, the Tethered Post and the new placard notices.
 
 Everything is filed under the creatures' `minecraft:` names and loads only when they exist, so a world that drops the
 supplier keeps its heads as "Discontinued model" until it comes back.
@@ -3740,10 +3858,369 @@ hear (no bees, beacons or anvils standing in). Below, sounds are named by their 
   ("Union Rep accepts terms"), a rubber stamp and a sigh for a grievance ("Staff files a grievance"), and DOLORES's
   two ceremony lines aloud in English and Portuguese. The Spider Walker's pads land with a metal thump. Nobody has
   listened to the chant, the cheer or the stamp in the game yet.
+- **The company ghast (0.8.3):** Cloud Nine's carriers hum the company jingle in the rain ("Someone hums the jingle"),
+  a new sound. The rest is the game's own: the happy ghast's coo as it catches its wage, the ghast's moan when a tear
+  runs, the snowball's throw, the jar's knock as the booster seat buckles.
 
 ## Release notes
 
 The notes for every release are also kept in [CHANGELOG.md](CHANGELOG.md).
+
+### What's new in 0.8.3 · The Company Airship
+
+The company has acquired the happy ghast. Nobody told the happy ghast. With Vanilla Backport installed, a happy ghast
+can now carry a jar, haul freight for a snowball a day, cheer up a whole department from inside a jar, and be grown
+from a sad colleague's tears in a Life Support Cradle. A company ghast is easy to tell from a wild one across a
+valley: it wears the band, the lanyard and, if it has earned one, a tie. Some of it needs no other mod at all: the
+snow golem goes to work, tears remember who cried them, a fence post becomes a line manager, and the Safety Placard
+has three new notices.
+
+<img src="docs/images/hero_dusk.gif" width="480" alt="Dusk over flat grassland: a row of happy ghasts in the air, from the left a privately harnessed one, then three company ghasts in their orange bands and teal lanyards (the first with a cargo net of loads under it, the middle one a Team Lead with a gold card and a navy tie), then a wild one; the sky turns red and dark, and as night comes the company ghasts&#x27; bands show thin glowing white stripes down their sides while the wild one and the harnessed one stay unlit">
+
+#### New
+
+- **The Hi-Vis Band.** Every happy ghast on staff wears a safety-orange band over its back and down both flanks, with
+  reflective stripes and a brass buckle on each side. At night the stripes and piping glow, so the band can be
+  traced from any side, and a wild ghast has none.
+
+  <img src="docs/images/night_band.gif" width="480" alt="At night, the camera moving round the same row of happy ghasts over flat grassland: the three company ghasts show thin glowing white stripes down the edges of their bands, the wild one at the end shows none">
+
+- **The Lanyard, Ghast Size.** A hired happy ghast wears the staff lanyard round its cube, just under the smile, with
+  a card a block and a quarter across. A Team Lead also wears a navy tie, two and a quarter blocks long, that swings
+  behind it as it flies and settles when it stops.
+
+  <img src="docs/images/team_lead_tie.gif" width="480" alt="From the front at face height: a happy ghast on staff, a lanyard round its cube with a gold Team Lead card and a navy tie beside it, flies off a stone-brick wall from the far chest with a net of loads swinging under it, comes toward the camera and stops over the near chest, where the net empties; the tie hangs and settles">
+
+- **The Cargo Net.** A happy ghast hauling for you slings a hemp net under its belly, and you can see what is in it:
+  up to four of its loads, more copies the more it carries. The net swings as the ghast sets off and stops, and
+  settles in two swings. Best seen from underneath.
+
+  <img src="docs/images/net_below.gif" width="480" alt="From the ground just below its path: an Air Freight happy ghast in its orange band and lanyard leaves the chest it loaded at, turns slowly toward the camera and passes low overhead, its cargo net hanging under its belly on its ropes">
+
+- **The Executive's Entourage.** Lead happy ghasts to the Executive and **Sneak** + **Use** the machine to tie them
+  on, up to four: "The Executive does not carry things. It has things carried. (1 of 4)" When the Executive plays its
+  premium jingle, a pair of Executive Shades drops onto every ghast on its leads and they all bob to the beat, in
+  step. Hidden advancement **Entourage**.
+
+  <img src="docs/images/entourage_shades.gif" width="480" alt="A golden Executive mecha on Hydraulic Legs stands on a dirt path with four happy ghasts tied to it on leads, floating in a row behind it: it plays its premium jingle and dances, a pair of black Executive Shades drops onto every ghast&#x27;s face at once and all four dip together on the beat, then the shades lift off and fade">
+
+- **The Rideshare.** A jar can ride a happy ghast. Harness an adult one, take your head off and **Use** it as a jar:
+  you take the front seat, a booster seat buckles you in, the goggles come down, and it flies where you look (**Jump**
+  climbs). **Sneak** sets you on its roof, and it holds still under you. "A happy ghast has agreed to carry you. It
+  has not signed anything. Please keep it that way." Fly 500 blocks for **Commuter**.
+
+  <img src="docs/images/rideshare_booster.gif" width="360" alt="From in front of and above a harnessed happy ghast, its goggles down over its eyes: a jar has just taken the front seat on its top, and the booster seat&#x27;s strap swings up in two halves over the lid and buckles">
+
+- **Air Freight.** Hire a happy ghast with the Staff Lanyard and give it a Hauling card: it flies loads from chest to
+  chest, over walls if it must, for a snowball a day. It does not strike ("Happy ghasts do not strike. HR is studying
+  this."), it takes a minute's break when the rain starts ("It is standing in the rain. This is its break."), and it
+  will not move while someone stands on it: "Please do not stand on colleagues." Fifty trips earn **Airmail**.
+
+  <img src="docs/images/haul_over_wall.gif" width="480" alt="From the side: a happy ghast on staff in its orange band stops over a chest beyond a low stone-brick wall, a cargo net appears under its belly, and it crosses the wall to the near chest, where it unloads and turns slowly round to go back">
+
+- **Payday.** At dawn a happy ghast's snowball is thrown to it, from its Time Clock or by a snow golem on the same
+  site. It catches it in its mouth with a puff of snow and a coo, squashes, and wobbles.
+
+  <img src="docs/images/payday_catch.gif" width="480" alt="Payday at dawn, from about 20 blocks: a snow golem on staff throws a big snowball trailing snow up to a happy ghast in its band, lanyard and navy tie; the ghast catches it in its mouth with a puff of snow, squashes and wobbles back, another happy ghast floating beside it">
+
+- **Tear Tracks.** When a happy ghast on staff files a grievance, a tear runs down its smiling face and stays there
+  until the grievance is over, then fades over a minute. "It is called a happy ghast. That is a job title, not a
+  guarantee."
+
+  <img src="docs/images/tear_tracks.gif" width="420" alt="Close on a happy ghast on staff, unpaid four dawns running, at its own dawn: its line comes up over it and a dark tear runs down from each closed eye, in steps, to the corners of its smile; its lanyard and card hang under it">
+
+- **The Chief Happiness Officer.** A happy ghast's head in an Executive jar, on a fed plinth, keeps everyone within 8
+  blocks cheerful: +2 morale at dawn. **Use** a snowball on it when a gloomy head is near and it throws the snowball at
+  that head's jar; the snow splats on the glass, the head sits up, and it is Content again, grievance and all: "The
+  Chief Happiness Officer has spoken to Sandra. Sandra is fine now. Please do not ask how." It refuses to be
+  disengaged itself, and its glass fogs up from the inside every time it breathes.
+
+  <img src="docs/images/cho_cure.gif" width="400" alt="From the side: the Chief Happiness Officer, a happy ghast&#x27;s head in an Executive jar, throws a snowball in an arc to a cow&#x27;s head in a jar on a plinth, which has filed a grievance and faces the wall; then, at a second cure, from in front of the cow&#x27;s jar: the snowball splats white on the glass, the head comes round to face out, crumbs of snow fall and the splat fades">
+
+- **Grief to Joy.** A Grief Counsellor's tears now carry its name, "Ghast Tear (Grief Counsellor No. 0042)", and a
+  paper tag on a string. Craft them into a dried ghast and it remembers who cried it. The ghastling that comes out is
+  on file from the start, and when it grows up the Counsellor finds out at dawn: "Ooooooh." (HR translates: "Is that
+  mine? It looks like me. It looks happy."). Hidden advancement **Turning That Frown**.
+
+  <img src="docs/images/counsellor_joy.gif" width="400" alt="At dawn, a Grief Counsellor, a ghast&#x27;s head in a jar on its plinth, with a grown happy ghast floating behind it: green sparkles rise in the jar and its line comes up over it: &quot;Ooooooh. Is that mine? It looks like me. It looks happy.&quot;">
+
+- **Rehydration Therapy.** **Use** a dried ghast on a Life Support Cradle with power and saline, and the company
+  rehydrates it in four stages of about a minute each. You can watch it in the armchair under the blanket: it goes
+  from grey and grimacing to white and smiling and floats a little higher each stage, the bellows breathe faster, and
+  the chart on the arm gets another red tick. At the end the blanket is flung onto the arm and a ghastling floats
+  out: "Your new colleague is ready. It is a little damp."
+
+  <img src="docs/images/cradle_stages.gif" width="480" alt="A dried ghast in the Life Support Cradle&#x27;s armchair under a teal blanket, a short clip from each of the four stages in turn: grey and grimacing at first, then whiter, smiling and sitting higher each stage while the bellows on top pump; at the end the blanket is flung onto the arm, and a ghastling floats up out of the chair in a puff of white and drifts off past the camera">
+
+- **The Graduate Scheme.** A ghastling the company hatched is on Work Experience. With no player in sight it follows
+  the nearest grown creature it can see (not the zombie in the Hard Hat: zombies are not on its list), and if that is
+  one of your staff with a Job Card, it learns the job. Grown up and hired within a day, it joins as an Associate and
+  keeps it: "Shadowed Bessie (Cow), Farming. Joins as an Associate." Advancement **Graduate Scheme**.
+
+  <img src="docs/images/graduate_follow.gif" width="480" alt="From about 20 blocks in low sun: a ghastling drifts down past a zombie in a yellow Hard Hat without stopping and floats on toward a farmer villager">
+
+- **Visitor Hours.** A row of jarred heads turns to watch a ghastling drift by, and the gloomy ones lift their chins.
+  A head that can see one at dawn gains 1 morale: "A visitor. How lovely."
+
+  <img src="docs/images/visitor_hours.gif" width="480" alt="A row of five jarred heads on their plinths, seen from in front; a ghastling drifts slowly along above them from right to left, and the heads turn in their jars to follow it">
+
+- **Cloud Nine.** A new gene, the happy ghast's: in rain, in snow or up in the clouds it heals you, 1 health every 2
+  seconds in a mecha and every 3 in a body or host, and you steam. "Cost: you hum when it rains. It is the company
+  jingle. You do not know the words. There are no words." The hum is a new sound. A Centrifuge spins a dried ghast
+  into the fraction: "It rehydrates slightly."
+
+  <img src="docs/images/hopper_rain_steam.gif" width="280" alt="A Hopper mecha standing in the rain with Cloud Nine in its Gene Port, seen from outside: a steady grey column of steam rises off its cab, and white puffs come and go around it">
+
+- **In-Flight Delivery.** Book the Courier while you ride a happy ghast and your body is delivered to the seat behind
+  you: "Delivered to seat 2, a little damp. Please keep your arms inside the ghast." With no free seat, it waits until
+  you land.
+
+  <img src="docs/images/courier_seat.gif" width="420" alt="From behind a jar riding a harnessed happy ghast above the clouds, the saddle in front of the camera: a puff of smoke and water drops by the jar, and the headless body the Courier brought is sitting in the seat behind and beside it">
+
+- **The Flight Deck.** A Kite can land on a hovering happy ghast, which holds still for it, and take off again: "Kites
+  are reminded to land on the ghast, not in it." Advancement **Flight Deck**.
+
+  <img src="docs/images/kite_deck.gif" width="480" alt="From the side: the Kite, a small winged mecha, drops onto the back of a happy ghast hovering still and stands there; then it spreads its wings, flaps up off the ghast and comes back down onto it">
+
+- **The Jar Barge.** A jar in a boat tied to a happy ghast's lead is cargo: up it goes with the ghast, boat and all.
+  "Air freight for heads. Please keep your lid inside the boat." Hidden advancement **Cargo Class**.
+
+  <img src="docs/images/barge_lift.gif" width="360" alt="A jar sits in an oak boat on the grass under a happy ghast; the four ropes from the boat to the ghast straighten and the boat rises off the ground with the jar in it, hanging under the ghast">
+
+- **Head in the Clouds**, no other mod needed. The link is measured in a straight line, and up counts: flying
+  through the cloud layer, by any means, costs the link a tenth. Standing on a mountain top in the clouds costs
+  nothing. Fly linked through the clouds with your head far below for the advancement **Head in the Clouds**.
+
+  <img src="docs/images/head_in_the_clouds.gif" width="480" alt="First person, a linked body flying up by creative flight with its head left on a platform 50 blocks below: the cloud layer drifts past at eye level and the link bar at the top reads LINK 100%, then LINK 90% while the body is in the clouds, where Head in the Clouds pops up, then LINK 100% again once it is above them">
+
+- **The snow golem goes to work**, no other mod needed. A snow golem on staff with a Farming card puts 8 snowballs in
+  its Time Clock's Pay Drawer every dawn: the happy ghasts' payroll. Its head on a plinth runs the Cold Room: a
+  snowball a day into the chest beside it, two where it snows, none in a desert: "It is melting. Slowly.
+  Professionally."
+
+  <img src="docs/images/golem_payroll.gif" width="400" alt="At dawn, without Vanilla Backport: a snow golem on staff, a lanyard round its neck, stands by its Time Clock; a puff of snow and green sparkles come off its head and its line comes up: &quot;8 snowballs, filed under Payroll.&quot;">
+
+- **The Tethered Post**, no other mod needed. Tie a member of staff to a fence post inside its own site and it works
+  within 5 blocks of the post. A stop any further off is refused: "Every member of staff has a line manager. Some
+  have a line."
+
+  <img src="docs/images/tethered_post.gif" width="480" alt="Without Vanilla Backport: a cow on staff, tied by a lead to a fence post, walks past the post to a chest beside it and stays there; then its line comes up over it: &quot;Every member of staff has a line manager. Some have a line.&quot; A snow golem and a Time Clock stand to the right">
+
+- **Three new notices**, no other mod needed. The Safety Placard goes on past "STAFF ARE NOT LUNCH" to "BRUSH, DO NOT
+  BREAK", "MIND THE TENTACLES" and "THE GHAST IS HAPPY. BE LIKE THE GHAST", each with a picture. With Vanilla
+  Backport, three more for new starters.
+
+  <img src="docs/images/placard_ghast_notices.gif" width="480" alt="First person, without Vanilla Backport: a Safety Placard on a stone-brick wall reading STAFF ARE NOT LUNCH is used four times; it becomes BRUSH, DO NOT BREAK with a brush beside a struck-out pickaxe, then MIND THE TENTACLES with a ghast patting a figure on the head, then THE GHAST IS HAPPY. BE LIKE THE GHAST with a smiling cube and a jar whose mouth is pushed up into a smile, then back to HEADS MUST BE SECURED AT ALL TIMES; each notice also shows on the action bar">
+
+- Seven new memos from DOLORES. With Vanilla Backport, the Employee Handbook files Form 7-A, the Flight Plan, the Board
+  tables two new motions, and the Treadmill has a word for the happy ghast.
+
+#### Changed
+
+- A happy ghast on the Treadmill no longer gets the ghast's line: "Happy ghasts do not do cardio either. They are
+  already happy."
+- A happy ghast that refuses something shakes its whole body, since it has no head to shake.
+- Ninety-two genes now: the handbook's Gene Departments page counts Cloud Nine.
+
+#### Fixed
+
+- Ghasts on staff, happy or not, arrive at a stop when they hover over it or beside it, and punch in from another
+  side of the Time Clock when its front has no room. Before, a ghast could skip a stop it was hovering over, or wait
+  short of the clock for good.
+- A newly hired happy ghast no longer floats on to wherever it was going before it was hired.
+- Whatever you leave aboard a happy ghast keeps its seat: a linked body riding one that swaps into its head stays
+  seated instead of dropping out of the sky.
+- A ghast on staff, happy or not, comes round over about a second when it sets off the other way, instead of
+  spinning round in one tick.
+- A worker's line shows above whoever is standing on it, so "Please do not stand on colleagues." is no longer hidden
+  behind the colleague.
+
+#### Updating
+
+- 0.8.2 worlds open with nothing changed, with or without Vanilla Backport. A 0.8.3 game can join a 0.8.2 server, as
+  long as both have Vanilla Backport or neither does; there it plays as 0.8.2 does (the placard goes from its last
+  notice back to the first, tears carry no donor, and a hired happy ghast is no Air Freight), though it already
+  dresses that server's hired happy ghasts in the Hi-Vis Band and the lanyard. A 0.8.2 game cannot join a 0.8.3
+  server: it stops at "Connection Lost" (the server has a new block, a new kind of item data, the tears' donor, and
+  a new sound, Cloud Nine's hum). Update both.
+- Everything about the happy ghast needs Vanilla Backport, which stays optional. Without it, 0.8.3 plays as 0.8.2
+  plus the snow golem's jobs, tears that carry their donor (and their paper tag), Head in the Clouds for any flier,
+  the Tethered Post and the new placard notices.
+
+<details><summary>Full details</summary>
+
+**The Rideshare**
+
+- Only a bare jar boards, and only an adult happy ghast in a harness. Refusals: "No harness, no seat. Fit one with
+  your hands, or ask a colleague.", "That one is still learning to float. Wait until it has grown.", "That ghast is
+  on the clock. Staff are not company cars." (a ghast on staff), "That ghast is giving someone else a lift. Ask them
+  to trust you." (a player in front who has not trusted you), and, with a trusting rider in front, "The front seat is
+  taken. Jars ride at the front, or not at all." A jar never takes a back seat; a second jar is refused.
+- The ghast's own riding moves it: the jar steers exactly as a player in the front seat would, at the ghast's own
+  speed. A jar flying with the Propeller stops flying when it boards; a seated jar takes no harm from the walls the
+  ghast flies into. **Sneak**: you are set down on the roof, and the ghast holds still and solid under you.
+- The booster seat is a rubber ring round the jar's foot with a quilted high back and a strap in two halves, which
+  swing up over the lid and click into the buckle as you sit down.
+- Swapping aboard: as a jar in front you can swap into your body and back; whichever half is left aboard keeps its
+  seat, and arriving at a seated half takes its seat.
+- **Commuter**: 500 blocks flown as a jar in the front seat.
+
+**In the air**
+
+- **In-Flight Delivery.** Aboard a happy ghast with a free seat, the Courier's body is seated behind the jar (seat 2
+  or later; a corpse: "one body, deceased, a little damp."). With no free seat: "No free seat aboard. The Courier will
+  deliver once you land." The fee is taken once, and the body is delivered beside you once you are off.
+- **Head in the Clouds.** The cloud layer is about y 192 to 196. Flying means creative or Propeller flight, an elytra,
+  or riding something off the ground that flies: a happy ghast, a flying host, a mecha in the air. Below, above or
+  standing in the clouds, the link is what it always was. The first time it applies: "Staff are reminded that the link
+  is measured in a straight line, and up is a direction." **Head in the Clouds**: flying linked in the clouds, your
+  head at least 48 blocks below and out of the clouds, the link above 50%. Hidden, with Vanilla Backport: **Headless
+  Aviator**, ride a happy ghast into the clouds while linked.
+- **The Flight Deck.** A Kite within two blocks over a happy ghast's top holds it still and solid, so it can land
+  there. The line comes on every landing; **Flight Deck** on the first take-off after one.
+- **The Executive's Entourage.** Only its owner or someone they trust ties ghasts on, from the leads in their hand,
+  within the lead's reach (a lead pulled past 16 blocks snaps). A fifth: "Four is an entourage. Five is a parade."
+  Any other mecha: "Only the Executive keeps an entourage. Everyone else has colleagues." The ropes run from the
+  Executive's torso, and the ghasts are still tied after a reload. A lead that breaks: "Your entourage has lost you. It
+  will float about where it is." **Entourage** (hidden): the jingle with four ghasts on the leads.
+- **The Jar Barge.** Tied to a happy ghast's lead, the jar cannot paddle the boat; the lead lifts it, jar and all. The
+  line shows once a lift. **Cargo Class** (hidden): 100 blocks flown that way.
+
+**Air Freight and the snow golem**
+
+- A happy ghast on staff: title Air Freight, wage one snowball, Hauling only, up to six stacks a trip, flying over
+  whatever is in the way. Memo on the first hire: "Your new colleague floats. Please do not tie paperwork to it."
+- Its rules: stood on, it holds still, says its line and counts no failed try; rain or snow starting on it on the job
+  is a minute's break, once a spell; it never walks out (it still files grievances); it follows the Supervisor's
+  Whistle at 0.4 speed. Nobody may ride a working one: "Staff may give lifts. Staff may not be steered." One someone is
+  riding cannot be hired: "Someone is riding that candidate. Interviews are held on the ground."
+- Payday: the throw comes from the Pay Drawer, or from a lanyarded snow golem of the same site within 16 blocks, at
+  dawn and on a late pay at the clock; never on a dawn it went unpaid. **Airmail**: 50 trips.
+- A lanyarded snow golem on a Farming card (its own, or the rack posting it would take) puts 8 snowballs in the Pay
+  Drawer at its clock's dawn, before the wages: "8 snowballs, filed under Payroll."
+- The Cold Room, a fed snow golem head on a plinth: one snowball at dawn into a container touching it ("One snowball,
+  filed in the cold store."), two where it snows ("Two snowballs. It is cold today. It is thriving."), none where a
+  snow golem would melt; with no room, out of the front.
+
+**The Chief Happiness Officer**
+
+- Saw a happy ghast at half health or less with an Executive jar in your other hand, or promote a Team Lead happy
+  ghast. Its desk item is a snowball. Fed: +2 at dawn for staff within 8, heads on plinths and stations and living
+  staff alike.
+- The snowball, once a day, with a Disengaged or aggrieved plinth head within 8: the gloomiest goes up to 40 and its
+  grievance ends; the snowball is spent. The first time the line goes over the jar and into the ringer's chat; after
+  that, "Sandra has been cheered up. HR is not asking how." With nobody gloomy, the snowball pays its wage as before.
+- Its own morale never falls under 40: "It refuses to be disengaged. HR has tried." A Grief Counsellor within 8 of a
+  fed one cries one tear a dawn, never two: "The Grief Counsellor still cries. It cries less." In a Cerebral Array it
+  makes 20 FE/t, 40 while rain or snow falls on the Array.
+- Its bells: "Oooh!" (HR translates: "Is it Friday?"), "Oooh!" ("I love it here."), "Hoooo." ("I used to be a ghast.
+  I did the work."), "Hoooo." ("Every cloud is a meeting room.").
+- The fogged glass is on every happy ghast head's jar on a plinth: a breath over the smile every 3 seconds, seen up
+  close.
+
+**Grief to Joy**
+
+- A Grief Counsellor's dawn tears (one, two when it is Disengaged) carry its number and name, and whether it was sad;
+  sad and content tears do not stack. A Weeping Glands tear names its wearer: "Ghast Tear (Weeping Glands, Gerald)".
+  A tear with a donor wears its paper tag in your hand, in a frame and on the ground, with or without Vanilla Backport.
+- A dried ghast crafted from them remembers the donor who gave most ("From the tears of Grief Counsellor No. 0042").
+  Placed, it is remembered where it stands; broken, the mark goes back on the item. Made only of one sad Counsellor's
+  tears, it brings a memo: "Your most productive member of staff is also your least happy. These facts are not
+  connected. Please stop connecting them."
+- The ghastling it hydrates into is filed at once, on Work Experience, its employer whoever placed the dried ghast:
+  "Hydrated day 14, from the tears of Gerald (Ghast)." Memo: "A new colleague has been hydrated from Gerald's tears.
+  We have told Gerald. Gerald cried." A dried ghast with no donor is filed only on its placer's site, as sniffer eggs
+  are.
+- The Counsellor's file gets "Gave rise to No. 0107, day 14." at its next dawn; at the dawn after the ghastling grows
+  up, +15 morale, its happy line and green sparkles. **Turning That Frown** (hidden): raise a ghastling from one
+  Counsellor's tears.
+
+**Rehydration Therapy and the Graduate Scheme**
+
+- The Cradle must have no head, power and at least 100 mB of saline. Refusals: "One applicant at a time. This one is
+  still damp.", "This Cradle is holding Steve's head. One patient at a time.", "The Cradle is dry. Rehydration needs
+  saline: fill it with Cranial Saline.", and the Cradle's own lines for power. While a ghast is in therapy, no head
+  docks there.
+- Four stages of 1,250 ticks, exactly four times faster than water; each stage takes 100 mB as it starts, and the
+  Cradle uses 100 FE a second. Dry or unpowered, it waits. **Use** it with an empty hand: "In rehydration: stage 2 of
+  4. Please do not tap the glass." Jade shows the stage, or "The Cradle is dry. Rehydration needs saline."; any dried
+  ghast: "Applicant. Add water."
+- Broken mid-therapy, the dried ghast drops as it went in, donor and all: "Therapy interrupted. It will have to start
+  again." The ghastling's file: "Rehydrated in a Life Support Cradle day 3, from the tears of ...". Memo: "A ghastling
+  has been born on company premises. It is on work experience. It is not employed. Please do not ask it to do
+  anything."
+- Every Cradle now has a chart on its arm, blank until a patient comes in.
+- Shadowing is checked every 5 seconds while the ghastling is small. A player it can see within 16 blocks counts for
+  nobody. Otherwise it counts beside the nearest grown creature of the game's own follow list that it can see within
+  16, if that is a worker holding a card. Zombies and golems are not on the list.
+- Grown up after at least half its childhood beside one worker, it has learnt that worker's job: "Shadowed Bessie
+  (Cow), Farming. Grown up day 9." The employer is told: "Your graduate No. 0107 has grown up. It may now be hired.
+  It has been told it is very lucky." Hired within a day, it joins as an Associate with the job; later, it has
+  forgotten. Jade on a ghastling: "Graduate. Shadowing Bessie (Cow). Not on the payroll." Memo at the first count: "A
+  ghastling is following your staff about. HR calls it the Graduate Scheme. The ghastling calls it nothing; it is
+  very small."
+- A learnt job comes on top of hauling, unless the species cannot do it: a graduate of a cow farms crops (no hands,
+  so no shearing or milking), a graduate of a guard patrols and never fights, and a sniffer's Survey still needs a
+  nose.
+- Visitors: a head that sees a ghastling within 8 at its dawn gains 1, and now and then says "Visitors grow. Please
+  plan." A head turned to the wall by a grievance stays turned.
+
+**Cloud Nine** (ninety-two genes in all)
+
+| Gene | Carried by | Load | What it does | Cost |
+|---|---|---|---|---|
+| **Cloud Nine** | happy ghast | 3, passive | In rain or snow under open sky, or in the cloud layer: 1 health every 2 s in a mecha, every 3 s in a body or host, with steam off the top | you hum the company jingle when it rains |
+
+- The hum comes every 20 seconds in its weather, each carrier on its own note ("Someone hums the jingle"); the client
+  option `geneQuirks` mutes other people's.
+- A dried ghast spins in the Centrifuge into a happy ghast DNA Fraction of quality 50, with no vial. A Syringe on a
+  ghastling takes half a sample: "Small, and mostly air. Half a sample."
+- Named pairs: **Closure** (Cloud Nine + Weeping Glands, +10): "Tears and rain. HR calls it closure."; **Fire and
+  Rain** (Cloud Nine + Blaze Core, -15): "Rain and fire do not share a desk."
+
+**The Tethered Post**
+
+- A worker tied to a fence knot inside its own site stays within 5 blocks of the knot each way: on the job, off shift
+  and on its way to the clock. A clock more than 5 blocks from the knot cannot be reached, and it says its line. The
+  lead no longer walks a tethered worker back to the knot. A knot off site, a player's lead or a Whistle detail is no
+  post. Any species.
+
+**The looks**
+
+- The band, the lanyard and the net are worn by happy ghasts on staff; a wild ghast or a ghastling wears none. The
+  band's glow is as strong as the light round it is weak, and gone by day. The net shows the four biggest loads, one
+  to four copies each.
+- The shades go on every ghast tied to the machine playing the jingle and lift away when it ends. The payday snowball
+  is four times the size of a thrown one and trails snow, so it can be seen across the yard. A ghast that is being
+  ridden does not bob or squash.
+- Everything is drawn by a 0.8.3 game; nothing is drawn without Vanilla Backport.
+
+**Paperwork**
+
+- The placard's new notices come after "STAFF ARE NOT LUNCH". Their pictures: a brush on a suspicious block beside a
+  struck-out pickaxe in a red ring; the ghast patting the company's standard figure on the head with a tentacle; the
+  smiling ghast, an arrow, and a jarred head whose mouth two red arrows push up into a smile. With Vanilla Backport the
+  cycle goes on to "NEW STARTERS: DO NOT STARE AT THE NIGHT AUDITOR", "NEW STARTERS: DO NOT FEED THE DEMOLITION CUBE"
+  and "DO NOT STAND ON THE CHIEF HAPPINESS OFFICER", then back to the first. Twenty-four notices, twenty-seven with
+  Vanilla Backport.
+- Form 7-A, the Flight Plan, is in the Staffing chapter after Riding a Host, with Vanilla Backport and Patchouli: the
+  fittings, the seats, the Emergency Descent Policy ("there is none"), altitude and snowballs, then Incident 0721: "A
+  jar was left on the roof of a ghast overnight. The ghast did not move. Neither did the jar. Both report this as a
+  good night. No action required." DOLORES: "Happiness is a job title." The printed handbook has no Form 7-A.
+- The Board's two new motions, "a company airship" and "a window seat for every jar", come up only with Vanilla
+  Backport; every motion keeps an equal chance of being tabled.
+- The memos: the Rideshare, Head in the Clouds, Air Freight, a dried ghast of sad tears, the first hydration, the
+  first birth in a Cradle and the first shadowing.
+
+**Advancements**
+
+- Nine new: Commuter, Airmail, Turning That Frown, Graduate Scheme, Head in the Clouds, Headless Aviator, Flight Deck,
+  Entourage and Cargo Class. Only Head in the Clouds loads without Vanilla Backport. Eighty-one in all, ninety-one with
+  Vanilla Backport.
+
+</details>
+
+<details><summary>What changed in 0.8.2, 0.8.1, 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.2 · The Heritage Department
 
@@ -3993,8 +4470,6 @@ another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Min
   Fingers. Eighty in all, eighty-two with Vanilla Backport.
 
 </details>
-
-<details><summary>What changed in 0.8.1, 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.1 · The Sniffer Division
 

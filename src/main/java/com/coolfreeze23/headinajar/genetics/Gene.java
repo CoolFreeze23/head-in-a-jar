@@ -106,7 +106,10 @@ public enum Gene {
     // 0.8.2, the Fossil Record: the [REDACTED] creatures' genes, read from fossils (appended: the ordinals above never
     // move). Load 4, so a host or a mecha only. Numbers are in GeneNumbers.
     BIG_BONED(Category.DEFENCE, 4, 20, false, "minecraft:giant"),
-    MIRROR_IMAGE(Category.DEFENCE, 4, 20, true, "minecraft:illusioner");
+    MIRROR_IMAGE(Category.DEFENCE, 4, 20, true, "minecraft:illusioner"),
+    // 0.8.3, the Company Airship: the happy ghast's gene (appended: the ordinals above never move). Load 3, so a body may
+    // carry it. Numbers are in airship.CloudNine.
+    CLOUD_NINE(Category.METABOLISM, 3, 15, false, "minecraft:happy_ghast");
 
     public enum Category { MOVEMENT, DEFENCE, SENSES, OFFENCE, METABOLISM, LEGENDARY, MUTATION }
 
@@ -156,7 +159,9 @@ public enum Gene {
             new Gene[]{ARCTIC_COAT, BLAZE_CORE}, new Gene[]{SNOW_TRAIL, BLAZE_CORE}, new Gene[]{UNDEATH, AXOLOTL_REGROWTH},
             new Gene[]{BREAKING_AND_ENTERING, HEROS_BLOOD}, new Gene[]{REHABILITATED, BREAKING_AND_ENTERING},
             new Gene[]{BRUTE_STRENGTH, GOLD_STANDARD}, new Gene[]{SPORE_ARROWS, RIME_ARROWS}, new Gene[]{TONGUE, SPIT_GLAND},
-            new Gene[]{BULLDOZE, POLLINATOR}, new Gene[]{PHASE, GOLEM_FRAME});
+            new Gene[]{BULLDOZE, POLLINATOR}, new Gene[]{PHASE, GOLEM_FRAME},
+            // 0.8.3
+            new Gene[]{CLOUD_NINE, BLAZE_CORE});
     public static final List<Gene[]> SYNERGIES = List.of(
             new Gene[]{SPIDER_CLIMB, VENOM_SAC}, new Gene[]{ENDER_BLINK, ECHOLOCATION}, new Gene[]{BLAZE_CORE, STRIDER_SOLES},
             new Gene[]{GLOW_CELLS, CAT_EYES}, new Gene[]{GOLEM_FRAME, HOGLIN_TUSKS},
@@ -168,7 +173,9 @@ public enum Gene {
             new Gene[]{GOLD_STANDARD, GILDED_ROT}, new Gene[]{REHABILITATED, HEROS_BLOOD}, new Gene[]{PHASE, STONE_LUNGS},
             new Gene[]{LEVITATION_BOLT, BREEZE_UPDRAFT}, new Gene[]{BULLDOZE, GOLEM_FRAME},
             new Gene[]{FANG_LINE, BREAKING_AND_ENTERING}, new Gene[]{SNOW_POUNCE, CAT_EYES}, new Gene[]{UNDERTOW_STRIDE, GILLS},
-            new Gene[]{WEEPING_GLANDS, GUARDIAN_EYE}, new Gene[]{MOUNTAIN_HOOVES, RABBIT_SPRING});
+            new Gene[]{WEEPING_GLANDS, GUARDIAN_EYE}, new Gene[]{MOUNTAIN_HOOVES, RABBIT_SPRING},
+            // 0.8.3
+            new Gene[]{CLOUD_NINE, WEEPING_GLANDS});
 
     /** The named pairs a strand holds (synergies or conflicts), in table order. */
     public static List<Gene[]> pairsIn(java.util.Collection<Gene> strand, boolean synergies) {

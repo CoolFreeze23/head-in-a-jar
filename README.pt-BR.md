@@ -19,7 +19,7 @@ depois, no Formulário 27-B.
 *A operação, vista por um colega (em velocidade dobrada). Sente com **Usar** e segure o botão Assinar na tela dela.*
 
 Totalmente jogável em **inglês** e **português do Brasil** (cada linha de texto, o manual, as conquistas e a voz da
-DOLORES). Esta página descreve a versão **0.7.2**.
+DOLORES). Esta página descreve a versão **0.8.3**.
 
 ## Requisitos
 
@@ -197,10 +197,12 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 Um pote nunca sente fome e não se afoga. Um corpo conectado não pode usar capacete: ele vai para os seus bolsos.
 
 Sem um Braço, um pote ainda opera todo bloco da Noggin & Sons que tenha menu ou status: a Impressora de Corpos, o
-Misturador de Soro, a Base de Recarga, o Berço de Suporte Vital, a Pilha Galvânica, a Garrafa de Leyden, o Nó de Tesla,
-os Mastros Retransmissores, o Bloqueador de Sinal, a Placa de Segurança, a Cadeira de Separação e as máquinas dos outros
-departamentos. Ele pode consultá-los, não despejar coisas neles: o que ele estiver segurando não é usado no bloco. Ele
-também pode apertar **Usar** no próprio corpo, num hospedeiro ou casco para subir, num barco ou num carrinho.
+Misturador de Soro, a Base de Recarga, o Berço de Suporte Vital, a Pilha Galvânica, a Garrafa de Leyden, o Nó de
+Tesla, os Mastros Retransmissores, o Bloqueador de Sinal, a Placa de Segurança, a Cadeira de Separação e as máquinas
+dos outros departamentos. Ele pode consultá-los, não despejar coisas neles: o que ele estiver segurando não é usado no
+bloco. Ele também pode apertar **Usar** no próprio corpo, num hospedeiro ou casco para subir, num barco ou num
+carrinho, ou num ghast feliz com arreio (banco da frente; com o Vanilla Backport, veja [Andando por aí como
+pote](#andando-por-aí-como-pote)).
 
 Uma **morte de verdade** na forma de pote encerra o arranjo. Seus módulos, óculos e Câmera de Colar caem onde você
 estava. O pote em si não é devolvido. Seu corpo parado cai de vez. Você renasce com a cabeça no lugar. Também acontece
@@ -344,6 +346,11 @@ mostra a caixa dele no alto, ao centro, a barra desce para baixo dela.
 - **O que está ao seu redor** multiplica o sinal: debaixo d'água x0,6 (exceto com Vedação à Prova d'Água), no fundo da
   terra, sem céu acima e a mais de 16 blocos abaixo da superfície x0,8, tempestade de raios x0,85, um Portal do Nether a
   até 8 blocos x0,7, a Escuridão do Warden x0,5, Fadiga de Mineração III ou pior x0,5.
+- **Cabeça nas Nuvens**: voar pela camada de nuvens (mais ou menos entre y 192 e 196) x0,9, com voo do criativo ou da
+  Hélice, élitros, um ghast feliz, um hospedeiro voador ou um mecha no ar. Ficar em pé num pico dentro das nuvens não
+  muda nada. Na primeira vez: "Lembramos que o link é medido em linha reta, e para cima também conta. O céu não é o
+  limite: é a distância." Conquista **Cabeça nas Nuvens**: voar vinculado pelas nuvens com a cabeça pelo menos 48
+  blocos abaixo, fora das nuvens, e o link acima de 50%.
 - **Bloqueador de Sinal**: de outra pessoa, a até 16 blocos, x0,3.
 - **Mastros Retransmissores**: sua cabeça alcança um mastro dentro do alcance dos óculos, os mastros alcançam uns aos
   outros, e o último mastro alcança seu corpo dentro do raio dele (96 blocos, Mk II 192). Cada mastro na corrente custa
@@ -529,13 +536,32 @@ conectado: "O menu do pote está com sua cabeça. Troque para ela primeiro."
 **Rodinhas** de novo o põe sentado. Com o módulo **Rodinhas**, a tecla **Rodinhas** baixa as rodinhas (veja Módulos do
 pote). Um pote também pode andar de barco ou de carrinho de mina.
 
+**A Carona** (com o Vanilla Backport). Aperte **Usar** num ghast feliz adulto com arreio sendo um pote sozinho e você
+fica no banco da frente: uma cadeirinha prende você com o cinto, os óculos dele descem, e ele voa para onde você olha,
+exatamente como faria com um jogador na frente (**Pular** sobe). **Agachar** deixa você no teto dele, onde ele fica
+parado e firme embaixo de você. "Um ghast feliz aceitou carregar você. Ele não assinou nada. Que continue assim: a
+felicidade dele não tem contrato." Ele recusa sem arreio ("Sem arreio, sem passeio. Coloque um com as mãos, ou peça a
+um colega."), sendo ghastling ("Esse aí ainda é estagiário do ar. Espere ele crescer."), no quadro de funcionários
+("Esse ghast está batendo ponto. Funcionário não é carro da firma.") ou com alguém na frente: um estranho ("Esse ghast
+já está dando carona. Peça ao motorista que confie em você.") ou um amigo ("O banco da frente está ocupado. Pote viaja
+na frente, ou não viaja."). Embarcar encerra o voo da Hélice, e um pote sentado não se machuca nas paredes em que o
+ghast bate. A metade de você que fica a bordo depois de uma **Troca** mantém o assento. 500 blocos voados rendem
+**Carona Corporativa**.
+
+Um pote num barco amarrado à guia de um ghast feliz vira carga: não consegue remar, e a guia ergue o barco, pote e
+tudo. "Frete aéreo para cabeças. Mantenha a tampa dentro do barco." 100 blocos voados assim rendem a conquista oculta
+**Classe Carga**.
+
 ### O Entregador
 
 Pelo **Menu do pote** (ou `/headoffice courier`), como pote ou num soquete. Trinta segundos depois, a Noggin & Sons
 pousa seu corpo ao seu lado, venha de onde vier, outra dimensão incluída. A taxa é de 20.000 FE, ou toda a sua carga,
-se você tiver menos: o pedido nunca é recusado por falta de carga. Reembolsada se o corpo não for encontrado, ou se você
-deixar de ser um pote antes. Recusas: "Seu corpo está bem aqui. Use-o." (a menos de 8 blocos), "O Entregador já está a
-caminho. Obrigado por aguardar." Um cadáver também é entregue: "um corpo, falecido".
+se você tiver menos: o pedido nunca é recusado por falta de carga. Reembolsada se o corpo não for encontrado, ou se
+você deixar de ser um pote antes. Recusas: "Seu corpo está bem aqui. Use-o." (a menos de 8 blocos), "O Entregador já
+está a caminho. Obrigado por aguardar." Um cadáver também é entregue: "um corpo, falecido". A bordo de um ghast feliz
+com assento livre, o corpo é entregue no banco de trás: "Entregue no assento 2, meio úmido. Mantenha os braços dentro
+do ghast; os seus acabaram de chegar." Sem assento: "Lotação esgotada a bordo. O Entregador entrega quando você
+pousar; ele não faz baldeação."
 
 ### Morte do corpo e cadáveres
 
@@ -937,6 +963,15 @@ cabeça viva.
   vazio. Traga sua cabeça numa Bolsa de Cabeça e use-o.", "Sua cabeça está aqui. Traga uma Bolsa de Cabeça para
   tirá-la.", "O tanque do Berço está cheio. Guarde o frasco.", "O Berço só aceita Soro Craniano.", "Sem espaço para
   entrar. Libere o espaço acima do Berço."
+- **Terapia de Reidratação** (com o Vanilla Backport): aperte **Usar** com um ghast seco num Berço sem cabeça, com
+  energia e pelo menos 100 mB de soro. Ele fica na poltrona debaixo do cobertor por quatro etapas de mais ou menos um
+  minuto (100 mB de soro por etapa, 100 FE por segundo), passando de cinza e carrancudo a branco e sorridente e
+  flutuando um pouco mais alto a cada etapa, enquanto o fole acelera e o prontuário no braço ganha um tique vermelho.
+  Aí o cobertor é jogado no braço e um ghastling sai flutuando, no Jovem Aprendiz: "Seu novo colega está pronto. Está
+  um pouco úmido." Seco ou sem energia, ele espera; quebrado, o ghast seco volta ("Terapia interrompida. Vai ter que
+  começar tudo de novo."). De mão vazia: "Em reidratação: etapa 2 de 4. Favor não bater no vidro." Nenhuma cabeça se
+  acomoda enquanto um ghast está em terapia. O prontuário fica pendurado em todo Berço, em branco quando não há
+  ninguém.
 
 ### Placa de Segurança
 
@@ -945,8 +980,11 @@ cabeça viva.
 *Uma Placa de Segurança trocando de aviso: **Usar** nela.*
 
 **Placa de Segurança**: corante amarelo, corante preto, corante amarelo; corante amarelo, lingote, corante amarelo
-(rende 4). Fica pendurada na parede. **Usar** nela mostra o próximo de dezenove avisos da empresa, de "CABEÇAS DEVEM
-FICAR PRESAS SEMPRE" a "FAVOR NÃO BATER NO VIDRO", entre eles "CORPO SAUDÁVEL, CORPO PRODUTIVO". O aviso é pintado na
+(rende 4). Fica pendurada na parede. **Usar** nela mostra o próximo de vinte e quatro avisos da empresa, de "CABEÇAS
+DEVEM FICAR PRESAS SEMPRE" a "SEJA FELIZ COMO O GHAST FELIZ", entre eles "CORPO SAUDÁVEL, CORPO PRODUTIVO"; com o
+Vanilla Backport, mais três para os novatos. Os três últimos têm desenho: um pincel e uma picareta riscada em "PINCELE,
+NÃO QUEBRE", um tentáculo dando tapinhas numa cabeça em "CUIDADO: TENTÁCULOS", e uma cabeça num pote empurrada num
+sorriso. O aviso é pintado na
 placa no idioma do seu jogo e lido acima da sua barra de itens.
 
 ### Materiais
@@ -1559,13 +1597,14 @@ rendem **Departamento de Cardio**. Tudo o que cai de um corpo na esteira vai par
 embaixo dela recolhe.
 
 Alguns corpos se recusam: voadores ("Morcego não anda. Tente uma vaca."), nadadores ("Peixe fora d'água.
-Literalmente."), o ghast ("Ghasts não fazem cardio."), o lavagante ("Só anda em cima de lava."), slimes e cubos de
-magma ("Slime quica. A esteira precisa de pés."), o golem de ferro, o devastador, o warden, o hoglin e o zoglin ("Golem
-de Ferro precisa da Esteira Industrial. A Matriz já encomendou."), Cascos Utilitários e mechas ("Cascos andam com
-carga, não com cardio."), e qualquer criatura que ainda tenha cabeça ("Funcionários com cabeça usam a escada."). Os
-ritmos e as recusas ficam num mapa de dados,
-`data/<namespace>/data_maps/entity_type/treadmill.json` (`{"fe": 10}` ou `{"refuse": "flier"}`), então um modpack pode
-incluir as próprias criaturas; o valor de servidor `bodies.treadmillOutput` (100%) ajusta todos os ritmos.
+Literalmente."), o ghast ("Ghasts não fazem cardio."; um ghast feliz: "Ghast Feliz também não faz cardio. Já veio
+feliz de fábrica."), o lavagante ("Só anda em cima de lava."), slimes e cubos de magma ("Slime quica. A esteira
+precisa de pés."), o golem de ferro, o devastador, o warden, o hoglin e o zoglin ("Golem de Ferro precisa da Esteira
+Industrial. A Matriz já encomendou."), Cascos Utilitários e mechas ("Cascos andam com carga, não com cardio."), e
+qualquer criatura que ainda tenha cabeça ("Funcionários com cabeça usam a escada."). Os ritmos e as recusas ficam num
+mapa de dados, `data/<namespace>/data_maps/entity_type/treadmill.json` (`{"fe": 10}` ou `{"refuse": "flier"}`), então
+um modpack pode incluir as próprias criaturas; o valor de servidor `bodies.treadmillOutput` (100%) ajusta todos os
+ritmos.
 
 ### A Mula-sem-cabeça
 
@@ -1704,6 +1743,14 @@ perdemos funcionários. Às vezes os extraviamos."
   nem o RH existia." O primeiro desses a chocar num local, num mundo, é o **Funcionário Nº 0000**: "Admissão: antes dos
   registros. Empregador anterior: desconhecido." O RH não emitiu o número e nunca mais o emite; quando ele morre, o
   empregador recebe "Só houve um. O número foi junto." Conquista **Antes dos Registros**.
+- **Hidratado em pleno expediente** (com o Vanilla Backport): um ghastling de um ghast seco feito das lágrimas de um
+  funcionário, ou saído de um Berço de Suporte Vital, já é fichado na hora, no Jovem Aprendiz ("Hidratado no dia 14,
+  das lágrimas de Gerald (Ghast)."), com quem o pôs como empregador; um ghast seco sem doador, só no local de quem o
+  pôs, como um ovo. Sem jogador à vista, ele acompanha a criatura adulta mais próxima que consegue ver; se for um
+  funcionário seu com Cartão de Tarefa, depois de metade da infância ele aprendeu o serviço ("Acompanhou Bessie
+  (Vaca), Lavoura. Cresceu no dia 9."), e contratado em até um dia depois de crescer entra como Associado e fica com
+  ele (**Programa de Trainee**). Jade: "Trainee. Acompanhando Bessie (Vaca). Fora da folha." Zumbis e golens nunca são
+  acompanhados.
 - **A ficha:** **Agache** e **Use** uma cabeça colocada com a mão principal vazia (seja lá o que estiver na outra mão):
   número, nome, espécie, departamento, empregador, dia de entrada, moral, salário, pote, genes e histórico. O
   empregador, ou alguém em quem ele confia, pode renomeá-la ali (16 caracteres; o nome fica na ficha e nunca é uma
@@ -1753,7 +1800,8 @@ perdemos funcionários. Às vezes os extraviamos."
 e o Jade dá o cargo.*
 
 - **Um cargo:** toda cabeça colocada tem um cargo, na dica, no Jade e na ficha: a vaca é a Supervisora da Cantina, o
-  ghast é o Apoio ao Luto, o phantom é o Auditor do Sono; o cargo de um aldeão é a profissão dele.
+  ghast é o Apoio ao Luto, o ghast feliz é o Diretor de Felicidade, o golem de neve é a Sala Gelada, o phantom é o
+  Auditor do Sono; o cargo de um aldeão é a profissão dele.
 - **A campainha:** **Use** uma cabeça colocada com a mão vazia. A campainha do pedestal toca, a cabeça levanta os olhos
   e acena, e diz uma frase no seu próprio som com a tradução do RH, sobre o pote por 5 segundos para todos a até 16
   blocos (cada um no seu idioma) e na sua barra de ação: "Muu." (O RH traduz: "Tem cantina aqui?"). Toda espécie tem
@@ -1788,7 +1836,9 @@ e o Jade dá o cargo.*
 | Galinha | Cacareja a cada hora do jogo (ouvida a 16 blocos) e bota uma pena ao amanhecer. |
 | Gato | Creepers ficam a 6 blocos e phantoms desistem do mergulho a até 16, como com um gato vivo. Ao amanhecer, se o empregador dormiu, um presente matinal da própria lista do gato. |
 | Blaze | Fornalhas, defumadores e altos-fornos encostados no pedestal cozinham um quarto mais rápido; conta um blaze por fornalha. Não gosta de chuva nem de água. |
-| Ghast | Uma Lágrima de Ghast ao amanhecer (duas quando Desmotivado). Lamenta uma vez por noite, ouvido de longe. |
+| Ghast | Uma Lágrima de Ghast ao amanhecer (duas quando Desmotivado). Lamenta uma vez por noite, ouvido de longe. Cada lágrima leva o número e o nome do Apoio ao Luto, "Lágrima de Ghast (Apoio ao Luto Nº 0042)", e uma etiqueta de papel; com o Vanilla Backport, um ghast seco feito com elas lembra o doador, e no amanhecer depois que o ghastling cresce o Apoio ao Luto ganha 15: "Uuuuuuh." (O RH traduz: "Aquele é meu? Parece comigo. Parece feliz."). A até 8 de um Diretor de Felicidade alimentado ele chora uma lágrima, nunca duas: "O Conselheiro de Luto ainda chora. Chora menos." |
+| Ghast feliz (Vanilla Backport) | **O Diretor de Felicidade.** A equipe a até 8 ganha 2 ao amanhecer. Uma bola de neve nele, uma vez por dia, com uma cabeça Desmotivada ou com queixa a até 8: ele joga a bola de neve no pote da mais tristonha, que volta a ficar Satisfeita (40) e encerra a queixa: "O Diretor de Felicidade conversou com Sandra. Sandra está bem agora. Por favor, não pergunte como." Sem ninguém tristonho, a bola de neve é o salário dele. A moral dele nunca fica abaixo de 40 ("Ele se recusa a desanimar. O RH já tentou."), e o vidro dele embaça por dentro a cada 3 segundos. |
+| Golem de Neve | **A Sala Gelada.** Uma bola de neve ao amanhecer num contêiner encostado no pedestal ("Uma bola de neve, arquivada na câmara fria."), duas onde neva, nenhuma onde um golem de neve derrete ("Está derretendo. Devagar. Com profissionalismo."). |
 | Piglin | Uma lingote de ouro: ele a inspeciona por 6 segundos, e então um escambo vanilla. Fora do Nether, longe de um bloco do Nether (netherrack, nílio, areia ou terra das almas, pedra-negra, basalto), uma cabeça de piglin alimentada vira a de um piglin zumbificado depois de 15 segundos, para sempre; você é avisado ao alimentá-la. |
 | Allay | Use qualquer item nele: ele pega um (outro troca, e o antigo volta para você). A cada 30 segundos, ele chama um item daquele tipo largado a até 16 blocos para um recipiente encostado no pedestal. |
 | Sapo | Coaxa um minuto antes de chuva ou tempestade: "Sapo coaxando, chuva chegando: em um minuto." |
@@ -1807,7 +1857,8 @@ e o Jade dá o cargo.*
   empregador. O valor de servidor `staff.complaints` silencia as reclamações.
 - **O que mexe na moral** de uma cabeça colocada da equipe, ao amanhecer: alimentada +5 (nunca acima de 60 só pelo
   almoço); no almoço com a tigela vazia -5 (nunca abaixo de 30 só pela fome); um colega do mesmo departamento a até 8
-  blocos +2; um rival a até 4 (aldeão e aldeão zumbi, saqueador ou vingador; esqueleto e lobo; piglin e esqueleto
+  blocos +2; um ghastling que ela consegue ver a até 8 +1 ("Uma visita. Que amor."; as cabeças também se viram para
+  vê-lo passar); um rival a até 4 (aldeão e aldeão zumbi, saqueador ou vingador; esqueleto e lobo; piglin e esqueleto
   wither; creeper e gato ou jaguatirica; aranha e tatu) -5; algo de que a espécie não gosta -5 (chuva para abelha ou
   enderman, trovão para panda, céu aberto para zumbi, esqueleto ou phantom, bioma quente para urso-polar, a Superfície
   para lavagante, fungo distorcido a até 8 para hoglin). A qualquer hora: um bolo usado nela +40, uma vez por dia ("Não
@@ -2509,8 +2560,10 @@ blocos de altura.
 
 Coloque uma Amostra de Sangue. Oito segundos e cerca de 3.000 FE depois, você tem uma **Fração de DNA** da mesma
 criatura e qualidade, e um **Frasco de Plasma**. Bafo do Dragão vira uma Fração de DNA de Dragão do Ender de qualidade
-60 e uma garrafa vazia. Comporta 20.000 FE (até 1.000 FE por tick). Saída cheia ou uma oscilação de energia a pausam
-("Pausado: saída cheia", "Pausado: sem energia"); ela continua de onde parou. Funis podem abastecê-la e esvaziá-la.
+60 e uma garrafa vazia. Um ghast seco (com o Vanilla Backport) vira uma Fração de DNA de ghast feliz de qualidade 50,
+sem frasco: "Ele se reidrata um pouquinho." Comporta 20.000 FE (até 1.000 FE por tick). Saída cheia ou uma oscilação
+de energia a pausam ("Pausado: saída cheia", "Pausado: sem energia"); ela continua de onde parou. Funis podem
+abastecê-la e esvaziá-la.
 
 O rotor acelera e os quatro suportes se abrem para fora conforme ganha velocidade. Carregue de uma a três amostras e
 ela roda desequilibrada, bambeando, com "PLEASE BALANCE ROTOR" na lateral; com quatro, roda lisa. A gaveta desliza para
@@ -2701,7 +2754,7 @@ de algo ao alcance para mirar."
 
 *O selo de departamento de uma fileira apertado departamento a departamento: a faixa do título nomeia cada um.*
 
-Noventa e um genes precisam de organização, então cada fileira do Emendador começa com um **selo de departamento**:
+Noventa e dois genes precisam de organização, então cada fileira do Emendador começa com um **selo de departamento**:
 aperte para ir ao próximo departamento que tenha um gene utilizável (o outro botão do mouse volta), depois **<** e **>**
 para os genes daquele departamento. A faixa do título nomeia o departamento enquanto você aponta para o selo
 ("Jurídico: Presas, contratos, machados."). Aponte para o nome de um gene para ver a ficha dele: nome completo,
@@ -2728,7 +2781,8 @@ constatou-se que a vaca carrega genes, sim. O RH pede desculpas à vaca." (a con
 Amostras e frações antigas são sequenciadas nos genes novos: uma amostra de vaca guardada num baú desde uma versão
 anterior é lida como Pança Ruminante. A amostra de um Bobo diz "Não carrega genes legíveis. O RH conferiu duas vezes.";
 todos os outros aldeões continuam carregando Sangue de Herói. O cavalo-zumbi continua sem nenhum; o gigante e o
-ilusionista cederam um gene cada na 0.8.2, por fóssil (abaixo), o que dá noventa e um.
+ilusionista cederam um gene cada na 0.8.2, por fóssil (abaixo), o que dá noventa e um, e o Nas Nuvens do ghast feliz
+(0.8.3, abaixo) dá noventa e dois.
 
 Os genes novos seguem as regras antigas: estabilidade 5 por peso, peso de 1 a 3 cabe num corpo, peso 4 (Atravessar,
 Fileira de Presas, Trator, Glândulas Chorosas, Disparo Levitante) só num hospedeiro ou numa Porta Genética, e os
@@ -2808,6 +2862,22 @@ um gigante traz um memorando: "Ossatura Larga. Achado num poço do deserto. O RH
 
 </details>
 
+<details><summary>O gene do ghast feliz (0.8.3)</summary>
+
+Com o Vanilla Backport: colha amostra de um ghast feliz, ou gire um ghast seco na Centrífuga. Uma Seringa num ghastling
+tira meia amostra: "Pequeno, e quase todo ar. Meia amostra."
+
+| Gene | Carregado por | Tipo | O que faz | Custo | Peso | Aceita |
+|---|---|---|---|---|---|---|
+| **Nas Nuvens** | ghast feliz | passivo | Na chuva, na neve ou na faixa das nuvens, 1 de vida a cada 2 s num mecha, a cada 3 s num corpo ou hospedeiro. É do ghast feliz. | você cantarola quando chove. É o jingle da empresa. Você não sabe a letra. Não tem letra. | 3 | C H M |
+
+A chuva ou a neve contam onde caem em você a céu aberto; a faixa das nuvens fica mais ou menos entre y 192 e 196. Você
+solta vapor enquanto cura, e a coluna de vapor de um mecha aparece de longe. O cantarolar vem a cada 20 segundos no
+tempo dele, cada portador na sua própria nota ("Alguém cantarola o jingle"); a opção do cliente `geneQuirks` silencia
+o dos outros.
+
+</details>
+
 <details><summary>Pares nomeados</summary>
 
 Um par na mesma fita tem nome: uma sinergia soma 10 de estabilidade, um conflito tira 15. A maioria dos pares novos só
@@ -2844,6 +2914,7 @@ suspeito conta como poção).
 | **Batimetria** | Passo de Ressaca + Guelras | +10 | Anda no fundo do mar. Respira lá embaixo. |
 | **Chororô** | Glândulas Chorosas + Olho de Guardião | +10 | Abre o berreiro, depois o laser. |
 | **Alpino** | Cascos de Montanha + Salto de Coelho | +10 | Sobe o morro e desce aos pulos. |
+| **Lavou a Alma** | Nas Nuvens + Glândulas Chorosas | +10 | Lágrima e chuva. O RH chama de encerramento de ciclo. |
 | **Vapor** | Núcleo de Blaze + Guelras | -15 | Fogo e água. Escolha um. |
 | **Calor Seco** | Núcleo de Blaze + Regeneração de Axolote | -15 | O axolote resseca perto da fornalha. |
 | **Excesso de Bagagem** | Piscar do Ender + Estrutura de Golem | -15 | Ferro não se teletransporta bem. |
@@ -2862,6 +2933,7 @@ suspeito conta como poção).
 | **Descrição de Cargo** | Língua + Glândula de Cuspe | -15 | Uma boca, uma função. |
 | **Briga de Terra** | Trator + Polinizador | -15 | Um faz crescer, o outro passa por cima. |
 | **Segurança do Trabalho** | Atravessar + Estrutura de Golem | -15 | Massa e atravessar paredes não combinam. |
+| **Fogo e Chuva** | Nas Nuvens + Núcleo de Blaze | -15 | Chuva e fogo não dividem a mesma mesa. |
 
 </details>
 
@@ -3046,6 +3118,8 @@ mostrado na urna). Sem caldo, sem energia.
   antigo." ou "Rejeitada. O membro mais antigo se absteve do progresso." (com dois farejadores, o menor número de
   funcionário; o Funcionário Nº 0000 é sempre o mais antigo). Enquanto ela está sentada, duas moções dela entram na
   pauta: "tombar o musgo como patrimônio histórico" e "restaurar os jardins de antigamente".
+- **Com o Vanilla Backport**, mais duas moções entram na pauta, "um dirigível da empresa" e "um lugar na janelinha
+  para cada pote", e um Diretor de Felicidade no Conselho faz 40 FE/t em vez de 20 enquanto chove ou neva na Matriz.
 - A **Cabeça de Dragão** é a vanilla. Não gera nada sem um Núcleo da Sala de Reuniões, e só uma se senta à cabeceira da
   mesa: uma segunda não gera nada.
 - A Matriz comporta 500.000 FE e empurra energia para todas as máquinas encostadas na metade de baixo. A tela mostra o
@@ -3195,13 +3269,14 @@ dono, ou alguém de confiança dele) abre quatro abas:
 | **Gaveta de Pagamento** | 9 espaços e os salários do dia a pagar. Ao amanhecer cada funcionário pega seu salário, como faz uma cabeça no pedestal; um funil pode abastecê-la, e nada tira dela a não ser os funcionários |
 | **Turnos** | Dia (1.000 a 11.000), Noite (13.000 a 23.000) ou Redstone (enquanto o relógio tiver sinal) para cada funcionário, pelo horário da Superfície em todas as dimensões. Mortos-vivos e raposas começam na Noite; mortos-vivos no Dia precisam de Capacete de Obra |
 
-A cada turno, os funcionários fazem fila na frente do relógio e sobem para bater o ponto um de cada vez (o relógio toca o
-sino para quem chega mais de 30 segundos atrasado), pegam um cartão e vão. Fora do turno, ficam em volta do relógio, a
-até 2 blocos dele, de frente para ele; funcionários mais largos que um bloco, como o farejador, ficam afastados o
-bastante para deixar o relógio à vista. O mostrador marca a hora do dia. Mortos-vivos a até 2 blocos do próprio relógio
-não queimam: o relógio tem um toldo. A lâmpada fica verde com funcionários e nada de errado, âmbar quando alguém está
-travado, âmbar piscando enquanto trabalham e vermelha numa recusa. Um relógio quebrado deixa cair a gaveta e o quadro;
-seus funcionários ficam fora do local até outro relógio a até 16 blocos recebê-los.
+A cada turno, os funcionários fazem fila na frente do relógio e sobem para bater o ponto um de cada vez (o relógio
+toca o sino para quem chega mais de 30 segundos atrasado), pegam um cartão e vão. Fora do turno, ficam em volta do
+relógio, a até 2 blocos dele, de frente para ele; funcionários mais largos que um bloco, como o farejador, ficam
+afastados o bastante para deixar o relógio à vista, e um ghast sem espaço na frente bate o ponto por outro lado. O
+mostrador marca a hora do dia. Mortos-vivos a até 2 blocos do próprio relógio não queimam: o relógio tem um toldo. A
+lâmpada fica verde com funcionários e nada de errado, âmbar quando alguém está travado, âmbar piscando enquanto
+trabalham e vermelha numa recusa. Um relógio quebrado deixa cair a gaveta e o quadro; seus funcionários ficam fora do
+local até outro relógio a até 16 blocos recebê-los.
 
 ### A Prancheta e os Cartões de Tarefa
 
@@ -3235,11 +3310,33 @@ linhas de giz; ninguém mais as vê.
 O que cada espécie pode fazer vem da ficha de funcionário dela (um pacote de dados pode mudar isso): aldeões fazem as
 quatro primeiras (um Agricultor colhe mais rápido, um Bibliotecário faz triagem, um Flecheiro atira), zumbis transportam
 e vigiam, mas "não leem etiqueta" (fazem triagem por pictograma), esqueletos vigiam com arcos, endermen se teleportam
-entre as paradas, slimes levam a carga dentro de si, aranhas escalam até paradas altas, ghasts e allays voam, golfinhos
+entre as paradas, slimes levam a carga dentro de si, aranhas escalam até paradas altas, ghasts e allays voam (um
+ghast feliz é Frete Aéreo, abaixo), golfinhos
 e lulas trabalham na água, gatos e jaguatiricas mantêm creepers e phantoms longe do local sem cartão nenhum ("Gato tem
 uma função."). Quando um funcionário para, ele diz o motivo acima da cabeça ("Nada no quadro para mim.", "Não consigo
 chegar lá. Seguindo em frente."). Nadadores (uma lula, um golfinho, um destacado com corpo de lula) batem o ponto da
 água, ao alcance do relógio; num relógio sem água por perto, dizem "O relógio fica em terra firme. Eu não."
+
+**Frete Aéreo** (com o Vanilla Backport). Um ghast feliz contratado com o Crachá fica na Logística: só transporta, até
+seis pilhas por viagem, voando por cima do que estiver no caminho, por uma bola de neve ao dia, jogada para ele ao
+amanhecer pelo relógio ou por um golem de neve do local e pega com a boca. Ele usa uma faixa refletiva que brilha à
+noite, o crachá e o cartão no tamanho dele (com uma gravata azul-marinho a partir de Líder de Equipe) e, enquanto
+carrega algo, uma rede de carga que mostra o quê. Nunca faz greve ("Ghast feliz não faz greve. O RH está estudando o
+caso."), tira um minuto de intervalo quando começa a chover ou nevar em cima dele no serviço ("Está parado na chuva. É
+o intervalo dele."), fica parado enquanto alguém estiver em cima dele ("Por favor, não pise nos colegas."), segue o
+Apito devagar e não pode ser montado enquanto trabalha ("Funcionário pode dar carona. Funcionário não tem volante.").
+Numa queixa, uma lágrima escorre pelo rosto dele: "Chama-se ghast feliz. É um cargo, não uma garantia." Cinquenta
+viagens rendem **Correio Aéreo**.
+
+**Os serviços do golem de neve.** Um golem de neve de crachá com um cartão de Lavoura põe 8 bolas de neve na Gaveta de
+Pagamento do relógio ao amanhecer, antes dos salários: "8 bolas de neve, arquivadas na Folha de Pagamento." A cabeça
+dele num pedestal é a Sala Gelada (veja [Cabeças no
+trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)).
+
+**O Mourão da Cerca.** Amarre um funcionário com uma guia a um mourão de cerca dentro do próprio local e ele fica a
+até 5 blocos do mourão, no serviço, fora do turno e a caminho do relógio; uma parada mais longe é recusada ("Todo
+funcionário responde a alguém. Alguns respondem a um poste."), e a guia não o puxa mais de volta para o mourão. Um
+mourão fora do local, uma guia na mão de um jogador ou uma comitiva do Apito não é amarra.
 
 **Arquivo por Pictograma.** Segure um fragmento de cerâmica e **Use** numa Entrega marcada (numa Prancheta ou Cartão de
 Tarefa que você carrega, num cartão no Quadro de Tarefas do seu relógio, ou num cartão que um funcionário dele leva): o
@@ -3664,7 +3761,7 @@ cliente ficam em `config/headinajar-client.toml`.
 
 ## Conquistas
 
-Oitenta (oitenta e duas com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
+Oitenta e uma (noventa e uma com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
 chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada um diz o que fazer em seguida.
 
 <details><summary>Todas as conquistas</summary>
@@ -3689,6 +3786,10 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Corte de Gastos** | Cabeça Fresca | Sofrer um corte malfeito. |
 | **Já Tentou Desligar e Ligar de Novo?** | Cabeça Fresca | Perder a conexão neural enquanto conectado. |
 | **Cavaleiro Sem Cabeça** | Cabeça Fresca | Montar num cavalo, burro, mula, lhama ou camelo enquanto conectado. |
+| **Aviador Sem Cabeça** (oculta, com o Vanilla Backport) | Cavaleiro Sem Cabeça | Subir às nuvens num ghast feliz enquanto conectado. |
+| **Cabeça nas Nuvens** | Cabeça Fresca | Voar conectado pelas nuvens com a cabeça pelo menos 48 blocos abaixo e fora delas, o link acima de 50%. |
+| **Carona Corporativa** (com o Vanilla Backport) | Cabeça Fresca | Voar 500 blocos como pote no banco da frente de um ghast feliz. |
+| **Classe Carga** (oculta, com o Vanilla Backport) | Carona Corporativa | Voar 100 blocos como pote num barco preso à guia de um ghast feliz. |
 | **De Cabeça Erguida** | Cabeça Fresca | Instalar uma **Haste de Periscópio** na sua Câmera de Colar. |
 | **Aquisição Hostil** | Cabeça Fresca | Subir num hospedeiro de criatura como pote (cascos e mechas não contam). |
 | **Sincronia Total** | Aquisição Hostil | Chegar a 100% de sincronia com um hospedeiro. A sincronia sobe 1% a cada 12 segundos montado. |
@@ -3701,14 +3802,17 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Pedido à Manutenção** | Nervos de Aço | Colocar um **Pórtico de Montagem**. |
 | **Subindo na Carreira** | Pedido à Manutenção | Montar um mecha no Pórtico de Montagem. |
 | **Sala da Diretoria** | Subindo na Carreira | Entrar no cockpit de um mecha. |
+| **Comitiva** (oculta, com o Vanilla Backport) | Sala da Diretoria | Tocar o jingle premium do Executivo com quatro ghasts felizes nas guias dele. |
 | **Paraquedas Dourado** | Subindo na Carreira | Ser lançado para longe pelo Paraquedas Dourado do seu mecha: abaixo de 10% de vida, ou destruído. |
 | **Milhas Acumuladas** | Subindo na Carreira | Pilotar uma Pipa no ar por 30 segundos no total. O tempo soma todos os voos daquela Pipa e não zera quando você pousa. |
+| **Porta-Ghasts** (com o Vanilla Backport) | Milhas Acumuladas | Pousar uma Pipa num ghast feliz e decolar dele de novo. |
 | **Pesada É a Cabeça** | Subindo na Carreira | Subir num Colosso ou num Executivo. |
 | **Presidente do Conselho** | Pesada É a Cabeça | Montar um Executivo. |
 | **Sede de Sangue** | Dia de Integração | Coletar 10 Amostras de Sangue. |
 | **Datado a Carbono** | Sede de Sangue | Centrifugar uma Amostra Fossilizada. Cada membro da equipe dela que estiver online ganha. |
 | **Número de Matrícula** | Sede de Sangue | Ter qualquer criatura inscrita no registro: colher amostra dela, serrá-la, ou colocar ou instalar a cabeça dela. |
 | **Antes dos Registros** | Número de Matrícula | Chocar um ovo de farejador escavado num local seu. |
+| **Sorria, Você Está Sendo Hidratado** (oculta, com o Vanilla Backport) | Número de Matrícula | Criar um ghastling até a idade adulta com as lágrimas de um só Apoio ao Luto. |
 | **Banco de Sangue** | Sede de Sangue | Sangrar a mesma cabeça colocada em sete dias diferentes. |
 | **Emenda Perfeita** | Sede de Sangue | Fazer um Emendador de Genes terminar um soro da sua biblioteca enquanto você está a até 16 blocos. |
 | **Mutação Garantida** | Emenda Perfeita | Sofrer uma mutação por causa de um soro. |
@@ -3725,6 +3829,8 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Arte Rupestre** | Recursos Não Humanos | Achar uma Ficha Funcional (Fragmento), ou ler uma que outra pessoa achou. |
 | **Arquivo Morto** | Arte Rupestre | Ler os doze fragmentos dos registros da DORIS. |
 | **Olheiro** | Recursos Não Humanos | Contratar uma criatura que o Caça-Talentos indicou. |
+| **Correio Aéreo** (com o Vanilla Backport) | Recursos Não Humanos | Fazer um ghast feliz cumprir 50 viagens. Ele não perguntou para onde. |
+| **Programa de Trainee** (com o Vanilla Backport) | Recursos Não Humanos | Contratar um ghast feliz adulto que, ainda ghastling, acompanhou alguém da sua equipe. |
 | **Reestruturação** | Recursos Não Humanos | Dispensar um funcionário. |
 | **Batendo o Ponto** | Recursos Não Humanos | Ver um funcionário bater o ponto num **Relógio de Ponto**. |
 | **Por Escrito** | Batendo o Ponto | Entregar um **Cartão de Tarefa** em mãos a um funcionário. |
@@ -3788,6 +3894,12 @@ ruína, dá uma **Ficha Funcional (Fragmento)**, uma de doze. Use para ler: "[Re
 sua; o manual impresso tem só as duas páginas de abertura do apêndice ("Manual impresso não cresce: guarde o papel.").
 Uma cópia repetida: "O Fragmento 7 já está arquivado. Cópia é só papel." O capítulo Pesquisa ganha também O Registro
 Fóssil.
+
+Com o Vanilla Backport e o Patchouli, o capítulo Pessoal Temporário arquiva também o **Formulário 7-A: Plano de Voo**
+depois de Montando: um arreio, quatro assentos (quem senta na frente pilota, e um pote pode), uma Política de Descida
+de Emergência (não há), altitude e bolas de neve, e o Incidente 0721: "Um pote foi esquecido no teto de um ghast
+durante a noite. O ghast não se mexeu. Nem o pote. Os dois relatam uma ótima noite. Nenhuma providência." A DOLORES
+acrescenta: "Felicidade é um cargo." O manual impresso deixa o formulário de fora.
 
 Os dois aparecem no idioma do seu jogo, inglês ou português do Brasil.
 
@@ -3867,6 +3979,22 @@ Com ele instalado:
 - A Decoração de Mesa ganha quatro linhas: o arbusto-vaga-lume, a olhoquídea aberta num vaso, o cinábrio e o enxofre
   (veja [Cabeças no trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)). Com o conteúdo Mounts
   of Mayhem dele, um fóssil das ruínas da trilha nunca é cavalo-zumbi.
+- **O ghast da firma** (0.8.3). Um pote anda de ghast feliz com arreio no banco da frente, e o Entregador entrega seu
+  corpo no banco de trás (veja [Andando por aí como pote](#andando-por-aí-como-pote)). Um contratado é **Frete Aéreo**
+  na Logística, com faixa refletiva, crachá e, a partir de Líder de Equipe, gravata azul-marinho, e uma rede de carga
+  embaixo (veja [A força de trabalho](#a-força-de-trabalho)). A cabeça dele é o Diretor de Felicidade (veja [Cabeças
+  no trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)). Um ghast seco feito das lágrimas de
+  um Apoio ao Luto vira um ghastling fichado, na água ou num Berço de Suporte Vital (veja [Berço de Suporte
+  Vital](#berço-de-suporte-vital)); ele pode acompanhar sua equipe e se formar como Associado. O gene dele é o Nas
+  Nuvens (veja [Departamento de Genética](#departamento-de-genética)).
+- Uma Pipa pode pousar num ghast feliz parado no ar e decolar de novo (**Porta-Ghasts**); o Executivo tem uma comitiva
+  de até quatro ghasts felizes nas guias dele, amarrados com **Agachar** + **Usar**, que põem Óculos Executivos e
+  balançam em sincronia quando ele toca o jingle (**Comitiva**: "Quatro é comitiva. Cinco já é desfile."); um pote num
+  barco na guia de um ghast feliz sobe junto (**Classe Carga**).
+- O Formulário 7-A no manual, duas moções do Conselho, três avisos da placa para os novatos e a fala da Esteira para o
+  ghast feliz.
+- Sem ele, a 0.8.3 ainda traz os serviços do golem de neve, lágrimas que levam o doador, Cabeça nas Nuvens para
+  qualquer coisa que voe, o Mourão da Cerca e os avisos novos da placa.
 
 Tudo é arquivado com os nomes `minecraft:` das criaturas e só carrega quando elas existem, então um mundo que perde o
 fornecedor guarda as cabeças como "Modelo fora de linha" até ele voltar.
@@ -3932,10 +4060,383 @@ ou bigornas fazendo as vezes). Abaixo, os sons são chamados pelas legendas.
   borracha e um suspiro para uma queixa ("Funcionário registra queixa"), e as duas falas da DOLORES na cerimônia, em
   voz alta, em inglês e em português. As patas do Andador Aranha pousam com uma pancada metálica. Ninguém ouviu as
   palavras de ordem, a comemoração nem o carimbo no jogo ainda.
+- **O ghast da firma (0.8.3):** quem carrega o Nas Nuvens cantarola o jingle da empresa na chuva ("Alguém cantarola o
+  jingle"), um som novo. O resto é do próprio jogo: o arrulho do ghast feliz quando pega o salário, o lamento do ghast
+  quando escorre uma lágrima, o arremesso da bola de neve, a batidinha do pote quando a cadeirinha trava o cinto.
 
 ## Notas de versão
 
 As notas de cada versão também ficam em [CHANGELOG.md](CHANGELOG.md).
+
+### Novidades da 0.8.3 · O Dirigível da Empresa
+
+A empresa adquiriu o ghast feliz. Ninguém avisou o ghast feliz. Com o Vanilla Backport instalado, um ghast feliz agora
+pode carregar um pote, fazer frete por uma bola de neve ao dia, animar um departamento inteiro de dentro de um pote e
+ser criado a partir das lágrimas de um colega triste num Berço de Suporte Vital. Dá para distinguir um ghast da firma
+de um selvagem do outro lado do vale: ele usa a faixa, o crachá e, se fez por merecer, uma gravata. Parte disso não
+precisa de mod nenhum: o golem de neve vai trabalhar, as lágrimas lembram quem as chorou, um mourão de cerca vira chefe
+direto e a Placa de Segurança ganha três avisos novos.
+
+<img src="docs/images/hero_dusk.gif" width="480" alt="Entardecer sobre um campo plano: uma fileira de ghasts felizes no ar, da esquerda para a direita um com arreio particular, depois três ghasts da firma com as faixas laranja e os crachás verde-azulados (o primeiro com uma rede de carga embaixo, o do meio um Líder de Equipe com cartão dourado e gravata azul-marinho), depois um selvagem; o céu fica vermelho e escurece, e com a noite as faixas dos ghasts da firma mostram listras brancas finas brilhando nas laterais, enquanto o selvagem e o de arreio continuam apagados">
+
+#### Novidades
+
+- **A Faixa Refletiva.** Todo ghast feliz do quadro usa uma faixa laranja de segurança por cima das costas e descendo
+  pelos dois lados, com listras refletivas e uma fivela de latão de cada lado. À noite as listras e o debrum brilham,
+  então dá para seguir a faixa de qualquer ângulo, e um selvagem não tem nenhuma.
+
+  <img src="docs/images/night_band.gif" width="480" alt="À noite, a câmera dando a volta na mesma fileira de ghasts felizes sobre um campo plano: os três ghasts da firma mostram listras brancas finas brilhando nas bordas das faixas, e o selvagem do fim não mostra nenhuma">
+
+- **O Crachá, Tamanho Ghast.** Um ghast feliz contratado usa o crachá de funcionário em volta do cubo, logo abaixo do
+  sorriso, com um cartão de um bloco e um quarto. Um Líder de Equipe usa também uma gravata azul-marinho de dois
+  blocos e um quarto, que balança atrás dele quando voa e assenta quando ele para.
+
+  <img src="docs/images/team_lead_tie.gif" width="480" alt="De frente, na altura do rosto: um ghast feliz do quadro, com o crachá em volta do cubo, o cartão dourado de Líder de Equipe e uma gravata azul-marinho ao lado, sai do baú do outro lado de um muro de tijolos com uma rede de carga balançando embaixo, vem na direção da câmera e para sobre o baú da frente, onde a rede se esvazia; a gravata pende e se acomoda">
+
+- **A Rede de Carga.** Um ghast feliz que transporta para você leva uma rede de cânhamo pendurada embaixo da barriga,
+  e dá para ver o que vai nela: até quatro das cargas, mais cópias quanto mais ele leva. A rede balança quando o ghast
+  sai e quando para, e assenta em dois balanços. Fica melhor vista de baixo.
+
+  <img src="docs/images/net_below.gif" width="480" alt="Do chão, logo abaixo da rota: um ghast feliz do Frete Aéreo, com a faixa laranja e o crachá, sai do baú onde carregou, vira devagar para a câmera e passa baixo por cima, com a rede de carga pendurada nas cordas embaixo da barriga">
+
+- **A Comitiva do Executivo.** Leve ghasts felizes até o Executivo e aperte **Agachar** + **Usar** na máquina para
+  amarrá-los nela, até quatro: "O Executivo não carrega nada. Ele manda carregar. (1 de 4)" Quando o Executivo toca o
+  jingle premium dele, um par de Óculos Executivos cai em cada ghast nas guias dele e todos balançam no ritmo, em
+  sincronia. Conquista oculta **Comitiva**.
+
+  <img src="docs/images/entourage_shades.gif" width="480" alt="Um mecha Executivo dourado com Pernas Hidráulicas, parado numa trilha de terra, com quatro ghasts felizes amarrados nele por guias, flutuando em fila atrás: ele toca o jingle premium e dança, um par de Óculos Executivos pretos cai no rosto de cada ghast ao mesmo tempo e os quatro balançam juntos no ritmo, depois os óculos sobem e somem">
+
+- **A Carona.** Um pote pode andar de ghast feliz. Ponha um arreio num adulto, tire a cabeça e aperte **Usar** nele
+  como pote: você fica no banco da frente, uma cadeirinha prende você com o cinto, os óculos dele descem, e ele voa
+  para onde você olha (**Pular** sobe). **Agachar** deixa você no teto dele, e ele fica parado embaixo de você. "Um
+  ghast feliz aceitou carregar você. Ele não assinou nada. Que continue assim: a felicidade dele não tem contrato."
+  Voe 500 blocos para **Carona Corporativa**.
+
+  <img src="docs/images/rideshare_booster.gif" width="360" alt="De frente e de cima de um ghast feliz com arreio, os óculos baixados sobre os olhos: um pote acabou de ocupar o assento da frente no topo dele, e a alça da cadeirinha sobe em duas metades por cima da tampa e afivela">
+
+- **Frete Aéreo.** Contrate um ghast feliz com o Crachá de Funcionário e dê a ele um cartão de Transporte: ele leva
+  cargas de baú em baú, por cima de muros se precisar, por uma bola de neve ao dia. Ele não faz greve ("Ghast feliz
+  não faz greve. O RH está estudando o caso."), tira um minuto de intervalo quando começa a chover ("Está parado na
+  chuva. É o intervalo dele."), e não se mexe enquanto alguém estiver em cima dele: "Por favor, não pise nos colegas."
+  Cinquenta viagens rendem **Correio Aéreo**.
+
+  <img src="docs/images/haul_over_wall.gif" width="480" alt="De lado: um ghast feliz do quadro, com a faixa laranja, para sobre um baú do outro lado de um muro baixo de tijolos de pedra, uma rede de carga aparece embaixo da barriga, e ele passa por cima do muro até o baú da frente, onde descarrega e vira devagar para voltar">
+
+- **Dia do Pagamento.** Ao amanhecer, a bola de neve do ghast feliz é jogada para ele, do Relógio de Ponto ou por um
+  golem de neve do mesmo local. Ele pega com a boca num estouro de neve e um arrulho, achata e balança.
+
+  <img src="docs/images/payday_catch.gif" width="480" alt="Dia de pagamento ao amanhecer, visto de uns 20 blocos: um golem de neve do quadro joga uma bola de neve grande, com um rastro de neve, até um ghast feliz de faixa, crachá e gravata azul-marinho; o ghast a pega com a boca numa nuvem de neve, se achata e balança de volta, com outro ghast feliz flutuando ao lado">
+
+- **Marcas de Lágrima.** Quando um ghast feliz do quadro registra uma queixa, uma lágrima escorre pelo rosto
+  sorridente dele e fica lá até a queixa acabar; depois some em um minuto. "Chama-se ghast feliz. É um cargo, não uma
+  garantia."
+
+  <img src="docs/images/tear_tracks.gif" width="420" alt="De perto, um ghast feliz do quadro sem pagamento há quatro amanheceres, no seu próprio amanhecer: a fala dele aparece por cima e uma lágrima escura desce de cada olho fechado, aos poucos, até os cantos do sorriso; o crachá e o cartão pendem embaixo">
+
+- **O Diretor de Felicidade.** A cabeça de um ghast feliz num pote Executivo, num pedestal alimentado, mantém todo
+  mundo a até 8 blocos animado: +2 de moral ao amanhecer. Aperte **Usar** com uma bola de neve nele quando houver uma
+  cabeça tristonha por perto e ele joga a bola de neve no pote dela; a neve se espalha no vidro, a cabeça se endireita
+  e volta a ficar Satisfeita, com queixa e tudo: "O Diretor de Felicidade conversou com Sandra. Sandra está bem agora.
+  Por favor, não pergunte como." Ele mesmo se recusa a desanimar, e o vidro dele embaça por dentro a cada respiração.
+
+  <img src="docs/images/cho_cure.gif" width="400" alt="De lado: o Diretor de Felicidade, a cabeça de um ghast feliz num pote Executivo, joga uma bola de neve em arco até a cabeça de uma vaca num pote sobre um pedestal, que abriu uma queixa e está virada para a parede; depois, numa segunda cura, vista de frente para o pote da vaca: a bola de neve se espalha branca no vidro, a cabeça se vira de volta para fora, caem farelos de neve e a mancha some">
+
+- **Do Luto à Alegria.** As lágrimas do Apoio ao Luto agora levam o nome dele, "Lágrima de Ghast (Apoio ao Luto Nº
+  0042)", e uma etiqueta de papel num barbante. Faça um ghast seco com elas e ele lembra quem o chorou. O ghastling
+  que sai dele já nasce fichado, e quando cresce o Apoio ao Luto fica sabendo ao amanhecer: "Uuuuuuh." (O RH traduz:
+  "Aquele é meu? Parece comigo. Parece feliz."). Conquista oculta **Sorria, Você Está Sendo Hidratado**.
+
+  <img src="docs/images/counsellor_joy.gif" width="400" alt="Ao amanhecer, um Apoio ao Luto, a cabeça de um ghast num pote sobre o pedestal, com um ghast feliz crescido flutuando atrás: brilhos verdes sobem no pote e a fala dele aparece em cima, em inglês: &quot;Ooooooh. Is that mine? It looks like me. It looks happy.&quot;">
+
+- **Terapia de Reidratação.** Aperte **Usar** com um ghast seco num Berço de Suporte Vital com energia e soro, e a
+  empresa o reidrata em quatro etapas de mais ou menos um minuto cada. Dá para assistir na poltrona, debaixo do cobertor:
+  ele passa de cinza e carrancudo a branco e sorridente e flutua um pouco mais alto a cada etapa, o fole respira mais
+  rápido e o prontuário no braço da poltrona ganha mais um tique vermelho. No fim o cobertor é jogado no braço e um
+  ghastling sai flutuando: "Seu novo colega está pronto. Está um pouco úmido."
+
+  <img src="docs/images/cradle_stages.gif" width="480" alt="Um ghast seco na poltrona do Berço de Suporte Vital, debaixo de um cobertor verde-azulado, num trecho curto de cada uma das quatro etapas: cinza e carrancudo no começo, depois mais branco, sorridente e mais alto a cada etapa enquanto o fole em cima bombeia; no fim o cobertor é jogado no braço da poltrona e um ghastling sobe da poltrona numa nuvenzinha branca e passa flutuando pela câmera">
+
+- **O Programa de Trainee.** Um ghastling que a empresa chocou fica no Jovem Aprendiz. Sem jogador à vista, ele segue
+  a criatura adulta mais próxima que consegue ver (não o zumbi de Capacete de Obra: zumbi não está na lista dele), e
+  se for alguém da sua equipe com um Cartão de Tarefa, aprende o serviço. Crescido e contratado em até um dia, entra
+  como Associado e fica com o serviço: "Acompanhou Bessie (Vaca), Lavoura. Entra como Associado." Conquista **Programa
+  de Trainee**.
+
+  <img src="docs/images/graduate_follow.gif" width="480" alt="De uns 20 blocos, com o sol baixo: um ghastling desce, passa por um zumbi de Capacete de Obra amarelo sem parar e segue flutuando na direção de um aldeão fazendeiro">
+
+- **Horário de Visita.** Uma fileira de cabeças em potes se vira para ver um ghastling passar, e as tristonhas
+  levantam o queixo. Uma cabeça que vê um ao amanhecer ganha 1 de moral: "Uma visita. Que amor."
+
+  <img src="docs/images/visitor_hours.gif" width="480" alt="Uma fileira de cinco cabeças em potes sobre os pedestais, vista de frente; um ghastling passa devagar por cima delas, da direita para a esquerda, e as cabeças se viram nos potes para acompanhá-lo">
+
+- **Nas Nuvens.** Um gene novo, o do ghast feliz: na chuva, na neve ou lá em cima nas nuvens ele cura você, 1 de vida
+  a cada 2 segundos num mecha e a cada 3 num corpo ou hospedeiro, e você solta vapor. "Custo: você cantarola quando
+  chove. É o jingle da empresa. Você não sabe a letra. Não tem letra." O cantarolar é um som novo. A Centrífuga gira
+  um ghast seco na fração: "Ele se reidrata um pouquinho."
+
+  <img src="docs/images/hopper_rain_steam.gif" width="280" alt="Um mecha Hopper parado na chuva com Nas Nuvens na Porta Genética, visto de fora: uma coluna cinza e contínua de vapor sobe da cabine, e nuvenzinhas brancas aparecem e somem em volta">
+
+- **Entrega a Bordo.** Chame o Entregador enquanto anda de ghast feliz e o seu corpo é entregue no banco de trás:
+  "Entregue no assento 2, meio úmido. Mantenha os braços dentro do ghast; os seus acabaram de chegar." Sem assento
+  livre, ele espera você pousar.
+
+  <img src="docs/images/courier_seat.gif" width="420" alt="Por trás de um pote montado num ghast feliz com arreio, acima das nuvens, a sela na frente da câmera: uma nuvem de fumaça e gotas de água ao lado do pote, e o corpo sem cabeça que o Entregador trouxe aparece sentado no assento de trás, ao lado dele">
+
+- **O Porta-Ghasts.** Uma Pipa pode pousar num ghast feliz parado no ar, que fica quieto para ela, e decolar de novo:
+  "Lembramos às Pipas que se pousa no ghast, e não dentro dele." Conquista **Porta-Ghasts**.
+
+  <img src="docs/images/kite_deck.gif" width="480" alt="De lado: a Pipa, um mecha pequeno de asas, desce nas costas de um ghast feliz parado no ar e fica em pé ali; depois abre as asas, levanta voo batendo as asas e volta a pousar nele">
+
+- **A Balsa de Potes.** Um pote num barco amarrado à guia de um ghast feliz vira carga: sobe junto com o ghast, barco
+  e tudo. "Frete aéreo para cabeças. Mantenha a tampa dentro do barco." Conquista oculta **Classe Carga**.
+
+  <img src="docs/images/barge_lift.gif" width="360" alt="Um pote está num barco de carvalho na grama, embaixo de um ghast feliz; as quatro cordas do barco até o ghast se esticam e o barco sobe do chão com o pote dentro, pendurado embaixo do ghast">
+
+- **Cabeça nas Nuvens**, sem precisar de outro mod. O link é medido em linha reta, e para cima também conta: voar pela
+  camada de nuvens, do jeito que for, custa um décimo do link. Ficar em pé no topo de uma montanha nas nuvens não
+  custa nada. Voe vinculado pelas nuvens com a cabeça lá embaixo para a conquista **Cabeça nas Nuvens**.
+
+  <img src="docs/images/head_in_the_clouds.gif" width="480" alt="Em primeira pessoa, um corpo vinculado subindo em voo criativo, com a cabeça deixada numa plataforma 50 blocos abaixo: a camada de nuvens passa na altura dos olhos e a barra de vínculo no topo mostra LINK 100%, depois LINK 90% enquanto o corpo está nas nuvens, onde aparece Cabeça nas Nuvens, e LINK 100% de novo quando ele passa acima delas">
+
+- **O golem de neve vai trabalhar**, sem precisar de outro mod. Um golem de neve do quadro com um cartão de Lavoura
+  põe 8 bolas de neve na Gaveta de Pagamento do Relógio de Ponto a cada amanhecer: a folha de pagamento dos ghasts
+  felizes. A cabeça dele num pedestal toca a Sala Gelada: uma bola de neve por dia no baú ao lado, duas onde neva,
+  nenhuma no deserto: "Está derretendo. Devagar. Com profissionalismo."
+
+  <img src="docs/images/golem_payroll.gif" width="400" alt="Ao amanhecer, sem o Vanilla Backport: um golem de neve do quadro, com o crachá no pescoço, está ao lado do Relógio de Ponto; sai uma nuvenzinha de neve e brilhos verdes da cabeça dele, e a fala aparece, em inglês: &quot;8 snowballs, filed under Payroll.&quot;">
+
+- **O Mourão da Cerca**, sem precisar de outro mod. Amarre um funcionário a um mourão de cerca dentro do local dele e
+  ele trabalha a até 5 blocos do mourão. Uma parada mais longe é recusada: "Todo funcionário responde a alguém. Alguns
+  respondem a um poste."
+
+  <img src="docs/images/tethered_post.gif" width="480" alt="Sem o Vanilla Backport: uma vaca do quadro, amarrada a um mourão de cerca por uma guia, passa pelo mourão até um baú ao lado dele e fica ali; então a fala dela aparece em cima, em inglês: &quot;Every member of staff has a line manager. Some have a line.&quot; Um golem de neve e um Relógio de Ponto ficam à direita">
+
+- **Três avisos novos**, sem precisar de outro mod. A Placa de Segurança passa de "COLEGA NÃO É ALMOÇO" para "PINCELE,
+  NÃO QUEBRE", "CUIDADO: TENTÁCULOS" e "SEJA FELIZ COMO O GHAST FELIZ", cada um com um desenho. Com o Vanilla
+  Backport, mais três para os novatos.
+
+  <img src="docs/images/placard_ghast_notices.gif" width="480" alt="Em primeira pessoa, sem o Vanilla Backport: uma Placa de Segurança num muro de tijolos, com STAFF ARE NOT LUNCH, é usada quatro vezes; vira BRUSH, DO NOT BREAK, com um pincel ao lado de uma picareta riscada, depois MIND THE TENTACLES, com um ghast dando tapinhas na cabeça de uma figura, depois THE GHAST IS HAPPY. BE LIKE THE GHAST, com um cubo sorridente e um pote cuja boca é empurrada para um sorriso, e volta a HEADS MUST BE SECURED AT ALL TIMES; cada aviso aparece também na barra de ação (o jogo em inglês)">
+
+- Sete memorandos novos da DOLORES. Com o Vanilla Backport, o Manual do Funcionário arquiva o Formulário 7-A, o Plano
+  de Voo, o Conselho põe duas moções novas em pauta, e a Esteira tem uma palavrinha para o ghast feliz.
+
+#### Mudanças
+
+- Um ghast feliz na Esteira não pega mais emprestada a fala do ghast: "Ghast Feliz também não faz cardio. Já veio
+  feliz de fábrica."
+- Um ghast feliz que recusa algo balança o corpo inteiro, já que não tem cabeça para balançar.
+- Noventa e dois genes agora: a página Departamentos de Genes do manual conta o Nas Nuvens.
+
+#### Corrigido
+
+- Ghasts do quadro, felizes ou não, chegam a uma parada quando pairam por cima ou ao lado dela, e batem o ponto por
+  outro lado do Relógio de Ponto quando a frente não tem espaço. Antes, um ghast podia pular uma parada sobre a qual
+  estava pairando, ou esperar para sempre antes de chegar ao relógio.
+- Um ghast feliz recém-contratado não segue mais flutuando para onde estava indo antes da contratação.
+- O que você deixa a bordo de um ghast feliz fica no assento: um corpo vinculado montado num que troca para a cabeça
+  continua sentado, em vez de despencar do céu.
+- Um ghast do quadro, feliz ou não, vira com calma, em cerca de um segundo, quando parte para o outro lado, em vez de
+  girar de uma vez num só tique.
+- A fala de um funcionário aparece acima de quem estiver em pé em cima dele, então "Por favor, não pise nos colegas."
+  não fica mais escondida atrás do colega.
+
+#### Atualizando
+
+- Mundos da 0.8.2 abrem sem nada mudado, com ou sem o Vanilla Backport. Um jogo 0.8.3 entra num servidor 0.8.2,
+  desde que os dois tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.2 (a placa volta do último
+  aviso para o primeiro, as lágrimas não levam doador e um ghast feliz contratado não faz Frete Aéreo), mas já veste
+  os ghasts felizes contratados daquele servidor com a Faixa Refletiva e o crachá. Um jogo 0.8.2 não entra num
+  servidor 0.8.3: para em "Conexão perdida" (o servidor tem um bloco novo, um tipo novo de dado de item, o doador
+  das lágrimas, e um som novo, o jingle cantarolado do Nas Nuvens). Atualize os dois.
+- Tudo o que envolve o ghast feliz precisa do Vanilla Backport, que continua opcional. Sem ele, a 0.8.3 joga como a
+  0.8.2 mais os serviços do golem de neve, lágrimas que levam o doador (e a etiqueta de papel), Cabeça nas Nuvens para
+  qualquer coisa que voe, o Mourão da Cerca e os avisos novos da placa.
+
+<details><summary>Todos os detalhes</summary>
+
+**A Carona**
+
+- Só um pote sozinho embarca, e só num ghast feliz adulto com arreio. Recusas: "Sem arreio, sem passeio. Coloque um
+  com as mãos, ou peça a um colega.", "Esse aí ainda é estagiário do ar. Espere ele crescer.", "Esse ghast está
+  batendo ponto. Funcionário não é carro da firma." (um ghast do quadro), "Esse ghast já está dando carona. Peça ao
+  motorista que confie em você." (um jogador na frente que não confia em você) e, com um passageiro de confiança na
+  frente, "O banco da frente está ocupado. Pote viaja na frente, ou não viaja." Pote nunca vai no banco de trás; um
+  segundo pote é recusado.
+- Quem move o ghast é o próprio jeito dele de ser montado: o pote pilota exatamente como um jogador no banco da frente
+  pilotaria, na velocidade do próprio ghast. Um pote voando com a Hélice para de voar ao embarcar; um pote sentado não
+  se machuca nas paredes em que o ghast bate. **Agachar**: você é deixado no teto, e o ghast fica parado e firme
+  embaixo de você.
+- A cadeirinha é um anel de borracha em volta do pé do pote com um encosto alto acolchoado e um cinto em duas metades,
+  que sobem por cima da tampa e travam na fivela quando você senta.
+- Trocar a bordo: como pote na frente, você pode trocar para o corpo e voltar; a metade que fica a bordo mantém o
+  assento, e chegar numa metade sentada assume o assento dela.
+- **Carona Corporativa**: 500 blocos voados como pote no banco da frente.
+
+**No ar**
+
+- **Entrega a Bordo.** A bordo de um ghast feliz com assento livre, o corpo do Entregador senta atrás do pote (assento
+  2 em diante; um cadáver: "um corpo, falecido, meio úmido."). Sem assento livre: "Lotação esgotada a bordo. O
+  Entregador entrega quando você pousar; ele não faz baldeação." A taxa é cobrada uma vez, e o corpo é entregue ao seu
+  lado quando você desce.
+- **Cabeça nas Nuvens.** A camada de nuvens fica mais ou menos entre y 192 e 196. Voar quer dizer voo do criativo ou
+  da Hélice, élitros, ou estar montado em algo fora do chão que voa: um ghast feliz, um hospedeiro voador, um mecha no
+  ar. Abaixo, acima ou em pé nas nuvens, o link é o de sempre. Na primeira vez que vale: "Lembramos que o link é
+  medido em linha reta, e para cima também conta. O céu não é o limite: é a distância." **Cabeça nas Nuvens**: voar
+  vinculado nas nuvens, com a cabeça pelo menos 48 blocos abaixo e fora das nuvens, e o link acima de 50%. Oculta, com
+  o Vanilla Backport: **Aviador Sem Cabeça**, suba às nuvens num ghast feliz, vinculado.
+- **O Porta-Ghasts.** Uma Pipa a até dois blocos acima do topo de um ghast feliz o deixa parado e firme, para ela
+  pousar ali. A fala sai a cada pouso; **Porta-Ghasts** na primeira decolagem depois de um.
+- **A Comitiva do Executivo.** Só o dono ou alguém de confiança amarra ghasts, das guias que tem na mão, dentro do
+  alcance da guia (uma guia esticada além de 16 blocos arrebenta). Um quinto: "Quatro é comitiva. Cinco já é desfile."
+  Qualquer outro mecha: "Só o Executivo tem comitiva. Os outros têm colegas." As cordas saem do tronco do Executivo, e
+  os ghasts continuam amarrados depois de recarregar o mundo. Uma guia que arrebenta: "Sua comitiva perdeu você de
+  vista. Vai ficar boiando por aí." **Comitiva** (oculta): o jingle com quatro ghasts nas guias.
+- **A Balsa de Potes.** Amarrado à guia de um ghast feliz, o pote não consegue remar; a guia ergue o barco, pote e
+  tudo. A fala sai uma vez por subida. **Classe Carga** (oculta): 100 blocos voados assim.
+
+**Frete Aéreo e o golem de neve**
+
+- Um ghast feliz do quadro: cargo Frete Aéreo, salário de uma bola de neve, só Transporte, até seis pilhas por viagem,
+  voando por cima do que estiver no caminho. Memorando na primeira contratação: "Seu novo colega flutua. Por favor,
+  não amarre papelada nele."
+- As regras dele: com alguém em cima, ele para, diz a fala e não conta tentativa falha; chuva ou neve começando em
+  cima dele no serviço é um minuto de intervalo, uma vez por chuva; ele nunca entra em greve (mas continua registrando
+  queixas); ele segue o Apito do Supervisor a 0,4 da velocidade. Ninguém monta num que esteja trabalhando:
+  "Funcionário pode dar carona. Funcionário não tem volante." Um que alguém esteja montando não pode ser contratado:
+  "Tem alguém montado nesse candidato. Entrevista é no chão."
+- Dia do pagamento: o arremesso sai da Gaveta de Pagamento, ou de um golem de neve de crachá do mesmo local a até 16
+  blocos, ao amanhecer e num pagamento atrasado no relógio; nunca num amanhecer em que ficou sem pagamento. **Correio
+  Aéreo**: 50 viagens.
+- Um golem de neve de crachá com um cartão de Lavoura (o dele, ou a vaga do quadro que ele pegaria) põe 8 bolas de
+  neve na Gaveta de Pagamento ao amanhecer do relógio, antes dos salários: "8 bolas de neve, arquivadas na Folha de
+  Pagamento."
+- A Sala Gelada, uma cabeça de golem de neve alimentada num pedestal: uma bola de neve ao amanhecer num contêiner
+  encostado ("Uma bola de neve, arquivada na câmara fria."), duas onde neva ("Duas bolas de neve. Hoje está frio. Ele
+  está prosperando."), nenhuma onde um golem de neve derreteria; sem espaço, sai pela frente.
+
+**O Diretor de Felicidade**
+
+- Serre um ghast feliz com metade da vida ou menos com um pote Executivo na outra mão, ou promova um Líder de Equipe
+  ghast feliz. O item de mesa dele é uma bola de neve. Alimentado: +2 ao amanhecer para a equipe a até 8 blocos,
+  cabeças em pedestais e estações e funcionários vivos.
+- A bola de neve, uma vez por dia, com uma cabeça de pedestal Desmotivada ou com queixa a até 8: a mais tristonha sobe
+  para 40 e a queixa acaba; a bola de neve é gasta. Na primeira vez a fala aparece sobre o pote e no chat de quem
+  tocou; depois, "Sandra foi animado. O RH prefere não saber como." Sem ninguém tristonho, a bola de neve paga o
+  salário dele como antes.
+- A moral dele nunca fica abaixo de 40: "Ele se recusa a desanimar. O RH já tentou." Um Apoio ao Luto a até 8 de um
+  alimentado chora uma lágrima por amanhecer, nunca duas: "O Conselheiro de Luto ainda chora. Chora menos." Numa
+  Matriz Cerebral ele faz 20 FE/t, 40 enquanto chove ou neva na Matriz.
+- As campainhas dele: "Ôôôh!" (O RH traduz: "Já é sexta?"), "Ôôôh!" ("Eu amo trabalhar aqui."), "Huuuu." ("Eu já fui
+  um ghast. Eu fazia o trabalho."), "Huuuu." ("Toda nuvem é uma sala de reunião.").
+- O vidro embaçado aparece em todo pote de cabeça de ghast feliz num pedestal: um bafo sobre o sorriso a cada 3
+  segundos, visto de perto.
+
+**Do Luto à Alegria**
+
+- As lágrimas do amanhecer de um Apoio ao Luto (uma, duas quando está Desmotivado) levam o número e o nome dele, e se
+  ele estava triste; lágrimas tristes e satisfeitas não empilham. Uma lágrima de Glândulas Chorosas leva o nome de
+  quem a carrega: "Lágrima de Ghast (Glândulas Chorosas, Gerald)". Uma lágrima com doador mostra a etiqueta de papel
+  na mão, numa moldura e no chão, com ou sem o Vanilla Backport.
+- Um ghast seco feito com elas lembra o doador que deu mais ("Feito das lágrimas de Apoio ao Luto Nº 0042"). Posto no
+  chão, ele é lembrado onde está; quebrado, a marca volta para o item. Feito só das lágrimas de um Apoio ao Luto
+  triste, traz um memorando: "Seu funcionário mais produtivo é também o mais infeliz. Uma coisa não tem nada a ver com
+  a outra. Pare de ligar os pontos."
+- O ghastling em que ele se hidrata é fichado na hora, no Jovem Aprendiz, com quem pôs o ghast seco como empregador:
+  "Hidratado no dia 14, das lágrimas de Gerald (Ghast)." Memorando: "Um novo colega foi hidratado com as lágrimas de
+  Gerald. Contamos para Gerald. Gerald chorou. A roda gira." Um ghast seco sem doador só é fichado no local de quem o
+  pôs, como os ovos de farejador.
+- A ficha do Apoio ao Luto ganha "Deu origem ao Nº 0107, dia 14." no amanhecer seguinte; no amanhecer depois que o
+  ghastling cresce, +15 de moral, a fala feliz dele e brilhos verdes. **Sorria, Você Está Sendo Hidratado** (oculta):
+  crie um ghastling com as lágrimas de um só Apoio ao Luto.
+
+**A Terapia de Reidratação e o Programa de Trainee**
+
+- O Berço precisa estar sem cabeça, com energia e pelo menos 100 mB de soro. Recusas: "Um candidato por vez. Este
+  ainda está úmido.", "Este Berço está com a cabeça de Steve. Um paciente por vez.", "O Berço está seco. Reidratação
+  pede soro: encha com Soro Craniano." e as próprias falas do Berço para energia. Enquanto um ghast está em terapia,
+  nenhuma cabeça atraca ali.
+- Quatro etapas de 1.250 ticks, exatamente quatro vezes mais rápido que na água; cada etapa gasta 100 mB ao começar, e
+  o Berço usa 100 FE por segundo. Seco ou sem energia, ele espera. Aperte **Usar** de mão vazia: "Em reidratação:
+  etapa 2 de 4. Favor não bater no vidro." O Jade mostra a etapa, ou "O Berço está seco. Reidratação pede soro.";
+  qualquer ghast seco: "Candidato. Adicione água."
+- Quebrado no meio da terapia, o ghast seco cai do jeito que entrou, com doador e tudo: "Terapia interrompida. Vai ter
+  que começar tudo de novo." A ficha do ghastling: "Reidratado num Berço de Suporte Vital no dia 3, das lágrimas de
+  ...". Memorando: "Nasceu um ghastling nas dependências da empresa. Está no Jovem Aprendiz. Não é funcionário. Favor
+  não pedir nada a ele."
+- Todo Berço agora tem um prontuário no braço, em branco até chegar um paciente.
+- O acompanhamento é conferido a cada 5 segundos enquanto o ghastling é pequeno. Um jogador que ele vê a até 16 blocos
+  não conta para ninguém. Senão, ele conta ao lado da criatura adulta mais próxima da lista de seguir do próprio jogo
+  que ele consegue ver a até 16, se for um funcionário com cartão. Zumbis e golens não estão na lista.
+- Crescido depois de pelo menos metade da infância ao lado de um funcionário, ele aprendeu o serviço dele: "Acompanhou
+  Bessie (Vaca), Lavoura. Cresceu no dia 9." O empregador recebe: "Seu trainee Nº 0107 cresceu. Já pode ser
+  contratado. Disseram a ele que é muita sorte." Contratado em até um dia, entra como Associado com o serviço; mais
+  tarde, já esqueceu. O Jade num ghastling: "Trainee. Acompanhando Bessie (Vaca). Fora da folha." Memorando na
+  primeira contagem: "Tem um ghastling seguindo sua equipe para todo lado. O RH chama isso de Programa de Trainee. O
+  ghastling não chama de nada: é muito pequeno."
+- Um serviço aprendido vem além do transporte, a não ser que a espécie não possa fazê-lo: um trainee de uma vaca faz
+  lavoura (sem mãos, então nada de tosquiar nem ordenhar), um trainee de um segurança patrulha e nunca briga, e o
+  Garimpo de um farejador continua pedindo um nariz.
+- Visitas: uma cabeça que vê um ghastling a até 8 no seu amanhecer ganha 1, e de vez em quando diz "Visita cresce.
+  Planeje-se." Uma cabeça virada para a parede por uma queixa continua virada.
+
+**Nas Nuvens** (noventa e dois genes ao todo)
+
+| Gene | De quem | Peso | O que faz | Custo |
+|---|---|---|---|---|
+| **Nas Nuvens** | ghast feliz | 3, passivo | Na chuva ou na neve a céu aberto, ou na camada de nuvens: 1 de vida a cada 2 s num mecha, a cada 3 s num corpo ou hospedeiro, com vapor saindo por cima | você cantarola o jingle da empresa quando chove |
+
+- O cantarolar vem a cada 20 segundos no tempo dele, cada portador na sua própria nota ("Alguém cantarola o jingle");
+  a opção do cliente `geneQuirks` silencia o dos outros.
+- Um ghast seco gira na Centrífuga numa Fração de DNA de ghast feliz de qualidade 50, sem frasco. Uma Seringa num
+  ghastling tira meia amostra: "Pequeno, e quase todo ar. Meia amostra."
+- Pares nomeados: **Lavou a Alma** (Nas Nuvens + Glândulas Chorosas, +10): "Lágrima e chuva. O RH chama de
+  encerramento de ciclo."; **Fogo e Chuva** (Nas Nuvens + Núcleo de Blaze, -15): "Chuva e fogo não dividem a mesma
+  mesa."
+
+**O Mourão da Cerca**
+
+- Um funcionário amarrado a um nó de cerca dentro do próprio local fica a até 5 blocos do nó para cada lado: no
+  serviço, fora do turno e a caminho do relógio. Um relógio a mais de 5 blocos do nó não pode ser alcançado, e ele diz
+  a fala. A guia não puxa mais um funcionário amarrado de volta para o nó. Um nó fora do local, a guia de um jogador
+  ou uma comitiva do Apito não é mourão. Qualquer espécie.
+
+**O visual**
+
+- A faixa, o crachá e a rede são usados por ghasts felizes do quadro; um ghast selvagem ou um ghastling não usa
+  nenhum. O brilho da faixa é tão forte quanto a luz em volta é fraca, e some de dia. A rede mostra as quatro maiores
+  cargas, de uma a quatro cópias cada.
+- Os óculos vão em todo ghast amarrado à máquina que toca o jingle e saem quando ele acaba. A bola de neve do
+  pagamento tem quatro vezes o tamanho de uma arremessada e deixa um rastro de neve, para ser vista do outro lado do
+  pátio. Um ghast que está sendo montado não balança nem achata.
+- Tudo é desenhado por um jogo 0.8.3; nada é desenhado sem o Vanilla Backport.
+
+**Papelada**
+
+- Os avisos novos da placa vêm depois de "COLEGA NÃO É ALMOÇO". Os desenhos: um pincel num bloco suspeito ao lado de
+  uma picareta riscada num círculo vermelho; o ghast dando tapinhas com um tentáculo na cabeça do boneco padrão da
+  empresa; o ghast sorridente, uma seta e uma cabeça num pote cuja boca duas setas vermelhas empurram num sorriso. Com
+  o Vanilla Backport o ciclo segue para "NOVATOS: NÃO ENCAREM O AUDITOR NOTURNO", "NOVATOS: NÃO ALIMENTEM O CUBO DE
+  DEMOLIÇÃO" e "NÃO PISE NO DIRETOR DE FELICIDADE", e volta ao primeiro. Vinte e quatro avisos, vinte e sete com o
+  Vanilla Backport.
+- O Formulário 7-A, o Plano de Voo, fica no capítulo Pessoal Temporário depois de Montando, com o Vanilla Backport e o
+  Patchouli: os acessórios, os assentos, a Política de Descida de Emergência ("não há"), altitude e bolas de neve, e
+  depois o Incidente 0721: "Um pote foi esquecido no teto de um ghast durante a noite. O ghast não se mexeu. Nem o
+  pote. Os dois relatam uma ótima noite. Nenhuma providência." DOLORES: "Felicidade é um cargo." O manual impresso não
+  tem o Formulário 7-A.
+- As duas moções novas do Conselho, "um dirigível da empresa" e "um lugar na janelinha para cada pote", só aparecem
+  com o Vanilla Backport; toda moção mantém a mesma chance de entrar em pauta.
+- Os memorandos: a Carona, a Cabeça nas Nuvens, o Frete Aéreo, um ghast seco de lágrimas tristes, a primeira
+  hidratação, o primeiro nascimento num Berço e o primeiro acompanhamento.
+
+**Conquistas**
+
+- Nove novas: Carona Corporativa, Correio Aéreo, Sorria, Você Está Sendo Hidratado, Programa de Trainee, Cabeça nas
+  Nuvens, Aviador Sem Cabeça, Porta-Ghasts, Comitiva e Classe Carga. Só Cabeça nas Nuvens carrega sem o Vanilla
+  Backport. Oitenta e uma ao todo, noventa e uma com o Vanilla Backport.
+
+</details>
+
+<details><summary>O que mudou na 0.8.2</summary>
 
 ### Novidades da 0.8.2 · O Departamento de Patrimônio Histórico
 
@@ -4196,6 +4697,8 @@ já estão no Minecraft 1.21.1.
 
 - Sete novas: Datado a Carbono, Arte Rupestre, Arquivo Morto, Hieróglifos, Antes dos Registros, Porta-Retrato de
   Família e Dedo Verde. Oitenta ao todo, oitenta e duas com o Vanilla Backport.
+
+</details>
 
 </details>
 

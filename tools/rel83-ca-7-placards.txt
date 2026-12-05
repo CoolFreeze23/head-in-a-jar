@@ -1,0 +1,102 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 7 (item 11; run once with VB and once with SMOKE_MODS=novb): the placard's new notices by real
+# uses filmed first person (20 -> BRUSH -> MIND THE TENTACLES -> BE LIKE THE GHAST -> on), the wall of 20-26 by day,
+# night and torchlight in both languages; with VB, Form 7-A in Patchouli.
+# Setup (named): noon frozen; the wall and the other notices placed by /setblock; the language by `lang`; night by /time;
+# the handbook entry opened by Patchouli's own command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+fill 24 -60 26 36 -55 26 minecraft:stone_bricks
+setblock 26 -57 25 headinajar:safety_placard[facing=north,notice=20]
+setblock 27 -57 25 headinajar:safety_placard_addendum[facing=north,notice=21]
+setblock 28 -57 25 headinajar:safety_placard_addendum[facing=north,notice=22]
+setblock 29 -57 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+setblock 30 -57 25 headinajar:safety_placard_addendum[facing=north,notice=24]
+setblock 31 -57 25 headinajar:safety_placard_addendum[facing=north,notice=25]
+setblock 32 -57 25 headinajar:safety_placard_addendum[facing=north,notice=26]
+setblock 29 -59 25 headinajar:safety_placard[facing=north,notice=20]
+tp @s 29.5 -60 23.6 0 0
+wait 20
+lookpos 29.5 -58.5 25.9
+wait 5
+hud on
+# F3+D clears the chat (the welcome memo would sit under the action bar)
+press f3 down
+press d
+press f3 up
+wait 5
+frames f_uses 190
+wait 10
+observe 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+key use
+wait 30
+observe 20
+inspect block 29 -59 25
+wait 10
+key use
+wait 30
+inspect block 29 -59 25
+gamemode spectator
+hud off
+tp @s 29 -58.3 21.0 0 -5
+wait 20
+shot p_wall_day
+tp @s 27.5 -57.0 23.3 0 0
+wait 10
+shot p_close_left
+tp @s 30.5 -57.0 23.3 0 0
+wait 10
+shot p_close_right
+lang pt_br full
+wait 20
+tp @s 29 -58.3 21.0 0 -5
+wait 10
+shot p_wall_day_pt
+tp @s 27.5 -57.0 23.3 0 0
+wait 10
+shot p_close_left_pt
+tp @s 30.5 -57.0 23.3 0 0
+wait 10
+shot p_close_right_pt
+lang en_us
+wait 20
+time set 18000
+wait 30
+tp @s 29 -58.3 21.0 0 -5
+wait 10
+shot p_wall_night
+setblock 29 -60 24 minecraft:torch
+wait 20
+shot p_wall_torch
+time set 6000
+wait 30
+gamemode survival
+hud on
+/open-patchouli-book @s headinajar:handbook headinajar:staffing/flight_plan 0
+wait 30
+shot h_flight_plan_0
+press escape
+wait 10
+/open-patchouli-book @s headinajar:handbook headinajar:staffing/flight_plan 2
+wait 30
+shot h_flight_plan_2
+press escape
+wait 10
+report done

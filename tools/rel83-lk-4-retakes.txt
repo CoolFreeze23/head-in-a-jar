@@ -1,0 +1,143 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 the company ghast's looks, board 4 (re-takes): the darker tear tracks from close and from 30 blocks; the Payday
+# Catch filmed close; the Team Lead's tie swinging as it sets off sideways, filmed from the front; the Jar Booster Seat
+# under a second player's jar (filmed as it boards, then by day, by night, from 30 blocks and from below).
+# Setup as board 3 (summons, harnesses, hires by real use, NoAI once hired, a spectator camera); the grievance, the
+# wage and the second player's jar and seat by setup verbs (the payday is another helper's sender: ghastwage stands in;
+# the Rideshare is another's: the jar is put in the seat with /ride).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+bystander spawn 4 -60 -2 0
+wait 10
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+summon minecraft:happy_ghast -10 -57 12 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:["wild"],PersistenceRequired:1b}
+summon minecraft:happy_ghast -2 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["intern"],PersistenceRequired:1b}
+item replace entity @e[tag=intern] armor.chest with minecraft:light_blue_harness
+tp @s -2 -57 6 0 0
+wait 3
+lookpos -2 -55 12
+key use
+wait 20
+data merge entity @e[tag=intern,limit=1] {NoAI:1b}
+tp @e[tag=intern] -2 -57 12 180 0
+summon minecraft:happy_ghast 6 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["lead"],PersistenceRequired:1b}
+item replace entity @e[tag=lead] armor.chest with minecraft:red_harness
+tp @s 6 -57 6 0 0
+wait 3
+lookpos 6 -55 12
+key use
+wait 20
+data merge entity @e[tag=lead,limit=1] {NoAI:1b}
+tp @e[tag=lead] 6 -57 12 180 0
+gradeforbadge 3
+item replace entity @s hotbar.0 with minecraft:air
+gamemode spectator
+hud off
+# --- the tear tracks, darker below ---
+tp @s -2 -56.6 5 0 0
+wait 3
+lookpos -2 -55 12
+wait 5
+frames f_tears 70
+wait 15
+grievanceforcheck worker
+wait 60
+shot t_day
+tp @s -2 -51.6 -18 0 0
+wait 3
+lookpos -2 -55 12
+wait 10
+shot t_far30
+time set 18000
+wait 30
+tp @s -2 -56.6 5 0 0
+wait 3
+lookpos -2 -55 12
+wait 10
+shot t_night
+time set 6000
+wait 30
+# --- the wage thrown and caught, filmed close (by day and by night) ---
+summon minecraft:snow_golem 6 -60 5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+tp @s 12 -57.6 4 0 0
+wait 3
+lookpos 6 -57.5 9
+wait 10
+frames f_payday 60
+wait 20
+ghastwage
+wait 45
+time set 18000
+wait 30
+frames f_payday_night 50
+wait 15
+ghastwage
+wait 40
+time set 6000
+wait 30
+kill @e[type=minecraft:snow_golem]
+# --- the tie swings as the Team Lead sets off sideways and stops, from the front ---
+tp @s 6 -56.6 3 0 0
+wait 3
+lookpos 6 -57.5 10
+wait 5
+frames f_sway 100
+wait 15
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+execute as @e[tag=lead] at @s run tp @s ~0.2 ~ ~
+wait 80
+# --- a second player's jar takes the Intern's front seat: the booster seat, the strap clicks shut ---
+bystander form jar
+wait 20
+tp @s -1 -52.4 3 0 0
+wait 3
+lookpos -2 -53 8.5
+wait 5
+frames f_booster 50
+wait 10
+ride Bystander mount @e[tag=intern,limit=1]
+wait 45
+inspect near player 20
+shot k_day
+tp @s 1 -51.6 15 0 0
+wait 3
+lookpos -2 -52.5 9.5
+wait 10
+shot k_day_behind
+tp @s -2 -51.6 -18 0 0
+wait 3
+lookpos -2 -53 10
+wait 10
+shot k_far30
+tp @s -5 -64 6 0 0
+wait 3
+lookpos -2 -55 10
+wait 10
+shot k_below
+time set 18000
+wait 30
+tp @s -1 -52.4 3 0 0
+wait 3
+lookpos -2 -53 8.5
+wait 10
+shot k_night
+hud on

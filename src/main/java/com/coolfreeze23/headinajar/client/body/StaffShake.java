@@ -70,7 +70,7 @@ public final class StaffShake {
         headRot = e.yHeadRot;
         headRotO = e.yHeadRotO;
         // a host with no head on its neck has nothing to turn: its body shakes (a seated secondee's head shakes in its jar)
-        if (BODY.contains(e.getType()) || com.coolfreeze23.headinajar.host.Hosts.isHost(e)
+        if (BODY.contains(e.getType()) || com.coolfreeze23.headinajar.airship.Airship.isHappyGhast(e) || com.coolfreeze23.headinajar.host.Hosts.isHost(e)
                 && !com.coolfreeze23.headinajar.client.second.SecondeeClient.seated(e)) {
             e.yBodyRot += a;
             e.yBodyRotO += a;

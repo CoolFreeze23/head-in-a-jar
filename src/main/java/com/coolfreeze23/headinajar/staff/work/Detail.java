@@ -562,7 +562,8 @@ public final class Detail {
         if (now - m.lastPath < PATH_TICKS) return;
         m.lastPath = now;
         PATHS_ASKED++;
-        WorkerPaths.go(mob, d, wedge(p, index), p.isSprinting() ? 1.35 : 1.1, null, true);
+        // 0.8.3: a happy ghast follows the Whistle very slowly
+        WorkerPaths.go(mob, d, wedge(p, index), (p.isSprinting() ? 1.35 : 1.1) * com.coolfreeze23.headinajar.airship.AirFreight.whistlePace(mob), null, true);
     }
 
     /** Follow paths asked for since the server started (tests). */

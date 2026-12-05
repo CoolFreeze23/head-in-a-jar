@@ -568,6 +568,8 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
             lastDawn = day;
             setChanged();
             if (Workforce.enabled()) {
+                // 0.8.3: snow golems on a Farming card make the day's snowballs before anyone is paid
+                com.coolfreeze23.headinajar.airship.AirFreight.golemsDawn(this, server);
                 for (UUID id : List.copyOf(roster)) {
                     if (server.getEntity(id) instanceof Mob mob && Workforce.isWorker(mob)) Shifts.dawn(this, mob);
                 }

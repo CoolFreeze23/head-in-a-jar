@@ -1,0 +1,373 @@
+# jc 2: the jars (VB loaded): the Cure, the Warm Glass, Visitor Hours, Labelled Tears.
+# The Chief Happiness Officer (af) and the tears' donor (gs) are not merged here: jccheer has the SERVER send
+# Fx.CHO_CHEER to every player in range, as the cheer will; staffband sets the bands (setup); the tear's donor component
+# is the smoke client's stand-in of the tears' id (jctear says which). The ghastling is summoned without AI and moved
+# along the row by setup lines, so the film is repeatable. Cameras: spectator, eye 1.62 above the feet.
+@clean
+@observe 10
+wait 40
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/weather clear
+/fill -6 -61 16 26 -61 46 minecraft:smooth_stone
+/setblock -3 -60 20 headinajar:jarred_head[facing=north]
+/data merge block -3 -60 20 {Type:"minecraft:villager",Entity:{}}
+/setblock 0 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 0 -60 20 {Type:"minecraft:happy_ghast",Entity:{}}
+/setblock 3 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 3 -60 20 {Type:"minecraft:zombie",Entity:{}}
+/setblock 6 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 6 -60 20 {Type:"minecraft:cow",Entity:{}}
+/setblock 10 -60 32 headinajar:jarred_head[facing=north]
+/data merge block 10 -60 32 {Type:"minecraft:zombie",Entity:{}}
+/setblock 12 -60 32 headinajar:jarred_head[facing=north]
+/data merge block 12 -60 32 {Type:"minecraft:villager",Entity:{}}
+/setblock 14 -60 32 headinajar:jarred_head[facing=north]
+/data merge block 14 -60 32 {Type:"minecraft:skeleton",Entity:{}}
+/setblock 16 -60 32 headinajar:jarred_head[facing=north]
+/data merge block 16 -60 32 {Type:"minecraft:cow",Entity:{}}
+/setblock 18 -60 32 headinajar:jarred_head[facing=north]
+/data merge block 18 -60 32 {Type:"minecraft:pig",Entity:{}}
+wait 20
+inspect block 0 -60 20
+staffband 3 -60 20 disengaged
+staffband 12 -60 32 disengaged
+staffband 16 -60 32 disengaged
+jctear
+/gamemode spectator
+hud off
+bystander spawn 8 -60 25 135
+wait 40
+/tp @s 1.5 -59.9 27.5 180 8
+wait 10
+shot j_day_row_8b
+/tp @s 1.5 -60.6 23.6 180 0
+wait 10
+shot j_day_row_3b
+/tp @s 0.5 -60.75 22.0 180 0
+wait 10
+frames j_warm_day 66
+wait 70
+/tp @s 1.6 -60.5 23.6 186 0
+wait 10
+shot j_cure_before
+bystander mark
+frames j_cure 70
+wait 4
+jccheer 0.5 -58.56 20.5 3.08 -59.12 20.5
+staffband 3 -60 20 content
+wait 24
+shot j_cure_splat_fresh
+wait 30
+shot j_cure_splat_slump
+wait 35
+shot j_cure_splat_ring
+bystander packets payload
+wait 30
+shot j_cure_after
+/tp @s 8.6 -60 25.4 135 8
+wait 5
+shot j_bystander_view
+/tp @s 14.5 -60.4 37.6 180 -4
+wait 30
+shot j_visit_before
+/summon minecraft:happy_ghast 2 -58.45 33.9 {Age:-24000,NoAI:1b,Rotation:[0f,0f],Tags:["jc"]}
+wait 5
+frames j_visit 250
+/tp @e[tag=jc] 2.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 2.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 2.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 2.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 3.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 3.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 3.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 3.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 3.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 4.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 4.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 4.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 4.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 4.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 5.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 5.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 5.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 5.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 5.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 6.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 6.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 6.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 6.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 6.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 7.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 7.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 7.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 7.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 7.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 8.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 8.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 8.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 8.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 8.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 9.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 9.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 9.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 9.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 9.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 10.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 10.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 10.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 10.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 10.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 11.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 11.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 11.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 11.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 11.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 12.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 12.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 12.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 12.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 12.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 13.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 13.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 13.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 13.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 13.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 14.0 -58.45 33.9 0 0
+wait 2
+shot j_visit_middle
+/tp @e[tag=jc] 14.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 14.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 14.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 14.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 15.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 15.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 15.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 15.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 15.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 16.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 16.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 16.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 16.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 16.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 17.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 17.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 17.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 17.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 17.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 18.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 18.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 18.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 18.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 18.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 19.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 19.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 19.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 19.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 19.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 20.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 20.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 20.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 20.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 20.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 21.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 21.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 21.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 21.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 21.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 22.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 22.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 22.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 22.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 22.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 23.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 23.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 23.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 23.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 23.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 24.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 24.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 24.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 24.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 24.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 25.0 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 25.2 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 25.4 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 25.6 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 25.8 -58.45 33.9 0 0
+wait 2
+/tp @e[tag=jc] 26.0 -58.45 33.9 0 0
+wait 2
+wait 10
+shot j_visit_after
+/time set 18000
+/tp @e[tag=jc] 14.5 -58.45 33.9 0 0
+wait 30
+/tp @s 14.5 -60.4 37.6 180 -4
+wait 10
+shot j_night_visit
+/tp @s 1.5 -59.9 27.5 180 8
+wait 10
+shot j_night_row_8b
+/tp @s 0.5 -60.75 22.0 180 0
+wait 5
+frames j_warm_night 62
+wait 66
+/time set 6000
+wait 30
+/fill -1 -60 44 6 -57 44 minecraft:spruce_planks
+/summon minecraft:item_frame 1 -59 43 {Facing:2b,Fixed:1b,Item:{id:"minecraft:ghast_tear",count:1,components:{"headinajar:tear_donor":"Grief Counsellor No. 0042"}}}
+/summon minecraft:item_frame 2 -59 43 {Facing:2b,Fixed:1b,Item:{id:"minecraft:ghast_tear",count:1}}
+/summon minecraft:item_frame 3 -59 43 {Facing:2b,Fixed:1b,Item:{id:"minecraft:ghast_tear",count:1,components:{"headinajar:tear_donor":"Weeping Glands, Dev"}}}
+/summon minecraft:item 1.6 -60 41.6 {Item:{id:"minecraft:ghast_tear",count:5,components:{"headinajar:tear_donor":"Grief Counsellor No. 0042"}},PickupDelay:32767,Age:-32768}
+/summon minecraft:item 2.8 -60 41.6 {Item:{id:"minecraft:ghast_tear",count:1},PickupDelay:32767,Age:-32768}
+wait 20
+/tp @s 2.5 -60.3 40.2 0 12
+wait 10
+shot t_day_frames_ground
+/tp @s 2.2 -60.5 40.4 0 45
+wait 5
+shot t_day_ground_close
+/tp @s 5.5 -60.2 39.5 40 10
+wait 5
+shot t_day_bystander_angle
+/time set 18000
+wait 30
+/tp @s 2.5 -60.3 40.2 0 12
+wait 5
+shot t_night_frames_ground
+/time set 6000
+wait 30
+/gamemode survival
+/clear @s
+/give @s minecraft:ghast_tear[headinajar:tear_donor="Grief Counsellor No. 0042"] 12
+/give @s minecraft:ghast_tear 7
+hud on
+guiscale 4
+/tp @s 2.5 -60 38 180 10
+hotbar 1
+wait 40
+shot t_hand
+inventory
+wait 10
+shot t_inventory
+closegui

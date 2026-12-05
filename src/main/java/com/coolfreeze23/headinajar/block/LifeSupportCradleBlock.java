@@ -113,6 +113,11 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
     protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
                                                                   Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof LifeSupportCradleBlockEntity cradle)) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // 0.8.3: a dried ghast is admitted for Rehydration Therapy (or refused, with what is wrong)
+        if (com.coolfreeze23.headinajar.airship.Tears.isDriedGhast(stack)) {
+            if (player instanceof ServerPlayer server) com.coolfreeze23.headinajar.airship.Therapy.admit(server, cradle, stack);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (player instanceof ServerPlayer server && player.getUUID().equals(cradle.owner()) && FormActions.fitGoggles(server, stack, null, cradle)) {
             stack.shrink(1);
             return net.minecraft.world.ItemInteractionResult.CONSUME;
@@ -146,6 +151,11 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
         if (!(level.getBlockEntity(pos) instanceof LifeSupportCradleBlockEntity cradle)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         ServerPlayer server = (ServerPlayer) player;
+        // 0.8.3: a dried ghast in therapy has the seat; it says how far along it is, and no head is docked meanwhile
+        if (cradle.inTherapy()) {
+            com.coolfreeze23.headinajar.airship.Therapy.status(server, cradle);
+            return InteractionResult.CONSUME;
+        }
         Component satchel = Component.translatable("item.headinajar.head_satchel");
         boolean wasEmpty = cradle.isEmpty();
         if (cradle.isEmpty()) {
@@ -185,6 +195,8 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof LifeSupportCradleBlockEntity cradle) {
             cradle.ejectHead();
+            // 0.8.3: therapy interrupted: the dried ghast comes out as fresh as it went in
+            if (level instanceof net.minecraft.server.level.ServerLevel server) com.coolfreeze23.headinajar.airship.Therapy.interrupted(server, cradle);
         }
         super.onRemove(state, level, pos, newState, moved);
         if (!state.is(newState.getBlock())) com.coolfreeze23.headinajar.machine.TallMachine.removeTop(level, pos);

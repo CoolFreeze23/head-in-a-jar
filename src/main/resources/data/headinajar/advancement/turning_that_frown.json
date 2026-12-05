@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:staff_number",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "turning_that_frown"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:ghast_tear"
+    },
+    "title": {
+      "translate": "advancements.headinajar.turning_that_frown.title",
+      "fallback": "Turning That Frown"
+    },
+    "description": {
+      "translate": "advancements.headinajar.turning_that_frown.description",
+      "fallback": "Raise a ghastling to adulthood from the tears of one Grief Counsellor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "block",
+      "id": "minecraft:dried_ghast"
+    }
+  ]
+}

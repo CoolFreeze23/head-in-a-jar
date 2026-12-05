@@ -21,6 +21,8 @@ public final class GeneSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SNEEZE = sound("gene.quirk.sneeze");
     /** Weeping Glands' cost: you sob, audibly, every few minutes. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SOB = sound("gene.quirk.sob");
+    /** 0.8.3, Cloud Nine's cost: you hum the company jingle when it rains (a new sound of the mod's own). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUM = sound("gene.quirk.hum");
     public static final DeferredHolder<SoundEvent, SoundEvent> TONGUE = sound("gene.tongue");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPIT = sound("gene.spit");
     public static final DeferredHolder<SoundEvent, SoundEvent> PHASE = sound("gene.phase");

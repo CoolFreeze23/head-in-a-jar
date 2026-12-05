@@ -165,7 +165,25 @@ public final class Movers {
         if (clinging(mob)) return false;
         double dx = mob.getX() - (to.getX() + 0.5), dz = mob.getZ() - (to.getZ() + 0.5);
         double r = ON_SPOT + wideReach(mob);
-        return dx * dx + dz * dz <= r * r && Math.abs(mob.getY() - to.getY()) < 1.5;
+        double dy = mob.getY() - to.getY();
+        // 0.8.3: a flier wider than a block (a ghast, a happy ghast) flies straight to the spot it fits at by the one it
+        // was sent to ({@link #spotBy}: up to 3 over it, or the block beside): it is there over it or beside it. It plans
+        // by no footprint, so the walkers' wide reach (5.5 blocks for a 4-wide body) would stop it short of a clock's queue.
+        if (wideFlier(mob)) {
+            double fr = ON_SPOT + 1;
+            return dx * dx + dz * dz <= fr * fr && dy > -1.5 && dy < 3.5;
+        }
+        return dx * dx + dz * dz <= r * r && Math.abs(dy) < 1.5;
+    }
+
+    /** A free flier wider than a block: the ghast and the happy ghast (4 x 4 x 4). */
+    public static boolean wideFlier(Mob mob) {
+        return mob.getBbWidth() > 1 && FLY_FREE.equals(family(mob));
+    }
+
+    /** A happy ghast: it steers by a ghast's move control without being a ghast (named by id). */
+    private static boolean happyGhast(Mob mob) {
+        return com.coolfreeze23.headinajar.airship.Airship.isHappyGhast(mob);
     }
 
     /** How much farther than {@link #ON_SPOT} a mob is there: none for a block wide or less; for a wider one its extra
@@ -205,6 +223,48 @@ public final class Movers {
     /** Whether it has a way to go it has not finished (the pause stops it). */
     static boolean moving(Mob mob) {
         return ROUTES.containsKey(mob);
+    }
+
+    /** Where a worker is going and how, in words (tests and the operators' probes). */
+    public static String describe(Mob mob) {
+        Route r = ROUTES.get(mob);
+        if (r == null) return "no route";
+        return "to " + r.to.toShortString() + " by " + r.family + ", " + (r.straight() ? "leg " + r.next + " of " + r.points + ", best " + String.format(java.util.Locale.ROOT, "%.2f", r.best) : "path")
+                + (active(mob, r) ? "" : " (over)");
+    }
+
+    /** The straight legs a free flier would take to {@code to} now (tests), or null. */
+    public static List<Vec3> legs(Mob mob, BlockPos to, AABB box) {
+        return straight(mob, to, box, false);
+    }
+
+    /** Why a free flier has no straight legs to {@code to} (tests): the first check that fails, in words. */
+    public static String whyNoLegs(Mob mob, BlockPos to, AABB box) {
+        Vec3 start = mob.position();
+        Vec3 goal = spotBy(mob, to, box, false);
+        if (goal == null) {
+            Vec3 at = Vec3.atBottomCenterOf(to);
+            AABB bb = boxAt(mob, at);
+            return "no spot by " + to.toShortString() + " (in box " + (box == null || box.contains(at.x, at.y + 0.1, at.z)) + ", loaded " + loaded(mob.level(), bb)
+                    + ", blocks " + blocking(mob, bb) + ")";
+        }
+        StringBuilder b = new StringBuilder("goal " + goal + ": direct " + clear(mob, start, goal, false));
+        for (int up = 2; up <= 8; up += 2) {
+            double y = Math.max(start.y, goal.y) + up;
+            Vec3 a = new Vec3(start.x, y, start.z), c = new Vec3(goal.x, y, goal.z);
+            b.append("; up ").append(up).append(" fits ").append(fits(mob, a, box)).append('/').append(fits(mob, c, box))
+                    .append(" clear ").append(clear(mob, start, a, false)).append('/').append(clear(mob, a, c, false)).append('/').append(clear(mob, c, goal, false));
+            if (!fits(mob, a, box)) b.append(" (a blocked by ").append(blocking(mob, boxAt(mob, a))).append(")");
+        }
+        return b.toString();
+    }
+
+    private static String blocking(Mob mob, AABB bb) {
+        for (BlockPos p : BlockPos.betweenClosed(BlockPos.containing(bb.minX, bb.minY, bb.minZ), BlockPos.containing(bb.maxX, bb.maxY, bb.maxZ))) {
+            if (!mob.level().getBlockState(p).getCollisionShape(mob.level(), p).isEmpty()) return mob.level().getBlockState(p) + " at " + p.toShortString();
+        }
+        var es = mob.level().getEntities(mob, bb, e -> mob.canCollideWith(e));
+        return es.isEmpty() ? "nothing" : "entity " + es.get(0);
     }
 
     /** Stops it where it is and forgets where it was going. */
@@ -468,10 +528,11 @@ public final class Movers {
             if (squid.hasMovementVector()) squid.setMovementVector(0, 0, 0);
         } else if (mob instanceof Phantom phantom) {
             if (phantom.moveTargetPoint.distanceToSqr(phantom.position()) > 9) phantom.moveTargetPoint = phantom.position();
-        } else if (mob instanceof Ghast ghast) {
-            var c = ghast.getMoveControl();
-            if (c.hasWanted() && ghast.position().distanceToSqr(c.getWantedX(), c.getWantedY(), c.getWantedZ()) > 1) {
-                c.setWantedPosition(ghast.getX(), ghast.getY(), ghast.getZ(), 1);
+        } else if (mob instanceof Ghast || happyGhast(mob)) {
+            // 0.8.3: a happy ghast's move control would still float it to wherever it wanted before it was hired
+            var c = mob.getMoveControl();
+            if (c.hasWanted() && mob.position().distanceToSqr(c.getWantedX(), c.getWantedY(), c.getWantedZ()) > 1) {
+                c.setWantedPosition(mob.getX(), mob.getY(), mob.getZ(), 1);
             }
         }
     }
@@ -509,7 +570,7 @@ public final class Movers {
             if (r.next >= r.points.size()) {
                 mob.setDeltaMovement(Vec3.ZERO);
                 if (mob instanceof Phantom p) p.moveTargetPoint = mob.position();
-                if (mob instanceof Ghast g) g.getMoveControl().setWantedPosition(g.getX(), g.getY(), g.getZ(), 1);
+                if (mob instanceof Ghast || happyGhast(mob)) mob.getMoveControl().setWantedPosition(mob.getX(), mob.getY(), mob.getZ(), 1);
             } else {
                 r.best = Double.MAX_VALUE;
             }
@@ -527,6 +588,28 @@ public final class Movers {
             mob.yHeadRot = yaw;
         }
         if (mob instanceof Phantom p) p.moveTargetPoint = next;
+    }
+
+    /** The most a wide flier turns in a tick, in degrees, and the share of what is left that it turns. */
+    public static final float WIDE_TURN_MAX = 10, WIDE_TURN_EASE = 0.15f;
+
+    /**
+     * 0.8.3: a wide flier (a ghast is four blocks across) comes round over about a second, not in one tick. Called at the
+     * end of its worker tick with its yaw from the start: whatever turned it this tick (its route, its own look control,
+     * a stop it faces) is where it turns toward, at most {@link #WIDE_TURN_MAX} degrees.
+     */
+    public static void easeTurn(Mob mob, float from) {
+        float yaw = turnToward(from, mob.getYRot());
+        mob.setYRot(yaw);
+        mob.yBodyRot = yaw;
+        mob.yHeadRot = yaw;
+    }
+
+    /** One tick of a wide flier's turn from {@code from} toward {@code to}: eased, at most {@link #WIDE_TURN_MAX}. */
+    static float turnToward(float from, float to) {
+        float diff = Mth.wrapDegrees(to - from);
+        if (Math.abs(diff) < 0.5f) return to;
+        return from + Mth.clamp(diff * WIDE_TURN_EASE, -WIDE_TURN_MAX, WIDE_TURN_MAX);
     }
 
     /** A squid: its paddle aimed at the next point. */
@@ -572,6 +655,9 @@ public final class Movers {
      * from someone: sixteen, and failing a point far enough, the farthest found that is further than it stands now).
      */
     public static BlockPos randomPoint(Mob mob, AABB box, Vec3 from, double away) {
+        // 0.8.3, the Tethered Post: a patrol or a wander keeps within reach of the knot
+        BlockPos knot = Tether.knot(mob);
+        if (knot != null) box = Tether.clip(knot, box);
         String family = family(mob);
         int reach = away > 0 ? (int) away + 4 : 10;
         BlockPos best = null;

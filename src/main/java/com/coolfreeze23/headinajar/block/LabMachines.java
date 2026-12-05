@@ -71,7 +71,9 @@ public final class LabMachines {
         @Override
         protected boolean valid(int slot, ItemStack stack) {
             return slot == 0 && (stack.is(ModRegistry.BLOOD_SAMPLE.get()) && GeneticsItems.species(stack) != null || stack.is(Items.DRAGON_BREATH)
-                    || com.coolfreeze23.headinajar.heritage.FossilRecord.spinnable(stack));
+                    || com.coolfreeze23.headinajar.heritage.FossilRecord.spinnable(stack)
+                    // 0.8.3: a dried ghast spins into a happy ghast fraction (Cloud Nine)
+                    || com.coolfreeze23.headinajar.airship.Tears.isDriedGhast(stack));
         }
 
         @Override
@@ -98,6 +100,12 @@ public final class LabMachines {
                     setChanged();
                 }
                 return pending.isEmpty() ? null : new ItemStack[]{pending.copy(), new ItemStack(Items.GLASS_BOTTLE)};
+            }
+            // 0.8.3: a dried ghast gives a quality-50 happy ghast fraction, and no Plasma Vial (it has no blood yet)
+            if (com.coolfreeze23.headinajar.airship.Tears.isDriedGhast(in)) {
+                EntityType<?> ghast = com.coolfreeze23.headinajar.airship.Airship.happyGhastType().orElse(null);
+                return ghast == null ? null : new ItemStack[]{GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), ghast,
+                        com.coolfreeze23.headinajar.airship.CloudNine.DRIED_QUALITY), ItemStack.EMPTY};
             }
             EntityType<?> species = GeneticsItems.species(in);
             if (species == null) return null;
@@ -177,6 +185,10 @@ public final class LabMachines {
                 }
                 place(1, out[0], false);
                 place(2, out[1], false);
+                // 0.8.3: a dried ghast "rehydrates slightly"
+                if (com.coolfreeze23.headinajar.airship.Tears.isDriedGhast(in) && level instanceof net.minecraft.server.level.ServerLevel server) {
+                    com.coolfreeze23.headinajar.airship.CloudNine.spun(server, pos);
+                }
                 level.playSound(null, pos, com.coolfreeze23.headinajar.fx.HouseSounds.CENTRIFUGE_SETTLE.get(), SoundSource.BLOCKS, 0.6f, 1.6f);
                 level.playSound(null, pos, com.coolfreeze23.headinajar.registry.ModSounds.FEEDBACK_DONE.get(), SoundSource.BLOCKS, 1, 1);
                 kit.event(com.coolfreeze23.headinajar.machine.MachineKit.EV_FINISH, 0);

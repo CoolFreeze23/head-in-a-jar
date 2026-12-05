@@ -155,6 +155,11 @@ final class JadeStaffData {
             String dept = Hosts.isHost(mob) && Hosts.data(mob).shell ? Staff.TEMPS : Staff.department(type);
             write(data, f, type, dept, Band.NONE, accessor.getPlayer());
             work(data, mob);
+            // 0.8.3: a graduate on Work Experience, and the worker it is shadowing most (an older client ignores it)
+            if (f.workExperience() && com.coolfreeze23.headinajar.airship.Airship.isGhastling(mob)) {
+                String m = com.coolfreeze23.headinajar.airship.Graduates.mentorJson(mob);
+                if (m != null && !m.isEmpty()) data.putString("Shadow", m);
+            }
         }
 
         /** A worker's job (its card's, if it holds or works one) and its status, as the Roster shows them (0.7.0). */
@@ -174,6 +179,8 @@ final class JadeStaffData {
             };
             data.putString("WState", "staff.headinajar.status." + state);
             if (d.status != null) data.putString("WStatus", d.status);
+            // 0.8.3: a living worker's title (Air Freight), where the viewer's language has one for its species
+            data.putString("TitleKey", com.coolfreeze23.headinajar.airship.AirFreight.livingTitle(mob.getType()));
         }
 
         @Override
@@ -239,6 +246,9 @@ final class JadeStaffData {
         if (data.getBoolean("WorkExp")) out.add(Component.translatable("jade.headinajar.staff.work_experience", data.getString("No"), dept));
         else out.add(data.contains("Emp") ? Component.translatable("jade.headinajar.staff.employer", data.getString("No"), dept, data.getString("Emp"))
                 : Component.translatable("jade.headinajar.staff.on_file", data.getString("No"), dept));
+        // 0.8.3: a graduate's mentor
+        if (data.contains("Shadow")) out.add(Component.translatable("jade.headinajar.staff.graduate",
+                com.coolfreeze23.headinajar.airship.Graduates.fromJson(data.getString("Shadow"))));
         ResourceLocation id = ResourceLocation.tryParse(data.getString("Species"));
         Component species = id == null ? Component.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(id).map(EntityType::getDescription).orElse(Component.empty());
         if (data.contains("Name")) out.add(Component.translatable("jade.headinajar.staff.name", data.getString("Name"), species));

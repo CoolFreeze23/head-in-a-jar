@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:headless_horseman",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "headless_aviator"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:white_harness"
+    },
+    "title": {
+      "translate": "advancements.headinajar.headless_aviator.title",
+      "fallback": "Headless Aviator"
+    },
+    "description": {
+      "translate": "advancements.headinajar.headless_aviator.description",
+      "fallback": "Ride a happy ghast into the clouds while linked"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

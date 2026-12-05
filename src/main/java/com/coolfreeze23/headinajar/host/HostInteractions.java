@@ -103,6 +103,9 @@ public final class HostInteractions {
             if (player != null) host.dropLeash(true, !clicker.hasInfiniteMaterials());
             return InteractionResult.SUCCESS;
         }
+        // 0.8.3: sneak-Use a mecha with happy ghasts on your leads: the Executive's Entourage
+        InteractionResult entourage = com.coolfreeze23.headinajar.airship.Entourage.tie(clicker, player, host);
+        if (entourage != null) return entourage;
         // a Secondment Collar, a jarred head, and what a collared host takes through its collar (0.7.1)
         InteractionResult second = com.coolfreeze23.headinajar.staff.second.Secondment.instrument(clicker, player, held, host, hand);
         if (second != null) return second;

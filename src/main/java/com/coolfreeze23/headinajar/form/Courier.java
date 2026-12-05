@@ -34,6 +34,8 @@ public final class Courier {
      * after the chunk, from disk, and on a busy server that has been seen to take several seconds.
      */
     private static final String SEARCH = "headinajar_courier_search";
+    /** A delivery waiting for its jar to land, because every seat aboard its happy ghast is taken (told once). */
+    private static final String HELD = "headinajar_courier_held";
     private static final int SEARCH_TICKS = 400;
     /** Closer than this, the body is right there: no courier needed. */
     public static final double NEARBY = 8;
@@ -113,6 +115,7 @@ public final class Courier {
         player.getPersistentData().remove(KEY);
         player.getPersistentData().remove(FEE);
         player.getPersistentData().remove(SEARCH);
+        player.getPersistentData().remove(HELD);
         Network.sync(player);
     }
 
@@ -143,9 +146,24 @@ public final class Courier {
             player.displayClientMessage(Component.translatable("courier.headinajar.lost", Component.translatable("block.headinajar.body_printer")), false);
             return false;
         }
+        // 0.8.3, In-Flight Delivery: aboard a happy ghast with every seat taken, the Courier waits for you to land (the
+        // fee stays held, never charged twice); the body's chunk is kept loaded meanwhile
+        var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
+        if (ghast != null && ghast.getPassengers().size() >= 4) {
+            player.getPersistentData().putInt(KEY, 1);
+            player.getPersistentData().putInt(SEARCH, SEARCH_TICKS);
+            if (!player.getPersistentData().getBoolean(HELD)) {
+                player.getPersistentData().putBoolean(HELD, true);
+                player.displayClientMessage(Component.translatable("courier.headinajar.no_seat"), false);
+            }
+            if (player.tickCount % 20 == 0) holdChunk(player, record);
+            return false;
+        }
         player.getPersistentData().remove(KEY);
         player.getPersistentData().remove(FEE);
         player.getPersistentData().remove(SEARCH);
+        player.getPersistentData().remove(HELD);
+        if (ghast != null) return seat(player, registry, record, body, ghast);
         Vec3 look = player.getLookAngle().multiply(1, 0, 1);
         Vec3 to = player.position().add(look.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : look.normalize().scale(1.5));
         ServerLevel here = player.serverLevel();
@@ -161,6 +179,37 @@ public final class Courier {
         player.displayClientMessage(record.corpse()
                 ? Component.translatable("courier.headinajar.delivered_corpse", Component.translatable("item.headinajar.suture_kit"))
                 : Component.translatable("courier.headinajar.delivered"), false);
+        return true;
+    }
+
+    /**
+     * 3.17: the body is seated in a free seat aboard the jar's happy ghast, behind whoever is in front (it is never the
+     * first passenger: the jar is aboard), a little damp, with the Courier's puff and a drip. A corpse is seated too.
+     */
+    private static boolean seat(ServerPlayer player, HeadRegistry registry, HeadRegistry.Body record, HeadlessBody body,
+                                net.minecraft.world.entity.LivingEntity ghast) {
+        ServerLevel here = player.serverLevel();
+        body.teleportTo(here, ghast.getX(), ghast.getBoundingBox().maxY, ghast.getZ(), Set.of(), player.getYRot(), 0);
+        var moved = here.getEntity(record.entity());
+        if (!(moved instanceof HeadlessBody arrived)) return false;
+        if (!com.coolfreeze23.headinajar.airship.Airship.keepSeat(arrived, ghast)) {
+            // the seat went in the same tick: set down beside the jar, as on the ground
+            Vec3 to = player.position().add(1.5, 0, 0);
+            arrived.teleportTo(to.x, player.getY(), to.z);
+        }
+        registry.setBody(player.getUUID(), new HeadRegistry.Body(arrived.getUUID(), HeadRegistry.Spot.of(arrived), record.corpse()));
+        FormActions.state(player).setBody(arrived.getUUID());
+        int seat = ghast.getPassengers().indexOf(arrived) + 1;
+        Vec3 at = arrived.position().add(0, 1, 0);
+        here.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 20, 0.4, 0.6, 0.4, 0.02);
+        here.sendParticles(ParticleTypes.FALLING_WATER, at.x, at.y + 0.4, at.z, 16, 0.3, 0.5, 0.3, 0);
+        here.sendParticles(ParticleTypes.SPLASH, at.x, at.y - 0.4, at.z, 12, 0.3, 0.1, 0.3, 0.1);
+        here.playSound(null, BlockPos.containing(at), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1, 1.2f);
+        player.displayClientMessage(seat <= 0
+                ? (record.corpse() ? Component.translatable("courier.headinajar.delivered_corpse", Component.translatable("item.headinajar.suture_kit"))
+                        : Component.translatable("courier.headinajar.delivered"))
+                : record.corpse() ? Component.translatable("courier.headinajar.seated_corpse", seat, Component.translatable("item.headinajar.suture_kit"))
+                        : Component.translatable("courier.headinajar.seated", seat), false);
         return true;
     }
 }

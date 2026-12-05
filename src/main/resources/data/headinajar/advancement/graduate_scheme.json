@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:non_human_resources",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "graduate_scheme"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:dried_ghast"
+    },
+    "title": {
+      "translate": "advancements.headinajar.graduate_scheme.title",
+      "fallback": "Graduate Scheme"
+    },
+    "description": {
+      "translate": "advancements.headinajar.graduate_scheme.description",
+      "fallback": "Hire a grown happy ghast that shadowed one of your staff as a ghastling"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

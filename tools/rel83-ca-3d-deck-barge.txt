@@ -1,0 +1,106 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 3d (item 10): the Flight Deck seen from the side (a Kite piloted down onto a hovering happy ghast
+# and off again by the jump key), and the Jar Barge (as a body: a lead on the boat and then on the ghast by real use;
+# then the head off into a jar, which boards the boat by its Use; a snowball held by the Bystander on a pillar tempts
+# the ghast up).
+# Setup (named): noon frozen; the ghasts summoned (held still for the leads); `mecha KITE`, `mount`, `jar`, `body`; the
+# Bystander on a pillar (it has no client to walk); the camera `watch` from the side (it works aboard a mecha) and the
+# game's own third person in the boat.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+# --- the Jar Barge first, as a body ---
+tp @s 0 -60 20 0 10
+wait 20
+summon minecraft:happy_ghast 0 -57 30 {PersistenceRequired:1b,Rotation:[180f,0f],Tags:["BG"],NoAI:1b}
+summon minecraft:boat 3 -60 22 {Type:"oak",Rotation:[0f,0f]}
+wait 20
+item replace entity @s weapon.mainhand with minecraft:lead 2
+tp @s 3.5 -60 20 0 10
+lookat boat 0.3
+observe 20
+key use
+wait 20
+inspect near boat 6
+tp @s 0.5 -60 26.2 0 0
+wait 5
+lookat happy_ghast 2
+observe 20
+key use
+wait 20
+inspect near boat 8
+item replace entity @s weapon.mainhand with minecraft:air
+tp @s 5 -60 20 0 10
+wait 5
+jar
+wait 30
+tp @s 4.5 -60 20.5 0 10
+wait 5
+lookat boat 0.3
+observe 30
+key use
+wait 30
+riding in_boat
+fill 0 -60 52 0 -42 52 minecraft:stone_bricks
+bystander spawn 0 -41 52 180
+bystander hold minecraft:snowball 1
+data merge entity @e[tag=BG,limit=1] {NoAI:0b}
+view 1
+look 0 -15
+hud off
+frames f_barge 400
+wait 120
+riding lifting
+inspect near boat 8
+wait 120
+riding lifted
+inspect near boat 8
+inspect near happy_ghast 30
+view 2
+look 0 -10
+wait 5
+shot b_lifted_front
+wait 160
+inspect near boat 8
+view 0
+hud on
+bystander remove
+wait 10
+body
+wait 20
+# --- the Flight Deck, from the side ---
+kill @e[type=minecraft:happy_ghast]
+kill @e[type=minecraft:boat]
+tp @s 0 -60 60 0 10
+wait 20
+summon minecraft:happy_ghast 0 -58 80 {NoAI:1b,PersistenceRequired:1b}
+jar
+wait 20
+mecha KITE 0 -49 80 -
+tp @s 0 -49 77 0 20
+mount
+wait 5
+watch 12 -54 74 60 10
+hud off
+frames f_deck 280
+observe 120
+wait 110
+riding on_deck
+inspect near kite 6
+observe 80
+key jump down
+wait 60
+key jump up
+inspect near kite 12
+wait 100
+watch off
+view 0
+hud on
+report done

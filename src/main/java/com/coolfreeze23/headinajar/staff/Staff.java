@@ -256,6 +256,16 @@ public final class Staff {
             // 0.8.2: hatched on site, Work Experience done, and No. 0000's first line
             case "hatched", "graduated" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, day);
             case "before_records" -> com.coolfreeze23.headinajar.supplier.Lines.of(key);
+            // 0.8.3: a ghastling hydrated (from whose tears, when it was made of them), out of the Cradle, shadowing, a
+            // Grief Counsellor's ghastling
+            case "hydrated", "cradle" -> e.a().isEmpty() ? com.coolfreeze23.headinajar.supplier.Lines.of(key + ".plain", day)
+                    : com.coolfreeze23.headinajar.supplier.Lines.of(key, day, com.coolfreeze23.headinajar.airship.Graduates.fromJson(e.a()));
+            case "shadowed" -> {
+                String[] parts = e.a().split("\n", 2);
+                yield com.coolfreeze23.headinajar.supplier.Lines.of(key, com.coolfreeze23.headinajar.airship.Graduates.fromJson(parts.length > 1 ? parts[1] : ""),
+                        com.coolfreeze23.headinajar.supplier.Lines.of("staff.headinajar.job." + parts[0]), day);
+            }
+            case "gave_rise" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, e.a(), day);
             default -> Component.translatable(key, day);
         };
     }

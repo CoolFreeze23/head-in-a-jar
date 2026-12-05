@@ -141,6 +141,13 @@ public final class Workforce {
     public static void tick(Mob mob) {
         WorkerData d = data(mob);
         if (d == null) return;
+        float yaw = mob.getYRot();
+        step(mob, d);
+        // 0.8.3: a four-block ghast comes round over about a second, whatever turned it this tick
+        if (Movers.wideFlier(mob)) Movers.easeTurn(mob, yaw);
+    }
+
+    private static void step(Mob mob, WorkerData d) {
         if (d.state == WorkerData.State.NOTICE) {
             LetGo.tick(mob, d);
             return;
@@ -156,6 +163,8 @@ public final class Workforce {
         }
         // a strike or a grievance runs the worker this tick in place of its work
         if (com.coolfreeze23.headinajar.staff.SiteState.held(mob, d)) return;
+        // 0.8.3: a happy ghast holds still while someone stands on it
+        if (com.coolfreeze23.headinajar.airship.AirFreight.holdsStill(mob, d)) return;
         if ((mob.tickCount & 31) == 0) keepRange(mob);
         MobMotor.tick(mob);
         Movers.tick(mob);
@@ -232,6 +241,9 @@ public final class Workforce {
         if (!enabled()) return new Object[]{"lanyard.disabled"};
         WorkTable.Spec spec = WorkTable.of(mob);
         if (mob.isBaby()) return new Object[]{"lanyard.baby"};
+        // 0.8.3: interviews are held on the ground
+        String ridden = com.coolfreeze23.headinajar.airship.AirFreight.hireRefusal(mob);
+        if (ridden != null) return new Object[]{ridden};
         // 0.8.0, the new arrivals (by id, so a game without them never asks): a creaking bound to a heart answers to the
         // heart; a mount with a creature riding it (a jockey) already works for its rider
         if (com.coolfreeze23.headinajar.supplier.Supplier.newArrival(mob.getType())) {
@@ -344,11 +356,15 @@ public final class Workforce {
         com.coolfreeze23.headinajar.genetics.Directory.file(player, mob.getType(), com.coolfreeze23.headinajar.genetics.Directory.Stamp.HIRED);
         com.coolfreeze23.headinajar.Advance.grant(player, "non_human_resources");
         com.coolfreeze23.headinajar.clarity.Memos.send(player, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_HIRE);
+        // 0.8.3: the first happy ghast on staff
+        com.coolfreeze23.headinajar.airship.AirFreight.hired(player, mob);
         player.displayClientMessage(Component.translatable("message.headinajar.lanyard.hired", name(mob)), true);
         // 0.8.1: a creature the Talent Scout pointed out joins in better spirits
         com.coolfreeze23.headinajar.sniffer.TalentScout.hired(player, mob, f, fresh);
         // 0.8.2: hatched on site and hired within a day of growing up, it joins as an Associate
         com.coolfreeze23.headinajar.heritage.Hatchery.hired(level, mob, f, fresh);
+        // 0.8.3: a graduate that shadowed a worker keeps the job it learned (the Graduate Scheme)
+        com.coolfreeze23.headinajar.airship.Graduates.hired(player, mob, f, fresh);
         d.status = "staff.headinajar.status.awaiting";
         return d;
     }

@@ -134,6 +134,8 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider, Ha
 
     /** Output slots refuse player inserts through {@link #valid}; this bypasses that check. */
     protected boolean place(int slot, ItemStack stack, boolean simulate) {
+        // nothing to place always fits (0.8.3: a dried ghast spins into a fraction and no vial)
+        if (stack.isEmpty()) return true;
         ItemStack there = items.getStackInSlot(slot);
         if (there.isEmpty()) {
             if (!simulate) items.setStackInSlot(slot, stack.copy());

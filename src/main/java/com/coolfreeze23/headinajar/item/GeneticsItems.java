@@ -179,6 +179,11 @@ public final class GeneticsItems {
                 return refused(player, target);
             }
             int quality = quality(target, min + player.getRandom().nextInt(max - min + 1));
+            // 0.8.3: a ghastling gives half (Cloud Nine's "Small, and mostly air.")
+            if (com.coolfreeze23.headinajar.airship.Airship.isGhastling(target)) {
+                quality = com.coolfreeze23.headinajar.airship.CloudNine.ghastling(target, quality);
+                player.displayClientMessage(com.coolfreeze23.headinajar.supplier.Lines.of("message.headinajar.cloud_nine.ghastling"), true);
+            }
             // the needle stings, but a sample never costs the specimen its last point of health
             if (!harmless) target.hurt(player.damageSources().playerAttack(player), Math.min(1, Math.max(0, target.getHealth() - 1)));
             com.coolfreeze23.headinajar.form.FormActions.give(player, com.coolfreeze23.headinajar.genetics.Samples.mark(

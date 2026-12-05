@@ -614,7 +614,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         Direction front = facing();
         Vec3 outlet = outlet(worldPosition, front);
         LifeSupportCradleBlockEntity cradle = LifeSupportCradleBlockEntity.nearbyEmpty(server, worldPosition, 3);
-        boolean docked = cradle != null && cradle.isEmpty();
+        boolean docked = cradle != null && cradle.free();
         Vec3 stand = Vec3.atBottomCenterOf(worldPosition).add(front.getStepX() * 0.9, 0, front.getStepZ() * 0.9);
         // they stand up facing out of the chair; the head is left facing the same way, square with the chair
         player.teleportTo(server, stand.x, stand.y, stand.z, front.toYRot(), player.getXRot());

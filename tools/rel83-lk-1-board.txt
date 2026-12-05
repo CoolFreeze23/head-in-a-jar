@@ -1,0 +1,124 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 the company ghast's looks, board 1: a wild happy ghast beside three company ones (an Intern with the Hi-Vis
+# Band and the Lanyard, Ghast Size; a harnessed Team Lead with the navy tie; a harnessed hauler with the Cargo Net),
+# by day, by night, from 30 blocks and from below, and the payloads a second player is sent.
+# Setup: noon frozen, mobs off; the ghasts summoned floating (NoGravity), the wild one still (NoAI); harnesses put on
+# by command; the hires by real use of the Staff Lanyard; the Team Lead grade and the load by setup verbs (no press
+# gives a grade or a load).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+summon minecraft:happy_ghast -10 -57 12 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:["wild"],PersistenceRequired:1b}
+summon minecraft:happy_ghast -2 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["intern"],PersistenceRequired:1b}
+summon minecraft:happy_ghast 6 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["lead"],PersistenceRequired:1b}
+summon minecraft:happy_ghast 14 -53 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["net"],PersistenceRequired:1b}
+wait 5
+item replace entity @e[tag=lead] armor.chest with minecraft:red_harness
+item replace entity @e[tag=net] armor.chest with minecraft:blue_harness
+inspect near happy_ghast 40
+# --- the hires, by real use ---
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+tp @s -2 -57 6 0 0
+wait 3
+lookat happy_ghast 2
+key use
+wait 25
+tp @s 6 -57 6 0 0
+wait 3
+lookat happy_ghast 2
+key use
+wait 25
+gradeforbadge 3
+tp @s 14 -53 6 0 0
+wait 3
+lookat happy_ghast 2
+key use
+wait 25
+ghastcargo minecraft:cobblestone*48,minecraft:wheat*20,minecraft:chest*1,minecraft:oak_log*9
+item replace entity @s hotbar.0 with minecraft:air
+wait 30
+inspect near happy_ghast 40
+stafffile happy_ghast
+# --- by day ---
+hud off
+tp @s 2 -55 -6 0 0
+wait 5
+lookpos 2 -55 12
+wait 10
+shot d_row
+tp @s 7 -56 4 0 0
+wait 3
+lookpos 5 -57.5 10
+wait 10
+shot d_lead_close
+tp @s 20 -55 6 0 0
+wait 3
+lookpos 14 -54 12
+wait 10
+shot d_net_side
+tp @s 10 -60 7 0 0
+wait 3
+lookpos 14 -55 12
+wait 10
+shot d_below
+tp @s -4 -60 6 0 0
+wait 3
+lookpos -1 -56 12
+wait 10
+shot d_below_intern
+tp @s 2 -50 -21 0 0
+wait 5
+lookpos 2 -55 12
+wait 10
+shot d_far30
+tp @s 30 -48 -12 0 0
+wait 5
+lookpos 4 -55 12
+wait 10
+shot d_far30_side
+# --- a second player: it is sent the looks and the load as it comes into range ---
+hud on
+bystander spawn 300 -60 300
+wait 20
+bystander mark
+bystander tp 4 -60 0
+wait 40
+bystander packets headinajar
+hud off
+tp @s 4 -58 -10 0 0
+wait 3
+lookpos 4 -56 6
+wait 10
+shot b_bystander
+# --- by night ---
+time set 18000
+wait 30
+tp @s 2 -55 -6 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot n_row
+tp @s 2 -50 -21 0 0
+wait 5
+lookpos 2 -55 12
+wait 10
+shot n_far30
+tp @s 10 -60 7 0 0
+wait 3
+lookpos 14 -55 12
+wait 10
+shot n_below
+tp @s 30 -48 -12 0 0
+wait 5
+lookpos 4 -55 12
+wait 10
+shot n_far30_side
+hud on

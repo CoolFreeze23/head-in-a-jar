@@ -1,0 +1,131 @@
+# jc 1: Stage by Stage on the Life Support Cradle (VB loaded). The therapy (gs) and its GhastStage key are not merged
+# here: the setup verb jcstage sets this client's copy of the stage as the synced key would (not real input), and
+# jchatch has the SERVER send Fx.GHAST_HATCH to every player in range (the bystander records it). The ghastling that
+# floats up is summoned and moved by setup lines (the therapy spawns it; here it is staged for the film).
+@clean
+@observe 10
+wait 40
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/weather clear
+# the row: empty (blank chart), stages 1-4
+/setblock 0 -60 0 headinajar:life_support_cradle[facing=south]
+/setblock 3 -60 0 headinajar:life_support_cradle[facing=south]
+/setblock 6 -60 0 headinajar:life_support_cradle[facing=south]
+/setblock 9 -60 0 headinajar:life_support_cradle[facing=south]
+/setblock 12 -60 0 headinajar:life_support_cradle[facing=south]
+# the film's chair
+/setblock 24 -60 0 headinajar:life_support_cradle[facing=south]
+/fill -2 -61 -3 30 -61 6 minecraft:smooth_stone
+/fill -2 -60 3 30 -58 3 minecraft:air
+wait 10
+jcstage 3 -60 0 1
+jcstage 6 -60 0 2
+jcstage 9 -60 0 3
+jcstage 12 -60 0 4
+bystander spawn 16 -60 6 135
+/gamemode spectator
+hud off
+wait 40
+# --- day: a room's width (8 blocks), the row
+/tp @s 6.5 -58.4 8.5 180 8
+wait 10
+shot c_day_row_8b
+# close, three-quarter, each stage
+/tp @s 2.2 -58.9 2.6 210 18
+wait 5
+shot c_day_s1_close
+/tp @s 5.2 -58.9 2.6 210 18
+wait 5
+shot c_day_s2_close
+/tp @s 8.2 -58.9 2.6 210 18
+wait 5
+shot c_day_s3_close
+/tp @s 11.2 -58.9 2.6 210 18
+wait 5
+shot c_day_s4_close
+# the chart, close (it reads close): the clipboard hangs on the chair's left arm, east of the seat here
+/tp @s 13.2 -60.6 2.2 165 20
+wait 5
+shot c_day_chart_s4
+/tp @s 4.2 -60.6 2.2 165 20
+wait 5
+shot c_day_chart_s1
+/tp @s 1.2 -60.6 2.2 165 20
+wait 5
+shot c_day_chart_blank
+# 30 blocks
+/tp @s 6.5 -55 30.5 180 6
+wait 10
+shot c_day_row_30b
+# a second player's place: beside the bystander (it stands at 16 -60 6, looking north-west at the row), at its eye
+/tp @s 17.2 -60 6.8 135 8
+wait 10
+shot c_day_bystander_view
+# --- night
+/time set 18000
+wait 30
+/tp @s 6.5 -58.4 8.5 180 8
+wait 10
+shot c_night_row_8b
+/tp @s 11.2 -58.9 2.6 210 18
+wait 5
+shot c_night_s4_close
+/tp @s 6.5 -55 30.5 180 6
+wait 10
+shot c_night_row_30b
+/time set 6000
+wait 30
+# --- the film: admitted, the stages filling, the fling
+/tp @s 24.5 -58.6 4.6 180 12
+wait 10
+frames c_admit 40
+wait 3
+jcstage 24 -60 0 1
+wait 45
+frames c_stage2 40
+wait 3
+jcstage 24 -60 0 2
+wait 45
+jcstage 24 -60 0 3
+wait 30
+jcstage 24 -60 0 4
+wait 30
+frames c_breath4 35
+wait 40
+# the hatch: the ghastling in the seat, the server's memo, the blanket flung, the ghastling floats up (staged)
+bystander mark
+/summon minecraft:happy_ghast 24.5 -59.6 0.4 {Age:-24000,NoAI:1b,Rotation:[0f,0f],Tags:["jc"]}
+frames c_fling 40
+wait 2
+jchatch 24 -60 0
+/tp @e[tag=jc] 24.5 -59.5 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -59.35 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -59.15 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -58.9 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -58.6 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -58.3 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -58.0 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -57.75 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -57.55 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -57.4 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -57.3 0.4
+wait 2
+/tp @e[tag=jc] 24.5 -57.25 0.4
+jcstage 24 -60 0 0
+wait 20
+bystander packets payload
+shot c_after_fling
+inspect block 24 -60 0

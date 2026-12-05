@@ -59,6 +59,10 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     private int uses = -1;
     /** Client: the head's turn and nod toward the nearest player (degrees), and last tick's; when each moment was seen. */
     public float yaw, yawPrev, pitch, pitchPrev;
+    /** Client (0.8.3, Visitor Hours): how far the head is watching a ghastling (0 not, 1 fully), and last tick's. */
+    public float visit, visitPrev;
+    /** Client: a ghastling within this many blocks is watched instead of the nearest player. */
+    public static final double VISITOR = 8;
     private final long[] seen = new long[EVENTS];
     /** Client: each block event's last param (the piglin's inspection length). */
     private final int[] param = new int[EVENTS];
@@ -91,6 +95,9 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public int lastBell;
     /** Days: the last blood drawn, the cake, the daily desk job given, the golem's poppy (-1 never). */
     public long libraryDay = -1, cakeDay = -1, deskDay = -1, poppyDay = -1;
+    /** 0.8.3, the Chief Happiness Officer: the day it last cheered someone up (-1 never), and whether it ever has. */
+    public long cheerDay = -1;
+    public boolean firstCheer;
     /** Distinct days drawn by hand (Blood Bank). */
     public int libraryDays;
     /** The ghast has cried its first tear. */
@@ -299,6 +306,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (cakeDay >= 0) d.putLong("CakeDay", cakeDay);
         if (deskDay >= 0) d.putLong("DeskDay", deskDay);
         if (poppyDay >= 0) d.putLong("PoppyDay", poppyDay);
+        if (cheerDay >= 0) d.putLong("CheerDay", cheerDay);
+        if (firstCheer) d.putBoolean("FirstCheer", true);
         if (firstTear) d.putBoolean("FirstTear", true);
         if (disliked != 0) d.putInt("Disliked", disliked);
         if (giftDue) d.putBoolean("GiftDue", true);
@@ -325,6 +334,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         cakeDay = d.contains("CakeDay") ? d.getLong("CakeDay") : -1;
         deskDay = d.contains("DeskDay") ? d.getLong("DeskDay") : -1;
         poppyDay = d.contains("PoppyDay") ? d.getLong("PoppyDay") : -1;
+        cheerDay = d.contains("CheerDay") ? d.getLong("CheerDay") : -1;
+        firstCheer = d.getBoolean("FirstCheer");
         firstTear = d.getBoolean("FirstTear");
         disliked = d.getInt("Disliked");
         giftDue = d.getBoolean("GiftDue");
@@ -569,10 +580,15 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public void clientTick() {
         yawPrev = yaw;
         pitchPrev = pitch;
+        visitPrev = visit;
         if (level == null) return;
         float wantYaw = 0, wantPitch = 0;
         var c = net.minecraft.world.phys.Vec3.atBottomCenterOf(worldPosition).add(0, 12.5 / 16.0, 0);
         net.minecraft.world.phys.Vec3 eye = null;
+        // 0.8.3, Visitor Hours: a ghastling within 8 blocks is watched instead of anyone else (a whole row of jars turns
+        // together as it drifts past); a head turned to the wall by a grievance stays turned (drawn so whatever this says)
+        net.minecraft.world.entity.Entity visitor = com.coolfreeze23.headinajar.client.jars.Visitors.nearest(c, VISITOR);
+        visit += ((visitor != null ? 1 : 0) - visit) * 0.2f;
         if (entityType() == EntityType.WARDEN) {
             if (heard != -1) eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
         } else if (entityType() == EntityType.SNIFFER && heard != -1) {
@@ -581,6 +597,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         } else if (photo != -1 && Math.floorMod(level.getGameTime() + worldPosition.asLong(), (long) PHOTO_CYCLE) < PHOTO_GAZE) {
             // 0.8.2: now and then it looks at its family photo (Desk Dressing)
             eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(photo));
+        } else if (visitor != null) {
+            eye = visitor.position().add(0, visitor.getBbHeight() / 2, 0);
         } else {
             net.minecraft.world.entity.player.Player p = level.getNearestPlayer(c.x, c.y, c.z, LOOK, false);
             if (p != null) eye = p.getEyePosition();

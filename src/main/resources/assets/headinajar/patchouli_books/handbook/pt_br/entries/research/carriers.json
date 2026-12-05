@@ -63,6 +63,10 @@
     {
       "type": "patchouli:text",
       "text": "$(item)Disparo Levitante$(): Shulker$(br)$(item)Pulmões de Pedra$(): Traça$(br)$(item)Leva e Traz$(): Sereno$(br)$(item)Ossatura Larga$(): Gigante$(br)$(item)Imagem e Semelhança$(): Ilusionista"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Nas Nuvens$(): Ghast Feliz"
     }
   ]
 }

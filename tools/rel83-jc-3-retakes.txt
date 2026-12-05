@@ -1,0 +1,68 @@
+# jc 3: retakes (VB loaded) after the glass marks moved a quarter pixel off the glass: the Cure's splat by day and by
+# night, the Warm Glass by day and by night (films), and the second player's views (the camera behind the bystander,
+# who stands watching). Setup verbs as in jc 1 and jc 2 (jccheer, jcstage: the server's memo, the client's stage).
+@clean
+@observe 10
+wait 40
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/weather clear
+/fill -6 -61 16 26 -61 30 minecraft:smooth_stone
+/setblock -3 -60 20 headinajar:jarred_head[facing=north]
+/data merge block -3 -60 20 {Type:"minecraft:villager",Entity:{}}
+/setblock 0 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 0 -60 20 {Type:"minecraft:happy_ghast",Entity:{}}
+/setblock 3 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 3 -60 20 {Type:"minecraft:zombie",Entity:{}}
+/setblock 6 -60 20 headinajar:jarred_head[facing=north]
+/data merge block 6 -60 20 {Type:"minecraft:cow",Entity:{}}
+/setblock 14 -60 20 headinajar:life_support_cradle[facing=south]
+wait 20
+staffband 3 -60 20 disengaged
+jcstage 14 -60 0 0
+jcstage 14 -60 20 3
+/gamemode spectator
+hud off
+bystander spawn 6 -60 24 340
+wait 40
+# --- the Cure by day: in front and to the side
+/tp @s 1.6 -60.5 23.6 186 0
+wait 10
+frames r_cure_day 70
+wait 4
+jccheer 0.5 -58.56 20.5 3.08 -59.12 20.5
+staffband 3 -60 20 content
+wait 22
+shot r_cure_day_fresh
+wait 30
+shot r_cure_day_slump
+wait 35
+shot r_cure_day_ring
+# the second player's place: behind the bystander, who watches the jars from 6 -60 24
+/tp @s 7.4 -60 26.6 155 8
+wait 5
+shot r_bystander_jars
+/tp @s 15.4 -60 24.6 165 12
+wait 5
+shot r_bystander_cradle_view
+# --- the Warm Glass, close, by day
+/tp @s 0.5 -60.75 22.0 180 0
+wait 5
+frames r_warm_day 64
+wait 68
+# --- night: the Cure again, the Warm Glass
+/time set 18000
+staffband 3 -60 20 disengaged
+wait 40
+/tp @s 1.6 -60.5 23.6 186 0
+wait 5
+jccheer 0.5 -58.56 20.5 3.08 -59.12 20.5
+staffband 3 -60 20 content
+wait 22
+shot r_cure_night_fresh
+/tp @s 0.5 -60.75 22.0 180 0
+wait 5
+frames r_warm_night 64
+wait 68

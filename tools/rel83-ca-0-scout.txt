@@ -1,0 +1,28 @@
+@world survival
+@gamemode spectator
+@observe 20
+@clean
+# 0.8.3 client pass: scout a valley in the seed-12345 world for the hero shot (setup only: spectator camera)
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 11500
+weather clear
+hud off
+wait 40
+inspect me
+tp @s ~ 140 ~ 0 30
+wait 60
+shot s_s
+tp @s ~ ~ ~ 90 30
+wait 20
+shot s_w
+tp @s ~ ~ ~ 180 30
+wait 20
+shot s_n
+tp @s ~ ~ ~ -90 30
+wait 20
+shot s_e
+tp @s ~ 260 ~ 0 90
+wait 60
+shot s_down
+report done

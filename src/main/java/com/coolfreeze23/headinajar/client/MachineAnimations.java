@@ -156,35 +156,89 @@ public final class MachineAnimations {
 
     // --- Life Support Cradle ----------------------------------------------------------------------------------
 
-    /** Breathing needs a docked head and power, and waits for the dock clip to finish. */
+    /**
+     * Breathing needs a docked head and power, and waits for the dock clip to finish; or (0.8.3) a dried ghast in
+     * therapy, once the admit clip has tucked it in.
+     */
     static boolean breathing(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
-        return c.owner() != null && c.powered() && now - c.dockedAt() >= 24;
+        return c.owner() != null && c.powered() && now - c.dockedAt() >= 24 || c.drawTherapy() && now - c.ghastSeenAt() >= 24;
     }
 
+    /** The dock controller's states: nothing in the chair, a docked head, a dried ghast in therapy (0.8.3). */
+    private static final int CHAIR_EMPTY = 0, CHAIR_HEAD = 1, CHAIR_GHAST = 2;
+
     public static void cradle(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity cradle, AnimatableManager.ControllerRegistrar controllers) {
-        // the hose and the blanket: laid on at a dock, put back at an undock (the Compact jar's valve sits lower)
+        // the hose and the blanket: laid on at a dock, put back at an undock (the Compact jar's valve sits lower); a dried
+        // ghast is admitted (the blanket tucked in to its chin) and, when it hatches, the blanket is flung off. Each
+        // change plays from when this client saw it; on first sight the chair is already as its state says.
+        // (lastState: what is in the chair; mark: when that changed; lastBit: whether what left was a dried ghast.)
         add(controllers, new KitController<>(cradle, "dock", (c, now, k) -> {
+            int state = c.drawTherapy() ? CHAIR_GHAST : c.owner() != null ? CHAIR_HEAD : CHAIR_EMPTY;
+            if (k.lastState < 0) {
+                k.lastState = state;
+                k.mark = now - 100;
+                k.lastBit = false;
+            } else if (k.lastState != state) {
+                k.lastBit = k.lastState == CHAIR_GHAST;
+                k.lastState = state;
+                k.mark = now;
+            }
+            double t = now - k.mark;
             boolean compact = c.owner() != null ? c.compact() : c.lastCompact();
-            KitController.Choice ch = KitController.toggle(k, c.owner() != null, now, compact ? "dock_c" : "dock", 24, compact ? "undock_c" : "undock", 20);
-            // a dock seen happening plays from the server's dock time; a late arrival sees it done
-            return ch;
+            if (state == CHAIR_GHAST) return new KitController.Choice("admit", Math.min(24, t));
+            if (state == CHAIR_HEAD) return new KitController.Choice(compact ? "dock_c" : "dock", Math.min(24, t));
+            if (k.lastBit == Boolean.TRUE) return t < 24 ? new KitController.Choice("fling", t) : null;
+            return t < 20 ? new KitController.Choice(compact ? "undock_c" : "undock", t) : null;
         }));
-        // the bellows breathes on the world's clock while a head is docked and powered; it finishes its breath when that stops
+        // the bellows breathes while a head is docked and powered, on the world's clock; for a dried ghast faster each
+        // stage (a breath every 60, 50, 40, 30 ticks), its rate chased to the new one, never jumped; it finishes its
+        // breath when that stops
         add(controllers, new KitController<>(cradle, "breathe", (c, now, k) -> {
-            double t = now % 60;
+            double t = breathTick(k, now, c.drawTherapy() ? c.ghastStage() : 0);
             if (breathing(c, now)) {
                 k.lastBit = true;
                 return new KitController.Choice("breathe", t);
             }
             if (k.lastBit == Boolean.TRUE && t < 54) return new KitController.Choice("breathe", t);
             k.lastBit = false;
+            k.phaseAt = Double.NaN;
             return null;
         }, "breathe"));
         add(controllers, new KitController<>(cradle, "refuse", (c, now, k) -> refusal(c.kit(), now, "refuse")));
     }
 
+    /**
+     * The breath clip's tick now: the world's clock mod 60 at the head's rate (so every player sees the same breath),
+     * or for a dried ghast at {@code 60 / STAGE_BREATH} loop ticks a game tick, the rate chasing a new stage's by
+     * 1/16 a tick (frame-rate independent) and the tick accumulated from it.
+     */
+    static double breathTick(KitController<?> k, double now, int stage) {
+        double target = stage > 0 ? 60.0 / com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity.STAGE_BREATH[stage - 1] : 1;
+        if (Double.isNaN(k.phaseAt) || now - k.phaseAt < 0 || now - k.phaseAt > 20) {
+            // first sight, or back after a gap: a head's breath on the clock; a dried ghast's from the start of a breath
+            // (the bellows at rest), so its first breath rises from the bottom rather than jumping to where the clock is
+            k.phase = stage > 0 ? 0 : now % 60;
+            k.rate = target;
+        } else if (stage == 0 && Math.abs(k.rate - 1) < 1e-3) {
+            k.rate = 1;
+            k.phase = now % 60;
+        } else {
+            double dt = now - k.phaseAt;
+            k.rate += (target - k.rate) * (1 - Math.pow(1 - 0.0625, dt));
+            k.phase = (k.phase + k.rate * dt) % 60;
+        }
+        k.phaseAt = now;
+        return k.phase;
+    }
+
     public static boolean awake(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
-        return c.owner() != null || c.kit().since(MachineKit.EV_REFUSE, now) < 8 || toggling(c, "dock", now, 24) || toggling(c, "breathe", now, 60);
+        return c.owner() != null || c.ghastStage() > 0 || c.kit().since(MachineKit.EV_REFUSE, now) < 8 || chairMoving(c, now) || toggling(c, "breathe", now, 60);
+    }
+
+    /** The Cradle's dock controller has something in the chair, or is still playing what left it. */
+    private static boolean chairMoving(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
+        AnimationController<?> a = c.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get("dock");
+        return a instanceof KitController<?> k && k.lastState >= 0 && (k.lastState != CHAIR_EMPTY || now - k.mark < 24);
     }
 
     // --- Body Printer ------------------------------------------------------------------------------------------

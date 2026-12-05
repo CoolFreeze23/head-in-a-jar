@@ -51,6 +51,12 @@ public final class QuirkState {
     // the iron golem and the witch
     public long nextPoppy, nextSplash;
 
+    // 0.8.3, the happy ghast's rain break: had this spell of weather, and until when it stands in it
+    public boolean rainHad;
+    public long rainUntil;
+    /** Tests: whether weather falls on it (null: the level's own weather at its block). */
+    public Boolean weatherOverride;
+
     QuirkState(long now, RandomSource random) {
         nextSit = now + 200 + random.nextInt(600);
         nextSweep = now;

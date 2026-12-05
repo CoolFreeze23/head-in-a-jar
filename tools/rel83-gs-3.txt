@@ -1,0 +1,34 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 gs board, part 3: Cloud Nine's steam on another player (the Bystander carries the gene), seen by this client
+# in the rain by day and by night, from 8 and from 30 blocks, with a film. Setup (named): time, weather, the gene.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+kill @e[type=!player]
+weather rain
+bystander spawn 0 -60 0 180
+genes bystander CLOUD_NINE
+tp @s 0.5 -60 -7.5 0 0
+wait 60
+hud off
+shot f_day_8
+frames steam_day 40
+wait 45
+tp @s 0.5 -60 -29.5 0 0
+wait 40
+shot f_day_30
+time set 18000
+wait 30
+tp @s 0.5 -60 -7.5 0 0
+wait 40
+shot f_night_8
+frames steam_night 40
+wait 45
+tp @s 0.5 -60 -29.5 0 0
+wait 40
+shot f_night_30
+hud on

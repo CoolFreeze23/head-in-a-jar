@@ -98,6 +98,20 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
      * the jar on its collar in time and kicks up a burst of the spot's soil. An older client ignores it.
      */
     public static final int ROOT = 34;
+    /**
+     * 0.8.3, the Company Airship. Each is drawn only by a 0.8.3 client; an older client ignores the kind.
+     * Payday Catch: a = where the snowball starts (the thrower's hand or the Pay Drawer's top), b = the ghast's face,
+     * entityA = the thrower (or -1), entityB = the ghast. The client flies a snowball on an arc and the ghast catches it.
+     */
+    public static final int WAGE_THROW = 35;
+    /** The Chief Happiness Officer's cure: a = its jar's valve, b = the target jar's glass; a snowball to the face. */
+    public static final int CHO_CHEER = 36;
+    /** The Executive's premium jingle starts (3.20): entityA = the mecha, arg = the jingle's length in ticks. */
+    public static final int JINGLE = 37;
+    /** A ghastling leaves the Life Support Cradle (3.5): a = the Cradle's seat, entityB = the ghastling. */
+    public static final int GHAST_HATCH = 38;
+    // 39-48 are kept for 0.8.3's helpers: 39-40 flight, 41-42 staff, 43-44 tears and the graduate, 45-46 the ghast's
+    // looks, 47-48 the jars and the Cradle. Append only.
 
     public static final int TOOL_SYRINGE = 1, TOOL_SUTURE = 2, TOOL_WRENCH = 3;
 

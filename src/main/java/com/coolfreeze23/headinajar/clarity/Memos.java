@@ -86,7 +86,23 @@ public final class Memos {
         /** Staff No. 0000 hatched (2.11). */
         STAFF_ZERO("staffing/personnel"),
         // 0.8.2, Desk Dressing
-        EYEBLOSSOM("staffing/desk");
+        EYEBLOSSOM("staffing/desk"),
+        // 0.8.3, flight
+        /** The first ride in a happy ghast's front seat as a jar (3.1). */
+        RIDESHARE("staffing/riding"),
+        /** The first time the link takes the clouds (3.18). */
+        CLOUD_COVER("separation/the_link"),
+        // 0.8.3, Grief to Joy and the Graduate Scheme
+        /** A dried ghast crafted only of a Disengaged head's tears (3.4). */
+        SAD_TEARS("staffing/desk"),
+        /** The first ghastling hydrated from company tears (3.4). */
+        HYDRATED("staffing/personnel"),
+        /** The first ghastling born on company premises (3.5). */
+        GRADUATE_BORN("staffing/personnel"),
+        /** A graduate first seen following a worker (3.5). */
+        SHADOWING("staffing/personnel"),
+        // 0.8.3, Air Freight: the first happy ghast hired
+        AIR_FREIGHT("staffing/workforce");
 
         public final String entry;
 

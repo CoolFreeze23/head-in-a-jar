@@ -274,6 +274,8 @@ public final class Jobs {
     /** Whether the worker has arrived at a block (within {@link #ARRIVE} of its centre). */
     static boolean arrived(Mob mob, BlockPos pos) {
         Vec3 c = Vec3.atCenterOf(pos);
+        // 0.8.3: a 4 x 4 x 4 flier is beside a stop when the stop is within reach of its box (its centre can be 3 off)
+        if (com.coolfreeze23.headinajar.staff.work.Movers.wideFlier(mob)) return mob.getBoundingBox().inflate(ARRIVE - 1).contains(c);
         Vec3 at = mob.position().add(0, Math.min(1, mob.getBbHeight() / 2), 0);
         return at.distanceToSqr(c) <= ARRIVE * ARRIVE;
     }
@@ -351,6 +353,8 @@ public final class Jobs {
     static void taskDone(Mob mob) {
         StaffFile f = Staff.of(mob);
         if (f != null) f.tasks++;
+        // 0.8.3: Airmail, a happy ghast's fiftieth trip
+        com.coolfreeze23.headinajar.airship.AirFreight.tripDone(mob, f);
     }
 
     /** Its status on the Roster while it works with nothing wrong. */

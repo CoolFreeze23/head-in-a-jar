@@ -1,0 +1,69 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 2d (item 1, the jar on a cloud): the jar boards a harnessed happy ghast by real use under the cloud
+# layer (y 186), then drives it up through the layer by real keys and on above it, filmed from a camera that follows
+# the ghast from behind and above (`watch follow`), so the clouds are under it.
+# Setup (named): noon frozen; a glass platform under the cloud height; the ghast held still in the air (NoAI, NoGravity)
+# while boarding so the aim stays true; the head off into a jar (`jar`, the chair's result).
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 5000
+weather clear
+kill @e[type=!player]
+tp @s 0 -60 0 0 10
+wait 30
+fill 38 186 33 42 186 38 minecraft:glass
+summon minecraft:happy_ghast 40 186 41 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b,Rotation:[0f,0f],Tags:["S"]}
+tp @s 40 187 35 0 0
+wait 40
+item replace entity @s weapon.mainhand with minecraft:white_harness
+lookat happy_ghast 2
+observe 30
+key use
+wait 30
+item replace entity @s weapon.mainhand with minecraft:air
+jar
+wait 30
+tp @s 40.5 187 37.5 0 0
+wait 10
+lookat happy_ghast 2
+observe 40
+key use
+wait 50
+observe 20
+riding cloud_board
+fill 38 186 33 42 186 38 minecraft:air
+hud off
+look 0 0
+watch follow 6 2 -10 31 12
+wait 20
+shot c_under
+frames f_through 1500
+wait 5
+key jump down
+key forward down
+wait 300
+key jump up
+inspect me
+wait 400
+key forward up
+inspect me
+watch follow 8 6 -6 53 32
+wait 20
+shot c_above
+frames f_above 600
+key forward hold 200
+wait 20
+inspect me
+watch off
+view 2
+look 180 -30
+wait 10
+shot c_front
+view 0
+hud on
+report done

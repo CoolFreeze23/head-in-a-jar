@@ -218,6 +218,8 @@ public final class GeneEffects {
                 other.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 0), e);
             }
         }
+        // 0.8.3: Cloud Nine heals, steams and hums in the happy ghast's weather
+        com.coolfreeze23.headinajar.airship.CloudNine.tick(e, level);
         GentleGenes.serverTick(e, level);
         HostileGenes.serverTick(e, level);
         GeneActives.serverTick(e, level);

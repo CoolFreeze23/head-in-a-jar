@@ -96,7 +96,8 @@ public final class WorkTable {
         if (com.coolfreeze23.headinajar.staff.second.Secondees.seated(mob)) {
             return com.coolfreeze23.headinajar.staff.second.BodyWork.atFull(mob, com.coolfreeze23.headinajar.staff.second.Secondees.spec(mob));
         }
-        return ofSpecies(mob);
+        // 0.8.3: a graduate can also do the job it learned shadowing a worker (the Graduate Scheme)
+        return com.coolfreeze23.headinajar.airship.Graduates.learned(mob, ofSpecies(mob));
     }
 
     /** The creature's own row (its species', a villager's profession over it), whatever is seated on it. */

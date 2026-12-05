@@ -1,0 +1,279 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 the company ghast's looks, board 3: a wild happy ghast beside three company ones (an Intern with the Hi-Vis
+# Band and the Lanyard, Ghast Size; a harnessed Team Lead with its tie; a harnessed hauler with the Cargo Net); the
+# Tear Tracks, the Executive Shades, the Payday Catch and the Jar Booster Seat; each by day, by night, from 30 blocks and
+# from below, what a second player is sent, and a film of every moving look.
+# Setup: noon frozen, mobs off; the ghasts summoned floating (NoGravity), each held still (NoAI) once hired so the
+# board keeps its places; harnesses by command; the hires by real use of the Staff Lanyard; then the camera is a
+# spectator (it hangs where it is put); the Team Lead grade, the load, the grievance, the jingle, the wage and the jar's
+# seat by setup verbs (no press gives a grade or a load today; the jingle and the payday are other helpers' senders:
+# ghastjingle and ghastwage stand in for them; the jar is put in the seat with /ride, the Rideshare being another's).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+bystander spawn 4 -60 -2 0
+wait 10
+bystander mark
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+summon minecraft:happy_ghast -10 -57 12 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:["wild"],PersistenceRequired:1b}
+summon minecraft:happy_ghast -2 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["intern"],PersistenceRequired:1b}
+tp @s -2 -57 6 0 0
+wait 3
+lookpos -2 -55 12
+key use
+wait 20
+data merge entity @e[tag=intern,limit=1] {NoAI:1b}
+tp @e[tag=intern] -2 -57 12 180 0
+summon minecraft:happy_ghast 6 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["lead"],PersistenceRequired:1b}
+item replace entity @e[tag=lead] armor.chest with minecraft:red_harness
+tp @s 6 -57 6 0 0
+wait 3
+lookpos 6 -55 12
+key use
+wait 20
+data merge entity @e[tag=lead,limit=1] {NoAI:1b}
+tp @e[tag=lead] 6 -57 12 180 0
+gradeforbadge 3
+summon minecraft:happy_ghast 14 -53 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["net"],PersistenceRequired:1b}
+item replace entity @e[tag=net] armor.chest with minecraft:blue_harness
+tp @s 14 -53 6 0 0
+wait 3
+lookpos 14 -51 12
+key use
+wait 20
+data merge entity @e[tag=net,limit=1] {NoAI:1b}
+tp @e[tag=net] 14 -53 12 180 0
+ghastcargo minecraft:cobblestone*48,minecraft:wheat*20,minecraft:chest*1,minecraft:oak_log*9
+item replace entity @s hotbar.0 with minecraft:air
+wait 30
+inspect near happy_ghast 40
+bystander packets headinajar
+gamemode spectator
+hud off
+# --- the row by day ---
+tp @s 2 -55.6 -6 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot d_row
+tp @s 5 -56.6 4 0 0
+wait 3
+lookpos 5 -57 11
+wait 10
+shot d_lead_close
+tp @s -3 -56.6 5 0 0
+wait 3
+lookpos -2 -56 11
+wait 10
+shot d_intern_close
+tp @s 22 -53.6 5 0 0
+wait 3
+lookpos 14 -54 12
+wait 10
+shot d_net_side
+tp @s 11 -63 9 0 0
+wait 3
+lookpos 14 -55 12
+wait 10
+shot d_below_net
+tp @s 4 -64 9 0 0
+wait 3
+lookpos 5 -57 12
+wait 10
+shot d_below_lead
+tp @s 2 -51.6 -21 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot d_far30
+tp @s 30 -49.6 -12 0 0
+wait 3
+lookpos 4 -55 12
+wait 10
+shot d_far30_side
+tp @s 4 -57.6 -12 0 0
+wait 3
+lookpos 4 -56 6
+wait 10
+shot b_bystander
+# --- the tear runs as the Intern's grievance is filed (film), then the tracks by day, from 30 and from below ---
+tp @s -2 -56.6 5 0 0
+wait 3
+lookpos -2 -55 12
+wait 5
+frames f_tears 80
+wait 20
+grievanceforcheck worker
+wait 70
+shot t_day
+tp @s 2 -51.6 -21 0 0
+wait 3
+lookpos -2 -55 12
+wait 10
+shot t_far30
+tp @s -2 -64 8 0 0
+wait 3
+lookpos -2 -57 12
+wait 10
+shot t_below
+# --- the Executive Shades: a film of the jingle, then a long jingle for the stills ---
+tp @s 2 -55.6 2 0 0
+wait 3
+ghastleash 30
+wait 5
+wait 3
+lookpos 2 -55 12
+wait 10
+frames f_shades 60
+wait 20
+ghastjingle 30
+wait 45
+ghastjingle 400
+wait 20
+shot s_day
+tp @s 2 -51.6 -21 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot s_far30
+tp @s 2 -64 6 0 0
+wait 3
+lookpos 2 -57 12
+wait 10
+shot s_below
+# --- by night: the row, the tracks, the shades ---
+time set 18000
+wait 30
+tp @s 2 -55.6 -6 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot n_row
+tp @s 2 -51.6 -21 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot n_far30
+tp @s 30 -49.6 -12 0 0
+wait 3
+lookpos 4 -55 12
+wait 10
+shot n_far30_side
+tp @s 11 -63 9 0 0
+wait 3
+lookpos 14 -55 12
+wait 10
+shot n_below_net
+tp @s -2 -56.6 5 0 0
+wait 3
+lookpos -2 -55 12
+wait 10
+shot n_tears_shades
+time set 6000
+wait 30
+# --- the tracks fade as the grievance is withdrawn ---
+tp @s -2 -56.6 5 0 0
+wait 3
+lookpos -2 -55 12
+wait 5
+grievanceend
+wait 600
+shot t_fade_half
+wait 620
+shot t_fade_gone
+# --- the net swings as its ghast sets off north and stops, then settles (moved by command a step a tick) ---
+tp @s 27 -53.6 4 0 0
+wait 3
+lookpos 14 -56 9
+wait 5
+frames f_net 150
+wait 20
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+execute as @e[tag=net] at @s run tp @s ~ ~ ~-0.2
+wait 125
+# --- the Team Lead's tie and card sway as it sets off and stops ---
+tp @s 2 -56.6 2 0 0
+wait 3
+lookpos 6 -57 9
+wait 5
+frames f_sway 110
+wait 20
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+execute as @e[tag=lead] at @s run tp @s ~0.15 ~ ~-0.15
+wait 90
+tp @e[tag=lead] 6 -57 12 180 0
+# --- the Team Lead is thrown its wage by a snow golem and catches it (film), by day and by night ---
+summon minecraft:snow_golem 6 -60 4 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+tp @s 13 -56.6 3 0 0
+wait 3
+lookpos 6 -57 9
+wait 5
+bystander mark
+frames f_payday 60
+wait 20
+ghastwage
+wait 45
+bystander packets headinajar
+time set 18000
+wait 30
+frames f_payday_night 50
+wait 15
+ghastwage
+wait 40
+time set 6000
+wait 30
+# --- a jar takes the Intern's front seat: the booster under it, its strap clicks shut (film), by day and by night ---
+gamemode creative
+jar
+wait 20
+ride @s mount @e[tag=intern,limit=1]
+view 2
+wait 1
+frames f_booster 45
+wait 45
+riding happy_ghast
+shot k_day
+view 1
+wait 5
+shot k_behind
+time set 18000
+wait 30
+view 2
+wait 3
+shot k_night
+view 0
+hud on

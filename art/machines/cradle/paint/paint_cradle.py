@@ -4,7 +4,8 @@
     python -I art/machines/cradle/paint/paint_cradle.py --preview DIR  # also DIR/cradle_rest.png (stand-ins filled)
 Then: python -I tools/tex/tex.py adopt block/machine/cradle.png
 
-One sheet, 128x176, for the baked chair and the three GeckoLib bones (bellows, hose_end, blanket). The saline bag's
+One sheet, 128x176, for the baked chair and the GeckoLib bones (bellows, hose_end, blanket, and 0.8.3's five chart
+sheets `chart_0..4`, one shown at a time). The saline bag's
 five levels are alternative elements on this sheet (state_saline_0..4), so they need no texture of their own.
 
 The value plan (110 px first):
@@ -115,6 +116,33 @@ def bellows(S):
         S.face(n, 'down').fill('w1')
 
 
+def chart(S):
+    """0.8.3, the rehydration chart: a dark steel clipboard (the paper is the light thing on it), a brass bulldog clip,
+    and five sheets, one shown at a time: `paper_0` the blank chart (no applicant), `paper_1..4` a red tick a stage.
+    The 4x6 sheet, read from a room away as "a chart filling in": a blue ink title rule on the top row, four ruled rows
+    (a k3 box at the left, a faint k3 rule), each stage's row ticked in red ink (d1, two pixels: the tick's foot and
+    its stroke) from the top down, the bottom row a step darker (the sheet's lower edge in the board's shadow)."""
+    K.small(S, 'chart_board', 's', 1, top='s2', bottom='s0')
+    K.small(S, 'chart_clip', 'b', 3, top='b4', bottom='b1')
+    for n in range(5):
+        cube = 'paper_%d' % n
+        for f in S.faces(cube, ('east', 'west', 'south')):
+            f.fill('m4')
+        S.face(cube, 'up').fill('m6')
+        S.face(cube, 'down').fill('m3')
+        f = S.face(cube, 'north')
+        rows = [['k1', 'k1', 'k1', 'm5']]
+        for stage in range(1, 5):
+            if stage <= n:
+                rows.append(['k2', 'm6', 'd1', 'd2'])
+            else:
+                rows.append(['k3', 'm6', 'k3', 'k3'])
+        rows.append(['m5', 'm5', 'm5', 'm4'])
+        for r, line in enumerate(rows):
+            for c, key in enumerate(line):
+                f.put(c, r, key)
+
+
 def paint(S):
     K.plinth(S)
     K.feet(S)
@@ -131,6 +159,7 @@ def paint(S):
     K.small(S, 'term_collar', 'r', 1)
     K.small(S, 'term_post', 'c', 4, top='c6', bottom='c2')
     K.small(S, 'term_cap', 'b', 3, top='b4', bottom='b1')
+    chart(S)
     # the blanket: a quiet teal company tartan
     for n in ('blanket_hang', 'blanket_lip'):
         for f in S.faces(n):

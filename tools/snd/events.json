@@ -11407,6 +11407,30 @@
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Client, by the legs that find their own footing: at each pad the moment it lands, at the pad. Random take, pitch 0.94-1.06 (x 1.12 on a wall's face, a lighter tap), volume 0.85-1.0; under water volume x 0.5 and pitch x 0.75. The block's own step sound (on a wall its hit sound) over it at volume 0.08, pitch x 1.6."
+    },
+    {
+      "id": "headinajar:gene.quirk.hum",
+      "files": [
+        "headinajar:gene/hum_1",
+        "headinajar:gene/hum_2"
+      ],
+      "volume": 1.0,
+      "pitch": [
+        1.0,
+        1.0
+      ],
+      "attenuation": 16,
+      "fixed_range": false,
+      "category": "PLAYERS",
+      "loudness_class": "done chime (a hummed jingle) (M max target -27.0)",
+      "hit_ms": 40,
+      "contact_offset_ticks": 0,
+      "subtitle": {
+        "en_us": "Someone hums the jingle",
+        "pt_br": "Alguém cantarola o jingle"
+      },
+      "needs_patient_muffled_version": false,
+      "how_to_play": "Server, at the carrier, every 20 s while Cloud Nine heals it (rain, snow or the cloud band). Pitch per carrier from its UUID (one of six steps), never random per play; volume 1.0. A quirk: the client option geneQuirks mutes other people's."
     }
   ]
 }

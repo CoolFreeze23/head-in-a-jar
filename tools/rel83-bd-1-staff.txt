@@ -1,0 +1,306 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 integrated board 1: company happy ghasts from the real logic, beside a wild one.
+# Real input: both Time Clocks placed, the Clipboard bound and the Pick-Up and Drop-Off marked, every hire by the Staff
+# Lanyard (ghast A, ghast B, the snow golem), the Hauling card printed on the Clipboard and given by hand; A then hauls
+# over the wall on its own (the Cargo Net). B is hired at a second clock with an empty Pay Drawer, so the real dawns
+# leave it unpaid four times running and its own dawn files Form 66-G (the Tear Tracks). The lanyarded snow golem on
+# A's site throws A its wage at a real dawn (Payday Catch, Fx.WAGE_THROW from the pay code). Jade over a working
+# happy ghast.
+# Setup (named): noon frozen, mobs off, items given; the site's chests, wall and the hopper of snowballs that stocks
+# the Pay Drawer; creatures summoned (B, C, the golem held still with NoAI so the board keeps its places; A parked with
+# NoAI once its haul is filmed); the Team Lead grade (teamleadforpromotion: a Team Lead takes 1,000 tasks); a second
+# load put in the Pick-Up for the view from below; the camera is a spectator between real uses; the days passed by
+# /time (each dawn is the clocks' own); the second player is the Bystander.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:staff_lanyard 4
+item replace entity @s hotbar.1 with headinajar:time_clock
+item replace entity @s hotbar.2 with headinajar:clipboard
+item replace entity @s hotbar.3 with minecraft:paper 8
+item replace entity @s hotbar.4 with headinajar:time_clock
+# --- site A: two chests 16 apart, a 2-high wall between, the clock by real use ---
+setblock -8 -60 10 minecraft:chest[facing=north]
+setblock 8 -60 10 minecraft:chest[facing=north]
+item replace block -8 -60 10 container.0 with minecraft:cobblestone 64
+item replace block -8 -60 10 container.1 with minecraft:cobblestone 64
+fill 0 -60 6 0 -59 14 minecraft:stone_bricks
+tp @s 0.5 -60 -1.5 0 60
+wait 5
+hotbar 2
+lookpos 0.5 -60.05 0.5
+key use
+wait 10
+setblock 0 -59 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:snowball",count:16}]}
+hotbar 3
+lookpos 0.5 -59.7 0.5
+key use
+wait 10
+tp @s -7.5 -60 7.5 0 30
+wait 3
+lookpos -7.5 -59.5 10.5
+key use
+wait 10
+tp @s 8.5 -60 7.5 0 30
+wait 3
+lookpos 8.5 -59.5 10.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+# --- site B: a second clock 40 blocks west, its Pay Drawer left empty ---
+tp @s -39.5 -60 -1.5 0 60
+wait 5
+hotbar 5
+lookpos -39.5 -60.05 0.5
+key use
+wait 10
+inspect blocks time_clock -45 -62 -5 5 -58 5
+# --- ghast A: hired by the Lanyard at site A, made a Team Lead (setup) ---
+summon minecraft:happy_ghast 0 -60 -9 {NoAI:1b,Rotation:[180f,0f],Tags:["A"],PersistenceRequired:1b}
+summon minecraft:happy_ghast -26 -60 -9 {NoAI:1b,Rotation:[180f,0f],Tags:["B"],PersistenceRequired:1b}
+summon minecraft:happy_ghast -17 -55 -9 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:["C"],PersistenceRequired:1b}
+summon minecraft:snow_golem -3 -60 -15 {NoAI:1b,Rotation:[0f,0f],Tags:["G"],PersistenceRequired:1b}
+wait 20
+tp @s 0.5 -60 -12.8 0 0
+wait 3
+lookat happy_ghast 2
+hotbar 1
+observe 40
+key use
+wait 40
+observe 20
+stafffile happy_ghast
+teamleadforpromotion
+wait 5
+# --- ghast B: hired by the Lanyard at site B, kept still and lifted (setup) ---
+tp @s -25.5 -60 -12.8 0 0
+wait 3
+lookat happy_ghast 2
+observe 40
+key use
+wait 40
+observe 20
+stafffile happy_ghast
+execute as @e[tag=B] run data merge entity @s {NoAI:0b}
+# --- the snow golem: hired by the Lanyard at site A ---
+tp @s -2.5 -60 -17.0 0 0
+wait 3
+lookat snow_golem 1
+observe 30
+key use
+wait 30
+observe 20
+stafffile snow_golem
+execute as @e[tag=G] run data merge entity @s {NoAI:0b}
+# --- A goes to work: AI back on (it was held for the hire), a Hauling card printed and given by hand ---
+execute as @e[tag=A] run data merge entity @s {NoAI:0b}
+bystander spawn 12 -60 -2 0
+wait 10
+bystander mark
+tp @s 0.5 -60 -15.5 0 0
+wait 3
+look 0 -90
+hotbar 3
+key use
+wait 10
+widget "Hauling"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+execute at @e[tag=A,limit=1] run tp @s ~ ~ ~-3.2 0 0
+wait 3
+hotbar 8
+lookat happy_ghast 2
+key use
+wait 5
+inspect near happy_ghast 20
+# --- the haul over the wall, every frame, from the south side at about 16 blocks (spectator camera) ---
+gamemode spectator
+hud off
+tp @s 13 -55 -2 0 0
+lookpos 0 -57 9
+frames f_haul 320
+wait 100
+inspect near happy_ghast 30
+wait 100
+inspect near happy_ghast 30
+wait 125
+inspect near happy_ghast 30
+inspect block 8 -60 10
+inspect block -8 -60 10
+shot h_after_side
+# a second load (setup) to see the net from below as it crosses the wall
+item replace block -8 -60 10 container.0 with minecraft:oak_log 32
+item replace block -8 -60 10 container.1 with minecraft:wheat 20
+item replace block -8 -60 10 container.2 with minecraft:cobblestone 48
+tp @s 2.5 -65 10.5 0 0
+lookpos 0.5 -56 10.5
+burst h_below 110
+inspect near happy_ghast 30
+inspect block 8 -60 10
+bystander packets headinajar
+inspect block 0 -60 0
+inspect block -40 -60 0
+# --- A parked beside the wild ghast C and B (NoAI for the board), the row by day ---
+data merge entity @e[tag=A,limit=1] {NoAI:1b,NoGravity:1b}
+tp @e[tag=A] -8 -55 -9 180 0
+data merge entity @e[tag=B,limit=1] {NoAI:1b,NoGravity:1b}
+tp @e[tag=B] -26 -55 -9 180 0
+data merge entity @e[tag=G,limit=1] {NoAI:1b}
+tp @e[tag=G] -4 -60 -15 0 0
+wait 30
+inspect near happy_ghast 30
+tp @s -17 -55.6 -24 0 0
+lookpos -17 -54 -9
+wait 10
+shot d_row
+tp @s -8 -55.6 -15.5 0 0
+lookpos -8 -54.5 -9
+wait 10
+shot d_lead_close
+tp @s -26 -55.6 -15.5 0 0
+lookpos -26 -54.5 -9
+wait 10
+shot d_b_close
+tp @s -17 -53 -39 0 0
+lookpos -17 -54 -9
+wait 10
+shot d_far30
+tp @s 5 -52 -33 0 0
+lookpos -17 -54 -9
+wait 10
+shot d_far30_diag
+tp @s -8 -64.5 -9.5 0 0
+lookpos -8 -55 -9
+wait 10
+shot d_below_A
+tp @s -12 -58.4 -27 0 0
+lookpos -17 -55 -9
+wait 10
+shot d_bystander_in_frame
+# --- by night ---
+time set 18000
+wait 30
+tp @s -17 -55.6 -24 0 0
+lookpos -17 -54 -9
+wait 10
+shot n_row
+tp @s -17 -53 -39 0 0
+lookpos -17 -54 -9
+wait 10
+shot n_far30
+tp @s 5 -52 -33 0 0
+lookpos -17 -54 -9
+wait 10
+shot n_far30_diag
+tp @s -8 -64.5 -9.5 0 0
+lookpos -8 -55 -9
+wait 10
+shot n_below_A
+time set 6000
+wait 30
+# --- Jade over the working happy ghast A, the wild C and the snow golem (survival, HUD on, within reach) ---
+tp @e[tag=A] -8 -60 -9 180 0
+tp @e[tag=C] -17 -60 -9 180 0
+wait 10
+gamemode survival
+hud on
+tp @s -7.5 -60 -13.3 0 0
+wait 10
+lookat happy_ghast 2
+wait 20
+shot j_jade_A
+sneak hold 10
+shot j_jade_A_sneak
+tp @s -16.5 -60 -13.3 0 0
+wait 10
+lookat happy_ghast 2
+wait 20
+shot j_jade_C
+tp @e[tag=A] -8 -55 -9 180 0
+tp @e[tag=C] -17 -55 -9 180 0
+tp @s -2.5 -60 -17.3 0 0
+lookat snow_golem 1
+wait 20
+shot j_jade_golem
+gamemode spectator
+hud off
+# --- three dawns (the days passed by /time; each dawn the clocks' own): B unpaid each time ---
+tp @s -26 -55.6 -15.5 0 0
+time add 24000
+wait 40
+stafffile happy_ghast
+time add 24000
+wait 40
+stafffile happy_ghast
+time add 24000
+wait 40
+stafffile happy_ghast
+# --- the fourth dawn, filmed on B: the real dawn files Form 66-G and the tear runs ---
+time set 95940
+wait 25
+lookpos -26 -54.5 -9
+gamerule doDaylightCycle true
+bystander mark
+frames f_grievance 130
+wait 135
+gamerule doDaylightCycle false
+stafffile happy_ghast
+bystander packets headinajar
+inspect block -40 -60 0
+shot t_dawn
+time set 102000
+wait 30
+shot t_day
+tp @s -26 -53 -39 0 0
+lookpos -26 -54 -9
+wait 10
+shot t_far30
+time set 114000
+wait 30
+tp @s -26 -55.6 -15.5 0 0
+lookpos -26 -54.5 -9
+wait 10
+shot t_night
+# --- the fifth dawn, filmed on A and the golem: the golem throws the wage, A catches it ---
+tp @s 3 -56.5 -19 0 0
+lookpos -6 -56 -12
+time set 119940
+wait 25
+gamerule doDaylightCycle true
+bystander mark
+frames f_payday 110
+wait 115
+gamerule doDaylightCycle false
+bystander packets headinajar|sound
+tp @s -8 -56 -16 0 0
+stafffile happy_ghast
+tp @s 3 -56.5 -19 0 0
+lookpos -6 -56 -12
+time set 126000
+wait 30
+shot p_after
+hud on
+report done

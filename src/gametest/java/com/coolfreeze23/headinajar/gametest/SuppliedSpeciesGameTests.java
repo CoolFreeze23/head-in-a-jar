@@ -230,7 +230,7 @@ public class SuppliedSpeciesGameTests {
     /** The Treadmill rows, each loaded by its own condition. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void theTreadmillRows(GameTestHelper h) {
-        Map<String, String> rows = Map.of("creaking", "watched", "happy_ghast", "ghast", "copper_golem", "6", "nautilus", "swimmer",
+        Map<String, String> rows = Map.of("creaking", "watched", "happy_ghast", "happy_ghast", "copper_golem", "6", "nautilus", "swimmer",
                 "zombie_nautilus", "swimmer", "camel_husk", "12", "parched", "4");
         rows.forEach((path, want) -> {
             TreadmillRate r = TreadmillRate.of(type(path));

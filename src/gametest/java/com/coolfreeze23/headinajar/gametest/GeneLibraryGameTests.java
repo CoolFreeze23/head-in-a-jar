@@ -78,7 +78,7 @@ public class GeneLibraryGameTests {
         }
         h.assertTrue(bare.isEmpty(), "carry no gene: " + bare);
         h.assertTrue(wrong.isEmpty(), "should carry none: " + wrong);
-        h.assertValueEqual(Gene.values().length, 91, "genes in the library (89, and 0.8.2's two from fossils)");
+        h.assertValueEqual(Gene.values().length, 92, "genes in the library (89, 0.8.2's two from fossils, 0.8.3's Cloud Nine)");
         // the 49 genes of 0.6.1 keep their ordinals (the Splicer and saved strands use them)
         h.assertValueEqual(Gene.CHIMERIC_HARMONY.ordinal(), 48, "Chimeric Harmony's ordinal");
         h.assertValueEqual(Gene.RUMINANT_GUT.ordinal(), 49, "the first new gene's ordinal");
@@ -198,8 +198,8 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform")
     public static void pairsAreCounted(GameTestHelper h) {
-        h.assertValueEqual(Gene.SYNERGIES.size(), 27, "synergies");
-        h.assertValueEqual(Gene.CONFLICTS.size(), 18, "conflicts");
+        h.assertValueEqual(Gene.SYNERGIES.size(), 28, "synergies");
+        h.assertValueEqual(Gene.CONFLICTS.size(), 19, "conflicts");
         Set<String> seen = new HashSet<>();
         for (boolean synergy : new boolean[]{true, false}) {
             for (Gene[] pair : synergy ? Gene.SYNERGIES : Gene.CONFLICTS) {
@@ -246,9 +246,9 @@ public class GeneLibraryGameTests {
             n = SafetyPlacardBlock.next(n);
             seen.add(n);
         }
-        h.assertValueEqual(seen, List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0), "the cycle (12 from 0.6.3; 13, 14, 19, 20 from 0.7.0; 15, 17 from 0.7.2)");
-        // every notice is shipped now: the last goes back to the first
-        h.assertValueEqual(SafetyPlacardBlock.next(20), 0, "the last notice's next");
+        // 0.8.3: after 20 the cycle goes on to the addendum block's 21 (PlacardAddendumGameTests)
+        h.assertValueEqual(seen, List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21), "the cycle (12 from 0.6.3; 13, 14, 19, 20 from 0.7.0; 15, 17 from 0.7.2; 21 from 0.8.3)");
+        h.assertValueEqual(SafetyPlacardBlock.next(20), 21, "the placard's last notice's next");
         h.assertTrue(SafetyPlacardBlock.NOTICE.getPossibleValues().size() == 21, "the property is not 0..20");
         h.succeed();
     }

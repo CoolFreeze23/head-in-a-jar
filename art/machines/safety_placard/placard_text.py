@@ -16,6 +16,10 @@ those texels (x right, y down from the board's top-left):
     screws        four 3x3 steel heads in the board's corners (the fixing, painted)
 The field is 44 x 40 texels. Accented capitals (Brazilian Portuguese) carry their mark in two rows above the letter, so
 a notice with any is set at 8 texels a line, at most 5 lines.
+A notice with a picture (0.8.3: 21, 22, 23; `PICTURES`) has it under the rule, from y 9, centred, and its lines
+set below it at the usual pitch (line by line if that does not fit), the block centred between the picture and the
+board's foot. The pictures are pixel maps in this file, the same in every language: ink r1 on the paper, and the
+prohibition red R1 (indicator_red.1) for a "do not" and the hands of an instruction.
 The longest notice, 2 ("THIS FACILITY HAS GONE 0 DAYS WITHOUT AN INCIDENT"), takes all six lines, broken by hand so
 "0 DAYS" stays together like a day counter.
 """
@@ -56,7 +60,8 @@ BREAKS = {('en_us', 2): ['THIS', 'FACILITY', 'HAS GONE', '0 DAYS', 'WITHOUT AN',
           ('pt_br', 19): ['TODOS DE', 'CRACHÁ.', 'ATÉ VOCÊ,', 'MIMOSA'],
           ('pt_br', 20): ['COLEGA', 'NÃO É', 'ALMOÇO'],
           ('pt_br', 2): ['ESTA', 'INSTALAÇÃO', 'ESTÁ HÁ', '0 DIAS SEM', 'ACIDENTES'],
-          ('pt_br', 17): ['BOLO', 'RESOLVE', 'A MAIORIA', 'DAS QUEIXAS']}
+          ('pt_br', 17): ['BOLO', 'RESOLVE', 'A MAIORIA', 'DAS QUEIXAS'],
+          ('en_us', 23): ['THE GHAST', 'IS HAPPY.', 'BE LIKE', 'THE GHAST']}
 # accented capitals: the plain letter with its mark in two rows above it (a cedilla in the row below); a notice that
 # has any is set at 8 texels a line instead of 6, so at most 5 lines
 ACUTE, GRAVE, CIRCUMFLEX, TILDE = ['..#', '.#.'], ['#..', '.#.'], ['.#.', '#.#'], ['.#.#', '#.#.']
@@ -65,6 +70,82 @@ ACCENTS = {'Á': ('A', ACUTE), 'É': ('E', ACUTE), 'Í': ('I', ACUTE), 'Ó': ('O
            'Ç': ('C', None)}
 LANGS = ('en_us', 'pt_br')
 HEADER = {'en_us': 'NOTICE', 'pt_br': 'AVISO'}
+
+# The pictures (0.8.3), each a pixel map: . paper, # ink, r prohibition red. Drawn by hand on the board's 48-texel
+# grid and looked at in the game; every pixel is meant.
+# 21 BRUSH, DO NOT BREAK: a brush sweeping a suspicious block, and a pickaxe struck out in the prohibition ring.
+_BRUSH = [
+    '...............##..........rrrrrr.......',
+    '..............##.........rrrrrrrrrr.....',
+    '.............##........rrrrr....rrrrr...',
+    '............##........rrrr........rrrr..',
+    '..........###.........rrrr.#####....rr..',
+    '........#####........rrr.rr.######..rrr.',
+    '.......#####.........rr...rr....###..rr.',
+    '.#....#####.........rrr....rr..##.##.rrr',
+    '...#.####...........rr......rr##..##..rr',
+    '#.#.................rr.......rr....##.rr',
+    '###############.....rr......##rr...##.rr',
+    '#.............#.....rr.....##..rr.....rr',
+    '#..#........#.#.....rrr...##....rr...rrr',
+    '#........#....#......rr..##......rr..rr.',
+    '#.............#......rrr##........rrrrr.',
+    '#....#........#.......r##..........rrr..',
+    '#..........#..#.......rrrr........rrrr..',
+    '#..#..........#........rrrrr....rrrrr...',
+    '#.......#.....#..........rrrrrrrrrr.....',
+    '###############............rrrrrr.......',
+]
+# 22 MIND THE TENTACLES: the company cube, one tentacle patting the standard figure on the head (with the impact).
+_TENTACLES = [
+    '##################................',
+    '#................#................',
+    '#................#................',
+    '#....##....##....#................',
+    '#....##....##....#................',
+    '#................#................',
+    '#...#........#...#................',
+    '#....########....#................',
+    '##################................',
+    '..##..##..##..##..................',
+    '..##..##..##..###............#....',
+    '..##..##..##....####........#.....',
+    '...................#####...#......',
+    '......................###....###..',
+    '........................###.......',
+    '.......................#####......',
+    '.......................#####......',
+    '........................###.......',
+    '..................................',
+    '.....................#########....',
+    '.....................#.#####.#....',
+]
+# 23 THE GHAST IS HAPPY. BE LIKE THE GHAST: the instruction card: the smiling cube, then a jarred head whose mouth
+# corners two red arrows push up into the same smile.
+_LIKE_THE_GHAST = [
+    '.#############............###########...',
+    '.#...........#............###########...',
+    '.#..##...##..#...........#...........#..',
+    '.#..##...##..#...........#..#######..#..',
+    '.#...........#.....#.....#..#######..#..',
+    '.#..#.....#..#.....##....#..#..#..#..#..',
+    '.#...#####...#.#######...#..#######..#..',
+    '.#...........#.....##....#..#.###.#..#..',
+    '.#############.....#.....#..##...##..#..',
+    '..##..##..##.............#..#######..#..',
+    '..##..##..##.............#...r...r...#..',
+    '..##..##..##.............#..rrr.rrr..#..',
+    '.........................#...r...r...#..',
+    '.........................#############..',
+]
+PICTURES = {21: _BRUSH, 22: _TENTACLES, 23: _LIKE_THE_GHAST}
+PICTURE_TOP = 9
+PICTURE_INK = {'#': (0x27, 0x26, 0x2d, 255), 'r': (0xb8, 0x23, 0x1c, 255)}   # rubber.1 (the ink), indicator_red.1
+
+
+def text_top(n):
+    """The first row the lines may use: under the rule, or under the notice's picture (one row clear)."""
+    return PICTURE_TOP + len(PICTURES[n]) + 1 if n in PICTURES else 8
 
 
 def glyph(ch):
@@ -109,19 +190,32 @@ def line_tops(text, n=None, lang='en_us'):
     step = pitch(text)
     lead = step - 6
     block = lead + (len(lines) - 1) * step + 5
+    field = text_top(n)
+    if n in PICTURES:                                  # under a picture: centred between it and the board's foot
+        top = field + (H_TEX - 2 - field + 1 - block) // 2
+        tops = [top + lead + i * step for i in range(len(lines))]
+        if top >= field and tops[-1] + 4 + (1 if 'Ç' in lines[-1] else 0) <= H_TEX - 2 and not _hits_screw(lines, tops):
+            return tops
+        return _line_by_line(lines, field)
     top = 8 + (H_TEX - 8 - block + 1) // 2
     tops = [top + lead + i * step for i in range(len(lines))]
     foot = tops[-1] + 4 + (1 if 'Ç' in lines[-1] else 0)    # the last row inked
     if foot <= H_TEX - 2 and not _hits_screw(lines, tops):
         return tops
+    return _line_by_line(lines, 8)
+
+
+def _line_by_line(lines, field):
+    """The lines set one by one: 6 a line, 2 more above a line with a mark over a letter, 1 more under a cedilla; the
+    block centred under the row `field` (the rule, or a picture), or up under it when centred it would hit a screw."""
     rows, ys = 0, []
     for i, ln in enumerate(lines):
         rows += 2 if marks_above(ln) else 0
         ys.append(rows)
         rows += 5 + (1 if 'Ç' in ln else 0) + (1 if i < len(lines) - 1 else 0)
-    top = 8 + (H_TEX - 8 - rows + 1) // 2
+    top = field + (H_TEX - field - rows + 1) // 2
     if _hits_screw(lines, [top + y for y in ys]):
-        top = 9                                       # up under the rule, clear of the lower screws
+        top = field + 1                               # up under the rule, clear of the lower screws
     return [top + y for y in ys]
 
 
@@ -166,6 +260,11 @@ def fits(text, n=None, lang='en_us'):
     ln = wrap(text, n, lang)
     ok = (ln is not None and len(ln) <= max_lines(text) and all(known(ch) for ch in text)
           and all(width(x) <= FIELD_W for x in ln) and ' '.join(ln) == text)
+    if ok and n in PICTURES:                           # under a picture: the lines end clear of the foot and the screws
+        tops = line_tops(text, n, lang)
+        foot = tops[-1] + 4 + (1 if 'Ç' in ln[-1] else 0)
+        head = tops[0] - (2 if marks_above(ln[0]) else 0)
+        ok = head >= text_top(n) and foot <= H_TEX - 2 and not _hits_screw(ln, tops)
     return ok, ln
 
 
@@ -214,6 +313,13 @@ def draw(text, scale=4, n=None, lang='en_us'):
             x += len(g[0]) + 1
     header = HEADER.get(lang, 'NOTICE')
     put(header, (W_TEX - width(header)) // 2, 1)
+    if n in PICTURES:
+        pic = PICTURES[n]
+        x0 = (W_TEX - len(pic[0])) // 2
+        for y, row in enumerate(pic):
+            for x, ch in enumerate(row):
+                if ch != '.':
+                    px[x0 + x, PICTURE_TOP + y] = PICTURE_INK[ch]
     lines = wrap(text, n, lang)
     for ln, y in zip(lines, line_tops(text, n, lang)):  # the block of lines centred under the rule
         put(ln, FIELD[0] + (FIELD_W - width(ln)) // 2, y)

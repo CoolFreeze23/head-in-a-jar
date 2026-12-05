@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:commuter",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "cargo_class"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_boat"
+    },
+    "title": {
+      "translate": "advancements.headinajar.cargo_class.title",
+      "fallback": "Cargo Class"
+    },
+    "description": {
+      "translate": "advancements.headinajar.cargo_class.description",
+      "fallback": "Fly 100 blocks as a jar in a boat on a happy ghast's lead"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:happy_ghast"
+    }
+  ]
+}

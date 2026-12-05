@@ -86,6 +86,7 @@ public class SmokeClient {
         if (Boolean.getBoolean("headinajar.smoke")) {
             GeckoProbe.register(modBus);
             MachineProbe.register(modBus);
+            JarsProbe.register(modBus);
             NeoForge.EVENT_BUS.addListener(this::onTick);
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e) -> LoopProbe.tick());
             NeoForge.EVENT_BUS.addListener(this::onRenderGui);
@@ -233,11 +234,18 @@ public class SmokeClient {
         String[] parts = line.split(" ", 2);
         // commands and setup verbs open an unreported observation window, so their effects are not put on the last input
         if (!java.util.Set.of("wait", "waitchant", "shot", "burst", "report", "inspect", "lookat", "riding", "clienthosts", "seatprobe", "hud", "tooltip", "hitboxes",
-                "frames", "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench", "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads").contains(parts[0])) {
+                "frames", "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench", "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads", "jcstage", "jctear").contains(parts[0])) {
             observer.setup(line);
         }
         switch (parts[0]) {
+            case "jcstage", "jchatch", "jccheer", "jctear" -> report.add(JarsProbe.run(mc, parts)); // the jars and the Cradle (0.8.3), until their server sides merge
             case "chunkloads" -> report.add(ChunkWatch.run(parts)); // server chunk loads, and those while staff think
+            case "stateids" -> report.add(StateIdProbe.ids(dir, parts)); // this game's block state ids (the 0.8.3 placard join)
+            case "stateplan" -> {
+                var lines = StateIdProbe.plan(mc, parts); // setblock lines for every placard state and our blocks' end states
+                for (int i = lines.size() - 1; i >= 0; i--) script.addFirst(lines.get(i));
+            }
+            case "stateread" -> report.add(StateIdProbe.read(mc));
             case "station", "staffed" -> StationProbe.run(mc, parts, report); // the stations' numbers, for the old-world check
             case "card", "chatlift" -> report.add(StaffProbe.run(mc, parts)); // the Personnel File and the chat over the bars
             case "staffbadge", "staffband", "headsize", "staffshake", "headlook", "lanyards",
@@ -765,7 +773,7 @@ public class SmokeClient {
                     furnace.resize(mc, furnace.width, furnace.height);
                 }
             }
-            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote", "odds", "headfile" -> {
+            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote", "odds", "headfile", "ghastleash", "ghastjingle", "ghastwage", "ghastcargo", "grievanceend" -> {
                 // jar | jar5 (take the head off) | body (put it back on the nearest own body) | fit MODULE,MODULE | charge N | grab | throw
                 var server = mc.getSingleplayerServer();
                 var uuid = mc.player.getUUID();
@@ -817,7 +825,10 @@ public class SmokeClient {
                         case "swap" -> report.add("swap -> " + (state.form() == com.coolfreeze23.headinajar.form.Form.LINKED
                                 ? FormActions.linkedToJar(player) : FormActions.jarToLinked(player)));
                         case "separate" -> report.add("separate -> " + FormActions.separate(player, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()),
-                                new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()),
+                                // separate [GOGGLES]: another pair by item id (relay_goggles_mk2, quantum_goggles, ...)
+                                parts.length > 1 ? new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                                        net.minecraft.resources.ResourceLocation.parse(parts[1].contains(":") ? parts[1].trim() : "headinajar:" + parts[1].trim())))
+                                        : new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()),
                                 player.position().add(player.getLookAngle().multiply(1, 0, 1).normalize().scale(1.5)), null));
                         case "pickup" -> {
                             var heads = player.serverLevel().getEntitiesOfClass(com.coolfreeze23.headinajar.entity.HeadJarEntity.class, player.getBoundingBox().inflate(8));
@@ -1214,6 +1225,84 @@ public class SmokeClient {
                             var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]));
                             com.coolfreeze23.headinajar.heritage.Odds.force(a[0], pos, Boolean.parseBoolean(a[4]));
                             report.add("odds " + a[0] + " at " + pos.toShortString() + " -> " + a[4]);
+                        }
+                        case "ghastleash" -> {
+                            // ghastleash [R]: setup for the shades' board (a lead per ghast by hand is slow to script):
+                            // every adult happy ghast within R (default 16) is put on this player's lead
+                            double r = parts.length > 1 && !parts[1].isBlank() ? Double.parseDouble(parts[1].trim()) : 16;
+                            var ghasts = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(r),
+                                    com.coolfreeze23.headinajar.airship.Airship::isAdultHappyGhast);
+                            for (var g : ghasts) g.setLeashedTo(player, true);
+                            report.add("ghastleash -> " + ghasts.size() + " on this player's leads");
+                        }
+                        case "ghastjingle" -> {
+                            // ghastjingle [TICKS]: a test trigger for the shades until the Executive sends it: the premium
+                            // jingle's effect memo (Fx.JINGLE) as if this player played it, for the ghasts on its leads
+                            float len = parts.length > 1 && !parts[1].isBlank() ? Float.parseFloat(parts[1].trim()) : 30;
+                            int n = com.coolfreeze23.headinajar.fx.Fx.send(player.serverLevel(), com.coolfreeze23.headinajar.fx.Fx.of(
+                                    com.coolfreeze23.headinajar.fx.Fx.JINGLE, player.position(), null, player.getId(), -1, len));
+                            player.serverLevel().playSound(null, player.blockPosition(), com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(),
+                                    net.minecraft.sounds.SoundSource.NEUTRAL, 1, 1);
+                            report.add("ghastjingle -> sent to " + n);
+                        }
+                        case "ghastwage" -> {
+                            // ghastwage: a test trigger for the Payday Catch until the payday sends it: the nearest adult
+                            // happy ghast within 24 is thrown its snowball (Fx.WAGE_THROW) from the nearest snow golem
+                            // within 16 of it (its hand), or from 1.5 blocks over this player's head
+                            var lvl = player.serverLevel();
+                            var ghasts = lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(24),
+                                    com.coolfreeze23.headinajar.airship.Airship::isAdultHappyGhast);
+                            ghasts.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+                            if (ghasts.isEmpty()) {
+                                report.add("ghastwage -> no happy ghast within 24");
+                            } else {
+                                var g = ghasts.get(0);
+                                var golems = lvl.getEntitiesOfClass(net.minecraft.world.entity.animal.SnowGolem.class, g.getBoundingBox().inflate(16));
+                                golems.sort(java.util.Comparator.comparingDouble(g::distanceToSqr));
+                                var from = golems.isEmpty() ? player.position().add(0, 1.5, 0) : golems.get(0).getEyePosition().add(0, -0.4, 0);
+                                int thrower = golems.isEmpty() ? -1 : golems.get(0).getId();
+                                int n = com.coolfreeze23.headinajar.fx.Fx.send(lvl, com.coolfreeze23.headinajar.fx.Fx.of(
+                                        com.coolfreeze23.headinajar.fx.Fx.WAGE_THROW, from, g.position().add(0, 0.875, 0), thrower, g.getId(), 0));
+                                report.add("ghastwage -> " + (golems.isEmpty() ? "from the player" : "from a snow golem") + ", sent to " + n);
+                            }
+                        }
+                        case "ghastcargo" -> {
+                            // ghastcargo ITEM*COUNT,...: setup for the net's board (hauling needs a route and stops): the
+                            // nearest hired happy ghast within 24 carries these (an empty list: nothing)
+                            var lvl = player.serverLevel();
+                            var ghasts = lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(24),
+                                    m -> com.coolfreeze23.headinajar.airship.Airship.isAdultHappyGhast(m) && com.coolfreeze23.headinajar.staff.work.Workforce.isWorker(m));
+                            ghasts.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+                            if (ghasts.isEmpty()) {
+                                report.add("ghastcargo -> no hired happy ghast within 24");
+                            } else {
+                                var g = ghasts.get(0);
+                                var d = com.coolfreeze23.headinajar.staff.work.Workforce.data(g);
+                                d.carried.clear();
+                                String list = parts.length > 1 ? parts[1].trim() : "";
+                                for (String one : list.isEmpty() ? new String[0] : list.split(",")) {
+                                    String[] ic = one.trim().split("\\*");
+                                    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(ic[0]));
+                                    d.carried.add(new ItemStack(item, ic.length > 1 ? Integer.parseInt(ic[1]) : 1));
+                                }
+                                com.coolfreeze23.headinajar.staff.work.WorkerLooks.changed(g);
+                                report.add("ghastcargo -> " + d.carried + ", net shows " + com.coolfreeze23.headinajar.airship.CargoNet.now(g));
+                            }
+                        }
+                        case "grievanceend" -> {
+                            // grievanceend: setup for the tear tracks' fade (a grievance ends when morale is back to 40):
+                            // the nearest hired worker within 8 with a grievance has it withdrawn, as its end would
+                            var workers = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(8),
+                                    m -> com.coolfreeze23.headinajar.staff.work.Workforce.isWorker(m) && com.coolfreeze23.headinajar.staff.Staff.of(m) != null
+                                            && com.coolfreeze23.headinajar.staff.Staff.of(m).career.grievance);
+                            workers.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+                            if (workers.isEmpty()) {
+                                report.add("grievanceend -> no grievance within 8");
+                            } else {
+                                var mob = workers.get(0);
+                                com.coolfreeze23.headinajar.staff.Grievances.end(mob, com.coolfreeze23.headinajar.staff.Staff.of(mob), null);
+                                report.add("grievanceend -> " + mob.getType().toShortString() + " withdrawn");
+                            }
                         }
                         case "headfile" -> {
                             // headfile X Y Z: reads (changes nothing) the staff file of the placed head there: morale, grade

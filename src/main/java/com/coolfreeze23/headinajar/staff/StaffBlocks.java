@@ -95,6 +95,7 @@ public final class StaffBlocks {
         if (f.staff() && Staff.day(level) > f.lastDawn) dawn(level, pos, head, f);
         if (every(level, pos, BADGE_TICKS)) {
             Staff.refresh(f, level.getServer());
+            if (com.coolfreeze23.headinajar.airship.ChiefHappiness.floor(head, f)) head.setStaff(f);
             // 0.7.2: a grievance ends once morale is back to 40 (a wage, a lunch, a colleague)
             if (Grievances.ends(f)) {
                 Grievances.check(head, f, null);
@@ -131,6 +132,8 @@ public final class StaffBlocks {
         }
         // lunch, colleagues, rivals and dislikes, then the daily desk jobs
         if (level instanceof ServerLevel server) com.coolfreeze23.headinajar.block.DeskJobs.dawn(server, pos, head, f);
+        // 0.8.3: the Chief Happiness Officer refuses to be disengaged
+        com.coolfreeze23.headinajar.airship.ChiefHappiness.floor(head, f);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
         // 0.7.2: under 15 two dawns running files Form 66-G
         Grievances.dawn(head, f);

@@ -1,0 +1,43 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 client pass, run 3c (item 10): Head in the Clouds, held in the band long enough to read the link bar: the body flies
+# by creative flight (real jump keys) into the cloud layer, hovers in it, then climbs out above it.
+# Setup (named): noon frozen; `separate quantum_goggles` (the chair's result with Quantum Goggles, so distance costs
+# nothing and only the cloud row moves the bar); the head left on a glass platform at y 140; the body moved up to y 186
+# while flying (the climb from 140 is run 3's film); the view set level.
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+kill @e[type=!player]
+fill -2 139 -2 2 139 2 minecraft:glass
+tp @s 0 140 0 0 0
+wait 40
+separate quantum_goggles
+wait 30
+key jump
+wait 1
+key jump
+wait 10
+tp @s 0 186 0 0 8
+wait 40
+inspect me
+hud on
+frames f_link 230
+wait 5
+key jump hold 20
+wait 10
+inspect me
+wait 60
+inspect me
+key jump hold 24
+wait 40
+inspect me
+wait 60
+/headoffice restore Dev
+wait 20
+report done

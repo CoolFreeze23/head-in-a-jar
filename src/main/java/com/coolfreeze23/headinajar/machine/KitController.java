@@ -44,6 +44,11 @@ public class KitController<T extends BlockEntity & GeoAnimatable> extends Animat
     public double released = Double.NaN;
     /** A chooser's memory of a many-valued state (-1: not seen yet). */
     public int lastState = -1;
+    /**
+     * A loop whose speed changes (0.8.3, the Cradle's breath by stage): its tick into the loop, its rate (loop ticks per
+     * game tick, chased toward a new rate, never multiplied: M9) and when they were last advanced (NaN: not yet).
+     */
+    public double phase, rate = 1, phaseAt = Double.NaN;
     /** Ticks of blend for the next change of clip only (0: none): a part let go mid-move eases to its new clip. */
     public int blendNext;
 

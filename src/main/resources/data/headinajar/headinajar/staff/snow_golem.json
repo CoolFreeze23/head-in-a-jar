@@ -32,5 +32,6 @@
   },
   "array": 10,
   "turret": "snowball",
-  "socket": "none"
+  "socket": "none",
+  "desk": "snow_golem"
 }

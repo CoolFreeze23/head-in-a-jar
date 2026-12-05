@@ -68,7 +68,7 @@ public final class FormActions {
             give(player, helmet.copy());
             player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         }
-        if (cradle != null && cradle.isEmpty()) {
+        if (cradle != null && cradle.free()) {
             dock(player, cradle);
         } else {
             placeHead(player, player.serverLevel(), outlet, player.getYRot());
@@ -112,6 +112,8 @@ public final class FormActions {
         HeadRegistry registry = registry(player);
         HeadRegistry.Head head = registry.head(player.getUUID());
         if (head == null && !state.carryingHead()) return false;
+        // 0.8.3: aboard a happy ghast, the body left behind keeps its seat (it does not drop out of the sky)
+        var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
 
         HeadlessBody body = leaveBody(player, false);
         // what the body was going through stays with the body: a burning body burns on, the jar wakes up cool
@@ -122,6 +124,7 @@ public final class FormActions {
         net.minecraft.server.level.ServerLevel bodyLevel = player.serverLevel();
         Vec3 collar = body.position().add(0, LINKED_COLLAR, 0);
         becomeHead(player, state, head);
+        if (ghast != null) com.coolfreeze23.headinajar.airship.Airship.keepSeat(body, ghast);
         swapSeen(bodyLevel, collar, player.serverLevel(), player.getEyePosition(), body.getId(), player.getId(), -1);
         com.coolfreeze23.headinajar.body.BodyServer.power(body, false);
         return true;
@@ -175,6 +178,7 @@ public final class FormActions {
         HeadRegistry registry = registry(player);
         ServerLevel headLevel = head == null ? null : player.server.getLevel(head.spot().dimension());
         Vec3 to = null;
+        net.minecraft.world.entity.LivingEntity seat = null;
         if (!state.carryingHead() && head != null && head.where() != HeadRegistry.Where.CARRIED && headLevel != null) {
             Vec3 spot = head.where() == HeadRegistry.Where.CRADLE ? head.spot().pos().add(0, 0.5, 0) : head.spot().pos();
             // a record below the world is a head that is gone: never teleport anyone into the void
@@ -188,6 +192,8 @@ public final class FormActions {
                     && player.getUUID().equals(cradle.owner())) {
                 cradle.clear();
             } else if (head.where() == HeadRegistry.Where.ENTITY && head.entity() != null && headLevel.getEntity(head.entity()) instanceof HeadJarEntity placed) {
+                // 0.8.3: a head riding a happy ghast gives its seat to the player waking up in it
+                seat = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(placed);
                 placed.discard();
             }
         }
@@ -207,6 +213,7 @@ public final class FormActions {
             if (dock != null) yaw = com.coolfreeze23.headinajar.block.ChargingDockBlock.sideOn(dock.getBlockState(), yaw);
             player.teleportTo(headLevel, to.x, to.y, to.z, yaw, player.getXRot());
             player.setYHeadRot(yaw);
+            if (seat != null && seat.level() == player.level()) com.coolfreeze23.headinajar.airship.Airship.keepSeat(player, seat);
             registry.setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.PLAYER, HeadRegistry.Spot.of(player), null));
         }
         player.refreshDimensions();
@@ -259,14 +266,21 @@ public final class FormActions {
         if (quality <= NeuroLink.QUALITY_TO_LINK) return Refusals.deny(player, "swap.weak_signal", quality, Component.translatable("block.headinajar.relay_mast"));
         Telekinesis.release(player, state);
         LifeSupportCradleBlockEntity cradle = LifeSupportCradleBlockEntity.under(player);
-        if (cradle != null && cradle.isEmpty()) dock(player, cradle);
-        else placeHead(player, player.serverLevel(), player.position(), player.getYRot());
+        // 0.8.3: aboard a happy ghast, the set-down head keeps the jar's seat (it rides as luggage; nobody steers)
+        var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
+        HeadJarEntity left = null;
+        if (cradle != null && cradle.free()) dock(player, cradle);
+        else left = placeHead(player, player.serverLevel(), player.position(), player.getYRot());
 
         Vec3 to = body.spot().pos();
         net.minecraft.server.level.ServerLevel fromLevel = player.serverLevel();
         Vec3 goggles = player.getEyePosition();
         // still a jar while it travels, so the link reaches a body in another dimension (an Entangled Pair)
         player.teleportTo(level, to.x, to.y, to.z, player.getYRot(), player.getXRot());
+        if (left != null && ghast != null) {
+            player.stopRiding();
+            com.coolfreeze23.headinajar.airship.Airship.keepSeat(left, ghast);
+        }
         state.setForm(Form.LINKED);
         player.refreshDimensions();
         Network.sync(player);
@@ -296,7 +310,10 @@ public final class FormActions {
         moveNausea(body, player);
         state.setBody(null);
         registry(player).setBody(player.getUUID(), null);
+        // 0.8.3: a body seated aboard a happy ghast (the Courier's In-Flight Delivery) gives its seat to the player
+        var seat = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(body);
         body.discard();
+        if (seat != null && seat.level() == player.level() && player.getVehicle() == null) com.coolfreeze23.headinajar.airship.Airship.keepSeat(player, seat);
     }
 
     // --- hosts ---------------------------------------------------------------------------------------
@@ -392,7 +409,7 @@ public final class FormActions {
     /** A LINKED player puts their carried head into an empty Cradle. */
     public static boolean dockCarried(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
         JarState state = state(player);
-        if (state.form() != Form.LINKED || !state.carryingHead() || !cradle.isEmpty()) return false;
+        if (state.form() != Form.LINKED || !state.carryingHead() || !cradle.free()) return false;
         state.setCarryingHead(false);
         dock(player, cradle);
         Network.sync(player);

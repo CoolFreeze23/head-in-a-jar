@@ -1,0 +1,74 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.3 the company ghast's looks, board 5: a harness put on by real use over the Hi-Vis Band and the lanyard (the band
+# must stay outside it, and both must follow the body's harness squeeze); the wage thrown again, filmed from 12 blocks
+# and seen from 30.
+# Setup: noon frozen, mobs off; the ghast summoned floating and hired by real use, held still (NoAI) once hired; the
+# wage by the stand-in trigger ghastwage (the payday is another helper's sender).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+summon minecraft:happy_ghast 2 -57 12 {NoGravity:1b,Rotation:[180f,0f],Tags:["hire"],PersistenceRequired:1b}
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+item replace entity @s hotbar.1 with minecraft:red_harness
+hotbar 1
+tp @s 2 -57 6 0 0
+wait 3
+lookpos 2 -55 12
+key use
+wait 20
+data merge entity @e[tag=hire,limit=1] {NoAI:1b}
+tp @e[tag=hire] 2 -57 12 180 0
+wait 5
+gamemode spectator
+hud off
+tp @s 7 -55.6 5 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot h_before
+gamemode creative
+tp @s 2 -57 6 0 0
+hotbar 2
+wait 3
+lookpos 2 -55 12
+key use
+wait 20
+inspect near happy_ghast 12
+gamemode spectator
+tp @s 7 -55.6 5 0 0
+wait 3
+lookpos 2 -55 12
+wait 10
+shot h_after
+tp @s 9 -49.6 18 0 0
+wait 3
+lookpos 2 -54 12
+wait 10
+shot h_after_top
+# --- the wage, from 12 blocks and from 30 ---
+summon minecraft:snow_golem 2 -60 5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+tp @s 13 -56.6 2 0 0
+wait 3
+lookpos 2 -57 8
+wait 10
+frames f_payday12 55
+wait 20
+ghastwage
+wait 40
+tp @s 2 -51.6 -20 0 0
+wait 3
+lookpos 2 -57 8
+wait 10
+ghastwage
+wait 8
+shot w_far30_flight
+wait 12
+shot w_far30_catch
+hud on

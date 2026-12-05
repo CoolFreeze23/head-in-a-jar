@@ -186,6 +186,27 @@
       "alias": "z",
       "label": "leaf green (the lily's stem and leaf)",
       "ramp": ["2c4424", "45622f", "62823c", "8aa653"]
+    },
+    "hivis": {
+      "alias": "h",
+      "label": "safety orange (the hi-vis girth on a company happy ghast; toward yellow as it brightens)",
+      "ramp": ["6e2412", "a83a17", "dd5a1a", "f77d22", "ffa64a"]
+    },
+    "reflector": {
+      "alias": "x",
+      "label": "reflective tape (the hi-vis girth's stripes; drawn a second time emissive, so they shine at night)",
+      "note": "the core, step 3, is never ffffff",
+      "ramp": ["8e9497", "b9bec0", "dfe3e3", "f4f6f2"]
+    },
+    "hemp": {
+      "alias": "q",
+      "label": "hemp rope (the cargo net, its lines and knots)",
+      "ramp": ["4a3720", "6e5532", "93763f", "b59a5a", "d2bd80"]
+    },
+    "ghast": {
+      "alias": "a",
+      "label": "the ghast's own greys (vanilla's ghast and happy ghast sheets, unchanged): the tear tracks",
+      "ramp": ["737373", "9d9999", "d8cccc", "dddada", "e4e2e2", "f0f0f0", "f9f9f9"]
     }
   },
   "aliases": {

@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.form;
 
 import com.coolfreeze23.headinajar.Config;
+import com.coolfreeze23.headinajar.airship.Airship;
 import com.coolfreeze23.headinajar.item.CollarCamItem;
 import com.coolfreeze23.headinajar.item.RelayGogglesItem;
 import net.minecraft.core.BlockPos;
@@ -22,6 +23,8 @@ public final class NeuroLink {
     /** Link quality across dimensions over an Entangled Pair, before surroundings. */
     public static final int ENTANGLED_ACROSS = 80;
     private static final int DEAD_LINK_GRACE = 100;
+    /** The cloud band's row in {@link #environment}: flying through cloud, the link takes x0.9. */
+    public static final double CLOUD_COVER = 0.9;
 
     /** Range of the goggles in blocks, after the Collar Cam's condition. */
     public static double range(JarState state) {
@@ -50,6 +53,8 @@ public final class NeuroLink {
         if (level.isThundering()) f *= 0.85;
         if (level.getPoiManager().getCountInRange(p -> p.is(PoiTypes.NETHER_PORTAL), pos, 8, PoiManager.Occupancy.ANY) > 0) f *= 0.7;
         if (player.hasEffect(MobEffects.DARKNESS)) f *= 0.5;
+        // 0.8.3, Head in the Clouds: flying through the cloud band costs a tenth (standing on a peak in it costs nothing)
+        if (Airship.inCloudBand(player) && Airship.flying(player)) f *= CLOUD_COVER;
         var fatigue = player.getEffect(MobEffects.DIG_SLOWDOWN);
         if (fatigue != null && fatigue.getAmplifier() >= 2) f *= 0.5;
         return f;
