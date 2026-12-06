@@ -1,0 +1,623 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the 1:1 check: small creature heads at their own size (no longer enlarged) in the Life Support Jar and the
+# Compact Jar. Each head in a pair (Life Support left, Compact right) placed on the ground (the placed jar is the desk),
+# near (2.5 blocks) and from 5 blocks, by day and by night; the head items on a shelf; Jade; the hotbar and inventory
+# icons; the Personnel File photo by real input (sneak + use, empty hand); the Staff Directory tab.
+# The jars face south (as one placed by a player looking south does), toward the camera standing north of them.
+# Setup: noon frozen, mobs off; the jars placed with their heads by command (setblock + data merge), an allay given
+# an item to hold by command (its saved HandItems), the items given by command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+setblock -22 -60 5 headinajar:jarred_head[facing=south]
+data merge block -22 -60 5 {Type:"minecraft:chicken"}
+setblock -21 -60 5 headinajar:jarred_head[facing=south]
+data merge block -21 -60 5 {Type:"minecraft:chicken",Jar:"headinajar:compact_life_support_jar"}
+headlook chicken
+setblock -18 -60 5 headinajar:jarred_head[facing=south]
+data merge block -18 -60 5 {Type:"minecraft:bat"}
+setblock -17 -60 5 headinajar:jarred_head[facing=south]
+data merge block -17 -60 5 {Type:"minecraft:bat",Jar:"headinajar:compact_life_support_jar"}
+headlook bat
+setblock -14 -60 5 headinajar:jarred_head[facing=south]
+data merge block -14 -60 5 {Type:"minecraft:allay"}
+setblock -13 -60 5 headinajar:jarred_head[facing=south]
+data merge block -13 -60 5 {Type:"minecraft:allay",Jar:"headinajar:compact_life_support_jar"}
+headlook allay
+setblock -10 -60 5 headinajar:jarred_head[facing=south]
+data merge block -10 -60 5 {Type:"minecraft:frog"}
+setblock -9 -60 5 headinajar:jarred_head[facing=south]
+data merge block -9 -60 5 {Type:"minecraft:frog",Jar:"headinajar:compact_life_support_jar"}
+headlook frog
+setblock -6 -60 5 headinajar:jarred_head[facing=south]
+data merge block -6 -60 5 {Type:"minecraft:cat"}
+setblock -5 -60 5 headinajar:jarred_head[facing=south]
+data merge block -5 -60 5 {Type:"minecraft:cat",Jar:"headinajar:compact_life_support_jar"}
+headlook cat
+setblock -2 -60 5 headinajar:jarred_head[facing=south]
+data merge block -2 -60 5 {Type:"minecraft:bee"}
+setblock -1 -60 5 headinajar:jarred_head[facing=south]
+data merge block -1 -60 5 {Type:"minecraft:bee",Jar:"headinajar:compact_life_support_jar"}
+headlook bee
+setblock 2 -60 5 headinajar:jarred_head[facing=south]
+data merge block 2 -60 5 {Type:"minecraft:silverfish"}
+setblock 3 -60 5 headinajar:jarred_head[facing=south]
+data merge block 3 -60 5 {Type:"minecraft:silverfish",Jar:"headinajar:compact_life_support_jar"}
+headlook silverfish
+setblock 6 -60 5 headinajar:jarred_head[facing=south]
+data merge block 6 -60 5 {Type:"minecraft:parrot"}
+setblock 7 -60 5 headinajar:jarred_head[facing=south]
+data merge block 7 -60 5 {Type:"minecraft:parrot",Jar:"headinajar:compact_life_support_jar"}
+headlook parrot
+setblock 10 -60 5 headinajar:jarred_head[facing=south]
+data merge block 10 -60 5 {Type:"minecraft:rabbit"}
+setblock 11 -60 5 headinajar:jarred_head[facing=south]
+data merge block 11 -60 5 {Type:"minecraft:rabbit",Jar:"headinajar:compact_life_support_jar"}
+headlook rabbit
+setblock 14 -60 5 headinajar:jarred_head[facing=south]
+data merge block 14 -60 5 {Type:"minecraft:endermite"}
+setblock 15 -60 5 headinajar:jarred_head[facing=south]
+data merge block 15 -60 5 {Type:"minecraft:endermite",Jar:"headinajar:compact_life_support_jar"}
+headlook endermite
+setblock 18 -60 5 headinajar:jarred_head[facing=south]
+data merge block 18 -60 5 {Type:"minecraft:tadpole"}
+setblock 19 -60 5 headinajar:jarred_head[facing=south]
+data merge block 19 -60 5 {Type:"minecraft:tadpole",Jar:"headinajar:compact_life_support_jar"}
+headlook tadpole
+wait 10
+lookforboard -14 -60 5 HandItems [{id:"minecraft:amethyst_shard",count:1},{}]
+lookforboard -13 -60 5 HandItems [{id:"minecraft:amethyst_shard",count:1},{}]
+wait 30
+hud off
+tp @s -21.0 -60 3.0 0 0
+wait 3
+lookpos -21.0 -59.55 5.5
+wait 8
+shot chicken_day_near
+tp @s -17.0 -60 3.0 0 0
+wait 3
+lookpos -17.0 -59.55 5.5
+wait 8
+shot bat_day_near
+tp @s -13.0 -60 3.0 0 0
+wait 3
+lookpos -13.0 -59.55 5.5
+wait 8
+shot allay_day_near
+tp @s -9.0 -60 3.0 0 0
+wait 3
+lookpos -9.0 -59.55 5.5
+wait 8
+shot frog_day_near
+tp @s -5.0 -60 3.0 0 0
+wait 3
+lookpos -5.0 -59.55 5.5
+wait 8
+shot cat_day_near
+tp @s -1.0 -60 3.0 0 0
+wait 3
+lookpos -1.0 -59.55 5.5
+wait 8
+shot bee_day_near
+tp @s 3.0 -60 3.0 0 0
+wait 3
+lookpos 3.0 -59.55 5.5
+wait 8
+shot silverfish_day_near
+tp @s 7.0 -60 3.0 0 0
+wait 3
+lookpos 7.0 -59.55 5.5
+wait 8
+shot parrot_day_near
+tp @s 11.0 -60 3.0 0 0
+wait 3
+lookpos 11.0 -59.55 5.5
+wait 8
+shot rabbit_day_near
+tp @s 15.0 -60 3.0 0 0
+wait 3
+lookpos 15.0 -59.55 5.5
+wait 8
+shot endermite_day_near
+tp @s 19.0 -60 3.0 0 0
+wait 3
+lookpos 19.0 -59.55 5.5
+wait 8
+shot tadpole_day_near
+tp @s -21.0 -60 0.5 0 0
+wait 3
+lookpos -21.0 -59.5 5.5
+wait 8
+shot chicken_day_5b
+tp @s -17.0 -60 0.5 0 0
+wait 3
+lookpos -17.0 -59.5 5.5
+wait 8
+shot bat_day_5b
+tp @s -13.0 -60 0.5 0 0
+wait 3
+lookpos -13.0 -59.5 5.5
+wait 8
+shot allay_day_5b
+tp @s -9.0 -60 0.5 0 0
+wait 3
+lookpos -9.0 -59.5 5.5
+wait 8
+shot frog_day_5b
+tp @s -5.0 -60 0.5 0 0
+wait 3
+lookpos -5.0 -59.5 5.5
+wait 8
+shot cat_day_5b
+tp @s -1.0 -60 0.5 0 0
+wait 3
+lookpos -1.0 -59.5 5.5
+wait 8
+shot bee_day_5b
+tp @s 3.0 -60 0.5 0 0
+wait 3
+lookpos 3.0 -59.5 5.5
+wait 8
+shot silverfish_day_5b
+tp @s 7.0 -60 0.5 0 0
+wait 3
+lookpos 7.0 -59.5 5.5
+wait 8
+shot parrot_day_5b
+tp @s 11.0 -60 0.5 0 0
+wait 3
+lookpos 11.0 -59.5 5.5
+wait 8
+shot rabbit_day_5b
+tp @s 15.0 -60 0.5 0 0
+wait 3
+lookpos 15.0 -59.5 5.5
+wait 8
+shot endermite_day_5b
+tp @s 19.0 -60 0.5 0 0
+wait 3
+lookpos 19.0 -59.5 5.5
+wait 8
+shot tadpole_day_5b
+time set 18000
+wait 25
+tp @s -21.0 -60 3.0 0 0
+wait 3
+lookpos -21.0 -59.55 5.5
+wait 8
+shot chicken_night_near
+tp @s -17.0 -60 3.0 0 0
+wait 3
+lookpos -17.0 -59.55 5.5
+wait 8
+shot bat_night_near
+tp @s -13.0 -60 3.0 0 0
+wait 3
+lookpos -13.0 -59.55 5.5
+wait 8
+shot allay_night_near
+tp @s -9.0 -60 3.0 0 0
+wait 3
+lookpos -9.0 -59.55 5.5
+wait 8
+shot frog_night_near
+tp @s -5.0 -60 3.0 0 0
+wait 3
+lookpos -5.0 -59.55 5.5
+wait 8
+shot cat_night_near
+tp @s -1.0 -60 3.0 0 0
+wait 3
+lookpos -1.0 -59.55 5.5
+wait 8
+shot bee_night_near
+tp @s 3.0 -60 3.0 0 0
+wait 3
+lookpos 3.0 -59.55 5.5
+wait 8
+shot silverfish_night_near
+tp @s 7.0 -60 3.0 0 0
+wait 3
+lookpos 7.0 -59.55 5.5
+wait 8
+shot parrot_night_near
+tp @s 11.0 -60 3.0 0 0
+wait 3
+lookpos 11.0 -59.55 5.5
+wait 8
+shot rabbit_night_near
+tp @s 15.0 -60 3.0 0 0
+wait 3
+lookpos 15.0 -59.55 5.5
+wait 8
+shot endermite_night_near
+tp @s 19.0 -60 3.0 0 0
+wait 3
+lookpos 19.0 -59.55 5.5
+wait 8
+shot tadpole_night_near
+tp @s -21.0 -60 0.5 0 0
+wait 3
+lookpos -21.0 -59.5 5.5
+wait 8
+shot chicken_night_5b
+tp @s -17.0 -60 0.5 0 0
+wait 3
+lookpos -17.0 -59.5 5.5
+wait 8
+shot bat_night_5b
+tp @s -13.0 -60 0.5 0 0
+wait 3
+lookpos -13.0 -59.5 5.5
+wait 8
+shot allay_night_5b
+tp @s -9.0 -60 0.5 0 0
+wait 3
+lookpos -9.0 -59.5 5.5
+wait 8
+shot frog_night_5b
+tp @s -5.0 -60 0.5 0 0
+wait 3
+lookpos -5.0 -59.5 5.5
+wait 8
+shot cat_night_5b
+tp @s -1.0 -60 0.5 0 0
+wait 3
+lookpos -1.0 -59.5 5.5
+wait 8
+shot bee_night_5b
+tp @s 3.0 -60 0.5 0 0
+wait 3
+lookpos 3.0 -59.5 5.5
+wait 8
+shot silverfish_night_5b
+tp @s 7.0 -60 0.5 0 0
+wait 3
+lookpos 7.0 -59.5 5.5
+wait 8
+shot parrot_night_5b
+tp @s 11.0 -60 0.5 0 0
+wait 3
+lookpos 11.0 -59.5 5.5
+wait 8
+shot rabbit_night_5b
+tp @s 15.0 -60 0.5 0 0
+wait 3
+lookpos 15.0 -59.5 5.5
+wait 8
+shot endermite_night_5b
+tp @s 19.0 -60 0.5 0 0
+wait 3
+lookpos 19.0 -59.5 5.5
+wait 8
+shot tadpole_night_5b
+time set 6000
+wait 25
+tp @s 0 -59 -6 0 0
+wait 3
+lookpos 0 -59.5 5.5
+wait 10
+shot overview_day
+clear @s
+item replace entity @s hotbar.0 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:chicken"}]
+item replace entity @s hotbar.1 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:bat"}]
+item replace entity @s hotbar.2 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:allay"}]
+item replace entity @s hotbar.3 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:frog"}]
+item replace entity @s hotbar.4 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat"}]
+item replace entity @s hotbar.5 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:bee"}]
+item replace entity @s hotbar.6 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:silverfish"}]
+item replace entity @s hotbar.7 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:parrot"}]
+give @s headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:rabbit",Jar:"headinajar:compact_life_support_jar"}]
+give @s headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat",Jar:"headinajar:compact_life_support_jar"}]
+give @s headinajar:reduced_jar
+give @s headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat",Jar:"headinajar:reduced_jar"}]
+wait 10
+hud on
+tp @s 30 -60 0 0 0
+wait 3
+look 0 -30
+wait 5
+shot items_hotbar
+key inventory
+wait 10
+shot items_inventory
+press escape
+wait 5
+setblock 29 -60 5 minecraft:oak_shelf[facing=north]
+setblock 31 -60 5 minecraft:oak_shelf[facing=north]
+wait 10
+data merge block 29 -60 5 {Items:[{Slot:0b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:chicken"}}},{Slot:1b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat"}}},{Slot:2b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:bat"}}}]}
+data merge block 31 -60 5 {Items:[{Slot:0b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:allay",Jar:"headinajar:compact_life_support_jar"}}},{Slot:1b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:frog"}}},{Slot:2b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat",Jar:"headinajar:reduced_jar"}}}]}
+wait 20
+inspect block 29 -60 5
+inspect block 31 -60 5
+hud off
+tp @s 30 -60 3 0 0
+wait 3
+lookpos 30.0 -59.5 5.5
+wait 10
+shot shelf_day_near
+tp @s 30 -60 0.5 0 0
+wait 3
+lookpos 30.0 -59.5 5.5
+wait 10
+shot shelf_day_5b
+time set 18000
+wait 25
+shot shelf_night_5b
+tp @s 30 -60 3 0 0
+wait 3
+lookpos 30.0 -59.5 5.5
+wait 10
+shot shelf_night_near
+time set 6000
+wait 25
+hud on
+hotbar 9
+clear @s
+wait 5
+tp @s -5.5 -60 3.3 0 0
+wait 3
+lookpos -5.5 -59.6 5.5
+wait 15
+shot jade_cat_lsj
+tp @s -16.5 -60 3.3 0 0
+wait 3
+lookpos -16.5 -59.6 5.5
+wait 15
+shot jade_bat_cj
+tp @s -13.5 -60 3.3 0 0
+wait 3
+lookpos -13.5 -59.6 5.5
+wait 15
+shot jade_allay_lsj
+tp @s -0.5 -60 3.3 0 0
+wait 3
+lookpos -0.5 -59.6 5.5
+wait 15
+shot jade_bee_cj
+guiscale 4
+wait 5
+tp @s -21.5 -60 3.3 0 0
+wait 3
+lookpos -21.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_chicken_lsj
+press escape
+wait 8
+tp @s -20.5 -60 3.3 0 0
+wait 3
+lookpos -20.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_chicken_cj
+press escape
+wait 8
+tp @s -17.5 -60 3.3 0 0
+wait 3
+lookpos -17.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_bat_lsj
+press escape
+wait 8
+tp @s -16.5 -60 3.3 0 0
+wait 3
+lookpos -16.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_bat_cj
+press escape
+wait 8
+tp @s -13.5 -60 3.3 0 0
+wait 3
+lookpos -13.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_allay_lsj
+press escape
+wait 8
+tp @s -12.5 -60 3.3 0 0
+wait 3
+lookpos -12.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_allay_cj
+press escape
+wait 8
+tp @s -9.5 -60 3.3 0 0
+wait 3
+lookpos -9.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_frog_lsj
+press escape
+wait 8
+tp @s -5.5 -60 3.3 0 0
+wait 3
+lookpos -5.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_cat_lsj
+press escape
+wait 8
+tp @s -4.5 -60 3.3 0 0
+wait 3
+lookpos -4.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_cat_cj
+press escape
+wait 8
+tp @s -1.5 -60 3.3 0 0
+wait 3
+lookpos -1.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_bee_lsj
+press escape
+wait 8
+tp @s -0.5 -60 3.3 0 0
+wait 3
+lookpos -0.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_bee_cj
+press escape
+wait 8
+tp @s 2.5 -60 3.3 0 0
+wait 3
+lookpos 2.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_silverfish_lsj
+press escape
+wait 8
+tp @s 6.5 -60 3.3 0 0
+wait 3
+lookpos 6.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_parrot_lsj
+press escape
+wait 8
+tp @s 10.5 -60 3.3 0 0
+wait 3
+lookpos 10.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_rabbit_lsj
+press escape
+wait 8
+tp @s 14.5 -60 3.3 0 0
+wait 3
+lookpos 14.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_endermite_lsj
+press escape
+wait 8
+tp @s 18.5 -60 3.3 0 0
+wait 3
+lookpos 18.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_tadpole_lsj
+press escape
+wait 8
+tp @s 19.5 -60 3.3 0 0
+wait 3
+lookpos 19.5 -59.6 5.5
+wait 5
+key sneak down
+wait 2
+key use
+wait 15
+key sneak up
+wait 5
+shot file_tadpole_cj
+press escape
+wait 8
+guiscale 2
+wait 5
+setblock 40 -60 5 headinajar:dna_sequencer
+wait 10
+tp @s 40.5 -60 3 0 0
+wait 3
+lookpos 40.5 -59.5 5.5
+wait 5
+key use
+wait 20
+at rel 40 -10
+wait 10
+shot directory
+press escape
+wait 5

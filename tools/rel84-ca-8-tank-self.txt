@@ -1,0 +1,59 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: dn84-tank-2-self as it was, each film at 20 frames a second (fpscap).
+# 0.8.4 the Downsizing Tank, film 2: a player's own head. The player as a jar with three modules, three blocks off,
+# Uses the Tank (real input): admitted, stood in the vat; the whole run filmed every frame from in front (third
+# person, front), the head shrinking in its own jar; then the reduced jar Uses the Tank again and is told so.
+# Setup: noon frozen, mobs off; the Tank placed, powered and given its sponge and saline by command; the jar made and
+# its modules fitted by setup verbs.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+setblock -2 -60 5 minecraft:cauldron
+setblock 0 -60 5 headinajar:downsizing_tank[facing=north]
+setblock 2 -60 5 minecraft:glass
+wait 10
+data merge block 0 -60 5 {Energy:40000,Items:{Size:7,Items:[{Slot:1,id:"minecraft:sponge",count:1},{Slot:2,id:"headinajar:saline_bottle",count:1}]}}
+inspect block 0 -60 5
+tp @s 0 -60 2 0 0
+wait 5
+jar
+wait 10
+tp @e[type=headinajar:headless_body] -5 -60 -2
+wait 5
+fit telekinesis,lacrimal_laser,hat_mount
+wait 5
+inspect me
+lookpos 0.5 -59.3 5.5
+wait 10
+hud on
+key use
+wait 10
+inspect me
+shot admitted
+view 2
+hud off
+wait 10
+shot admitted_front
+inspect block 0 -60 5
+fpscap 20
+frames tank_self 1270
+wait 1270
+wait 20
+hud on
+shot done_self_front
+hud off
+inspect me
+inspect block 0 -60 5
+# Use again, reduced: told so (a bare jar cannot walk out; it needs Wheels or Hop Springs, or Drive to roll)
+hud on
+key use
+wait 10
+shot again_refused
+inspect me

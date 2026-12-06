@@ -28,7 +28,11 @@ import java.util.UUID;
  */
 public final class SawTable {
     public static final TagKey<EntityType<?>> HEAD_ONLY = tag("saw/head_only"), REINFORCED = tag("saw/reinforced_jar"),
-            EXECUTIVE = tag("saw/executive_jar"), NEVER = tag("saw/never");
+            EXECUTIVE = tag("saw/executive_jar"), NEVER = tag("saw/never"),
+            /** 0.8.4: the giants, reduced on intake to a standard jar's glass (the ghast, the warden...). */
+            INTAKE = tag("saw/intake_reduction"),
+            /** 0.8.4: the heads too big for a standard jar's glass: kept in an Overflow Bell on the jar's base. */
+            OVERSIZE = tag("saw/oversize_head");
 
     /** The creature the saw is taking whole into a jar this moment: its drops are cancelled and it is removed, not split. */
     public static UUID swallow;
@@ -130,14 +134,42 @@ public final class SawTable {
         }
         if (mob.isBaby() && !com.coolfreeze23.headinajar.Config.get(com.coolfreeze23.headinajar.Config.ALLOW_BABIES, false)) return Verdict.no("saw.baby");
         if (!full) return Verdict.OK;
+        // 0.8.4: a Reduced Jar holds only a head the Downsizing Tank has made small; it is issued, never filled at the saw
+        if (offhand.is(ModRegistry.REDUCED_JAR.get())) return Verdict.no("saw.reduced_jar");
         if (mob instanceof SnowGolem golem && golem.hasPumpkin()) return Verdict.PUMPKIN;
         int rank = rank(offhand), needs = needs(mob);
         if (rank == 0 && headOnly(mob)) return Verdict.no(jarOnlyReason(type));
         if (rank > 0 && rank < needs) {
             return Verdict.no(needs >= 3 ? "saw.jar_small.executive" : "saw.jar_small.reinforced", type.getDescription());
         }
+        // 0.8.4: a creaking has one point of health and never loses it to a blow while its heart protects it, so it
+        // can never be "worn down"; it is held still instead, by being watched (26.2 Creaking.checkCanMove)
+        if (CREAKING.equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type))) {
+            return watched(mob) ? Verdict.OK : Verdict.no("saw.creaking_unwatched");
+        }
         if (mob.getHealth() > mob.getMaxHealth() * SurgicalSawItem.MAX_HEALTH_FRACTION) return Verdict.no("saw.too_lively");
         return Verdict.OK;
+    }
+
+    static final net.minecraft.resources.ResourceLocation CREAKING = net.minecraft.resources.ResourceLocation.withDefaultNamespace("creaking");
+
+    /**
+     * Whether someone is holding this creature still by looking at it, as vanilla 26.2's creaking counts it
+     * ({@code Creaking.checkCanMove}, {@code LivingEntity.isLookingAtMe}): a player within 12 blocks it could attack
+     * (not a spectator, not invulnerable as in creative) and not wearing a carved pumpkin, whose view is within the 0.5
+     * cone of its eyes, middle or feet, with a line of sight.
+     */
+    public static boolean watched(Mob mob) {
+        for (Player p : mob.level().players()) {
+            if (p.isSpectator() || p.getAbilities().invulnerable || !p.isAlive() || p.distanceToSqr(mob) >= 144.0) continue;
+            if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(net.minecraft.world.item.Items.CARVED_PUMPKIN)) continue;
+            net.minecraft.world.phys.Vec3 look = p.getViewVector(1.0F).normalize();
+            for (double y : new double[]{mob.getEyeY(), mob.getY() + 0.5 * mob.getScale(), (mob.getEyeY() + mob.getY()) / 2.0}) {
+                net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(mob.getX() - p.getX(), y - p.getEyeY(), mob.getZ() - p.getZ()).normalize();
+                if (look.dot(dir) > 0.5 && p.hasLineOfSight(mob)) return true;
+            }
+        }
+        return false;
     }
 
     /** Each all-head creature's own line; a creature a compat datapack adds gets the plain one. */

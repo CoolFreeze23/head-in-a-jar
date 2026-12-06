@@ -41,6 +41,8 @@ public class JadeCompat implements IWailaPlugin {
         // a Leech Jar says why it cannot draw the head it touches (bloodless, or too thick a hide)
         registration.registerBlockDataProvider(blocks, com.coolfreeze23.headinajar.block.LeechJarBlockEntity.class);
         registration.registerEntityDataProvider(new JadeStaffData.Entities(), Mob.class);
+        // 0.8.4: a copper golem statue's files (a retiree's plaque, the Mascot), asked of any block entity
+        registration.registerBlockDataProvider(new JadeStatues.Server(), net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     @Override
@@ -93,6 +95,9 @@ public class JadeCompat implements IWailaPlugin {
                         com.coolfreeze23.headinajar.client.HostHud.secondName(def), 75)).orElse(Component.empty());
                 tooltip.add(Component.translatable("jade.headinajar.clarity.abilities", first, second).withStyle(ChatFormatting.GRAY));
             }
+            // 0.8.4: the fitting it wears, for the head on it now (drawn from this client's fit files)
+            Component fitting = JadeFitting.line(mob);
+            if (fitting != null) tooltip.add(fitting.copy().withStyle(ChatFormatting.GRAY));
         }
 
         @Override
@@ -185,7 +190,10 @@ public class JadeCompat implements IWailaPlugin {
         }
     }
 
-    /** 0.8.3: "Applicant. Add water." on any dried ghast; a Cradle in Rehydration Therapy, its stage (or that it is dry). */
+    /**
+     * 0.8.3: "Applicant. Add water." on any dried ghast; a Cradle in Rehydration Therapy, its stage (or that it is dry).
+     * 0.8.4: a Downsizing Tank at work, its progress.
+     */
     static class Applicants implements IBlockComponentProvider {
         static final ResourceLocation UID = HeadInAJar.id("applicants");
 
@@ -194,12 +202,16 @@ public class JadeCompat implements IWailaPlugin {
             if (com.coolfreeze23.headinajar.airship.Airship.DRIED_GHAST.equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(accessor.getBlock()))) {
                 tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.applicant").withStyle(ChatFormatting.GRAY));
             } else if (accessor.getBlockEntity() instanceof com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity cradle && cradle.inTherapy()) {
-                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.therapy", cradle.ghastStage(),
+                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.therapy", cradle.therapyStage(),
                         com.coolfreeze23.headinajar.airship.Therapy.STAGES).withStyle(ChatFormatting.GRAY));
                 var state = accessor.getBlockState();
                 if (state.hasProperty(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) && state.getValue(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) == 0) {
                     tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.dry").withStyle(ChatFormatting.GRAY));
                 }
+            } else if (accessor.getBlockEntity() instanceof com.coolfreeze23.headinajar.block.DownsizingTank tank && tank.kit().running()) {
+                // 0.8.4: a Downsizing Tank at work says how far along it is, by the clock its gauge reads
+                int percent = Math.round(100 * tank.runShare(com.coolfreeze23.headinajar.client.MachineAnimations.now(tank)));
+                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.downsizing.progress", percent).withStyle(ChatFormatting.GRAY));
             }
         }
 

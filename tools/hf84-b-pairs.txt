@@ -1,0 +1,163 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit, Personnel & Heavy Plant: the before/after films (the same script on both trees). Setup: noon frozen, no
+# spawns, hosts made by the setup saw (hostify), the jar by the setup verbs jar, mount and sync (boarding is not what is
+# filmed), the camera by watch. The zombie stands under a stone roof lit by light blocks. The ravager's charge is its
+# ability key (a host's bite plays no lunge).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+fill -12 -51 -12 12 -51 40 minecraft:smooth_stone
+fill -12 -52 -12 12 -52 40 minecraft:light[level=15]
+fill -12 -56 -12 12 -56 40 minecraft:light[level=15]
+hostify minecraft:zombie 0 -60 0
+hostify minecraft:iron_golem 100 -60 0
+hostify minecraft:ravager 200 -60 0
+hostify minecraft:warden 300 -60 0
+wait 10
+tp @s 0 -60 -60
+wait 10
+jar
+wait 20
+# === zombie
+tp @s 0.5 -60 -1.5
+wait 5
+mount
+wait 20
+sync 100
+wait 90
+riding zombie
+look 0 0
+wait 20
+hud off
+watch follow 3.2 1.4 0 90 6
+wait 10
+shot z_side
+watch follow 2.3 1.9 2.3 135 14
+wait 10
+shot z_tq
+watch follow 3.2 1.4 0 90 6
+wait 5
+frames z_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch follow 2.3 1.9 2.3 135 14
+wait 5
+frames z_walk_tq 40
+walk 1
+wait 42
+walk 0
+watch off
+view 1
+wait 8
+shot z_rider3p
+view 0
+hud on
+kill @e[type=minecraft:zombie,limit=1,sort=nearest]
+wait 20
+# === iron golem
+tp @s 100.5 -60 -1.5
+wait 10
+mount
+wait 20
+sync 100
+wait 90
+riding iron_golem
+look 0 0
+wait 20
+hud off
+watch follow 4.5 2.0 0 90 8
+wait 10
+shot g_side
+watch follow 3.2 2.8 3.2 135 16
+wait 10
+shot g_tq
+watch follow 4.5 2.0 0 90 8
+wait 5
+frames g_walk_side 40
+walk 1
+wait 42
+walk 0
+watch off
+view 1
+wait 8
+shot g_rider3p
+view 0
+hud on
+kill @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+wait 20
+# === ravager
+tp @s 200.5 -60 -2.5
+wait 10
+mount
+wait 20
+sync 100
+wait 90
+riding ravager
+look 0 0
+wait 20
+hud off
+watch follow 5.0 1.8 0 90 6
+wait 10
+shot r_side
+watch follow 3.6 2.6 3.6 135 14
+wait 10
+shot r_tq
+watch follow 5.0 1.8 0 90 6
+wait 5
+frames r_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch follow 3.6 2.6 3.6 135 14
+wait 5
+frames r_charge_tq 40
+key ability
+wait 40
+watch off
+view 1
+wait 8
+shot r_rider3p
+view 0
+hud on
+kill @e[type=minecraft:ravager,limit=1,sort=nearest]
+wait 20
+# === warden
+tp @s 300.5 -60 -2.5
+wait 10
+mount
+wait 20
+sync 100
+wait 90
+riding warden
+look 0 0
+wait 20
+hud off
+watch follow 5.0 2.2 0 90 6
+wait 10
+shot w_side
+watch follow 3.6 3.0 3.6 135 14
+wait 10
+shot w_tq
+watch follow 5.0 2.2 0 90 6
+wait 5
+frames w_walk_side 40
+walk 1
+wait 42
+walk 0
+watch off
+view 1
+wait 8
+shot w_rider3p
+view 0
+hud on
+report == done

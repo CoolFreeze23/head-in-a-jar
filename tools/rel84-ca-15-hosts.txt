@@ -1,0 +1,104 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 client operator A: the README's hosts.png retaken with the 0.8.4 fittings: the player as a jar boards a cow, an
+# enderman and a bat by real use; each is shot from three-quarter in front, by day.
+# Setup (named): noon frozen, no spawns, the hosts by hostify and each held still (NoAI) and brought to the player, the
+# jar by the jar verb, the Neural Handshake by sync 100 (its ring and lines are not wanted in the picture), the camera by
+# watch.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+tp @s 0.5 -60 -6 0 0
+wait 20
+hostify minecraft:cow 0 -60 0
+wait 10
+tp @s 14.5 -60 -6 0 0
+wait 20
+hostify minecraft:enderman 14 -60 0
+wait 10
+tp @s 28.5 -60 -6 0 0
+wait 20
+hostify minecraft:bat 28 -58 0
+wait 10
+kill @e[type=minecraft:slime]
+execute as @e[type=!player] run data merge entity @s {NoAI:1b}
+tp @s 0.5 -60 -6 0 0
+wait 10
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -40 -60 40
+hud off
+report == COW
+tp @e[type=minecraft:cow,limit=1,sort=nearest] 0.5 -60 0.5 0 0
+tp @s 0.5 -60 -1.7000000000000002 0 15
+wait 10
+lookat cow 0.7
+key use
+wait 30
+riding cow
+sync 100
+wait 60
+look 0 0
+wait 10
+watch at 1.90 1.30 2.60 145 16
+wait 10
+shot hosts_cow
+watch at 0.00 1.00 3.20 180 8
+wait 10
+shot hosts_cow_front
+watch off
+view 0
+sneak
+wait 20
+report == ENDERMAN
+tp @e[type=minecraft:enderman,limit=1,sort=nearest] 14.5 -60 0.5 0 0
+tp @s 14.5 -60 -2.0 0 15
+wait 10
+lookat enderman 1.5
+key use
+wait 30
+riding enderman
+sync 100
+wait 60
+look 0 0
+wait 10
+watch at 2.47 1.69 3.38 145 16
+wait 10
+shot hosts_enderman
+watch at 0.00 1.30 4.16 180 8
+wait 10
+shot hosts_enderman_front
+watch off
+view 0
+sneak
+wait 20
+report == BAT
+tp @e[type=minecraft:bat,limit=1,sort=nearest] 28.5 -58.5 0.5 0 0
+tp @s 28.5 -60 -1.5 0 15
+wait 10
+lookat bat 0.3
+key use
+wait 30
+riding bat
+sync 100
+wait 60
+look 0 0
+wait 10
+watch at 1.52 1.04 2.08 145 16
+wait 10
+shot hosts_bat
+watch at 0.00 0.80 2.56 180 8
+wait 10
+shot hosts_bat_front
+watch off
+view 0
+sneak
+wait 20
+hud on

@@ -5,7 +5,7 @@
       "description": {
         "identifier": "geometry.employee_mount",
         "texture_width": 128,
-        "texture_height": 112,
+        "texture_height": 160,
         "visible_bounds_width": 3,
         "visible_bounds_height": 3,
         "visible_bounds_offset": [
@@ -18,16 +18,16 @@
         {
           "name": "receiver",
           "pivot": [
-            -5,
-            10,
-            -5.5
+            -6,
+            24,
+            3
           ],
           "cubes": [
             {
               "origin": [
-                -8,
-                9,
-                -6
+                -7,
+                25,
+                3
               ],
               "size": [
                 2,
@@ -35,15 +35,15 @@
                 1
               ],
               "uv": [
-                102,
+                76,
                 0
               ]
             },
             {
               "origin": [
-                -4,
-                9,
-                -6
+                -7,
+                21,
+                3
               ],
               "size": [
                 2,
@@ -51,23 +51,23 @@
                 1
               ],
               "uv": [
-                108,
+                88,
                 0
               ]
             },
             {
               "origin": [
-                -6,
-                10,
-                -6
+                -7,
+                23,
+                2
               ],
               "size": [
                 2,
-                1,
+                2,
                 1
               ],
               "uv": [
-                114,
+                82,
                 0
               ]
             }
@@ -76,57 +76,57 @@
         {
           "name": "stamp",
           "pivot": [
-            6,
-            6,
-            -0.5
+            5.5,
+            22,
+            1.5
           ],
           "cubes": [
             {
               "origin": [
                 4,
-                6,
-                -2
+                22,
+                0
               ],
               "size": [
-                4,
+                3,
                 1,
                 3
               ],
               "uv": [
-                40,
-                66
+                44,
+                71
               ]
             },
             {
               "origin": [
                 5,
-                7,
-                -1
+                23,
+                1
               ],
               "size": [
-                2,
+                1,
                 3,
                 1
               ],
               "uv": [
-                14,
-                62
+                12,
+                66
               ]
             },
             {
               "origin": [
                 4,
-                10,
-                -2
+                26,
+                0
               ],
               "size": [
-                4,
+                3,
                 2,
                 3
               ],
               "uv": [
-                64,
-                34
+                14,
+                47
               ]
             }
           ]

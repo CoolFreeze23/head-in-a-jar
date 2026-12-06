@@ -27,7 +27,7 @@ is centred on the origin, so it sits on the half pixel).
 import json
 import sys
 
-SLOGANS = 6
+SLOGANS = 9
 STICK_TEX = 'minecraft:block/stripped_spruce_log'
 # the slogan sprite's rim (texel row/column 0 of 48 x 32, in block UV units 0..16): the cut edge of the card
 RIM_U = 16 / 48

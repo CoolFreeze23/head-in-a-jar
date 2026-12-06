@@ -110,8 +110,31 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
     public static final int JINGLE = 37;
     /** A ghastling leaves the Life Support Cradle (3.5): a = the Cradle's seat, entityB = the ghastling. */
     public static final int GHAST_HATCH = 38;
-    // 39-48 are kept for 0.8.3's helpers: 39-40 flight, 41-42 staff, 43-44 tears and the graduate, 45-46 the ghast's
-    // looks, 47-48 the jars and the Cradle. Append only.
+    // 0.8.3 kept 39-48 spare and used none. 0.8.4, the Copper Workforce, from 39. Each is drawn only by a 0.8.4
+    // client; an older client ignores the kind.
+    /**
+     * A copper golem at a chest (4.1): entityA = the golem, a = the container's centre, arg = 1 taking, 0 putting. The
+     * client leans it in for 15 ticks; the server opens and shuts the chest's lid with vanilla's block event.
+     */
+    public static final int GOLEM_LEAN = 39;
+    /** Contract Sorting found nowhere to put it (4.1): entityA = the golem. The client shakes its head with the item up. */
+    public static final int GOLEM_SHRUG = 40;
+    /** An unhired golem inside a picket ring's reach during a strike (4.5): entityA = the golem, arg = 1 in, 0 out. */
+    public static final int SCAB = 41;
+    /**
+     * A staff golem standing at a Wellness Point in a storm (4.8): entityA = the golem, a = the rod's foot, arg = 1 standing,
+     * 0 released, 2 refusing (a Grievance: it sits it out).
+     */
+    public static final int WELLNESS = 42;
+    /** The rod was struck and the golem went back a stage (4.8): entityA = the golem, arg = the stage it left (1-3). */
+    public static final int WELLNESS_STRUCK = 43;
+    /**
+     * A Records Clerk moved a stack (4.2): a = the container it took from, b = the one it put in, entityA = -1, arg = the
+     * item's id in the item registry. The client flies the item on a short arc between them.
+     */
+    public static final int CLERK_POST = 44;
+    /** Spare kinds for 0.8.4: 45-46 retirement and the Mascot, 47-48 the looks. Append only. */
+    public static final int COPPER_SPARE_A = 45, COPPER_SPARE_B = 46, COPPER_SPARE_C = 47, COPPER_SPARE_D = 48;
 
     public static final int TOOL_SYRINGE = 1, TOOL_SUTURE = 2, TOOL_WRENCH = 3;
 

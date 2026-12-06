@@ -1,0 +1,326 @@
+# sa 1: the statues' and the furniture's looks, the board (VB loaded). The retirement, the Mascot and the Records
+# Clerk are not merged here: the setup verb samark has the SERVER send the copper marks as they would (to every game
+# watching the chunk), saclerk sets this client's copy of a jarred golem head's synced look key, sapost has the SERVER
+# send Fx.CLERK_POST. Statues, clocks, chests and plinth jars are placed by setup lines; the shelved jars are put on the
+# shelves by real right-clicks with the item in hand.
+@clean
+@observe 10
+wait 40
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/weather clear
+/fill -4 -61 -4 40 -61 34 minecraft:smooth_stone
+/fill -4 -60 -4 40 -55 34 minecraft:air
+/setblock 0 -60 0 minecraft:copper_golem_statue[facing=south,copper_golem_pose=standing]
+/setblock 3 -60 0 minecraft:exposed_copper_golem_statue[facing=south,copper_golem_pose=sitting]
+/setblock 6 -60 0 minecraft:weathered_copper_golem_statue[facing=south,copper_golem_pose=running]
+/setblock 9 -60 0 minecraft:oxidized_copper_golem_statue[facing=south,copper_golem_pose=star]
+/setblock 0 -60 12 minecraft:copper_golem_statue[facing=south,copper_golem_pose=standing]
+/setblock 2 -60 12 headinajar:time_clock[facing=south]
+/setblock 4 -60 12 minecraft:copper_golem_statue[facing=south,copper_golem_pose=running]
+/setblock 6 -60 12 headinajar:time_clock[facing=south]
+/setblock 8 -60 12 minecraft:copper_golem_statue[facing=south,copper_golem_pose=sitting]
+/setblock 10 -60 12 headinajar:time_clock[facing=south]
+/setblock 12 -60 12 minecraft:copper_golem_statue[facing=south,copper_golem_pose=star]
+/setblock 14 -60 12 headinajar:time_clock[facing=south]
+/setblock 0 -60 24 headinajar:jarred_head[facing=south]{Type:"minecraft:copper_golem"}
+/setblock 2 -60 24 headinajar:jarred_head[facing=south]{Type:"minecraft:copper_golem"}
+/setblock 4 -60 24 headinajar:jarred_head[facing=south]{Type:"minecraft:copper_golem"}
+/setblock 6 -60 24 headinajar:jarred_head[facing=south]{Type:"minecraft:copper_golem"}
+/setblock 8 -60 24 headinajar:jarred_head[facing=south]{Type:"minecraft:villager"}
+/setblock 0 -60 30 minecraft:oak_shelf[facing=south]
+/setblock 1 -60 30 minecraft:oak_shelf[facing=south]
+/setblock 2 -60 30 minecraft:oak_shelf[facing=south]
+/setblock 3 -60 30 minecraft:dark_oak_shelf[facing=south]
+/setblock 30 -60 0 minecraft:copper_chest[facing=south]
+/setblock 32 -60 0 headinajar:jarred_head[facing=south]{Type:"minecraft:copper_golem"}
+/setblock 34 -60 0 minecraft:chest[facing=south]
+wait 20
+samark 0 -60 0 retiree 3B6FB6 0 Gary
+samark 3 -60 0 retiree BD5444 1 Pat
+samark 6 -60 0 retiree 4F8A3C 6 Sue
+samark 9 -60 0 retiree F4BD1E 3 Dennis
+samark 0 -60 12 mascot 000000 0 2 -60 12
+samark 4 -60 12 mascot 000000 2 6 -60 12
+samark 8 -60 12 mascot 000000 1 10 -60 12
+samark 12 -60 12 mascot 000000 3 14 -60 12
+saclerk 0 -60 24 0
+saclerk 2 -60 24 1
+saclerk 4 -60 24 2
+saclerk 6 -60 24 3
+saclerk 32 -60 0 2
+/gamemode creative
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:copper_golem",Entity:{weather_state:"unaffected"}}]
+wait 3
+/tp @s 0.83 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:copper_golem",Entity:{weather_state:"exposed"}}]
+wait 3
+/tp @s 0.50 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:copper_golem",Entity:{weather_state:"oxidized"}}]
+wait 3
+/tp @s 0.17 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:villager"}]
+wait 3
+/tp @s 1.83 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:pig"}]
+wait 3
+/tp @s 1.50 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:copper_golem",Entity:{weather_state:"weathered"}}]
+wait 3
+/tp @s 1.17 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:zombie"}]
+wait 3
+/tp @s 2.83 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:sheep"}]
+wait 3
+/tp @s 2.50 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:creeper"}]
+wait 3
+/tp @s 2.17 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:copper_golem",Entity:{weather_state:"weathered"}}]
+wait 3
+/tp @s 3.83 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:cow"}]
+wait 3
+/tp @s 3.50 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:chicken"}]
+wait 3
+/tp @s 3.17 -60 32.2 180 28
+wait 4
+inspect aim
+rightclick
+wait 4
+/item replace entity @s weapon.mainhand with minecraft:air
+inspect block 0 -60 30
+inspect block 3 -60 30
+bystander spawn 14 -60 6 135
+wait 20
+bystander mark
+/gamemode spectator
+hud off
+wait 40
+samark 0 -60 0 retiree 3B6FB6 0 Gary
+samark 3 -60 0 retiree BD5444 1 Pat
+samark 6 -60 0 retiree 4F8A3C 6 Sue
+samark 9 -60 0 retiree F4BD1E 3 Dennis
+samark 0 -60 12 mascot 000000 0 2 -60 12
+samark 4 -60 12 mascot 000000 2 6 -60 12
+samark 8 -60 12 mascot 000000 1 10 -60 12
+samark 12 -60 12 mascot 000000 3 14 -60 12
+wait 30
+bystander packets copper_marks
+/tp @s 5.00 -60.18 8.46 180 6
+wait 10
+shot day_retirees_8b
+/tp @s 0.50 -60.84 2.40 180 4
+wait 4
+shot day_retiree_standing
+/tp @s 1.57 -60.64 2.03 145 10
+wait 4
+shot day_retiree_standing_34
+/tp @s 3.50 -60.84 2.40 180 4
+wait 4
+shot day_retiree_sitting
+/tp @s 4.57 -60.64 2.03 145 10
+wait 4
+shot day_retiree_sitting_34
+/tp @s 6.50 -60.84 2.40 180 4
+wait 4
+shot day_retiree_running
+/tp @s 7.57 -60.64 2.03 145 10
+wait 4
+shot day_retiree_running_34
+/tp @s 9.50 -60.84 2.40 180 4
+wait 4
+shot day_retiree_star
+/tp @s 10.57 -60.64 2.03 145 10
+wait 4
+shot day_retiree_star_34
+/tp @s 5.00 -60.15 10.46 180 5
+wait 10
+shot day_retirees_10b
+/tp @s 7.50 -59.98 21.45 180 6
+wait 10
+shot day_mascots_9b
+/tp @s 1.72 -60.67 14.81 165 6
+wait 4
+shot day_mascot_standing
+/tp @s 5.72 -60.67 14.81 165 6
+wait 4
+shot day_mascot_running
+/tp @s 9.72 -60.67 14.81 165 6
+wait 4
+shot day_mascot_sitting
+/tp @s 13.72 -60.67 14.81 165 6
+wait 4
+shot day_mascot_star
+/tp @s 15.16 -60.11 15.38 150 12
+wait 4
+shot day_mascot_star_wide
+/tp @s 4.96 -60.67 13.39 240 8
+wait 4
+shot day_clock_card_crunch
+/tp @s 7.50 -60.05 22.46 180 5
+wait 10
+shot day_mascots_10b
+/tp @s 4.50 -60.49 28.96 180 8
+wait 6
+shot day_clerks
+/tp @s 4.50 -60.97 25.90 180 4
+wait 4
+shot day_clerk_weathered_close
+/tp @s 2.00 -60.79 33.68 180 6
+wait 6
+shot day_shelves_close
+/tp @s 0.50 -61.06 31.80 180 5
+wait 4
+shot day_shelf_one
+/tp @s 0.50 -61.37 31.54 180 8
+wait 4
+shot day_shelf_tags_close
+/tp @s 2.00 -60.60 36.48 180 5
+wait 6
+shot day_shelves_6b
+/tp @s 2.00 -60.42 40.48 180 4
+wait 6
+shot day_shelves_10b
+# a second player's place: beside the bystander (14 -60 6), at its eye, looking at the retirees
+/tp @s 14.3 -60 6.3 120 6
+wait 10
+shot day_bystander_view
+/time set 18000
+wait 30
+/tp @s 5.00 -60.18 8.46 180 6
+wait 10
+shot night_retirees_8b
+/tp @s 0.50 -60.84 2.40 180 4
+wait 4
+shot night_retiree_standing
+/tp @s 1.57 -60.64 2.03 145 10
+wait 4
+shot night_retiree_standing_34
+/tp @s 3.50 -60.84 2.40 180 4
+wait 4
+shot night_retiree_sitting
+/tp @s 4.57 -60.64 2.03 145 10
+wait 4
+shot night_retiree_sitting_34
+/tp @s 6.50 -60.84 2.40 180 4
+wait 4
+shot night_retiree_running
+/tp @s 7.57 -60.64 2.03 145 10
+wait 4
+shot night_retiree_running_34
+/tp @s 9.50 -60.84 2.40 180 4
+wait 4
+shot night_retiree_star
+/tp @s 10.57 -60.64 2.03 145 10
+wait 4
+shot night_retiree_star_34
+/tp @s 5.00 -60.15 10.46 180 5
+wait 10
+shot night_retirees_10b
+/tp @s 7.50 -59.98 21.45 180 6
+wait 10
+shot night_mascots_9b
+/tp @s 1.72 -60.67 14.81 165 6
+wait 4
+shot night_mascot_standing
+/tp @s 5.72 -60.67 14.81 165 6
+wait 4
+shot night_mascot_running
+/tp @s 9.72 -60.67 14.81 165 6
+wait 4
+shot night_mascot_sitting
+/tp @s 13.72 -60.67 14.81 165 6
+wait 4
+shot night_mascot_star
+/tp @s 15.16 -60.11 15.38 150 12
+wait 4
+shot night_mascot_star_wide
+/tp @s 4.96 -60.67 13.39 240 8
+wait 4
+shot night_clock_card_crunch
+/tp @s 7.50 -60.05 22.46 180 5
+wait 10
+shot night_mascots_10b
+/tp @s 4.50 -60.49 28.96 180 8
+wait 6
+shot night_clerks
+/tp @s 4.50 -60.97 25.90 180 4
+wait 4
+shot night_clerk_weathered_close
+/tp @s 2.00 -60.79 33.68 180 6
+wait 6
+shot night_shelves_close
+/tp @s 0.50 -61.06 31.80 180 5
+wait 4
+shot night_shelf_one
+/tp @s 0.50 -61.37 31.54 180 8
+wait 4
+shot night_shelf_tags_close
+/tp @s 2.00 -60.60 36.48 180 5
+wait 6
+shot night_shelves_6b
+/tp @s 2.00 -60.42 40.48 180 4
+wait 6
+shot night_shelves_10b
+/time set 6000
+wait 30
+# the films: the post (12 ticks across), the bunting's sway
+/tp @s 32.50 -60.19 4.64 180 10
+wait 10
+frames post 40
+wait 4
+sapost 30 -60 0 34 -60 0 minecraft:cobblestone
+wait 40
+/tp @s 15.16 -60.11 15.38 150 12
+wait 10
+frames bunting 100
+wait 105

@@ -243,7 +243,7 @@ public class TearDonorGameTests {
         h.assertFalse(sync.contains("GhastStage"), "an empty Cradle syncs a stage");
         h.assertTrue(cradle.free() && !cradle.inTherapy(), "an empty Cradle is free");
         h.assertValueEqual(Gene.MIRROR_IMAGE.ordinal() + 1, Gene.CLOUD_NINE.ordinal(), "Cloud Nine is appended after Mirror Image");
-        h.assertValueEqual(Gene.values()[Gene.values().length - 1], Gene.CLOUD_NINE, "Cloud Nine is last");
+        h.assertValueEqual(Gene.CLOUD_NINE.ordinal(), 91, "Cloud Nine's place (0.8.4's genes come after it)");
         h.assertValueEqual(Gene.CLOUD_NINE.load, 3, "load 3");
         h.assertFalse(Gene.CLOUD_NINE.active, "passive");
         h.succeed();

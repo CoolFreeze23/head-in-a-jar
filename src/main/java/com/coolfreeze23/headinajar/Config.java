@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
+import java.util.Map;
 
 public final class Config {
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
@@ -147,6 +148,9 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue BOARD_UNIONISES = B
             .comment("When the Board really carries a motion to unionise, a site near it that already meets the strike test walks out at once (false: the motion is only words).")
             .define("boardUnionises", true);
+    public static final ModConfigSpec.BooleanValue AUTOMATION_MORALE = B
+            .comment("Staff and heads within 8 of an unhired copper golem that moved items lose 2 morale at dawn, at most 4 (false: no morale lost; the Roster and the Time and Motion Study go on).")
+            .define("automationMorale", true);
 
     static {
         B.pop().push("heads");
@@ -225,7 +229,39 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue STAFF_NAMEPLATES = C
             .comment("Show a worker's given name over it when you look at it from close by (off: no names; their stop lines still show).")
             .define("staffNameplates", true);
+
+    /** 0.8.4: how the company fits a jar on a hosted nautilus (either kind): the fit variant's name, in lower case. */
+    public enum NautilusFitting implements net.neoforged.neoforge.common.TranslatableEnum {
+        SHELL, MOUTH;
+
+        @Override
+        public net.minecraft.network.chat.Component getTranslatedName() {
+            return net.minecraft.network.chat.Component.translatable("headinajar.configuration.fitting." + name().toLowerCase(java.util.Locale.ROOT));
+        }
+    }
+
+    static {
+        C.push("hostFit");
+    }
+
+    /** The species whose jar has more than one fitting, each with its option (only how it looks, for this player). */
+    private static final Map<String, ModConfigSpec.EnumValue<NautilusFitting>> HOST_FIT = Map.of(
+            "nautilus", C.comment("How the company fits your jar on a hosted nautilus: SHELL (the Crown Cradle on the shell) or MOUTH (carried in the shell's opening). Only how it looks, for you.")
+                    .defineEnum("nautilus", NautilusFitting.SHELL),
+            "zombie_nautilus", C.comment("How the company fits your jar on a hosted zombie nautilus: SHELL or MOUTH, as for the nautilus. Only how it looks, for you.")
+                    .defineEnum("zombie_nautilus", NautilusFitting.SHELL));
+
+    static {
+        C.pop();
+    }
+
     public static final ModConfigSpec CLIENT_SPEC = C.build();
+
+    /** The fit variant picked for a species' host, or null (none to pick, or the config not loaded: its default). */
+    public static String hostFitVariant(String species) {
+        ModConfigSpec.EnumValue<NautilusFitting> value = HOST_FIT.get(species);
+        return value == null || !CLIENT_SPEC.isLoaded() ? null : value.get().name().toLowerCase(java.util.Locale.ROOT);
+    }
 
     public static int goggleRange(int tier) {
         if (!SPEC.isLoaded()) return new int[]{48, 160, 640}[Math.max(0, Math.min(2, tier - 1))];

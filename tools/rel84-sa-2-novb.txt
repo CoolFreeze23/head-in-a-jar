@@ -1,0 +1,34 @@
+# sa 2: without the supplier (SMOKE_MODS=novb): no statues, shelves or golems exist, so nothing of the looks draws, and
+# nothing else changes: a plinth jar, the Jarred Head item in hand and on the ground, a Time Clock. A mark sent for a
+# block that is not a statue (setup verb samark, the server sending it) draws nothing and throws nothing; the post
+# effect (setup verb sapost) still flies, as it is ours alone.
+@clean
+@observe 10
+wait 40
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/weather clear
+/fill -4 -61 -4 12 -61 12 minecraft:smooth_stone
+/fill -4 -60 -4 12 -55 12 minecraft:air
+/setblock 0 -60 0 headinajar:jarred_head[facing=south]{Type:"minecraft:villager"}
+/setblock 3 -60 0 headinajar:time_clock[facing=south]
+/setblock 5 -60 0 minecraft:chest[facing=south]
+/setblock 8 -60 0 minecraft:barrel
+wait 10
+samark 3 -60 0 retiree 3B6FB6 3 Gary
+samark 0 -60 0 mascot 000000 3 3 -60 0
+/item replace entity @s weapon.mainhand with headinajar:jarred_head[custom_data={Type:"minecraft:villager"}]
+/summon minecraft:item 1.5 -60 3.5 {Item:{id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:pig"}}},PickupDelay:32767}
+/tp @s 2.5 -59.4 5.5 180 12
+wait 30
+shot novb_plinth_hand
+sapost 5 -60 0 8 -60 0 minecraft:cobblestone
+wait 5
+shot novb_post_mid
+wait 30
+/gamemode spectator
+hud off
+/tp @s 2.5 -58.6 5.5 180 12
+wait 10
+shot novb_row

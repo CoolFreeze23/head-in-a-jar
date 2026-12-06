@@ -122,7 +122,9 @@ public final class DeskJobs {
             // 0.8.0, the new arrivals: one works when nobody watches, one weeps when everybody does; and two copper golem
             // departments, one from each supplier
             new Pair("minecraft:creaking", "minecraft:ghast", "rivals.night_auditor"),
-            new Pair("minecraft:copper_golem", "friendsandfoes:copper_golem", "rivals.copper_golems"));
+            new Pair("minecraft:copper_golem", "friendsandfoes:copper_golem", "rivals.copper_golems"),
+            // 0.8.4: the Records Clerk and the allay's Item Recovery (4.2)
+            new Pair("minecraft:copper_golem", "minecraft:allay", "rivals.records"));
     /** Colleagues across departments: a head with one of these within 8 counts it as a colleague (+2 at dawn, once). */
     private static final List<Pair> COLLEAGUES = List.of(new Pair("minecraft:happy_ghast", "minecraft:phantom", "colleagues.wellbeing_sleep"));
 
@@ -198,6 +200,8 @@ public final class DeskJobs {
         if (head.inspectUntil != 0 && now >= head.inspectUntil) barter(level, head);
         // a Disengaged head complains whether or not it is fed (the band is a field read)
         if (head.band().low() && (now + Math.floorMod(pos.hashCode(), COMPLAIN)) % COMPLAIN == 0) complain(level, head);
+        // 0.8.4: a Records Clerk weathers in its jar, fed or not, and turns to watch its filing (4.2)
+        com.coolfreeze23.headinajar.copper.RecordsClerk.tick(level, pos, head, now);
         if (!head.fed()) return;
         EntityType<?> type = head.entityType();
         if (type == EntityType.WARDEN && on()) VibrationSystem.Ticker.tick(level, head.getVibrationData(), head.getVibrationUser());
@@ -245,6 +249,8 @@ public final class DeskJobs {
             case "zombie" -> zombie(level, head);
             // 0.8.1: the Talent Scout sniffs the creatures nearby for the Directory's blanks
             case "sniffer" -> com.coolfreeze23.headinajar.sniffer.TalentScout.pass(level, head);
+            // 0.8.4: the Records Clerk files a stack every 30 seconds (4.2)
+            case com.coolfreeze23.headinajar.copper.RecordsClerk.DESK -> com.coolfreeze23.headinajar.copper.RecordsClerk.pass(level, head);
             default -> {
             }
         }
@@ -282,14 +288,20 @@ public final class DeskJobs {
 
     // --- complaints -------------------------------------------------------------------------------------------------------
 
+    /** 0.8.4: a downsized head's noises come out a quarter higher (it is 60% of the head it was). */
+    static float pitch(JarredHeadBlockEntity head) {
+        return com.coolfreeze23.headinajar.form.Downsizing.reduced(head.jar()) ? 1.25f : 1f;
+    }
+
     static void complain(ServerLevel level, JarredHeadBlockEntity head) {
         StaffFile f = head.staff();
         if (f == null || !f.staff() || head.entityType() == null) return;
         if (!Config.get(Config.COMPLAINTS, true)) return;
-        Component[] c = HeadSpeak.complaint(head.entityType(), level.random);
+        Component[] c = HeadSpeak.complaint(head.entityType(), head.jar(), level.random,
+                com.coolfreeze23.headinajar.copper.CopperPaperwork.automationInSight(level, head.getBlockPos()));
         head.say(c[0], c[1]);
         SAID.add(head.getBlockPos().toShortString() + "|complaint");
-        level.playSound(null, head.getBlockPos(), com.coolfreeze23.headinajar.registry.ModSounds.STAFF_COMPLAIN.get(), SoundSource.BLOCKS, 0.6f, 1f);
+        level.playSound(null, head.getBlockPos(), com.coolfreeze23.headinajar.registry.ModSounds.STAFF_COMPLAIN.get(), SoundSource.BLOCKS, 0.6f, pitch(head));
         if (!head.toldDisengaged && f.employer != null) {
             ServerPlayer employer = level.getServer().getPlayerList().getPlayer(f.employer);
             if (employer != null) {
@@ -324,6 +336,14 @@ public final class DeskJobs {
         // a big head in a big jar: its first line, ever, is always the same (before any job answers the bell); 0.8.2: a
         // Talent Scout with someone to report reports first, and says it is a snug fit at a later ring
         boolean report = fed && "sniffer".equals(job) && com.coolfreeze23.headinajar.sniffer.TalentScout.hasReport(level, head);
+        // 0.8.4: a downsized head's first ring after its Downsizing is its new room ("Plenty of room. Too much room.")
+        if (!head.roomy && !report && com.coolfreeze23.headinajar.form.Downsizing.reduced(head.jar())) {
+            head.roomy = true;
+            head.setChanged();
+            HeadSpeak.say(head, player, HeadSpeak.noise(type), Component.translatable(HeadSpeak.ROOMY));
+            SAID.add(pos.toShortString() + "|roomy");
+            return true;
+        }
         if (!head.snug && !report && HeadSpeak.snug(type, head.record(), head.jar())) {
             head.snug = true;
             head.setChanged();
@@ -333,7 +353,7 @@ public final class DeskJobs {
         }
         // the jobs that answer a ring
         if (fed && "warden".equals(job)) {
-            level.playSound(null, pos, HeadSounds.WARDEN_SHUSH.get(), SoundSource.BLOCKS, 1f, 1f);
+            level.playSound(null, pos, HeadSounds.WARDEN_SHUSH.get(), SoundSource.BLOCKS, 1f, pitch(head));
             wardenLog(head, player);
             return true;
         }
@@ -343,6 +363,12 @@ public final class DeskJobs {
             com.coolfreeze23.headinajar.sniffer.TalentScout.ring(level, head, player);
             return true;
         }
+        // 0.8.4: the Records Clerk counts what you hold, or answers by its stage (4.2); the Petty Cash Tin reads its log (4.19)
+        if (com.coolfreeze23.headinajar.copper.RecordsClerk.is(head)) {
+            com.coolfreeze23.headinajar.copper.RecordsClerk.ring(level, head, player, fed);
+            return true;
+        }
+        if (fed && "piglin".equals(job) && com.coolfreeze23.headinajar.copper.PettyCash.ring(level, head, player)) return true;
         if (fed && "iron_golem".equals(job) && head.poppyDay != day) {
             head.poppyDay = day;
             head.setChanged();
@@ -400,12 +426,16 @@ public final class DeskJobs {
             case "allay" -> !StaffTable.wage(head.entityType()).matches(stack);
             // 0.8.3: a snowball for the Chief Happiness Officer's cheer, when it has someone to cheer today (else it pays)
             case com.coolfreeze23.headinajar.airship.ChiefHappiness.DESK -> com.coolfreeze23.headinajar.airship.ChiefHappiness.wantsSnowball(head, stack);
+            // 0.8.4: honeycomb and the axe on a Records Clerk (4.2)
+            case com.coolfreeze23.headinajar.copper.RecordsClerk.DESK -> com.coolfreeze23.headinajar.copper.RecordsClerk.deskItem(stack);
             default -> false;
         };
     }
 
     /** A desk item used on the head (see {@link #deskItem}): the job, or its refusal. */
     public static void useItem(ServerLevel level, JarredHeadBlockEntity head, ServerPlayer player, ItemStack stack, InteractionHand hand) {
+        // 0.8.4: wax and the axe on a Records Clerk work fed or not (4.2)
+        if (com.coolfreeze23.headinajar.copper.RecordsClerk.use(level, head, player, stack, hand)) return;
         Refuser refuser = Refuser.at(head);
         if (!head.fed()) {
             Refusals.deny(player, refuser, "desk.unfed");
@@ -453,7 +483,7 @@ public final class DeskJobs {
                     }
                     SuspiciousStewEffects.CODEC.encodeStart(NbtOps.INSTANCE, holder.getSuspiciousEffects()).ifSuccess(t -> rec.put("stew_effects", t));
                     stack.consume(1, player);
-                    level.playSound(null, pos, SoundEvents.MOOSHROOM_EAT, SoundSource.BLOCKS, 2, 1);
+                    level.playSound(null, pos, SoundEvents.MOOSHROOM_EAT, SoundSource.BLOCKS, 2, pitch(head));
                     level.sendParticles(ParticleTypes.EFFECT, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.05);
                     head.recordChanged();
                     line(head, player, "mooshroom.flower", stack.getHoverName());
@@ -489,7 +519,7 @@ public final class DeskJobs {
                 int ticks = Math.round(INSPECT / rate(head));
                 head.inspectUntil = level.getGameTime() + ticks;
                 level.blockEvent(pos, head.getBlockState().getBlock(), JarredHeadBlockEntity.EV_ADMIRE, ticks);
-                level.playSound(null, pos, SoundEvents.PIGLIN_ADMIRING_ITEM, SoundSource.BLOCKS, 1, 1);
+                level.playSound(null, pos, SoundEvents.PIGLIN_ADMIRING_ITEM, SoundSource.BLOCKS, 1, pitch(head));
                 voice(head, player, "piglin.inspect");
             }
             case "squid" -> {
@@ -500,7 +530,7 @@ public final class DeskJobs {
                 head.deskDay = day;
                 head.setChanged();
                 com.coolfreeze23.headinajar.form.FormActions.give(player, new ItemStack(Items.INK_SAC));
-                level.playSound(null, pos, SoundEvents.SQUID_SQUIRT, SoundSource.BLOCKS, 1, 1);
+                level.playSound(null, pos, SoundEvents.SQUID_SQUIRT, SoundSource.BLOCKS, 1, pitch(head));
                 line(head, player, "squid.ink");
             }
             case "allay" -> {
@@ -513,7 +543,7 @@ public final class DeskJobs {
                 stack.consume(1, player);
                 setAllayItem(level, head, one);
                 if (!held.isEmpty()) com.coolfreeze23.headinajar.form.FormActions.give(player, held);
-                level.playSound(null, pos, SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.BLOCKS, 1, 1);
+                level.playSound(null, pos, SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.BLOCKS, 1, pitch(head));
                 if (held.isEmpty()) line(head, player, "allay.took", one.getHoverName());
                 else line(head, player, "allay.swapped", one.getHoverName(), held.getHoverName());
             }
@@ -554,7 +584,7 @@ public final class DeskJobs {
         // 0.7.2: a cake that brings a grievance back to 40 ends it (Let Them Eat Cake)
         com.coolfreeze23.headinajar.staff.Grievances.check(head, f, player);
         head.setStaff(f);
-        level.playSound(null, head.getBlockPos(), SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 1, pitch(head));
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, head.getBlockPos().getX() + 0.5, head.getBlockPos().getY() + 1.0, head.getBlockPos().getZ() + 0.5, 6, 0.25, 0.2, 0.25, 0);
         player.displayClientMessage(Component.translatable("message.headinajar.staff.cake", Staff.name(f)), true);
         StaffBlocks.show(head, f);
@@ -575,7 +605,7 @@ public final class DeskJobs {
         }
         head.setBowl(JarredHeadBlockEntity.BOWL);
         if (!player.getAbilities().instabuild) player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
-        level.playSound(null, head.getBlockPos(), HeadSounds.SLURP.get(), SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), HeadSounds.SLURP.get(), SoundSource.BLOCKS, 1, pitch(head));
         hire(level, head, player);
         com.coolfreeze23.headinajar.Advance.grant(player, "lunch_is_served");
         // a piglin fed where it would turn is told so first
@@ -639,6 +669,8 @@ public final class DeskJobs {
         neighbours(level, pos, head, f, type);
         // 0.8.3: a fed Chief Happiness Officer within 8
         com.coolfreeze23.headinajar.airship.ChiefHappiness.dawn(level, pos.getCenter(), pos, f);
+        // 0.8.4: an unhired copper golem moved items within 8 (the Headcount Question)
+        com.coolfreeze23.headinajar.copper.Automation.dawn(level, pos.getCenter(), f);
         int seen = head.disliked | dislikedNow(level, pos, type);
         head.disliked = 0;
         for (String d : DISLIKES) {
@@ -671,7 +703,7 @@ public final class DeskJobs {
                 boolean two = Band.of(f).low() && !spared;
                 // 0.8.3: each tear carries its donor (Grief to Joy)
                 weep(level, head, com.coolfreeze23.headinajar.airship.Tears.counsellor(head, f, two ? 2 : 1));
-                level.playSound(null, pos, HeadSounds.GHAST_WEEP.get(), SoundSource.BLOCKS, 1, 1);
+                level.playSound(null, pos, HeadSounds.GHAST_WEEP.get(), SoundSource.BLOCKS, 1, pitch(head));
                 level.sendParticles(ParticleTypes.FALLING_WATER, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.25, 0.2, 0.25, 0);
                 // 0.8.3: the morning it hears its ghastling has grown up, its happy line is the one over the jar
                 if (joyful) {
@@ -692,7 +724,7 @@ public final class DeskJobs {
                 if (head.giftDue) {
                     head.giftDue = false;
                     for (ItemStack s : roll(level, BuiltInLootTables.CAT_MORNING_GIFT, EntityType.CAT, head, LootContextParamSets.GIFT)) give(level, head, s);
-                    level.playSound(null, pos, SoundEvents.CAT_PURR, SoundSource.BLOCKS, 1, 1);
+                    level.playSound(null, pos, SoundEvents.CAT_PURR, SoundSource.BLOCKS, 1, pitch(head));
                     voice(head, null, "cat.gift");
                 }
             }
@@ -805,7 +837,7 @@ public final class DeskJobs {
     private static void chicken(ServerLevel level, JarredHeadBlockEntity head, long now) {
         long d = level.getDayTime();
         if (d / 1000 == (d - PASS) / 1000) return;
-        level.playSound(null, head.getBlockPos(), HeadSounds.CHICKEN_HOUR.get(), SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), HeadSounds.CHICKEN_HOUR.get(), SoundSource.BLOCKS, 1, pitch(head));
         // day time 0 is six in the morning
         int hour = (int) ((d / 1000 + 6) % 12);
         line(head, null, "chicken.hour", hour == 0 ? 12 : hour);
@@ -833,7 +865,7 @@ public final class DeskJobs {
             level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 3, 0.1, 0.05, 0.1, 0.01);
         }
         if (breathed.size() > 512) breathed.values().removeIf(t -> now - t > PASS * 4);
-        if (any && level.random.nextInt(8) == 0) level.playSound(null, head.getBlockPos(), SoundEvents.BLAZE_BURN, SoundSource.BLOCKS, 0.5f, 1);
+        if (any && level.random.nextInt(8) == 0) level.playSound(null, head.getBlockPos(), SoundEvents.BLAZE_BURN, SoundSource.BLOCKS, 0.5f, pitch(head));
     }
 
     /** Whether a blaze head breathes on this furnace (tests). */
@@ -850,7 +882,7 @@ public final class DeskJobs {
         int left = (int) ((23000 - t) / PASS) + 1;
         if (level.random.nextInt(left) != 0) return;
         head.wailDay = day;
-        level.playSound(null, head.getBlockPos(), SoundEvents.GHAST_SCREAM, SoundSource.HOSTILE, 1.5f, 0.8f);
+        level.playSound(null, head.getBlockPos(), SoundEvents.GHAST_SCREAM, SoundSource.HOSTILE, 1.5f, 0.8f * pitch(head));
         line(head, null, "ghast.wail");
     }
 
@@ -870,7 +902,7 @@ public final class DeskJobs {
         head.inspectUntil = 0;
         CompoundTag rec = new CompoundTag();
         head.becomes(EntityType.ZOMBIFIED_PIGLIN, rec);
-        level.playSound(null, head.getBlockPos(), SoundEvents.PIGLIN_CONVERTED_TO_ZOMBIFIED, SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), SoundEvents.PIGLIN_CONVERTED_TO_ZOMBIFIED, SoundSource.BLOCKS, 1, pitch(head));
         level.sendParticles(ParticleTypes.SMOKE, head.getBlockPos().getX() + 0.5, head.getBlockPos().getY() + 1.0, head.getBlockPos().getZ() + 0.5, 12, 0.25, 0.3, 0.25, 0.02);
         line(head, null, "piglin.turned");
     }
@@ -879,7 +911,7 @@ public final class DeskJobs {
         head.inspectUntil = 0;
         if (head.entityType() != EntityType.PIGLIN) return;
         for (ItemStack s : roll(level, BuiltInLootTables.PIGLIN_BARTERING, EntityType.PIGLIN, head, LootContextParamSets.PIGLIN_BARTER)) give(level, head, s);
-        level.playSound(null, head.getBlockPos(), SoundEvents.PIGLIN_CELEBRATE, SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), SoundEvents.PIGLIN_CELEBRATE, SoundSource.BLOCKS, 1, pitch(head));
     }
 
     /** The allay's held item (its record's main hand), or empty. */
@@ -920,7 +952,7 @@ public final class DeskJobs {
                 Vec3 p = from.lerp(to, i / 6.0);
                 level.sendParticles(ParticleTypes.END_ROD, p.x, p.y + 0.3, p.z, 1, 0, 0, 0, 0);
             }
-            level.playSound(null, pos, SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.BLOCKS, 1, 1);
+            level.playSound(null, pos, SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.BLOCKS, 1, pitch(head));
             line(head, null, "allay.called", kind.getHoverName());
             return;
         }
@@ -940,7 +972,7 @@ public final class DeskJobs {
         }
         if (due == null || Math.abs(at - head.forecastFor) < PASS * 2) return;
         head.forecastFor = at;
-        level.playSound(null, head.getBlockPos(), HeadSounds.FROG_FORECAST.get(), SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, head.getBlockPos(), HeadSounds.FROG_FORECAST.get(), SoundSource.BLOCKS, 1, pitch(head));
         line(head, null, due);
     }
 
@@ -970,7 +1002,7 @@ public final class DeskJobs {
         if (!head.record().getBoolean("IsScreamingGoat")) return;
         long t = level.getDayTime() % 24000;
         if (t < 21000 || t - PASS >= 21000) return;
-        level.playSound(null, head.getBlockPos(), SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.BLOCKS, 1.5f, 1);
+        level.playSound(null, head.getBlockPos(), SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.BLOCKS, 1.5f, pitch(head));
         line(head, null, "goat.scream");
     }
 
@@ -995,7 +1027,7 @@ public final class DeskJobs {
             }
         }
         if (!done) return;
-        level.playSound(null, pos, SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, pos, SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.BLOCKS, 1, pitch(head));
         level.sendParticles(ParticleTypes.WITCH, c.x, c.y + 0.6, c.z, 8, 0.3, 0.3, 0.3, 0);
         line(head, null, "evoker.sheep");
     }

@@ -26,6 +26,8 @@ public final class HeadSpeak {
     public static final String FRAME = "speech.headinajar.frame";
     /** A big head's first line in its big jar (HR's part; the noise is the species'). */
     public static final String SNUG = "bell.headinajar.snug_fit";
+    /** 0.8.4: a downsized head's first ring. */
+    public static final String ROOMY = "bell.headinajar.roomy_fit";
 
     private HeadSpeak() {
     }
@@ -127,8 +129,43 @@ public final class HeadSpeak {
      * ({@code complaint.headinajar.<ns>.<path>.<id>}, listed in its staff file as {@code lines."complaint.<id>"}).
      */
     public static Component[] complaint(EntityType<?> type, net.minecraft.util.RandomSource random) {
+        return complaint(type, null, random);
+    }
+
+    /**
+     * As above, for a head in this jar: 0.8.4, a downsized head has one complaint more, "I used to be bigger than this."
+     * (a full-size head draws as it always did).
+     */
+    public static Component[] complaint(EntityType<?> type, String jar, net.minecraft.util.RandomSource random) {
+        if (com.coolfreeze23.headinajar.form.Downsizing.reduced(jar) && random.nextInt(COMPLAINTS.size() + 1) == COMPLAINTS.size()) {
+            return new Component[]{noise(type), Component.translatable("staff.headinajar.complaint.downsized")};
+        }
+        // 0.8.4: so has a giant's, reduced on intake: "I came in bigger than this."
+        if (com.coolfreeze23.headinajar.form.BigHeads.giant(type) && random.nextInt(COMPLAINTS.size() + 1) == COMPLAINTS.size()) {
+            return new Component[]{noise(type), Component.translatable("staff.headinajar.complaint.intake")};
+        }
         String id = COMPLAINTS.get(random.nextInt(COMPLAINTS.size()));
         String key = StaffTable.lines(type, "complaint." + id) > 0 ? "complaint.headinajar." + path(type) + "." + id : "staff.headinajar.complaint." + id;
+        return new Component[]{noise(type), Component.translatable(key)};
+    }
+
+    /** 0.8.4: the complaint about automation, made by staff who can see a copper golem at work ({@code staff.headinajar.complaint.<id>}). */
+    public static final String AUTOMATION = "automation";
+
+    /**
+     * 0.8.4: the same, by a head that can see a copper golem at work ({@code automation}): one complaint in three is
+     * about automation, in its own words where it has them (the zombie's). The golem's own head never makes it.
+     */
+    public static Component[] complaint(EntityType<?> type, net.minecraft.util.RandomSource random, boolean automation) {
+        return complaint(type, null, random, automation);
+    }
+
+    /** As above, for a head in this jar (a downsized head's own complaint among the others). */
+    public static Component[] complaint(EntityType<?> type, String jar, net.minecraft.util.RandomSource random, boolean automation) {
+        boolean golem = com.coolfreeze23.headinajar.copper.Copper.COPPER_GOLEM.equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type));
+        if (!automation || golem || random.nextInt(3) != 0) return complaint(type, jar, random);
+        String key = StaffTable.lines(type, "complaint." + AUTOMATION) > 0 ? "complaint.headinajar." + path(type) + "." + AUTOMATION
+                : "staff.headinajar.complaint." + AUTOMATION;
         return new Component[]{noise(type), Component.translatable(key)};
     }
 

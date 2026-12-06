@@ -78,7 +78,7 @@ public class GeneLibraryGameTests {
         }
         h.assertTrue(bare.isEmpty(), "carry no gene: " + bare);
         h.assertTrue(wrong.isEmpty(), "should carry none: " + wrong);
-        h.assertValueEqual(Gene.values().length, 92, "genes in the library (89, 0.8.2's two from fossils, 0.8.3's Cloud Nine)");
+        h.assertValueEqual(Gene.values().length, 94, "genes in the library (89, 0.8.2's two from fossils, 0.8.3's Cloud Nine, 0.8.4's two of the copper golem)");
         // the 49 genes of 0.6.1 keep their ordinals (the Splicer and saved strands use them)
         h.assertValueEqual(Gene.CHIMERIC_HARMONY.ordinal(), 48, "Chimeric Harmony's ordinal");
         h.assertValueEqual(Gene.RUMINANT_GUT.ordinal(), 49, "the first new gene's ordinal");
@@ -198,7 +198,7 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform")
     public static void pairsAreCounted(GameTestHelper h) {
-        h.assertValueEqual(Gene.SYNERGIES.size(), 28, "synergies");
+        h.assertValueEqual(Gene.SYNERGIES.size(), 29, "synergies");
         h.assertValueEqual(Gene.CONFLICTS.size(), 19, "conflicts");
         Set<String> seen = new HashSet<>();
         for (boolean synergy : new boolean[]{true, false}) {

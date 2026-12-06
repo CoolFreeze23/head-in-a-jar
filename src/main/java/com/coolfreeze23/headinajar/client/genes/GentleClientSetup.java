@@ -24,16 +24,20 @@ public final class GentleClientSetup {
         event.registerSpriteSet(GentleGenes.SCENT.get(), ScentParticle.Provider::new);
     }
 
-    /** The fleece on every creature's renderer (a host may be any of them) and on both player skins. */
+    /** The fleece and Patina's green on every creature's renderer (a host may be any of them) and on both player skins. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.AddLayers event) {
         for (EntityType<?> type : event.getEntityTypes()) {
-            if (event.getRenderer(type) instanceof LivingEntityRenderer living) living.addLayer(new FleeceLayer(living, null));
+            if (event.getRenderer(type) instanceof LivingEntityRenderer living) {
+                living.addLayer(new FleeceLayer(living, null));
+                living.addLayer(new PatinaLayer(living));
+            }
         }
         for (var skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof PlayerRenderer player) {
                 player.addLayer(new FleeceLayer(player, new HumanoidModel<>(event.getContext().bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
+                player.addLayer(new PatinaLayer(player));
             }
         }
     }

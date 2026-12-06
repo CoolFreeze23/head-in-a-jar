@@ -1,27 +1,32 @@
-"""Employee Mount (design C, the Cubicle): geometry.
+"""Employee Mount (design C, the Cubicle, 0.8.4 at true size): geometry.
 
     python art/machines/employee_mount/mount_geo.py      # writes employee_mount.bbmodel and its placeholder PNG
     python art/machines/employee_mount/mount_anim.py     # then the clips (--review: the review copy and variants)
 
-An office cubicle in miniature, bolted to the machine it staffs (the machine is behind it, at +Z). A partition panel
-14 wide and 18 tall stands against the machine: an ivory frame round a dark felt field 12x14 set 1 px back (a pale
-memo pinned to it), a brass cap rail at y 18-19 overhanging 1 px. A desk shelf 16x2x12 hangs off it on two steel
-brackets with a 1 px shadow gap behind it; a brass nameplate hangs on its front edge. At the desk's back centre the
-villager's specimen jar (K13 size 8: ring 8x1x8, glass 6x7x6 inset 1, lid 8x2x8) stands on a dark swivel
-foot, seen against the felt. On the desk: the telephone at the front left (+X, the viewer's
-left: a dark body with an ivory handset, bone `receiver`), a copper pay tray at the front right where the day's
-emerald stands, a low banker's lamp at the back left whose 4x2x4 shade is the lamp lens (green paid, dark unpaid,
-amber nitwit), and a rubber stamp at the back right (bone `stamp`). No mug.
+An office cubicle bolted to the machine it staffs (the machine is behind it, at +Z). 0.8.4: the employee sits in the
+real Life Support Jar at 1:1 (drawn by the game, 14.3 px across the base, 15.95 to the valve), which takes the whole
+desk, so the cubicle's parts move off the desk and up the partition, and the Mount stands two blocks tall (31 px).
+The Mount takes villagers only, and every villager fits the jar's own glass: no Overflow Bell ever stands here.
+
+Partition: 16 wide, up to y 30: ivory frame strips 2 deep (z 6..8) round a dark felt field set 1 px back (face at
+z 7), a rubber kick under it, a brass cap rail on top (y 30-31, overhanging 1 px in front). Desk: 16 x 2 x 14 (y 4-6,
+z -8..6) on two steel brackets; the jar stands on it at JAR, its back status light 0.2 px clear of the felt. On the
+desk's front edge the brass nameplate (left of centre as seen) and the staff badge (code, the viewer's left); a copper
+pay cup clipped to the front edge at the viewer's right, where the day's emerald stands.
+Up the felt: the telephone over the jar's left shoulder (+X, the viewer's left: a dark wall set, y 22-26) with its
+ivory handset hanging on its front (bone `receiver`); a steel shelf at the right (-X, y 21-22, over the lid) with the
+rubber stamp on it (bone `stamp`); between them a memo, pinned; and the banker's lamp hung from the cap rail over the
+lid, its 4x2x4 green shade the lamp lens (green paid, dark unpaid, amber nitwit), lighting the employee from above.
 
 Ten-block motions: paid, the stamp lifts 6 px and thumps at every profession tic; unpaid, every 2,400 ticks the
-handset jumps off the phone and stands upright beside the jar at the head's ear (6.7 px), held while the head shakes
-"no", then is slammed down.
+handset is taken off the wall set, carried forward over the lid and down in front of the glass at the head's cheek,
+held while the line is said, then hung up again.
 
-The head (code, never modelled): a villager head drawn at scale 7/16 (head 3.5x4.375x3.5 px, nose 0.875x1.75x0.875) inside the glass,
-neck at HEAD_NECK, facing -Z; its tics are code offsets about HEAD_PIVOT. The stand-in `standin_head` is that size.
+The head (code, never modelled): the villager's head at 1:1 in the real jar, JarredHeadRenderer.drawJar at JAR (the
+jar turns with the head past a little turn, as a player's does). The stand-in `standin_head` is its size.
 
 Coordinates: px, origin at the block's bottom centre, y up, front -Z, +X is the mount's right (the viewer's left).
-Rest height 19 (one block, draws 3 px into the cell above like a vanilla head on a block; no top cell).
+Rest height 31 (one block position, no top cell: the partition stands in the cell above, drawn and solid there).
 """
 import base64
 import json
@@ -37,99 +42,104 @@ import kit  # noqa: E402
 
 PATH = os.path.join(HERE, 'employee_mount.bbmodel')
 
-JAR = (0, 6, 0)               # the swivel foot's bottom centre on the desk top; ring 7-8, glass 8-15, lid 15-17
-HEAD_NECK = (0, 9.5, 0)       # the head's bottom centre (the villager head part's origin), facing -Z
-HEAD_PIVOT = (0, 11, 0)       # the head's centre: every code tic turns about this point
-HEAD_SCALE = 0.4375           # 7/16 of the vanilla villager head (8x10x8 + nose 2x4x2): 3.5x4.375x3.5 + nose
-RECEIVER_PIVOT = (5, 10, -5.5)
-STAMP_PIVOT = (-6, 6, -0.5)
+JAR = (0, 6, -1)              # the Life Support Jar's base centre on the desk top (base 6-7.1, lid to 20.3, valve to 22)
+HEAD_NECK = (0, 8.1, -1)      # the villager head's bottom centre in the jar (the stand-in's), facing -Z
+HEAD_PIVOT = (0, 12.1, -1)    # the head's centre: the stand-in's review turns are about this point
+HEAD_SCALE = 1.0              # 0.8.4: the head at its true size (8x10x8 + nose 2x4x2)
+RECEIVER_PIVOT = (6, 24, 3)   # the hanging handset's centre
+STAMP_PIVOT = (-5.5, 22, 1.5)  # the stamp die's bottom centre on the shelf
 
 
 def model():
     m = kit.Model('employee_mount', budget=2)
 
-    # ---- the partition: frame strips 3 deep (z 5..8) round a felt field set 1 px back (face at z 6), a back board
-    # behind the felt, a rubber kick under it (a shadow gap at the floor), a brass cap rail. One part (the frame).
+    # ---- the partition, 16 wide and 30 tall: frame strips round a felt field set 1 px back, a kick, the cap rail.
+    # One part (the frame).
     F = lambda n, f, t, mat='enamel': m.box(n, f, t, mat, part='frame')   # noqa: E731
-    F('frame_l', [-7, 1, 5], [-6, 18, 8])
-    F('frame_r', [6, 1, 5], [7, 18, 8])
-    F('frame_b', [-6, 1, 5], [6, 2, 8])
-    F('frame_t', [-6, 16, 5], [6, 18, 8])
-    F('back_board', [-6, 2, 7], [6, 16, 8])
-    m.box('felt', [-6, 2, 6], [6, 16, 7], 'rubber')
-    m.box('kick', [-6, 0, 6], [6, 1, 7], 'rubber')
-    m.box('rail', [-8, 18, 4], [8, 19, 7], 'brass')
+    F('frame_l', [-8, 1, 6], [-7, 30, 8])
+    F('frame_r', [7, 1, 6], [8, 30, 8])
+    F('frame_b', [-7, 1, 6], [7, 2, 8])
+    F('frame_t', [-7, 28, 6], [7, 30, 8])
+    m.box('felt', [-7, 2, 7], [7, 28, 8], 'rubber')
+    m.box('kick', [-8, 0, 7], [8, 1, 8], 'rubber')
+    m.box('rail', [-8, 30, 5], [8, 31, 8], 'brass')
 
-    # ---- the desk shelf on two brackets (into the felt), 1 px clear of the frame (the shadow line behind it);
-    # the nameplate on its front edge, hanging 1 px below it
-    m.box('desk', [-8, 4, -8], [8, 6, 4], 'enamel2')
-    m.box('bracket_l', [-5, 2, 2], [-3, 4, 6], 'steel')
-    m.box('bracket_r', [3, 2, 2], [5, 4, 6], 'steel')
-    m.box('nameplate', [-3, 3, -9], [3, 5, -8], 'brass')
+    # ---- the desk on two brackets (into the felt); the nameplate and the pay cup on its front edge
+    m.box('desk', [-8, 4, -8], [8, 6, 6], 'enamel2')
+    m.box('bracket_l', [3, 2, 2], [5, 4, 7], 'steel')
+    m.box('bracket_r', [-5, 2, 2], [-3, 4, 7], 'steel')
+    m.box('nameplate', [-3, 3, -9], [2, 5, -8], 'brass')
+    m.box('pay_cup', [-7, 3, -10], [-3, 6, -8], 'copper')
 
-    # ---- the specimen jar (K13 size 8) on a dark swivel foot; glass is the house clear glass (frame and streaks)
-    x, y, z = JAR
-    m.box('jar_swivel', [x - 2, y, z - 2], [x + 2, y + 1, z + 2], 'dsteel')
-    m.box('jar_ring', [x - 4, y + 1, z - 4], [x + 4, y + 2, z + 4], 'brass')
-    m.box('jar_glass', [x - 3, y + 2, z - 3], [x + 3, y + 9, z + 3], 'glass')
-    m.box('jar_lid', [x - 4, y + 9, z - 4], [x + 4, y + 11, z + 4], 'brass')
+    # ---- the telephone on the felt over the jar's left shoulder (+X): a dark wall set 4x4x3
+    m.box('phone', [3, 22, 4], [7, 26, 7], 'rubber')
 
-    # ---- the telephone at the front left (+X): a dark body 4x3x3; its handset is the bone `receiver`
-    m.box('phone', [3, 6, -7], [7, 9, -4], 'rubber')
+    # ---- the stamp's shelf on the felt at the right (-X), over the jar's lid (0.7 px clear of it), 7 deep so the
+    # lifted stamp stays in front of the cap rail
+    m.box('shelf', [-7, 21, 0], [-3, 22, 7], 'steel')
 
-    # ---- the pay tray at the front right (-X): the emerald stands in it when paid today
-    m.box('tray', [-7, 6, -7], [-3, 7, -4], 'copper')
-
-    # ---- a banker's lamp at the back left (+X), low under where the lifted receiver is held: a brass stem and a
-    # 4x2x4 shade that IS the lamp lens (the `state_lamp` element: green paid, dark unpaid, amber nitwit)
-    m.box('lamp_stem', [5, 6, 1], [7, 9, 3], 'brass')
+    # ---- the banker's lamp hung from the cap rail over the lid: a brass arm and the 4x2x4 shade that IS the lamp
+    # lens (the `state_lamp` element: green paid, dark unpaid, amber nitwit); it lights the employee from above
+    m.box('lamp_arm', [-1, 28, 1], [1, 30, 6], 'brass')
     m.group('state_lamp', 'static')
-    m.box('lamp_lens', [4, 9, 0], [8, 11, 4], 'lens', 'state_lamp')
-    m.locator('lamp', [6, 10, 0])
+    m.box('lamp_lens', [-2, 26, -2], [2, 28, 2], 'lens', 'state_lamp')
+    m.locator('lamp', [0, 26, 0])
 
-    # ---- a memo pinned to the felt, upper right (-X): makes the dark field a cubicle wall, not a doorway
-    m.box('memo', [-5, 12, 5], [-2, 15, 6], 'zinc')
+    # ---- a memo pinned to the felt between the telephone and the shelf, above the valve
+    m.box('memo', [-2, 23, 6], [1, 26, 7], 'zinc')
 
-    # ---- bone 1, the receiver: a handset (two 2x2x1 cups joined by a 2x1x1 grip along their tops, 6 long), ivory:
-    # light on the dark phone at rest, light on the dark felt when lifted to the ear
+    # ---- bone 1, the receiver: an ivory handset hanging on the wall set's front (two 2x2x1 cups facing the set,
+    # joined by a 2x2x1 grip in front of them, 6 tall); taken down to the glass at the head's cheek
     m.bone('receiver', list(RECEIVER_PIVOT))
-    m.box('receiver_ear', [6, 9, -6], [8, 11, -5], 'enamel', 'receiver', part='receiver')
-    m.box('receiver_mouth', [2, 9, -6], [4, 11, -5], 'enamel', 'receiver', part='receiver')
-    m.box('receiver_grip', [4, 10, -6], [6, 11, -5], 'enamel', 'receiver', part='receiver')
+    m.box('receiver_ear', [5, 25, 3], [7, 27, 4], 'enamel', 'receiver', part='receiver')
+    m.box('receiver_mouth', [5, 21, 3], [7, 23, 4], 'enamel', 'receiver', part='receiver')
+    m.box('receiver_grip', [5, 23, 2], [7, 25, 3], 'enamel', 'receiver', part='receiver')
 
-    # ---- bone 2, the rubber stamp at the back right (-X), the paid employee's work: a dark rubber die 4x1x3, a
-    # copper neck 2x3x1, a brass knob 4x2x3; lifts 6 px and thumps down at every profession tic while paid
+    # ---- bone 2, the rubber stamp on the shelf: a dark rubber die 3x1x3, a copper neck 1x3x1, a brass knob 3x2x3;
+    # lifts 6 px and thumps down at every profession tic while paid
     m.bone('stamp', list(STAMP_PIVOT))
-    m.box('stamp_die', [-8, 6, -2], [-4, 7, 1], 'rubber', 'stamp', part='stamp')
-    m.box('stamp_neck', [-7, 7, -1], [-5, 10, 0], 'copper', 'stamp', part='stamp')
-    m.box('stamp_knob', [-8, 10, -2], [-4, 12, 1], 'brass', 'stamp', part='stamp')
+    m.box('stamp_die', [-7, 22, 0], [-4, 23, 3], 'rubber', 'stamp', part='stamp')
+    m.box('stamp_neck', [-6, 23, 1], [-5, 26, 2], 'copper', 'stamp', part='stamp')
+    m.box('stamp_knob', [-7, 26, 0], [-4, 28, 3], 'brass', 'stamp', part='stamp')
 
     # ---- locators (static points: particles and sounds)
-    m.locator('jar_top', [0, 17.5, 0])       # payday sparkles over the lid
-    m.locator('ear', [5, 14.5, -0.5])        # where the lifted receiver is held
-    m.locator('phone', [5, 9, -5.5])       # the cradle (lift, clack, refusal rattle)
-    m.locator('tray', [-5, 7, -5.5])       # the coin's clink
-    m.locator('stamp', [-6, 6.5, -2.5])     # the stamp's thump (an ink puff, if any)
+    m.locator('jar_top', [JAR[0], JAR[1] + 16.5, JAR[2]])   # payday sparkles over the valve
+    m.locator('ear', [4, 12.5, -9])          # where the taken-down receiver is held, in front of the glass
+    m.locator('phone', [6, 24, 4])           # the wall set (lift, clack, refusal rattle)
+    m.locator('tray', [-5, 6, -9])           # the coin's clink in the pay cup
+    m.locator('stamp', [-5.5, 22.5, 1.5])    # the stamp's thump
 
     # ---- contents drawn by the game (stand-ins never exported)
-    m.anchor('pay', [-5, 7, -5.5], 'the emerald (FIXED, upright facing -Z, scale 0.25) while paid for today',
+    m.anchor('pay', [-5, 6, -9], 'the emerald (FIXED, upright facing -Z, scale 0.25) while paid for today',
              standin=((3, 3, 1), 'lens_ready'))
+    # the real Life Support Jar at 1:1 (drawn by JarredHeadRenderer.drawJar at JAR), to the whole pixel (the game's
+    # is 14.3 across the base and lid, 13 the glass, to 15.95 at the valve; pipes out to 7.8 each side)
+    x, y, z = JAR
+    g = m.group('standin_jar', None)
+    m.box('sj_base', [x - 7, y, z - 7], [x + 7, y + 1, z + 7], 'stand', g)
+    m.box('sj_glass', [x - 6.5, y + 1, z - 6.5], [x + 6.5, y + 13, z + 6.5], 'glass', g)
+    m.box('sj_lid', [x - 7, y + 13, z - 7], [x + 7, y + 14, z + 7], 'stand', g)
+    m.box('sj_valve', [x - 2, y + 14, z - 2], [x + 2, y + 16, z + 2], 'stand', g)
+    m.box('sj_pipe_l', [x + 6.5, y + 3, z - 0.5], [x + 7.5, y + 10, z + 0.5], 'stand', g)
+    m.box('sj_pipe_r', [x - 7.5, y + 3, z - 0.5], [x - 6.5, y + 10, z + 0.5], 'stand', g)
     # the head: its own stand-in group pivoted at the head's centre (review clips turn it to show the tics)
     m.bone('standin_head', list(HEAD_PIVOT))
-    # (its boxes are fractional: injected after the checks by post(); head_boxes() gives them)
+    # (its boxes are injected after the checks by post(); head_boxes() gives them)
     m.group('standin_mats', None, hidden=True)
     for i, mat in enumerate(('stand', 'standi')):
         m.box('si_mat_' + mat, [20 + 4 * i, 0, 20], [22 + 4 * i, 2, 22], mat, 'standin_mats')
 
-    # ---- shapes (Java cell coordinates; one block, the parts over 16 px are outline only)
-    m.shape('lower', (1, 0, 13, 15, 18, 16))      # partition
-    m.shape('lower', (0, 18, 12, 16, 19, 15))     # cap rail
-    m.shape('lower', (0, 4, 0, 16, 6, 12))        # desk (the nameplate overhangs 1 px in front: drawn, not solid)
-    m.shape('lower', (4, 6, 4, 12, 17, 12))       # jar
-    m.shape('lower', (10, 6, 1, 16, 11, 4))       # phone and receiver
-    m.shape('lower', (1, 6, 1, 5, 7, 4))          # tray
-    m.shape('lower', (12, 6, 8, 16, 11, 12))      # lamp
-    m.shape('lower', (0, 6, 6, 4, 12, 9))         # stamp at rest
+    # ---- shapes (Java cell coordinates; one block position, the partition, the shelf, the phone and the lamp solid
+    # in the cell above too: a large collision shape)
+    m.shape('lower', (0, 0, 14, 16, 30, 16))      # partition
+    m.shape('lower', (0, 30, 13, 16, 31, 16))     # cap rail
+    m.shape('lower', (0, 4, 0, 16, 6, 14))        # desk
+    m.shape('lower', (3, 2, 10, 13, 4, 15))       # its brackets
+    m.shape('lower', (1, 6, 0, 15, 20, 14))       # the jar
+    m.shape('lower', (6, 20, 5, 10, 22, 9))       # its valve
+    m.shape('lower', (11, 21, 10, 15, 27, 15))    # phone and receiver
+    m.shape('lower', (1, 21, 8, 5, 28, 15))       # shelf and stamp
+    m.shape('lower', (6, 26, 6, 10, 30, 14))      # lamp
     return m
 
 

@@ -2,7 +2,7 @@
   "entity": "minecraft:squid",
   "neck": [
     0,
-    0.6,
+    0.8625,
     0
   ],
   "blood": "cold",

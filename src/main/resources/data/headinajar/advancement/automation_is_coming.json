@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:non_human_resources",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "automation_is_coming"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_chest"
+    },
+    "title": {
+      "translate": "advancements.headinajar.automation_is_coming.title",
+      "fallback": "Automation Is Coming"
+    },
+    "description": {
+      "translate": "advancements.headinajar.automation_is_coming.description",
+      "fallback": "Hire a copper golem"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

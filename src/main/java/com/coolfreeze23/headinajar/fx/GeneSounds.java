@@ -23,6 +23,8 @@ public final class GeneSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SOB = sound("gene.quirk.sob");
     /** 0.8.3, Cloud Nine's cost: you hum the company jingle when it rains (a new sound of the mod's own). */
     public static final DeferredHolder<SoundEvent, SoundEvent> HUM = sound("gene.quirk.hum");
+    /** 0.8.4, Filing Instinct's cost: you tink when you file (a vanilla bell, borrowed). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> TINK = sound("gene.quirk.tink");
     public static final DeferredHolder<SoundEvent, SoundEvent> TONGUE = sound("gene.tongue");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPIT = sound("gene.spit");
     public static final DeferredHolder<SoundEvent, SoundEvent> PHASE = sound("gene.phase");

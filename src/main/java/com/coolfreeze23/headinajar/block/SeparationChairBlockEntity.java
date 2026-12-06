@@ -63,6 +63,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     public static final int CUT_TICK = ChairTimeline.CUT_COMMIT;
     /** What the chair has loaded in its jar slot, as the client draws it. */
     public static final int JAR_NONE = 0, JAR_WIDE = 1, JAR_COMPACT = 2;
+    /** 0.8.4: the jar a downsized patient's head is cut into, whatever jar was loaded: the Reduced Jar. */
+    public static final int JAR_REDUCED = 3;
     /** Where the jar went at the end: a Head Jar entity at the outlet, or piped into a Cradle. */
     public static final int HANDOFF_ENTITY = 0, HANDOFF_CRADLE = 1;
 
@@ -121,6 +123,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     private long opStart = -1;
     private UUID patient;
     private ItemStack inJar = ItemStack.EMPTY, inGoggles = ItemStack.EMPTY, inCollar = ItemStack.EMPTY;
+    /** 0.8.4: the patient under the blade is downsized: their head goes into a Reduced Jar (decided at the cut). */
+    private boolean inReduced;
     /** Decided at the point of no return, so the machine can fumble the head in front of everyone. */
     private boolean botched;
     /** Ticks the patient has been missing after the cut. */
@@ -170,6 +174,11 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
             case SLOT_SALINE -> stack.is(ModRegistry.SALINE_BOTTLE.get());
             default -> false;
         };
+    }
+
+    /** The jar the head under the blade goes into: the Reduced Jar for a downsized patient, else the loaded jar's. */
+    private int cutKind() {
+        return inReduced && !inJar.isEmpty() ? JAR_REDUCED : kindOf(inJar);
     }
 
     private static int kindOf(ItemStack jar) {
@@ -383,6 +392,11 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
             return Refusals.deny(player, this, "chair.blocked", Component.translatable(spaceName(blocked)));
         }
         patient = player.getUUID();
+        // 0.8.4: a downsized patient is issued a Reduced Jar at the signature, so the outlet shows the jar the head
+        // goes into for the whole operation, not the loaded jar until the cut
+        if (com.coolfreeze23.headinajar.form.Downsizing.reduced(player) && !items.getStackInSlot(SLOT_JAR).isEmpty()) {
+            jarKind = JAR_REDUCED;
+        }
         opTick = 0;
         opStart = level.getGameTime();
         botched = false;
@@ -587,8 +601,11 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         energy.set(energy.getEnergyStored() - energyCost());
         // the blade decides now: a worn one fumbles the head on the way to the jar, in front of everyone
         botched = Config.get(Config.BOTCH_ENABLED, true) && wear > 80 && level.random.nextInt(100) < (wear - 80) * 2;
+        // 0.8.4: a downsized head is cut into a Reduced Jar (the loaded jar is spent all the same, as stores' issue fee)
+        inReduced = level instanceof ServerLevel server && patient != null
+                && com.coolfreeze23.headinajar.form.Downsizing.reduced(server.getServer().getPlayerList().getPlayer(patient));
         // the jar slot is empty now, but the jar in use is still drawn
-        jarKind = kindOf(inJar);
+        jarKind = cutKind();
         changed();
     }
 
@@ -652,9 +669,10 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         sound(com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), 1, 1);
         // a Mason on staff halves blade wear
         setWear(wear + Math.round(5 * (1 - 0.5f * HeadJobs.staff(level, worldPosition, "mason"))));
-        lastJarKind = kindOf(inJar);
+        lastJarKind = cutKind();
         lastPatient = player.getUUID();
         inJar = inGoggles = inCollar = ItemStack.EMPTY;
+        inReduced = false;
         botched = false;
         finishAt = level.getGameTime();
         // her closing words come once the chime (or the botch's sting) is over
@@ -678,6 +696,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         }
         internal = false;
         inJar = inGoggles = inCollar = ItemStack.EMPTY;
+        inReduced = false;
         opTick = -1;
         opStart = -1;
         patient = null;
@@ -764,6 +783,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         tag.put("InGoggles", inGoggles.saveOptional(registries));
         tag.put("InCollar", inCollar.saveOptional(registries));
         tag.putBoolean("Botched", botched);
+        if (inReduced) tag.putBoolean("InReduced", true);
         if (onTray != null) tag.putUUID("OnTray", onTray);
     }
 
@@ -780,7 +800,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         inCollar = ItemStack.parseOptional(registries, tag.getCompound("InCollar"));
         botched = tag.getBoolean("Botched");
         onTray = tag.hasUUID("OnTray") ? tag.getUUID("OnTray") : null;
-        jarKind = opTick >= CUT_TICK ? kindOf(inJar) : kindOf(items.getStackInSlot(SLOT_JAR));
+        inReduced = tag.getBoolean("InReduced");
+        jarKind = opTick >= CUT_TICK ? cutKind() : kindOf(items.getStackInSlot(SLOT_JAR));
         opStart = -1;
     }
 

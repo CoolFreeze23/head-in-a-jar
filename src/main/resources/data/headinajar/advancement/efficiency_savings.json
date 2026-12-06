@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:clocking_in",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "efficiency_savings"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.headinajar.efficiency_savings.title",
+      "fallback": "Efficiency Savings"
+    },
+    "description": {
+      "translate": "advancements.headinajar.efficiency_savings.description",
+      "fallback": "Have a Time and Motion Study find the copper golems ahead"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

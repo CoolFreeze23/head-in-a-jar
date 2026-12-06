@@ -1,0 +1,224 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the copper golem's looks, board 2: the moves, each filmed every frame from the side and the front: Lean In
+# (at a chest), Nowhere to Put It (the shrug), Head Down (a scab), Arms Out (in the rain, the drips), the Sit-In, the
+# Rollback Shimmer (the flash, the old stage fading, the sparks), and the picket: a striking golem holding its card.
+# Setup: noon frozen, mobs off; golems summoned waxed at their stage and hired by real use of the Staff Lanyard, then
+# held still (NoAI); each move by golemfx, a stand-in sender with the memo's exact fields (the senders are the chest's,
+# the union's and the Wellness Point's, other features' code); the carry by golemcargo; the rain by /weather; the
+# strike's stage change by NBT; the strike itself by a real Time Clock, Clipboard and Lanyard, then gradeforcheck and
+# strikeforcheck (a strike otherwise needs a week of neglect).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+wait 10
+bystander spawn 0 -60 -4 0
+wait 10
+bystander mark
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+setblock 0 -60 3 minecraft:chest[facing=south]
+summon minecraft:copper_golem 0.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],Tags:["lean"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem 4.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],Tags:["shrug"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+summon minecraft:copper_golem 8.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],Tags:["scab"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem -4.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],Tags:["well"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"weathered"}
+summon minecraft:copper_golem -8.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],Tags:["sit"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"oxidized"}
+wait 5
+tp @s 0.5 -60 3.9 0 0
+wait 3
+lookpos 0.5 -59.45 5.5
+key use
+wait 20
+tp @e[tag=lean] 0.5 -60 5.5 180 0
+tp @s 4.5 -60 3.9 0 0
+wait 3
+lookpos 4.5 -59.45 5.5
+key use
+wait 20
+tp @e[tag=shrug] 4.5 -60 5.5 180 0
+tp @s -4.5 -60 3.9 0 0
+wait 3
+lookpos -4.5 -59.45 5.5
+key use
+wait 20
+tp @e[tag=well] -4.5 -60 5.5 180 0
+tp @s -8.5 -60 3.9 0 0
+wait 3
+lookpos -8.5 -59.45 5.5
+key use
+wait 20
+tp @e[tag=sit] -8.5 -60 5.5 180 0
+tp @s 4.5 -60 4 0 0
+wait 3
+golemcargo minecraft:cobblestone*1
+tp @s 0.5 -60 4 0 0
+wait 3
+golemcargo minecraft:wheat*6
+item replace entity @e[tag=well] armor.head with headinajar:hard_hat
+item replace entity @e[tag=sit] armor.head with headinajar:hard_hat
+item replace entity @e[tag=scab] weapon.mainhand with minecraft:copper_ingot
+item replace entity @s hotbar.0 with minecraft:air
+wait 30
+gamemode spectator
+hud off
+# --- Lean In, at the chest: from the side, then the front ---
+tp @s 2.9 -60.82 5.5 0 0
+wait 3
+lookpos 0.5 -59.4 5.5
+wait 5
+frames f_lean_side 30
+golemfx lean 1 lean
+wait 35
+tp @s -1.4 -60.62 3.9 0 0
+wait 3
+lookpos 0.5 -59.4 5.5
+wait 5
+frames f_lean_three_quarter 30
+golemfx lean 1 lean
+wait 35
+golemfx lean 1 lean
+wait 7
+tp @s 2.9 -60.82 5.5 0 0
+wait 3
+lookpos 0.5 -59.4 5.5
+wait 0
+shot d_lean_mid
+# --- Nowhere to Put It: the block up to its face, the head shaken ---
+tp @s 4.5 -60.72 3.3 0 0
+wait 3
+lookpos 4.5 -59.1 5.5
+wait 5
+frames f_shrug_front 34
+golemfx shrug 1 shrug
+wait 40
+tp @s 6.9 -60.82 5.5 0 0
+wait 3
+lookpos 4.5 -59.4 5.5
+wait 5
+frames f_shrug_side 34
+golemfx shrug 1 shrug
+wait 40
+# --- Head Down: a wild golem ducks its head going in, and lifts it coming out ---
+tp @s 10.9 -60.82 5.5 0 0
+wait 3
+lookpos 8.5 -59.4 5.5
+wait 5
+frames f_scab_side 60
+golemfx scab 1 scab
+wait 30
+golemfx scab 0 scab
+wait 35
+tp @s 8.5 -60.72 3.3 0 0
+wait 3
+lookpos 8.5 -59.1 5.5
+wait 5
+frames f_scab_front 60
+golemfx scab 1 scab
+wait 30
+golemfx scab 0 scab
+wait 35
+golemfx scab 1 scab
+wait 20
+tp @s 8.5 -60.72 3.3 0 0
+wait 3
+lookpos 8.5 -59.1 5.5
+wait 3
+shot d_scab
+golemfx scab 0 scab
+wait 10
+# --- the Wellness Point in a storm: arms out (drips off the fingers), then the Sit-In ---
+weather thunder
+wait 40
+tp @s -4.5 -60.72 3.3 0 0
+wait 3
+lookpos -4.5 -59.1 5.5
+wait 5
+frames f_arms_out 120
+golemfx wellness 1 well
+wait 80
+golemfx wellness 0 well
+wait 45
+golemfx wellness 1 well
+wait 20
+tp @s -4.5 -60.72 3.3 0 0
+wait 3
+lookpos -4.5 -59.1 5.5
+wait 3
+shot d_arms_out
+tp @s -2.1 -60.82 5.5 0 0
+wait 3
+lookpos -4.5 -59.4 5.5
+wait 3
+shot d_arms_out_side
+tp @s -4.5 -59.02 -4.5 0 0
+wait 3
+lookpos -4.5 -59.4 5.5
+wait 3
+shot d_arms_out_far10
+tp @s -6.1 -60.82 5.5 0 0
+wait 3
+lookpos -8.5 -59.4 5.5
+wait 5
+frames f_sit_side 80
+golemfx wellness 2 sit
+wait 50
+golemfx wellness 0 sit
+wait 35
+golemfx wellness 2 sit
+wait 20
+tp @s -8.5 -60.72 3.3 0 0
+wait 3
+lookpos -8.5 -59.1 5.5
+wait 3
+shot d_sit
+tp @s -6.1 -60.82 5.5 0 0
+wait 3
+lookpos -8.5 -59.4 5.5
+wait 3
+shot d_sit_side
+# --- the Rollback Shimmer: struck at the rod, back a stage ---
+tp @s -4.5 -60.72 3.3 0 0
+wait 3
+lookpos -4.5 -59.1 5.5
+wait 5
+frames f_struck 70
+wait 4
+golemfx struck 2 well
+data merge entity @e[tag=well,limit=1] {weather_state:"exposed",next_weather_age:-2L}
+wait 70
+wait 100
+tp @s -4.5 -60.72 3.3 0 0
+wait 3
+lookpos -4.5 -59.1 5.5
+wait 3
+shot d_struck_after
+golemfx wellness 0 well
+golemfx wellness 0 sit
+weather clear
+wait 30
+# --- by night: the rain, arms out, the hat's lamp ---
+time set 18000
+weather thunder
+golemfx wellness 1 well
+wait 40
+tp @s -4.5 -60.72 3.3 0 0
+wait 3
+lookpos -4.5 -59.1 5.5
+wait 3
+shot n_arms_out
+tp @s -4.5 -59.02 -4.5 0 0
+wait 3
+lookpos -4.5 -59.4 5.5
+wait 3
+shot n_arms_out_far10
+golemfx wellness 0 well
+weather clear
+time set 6000
+wait 30
+bystander packets headinajar

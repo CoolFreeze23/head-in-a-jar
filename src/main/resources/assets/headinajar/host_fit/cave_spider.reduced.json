@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "entity": "minecraft:cave_spider",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body0"
+    },
+    "at": [
+      0.0,
+      -6.0,
+      -3.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "special_annexe_small",
+      "texture": "special_annexe_small",
+      "bones": [
+        "annexe"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "body0"
+      },
+      "at": [
+        0.0,
+        -6.0,
+        -3.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "special_annexe_small",
+      "texture": "special_annexe_small",
+      "bones": [
+        "socket"
+      ],
+      "seat": true
+    }
+  ],
+  "size": "reduced"
+}

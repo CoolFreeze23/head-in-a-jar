@@ -142,6 +142,7 @@ import gen_p16_decisions; gen_p16_decisions.run(EN, PT, write, shaped)  # what a
 import gen_p39_dna; gen_p39_dna.early(EN, PT)  # the 0.6.2 genes' names and carriers, before the lists of who carries what
 import gen_p46_heritage; gen_p46_heritage.early(EN, PT)  # the 0.8.2 fossil genes' names and carriers, likewise
 import gen_p47_airship; gen_p47_airship.early(EN, PT)  # the 0.8.3 gene's name and carrier, likewise
+import gen_p48_copper; gen_p48_copper.early(EN, PT)  # the 0.8.4 genes' names and carriers, likewise
 import gen_p16_repairs3; gen_p16_repairs3.run(EN, PT, write, shaped)  # warnings before a costly knock, deaths, lab and chair repairs
 import gen_p13_chair
 gen_p13_chair.run(EN, PT, write, shaped)
@@ -177,6 +178,11 @@ import gen_p44_supplier; gen_p44_supplier.run(EN, PT, write, shaped)  # the 0.8.
 import gen_p45_sniffer; gen_p45_sniffer.run(EN, PT, write, shaped)  # the 0.8.1 release: the sniffer host, sniffer staff, the sniffer head's new jobs
 import gen_p46_heritage; gen_p46_heritage.run(EN, PT, write, shaped)  # the 0.8.2 release: archaeology done by the company
 import gen_p47_airship; gen_p47_airship.run(EN, PT, write, shaped)  # the 0.8.3 release: the company airship, the happy ghast at work
+import gen_p48_copper; gen_p48_copper.run(EN, PT, write, shaped)  # the 0.8.4 release: the copper workforce, the golem at work and in retirement
+import gen_p48_hostfit; gen_p48_hostfit.run(EN, PT, write, shaped)  # 0.8.4: jars fitted to their hosts' bodies
+import gen_p49_downsizing; gen_p49_downsizing.run(EN, PT, write, shaped)  # 0.8.4: Downsizing, the Reduced Jar, Rehydration
+import gen_p50_bigheads; gen_p50_bigheads.run(EN, PT, write, shaped)  # 0.8.4: big heads at their true size: the Overflow Bell, Intake Reduction
+import gen_p51_gallery; gen_p51_gallery.run(EN, PT, write, shaped)  # 0.8.4: the Board's Gallery (the Cerebral Array at true size)
 import gen_p27_clarity; gen_p27_clarity.run(EN, PT, write, shaped)  # HUD, tooltips, memos, career advancements, the handbook
 assert set(EN) == set(PT), set(EN) ^ set(PT)
 write('assets/headinajar/lang/en_us.json', EN)

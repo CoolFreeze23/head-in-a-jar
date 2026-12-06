@@ -189,8 +189,9 @@ class Model:
                 errors.append('%s: unknown material %s' % (name, mat))
         drawn = self.drawn()
         top = max(c[2][1] for c in drawn)
-        if top > 32 + 1e-6:
-            errors.append('rest height %.1f px over 32' % top)
+        limit = getattr(self, 'max_height', 32)       # 0.8.4: a machine at true size may stand taller (it says so)
+        if top > limit + 1e-6:
+            errors.append('rest height %.1f px over %d' % (top, limit))
         nb = len(self.bone_names())
         if nb > self.budget or nb > 12:
             errors.append('%d bones against a budget of %d' % (nb, self.budget))

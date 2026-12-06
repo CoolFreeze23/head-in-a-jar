@@ -1,0 +1,115 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the copper golem's looks, board 3: the picket. Two hired copper golems at a Time Clock walk out: each holds
+# its card in front of it with both hands, the Rep with the rosette; by day, by night, from 10 blocks.
+# Setup: noon frozen, mobs off; the clock placed and the golems hired and assigned by real use of the Time Clock,
+# the Staff Lanyard and the Clipboard; grades by gradeforcheck and the walk-out by strikeforcheck (a strike otherwise
+# needs a week of neglect and a dawn); then held still (NoAI) so the board keeps its places.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+wait 10
+summon minecraft:copper_golem 0.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["p1"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem 2.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["p2"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+wait 5
+tp @s -2.5 -60 2 0 0
+wait 3
+lookpos -2.5 -60.05 4.5
+item replace entity @s weapon.mainhand with headinajar:time_clock
+wait 3
+key use
+wait 30
+item replace entity @s weapon.mainhand with headinajar:staff_lanyard
+tp @s 0.5 -60 2.9 0 0
+wait 3
+lookpos 0.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=p1] 0.5 -60 4.5 180 0
+tp @s 2.5 -60 2.9 0 0
+wait 3
+lookpos 2.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=p2] 2.5 -60 4.5 180 0
+item replace entity @s weapon.mainhand with headinajar:clipboard
+tp @s -2.5 -60 2 0 0
+wait 3
+lookpos -2.5 -59.5 4.5
+wait 3
+key use
+wait 30
+tp @s 0.5 -60 2.9 0 0
+wait 3
+lookpos 0.5 -59.45 4.5
+wait 3
+key use
+wait 30
+tp @s 2.5 -60 2.9 0 0
+wait 3
+lookpos 2.5 -59.45 4.5
+wait 3
+key use
+wait 30
+tp @s 1.5 -60 4.5 0 0
+wait 3
+gradeforcheck 1
+wait 5
+tp @s 0.5 -60 3.6 0 0
+wait 3
+gradeforcheck 2 0.8
+wait 5
+strikeforcheck 2
+wait 40
+data merge entity @e[tag=p1,limit=1] {NoAI:1b}
+data merge entity @e[tag=p2,limit=1] {NoAI:1b}
+tp @e[tag=p1] 0.5 -60 4.5 180 0
+tp @e[tag=p2] 2.5 -60 4.5 180 0
+item replace entity @s weapon.mainhand with minecraft:air
+wait 30
+inspect near copper_golem 8
+gamemode spectator
+hud off
+tp @s 1.5 -60.62 1.2 0 0
+wait 3
+lookpos 1.5 -59.5 4.5
+wait 10
+shot d_picket
+tp @s 0.9 -60.97 3 0 0
+wait 3
+lookpos 0.5 -59.35 4.5
+wait 10
+shot d_picket_p1
+tp @s 2.1 -60.97 3 0 0
+wait 3
+lookpos 2.5 -59.35 4.5
+wait 10
+shot d_picket_p2
+tp @s 5.5 -60.72 3.5 0 0
+wait 3
+lookpos 1.5 -59.5 4.5
+wait 10
+shot d_picket_side
+tp @s 1.5 -59.02 -5.5 0 0
+wait 3
+lookpos 1.5 -59.5 4.5
+wait 10
+shot d_picket_far10
+time set 18000
+wait 30
+tp @s 1.5 -60.62 1.2 0 0
+wait 3
+lookpos 1.5 -59.5 4.5
+wait 10
+shot n_picket
+tp @s 1.5 -59.02 -5.5 0 0
+wait 3
+lookpos 1.5 -59.5 4.5
+wait 10
+shot n_picket_far10

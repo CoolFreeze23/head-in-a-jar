@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "entity": "minecraft:sheep",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "rot": [
+      -90.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.8
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_bracket",
+      "texture": "stables_bracket",
+      "bones": [
+        "sheep"
+      ],
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

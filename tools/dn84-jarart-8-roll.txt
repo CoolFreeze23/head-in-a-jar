@@ -1,0 +1,59 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the Reduced Jar rolling: the real player, downsized in a Reduced Jar fitted with wheels and its wheels down
+# (drive), rolls east past a fixed side camera by real walking input, by day and by night. Setup: noon frozen, mobs
+# off; the jar by the jar verb and the operator's downsize; the wheels by fit and drive; the camera by watch.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+tp @s 20.5 -60 6.5 -90 0
+wait 10
+jar
+wait 10
+tp @e[type=headinajar:headless_body] -40 -60 -40
+headoffice downsize @s
+wait 25
+fit wheels
+wait 5
+drive
+wait 25
+tp @s 20.5 -60 6.5 -90 0
+wait 10
+inspect me
+hud off
+watch 22.5 -59.3 9.5 146 10
+wait 10
+shot roll_day_still
+watch 25.0 -59.2 10.5 180 6
+wait 10
+frames roll_day 70
+walk 1
+wait 10
+shot roll_day_a
+wait 10
+shot roll_day_b
+wait 10
+walk 0
+wait 20
+inspect me
+watch off
+time set 18000
+wait 25
+tp @s 20.5 -60 6.5 -90 0
+wait 10
+watch 22.5 -59.3 9.5 146 10
+wait 10
+shot roll_night_still
+watch 25.0 -59.2 10.5 180 6
+wait 10
+walk 1
+wait 15
+shot roll_night
+walk 0
+wait 10
+watch off

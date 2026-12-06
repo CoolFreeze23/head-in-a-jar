@@ -15,6 +15,10 @@ BONES = {
     'cat': {'head': [[0.0, 15.0, -9.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 12.0, -10.0, 90.0, 0.0, 0.0]]},
     'cave_spider': {'head': [[0.0, 15.0, -3.0, 0.0, 0.0, 0.0]], 'body1': [[0.0, 15.0, 9.0, 0.0, 0.0, 0.0]]},
     'chicken': {'head': [[0.0, 15.0, -4.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 16.0, 0.0, 90.0, 0.0, 0.0]]},
+    # 0.8.4: the copper golem exists only with the supplier; vanilla 26.2's layer definition (the supplier's has the
+    # same parts and pivots, its mesh not moved down 24 px: every part's own space is the same), written with the
+    # ground at y 24 like the rest of this table
+    'copper_golem': {'body': [[0.0, 19.0, 0.0, 0.0, 0.0, 0.0]], 'body/head': [[0.0, 19.0, 0.0, 0.0, 0.0, 0.0], [0.0, -6.0, 0.0, 0.0, 0.0, 0.0]], 'body/right_arm': [[0.0, 19.0, 0.0, 0.0, 0.0, 0.0], [-4.0, -6.0, 0.0, 0.0, 0.0, 0.0]], 'body/left_arm': [[0.0, 19.0, 0.0, 0.0, 0.0, 0.0], [4.0, -6.0, 0.0, 0.0, 0.0, 0.0]]},
     'cow': {'head': [[0.0, 4.0, -8.0, 0.0, 0.0, 0.0]], 'body': [[0.0, 5.0, 2.0, 90.0, 0.0, 0.0]]},
     'dolphin': {'body': [[0.0, 22.0, -5.0, 0.0, 0.0, 0.0]], 'body/head': [[0.0, 22.0, -5.0, 0.0, 0.0, 0.0], [0.0, -4.0, -3.0, 0.0, 0.0, 0.0]]},
     'donkey': {'body': [[0.0, 11.0, 5.0, 0.0, 0.0, 0.0]], 'head_parts': [[0.0, 4.0, -12.0, 30.0, 0.0, 0.0]], 'head_parts/head': [[0.0, 4.0, -12.0, 30.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]},

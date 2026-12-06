@@ -38,8 +38,10 @@ public final class WorkTable {
     public static final String HAULING = "hauling", SORTING = "sorting", FARMING = "farming", SECURITY = "security";
     /** 0.8.1: the sniffer's dig for the company ({@code jobs.Survey}); a nose reads it, nobody else. */
     public static final String SURVEY = "survey";
+    /** 0.8.4: the copper golem's own method ({@code jobs.ContractSorting}); offered only where the supplier registers the golem. */
+    public static final String CONTRACT_SORTING = "contract_sorting";
     /** The jobs in the order screen's order (a card's look is its place here: new jobs go at the end). */
-    public static final java.util.List<String> JOBS = java.util.List.of(HAULING, SORTING, FARMING, SECURITY, SURVEY);
+    public static final java.util.List<String> JOBS = java.util.List.of(HAULING, SORTING, FARMING, SECURITY, SURVEY, CONTRACT_SORTING);
 
     /** One species' (or profession's) work row. */
     public record Spec(String hire, Map<String, Float> jobs, Map<String, String> cannot, String shift, int carry, int carryItems,

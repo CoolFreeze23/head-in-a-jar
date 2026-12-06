@@ -1,0 +1,39 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: heads on leave, retaken in first person with the HUD on, with VB, so the hand, the shelf and
+# the action-bar lines are in one frame. Real input: a cow's jarred head put on an oak shelf by use and taken down
+# again by use. Setup (named): noon frozen, mobs off; the shelves by setblock (as in ca-13); the jarred head given;
+# the GUI scale; a wait for the welcome memo to fade.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+setblock 0 -60 4 minecraft:oak_shelf[facing=north]
+setblock 0 -59 4 minecraft:oak_shelf[facing=north]
+item replace entity @s hotbar.0 with headinajar:jarred_head[custom_data={Type:"minecraft:cow",Entity:{id:"minecraft:cow"}}]
+tp @s 0.5 -60 1.6 0 25
+wait 200
+hotbar 1
+guiscale 3
+hud on
+view 0
+lookpos 0.5 -59.6 4.0
+wait 10
+fpscap 30
+frames f_shelf2 300
+wait 20
+lookpos 0.5 -59.6 4.0
+key use
+wait 110
+lookpos 0.5 -59.6 4.0
+key use
+wait 130
+fpscap 60
+guiscale 0
+inspect block 0 -60 4

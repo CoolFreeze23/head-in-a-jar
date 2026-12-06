@@ -24,6 +24,10 @@ public final class LabScreens {
     }
 
     public static void register(RegisterMenuScreensEvent event) {
+        // 0.8.4: the Downsizing Tank (head, sponge, saline in; head, wet sponge, bottle, surplus module out)
+        event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.DOWNSIZING_TANK).get(), (LabMenu menu, Inventory inv, Component title) ->
+                new MachineScreen<>(menu, inv, title).energy(com.coolfreeze23.headinajar.block.DownsizingTank.CAPACITY)
+                        .arrow(72, 35, 1, com.coolfreeze23.headinajar.block.DownsizingTank.TICKS));
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.CENTRIFUGE).get(), (LabMenu menu, Inventory inv, Component title) ->
                 new MachineScreen<>(menu, inv, title).energy(20_000).arrow(72, 35, 1, LabMachines.Centrifuge.TICKS));
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.INJECTION_RIG).get(), (LabMenu menu, Inventory inv, Component title) ->

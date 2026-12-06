@@ -331,6 +331,8 @@ public final class GeneticsItems {
             for (Serum.Entry e : serum.genes()) genes.add(e.gene());
             for (Gene[] pair : Gene.SYNERGIES) if (genes.contains(pair[0]) && genes.contains(pair[1])) com.coolfreeze23.headinajar.Advance.grant(player, "synergy");
             if (target instanceof com.coolfreeze23.headinajar.entity.MechaEntity && Genetics.genes(target).strengths().size() >= 5) com.coolfreeze23.headinajar.Advance.grant(player, "chimera");
+            // 0.8.4: Filing Instinct's arrival line
+            com.coolfreeze23.headinajar.genetics.CopperGenes.injected(player, genes, target);
         }
 
         private static void reportOnly(ServerPlayer player, Genetics.Result result) {
@@ -351,6 +353,8 @@ public final class GeneticsItems {
                     }
                     // Fetch needs an off hand: a host or a mecha has none
                     if (e.gene() == Gene.FETCH) tooltip.add(Component.translatable("gene.headinajar.fetch.no_hand").withStyle(ChatFormatting.DARK_GRAY));
+                    // Filing Instinct files pickups: a mecha picks nothing up
+                    if (e.gene() == Gene.FILING_INSTINCT) tooltip.add(Component.translatable("gene.headinajar.filing_instinct.no_mecha").withStyle(ChatFormatting.DARK_GRAY));
                 }
                 tooltip.add(Component.translatable("item.headinajar.serum.stats", serum.stability(), serum.load(),
                         Math.round(Genetics.mutationChance(serum.stability()) * 100)).withStyle(ChatFormatting.GRAY));

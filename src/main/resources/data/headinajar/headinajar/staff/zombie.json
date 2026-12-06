@@ -13,7 +13,8 @@
   "lines": {
     "complaint.pension": 1,
     "complaint.broth": 1,
-    "goodbye": 1
+    "goodbye": 1,
+    "complaint.automation": 1
   },
   "work": {
     "hire": true,

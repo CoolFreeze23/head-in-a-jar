@@ -121,6 +121,8 @@ public class SurgicalSawItem extends Item {
             // the file goes with the head (one copy, on the head's own data)
             StaffFile file = Staff.register(mob, server, "jarred", true);
             Staff.write(head, file);
+            // 0.8.4: a giant's head is reduced on intake; an oversize head gets its bell
+            com.coolfreeze23.headinajar.form.BigHeads.admit(head, server.serverLevel(), server);
             if (whole) {
                 // a slime splits when it is removed dead: it is the size it was on the head's record, and one now
                 if (mob instanceof net.minecraft.world.entity.monster.Slime slime) slime.setSize(1, false);

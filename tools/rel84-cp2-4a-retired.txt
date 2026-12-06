@@ -1,0 +1,367 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client pass 2, item 4a: the Roster's Retired section in Portuguese after its fix (two-row lines, the empty
+# Roster's short note and the section's scroll); the pension scene of tools/rel84-bd-4-pension.txt, cut down.
+# Four golems retire as statues; one renamed on the Roster to a long name (16 characters, the most a name may have) and
+# made a Team Lead, so its line must give way; three nuggets in the Pay Drawer, so at dawn three pensions are paid
+# and one is OWED. The Roster opened by hand on an empty roster (every retiree, each line's end); then five cows hired
+# and the Roster opened again and scrolled to the section. Day and night.
+# Real input: the Time Clock placed; the golems built by hand from weathered copper and hired by the Staff Lanyard;
+# the rename typed on the Roster; the nuggets shift-clicked into the Pay Drawer; the Roster opened, scrolled; the cows
+# hired by the Lanyard.
+# Setup (named): noon frozen, mobs off; items given; each new golem and cow held still (NoAI) for its hire; the golems
+# set in a row; one made a Team Lead by teamleadforpromotion; their weathering timers run out by data merge (a stage
+# takes the game weeks); the dawn by /time add; night by /time; the camera a spectator for the row's shots.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:staff_lanyard 9
+item replace entity @s hotbar.2 with minecraft:weathered_copper 4
+item replace entity @s hotbar.3 with minecraft:carved_pumpkin 4
+item replace entity @s hotbar.4 with minecraft:copper_nugget 3
+# --- the clock by real use ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+# --- four golems built by hand, each held still, tagged and hired ---
+tp @s -7.5 -60 9.5 0 30
+wait 3
+hotbar 3
+lookpos -7.5 -60.05 12.5
+key use
+wait 5
+hotbar 4
+lookpos -7.5 -59.05 12.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=-7.5,y=-59,z=12.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","ga"]}
+wait 10
+hotbar 2
+lookpos -7.5 -58.5 12.5
+key use
+wait 10
+tp @s -4.5 -60 9.5 0 30
+wait 3
+hotbar 3
+lookpos -4.5 -60.05 12.5
+key use
+wait 5
+hotbar 4
+lookpos -4.5 -59.05 12.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=-4.5,y=-59,z=12.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gb"]}
+wait 10
+hotbar 2
+lookpos -4.5 -58.5 12.5
+key use
+wait 10
+tp @s 0.5 -60 9.5 0 30
+wait 3
+hotbar 3
+lookpos 0.5 -60.05 12.5
+key use
+wait 5
+hotbar 4
+lookpos 0.5 -59.05 12.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=0.5,y=-59,z=12.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gc"]}
+wait 10
+hotbar 2
+lookpos 0.5 -58.5 12.5
+key use
+wait 10
+tp @s 6.5 -60 9.5 0 30
+wait 3
+hotbar 3
+lookpos 6.5 -60.05 12.5
+key use
+wait 5
+hotbar 4
+lookpos 6.5 -59.05 12.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=6.5,y=-59,z=12.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gd"]}
+wait 10
+hotbar 2
+lookpos 6.5 -58.5 12.5
+key use
+wait 10
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+hotbar 9
+tp @s 0.5 -60 -2.5 0 30
+wait 200
+inspect near copper_golem 20
+# --- held still and set in a row; gc made a Team Lead ---
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+tp @e[tag=ga] -5.5 -60 3.5 180 0
+tp @e[tag=gb] -2.5 -60 3.5 180 0
+tp @e[tag=gc] 0.5 -60 3.5 180 0
+tp @e[tag=gd] 3.5 -60 3.5 180 0
+tp @s 0.5 -60 1.8 0 0
+wait 5
+teamleadforpromotion
+stafffile copper_golem
+# --- the Roster with the four golems on it; every row's name to find the Team Lead's (row by row) ---
+tp @s 0.5 -60 -2.0 0 30
+wait 3
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot a_roster_golems
+widgets
+at rel 30 40
+wait 5
+shot a_row0_picked
+at rel 30 50
+wait 5
+shot a_row1_picked
+at rel 30 60
+wait 5
+shot a_row2_picked
+at rel 30 70
+wait 5
+shot a_row3_picked
+press escape
+wait 5
+# --- the rename: row 2 (the third hired, gc, the Team Lead if the roster keeps the order of hire) ---
+tp @s 0.5 -60 -2.0 0 30
+wait 3
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+at rel 30 60
+wait 5
+widget "Rename"
+wait 5
+type Verdigris Junior
+wait 3
+shot a_rename_typed
+press enter
+wait 20
+shot a_renamed
+press escape
+wait 5
+stafffile copper_golem
+# --- their weathering runs out: Oxidized, then each petrifies by its own chance ---
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {next_weather_age:0L}
+wait 300
+inspect near copper_golem 12
+inspect blocks golem_statue -10 -61 0 10 -58 8
+wait 400
+inspect near copper_golem 12
+inspect blocks golem_statue -10 -61 0 10 -58 8
+# any not yet a statue gets more time
+wait 600
+inspect near copper_golem 12
+inspect blocks golem_statue -10 -61 0 10 -58 8
+kill @e[type=minecraft:item]
+# --- three nuggets in the Pay Drawer, by hand (the Drawer tab, a shift-click) ---
+tp @s 0.5 -60 -2.0 0 30
+wait 3
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot b_roster_before_dawn
+at rel 87 24
+wait 5
+slots
+slot item:minecraft:copper_nugget shift
+wait 5
+slots
+shot b_drawer
+press escape
+wait 5
+inspect me
+# --- the dawn: three paid, one owed ---
+time add 24000
+wait 200
+inspect block 0 -60 3
+inspect block -3 -60 3
+inspect block -6 -60 3
+inspect block 3 -60 3
+# --- the Roster with nobody on it: the heading and every retiree, each line's end; English, then Portuguese ---
+tp @s 0.5 -60 -2.0 0 30
+wait 3
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot c_empty_en
+mouse rel 60 60
+scroll -5
+wait 3
+mouse rel 2 2
+wait 2
+shot c_empty_en_scrolled
+press escape
+wait 5
+lang pt_br
+wait 20
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot c_empty_pt
+mouse rel 60 60
+scroll -1
+wait 3
+mouse rel 2 2
+wait 2
+shot c_empty_pt_scroll1
+mouse rel 60 60
+scroll -5
+wait 3
+mouse rel 2 2
+wait 2
+shot c_empty_pt_scrolled
+guiscale 3
+wait 5
+shot c_empty_pt_gui3
+mouse rel 60 60
+scroll -5
+wait 3
+mouse rel 2 2
+wait 2
+shot c_empty_pt_gui3_scrolled
+guiscale 4
+wait 5
+shot c_empty_pt_gui4
+guiscale 2
+wait 5
+press escape
+wait 5
+# --- night: the empty Roster again, Portuguese ---
+time set 18000
+wait 30
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot c_empty_pt_night
+mouse rel 60 60
+scroll -5
+wait 3
+mouse rel 2 2
+wait 2
+shot c_empty_pt_night_scrolled
+press escape
+wait 5
+time set 6000
+lang en_us
+wait 20
+# --- five cows hired by the Lanyard: staff on the Roster, then the section below them ---
+summon minecraft:cow 6.5 -60 -4.5 {NoAI:1b,Tags:["c","c1"]}
+summon minecraft:cow 8.5 -60 -4.5 {NoAI:1b,Tags:["c","c2"]}
+summon minecraft:cow 10.5 -60 -4.5 {NoAI:1b,Tags:["c","c3"]}
+summon minecraft:cow 12.5 -60 -4.5 {NoAI:1b,Tags:["c","c4"]}
+summon minecraft:cow 14.5 -60 -4.5 {NoAI:1b,Tags:["c","c5"]}
+wait 10
+hotbar 2
+tp @s 6.5 -60 -2.5 180 20
+wait 3
+lookat cow 0.8
+key use
+wait 15
+tp @s 8.5 -60 -2.5 180 20
+wait 3
+lookat cow 0.8
+key use
+wait 15
+tp @s 10.5 -60 -2.5 180 20
+wait 3
+lookat cow 0.8
+key use
+wait 15
+tp @s 12.5 -60 -2.5 180 20
+wait 3
+lookat cow 0.8
+key use
+wait 15
+tp @s 14.5 -60 -2.5 180 20
+wait 3
+lookat cow 0.8
+key use
+wait 15
+hotbar 9
+# the new staff walk to the clock and punch in (held still only for their hires)
+execute as @e[tag=c] run data merge entity @s {NoAI:0b}
+tp @s 0.5 -60 -2.0 0 30
+wait 300
+inspect near cow 20
+# (setup) the new staff, on the roster now, held still and stood aside so the clock can be reached
+execute as @e[tag=c] run data merge entity @s {NoAI:1b}
+tp @e[tag=c1] 6.5 -60 8.5
+tp @e[tag=c2] 8.5 -60 8.5
+tp @e[tag=c3] 10.5 -60 8.5
+tp @e[tag=c4] 12.5 -60 8.5
+tp @e[tag=c5] 14.5 -60 8.5
+wait 20
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot d_staff_en_top
+mouse rel 60 60
+scroll -8
+wait 3
+mouse rel 2 2
+wait 2
+shot d_staff_en_end
+press escape
+wait 5
+lang pt_br
+wait 20
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot d_staff_pt_top
+mouse rel 60 60
+scroll -2
+wait 3
+mouse rel 2 2
+wait 2
+shot d_staff_pt_scroll2
+mouse rel 60 60
+scroll -8
+wait 3
+mouse rel 2 2
+wait 2
+shot d_staff_pt_end
+guiscale 3
+wait 5
+mouse rel 60 60
+scroll -8
+wait 3
+mouse rel 2 2
+wait 2
+shot d_staff_pt_end_gui3
+guiscale 2
+wait 5
+press escape
+wait 5
+time set 18000
+wait 30
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+mouse rel 60 60
+scroll -8
+wait 3
+mouse rel 2 2
+wait 2
+shot d_staff_pt_end_night
+press escape
+wait 5
+lang en_us
+wait 10

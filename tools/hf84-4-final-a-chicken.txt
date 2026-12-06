@@ -1,0 +1,82 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit final board a, chicken retake: the chicken alone, the same audit cameras.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+# --- chicken at 600 -600
+tp @s 606 -60 -594
+wait 20
+wait 5
+hostify minecraft:chicken 600 -60 -600
+wait 5
+tp @s 600 -60 -580
+wait 20
+jar
+wait 20
+# === chicken
+report == HOST chicken
+tp @s 600.5 -58 -601.5
+wait 15
+# a headless chicken runs in circles: bring it beside the player to board it
+tp @e[type=minecraft:chicken,limit=1,sort=nearest] 600.5 -60 -600
+wait 2
+mount
+wait 30
+sync 100
+wait 30
+riding chicken
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.60 3.01 180 8
+wait 6
+shot chicken_front
+watch follow 3.01 1.60 0.00 90 8
+wait 6
+shot chicken_side
+watch follow 0.00 1.60 -3.01 0 8
+wait 6
+shot chicken_back
+watch follow 2.17 1.60 2.17 135 7
+wait 6
+shot chicken_tq
+watch follow 7.07 2.70 7.07 135 9
+wait 6
+shot chicken_far
+watch follow 1.41 2.09 1.41 135 13
+wait 6
+shot chicken_close
+watch follow 2.17 1.60 2.17 135 7
+time set 18000
+wait 25
+shot chicken_night
+time set 6000
+wait 25
+watch follow 3.01 1.60 0.00 90 8
+wait 4
+walk 1
+wait 6
+burst chicken_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot chicken_rider3p
+view 0
+look 0 35
+wait 6
+shot chicken_rider1p
+hud on
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+report == done

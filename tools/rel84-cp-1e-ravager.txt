@@ -1,0 +1,98 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 30
+@clean
+# 0.8.4 client pass 1e: a hosted ravager's bite and a hosted hoglin's blow seen from the side by a second player (the
+# stand-in rides the host as a jar and bites; the real client watches and films), day and night, with what sounds
+# reach the watcher and the stand-in. (The walk test is pass 1g.)
+# Real input: the stand-in's boarding and bites go in as the packets its client would send.
+# Setup (named): noon frozen, Easy, mobs off, resistance; the hosts made by `hostify`; the stand-in made a jar by its
+# `form jar`; sync 100 by `sync`; the target a bat held still in the air (NoAI, NoGravity, 200 health) set ahead of the
+# host by /summon; the aim by lookpos; night by /time.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+# --- the stand-in on a ravager, watched from the side ---
+hostify minecraft:ravager 0 -60 0
+wait 5
+bystander spawn 0 -60 4 180
+wait 5
+bystander form jar
+wait 10
+bystander tp 0.5 -60 3.5 180 0
+wait 5
+bystander useentity nearest ravager
+wait 20
+sync 100 bystander
+bystander state
+execute at @e[type=minecraft:ravager,limit=1] rotated 180 0 run summon minecraft:bat ^ ^1.6 ^2.5 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["side"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 6.5 -60 -0.5 90 0
+wait 5
+lookpos 0.5 -58.6 -0.5
+hud off
+wait 10
+shot s_rav_side_before
+frames f_rav_side_day 40
+wait 3
+bystander mark
+bystander attack nearest bat
+wait 40
+bystander packets sound
+inspect near bat 8
+burst s_rav_side 8
+bystander attack nearest bat
+wait 20
+time set 18000
+wait 20
+frames f_rav_side_night 40
+wait 3
+bystander attack nearest bat
+wait 40
+time set 6000
+inspect near bat 8
+kill @e[tag=side]
+# --- the stand-in on a hoglin ---
+bystander tp 10.5 -60 6.5 180 0
+wait 5
+hostify minecraft:hoglin 10 -60 0
+wait 5
+execute as @e[type=minecraft:hoglin] run data merge entity @s {IsImmuneToZombification:1b}
+inspect near hoglin 8
+bystander tp 10.5 -60 3.0 180 0
+wait 5
+bystander useentity nearest hoglin
+wait 20
+sync 100 bystander
+bystander state
+execute at @e[type=minecraft:hoglin,limit=1] rotated 180 0 run summon minecraft:bat ^ ^1.0 ^2.0 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["side"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 15.5 -60 -0.5 90 0
+wait 5
+lookpos 10.5 -59.3 -0.5
+wait 10
+shot s_hog_side_before
+frames f_hog_side_day 40
+wait 3
+bystander mark
+bystander attack nearest bat
+wait 40
+bystander packets sound
+inspect near bat 8
+time set 18000
+wait 20
+frames f_hog_side_night 40
+wait 3
+bystander attack nearest bat
+wait 40
+time set 6000
+inspect near bat 8
+hud on
+bystander tp 10.5 -60 12.5 180 0
+bystander remove
+kill @e[tag=side]

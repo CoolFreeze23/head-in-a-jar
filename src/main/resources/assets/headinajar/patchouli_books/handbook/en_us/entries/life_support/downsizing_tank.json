@@ -1,0 +1,17 @@
+{
+  "name": "The Downsizing Tank",
+  "icon": "headinajar:downsizing_tank",
+  "category": "headinajar:life_support",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "headinajar:downsizing_tank",
+      "text": "A jarred head, a dry Sponge and Cranial Saline; about a minute at 20 FE/t. Out come the head in a Reduced Jar and a Wet Sponge."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Your own head: as the jar, use the Tank (sneak to open its screen). Load the sponge and saline first. Please remain still: leave the vat and the run stops, and the sponge keeps what it took.$(br2)A reduced head has two module slots (the third is returned to stores), holds 600 mB of saline and has thin glass. Management is not downsized. Rehydration at a Life Support Cradle undoes it."
+    }
+  ]
+}

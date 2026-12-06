@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "entity": "minecraft:blaze",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "special_heat_ring",
+      "texture": "special_heat_ring",
+      "bone": {
+        "field": "root",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

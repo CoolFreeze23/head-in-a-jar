@@ -15,7 +15,7 @@ Two bones, `receiver` and `stamp` (keyed position and rotation; no code channel)
 those tables are ported to Java and applies them in the renderer's `contents` when it draws the head.
 
 Signs (keyframes, Blockbench = GeckoLib; the sweep uses the same maths, p' = pivot + offset + Rz Ry Rx (p - pivot)):
-rotZ +90 stands the lying receiver upright; rotX turns +y towards +z. For the head the tables speak plainly:
+rotZ + leans the hanging receiver's top toward -X (in, toward the head); rotX turns +y towards +z. For the head the tables speak plainly:
 yaw +a = the face turns toward +X (the head's own right, the viewer's left), i.e. a turn about Y by -a degrees in the
 model's right-handed frame; pitch +a = nods down (the face drops), a turn about X by -a; roll +a = the top tilts toward
 +X, a turn about Z by -a; dy in px. The review clips key the stand-in with exactly those turns.
@@ -39,45 +39,47 @@ import mount_geo  # noqa: E402
 REVIEW_DIR = 'build/machines-review'
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The receiver (v2: a handset, 6 long). Rest: lying across the phone (x 2..8, y 9..11, z -6..-5), pivot at its centre
-# (5, 10, -5.5). AT_EAR: stood upright beside the jar at the head's ear (about x 4.5..6.5, y 11.5..17.5, z -1..0), the
-# earpiece up, its face rolled 20 degrees toward the head: centre moved (0.5, 4.5, 5) = 6.7 px, in the open, ivory
-# against the dark felt, above the banker's lamp.
+# The receiver (0.8.4, at true size). Rest: hanging on the wall set's front (x 5..7, y 21..27, z 2..4, the cups at
+# z 3..4 facing the set), pivot at its centre (6, 24, 3). AT_EAR: taken down in front of the jar's glass at the head's
+# cheek (x 3..5, y 9.5..15.5; the cups at z -9.25..-8.25, 0.1 px in front of the jar's lid and base plate and 0.75 in
+# front of its glass), still upright, its top leaned 12 degrees in toward the head: moved (-2, -11.5, -12.25), 16.8 px,
+# ivory against the clear glass and the head behind it.
 # ---------------------------------------------------------------------------------------------------------------------
-AT_EAR_P = [1, 4.5, 5]
-AT_EAR_R = [20, 0, 90]
+AT_EAR_P = [-2, -11.5, -12.25]
+AT_EAR_R = [0, 0, 12]
+OVER_LID = [-1.5, 0, -12.25]   # the way down: carried forward over the lid (its foot at y 21, the lid's top 20.3) first
 
 
 def P(x=0, y=0, z=0):
     return [x, y, z]
 
 
-# ---- complaint: 68 ticks, hold. Block event `complaint` (every 2,400 ticks while unpaid); played from the event on
-# the wall clock (a late joiner misses it, M11 allows). 0-3 the hand takes it: pressed into the cradle a quarter pixel
-# (2, easeOutQuad), held a tick; 3-8 lifted off and swung up and back to the ear, 0.5 px and 5 degrees past (8,
-# easeOutCubic), settled on 11 (easeInOutSine). 16-28 three jabbers of 12 degrees as the line is said (the head
-# talking into it), then held still to 58. 58-64 hung up: a 1 px lift off the ear (60, easeOutQuad, 10-20 % of the
-# way back), held a tick, slammed into the cradle in 3 ticks (64, easeInQuad: the clack), a 0.5 px bounce with a
-# 3-degree kick (65), settled (67, easeInQuad).
+# ---- complaint: 70 ticks, hold. Block event `complaint` (every 2,400 ticks while unpaid); played from the event on
+# the wall clock (a late joiner misses it, M11 allows). 0-3 the hand takes it: lifted 1 px off its hook (2,
+# easeOutQuad), held a tick; 3-9 carried forward over the lid (6, half way, easeOutCubic; 9 clear of the jar's front,
+# easeInOutSine); 9-14 brought down in front of the glass to the cheek, 0.5 px past (12, easeInCubic), settled on 14
+# (easeInOutSine). 16-28 three jabbers of 12 degrees as the line is said, then held still to 58. 58-70 hung up: a
+# 1 px lift (60, easeOutQuad), held a tick, up over the lid (63, easeInOutSine), back to the set (65), slammed on the
+# hook (67, easeInQuad: the clack), a 0.5 px bounce with a 3-degree kick (68), settled (70, easeInQuad).
 def complaint():
-    ep, er = AT_EAR_P, AT_EAR_R
-    up = [ep[0], ep[1] + 0.5, ep[2] + 0.25]
-    pos = [k(0, P()), k(2, P(y=-0.25), 'easeOutQuad'), k(3, P(y=-0.25)), k(5, P(1, 3, 0.5), 'easeOutCubic'),
-           k(8, up, 'easeOutCubic'), k(11, list(ep), 'easeInOutSine')]
-    rot = [k(0, R()), k(3, R()), k(5, R(5, 0, 35), 'easeOutCubic'), k(8, R(20, 0, 95), 'easeOutCubic'),
-           k(11, list(er), 'easeInOutSine')]
+    ep, er, ol = AT_EAR_P, AT_EAR_R, OVER_LID
+    past = [ep[0], ep[1] - 0.5, ep[2]]
+    pos = [k(0, P()), k(2, P(y=1), 'easeOutQuad'), k(3, P(y=1)), k(6, P(-0.5, 1.5, -6), 'easeOutCubic'),
+           k(9, list(ol), 'easeInOutSine'), k(12, past, 'easeInCubic'), k(14, list(ep), 'easeInOutSine')]
+    rot = [k(0, R()), k(3, R()), k(9, R(z=6), 'easeInOutSine'), k(14, list(er), 'easeInOutSine')]
     for t, d in ((16, 12), (19, -6), (22, 12), (25, -6), (28, 0)):
         rot.append(k(t, [er[0], er[1], er[2] + d], 'easeInOutSine'))
     lift = [ep[0], ep[1] + 1, ep[2]]
-    pos += [k(58, list(ep)), k(60, lift, 'easeOutQuad'), k(61, list(lift)), k(62, P(1.75, 4, 2.5), 'easeInQuad'), k(64, P(), 'easeInQuad'),
-            k(65, P(y=0.5), 'easeOutQuad'), k(67, P(), 'easeInQuad')]
-    rot += [k(58, list(er)), k(61, list(er)), k(62, R(12, 0, 60), 'easeInQuad'), k(64, R(), 'easeInQuad'), k(65, R(0, 0, -3), 'easeOutQuad'),
-            k(67, R(), 'easeInQuad')]
-    return {'length': 68, 'loop': 'hold', 'bones': {'receiver': {'position': pos, 'rotation': rot}},
+    pos += [k(58, list(ep)), k(60, lift, 'easeOutQuad'), k(61, list(lift)), k(63, list(ol), 'easeInOutSine'),
+            k(65, P(-0.5, 1.5, -6), 'easeInOutSine'), k(67, P(), 'easeInQuad'), k(68, P(y=0.5), 'easeOutQuad'),
+            k(70, P(), 'easeInQuad')]
+    rot += [k(58, list(er)), k(61, list(er)), k(63, R(z=6), 'easeInOutSine'), k(67, R(), 'easeInQuad'),
+            k(68, R(0, 0, -3), 'easeOutQuad'), k(70, R(), 'easeInQuad')]
+    return {'length': 70, 'loop': 'hold', 'bones': {'receiver': {'position': pos, 'rotation': rot}},
             'effects': [(2, 'sound', 'headinajar:mount.receiver_lift|0.5|1.0', None),
-                        (12, 'sound', 'headinajar:mount.hr_ringback|0.3|1.0', None),
-                        (16, 'sound', 'headinajar:mount.hr_mumble|0.35|1.0', None),
-                        (64, 'sound', 'headinajar:mount.receiver_clack|0.6|1.0', None)]}
+                        (14, 'sound', 'headinajar:mount.hr_ringback|0.3|1.0', None),
+                        (18, 'sound', 'headinajar:mount.hr_mumble|0.35|1.0', None),
+                        (67, 'sound', 'headinajar:mount.receiver_clack|0.6|1.0', None)]}
 
 
 # ---- stamp: the paid employee's work, played by code at the start of every profession tic while paid (never
@@ -327,15 +329,15 @@ def inside(p, f, t, eps=0.05):
     return all(f[a] + eps < p[a] < t[a] - eps for a in range(3))
 
 
-# the quarter-pixel press into the cradle that winds up the lift (complaint ticks 0-3) is meant
-PRESS = {'complaint', '_review_complaint', '_review_complaint_wall'}
+# (0.8.4: the handset is lifted off its hook, no longer pressed into a cradle first)
+PRESS = set()
 
 
 def sweep(m):
     pivots = {b[0]: b[1] for b in m.bones}
     statics = [(c[0], c[1], c[2]) for c in m.drawn() if kit.is_static(m, c[4])]
     head = [(n, f, t, mat, 'standin_head', {}) for n, f, t, mat in mount_geo.head_boxes()]
-    emerald = [(c[0], c[1], c[2]) for c in m.cubes if c[0] == 'si_pay']
+    emerald = [(c[0], c[1], c[2]) for c in m.cubes if c[0] == 'si_pay' or c[0].startswith('sj_')]
     hits, lo, hi = {}, [1e9] * 3, [-1e9] * 3
     for name, clip in CLIPS + review_clips():
         for q in range(int(clip['length'] * 4) + 1):
@@ -352,9 +354,11 @@ def sweep(m):
                             for a in range(3):
                                 lo[a], hi[a] = min(lo[a], p[a]), max(hi[a], p[a])
                         else:
-                            # the head must stay inside the glass (x, z within +-3, y 8..15)
-                            if not (-3.0 <= p[0] <= 3.0 and 8 <= p[1] <= 15 and -3.0 <= p[2] <= 3.0):
-                                worst = max(abs(p[0]) - 3, abs(p[2]) - 3, 8 - p[1], p[1] - 15)
+                            # the head must stay inside the jar's glass (x within +-6.5, z -7.5..5.5, y 7.1..19.2);
+                            # past a little turn the game turns the whole jar with it, so only the turn's in-glass
+                            # part is checked here (the review clips show the rest)
+                            if not (-6.5 <= p[0] <= 6.5 and 7.1 <= p[1] <= 19.2 and -7.5 <= p[2] <= 5.5):
+                                worst = max(abs(p[0]) - 6.5, p[2] - 5.5, -7.5 - p[2], 7.1 - p[1], p[1] - 19.2)
                                 key = (name, c[0], 'outside the glass')
                                 hits.setdefault(key, []).append((t, round(worst, 2)))
                             continue

@@ -161,7 +161,13 @@ public final class MachineAnimations {
      * therapy, once the admit clip has tucked it in.
      */
     static boolean breathing(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
-        return c.owner() != null && c.powered() && now - c.dockedAt() >= 24 || c.drawTherapy() && now - c.ghastSeenAt() >= 24;
+        return c.owner() != null && c.powered() && now - c.dockedAt() >= 24 || c.drawTherapy() && now - c.ghastSeenAt() >= 24
+                || seatedHead(c) && c.powered();
+    }
+
+    /** 0.8.4: a downsized creature's head in Rehydration sits in the chair as a docked head does (hose on, blanket over). */
+    static boolean seatedHead(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c) {
+        return c.headKind() == com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity.HEAD_CREATURE;
     }
 
     /** The dock controller's states: nothing in the chair, a docked head, a dried ghast in therapy (0.8.3). */
@@ -173,7 +179,7 @@ public final class MachineAnimations {
         // change plays from when this client saw it; on first sight the chair is already as its state says.
         // (lastState: what is in the chair; mark: when that changed; lastBit: whether what left was a dried ghast.)
         add(controllers, new KitController<>(cradle, "dock", (c, now, k) -> {
-            int state = c.drawTherapy() ? CHAIR_GHAST : c.owner() != null ? CHAIR_HEAD : CHAIR_EMPTY;
+            int state = c.drawTherapy() ? CHAIR_GHAST : c.owner() != null || seatedHead(c) ? CHAIR_HEAD : CHAIR_EMPTY;
             if (k.lastState < 0) {
                 k.lastState = state;
                 k.mark = now - 100;
@@ -184,7 +190,8 @@ public final class MachineAnimations {
                 k.mark = now;
             }
             double t = now - k.mark;
-            boolean compact = c.owner() != null ? c.compact() : c.lastCompact();
+            // (0.8.4: a Reduced Jar's valve is lower still: its hose goes down as far as the Compact Jar's)
+            boolean compact = c.owner() != null ? c.compact() || c.reduced() : seatedHead(c) || c.lastCompact() || c.lastReduced();
             if (state == CHAIR_GHAST) return new KitController.Choice("admit", Math.min(24, t));
             if (state == CHAIR_HEAD) return new KitController.Choice(compact ? "dock_c" : "dock", Math.min(24, t));
             if (k.lastBit == Boolean.TRUE) return t < 24 ? new KitController.Choice("fling", t) : null;
@@ -194,7 +201,7 @@ public final class MachineAnimations {
         // stage (a breath every 60, 50, 40, 30 ticks), its rate chased to the new one, never jumped; it finishes its
         // breath when that stops
         add(controllers, new KitController<>(cradle, "breathe", (c, now, k) -> {
-            double t = breathTick(k, now, c.drawTherapy() ? c.ghastStage() : 0);
+            double t = breathTick(k, now, c.drawTherapy() ? c.ghastStage() : c.headStage());
             if (breathing(c, now)) {
                 k.lastBit = true;
                 return new KitController.Choice("breathe", t);
@@ -232,7 +239,7 @@ public final class MachineAnimations {
     }
 
     public static boolean awake(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
-        return c.owner() != null || c.ghastStage() > 0 || c.kit().since(MachineKit.EV_REFUSE, now) < 8 || chairMoving(c, now) || toggling(c, "breathe", now, 60);
+        return c.owner() != null || c.ghastStage() > 0 || c.headStage() > 0 || c.kit().since(MachineKit.EV_REFUSE, now) < 8 || chairMoving(c, now) || toggling(c, "breathe", now, 60);
     }
 
     /** The Cradle's dock controller has something in the chair, or is still playing what left it. */

@@ -286,9 +286,21 @@ final class Bystander {
             }
             case "give", "hold" -> {
                 // give ITEM [COUNT] | hold ITEM [COUNT] [offhand]
-                var item = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[2].contains(":") ? a[2] : "minecraft:" + a[2]));
+                var item = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[2].contains(":") ? a[2].replaceAll("\\[.*", "") : "minecraft:" + a[2]));
                 int count = a.length > 3 && a[3].matches("\\d+") ? Integer.parseInt(a[3]) : 1;
-                ItemStack stack = new ItemStack(item, count);
+                ItemStack stack;
+                if (a[2].contains("[")) {
+                    // ITEM may carry components, as in /give (no spaces)
+                    try {
+                        var context = net.minecraft.commands.CommandBuildContext.simple(player.serverLevel().registryAccess(), player.serverLevel().enabledFeatures());
+                        stack = net.minecraft.commands.arguments.item.ItemArgument.item(context).parse(new com.mojang.brigadier.StringReader(a[2]))
+                                .createItemStack(count, false);
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+                        return "bystander " + verb + ": " + e.getMessage();
+                    }
+                } else {
+                    stack = new ItemStack(item, count);
+                }
                 if (verb.equals("give")) player.getInventory().add(stack);
                 else player.setItemInHand(line(a).contains("offhand") ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND, stack);
                 return "bystander " + verb + " " + stack;
@@ -347,6 +359,31 @@ final class Bystander {
                 String menu = player.containerMenu.getClass().getSimpleName();
                 player.connection.handleContainerButtonClick(new ServerboundContainerButtonClickPacket(player.containerMenu.containerId, id));
                 return "bystander button " + id + " in " + menu;
+            }
+            case "seat" -> {
+                // seat SLOT ENTITY|quick ENTITY: (0.8.4, the Board's Gallery) with the menu it has open, a jarred head of ENTITY
+                // put on its cursor and clicked onto that slot, or shift-clicked in from its hotbar (quick), as the
+                // container click packet runs it; says what the slot holds and the last refusal it was given
+                boolean quick = a[2].equals("quick");
+                var type = EntityType.byString(a[3].contains(":") ? a[3] : "minecraft:" + a[3]).orElseThrow();
+                var mob = type.create(level);
+                ItemStack head = com.coolfreeze23.headinajar.item.JarredHeadItem.of((net.minecraft.world.entity.Mob) mob);
+                mob.discard();
+                var menu = player.containerMenu;
+                String where;
+                if (quick) {
+                    player.getInventory().setItem(0, head);
+                    menu.clicked(menu.slots.size() - 9, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, player);
+                    where = "hotbar 0 now " + Harness.stackName(player.getInventory().getItem(0));
+                } else {
+                    int slot = Integer.parseInt(a[2]);
+                    menu.setCarried(head);
+                    menu.clicked(slot, 0, net.minecraft.world.inventory.ClickType.PICKUP, player);
+                    where = "slot " + slot + " now " + Harness.stackName(menu.getSlot(slot).getItem()) + ", cursor " + Harness.stackName(menu.getCarried());
+                    menu.setCarried(ItemStack.EMPTY);
+                }
+                menu.broadcastChanges();
+                return "bystander seat " + a[3] + " -> " + where + ", refusal " + com.coolfreeze23.headinajar.feedback.Refusals.lastDelivered(player);
             }
             case "close" -> {
                 player.connection.handleContainerClose(new ServerboundContainerClosePacket(player.containerMenu.containerId));

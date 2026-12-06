@@ -1,0 +1,353 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 client operator A: Downsizing's jars judged on film: the player, downsized, boards small bodies (their small
+# fittings: cat, chicken, the bat's Sonar Dome, wolf) and bodies fitted only for a full-size head (the Reducer Bushing:
+# horse, zombie, ghast) by real key use, rides each forward and through a turn, and gets off (sneak). Cameras: beside,
+# from below, three-quarter, 30 blocks off; on the horse also the rider's own first person looking down (Known 7).
+# Setup (named): noon frozen, no spawns, the hosts by hostify and each brought to the player before boarding (tp), fire
+# resistance on the zombie, the jar by the jar verb, the downsizing by the operator's /headoffice downsize, the Neural
+# Handshake by sync 100, the cameras by watch.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+tp @s 0.5 -60 -6 0 0
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 10
+tp @s 14.5 -60 -6 0 0
+wait 20
+hostify minecraft:chicken 14 -60 0
+wait 10
+tp @s 28.5 -60 -6 0 0
+wait 20
+hostify minecraft:bat 28 -58 0
+wait 10
+tp @s 42.5 -60 -6 0 0
+wait 20
+hostify minecraft:wolf 42 -60 0
+wait 10
+tp @s 56.5 -60 -6 0 0
+wait 20
+hostify minecraft:horse 56 -60 0
+wait 10
+tp @s 70.5 -60 -6 0 0
+wait 20
+hostify minecraft:zombie 70 -60 0
+effect give @e[type=minecraft:zombie] minecraft:fire_resistance infinite 0 true
+wait 10
+tp @s 90.5 -60 -6 0 0
+wait 20
+hostify minecraft:ghast 90 -58 0
+wait 10
+kill @e[type=minecraft:slime]
+tp @s 0.5 -60 -6 0 0
+wait 10
+jar
+wait 20
+cmdout headoffice downsize @s
+wait 20
+tp @e[type=headinajar:headless_body] -40 -60 40
+inspect me
+hud off
+# --- the downsized player on the cat
+report == CAT
+tp @s 0.5 -60 -1.5 0 15
+tp @e[type=minecraft:cat,limit=1,sort=nearest] 0.5 -60 0.5 180 0
+wait 10
+lookat cat 0.4
+key use
+wait 30
+riding cat
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 3.6 1.3 0 90 12
+wait 3
+fpscap 30
+frames ds_cat 200
+wait 10
+shot cat_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 1.8 0.2 0.6 100 -38
+wait 5
+shot cat_below
+watch at -2.4 1.6 2.4 225 18
+wait 5
+shot cat_tq
+watch at 0 7 -30 0 10
+wait 5
+shot cat_far30
+time set 18000
+watch at -2.4 1.6 2.4 225 18
+wait 10
+shot cat_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding cat
+# --- the downsized player on the chicken
+report == CHICKEN
+tp @s 14.5 -60 -1.5 0 15
+tp @e[type=minecraft:chicken,limit=1,sort=nearest] 14.5 -60 0.5 180 0
+wait 10
+lookat chicken 0.4
+key use
+wait 30
+riding chicken
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 3.6 1.3 0 90 12
+wait 3
+fpscap 30
+frames ds_chicken 200
+wait 10
+shot chicken_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 1.8 0.2 0.6 100 -38
+wait 5
+shot chicken_below
+watch at -2.4 1.6 2.4 225 18
+wait 5
+shot chicken_tq
+watch at 0 7 -30 0 10
+wait 5
+shot chicken_far30
+time set 18000
+watch at -2.4 1.6 2.4 225 18
+wait 10
+shot chicken_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding chicken
+# --- the downsized player on the bat
+report == BAT
+tp @s 28.5 -60 -1.5 0 15
+tp @e[type=minecraft:bat,limit=1,sort=nearest] 28.5 -58 0.5 180 0
+wait 10
+lookat bat 0.3
+key use
+wait 30
+riding bat
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 3.6 1.3 0 90 12
+wait 3
+fpscap 30
+frames ds_bat 200
+wait 10
+shot bat_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 1.8 0.2 0.6 100 -38
+wait 5
+shot bat_below
+watch at -2.4 1.6 2.4 225 18
+wait 5
+shot bat_tq
+watch at 0 7 -30 0 10
+wait 5
+shot bat_far30
+time set 18000
+watch at -2.4 1.6 2.4 225 18
+wait 10
+shot bat_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding bat
+# --- the downsized player on the wolf
+report == WOLF
+tp @s 42.5 -60 -1.5 0 15
+tp @e[type=minecraft:wolf,limit=1,sort=nearest] 42.5 -60 0.5 180 0
+wait 10
+lookat wolf 0.5
+key use
+wait 30
+riding wolf
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 3.6 1.3 0 90 12
+wait 3
+fpscap 30
+frames ds_wolf 200
+wait 10
+shot wolf_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 1.8 0.2 0.6 100 -38
+wait 5
+shot wolf_below
+watch at -2.4 1.6 2.4 225 18
+wait 5
+shot wolf_tq
+watch at 0 7 -30 0 10
+wait 5
+shot wolf_far30
+time set 18000
+watch at -2.4 1.6 2.4 225 18
+wait 10
+shot wolf_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding wolf
+# --- the downsized player on the horse
+report == HORSE
+tp @s 56.5 -60 -2.5 0 15
+tp @e[type=minecraft:horse,limit=1,sort=nearest] 56.5 -60 0.5 180 0
+wait 10
+lookat horse 1.0
+key use
+wait 30
+riding horse
+sync 100
+wait 30
+look 0 0
+wait 5
+view 0
+look 0 25
+wait 10
+shot horse_rider1p_down
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames ds_horse 200
+wait 10
+shot horse_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot horse_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot horse_tq
+watch at 0 7 -30 0 10
+wait 5
+shot horse_far30
+time set 18000
+watch at -3.0 2.0 3.0 225 18
+wait 10
+shot horse_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding horse
+# --- the downsized player on the zombie
+report == ZOMBIE
+tp @s 70.5 -60 -2.0 0 15
+tp @e[type=minecraft:zombie,limit=1,sort=nearest] 70.5 -60 0.5 180 0
+wait 10
+lookat zombie 1.0
+key use
+wait 30
+riding zombie
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames ds_zombie 200
+wait 10
+shot zombie_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot zombie_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot zombie_tq
+watch at 0 7 -30 0 10
+wait 5
+shot zombie_far30
+time set 18000
+watch at -3.0 2.0 3.0 225 18
+wait 10
+shot zombie_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding zombie
+# --- the downsized player on the ghast
+report == GHAST
+tp @s 90.5 -60 -3.5 0 15
+tp @e[type=minecraft:ghast,limit=1,sort=nearest] 90.5 -58 0.5 180 0
+wait 10
+lookat ghast 2.0
+key use
+wait 30
+riding ghast
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 11.7 4.2 0 90 12
+wait 3
+fpscap 30
+frames ds_ghast 200
+wait 10
+shot ghast_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 5.7 0.2 0.6 100 -38
+wait 5
+shot ghast_below
+watch at -7.8 5.2 7.8 225 18
+wait 5
+shot ghast_tq
+watch at 0 7 -30 0 10
+wait 5
+shot ghast_far30
+time set 18000
+watch at -7.8 5.2 7.8 225 18
+wait 10
+shot ghast_tq_night
+time set 6000
+watch off
+view 0
+sneak
+wait 20
+riding ghast
+fpscap 60
+hud on

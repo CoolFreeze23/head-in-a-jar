@@ -1,9 +1,9 @@
 {
   "entity": "minecraft:ghast",
   "neck": [
-    0,
-    4.0,
-    0
+    0.0,
+    6.6842,
+    2.8035
   ],
   "blood": "brimstone",
   "decay_per_minute": 2.0,

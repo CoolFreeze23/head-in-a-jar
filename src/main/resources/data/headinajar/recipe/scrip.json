@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:copper_nugget"
+    }
+  ],
+  "result": {
+    "id": "headinajar:scrip",
+    "count": 4
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "item",
+      "id": "minecraft:copper_nugget"
+    }
+  ]
+}

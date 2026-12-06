@@ -1,0 +1,318 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: the README's hero film, second take, with VB. A Mailroom at golden hour: four hired copper
+# golems from shiny to green, in lanyards and Hard Hats, sorting their copper desks into three chests by the Time Clock.
+# Real input: the Time Clock placed and the Clipboard bound; four golems built by hand (copper, exposed, weathered and
+# oxidized blocks, each with a carved pumpkin: the game turns the block into its copper desk), each hired with the
+# Lanyard and given a Hard Hat by use; honeycomb on the green one; the three Drop-Offs marked with the Clipboard; a
+# Contract Sorting card printed on the Clipboard and given by hand to each; then they sort on their own.
+# Setup (named): noon frozen, mobs off; items given (a Hard Hat and the honeycomb put in hand before each use); a
+# copper golem statue by the clock and the three chests by setblock, the first two chests' cobblestone and dirt and
+# each desk's post by command; each new golem held still (NoAI) for its hire and its hat, let go to join the site, then
+# held again by its desk for its card; golden hour by /time set; the player invisible behind a fixed camera (watch).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with headinajar:staff_lanyard 4
+item replace entity @s hotbar.3 with minecraft:carved_pumpkin 4
+item replace entity @s hotbar.4 with minecraft:copper_block
+item replace entity @s hotbar.5 with minecraft:exposed_copper
+item replace entity @s hotbar.6 with minecraft:weathered_copper
+item replace entity @s hotbar.7 with minecraft:oxidized_copper
+item replace entity @s inventory.1 with minecraft:paper 16
+# --- the clock by real use, the Clipboard bound ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+setblock 2 -60 0 minecraft:oxidized_copper_golem_statue[copper_golem_pose=sitting,facing=south]
+setblock -3 -60 7 minecraft:chest[facing=north]
+setblock 0 -60 7 minecraft:chest[facing=north]
+setblock 3 -60 7 minecraft:chest[facing=north]
+item replace block -3 -60 7 container.0 with minecraft:cobblestone 5
+item replace block 0 -60 7 container.0 with minecraft:dirt 5
+# --- four golems built by hand, each held still, hired and given a Hard Hat ---
+tp @s -4.5 -60 2.5 0 30
+wait 3
+hotbar 5
+lookpos -4.5 -60.05 5.5
+key use
+wait 5
+hotbar 4
+lookpos -4.5 -59.05 5.5
+key use
+wait 8
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g0"]}
+tp @e[tag=g0] -4.5 -60 4.0 180 0
+wait 5
+hotbar 3
+lookat copper_golem 0.5
+key use
+wait 10
+item replace entity @s hotbar.8 with headinajar:hard_hat
+hotbar 9
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s -1.5 -60 2.5 0 30
+wait 3
+hotbar 6
+lookpos -1.5 -60.05 5.5
+key use
+wait 5
+hotbar 4
+lookpos -1.5 -59.05 5.5
+key use
+wait 8
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g1"]}
+tp @e[tag=g1] -1.5 -60 4.0 180 0
+wait 5
+hotbar 3
+lookat copper_golem 0.5
+key use
+wait 10
+item replace entity @s hotbar.8 with headinajar:hard_hat
+hotbar 9
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s 1.5 -60 2.5 0 30
+wait 3
+hotbar 7
+lookpos 1.5 -60.05 5.5
+key use
+wait 5
+hotbar 4
+lookpos 1.5 -59.05 5.5
+key use
+wait 8
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g2"]}
+tp @e[tag=g2] 1.5 -60 4.0 180 0
+wait 5
+hotbar 3
+lookat copper_golem 0.5
+key use
+wait 10
+item replace entity @s hotbar.8 with headinajar:hard_hat
+hotbar 9
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s 4.5 -60 2.5 0 30
+wait 3
+hotbar 8
+lookpos 4.5 -60.05 5.5
+key use
+wait 5
+hotbar 4
+lookpos 4.5 -59.05 5.5
+key use
+wait 8
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g3"]}
+tp @e[tag=g3] 4.5 -60 4.0 180 0
+wait 5
+hotbar 3
+lookat copper_golem 0.5
+key use
+wait 10
+item replace entity @s hotbar.8 with headinajar:hard_hat
+hotbar 9
+lookat copper_golem 0.5
+key use
+wait 10
+# the honeycomb on the green one
+item replace entity @s hotbar.8 with minecraft:honeycomb
+tp @s 4.5 -60 2.5 0 30
+wait 3
+hotbar 9
+lookat copper_golem 0.5
+key use
+wait 10
+inspect near copper_golem 12
+# let go to join the site, then each held again by its own desk
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+wait 60
+execute as @e[tag=g] run data merge entity @s {NoAI:1b}
+tp @e[tag=g0] -4.5 -60 4.0 180 0
+tp @e[tag=g1] -1.5 -60 4.0 180 0
+tp @e[tag=g2] 1.5 -60 4.0 180 0
+tp @e[tag=g3] 4.5 -60 4.0 180 0
+wait 5
+stafffile copper_golem
+# --- the Drop-Offs marked with the Clipboard (Sneak + Use) ---
+hotbar 2
+tp @s 0.5 -60 9.3 180 30
+wait 3
+lookpos -2.5 -59.5 7.5
+sneak down
+key use
+wait 3
+sneak up
+wait 8
+lookpos 0.5 -59.5 7.5
+sneak down
+key use
+wait 3
+sneak up
+wait 8
+lookpos 3.5 -59.5 7.5
+sneak down
+key use
+wait 3
+sneak up
+wait 8
+# card 1: printed on the Clipboard, put in the hotbar, given by hand
+hotbar 2
+look 0 -90
+key use
+wait 10
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s -4.5 -60 2.4 0 30
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 15
+# card 2: printed on the Clipboard, put in the hotbar, given by hand
+hotbar 2
+look 0 -90
+key use
+wait 10
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s -1.5 -60 2.4 0 30
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 15
+# card 3: printed on the Clipboard, put in the hotbar, given by hand
+hotbar 2
+look 0 -90
+key use
+wait 10
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s 1.5 -60 2.4 0 30
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 15
+# card 4: printed on the Clipboard, put in the hotbar, given by hand
+hotbar 2
+look 0 -90
+key use
+wait 10
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+tp @s 4.5 -60 2.4 0 30
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 15
+inspect near copper_golem 12
+stafffile copper_golem
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+# --- golden hour, the post in every desk, filmed from a fixed camera south of the chests ---
+time set 12200
+effect give @s minecraft:invisibility infinite 0 true
+tp @s 0.5 -60 13.5 180 0
+hud off
+view 1
+watch 0.5 -58.9 10.4 180 12
+wait 20
+item replace block -5 -60 5 container.0 with minecraft:cobblestone 16
+item replace block -5 -60 5 container.1 with minecraft:dirt 16
+item replace block -2 -60 5 container.0 with minecraft:cobblestone 16
+item replace block -2 -60 5 container.1 with minecraft:dirt 16
+item replace block 1 -60 5 container.0 with minecraft:cobblestone 16
+item replace block 1 -60 5 container.1 with minecraft:dirt 16
+item replace block 4 -60 5 container.0 with minecraft:cobblestone 16
+item replace block 4 -60 5 container.1 with minecraft:dirt 16
+shot h_still_0
+fpscap 30
+frames f_hero 900
+wait 200
+shot h_still_1
+wait 200
+shot h_still_2
+wait 210
+fpscap 60
+watch 6.8 -58.6 9.0 135 10
+wait 10
+shot h_tq
+watch off
+view 0
+inspect block -3 -60 7
+inspect block 0 -60 7
+inspect block 3 -60 7
+inspect near copper_golem 16
+hud on

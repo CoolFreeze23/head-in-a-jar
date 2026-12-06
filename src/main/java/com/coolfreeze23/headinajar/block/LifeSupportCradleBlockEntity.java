@@ -26,6 +26,8 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     private ItemStack goggles = ItemStack.EMPTY;
     /** The docked head is in a Compact Jar, so it comes out as one even when its owner is offline. */
     private boolean compact;
+    /** 0.8.4: the docked head is downsized, so it comes back out in its Reduced Jar even when its owner is offline. */
+    private boolean reduced;
     /** A botched cut piped its head here upside down; it rights itself at this game time (0: upright). */
     private long upsideDownUntil;
     /**
@@ -38,6 +40,14 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     private ItemStack patient = ItemStack.EMPTY;
     private UUID admitter;
     private String admitterName = "";
+    /**
+     * 0.8.4, Rehydration for heads ({@code airship.Therapy}): what is in therapy when it is not a dried ghast. A downsized
+     * creature's jarred head in the seat ({@link #HEAD_CREATURE}, the item kept as {@link #patient}) or the docked owner's
+     * own downsized head ({@link #HEAD_OWN}); its stage 1-4 (0: none). Kept apart from {@link #ghastStage} so a client
+     * never draws a dried ghast for a head (synced as {@code HeadStage}, never as {@code GhastStage}).
+     */
+    private int headKind, headStage;
+    public static final int HEAD_NONE = 0, HEAD_CREATURE = 1, HEAD_OWN = 2;
     private final Buffer energy = new Buffer(50_000, 2_000, 0, this::setChanged);
     private final net.neoforged.neoforge.fluids.capability.templates.FluidTank saline =
             new net.neoforged.neoforge.fluids.capability.templates.FluidTank(4000, f -> f.getFluid().isSame(com.coolfreeze23.headinajar.registry.ModFluids.SALINE.source.get())) {
@@ -66,7 +76,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     private long dockedAt = Long.MIN_VALUE / 2, lastTopUp = Long.MIN_VALUE / 2;
     private boolean powered, toppingUp;
     /** Client: the shape of the jar last docked, kept for the undock after the server has cleared it. */
-    private boolean lastCompact;
+    private boolean lastCompact, lastReduced;
 
     @Override
     public com.coolfreeze23.headinajar.machine.MachineKit kit() {
@@ -80,6 +90,20 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     public boolean lastCompact() {
         return lastCompact;
+    }
+
+    /** 0.8.4: the docked head is downsized (its Reduced Jar). */
+    public boolean reduced() {
+        return reduced;
+    }
+
+    public void setReduced(boolean reduced) {
+        this.reduced = reduced;
+        changed();
+    }
+
+    public boolean lastReduced() {
+        return lastReduced;
     }
 
     public long dockedAt() {
@@ -116,7 +140,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         else lamp = com.coolfreeze23.headinajar.machine.MachineLamp.READY;
         // 0.8.3: a dried ghast in therapy: working while it hydrates, waiting with no saline for the next stage
         boolean working = toppingUp;
-        if (ghastStage > 0) {
+        if (ghastStage > 0 || headStage > 0) {
             boolean dry = !stageFed && saline.getFluidAmount() < com.coolfreeze23.headinajar.airship.Therapy.STAGE_SALINE;
             lamp = !powered ? com.coolfreeze23.headinajar.machine.MachineLamp.LOW : dry ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT
                     : com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
@@ -130,11 +154,18 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     public void writeSync(CompoundTag tag) {
         // 0.8.3: a dried ghast in therapy, its stage (an older client ignores the key)
         if (ghastStage > 0) tag.putInt("GhastStage", ghastStage);
+        // 0.8.4: a head in Rehydration, its stage and kind (and a creature's head itself, to draw it in the seat)
+        if (headStage > 0) {
+            tag.putInt("HeadStage", headStage);
+            tag.putInt("HeadKind", headKind);
+            if (headKind == HEAD_CREATURE && !patient.isEmpty() && level != null) tag.put("HeadPatient", patient.save(level.registryAccess()));
+        }
         if (owner == null) return;
         tag.putUUID("Owner", owner);
         tag.putString("OwnerName", ownerName);
         if (!goggles.isEmpty() && level != null) tag.put("Goggles", goggles.save(level.registryAccess()));
         if (compact) tag.putBoolean("Compact", true);
+        if (reduced) tag.putBoolean("Reduced", true);
         if (powered) tag.putBoolean("Powered", true);
         if (toppingUp) tag.putBoolean("Topping", true);
         tag.putLong("DockedAt", dockedAt);
@@ -148,7 +179,11 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         ownerName = tag.getString("OwnerName");
         goggles = level == null || !tag.contains("Goggles") ? ItemStack.EMPTY : ItemStack.parseOptional(level.registryAccess(), tag.getCompound("Goggles"));
         compact = tag.getBoolean("Compact");
-        if (owner != null) lastCompact = compact;
+        reduced = tag.getBoolean("Reduced");
+        if (owner != null) {
+            lastCompact = compact;
+            lastReduced = reduced;
+        }
         powered = tag.getBoolean("Powered");
         toppingUp = tag.getBoolean("Topping");
         dockedAt = tag.contains("DockedAt") ? tag.getLong("DockedAt") : Long.MIN_VALUE / 2;
@@ -217,9 +252,9 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         return owner == null;
     }
 
-    /** No head docked and no dried ghast in therapy: a head may be docked here. */
+    /** No head docked and nothing in therapy: a head may be docked here. */
     public boolean free() {
-        return owner == null && ghastStage == 0;
+        return owner == null && ghastStage == 0 && headStage == 0;
     }
 
     // --- 0.8.3, Rehydration Therapy (airship.Therapy holds the rules) -----------------------------------------------
@@ -229,8 +264,24 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         return ghastStage;
     }
 
+    /** Anything in Rehydration Therapy here: a dried ghast, or (0.8.4) a downsized head. */
     public boolean inTherapy() {
-        return ghastStage > 0;
+        return ghastStage > 0 || headStage > 0;
+    }
+
+    /** The stage of whatever is in therapy here (1-4), 0 when nothing is (on a client, from the synced stage). */
+    public int therapyStage() {
+        return ghastStage > 0 ? ghastStage : headStage;
+    }
+
+    /** 0.8.4: what kind of head is in therapy ({@link #HEAD_NONE} for a dried ghast or nothing). */
+    public int headKind() {
+        return headStage > 0 ? headKind : HEAD_NONE;
+    }
+
+    /** 0.8.4: a downsized head's stage in Rehydration (1-4), 0 when none is in it. */
+    public int headStage() {
+        return headStage;
     }
 
     public int stageTicks() {
@@ -255,14 +306,18 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     /** Sets where the therapy is (the server's {@code Therapy}); stage 0 ends it and forgets the patient. */
     public void therapy(int stage, int ticks, boolean fed) {
-        boolean shown = stage != ghastStage;
-        ghastStage = stage;
+        boolean head = headKind != HEAD_NONE;
+        boolean shown = stage != (head ? headStage : ghastStage);
+        if (head) headStage = stage;
+        else ghastStage = stage;
         stageTicks = ticks;
         stageFed = fed;
         if (stage == 0) {
             patient = ItemStack.EMPTY;
             admitter = null;
             admitterName = "";
+            headKind = HEAD_NONE;
+            headStage = 0;
         }
         if (shown) changed();
         else setChanged();
@@ -273,6 +328,19 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         patient = driedGhast.copyWithCount(1);
         admitter = by;
         admitterName = byName == null ? "" : byName;
+        headKind = HEAD_NONE;
+        therapy(1, 0, false);
+    }
+
+    /**
+     * 0.8.4: a downsized head is admitted for Rehydration: a creature's jarred head (kept here as it came) or, with an
+     * empty stack, the docked owner's own head. Stage 1, nothing drawn yet.
+     */
+    public void admitHead(ItemStack head, UUID by, String byName) {
+        patient = head.isEmpty() ? ItemStack.EMPTY : head.copyWithCount(1);
+        admitter = by;
+        admitterName = byName == null ? "" : byName;
+        headKind = head.isEmpty() ? HEAD_OWN : HEAD_CREATURE;
         therapy(1, 0, false);
     }
 
@@ -330,7 +398,10 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         ownerName = "";
         goggles = ItemStack.EMPTY;
         compact = false;
+        reduced = false;
         upsideDownUntil = 0;
+        // the owner's own Rehydration ends with the head leaving (it went at its stage: nothing is changed)
+        if (headKind == HEAD_OWN) therapy(0, 0, false);
         changed();
     }
 
@@ -341,7 +412,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, LifeSupportCradleBlockEntity cradle) {
         // 0.8.3: a dried ghast in therapy hydrates (no head can be docked meanwhile)
-        if (cradle.ghastStage > 0) {
+        if (cradle.ghastStage > 0 || cradle.headStage > 0 && cradle.headKind == HEAD_CREATURE) {
             if (level.getGameTime() % 20 == 0 && level instanceof ServerLevel server) com.coolfreeze23.headinajar.airship.Therapy.tick(server, cradle);
             return;
         }
@@ -353,6 +424,13 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         if (head == null || head.where() != HeadRegistry.Where.CRADLE || !head.spot().dimension().equals(level.dimension())
                 || !BlockPos.containing(head.spot().pos()).equals(pos)) {
             cradle.clear();
+            return;
+        }
+        // 0.8.4: the owner's own head in Rehydration goes on only while its owner is online, so the end always lands on
+        // them (offline, it waits at its stage, still docked and topped up)
+        if (cradle.headStage > 0 && cradle.headKind == HEAD_OWN && level instanceof ServerLevel server
+                && server.getServer().getPlayerList().getPlayer(cradle.owner) != null) {
+            com.coolfreeze23.headinajar.airship.Therapy.tick(server, cradle);
         }
     }
 
@@ -408,9 +486,11 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         head.setOwner(owner, ownerName);
         head.setGoggles(goggles);
         head.setCompact(compact);
+        head.setReduced(reduced);
         if (upsideDown()) head.setUpsideDown((int) (upsideDownUntil - server.getGameTime()));
         if (server.getServer().getPlayerList().getPlayer(owner) instanceof net.minecraft.server.level.ServerPlayer online) {
             head.setCompact(com.coolfreeze23.headinajar.form.FormActions.state(online).compact());
+            head.setReduced(com.coolfreeze23.headinajar.form.FormActions.state(online).reduced());
         }
         server.addFreshEntity(head);
         HeadRegistry.get(server.getServer()).setHead(owner, new HeadRegistry.Head(HeadRegistry.Where.ENTITY, new HeadRegistry.Spot(server.dimension(), at), head.getUUID()));
@@ -427,11 +507,14 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             tag.putString("OwnerName", ownerName);
             tag.put("Goggles", goggles.saveOptional(registries));
             if (compact) tag.putBoolean("Compact", true);
+            if (reduced) tag.putBoolean("Reduced", true);
             if (upsideDownUntil > 0) tag.putLong("UpsideDownUntil", upsideDownUntil);
         }
-        if (ghastStage > 0) {
+        if (ghastStage > 0 || headStage > 0) {
             CompoundTag t = new CompoundTag();
-            t.putInt("Stage", ghastStage);
+            t.putInt("Stage", ghastStage > 0 ? ghastStage : headStage);
+            // 0.8.4: a head's therapy says what kind it is (no "Kind": a dried ghast, as 0.8.3 saved it)
+            if (headStage > 0) t.putInt("Kind", headKind);
             t.putInt("Ticks", stageTicks);
             if (stageFed) t.putBoolean("Fed", true);
             if (!patient.isEmpty()) t.put("Patient", patient.save(registries));
@@ -450,9 +533,13 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         ownerName = tag.getString("OwnerName");
         goggles = ItemStack.parseOptional(registries, tag.getCompound("Goggles"));
         compact = tag.getBoolean("Compact");
+        reduced = tag.getBoolean("Reduced");
         upsideDownUntil = tag.getLong("UpsideDownUntil");
         CompoundTag t = tag.getCompound("Therapy");
-        ghastStage = Math.max(0, Math.min(4, t.getInt("Stage")));
+        int stage = Math.max(0, Math.min(4, t.getInt("Stage")));
+        headKind = stage > 0 ? Math.max(0, Math.min(2, t.getInt("Kind"))) : HEAD_NONE;
+        ghastStage = headKind == HEAD_NONE ? stage : 0;
+        headStage = headKind == HEAD_NONE ? 0 : stage;
         stageTicks = t.getInt("Ticks");
         stageFed = t.getBoolean("Fed");
         patient = t.contains("Patient") ? ItemStack.parseOptional(registries, t.getCompound("Patient")) : ItemStack.EMPTY;
@@ -489,6 +576,38 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     /** Client: reads {@code GhastStage} (written into the sync tag by the therapy; absent: no dried ghast). */
     private void readTherapy(CompoundTag tag) {
         setGhastStage(tag.getInt("GhastStage"));
+        // 0.8.4: a head in Rehydration (an older server never sends it)
+        int stage = Math.max(0, Math.min(4, tag.getInt("HeadStage")));
+        int kind = stage > 0 ? tag.getInt("HeadKind") : HEAD_NONE;
+        long now = level == null ? 0 : level.getGameTime();
+        if (stage != headStage) {
+            growFrom = headStage == 0 ? growth(stage) : growth(now);
+            growStart = headStage == 0 ? Long.MIN_VALUE / 2 : now;
+        }
+        headStage = stage;
+        headKind = kind;
+        // the hose went down to a Reduced Jar's valve: it comes up from there when the head leaves
+        if (kind == HEAD_CREATURE) lastReduced = true;
+        patient = stage > 0 && kind == HEAD_CREATURE && level != null && tag.contains("HeadPatient")
+                ? ItemStack.parseOptional(level.registryAccess(), tag.getCompound("HeadPatient")) : ItemStack.EMPTY;
+    }
+
+    // --- 0.8.4, what a client draws of a downsized head in Rehydration ------------------------------------------
+
+    /** How much the downsized head has grown back by the end of each stage, over its downsized size: 0.6 to 0.75 of full. */
+    public static float growth(int stage) {
+        return 1 + 0.25f * Math.max(0, Math.min(4, stage)) / 4f;
+    }
+
+    /** Client: the head's growth easing from one stage's to the next over {@link #LIFT_TICKS}. */
+    private float growFrom = 1;
+    private long growStart = Long.MIN_VALUE / 2;
+
+    /** Client: how much the downsized head in therapy has grown back now (1 as it came in, 1.25 at the end), eased. */
+    public float growth(double now) {
+        double t = Math.max(0, Math.min(1, (now - growStart) / LIFT_TICKS));
+        double e = -(Math.cos(Math.PI * t) - 1) / 2;
+        return (float) (growFrom + (growth(headStage) - growFrom) * e);
     }
 
     /** Client: a stage seen (from the sync tag, or a setup verb that drives the look before the therapy exists). */

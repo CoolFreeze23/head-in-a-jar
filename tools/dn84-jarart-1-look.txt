@@ -1,0 +1,75 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the Reduced Jar's look, first check in the game: three jarred zombie heads placed by real clicks, in a Life
+# Support Jar, a Compact Jar and a Reduced Jar; then the player's own head in a jar, downsized (setup command), seen from
+# in front and from above. Setup: noon frozen, mobs off.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+hud off
+tp @s 0 -60 2 0 0
+wait 10
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie"}]
+lookpos -1.5 -60.0 5.5
+wait 3
+key use
+wait 5
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie",Jar:"headinajar:compact_life_support_jar"}]
+lookpos 0.5 -60.0 5.5
+wait 3
+key use
+wait 5
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie",Jar:"headinajar:reduced_jar"}]
+lookpos 2.5 -60.0 5.5
+wait 3
+key use
+wait 5
+item replace entity @s weapon.mainhand with minecraft:air
+inspect blocks jarred -3 -60 4 4 -59 6
+tp @s 0.5 -59 1.5 0 0
+wait 5
+lookpos 0.5 -59.6 5.5
+wait 25
+shot placed_front
+tp @s 0.5 -58.2 3.3 0 0
+wait 5
+lookpos 2.5 -59.6 5.5
+wait 10
+shot placed_reduced_close
+lookpos 0.5 -59.6 5.5
+wait 5
+shot placed_above
+# --- the player's own head, downsized ---
+tp @s 6 -60 2 0 0
+wait 5
+jar
+wait 10
+tp @e[type=headinajar:headless_body] -8 -60 -6
+headoffice downsize @s
+wait 25
+inspect me
+view 2
+wait 10
+shot self_front
+look 0 45
+wait 10
+shot self_above
+look 135 20
+wait 10
+shot self_side
+time set 18000
+wait 25
+look 0 15
+wait 5
+shot self_front_night
+tp @s 0.5 -59 1.5 0 0
+view 0
+wait 5
+lookpos 0.5 -59.6 5.5
+wait 10
+shot placed_front_night

@@ -2,8 +2,8 @@
   "entity": "minecraft:iron_golem",
   "neck": [
     0,
-    2.35,
-    -0.05
+    2.125,
+    0.0625
   ],
   "blood": "oil",
   "decay_per_minute": 2.0,

@@ -1,0 +1,423 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 client pass 2, item 1: a downsized head in the ghasts' Lookout Neck. (B) a downsized chicken's head seconded
+# by real use (saw, collar, broth, head) onto a hosted ghast and a hosted, harnessed happy ghast; (A) the player
+# downsized flying a hosted ghast, and the stand-in player downsized riding a hosted, harnessed happy ghast (a second
+# player's jar, as others see it). All four hover 12 blocks up and are seen by fixed cameras: front, side,
+# three-quarter, close, from below, from 10 blocks and from behind, by day; front, three-quarter, close and 10 blocks
+# at night. Then the rider's own first- and third-person views, a film of the player's ghast hovering, turning and
+# flying (fixed camera), the seconded hosts let go for a film, and the player on the happy ghast (views, film).
+# Setup verbs (named): hostify (a ghast sawn into a host), jar, the operator's /headoffice downsize (the Tank's run is
+# filmed elsewhere), item modify (the chicken heads' jars made the Reduced Jar: only the Tank does that by a press),
+# mount (a jar cannot reach a host 12 blocks up), sync (no handshake text over the jar), NoAI on the seconded hosts
+# (held still for the board, let go for their film) and on the happy ghasts while they are harnessed and sawn (their
+# health set low so the saw takes them), mob loot off (each sawn head goes to the next slot), barriers to stand on
+# in the air, the cameras.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+gamerule doMobLoot false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+kill @e[type=minecraft:slime]
+clear @s
+tp @s 30 -60 -40
+wait 20
+# --- (B) two chicken heads sawn by hand into Life Support Jars; each jar made a Reduced Jar
+summon minecraft:chicken 20.5 -60 -40.5 {NoAI:1b,Health:1f}
+summon minecraft:chicken 26.5 -60 -40.5 {NoAI:1b,Health:1f}
+wait 5
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+tp @s 20.5 -60 -42.5 0 0
+wait 5
+lookat chicken 0.3
+hotbar 1
+key use
+wait 30
+kill @e[type=minecraft:slime]
+item modify entity @s hotbar.1 {function:"minecraft:set_custom_data",tag:'{Jar:"headinajar:reduced_jar"}'}
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+tp @s 26.5 -60 -42.5 0 0
+wait 5
+lookat chicken 0.3
+hotbar 1
+key use
+wait 30
+kill @e[type=minecraft:slime]
+item modify entity @s hotbar.2 {function:"minecraft:set_custom_data",tag:'{Jar:"headinajar:reduced_jar"}'}
+item replace entity @s weapon.offhand with minecraft:air
+inspect me
+# --- the seconded ghast: collar, broth, head, by use from a barrier ledge in front of it
+hostify minecraft:ghast 0 -48 -60
+wait 5
+kill @e[type=minecraft:slime]
+fill -1 -49 -66 2 -49 -63 minecraft:barrier
+item replace entity @s hotbar.5 with headinajar:secondment_collar 2
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+tp @s 0.5 -48 -64.5 0 0
+wait 15
+lookat ghast 2
+hotbar 6
+key use
+wait 30
+lookat ghast 2
+hotbar 7
+key use
+wait 30
+lookat ghast 2
+hotbar 2
+key use
+wait 40
+execute as @e[type=minecraft:ghast,x=0.5,y=-46,z=-59.5,distance=..6] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+inspect near ghast 10
+# --- the seconded happy ghast: harnessed and sawn by hand, then collar, broth, head
+summon minecraft:happy_ghast 60.5 -48 -59.5 {Rotation:[180f,0f],NoAI:1b}
+wait 5
+fill 59 -49 -66 62 -49 -63 minecraft:barrier
+item replace entity @s hotbar.7 with minecraft:white_harness
+tp @s 60.5 -48 -64.5 0 0
+wait 15
+lookat happy_ghast 2
+hotbar 8
+key use
+wait 20
+execute as @e[type=minecraft:happy_ghast,x=60.5,y=-46,z=-59.5,distance=..6] run data merge entity @s {Health:1f}
+lookat happy_ghast 2
+hotbar 1
+key use
+wait 30
+kill @e[type=minecraft:slime]
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+lookat happy_ghast 2
+hotbar 6
+key use
+wait 30
+lookat happy_ghast 2
+hotbar 7
+key use
+wait 30
+lookat happy_ghast 2
+hotbar 3
+key use
+wait 40
+execute as @e[type=minecraft:happy_ghast,x=60.5,y=-46,z=-59.5,distance=..6] run data merge entity @s {NoAI:1b,Rotation:[180f,0f]}
+inspect near happy_ghast 10
+inspect me
+# --- (A) the ridden pair: a hosted ghast for the player, a harnessed hosted happy ghast for the stand-in
+tp @s 30 -48 30
+wait 20
+hostify minecraft:ghast 0 -48 0
+wait 5
+kill @e[type=minecraft:slime]
+summon minecraft:happy_ghast 60.5 -48 0.5 {Rotation:[180f,0f],NoAI:1b}
+wait 5
+fill 59 -49 3 62 -49 7 minecraft:barrier
+item replace entity @s hotbar.7 with minecraft:white_harness
+tp @s 60.5 -48 5.5 180 0
+wait 10
+lookat happy_ghast 2
+hotbar 8
+key use
+wait 20
+execute as @e[type=minecraft:happy_ghast,x=60.5,y=-46,z=0.5,distance=..6] run data merge entity @s {Health:1f}
+lookat happy_ghast 2
+hotbar 1
+key use
+wait 30
+execute as @e[type=minecraft:happy_ghast,x=60.5,y=-46,z=0.5,distance=..6] run data merge entity @s {NoAI:0b}
+kill @e[type=minecraft:slime]
+hotbar 9
+bystander spawn 60 -48 4 180
+wait 10
+bystander form jar
+wait 20
+cmdout headoffice downsize Bystander
+wait 20
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+bystander look 180 0
+wait 20
+bystander state
+fill -1 -49 4 2 -49 7 minecraft:barrier
+tp @s 0.5 -48 5.5
+wait 10
+jar
+wait 20
+cmdout headoffice downsize @s
+wait 20
+tp @s 0.5 -48 5.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding ghast
+look 0 0
+wait 30
+tp @e[type=headinajar:headless_body] -60 -60 90
+kill @e[type=minecraft:slime]
+inspect me
+inspect near ghast 10
+inspect near happy_ghast 10
+wait 5
+hud off
+report == BOARD DAY
+watch 0.50 -40.12 -69.30 -0.0 6.5
+wait 10
+shot sg_front
+watch -6.50 -40.32 -62.30 -90.0 4.9
+wait 10
+shot sg_side
+watch -3.04 -39.72 -65.84 -45.0 13.5
+wait 10
+shot sg_tq
+watch -1.17 -40.32 -64.30 -40.0 13.0
+wait 10
+shot sg_close
+watch -1.10 -45.92 -65.07 -30.0 -57.4
+wait 10
+shot sg_below
+watch -6.36 -38.42 -69.16 -45.0 14.5
+wait 10
+shot sg_far10
+watch 0.50 -39.42 -56.30 180.0 14.0
+wait 10
+shot sg_back
+watch 60.50 -40.93 -68.91 -0.0 6.5
+wait 10
+shot sh_front
+watch 53.50 -41.13 -61.91 -90.0 4.9
+wait 10
+shot sh_side
+watch 56.96 -40.53 -65.45 -45.0 13.5
+wait 10
+shot sh_tq
+watch 58.83 -41.13 -63.91 -40.0 13.0
+wait 10
+shot sh_close
+watch 58.90 -46.73 -64.69 -30.0 -57.4
+wait 10
+shot sh_below
+watch 53.64 -39.23 -68.77 -45.0 14.5
+wait 10
+shot sh_far10
+watch 60.50 -40.23 -55.91 -180.0 14.0
+wait 10
+shot sh_back
+watch 0.50 -40.12 10.30 -180.0 6.5
+wait 10
+shot pg_front
+watch 7.50 -40.32 3.30 90.0 4.9
+wait 10
+shot pg_side
+watch 4.04 -39.72 6.84 135.0 13.5
+wait 10
+shot pg_tq
+watch 2.17 -40.32 5.30 140.0 13.0
+wait 10
+shot pg_close
+watch 2.10 -45.92 6.07 150.0 -57.4
+wait 10
+shot pg_below
+watch 7.36 -38.42 10.16 135.0 14.5
+wait 10
+shot pg_far10
+watch 0.50 -39.42 -2.70 -0.0 14.0
+wait 10
+shot pg_back
+watch 60.50 -40.93 -8.91 -0.0 6.5
+wait 10
+shot bh_front
+watch 53.50 -41.13 -1.91 -90.0 4.9
+wait 10
+shot bh_side
+watch 56.96 -40.53 -5.45 -45.0 13.5
+wait 10
+shot bh_tq
+watch 58.83 -41.13 -3.91 -40.0 13.0
+wait 10
+shot bh_close
+watch 58.90 -46.73 -4.69 -30.0 -57.4
+wait 10
+shot bh_below
+watch 53.64 -39.23 -8.77 -45.0 14.5
+wait 10
+shot bh_far10
+watch 60.50 -40.23 4.09 -180.0 14.0
+wait 10
+shot bh_back
+time set 18000
+wait 40
+report == BOARD NIGHT
+watch 0.50 -40.12 -69.30 -0.0 6.5
+wait 10
+shot sg_front_night
+watch -3.04 -39.72 -65.84 -45.0 13.5
+wait 10
+shot sg_tq_night
+watch -1.17 -40.32 -64.30 -40.0 13.0
+wait 10
+shot sg_close_night
+watch -6.36 -38.42 -69.16 -45.0 14.5
+wait 10
+shot sg_far10_night
+watch 60.50 -40.93 -68.91 -0.0 6.5
+wait 10
+shot sh_front_night
+watch 56.96 -40.53 -65.45 -45.0 13.5
+wait 10
+shot sh_tq_night
+watch 58.83 -41.13 -63.91 -40.0 13.0
+wait 10
+shot sh_close_night
+watch 53.64 -39.23 -68.77 -45.0 14.5
+wait 10
+shot sh_far10_night
+watch 0.50 -40.12 10.30 -180.0 6.5
+wait 10
+shot pg_front_night
+watch 4.04 -39.72 6.84 135.0 13.5
+wait 10
+shot pg_tq_night
+watch 2.17 -40.32 5.30 140.0 13.0
+wait 10
+shot pg_close_night
+watch 7.36 -38.42 10.16 135.0 14.5
+wait 10
+shot pg_far10_night
+watch 60.50 -40.93 -8.91 -0.0 6.5
+wait 10
+shot bh_front_night
+watch 56.96 -40.53 -5.45 -45.0 13.5
+wait 10
+shot bh_tq_night
+watch 58.83 -41.13 -3.91 -40.0 13.0
+wait 10
+shot bh_close_night
+watch 53.64 -39.23 -8.77 -45.0 14.5
+wait 10
+shot bh_far10_night
+time set 6000
+wait 40
+watch off
+# --- the rider's own views on the ghast (downsized), day, then night
+report == RIDER GHAST
+hud on
+view 0
+look 0 25
+wait 15
+shot pg_rider1p
+look 0 5
+wait 10
+shot pg_rider1p_level
+look 0 70
+wait 10
+shot pg_rider1p_down
+view 1
+look 0 15
+wait 15
+shot pg_rider3p_back
+view 2
+wait 15
+shot pg_rider3p_front
+time set 18000
+wait 30
+view 1
+wait 10
+shot pg_rider3p_back_night
+view 0
+look 0 25
+wait 10
+shot pg_rider1p_night
+time set 6000
+wait 30
+# --- film: the player's ghast hovers, turns right and flies forward; a fixed camera at its front right, 11 blocks
+report == FILM GHAST
+hud off
+look 0 0
+wait 20
+fpscap 30
+watch 10.0 -41.9 8.8 120.1 -5.2
+wait 20
+frames g_film 200
+wait 70
+look 40 0
+wait 30
+key forward hold 30
+wait 70
+watch off
+inspect near ghast 30
+# --- film: the seconded ghast and happy ghast let go (NoAI off), whatever they do on their own for 8 s each
+report == FILM SECONDED
+execute as @e[type=minecraft:ghast,x=0.5,y=-46,z=-59.5,distance=..6] run data merge entity @s {NoAI:0b}
+watch 6.5 -39.4 -68.3 45.0 10.0
+wait 10
+frames sg_film 160
+wait 165
+inspect near ghast 80
+execute as @e[type=minecraft:happy_ghast,x=60.5,y=-46,z=-59.5,distance=..6] run data merge entity @s {NoAI:0b}
+watch 66.5 -40.2 -67.9 45.0 10.0
+wait 10
+frames sh_film 160
+wait 165
+inspect near happy_ghast 80
+watch off
+# --- the happy ghast: the stand-in removed, the player gets down from the ghast and boards the happy ghast
+report == RIDER HAPPY GHAST
+bystander remove
+wait 10
+sneak
+wait 30
+riding none
+tp @s 60.5 -48 5.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding happy_ghast
+look 180 0
+wait 30
+hud on
+view 0
+look 180 25
+wait 15
+shot bh_rider1p
+look 180 5
+wait 10
+shot bh_rider1p_level
+look 180 70
+wait 10
+shot bh_rider1p_down
+view 1
+look 180 15
+wait 15
+shot bh_rider3p_back
+view 2
+wait 15
+shot bh_rider3p_front
+# film: hovers, turns right and flies forward, from the rider's front third-person view (with Vanilla Backport the
+# happy ghast's passenger camera replaces a fixed camera)
+report == FILM HAPPY GHAST
+hud off
+look 180 0
+wait 20
+view 2
+wait 20
+frames h_film 200
+wait 70
+look 220 0
+wait 30
+key forward hold 30
+wait 70
+view 0
+hud on
+fpscap 60
+inspect me

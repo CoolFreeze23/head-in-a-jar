@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "entity": "minecraft:fox",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      7.5,
+      5.5
+    ],
+    "rot": [
+      -90.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.9
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "stables_harness_small",
+      "texture": "stables_harness_small",
+      "bones": [
+        "fox"
+      ],
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        7.5,
+        5.5
+      ],
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "stables_harness_small",
+      "texture": "stables_harness_small",
+      "bones": [
+        "socket"
+      ],
+      "seat": true
+    }
+  ],
+  "size": "reduced"
+}

@@ -19,7 +19,7 @@ depois, no Formulário 27-B.
 *A operação, vista por um colega (em velocidade dobrada). Sente com **Usar** e segure o botão Assinar na tela dela.*
 
 Totalmente jogável em **inglês** e **português do Brasil** (cada linha de texto, o manual, as conquistas e a voz da
-DOLORES). Esta página descreve a versão **0.8.3**.
+DOLORES). Esta página descreve a versão **0.8.4**.
 
 ## Requisitos
 
@@ -43,8 +43,16 @@ forma pode e não pode fazer. Todo o resto é referência. As teclas são chamad
 - [Vivendo sem a cabeça](#vivendo-sem-a-cabeça)
 - [Potes e equipamento de telepresença](#potes-e-equipamento-de-telepresença)
 - [Blocos de energia e de suporte vital](#blocos-de-energia-e-de-suporte-vital)
+- [Enxugamento](#enxugamento)
+  - [O Tanque de Enxugamento](#o-tanque-de-enxugamento)
+  - [O Pote Reduzido](#o-pote-reduzido)
+  - [Terapia de Reidratação](#terapia-de-reidratação)
+  - [Cabeças enxugadas em hospedeiros](#cabeças-enxugadas-em-hospedeiros)
+  - [Funcionários enxugados](#funcionários-enxugados)
 - [Módulos de pote](#módulos-de-pote)
 - [Aquisição Hostil: corpos de criaturas](#aquisição-hostil-corpos-de-criaturas)
+  - [Encaixes de hospedeiro](#encaixes-de-hospedeiro)
+  - [Pescoços de Vigia e Suportes de Concha](#pescoços-de-vigia-e-suportes-de-concha)
 - [Cascos Utilitários](#cascos-utilitários)
 - [Cabeças no pote](#cabeças-no-pote)
 - [Fichas funcionais, salário e crachás](#fichas-funcionais-salário-e-crachás)
@@ -220,7 +228,9 @@ profissional quanto a isso.
 ### Do que ela precisa
 
 - **Peças**: um pote (qualquer um dos quatro), um par de óculos (qualquer nível), uma **Câmera de Colar**, quatro
-  frascos de **Soro Craniano**. Funis e canos podem abastecê-la. Os espaços vazios mostram o que vai neles.
+  frascos de **Soro Craniano**. Funis e canos podem abastecê-la. Os espaços vazios mostram o que vai neles. Um
+  paciente cuja cabeça foi enxugada é cortado para um Pote Reduzido, seja qual for o pote carregado, e o pote carregado
+  é gasto do mesmo jeito (veja [O Pote Reduzido](#o-pote-reduzido)).
 - **Energia**: 40.000 FE armazenados antes de começar. Ela guarda 50.000 e recebe até 2.000 FE por tique. Uma Pilha
   Galvânica encostada nela é o fornecimento de costume.
 - **Espaço** (esquerda e direita do ponto de vista do paciente sentado): o bloco à esquerda do assento e o bloco acima
@@ -449,9 +459,10 @@ confiança pode reabastecê-la.
 | Pote de Suporte Vital, Pote Compacto | 1.000 mB |
 | Reforçado | 1.500 mB |
 | Executivo | 2.000 mB |
+| Pote Reduzido | 600 mB |
 
 Uma cabeça solta no mundo bebe 1 mB a cada 12 segundos (metade disso com um Reciclador de Soro): um pote básico cheio
-dura cerca de 3 horas e 20 minutos. Uma cabeça acomodada num Berço ou carregada não bebe nada. Um **Frasco de Soro**
+dura cerca de 3 horas e 20 minutos, um Pote Reduzido cheio 2 horas. Uma cabeça acomodada num Berço ou carregada não bebe nada. Um **Frasco de Soro**
 acrescenta 250 mB; a dica dele diz quanto tempo o soro do seu pote dura solto no mundo com as configurações deste
 servidor.
 
@@ -461,7 +472,8 @@ pousada morre de verdade**. Uma cabeça básica deixada sem soro morre cinco min
 
 ### Integridade do Pote
 
-O vidro absorve o dano antes de você. Potes de Suporte Vital e Compactos têm 10 pontos, o Reforçado 20, o Executivo 30.
+O vidro absorve o dano antes de você. Potes de Suporte Vital e Compactos têm 10 pontos, o Reforçado 20, o Executivo 30,
+e o Pote Reduzido 6.
 Qualquer golpe num pote custa pelo menos um ponto. O pote avisa: "Vidro: restam 7/10. Um Remendo de Vidro conserta."
 Com 3 ou menos: "Vidro 3/10: mortal. Fuja e use um Remendo de Vidro." Com 0: "Sem vidro: cada golpe é de verdade.
 Fuja; descanse num Berço de Suporte Vital."
@@ -473,7 +485,7 @@ nele ou um pote sentado na almofada dele.
 
 | Pote | Carga |
 |---|---|
-| Pote de Suporte Vital, Pote Compacto | 100.000 FE |
+| Pote de Suporte Vital, Pote Compacto, Pote Reduzido | 100.000 FE |
 | Reforçado | 250.000 FE |
 | Executivo | 500.000 FE |
 
@@ -681,10 +693,13 @@ mods) e, com `genetics.specimenPrinting` desligado, "A impressão de espécimes 
 | **Pote Compacto** | um Pote de Suporte Vital sozinho na grade (e de volta) | 3 | 100 kFE | 1.000 mB | 10 |
 | **Pote de Suporte Vital Reforçado** | fragmento de netherita; vidro fumê, Pote de Suporte Vital, vidro fumê; obsidiana. À prova de fogo | 5 | 250 kFE | 1.500 mB | 20 |
 | **Pote de Suporte Vital Executivo** | casco de shulker, Chip Sináptico, casco de shulker; bloco de ouro, Pote Reforçado, bloco de ouro. À prova de fogo | 7 | 500 kFE | 2.000 mB | 30 |
+| **Pote Reduzido** | não se fabrica: é emitido pelo [Tanque de Enxugamento](#o-tanque-de-enxugamento) com uma cabeça enxugada dentro. Sozinho na grade, um vazio devolve um Pote de Suporte Vital | 2 | 100 kFE | 600 mB | 6 |
 
 Os potes de Suporte Vital, Reforçado e Executivo são espaçosos: sua cabeça gira por completo lá dentro. O Pote Compacto
 é do tamanho de uma cabeça: sua cabeça fica virada para a frente dele, e o pote inteiro gira junto. Um pote vai na
-Cadeira de Separação. Você só o recebe de volta com um Kit de Sutura.
+Cadeira de Separação. Você só o recebe de volta com um Kit de Sutura. O Pote Reduzido é a exceção: guarda uma cabeça
+espremida até 60%, espaçoso para essa cabeça, e vazio ele não vai nem na mão secundária da serra nem na Cadeira (veja
+[Enxugamento](#enxugamento)).
 
 ### Óculos Retransmissores
 
@@ -963,14 +978,15 @@ cabeça viva.
   vazio. Traga sua cabeça numa Bolsa de Cabeça e use-o.", "Sua cabeça está aqui. Traga uma Bolsa de Cabeça para
   tirá-la.", "O tanque do Berço está cheio. Guarde o frasco.", "O Berço só aceita Soro Craniano.", "Sem espaço para
   entrar. Libere o espaço acima do Berço."
-- **Terapia de Reidratação** (com o Vanilla Backport): aperte **Usar** com um ghast seco num Berço sem cabeça, com
+- **Terapia de Reidratação**, para um ghast seco (com o Vanilla Backport) ou, desde a 0.8.4, uma cabeça enxugada (veja
+  [Terapia de Reidratação](#terapia-de-reidratação)). Aperte **Usar** com um ghast seco num Berço sem cabeça, com
   energia e pelo menos 100 mB de soro. Ele fica na poltrona debaixo do cobertor por quatro etapas de mais ou menos um
   minuto (100 mB de soro por etapa, 100 FE por segundo), passando de cinza e carrancudo a branco e sorridente e
   flutuando um pouco mais alto a cada etapa, enquanto o fole acelera e o prontuário no braço ganha um tique vermelho.
   Aí o cobertor é jogado no braço e um ghastling sai flutuando, no Jovem Aprendiz: "Seu novo colega está pronto. Está
   um pouco úmido." Seco ou sem energia, ele espera; quebrado, o ghast seco volta ("Terapia interrompida. Vai ter que
   começar tudo de novo."). De mão vazia: "Em reidratação: etapa 2 de 4. Favor não bater no vidro." Nenhuma cabeça se
-  acomoda enquanto um ghast está em terapia. O prontuário fica pendurado em todo Berço, em branco quando não há
+  acomoda enquanto alguém está em terapia. O prontuário fica pendurado em todo Berço, em branco quando não há
   ninguém.
 
 ### Placa de Segurança
@@ -980,12 +996,14 @@ cabeça viva.
 *Uma Placa de Segurança trocando de aviso: **Usar** nela.*
 
 **Placa de Segurança**: corante amarelo, corante preto, corante amarelo; corante amarelo, lingote, corante amarelo
-(rende 4). Fica pendurada na parede. **Usar** nela mostra o próximo de vinte e quatro avisos da empresa, de "CABEÇAS
-DEVEM FICAR PRESAS SEMPRE" a "SEJA FELIZ COMO O GHAST FELIZ", entre eles "CORPO SAUDÁVEL, CORPO PRODUTIVO"; com o
-Vanilla Backport, mais três para os novatos. Os três últimos têm desenho: um pincel e uma picareta riscada em "PINCELE,
-NÃO QUEBRE", um tentáculo dando tapinhas numa cabeça em "CUIDADO: TENTÁCULOS", e uma cabeça num pote empurrada num
-sorriso. O aviso é pintado na
-placa no idioma do seu jogo e lido acima da sua barra de itens.
+(rende 4). Fica pendurada na parede. **Usar** nela mostra o próximo de vinte e sete avisos da empresa, de "CABEÇAS
+DEVEM FICAR PRESAS SEMPRE" a "A CAIXA DE ENTRADA É DE COBRE", entre eles "CORPO SAUDÁVEL, CORPO PRODUTIVO"; com o
+Vanilla Backport, mais três para os novatos. Seis têm desenho: um pincel e uma picareta riscada em "PINCELE, NÃO
+QUEBRE", um tentáculo dando tapinhas numa cabeça em "CUIDADO: TENTÁCULOS", uma cabeça num pote empurrada num sorriso
+em "SEJA FELIZ COMO O GHAST FELIZ" e, em cobre, um golem aposentado ao lado de um porquinho-cofre em "O COBRE NÃO
+COBRE A PENSÃO", um favo de mel e o golem num círculo vermelho em "COLEGA NÃO SE ENCERA", e uma carta entrando num baú
+de cobre aberto em "A CAIXA DE ENTRADA É DE COBRE". O aviso é pintado na placa no idioma do seu jogo e lido acima da
+sua barra de itens.
 
 ### Materiais
 
@@ -1001,6 +1019,136 @@ placa no idioma do seu jogo e lido acima da sua barra de itens.
 | **Cabeçote de Excisão** | Bloco de Aço Cirúrgico em cima; servo, lente, tesoura; bloco de redstone embaixo |
 | **Console da Cabine** | fio, painel de vidro, fio; lingote, repetidor, lingote; fio embaixo |
 | **Lâmina de Reposição** | dois lingotes e um diamante, sem formato |
+
+## Enxugamento
+
+*"Enxugamento. A empresa enxugou o quadro. Desta vez, literalmente. O soro caiu 40%. O salário é o mesmo. O moral é
+outro assunto."* (memorando da DOLORES, na primeira vez que você é internado)
+
+Uma cabeça é quase toda água, e água custa dinheiro. O **Tanque de Enxugamento** espreme uma cabeça em pote até 60% do
+tamanho por uma esponja seca, seja de uma criatura ou a sua, e a cabeça fica desse tamanho em todo lugar, num **Pote
+Reduzido** feito na medida dela, até um Berço de Suporte Vital devolver a água. Não precisa de nenhum outro mod.
+
+### O Tanque de Enxugamento
+
+<img src="docs/images/tank_head.gif" width="360" alt="Uma cabeça no pote fica na salmoura verde do Tanque de Enxugamento, com bolhas subindo do topo de latão; a salmoura escoa e um Pote Reduzido pequeno fica no tanque vazio">
+
+**Tanque de Enxugamento**: vidro, Reciclador de Soro, vidro; vidro, vazio, vidro; lingote de cobre, caldeirão, lingote
+de cobre. Um tanque de vidro sobre um caldeirão, de dois blocos de altura, com um medidor na frente e uma esponja numa
+bandeja. Recebe FE de qualquer lado, como toda máquina, guarda 40 kFE e trabalha a 20 FE por tick.
+
+- **A cabeça de uma criatura:** ponha a Cabeça no Pote dela (num Pote de Suporte Vital ou Compacto), uma Esponja seca e
+  um frasco de Soro Craniano na tela do Tanque, e ele começa sozinho. Cerca de um minuto depois a cabeça sai com 60%
+  num Pote Reduzido, junto com uma Esponja Molhada e o frasco vazio, e todo mundo a até 8 blocos fica sabendo: "Nº 0042
+  (Gato) enxugado. O salário é o mesmo. O soro, não." Uma esponja e um frasco por cabeça. Tire a cabeça no meio e ela
+  sai como entrou; a esponja fica com o que tirou.
+- **A sua própria cabeça:** como pote, **Use** o Tanque (**Agachar** e **Usar** abre a tela). Ponha antes a esponja e o
+  soro. "Internado para Enxugamento. Cerca de um minuto. Favor não se mexer." Você fica de pé no tanque, virado para
+  fora através do vidro. Saia do tanque, ou deixe que o quebrem à sua volta, e você sai como entrou: "Enxugamento
+  interrompido. A esponja fica com o que tirou." No fim: "Enxugado. Sua cabeça tem 60% do que tinha. O chapéu ficou
+  folgado." Seu pote agora é um Pote Reduzido. O terceiro módulo vai para a bandeja de excedentes do Tanque ("Um módulo
+  excedente. Devolvido ao almoxarifado."). Sem energia ele espera, e você também.
+- **Recusas**, cada uma com o som de recusa e a lâmpada vermelha: uma cabeça num pote maior, ou uma cabeça que precisa
+  de um ("Cabeça de Devastador acima do padrão. Cabeça pesada fica pesada."); o seu próprio pote Reforçado ou Executivo
+  ("Seu pote está acima do padrão. A gerência não é enxugada."); uma cabeça já enxugada, ou reduzida na admissão ("Já
+  foi enxugada. Existe um mínimo."); uma cabeça numa Campânula de Excesso ("A cabeça de Piglin excede o invólucro padrão.
+  Não é enxugada."); sem esponja ("Precisa de uma esponja seca. A água tem que ir para algum lugar."), com uma molhada ("Essa
+  esponja já está cheia. Seque antes."), sem soro ("Precisa de Soro Craniano. A salmoura não se repõe sozinha."), sem
+  energia ("Sem energia. Uma Pilha Galvânica ao lado, por favor."), bandejas cheias ("As bandejas estão cheias. Esvazie
+  antes; aqui não é depósito."), alguém ou algo já lá dentro ("O Tanque está ocupado. Uma cabeça por vez.") e sem
+  espaço para ficar de pé no tanque ("Não há espaço no tanque. Libere antes da internação.").
+- Enquanto trabalha, a agulha do medidor varre o minuto, a esponja incha e escurece, a salmoura borbulha sobre o tambor
+  e a cabeça no vidro encolhe diante dos seus olhos. No fim a salmoura escoa e a esponja molhada pinga. O Jade mostra
+  quanto falta ("Enxugando: 40%"). O capítulo Suporte Vital do manual tem a página dele.
+
+<img src="docs/images/tank_self.gif" width="330" alt="A cabeça do próprio jogador, no pote, fica na salmoura do Tanque de Enxugamento; a salmoura escoa e a cabeça fica num Pote Reduzido pequeno">
+
+### O Pote Reduzido
+
+Uma cabeça enxugada tem 60% do que tinha em todo lugar, e o pote é feito na medida dela, não desenhado menor: na mão e
+na barra de itens, pousada num pedestal (só do tamanho do pote), numa prateleira de madeira, numa mesa, na Matriz
+Cerebral ou no Suporte de Funcionário, numa Bolsa de Cabeça, acomodada num Berço, num hospedeiro. A cabeça de um
+jogador enxugado fica pequena no próprio corpo também, com chapéu e capacete, para todo mundo que olha, e um Kit de
+Sutura devolve o Pote Reduzido e deixa a cabeça como está. A cabeça de uma criatura diz quando ("Enxugada no dia 12:
+60%.").
+
+| | Espaços | Carga | Soro | Vidro |
+|---|---|---|---|---|
+| **Pote Reduzido** | 2 | 100 kFE | 600 mB | 6 |
+
+O memorando diz que o soro caiu 40%. O pote guarda 40% menos. Bebe no ritmo de sempre, então um cheio dura duas horas
+solto no mundo, não três horas e vinte. A Contabilidade está ciente.
+
+- A serra não corta para dentro de um: "Pote Reduzido é emitido, não enchido. Use o Tanque de Enxugamento." A Cadeira
+  de Separação não tem espaço para ele. Mas ela devolve um paciente enxugado a um: seja qual for o pote carregado, a
+  cabeça sob a lâmina vai para um Pote Reduzido, e o pote carregado é gasto do mesmo jeito.
+- Um Pote Reduzido vazio, sozinho na grade de fabricação, devolve um Pote de Suporte Vital.
+- Operadores fazem isso sem o Tanque: `/headoffice downsize <player>` e `/headoffice rehydrate <player>` (veja
+  [Comandos](#comandos)).
+- Cabeças e potes da 0.8.3 carregam no tamanho original.
+
+<img src="docs/images/reduced_jar.png" width="600" alt="Uma cabeça enxugada num Pote Reduzido: na mão ao lado de um pote normal, numa prateleira entre um pote normal e um Pote Compacto, numa mesa ao lado deles, e pequena no próprio corpo de jogador sob um capacete de ferro">
+
+### Terapia de Reidratação
+
+O único caminho de volta é a Terapia de Reidratação do Berço de Suporte Vital, as mesmas quatro etapas por que passa um
+ghast seco.
+
+- **A cabeça de uma criatura:** **Use** uma Cabeça no Pote enxugada num Berço sem cabeça, com energia e pelo menos
+  100 mB de soro: "Internado para Reidratação. Quatro etapas até o tamanho antigo. Quieto." Ela fica na poltrona debaixo
+  do cobertor, no Pote Reduzido, um pouco maior a cada etapa, mais ou menos um minuto por etapa (100 mB de soro por
+  etapa, 100 FE por segundo). Depois sai do assento no tamanho original, num Pote de Suporte Vital: "Reidratado ao
+  tamanho original. O Pote Reduzido volta ao almoxarifado." Seco ou sem energia, ele espera; quebrado, o Berço solta a
+  cabeça como ela entrou. Uma cabeça no tamanho original: "Essa cabeça já está no tamanho original. Terapia não é
+  benefício."
+- **A sua própria cabeça:** acomode-a num Berço como sempre ("Cabeça enxugada no berço. Agache e use o Berço para a
+  Reidratação."), depois **Agachar** + **Usar** no Berço. Só você pode pedir: qualquer outro ouve "Essa cabeça não é
+  sua para reidratar. Ela tem que pedir pessoalmente." Só avança enquanto você está online, e sua cabeça fica acomodada
+  e abastecida o tempo todo, então o Berço gasta os 100 FE por segundo de costume com você além dos 100 da terapia:
+  mantenha-o alimentado. No fim sua cabeça volta ao tamanho original ali mesmo, com três espaços de módulo. Quebrado no
+  meio, o Berço pousa sua cabeça, ainda enxugada.
+
+<img src="docs/images/rehydration_head.gif" width="560" alt="Um Pote Reduzido é posto no Berço de Suporte Vital; em inglês, &quot;Admitted for Rehydration Therapy. Four stages back to the old size. Hold still.&quot; O painel do Berço conta as etapas de 1 a 4 de 4 enquanto o soro baixa, sai uma baforada de fumaça, &quot;Rehydrated to full size. The Reduced Jar is returned to stores.&quot;, e a cabeça aparece num pote de tamanho normal ao lado do Berço">
+
+### Cabeças enxugadas em hospedeiros
+
+Uma cabeça enxugada monta qualquer hospedeiro, a sua ou a de uma criatura destacada. Um corpo pequeno ganha um encaixe
+pequeno só dele, cortado na medida do pé do Pote Reduzido, e você fica onde ele fica:
+
+| Corpo | O encaixe pequeno |
+|---|---|
+| Gato, jaguatirica, raposa, lobo, galinha | Arreio de Pequenos Animais, Modelo Reduzido |
+| Aranha das cavernas | Correame do Anexo Aracnídeo, Modelo Reduzido |
+| Morcego | **Cúpula Sonar** |
+| Sapo | Sela de Sapo, Modelo Reduzido |
+| Tartaruga | Sela de Tartaruga, Modelo Reduzido |
+| Golem de cobre (com o Vanilla Backport) | Suporte de Cobre da Manutenção, Modelo Reduzido |
+| Náutilo e náutilo zumbi (com o Vanilla Backport) | Suporte de Concha, Modelo Reduzido, ou Suporte de Boca, Modelo Reduzido, conforme a sua opção |
+
+- **A Cúpula Sonar.** O Departamento de Ecolocalização tira a cabeça do morcego, orelhas e tudo, aparafusa um receptor
+  de aço no lugar e põe o Pote Reduzido em cima, nivelado e longe das asas. O morcego veio com orelhas; a cabeça não.
+  Agora os dois têm orelhas de latão: duas cornetas na tampa que se inclinam para trás quando o morcego voa,
+  acompanham as curvas e se mexem de vez em quando enquanto ele escuta. Uma cabeça destacada num morcego empoleirado
+  fica de cabeça para baixo com ele.
+- No tamanho pequeno, o Suporte de Boca põe o pote numa bandeja na abertura da concha, não dentro dela. O pote é mais
+  alto que o buraco.
+- Uma cabeça em tamanho real num corpo pequeno continua na sua canga de tamanho real. Ninguém é encolhido para caber
+  na mobília.
+- Todo outro corpo encaixado mantém o seu encaixe, e a cabeça enxugada fica numa **Bucha de Redução**: uma bucha de
+  latão que reduz o soquete ao tamanho dela. Um corpo sem encaixe próprio também ganha a bucha.
+- O Jade diz qual: "Encaixe: Arreio de Pequenos Animais, Modelo Reduzido (cabeça enxugada)", "Encaixe: Canga para
+  Tamanho Real (cabeça em tamanho real)", "Encaixe: Canga do Depósito Equino, com Bucha de Redução".
+
+<img src="docs/images/before_after_cat.gif" width="420" alt="Um gato malhado carrega um Pote de Suporte Vital de tamanho normal numa canga alta de latão; de um quadro para o outro vira um Pote Reduzido pequeno numa bandeja baixa de latão nas costas do gato">
+<img src="docs/images/bat_after_turn.gif" width="400" alt="Um morcego com uma cabeça enxugada faz uma curva voando, o pote pequeno nivelado no receptor da Cúpula Sonar e as duas cornetas de latão em cima">
+<img src="docs/images/before_after_horse.gif" width="420" alt="Um cavalo preto carrega um pote de tamanho normal numa canga de latão no pescoço; de um quadro para o outro o pote vira um Pote Reduzido pequeno sobre um anel escuro, a Bucha de Redução, na mesma canga">
+
+### Funcionários enxugados
+
+Uma cabeça do quadro perde 15 de moral quando é enxugada, uma vez, e a ficha registra ("Enxugado no dia 12.", e depois
+"Reidratado no dia 20."). O salário não muda. Na primeira vez que tocam a campainha dela no pote novo, ela comenta o
+espaço: "Sobra espaço. Sobra até demais." Ganha uma reclamação a mais ("Eu já fui maior que isso."), e a voz fica um
+quarto mais aguda. O Jade numa cabeça colocada diz "Enxugada: 60%".
 
 ## Módulos de pote
 
@@ -1179,7 +1327,7 @@ Todas as receitas são com formato, na bancada de trabalho. "Precisa de alguma c
 
 ## Aquisição Hostil: corpos de criaturas
 
-![Três hospedeiros, cada um com um pote no pescoço preso por um colar de latão: uma vaca, um enderman e um morcego](docs/images/hosts.png)
+![Três hospedeiros, cada um levando um pote no seu próprio encaixe: uma vaca com um suporte de latão preso em volta do corpo, um enderman com o pote numa bandeja escura sobre os ombros e um morcego pendurado sob a bandeja de latão do pote](docs/images/hosts.png)
 
 Uma criatura sem cabeça continua andando, desde que alguém conduza. A Noggin & Sons chama isso de **hospedeiro**.
 O alguém é você.
@@ -1241,7 +1389,7 @@ A serra faz uma de duas coisas, dependendo da sua **outra mão**:
 | Qualquer coisa menos um Pote de Suporte Vital | A cabeça sai e o corpo fica de pé como **hospedeiro**: "Vaca agora é um corpo hospedeiro". Se estiver com menos de um quarto da vida, sobe para um quarto. |
 | Um Pote de Suporte Vital vazio (básico, Compacto, Reforçado ou Executivo, grande o bastante para a cabeça) | A cabeça não sai voando: ela faz um arco do pescoço até o pote na sua mão. Você fica com a **cabeça** no pote, e o corpo cai (com os drops normais). Uma criatura que é só cabeça entra inteira no pote e não deixa nada. A cabeça lembra em qual pote entrou. Veja [Cabeças no pote](#cabeças-no-pote). |
 
-![Um slime de tamanho 4 serrado inteiro para dentro de um Pote de Suporte Vital Executivo e colocado no pedestal: o cubo verde flutua no meio do soro, de frente para você, com a tigela vazia e a colher do pedestal no canto da frente](docs/images/slime_executive.png)
+![Um slime de tamanho 4 serrado inteiro para dentro de um Pote de Suporte Vital Executivo, reduzido na admissão para 35%, e colocado no pedestal: o cubo verde enche o vidro sob uma faixa vermelha de fita de admissão, com a tigela e a colher do pedestal no canto da frente](docs/images/slime_executive_intake.png)
 
 Toda criatura que a serra corta vai para o arquivo: veja [Fichas funcionais](#fichas-funcionais-salário-e-crachás).
 
@@ -1255,13 +1403,15 @@ do vanilla.)
 
 ### Subindo e descendo
 
-- **Subir:** como **pote**, **Use** o hospedeiro. Você sobe no pescoço dele e passa a estar **hospedado**. Se estiver
+- **Subir:** como **pote**, **Use** o hospedeiro. Você sobe no encaixe dele (veja [Encaixes de
+  hospedeiro](#encaixes-de-hospedeiro)) e passa a estar **hospedado**. Se estiver
   **carregando a sua cabeça** na Bolsa de Cabeça, **Usar** também funciona: seu corpo fica de pé e você sobe no pote.
 - Com a cabeça no lugar, **Usar** num hospedeiro só lê os dados dele: "Hospedeiro: frescor 87%, sincronia 40%".
 - Já tem alguém em cima: "Alguém já está nesse corpo".
-- Ao subir, o pote trava no pescoço com um giro de baioneta e uma vedação suave ("Pote se encaixa"): um colar de latão
-  em volta da base do pote dá um quarto de volta até o fim, o corpo firma as pernas sob o peso e se acomoda, e um
-  instante depois resmunga com a própria voz, baixo e grogue. O colar fica enquanto você estiver montado.
+- Ao subir, o pote trava com um giro de baioneta e uma vedação suave ("Pote se encaixa"): um colar de latão em volta
+  da base do pote dá um quarto de volta até o fim, o corpo firma as pernas sob o peso e se acomoda, e um instante
+  depois resmunga com a própria voz, baixo e grogue. O colar fica enquanto você estiver montado. Um encaixe que segura
+  o pote sozinho (o de uma aranha, de um voador, de uma lula) não tem colar.
 - **Descer:** **Agache**. Num voador a mais de três blocos de altura, agachar não derruba você: "Alto demais para sair
   de Morcego. Segure (sua tecla de **Agachar**): desce e sai." Continue segurando e o voador desce; a até três blocos
   do chão ou da água você desce sozinho. Ao descer de um voador, você vai para o chão ao lado dele (embaixo dele, se não
@@ -1275,6 +1425,103 @@ do vanilla.)
 - Hospedado, você não tem mãos. **Usar** em qualquer outra coisa dá "Hospedeiro não tem mãos para isso. Desça
   primeiro." (em outro hospedeiro: "Um corpo por vez. Desça deste primeiro."). **Trocar** e **Rodinhas** dão "Daqui de
   cima, não. Desça primeiro."
+
+### Encaixes de hospedeiro
+
+<img src="docs/images/horse_tq_before.gif" width="420" alt="0.8.3: um cavalo hospedeiro andando, visto de três quartos: o pote fica numa coleira chata onde era a cabeça">
+<img src="docs/images/horse_tq_after.gif" width="420" alt="0.8.4: a mesma caminhada: o pote vai numa canga de couro rebitado e latão subindo pelo pescoço do cavalo e balança com ele">
+
+Um hospedeiro não usa mais o seu pote numa coleira de estoque num ponto fixo acima do pescoço. Desde a 0.8.4 cada
+espécie é encaixada pelo seu próprio departamento, e o pote acompanha a parte do corpo onde foi encaixado: balança com
+o pescoço do cavalo, inclina com o corpo do zumbi, mergulha com o voo do phantom e vai no manto da lula enquanto ela
+nada. A cabeça no pote tem sempre o seu próprio tamanho, em qualquer corpo: o encaixe é feito para a criatura, nunca
+o pote. Os animais não foram consultados.
+
+| Departamento | Corpos | Encaixe (como o Jade o chama) |
+|---|---|---|
+| Estábulo & Currais | cavalo, burro, mula | **Canga do Depósito Equino**: o pescoço fica, o crânio não. O pote vai no alto do pescoço numa canga de couro rebitada |
+| | lhama, camelo, camelo-múmia | **Colar da Caravana**: um pescoço tecido de reposição, com o pote em cima |
+| | vaca, ovelha, porco, cabra, urso-polar | **Suporte de Laticínios e Suínos**: um suporte onde ficava a cabeça e uma cinta em volta do peito para segurá-lo ali |
+| | gato, jaguatirica, raposa, lobo, galinha | **Arreio de Pequenos Animais**: o pote em tamanho real numa canga da empresa, nivelado quando o animal se senta |
+| Pessoal | zumbi, zumbi-do-deserto, afogado, esqueleto, errante, ressecado, piglin, rangedor | **Gorjal de Pessoal**: uma placa nos ombros com o pote encaixado. Enferrujado para os mortos, polido para os vivos, dourado para os piglins, de madeira para o rangedor |
+| | enderman | **Gorjal de Pessoal, Pescoço Longo** |
+| | aldeão, bruxa | **Gorjal de Pessoal, de Túnica** |
+| Manutenção | golem de ferro | **Colar de Caldeira da Manutenção**: o pote descido até um colar de caldeira rebitado nos ombros |
+| | golem de cobre | **Suporte de Cobre da Manutenção**: uma plataforma com faixas de perigo sobre os ombros |
+| Equipamento Pesado | devastador | **Gaiola de Equipamento Pesado**: uma gaiola no pescoço |
+| | warden | **Vedação de Sculk de Equipamento Pesado**: assentada nos ombros, não mais meio bloco acima deles |
+| | farejador | **Placa de Sela de Equipamento Pesado**, que desce com a frente dele quando cava |
+| Casos Especiais | aranha | **Correame do Anexo Aracnídeo**: preso ao tórax, com lâmpadas debaixo do pote |
+| | aranha das cavernas | **Correame do Anexo Aracnídeo, Modelo Caverna** |
+| | lula, lula brilhante | **Vedação de Manto da Ala Marinha**: uma tampa de borracha vedada sobre o manto e presa com braçadeiras. Água entra, água sai |
+| | golfinho | **Colar de Casco da Ala Marinha**: um nariz de aço rebitado onde ficava a cabeça, uma sela de latão e um medidor de profundidade |
+| | creeper | **Colar Antiexplosão Acolchoado**: couro acolchoado em volta do pé do pote, sob uma faixa de aviso. Se ele explodir, o pote sobe, não sai voando |
+| | blaze | **Anel com Escudo Térmico**: de ladrilhos, apoiado nas varas, com um dissipador pendurado na fumaça |
+| | breeze | **Gaiola Amarrada**: de latão, encaixada no alto do vento, com um cabo descendo até um peso |
+| | sapo | **Sela de Sapo**: uma bandeja de latão que esconde o sapo inteiro, menos as pernas |
+| | tartaruga | **Sela de Tartaruga**: uma placa de latão no casco, com o pote em pé nela como a liteira nas costas de um elefante |
+| | lavagante | **Junta Isolada**: uma almofada acolchoada que mantém o pote longe do calor |
+| | phantom | **Arreio do Turno da Noite**: uma sela de latão entre as asas, com luzes de navegação, vermelha a bombordo e verde a boreste |
+| | morcego | **Mastro do Turno da Noite**: um mastro de aço e uma bandeja de latão na cabeça, uma bandeira vermelha na carga. A Aviação do Turno da Noite lamenta a carga |
+| Divisão de Levantamento Aéreo | ghast, ghast feliz | o **Pescoço de Vigia** (veja [Pescoços de Vigia e Suportes de Concha](#pescoços-de-vigia-e-suportes-de-concha)) |
+| Divisão Marítima | náutilo, náutilo zumbi | o **Suporte de Concha** ou o **Suporte de Boca** (veja a mesma seção) |
+
+O camelo-múmia, o ressecado, o rangedor, o golem de cobre, o ghast feliz e os náutilos precisam do Vanilla Backport.
+Uma cabeça enxugada ganha um encaixe pequeno num corpo pequeno e uma Bucha de Redução num grande (veja [Cabeças
+enxugadas em hospedeiros](#cabeças-enxugadas-em-hospedeiros)).
+
+- **Onde você fica.** Só o desenho acompanha o corpo: onde você vai montado, de onde vê e onde pode ser atingido é o
+  lugar do encaixe em repouso. Esses lugares mudaram com os encaixes, então a altura dos seus olhos em muitos
+  hospedeiros mudou desde a 0.8.3 (em blocos acima dos pés): num cavalo, de 1,55 para 2,06; no warden, desceu até os
+  ombros; nos animais pequenos, de 0,3 a 0,6 mais alto; num ghast, cerca de 2,7 mais alto, e num ghast feliz 1,9, com o
+  pote à frente da testa.
+- **Todo o resto.** Um hospedeiro sem encaixe próprio (um hoglin, um coelho, uma criatura de outro mod) continua usando
+  o colar de latão da 0.8.3 no pescoço, e o mesmo vale para qualquer criatura sob um pacote de recursos que troque o
+  modelo e renomeie as partes. Com pacotes que só mudam as poses, como o Fresh Animations, o encaixe é encontrado e
+  inclina com as poses do pacote.
+- **Quem desenha.** Os encaixes são desenhados pelo seu próprio jogo, a partir dos arquivos dele: nada é enviado, e um
+  servidor 0.8.3 nem sabe nem se importa. Um jogo 0.8.4 num servidor 0.8.3 continua desenhando os encaixes.
+
+<img src="docs/images/chicken_tq_before.gif" width="420" alt="0.8.3: uma galinha hospedeira andando com o pote de tamanho normal numa coleira chata onde era a cabeça">
+<img src="docs/images/chicken_tq_after.gif" width="420" alt="0.8.4: a galinha anda sob o pote de tamanho normal, levado numa bandeja de latão apoiada em hastes nas costas dela">
+<img src="docs/images/pair_warden_before.gif" width="420" alt="0.8.3: um warden hospedeiro andando, o pote flutuando meio bloco acima dos ombros">
+<img src="docs/images/pair_warden_after.gif" width="420" alt="0.8.4: o pote assenta nos ombros do warden numa vedação escura de sculk, com garras em volta">
+<img src="docs/images/after_phantom_fly.gif" width="420" alt="Um phantom hospedeiro voando e inclinando, o pote preso deitado nas costas entre as asas">
+
+### Pescoços de Vigia e Suportes de Concha
+
+**Os ghasts.** Para a Divisão de Levantamento Aéreo, um ghast enxerga tudo, menos o próprio topo, e um pote no topo
+dele não enxerga nada além de ghast. Por isso o ghast não ganha pedestal. A Divisão prende com cintas uma torre de aço
+sobre a coroa e ergue dela um **Pescoço de Vigia** de latão em três segmentos, que pendura o pote à frente da testa
+numa lanterna, para que a cabeça veja para onde o ghast está chorando. O pescoço balança com a flutuação, um segmento
+de cada vez, fica para trás no voo e abre para fora nas curvas; a lanterna desfaz quase todo o movimento, e o pote vai
+nivelado. Em primeira pessoa você olha de dentro da lanterna; a câmera em terceira pessoa fica logo atrás dela, então o
+que você vê de si mesmo é quase só pescoço. Com o Vanilla Backport, o ghast feliz recebe a **versão Carona**: mais
+curta, em laranja de alta visibilidade com faixas refletivas, montada à frente dos assentos, porque os passageiros
+precisam ver quem está dirigindo. O arreio e os óculos dele ficam onde estavam. A cabeça continua do seu próprio
+tamanho nos dois.
+
+<img src="docs/images/ghast_before.gif" width="420" alt="0.8.3: um ghast hospedeiro virando e voando, com um pote pequeno no alto da cabeça">
+<img src="docs/images/ghast_after.gif" width="420" alt="0.8.4: o mesmo voo: o pote pende numa lanterna na ponta de um pescoço de latão curvo e articulado que sai do alto do ghast, e balança para fora na curva">
+
+**O náutilo** (com o Vanilla Backport) pode ser encaixado de dois jeitos, e você escolhe por espécie:
+
+- **O Suporte de Concha**, o padrão. A Divisão Marítima tira a cabeça da concha e encaixa no lugar um **Fole a Jato**,
+  que bombeia no ritmo de antes da cabeça. O pote vai no topo, num **Berço da Coroa** de latão preso com cintas ao longo
+  da espiral, com uma mangueira de sifão subindo pelas costas. Um náutilo já é uma cabeça numa concha; a empresa ficou
+  com a concha.
+- **O Suporte de Boca.** O pote vai num trenó na abertura da concha, onde ficava a cabeça.
+
+O náutilo zumbi é encaixado do mesmo jeito. A escolha só muda a aparência do pote, e só para você: onde você vai
+montado, de onde vê e onde pode ser atingido continuam os do Suporte de Concha. Uma cabeça enxugada tem a mesma
+escolha, no seu tamanho.
+
+<img src="docs/images/pair_after_swim.gif" width="480" alt="Debaixo d&#x27;água, ao lado de uma parede de vidro: um náutilo hospedeiro nada com o pote de pé num berço de latão preso ao longo da concha">
+
+**As opções do cliente** abrem pela lista de mods: o botão **Configuração** do Head in a Jar, com cada opção nomeada e
+explicada em português ou inglês. **Encaixes de hospedeiro...** abre a página do náutilo: Náutilo e Náutilo zumbi,
+cada um Concha ou Boca. No arquivo do cliente elas são `hostFit.nautilus` e `hostFit.zombie_nautilus` (veja
+[Configuração](#configuração)).
 
 ### Conduzindo
 
@@ -1699,11 +1946,29 @@ Pote**, com o nome do dono ("Cabeça de Aldeão no Pote"). Ela guarda tudo o que
 - **Quebre** para recuperar o item com tudo o que havia nele, inclusive uma troca pela metade e o caldo da tigela. Uma
   cabeça com empregador só pode ser quebrada pelo empregador ou por alguém em quem ele confia: "Mimosa responde a
   Steve. Peça que confie em você."
-- **A cabeça de toda criatura é desenhada** no pote, em escala para flutuar dentro do soro (o pote fica mais cheio que
-  o do próprio jogador); as criaturas que são só cabeça (um slime, um shulker, uma abelha) aparecem inteiras, um ghast
+- **A cabeça de toda criatura é desenhada** no pote no seu próprio tamanho, flutuando no soro (o pote fica mais cheio
+  que o do próprio jogador). Desde a 0.8.4 uma cabeça pequena não é mais aumentada para encher o pote: a cabeça de uma
+  galinha tem o tamanho da cabeça de uma galinha. Uma cabeça grande também não é desenhada menor:
+  - **A Campânula de Excesso.** Uma cabeça grande demais para o vidro do pote fica numa campânula de vidro com armação de
+    aço sobre a base do pote, de um bloco (a de um piglin, a de uma cabra) ou de um bloco e meio (a de um devastador, a
+    de um farejador, a de uma bruxa), com a válvula do pote na tampa. A serra avisa: "Excede o invólucro padrão.
+    Campânula de Excesso, sem custo para a empresa." O Jade e a dica também, e o item da cabeça mostra a campânula.
+  - **Reduzida na admissão.** Uma cabeça grande demais para qualquer campânula (a de um ghast, de um ghast feliz, de um
+    guardião ancião, de um guardião, de um warden, de um gigante, de um lavagante, de um camelo, ou a de um slime ou cubo
+    de magma de tamanho 4) é reduzida na serra até o vidro de um pote padrão, e isso vai para a ficha: "Excede todo
+    invólucro do almoxarifado. Reduzida na admissão para 15%." O pote leva uma fita vermelha de admissão, o Jade e a dica
+    dão o número, e de vez em quando ela comenta: "Eu entrei maior que isso." É definitivo: o Berço de Suporte Vital não
+    a reidrata e o Tanque de Enxugamento não a aceita. A cabeça de um gigante cortada antes da 0.8.4 é reduzida pela
+    mesma regra, "antes dos registros".
+
+  As criaturas que são só cabeça (um slime, um shulker, uma abelha) aparecem inteiras, um ghast
   como o rosto, uma cabra com a cabeça erguida e os chifres para trás. Uma cabeça num Pote Compacto é desenhada no
   formato do Pote Compacto; os potes de Suporte Vital, Reforçado e Executivo têm a mesma aparência. A dica da cabeça diz
   em qual pote ela está ("Num Pote de Suporte Vital Reforçado").
+- Uma cabeça **enxugada** (veja [Enxugamento](#enxugamento)) fica no Pote Reduzido, num pedestal não maior que o pote,
+  com 60% do tamanho antigo, e o Jade diz "Enxugada: 60%".
+
+<img src="docs/images/heads_1to1.png" width="600" alt="Onze cabeças pequenas (galinha, morcego, allay, sapo, gato, abelha, traça, papagaio, coelho, endermite, girino) em mesas, cada uma num Pote Compacto e num Pote de Suporte Vital, cada uma no seu tamanho">
 - **Agache** e **Use** a cabeça colocada com a mão vazia para abrir a ficha dela (veja abaixo). **Usar** sem agachar faz
   o que sempre fez.
 - Só aldeões negociam. Alimentada, uma cabeça faz um serviço de mesa (veja
@@ -1768,6 +2033,14 @@ perdemos funcionários. Às vezes os extraviamos."
   "Mimosa recebe em Trigo. O RH tem a papelada." Criaturas que não querem nada (um slime, um ghast) contam como pagas e
   não podem ser contratadas à mão: "Slime não tem salário. O RH arquiva como troféu." Um troféu nunca tira nada de um
   baú ao lado.
+- **Vale** (com o Vanilla Backport): o Vale Noggin & Sons, quatro a partir de Papel e uma pepita de cobre, é um
+  salário que não é salário ("Aceito no armazém da empresa. Não há armazém da empresa."). Uma cabeça cujo salário
+  falta no baú ao lado, ou um funcionário cujo salário falta na Gaveta de Pagamento, pega um Vale ao amanhecer no
+  lugar: conta como pago, mas custa 3 de moral onde um salário dá 10. No terceiro amanhecer seguido ela pergunta, com
+  a própria voz, "Cadê o armazém da empresa?" Um golem de cobre pago em Vale ganha os 10 mesmo assim: "É pago em cobre
+  de qualquer jeito. Nem percebeu." Vale à mão é recusado ("Vale vai na gaveta. Nem o RH entrega em mãos."), e Vale
+  para o sindicato também (veja [Greves](#greves)). Oito funcionários pagos em Vale num amanhecer: **Barracão**.
+<img src="docs/images/copper-scrip.gif" width="480" alt="Amanhecer junto ao Relógio de Ponto: uma vaca e golens de cobre do quadro, sem salário na Gaveta de Pagamento; flutuam, em inglês, &quot;Paid in Scrip.&quot; sobre a vaca e &quot;Paid in Scrip. It is paid in copper either way. It has not noticed.&quot; sobre um golem de cobre, as falas empilhadas sem se cobrir">
 - **Cabeças de aldeão** nunca são pagas à mão: uma esmeralda na mão continua servindo para negociar. Uma cabeça de
   aldeão, ou de uma criatura que não quer salário, é contratada pelo almoço (veja
   [Cabeças no trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)).
@@ -1779,6 +2052,13 @@ perdemos funcionários. Às vezes os extraviamos."
   O aldeão de um Suporte de Funcionário mostra uma faixa lida do
   histórico de pagamento dele (pago hoje e ontem, Engajado; pago hoje, Satisfeito; sem pagamento há um ou dois dias,
   Desmotivado; três ou mais, Queixa Formal); nada muda no Suporte. O valor de servidor `staff.morale` desliga a moral.
+- **A força de trabalho de cobre** também mexe na moral (com o Vanilla Backport), de funcionários vivos e de cabeças:
+  pago em Vale -3 ao amanhecer em vez de +10; protegido da ferrugem com favo de mel +10, uma vez (um machado tira a
+  cera, -10, ou raspa um estágio, -5); a Condecoração da Papoula na antena de um golem de cobre +5 por amanhecer; cada
+  golem de cobre selvagem que moveu coisas a até 8 blocos desde ontem -2 ao amanhecer, 4 no máximo (valor de servidor
+  `staff.automationMorale`); e o Mascote do local: Semana da Correria -2 por amanhecer, Semana do Bem-Estar +2, o
+  Funcionário do Mês +5 e todos os outros -1 (veja [O Mascote](#o-mascote)). Uniformizado dá +2 por amanhecer, sem
+  precisar de outro mod (veja [O Capacete de Obra](#o-capacete-de-obra)).
 - **Crachás:** uma cabeça na folha, e todo Pedestal de Torreta, Suporte de Funcionário, Soquete Neural e Matriz Cerebral
   com uma cabeça, usa um pequeno crachá na cor do time do placar do empregador, ou no verde-azulado da empresa. O valor
   de cliente `lanyards` os esconde.
@@ -1787,8 +2067,9 @@ perdemos funcionários. Às vezes os extraviamos."
   caiu de um lugar alto." Os motivos: uma queda, lava (ou fogo), afogamento, uma explosão, "a gerência" (morta pelo
   próprio empregador), o nome do que a matou, "desgaste natural" (um hospedeiro que apodreceu) ou "um acidente de
   trabalho". Um **Cartão de Condolências** cai onde aconteceu: "O RH lamenta a perda de Mimosa. A mesa será esvaziada
-  até terça." Na lava ou no vazio, ele se perde junto com todo o resto. Uma fazenda de hospedeiros manda uma linha para
-  cada hospedeiro que apodrece.
+  até terça." Na lava ou no vazio, ele se perde junto com todo o resto. Uma fazenda de hospedeiros manda uma linha
+  para cada hospedeiro que apodrece. Um golem de cobre do quadro que vira estátua não morreu: se aposentou (veja
+  [Aposentadoria e a pensão](#aposentadoria-e-a-pensão)).
 
 ## Cabeças no trabalho: a campainha, o almoço e os serviços de mesa
 
@@ -1839,7 +2120,8 @@ e o Jade dá o cargo.*
 | Ghast | Uma Lágrima de Ghast ao amanhecer (duas quando Desmotivado). Lamenta uma vez por noite, ouvido de longe. Cada lágrima leva o número e o nome do Apoio ao Luto, "Lágrima de Ghast (Apoio ao Luto Nº 0042)", e uma etiqueta de papel; com o Vanilla Backport, um ghast seco feito com elas lembra o doador, e no amanhecer depois que o ghastling cresce o Apoio ao Luto ganha 15: "Uuuuuuh." (O RH traduz: "Aquele é meu? Parece comigo. Parece feliz."). A até 8 de um Diretor de Felicidade alimentado ele chora uma lágrima, nunca duas: "O Conselheiro de Luto ainda chora. Chora menos." |
 | Ghast feliz (Vanilla Backport) | **O Diretor de Felicidade.** A equipe a até 8 ganha 2 ao amanhecer. Uma bola de neve nele, uma vez por dia, com uma cabeça Desmotivada ou com queixa a até 8: ele joga a bola de neve no pote da mais tristonha, que volta a ficar Satisfeita (40) e encerra a queixa: "O Diretor de Felicidade conversou com Sandra. Sandra está bem agora. Por favor, não pergunte como." Sem ninguém tristonho, a bola de neve é o salário dele. A moral dele nunca fica abaixo de 40 ("Ele se recusa a desanimar. O RH já tentou."), e o vidro dele embaça por dentro a cada 3 segundos. |
 | Golem de Neve | **A Sala Gelada.** Uma bola de neve ao amanhecer num contêiner encostado no pedestal ("Uma bola de neve, arquivada na câmara fria."), duas onde neva, nenhuma onde um golem de neve derrete ("Está derretendo. Devagar. Com profissionalismo."). |
-| Piglin | Uma lingote de ouro: ele a inspeciona por 6 segundos, e então um escambo vanilla. Fora do Nether, longe de um bloco do Nether (netherrack, nílio, areia ou terra das almas, pedra-negra, basalto), uma cabeça de piglin alimentada vira a de um piglin zumbificado depois de 15 segundos, para sempre; você é avisado ao alimentá-la. |
+| Golem de Cobre (Vanilla Backport) | **O Arquivista.** A cada 30 segundos ele pega até 16 da primeira pilha de um baú de cobre encostado no pedestal e guarda num contêiner encostado no pedestal que já tenha esse item, senão num vazio, nunca num baú de cobre; o item voa até lá num arquinho e a cabeça vira para vê-lo ir. Tocado com uma pilha na mão, ele conta esse item em tudo o que encosta ("Registrado: 41 Papel."); sem caldo ou de mão vazia, ele toca conforme a idade, de "Tim." a "Clom.". Ele esverdeia no pote, um estágio a cada 21 a 23 dias: favo de mel o encera, um machado raspa um estágio de volta. Todo verde, fica "Aposentado no posto.": não arquiva nem conta e faz 10 FE/t numa Matriz Cerebral, até um machado trazê-lo de volta ("Raspado. Voltou a arquivar. Ele tinha planos."). O primeiro arquivamento dele para você rende **Rastro de Papel**. |
+| Piglin | Uma lingote de ouro: ele a inspeciona por 6 segundos, e então um escambo vanilla. Fora do Nether, longe de um bloco do Nether (netherrack, nílio, areia ou terra das almas, pedra-negra, basalto), uma cabeça de piglin alimentada vira a de um piglin zumbificado depois de 15 segundos, para sempre; você é avisado ao alimentá-la. Com o Vanilla Backport, alimentada e contratada, a cabeça também é **a Caixinha**: vigia todo baú de cobre a até 8 blocos, e quem não tem a confiança do empregador dela e abre um brilha por 5 segundos e entra no registro ("A Contabilidade tem dois olhos e nenhum corpo. Os dois estão em você.", **Caixinha**); tocada, ela lê a entrada mais recente ("Registrado: Steve abriu o cofrinho às 14:02.") e a risca. Guarda as oito últimas. |
 | Allay | Use qualquer item nele: ele pega um (outro troca, e o antigo volta para você). A cada 30 segundos, ele chama um item daquele tipo largado a até 16 blocos para um recipiente encostado no pedestal. |
 | Sapo | Coaxa um minuto antes de chuva ou tempestade: "Sapo coaxando, chuva chegando: em um minuto." |
 | Lula | Um frasco de vidro: uma Bolsa de Tinta, uma vez por dia; o frasco fica na sua mão. |
@@ -1854,16 +2136,20 @@ e o Jade dá o cargo.*
   fornalhas do blaze, a inspeção do piglin) um quinto mais rápido, as **Desmotivadas** na metade da velocidade, e um
   ghast Desmotivado chora duas lágrimas. Uma cabeça Desmotivada reclama sobre o pote a cada dois minutos com a própria
   voz ("Muu." (O RH traduz: "Me prometeram plano odontológico.")), nunca no chat; na primeira vez, DOLORES avisa o
-  empregador. O valor de servidor `staff.complaints` silencia as reclamações.
+  empregador. O valor de servidor `staff.complaints` silencia as reclamações. Com o Vanilla Backport, uma reclamação
+  em três de uma cabeça que vê um golem de cobre a até 16 blocos da mesa é sobre automação: "Disseram que robô não
+  roubava emprego de triagem." (um zumbi: "Cérebrooos." (O RH traduz: "Ele não tem cérebro e tem o meu emprego.")). A
+  cabeça de um golem de cobre diz "Eu nem ganho um baú. Ganho um baú de cobre." e "Vou falar com o sindicato. É
+  basicamente um curral."
 - **O que mexe na moral** de uma cabeça colocada da equipe, ao amanhecer: alimentada +5 (nunca acima de 60 só pelo
   almoço); no almoço com a tigela vazia -5 (nunca abaixo de 30 só pela fome); um colega do mesmo departamento a até 8
   blocos +2; um ghastling que ela consegue ver a até 8 +1 ("Uma visita. Que amor."; as cabeças também se viram para
   vê-lo passar); um rival a até 4 (aldeão e aldeão zumbi, saqueador ou vingador; esqueleto e lobo; piglin e esqueleto
-  wither; creeper e gato ou jaguatirica; aranha e tatu) -5; algo de que a espécie não gosta -5 (chuva para abelha ou
-  enderman, trovão para panda, céu aberto para zumbi, esqueleto ou phantom, bioma quente para urso-polar, a Superfície
-  para lavagante, fungo distorcido a até 8 para hoglin). A qualquer hora: um bolo usado nela +40, uma vez por dia ("Não
-  está com fome de bolo."; numa cabeça de estação, "O Conselho não come bolo. Toma caldo."); uma amostra de sangue
-  -10. Cabeças em estações ficam Satisfeitas.
+  wither; creeper e gato ou jaguatirica; aranha e tatu; com o Vanilla Backport, golem de cobre e allay) -5; algo de
+  que a espécie não gosta -5 (chuva para abelha ou enderman, trovão para panda, céu aberto para zumbi, esqueleto ou
+  phantom, bioma quente para urso-polar, a Superfície para lavagante, fungo distorcido a até 8 para hoglin). A
+  qualquer hora: um bolo usado nela +40, uma vez por dia ("Não está com fome de bolo."; numa cabeça de estação, "O
+  Conselho não come bolo. Toma caldo."); uma amostra de sangue -10. Cabeças em estações ficam Satisfeitas.
 - A **Decoração de Mesa** também mexe nela, ao amanhecer, numa cabeça colocada da equipe (e, no caso das plantas, na
   equipe de um Relógio de Ponto). Todos os bônus juntos dão no máximo +5 por amanhecer ("Decoração tem teto de +5. O
   resto é só mobília."); as penalidades sempre contam inteiras.
@@ -1889,6 +2175,15 @@ e o Jade dá o cargo.*
     encarou a noite inteira."); cinábrio polido, tijolos de cinábrio ou cinábrio talhado a até 4 de uma cabeça
     promovida ou de um Líder de Equipe +2 ("À altura do cargo."); enxofre ou enxofre potente a até 4 -2 ("Cheira a
     ovo."), mas +2 para um cubo de enxofre ("Cheira a lar, doce lar.").
+- **De licença (o Arquivo Morto)**, com o Vanilla Backport: uma Cabeça no Pote posta numa prateleira de madeira, à mão
+  ou pela troca de barra de uma prateleira energizada, está de licença: sem salário, sem caldo, sem moral, colega de
+  ninguém. "De licença: Vaca. Toque de novo quando voltar à mesa." Ela fica na prateleira como um potinho, com a
+  cabeça cochilando dentro e uma etiqueta de papel pardo embaixo que diz DE LICENÇA quando você chega perto. Tirada de
+  lá, ela volta ("Vaca voltou da licença. Continua de onde parou.") e não tem nada a receber pelos dias fora; a ficha
+  anota os dois dias. Uma cabeça promovida mantém o assento ("A Diretoria quer de volta."), o cobre de um Arquivista
+  não envelhece na prateleira, e caldo numa prateleira com cabeças é recusado ("Cabeça de licença não almoça. O RH
+  conferiu."). Nove cabeças em três prateleiras lado a lado: **Licença Prolongada**.
+<img src="docs/images/copper_on_leave.png" width="600" alt="Três estantes de carvalho com cinco cabeças pequenas em potes em cima, uma etiqueta parda embaixo de cada">
 - **Despedidas:** um funcionário arrancado do pedestal, ou tirado de um Pedestal de Torreta, se despede onde estava:
   "Esvaziando minha mesa." (um zumbi: "Cérebrooos." (O RH traduz: "Pode deixar, eu saio sozinho.")).
 - O valor de servidor `heads.deskJobs` desliga os serviços de mesa (cargos, campainhas e almoço continuam).
@@ -2754,15 +3049,15 @@ de algo ao alcance para mirar."
 
 *O selo de departamento de uma fileira apertado departamento a departamento: a faixa do título nomeia cada um.*
 
-Noventa e dois genes precisam de organização, então cada fileira do Emendador começa com um **selo de departamento**:
-aperte para ir ao próximo departamento que tenha um gene utilizável (o outro botão do mouse volta), depois **<** e **>**
-para os genes daquele departamento. A faixa do título nomeia o departamento enquanto você aponta para o selo
-("Jurídico: Presas, contratos, machados."). Aponte para o nome de um gene para ver a ficha dele: nome completo,
-departamento, peso e estabilidade, onde cabe e, para os quarenta genes novos, o que faz e quanto custa. Aponte para
-**Est** para ver os pares nomeados da fita e o que o Emendador diz de cada um. Um cartucho de soro mostra o custo de
-cada gene novo em cinza ("Custo: você muge quando se machuca."). Na primeira vez que você abre um Emendador, a DOLORES
-escreve: "A lista de genes agora está organizada por departamento. Quem organizou foi o RH. O RH pede que conste em
-ata."
+Noventa e quatro genes precisam de organização, então cada fileira do Emendador começa com um **selo de
+departamento**: aperte para ir ao próximo departamento que tenha um gene utilizável (o outro botão do mouse volta),
+depois **<** e **>** para os genes daquele departamento. A faixa do título nomeia o departamento enquanto você aponta
+para o selo ("Jurídico: Presas, contratos, machados."). Aponte para o nome de um gene para ver a ficha dele: nome
+completo, departamento, peso e estabilidade, onde cabe e, para os quarenta genes novos, o que faz e quanto custa.
+Aponte para **Est** para ver os pares nomeados da fita e o que o Emendador diz de cada um. Um cartucho de soro mostra
+o custo de cada gene novo em cinza ("Custo: você muge quando se machuca."). Na primeira vez que você abre um
+Emendador, a DOLORES escreve: "A lista de genes agora está organizada por departamento. Quem organizou foi o RH. O RH
+pede que conste em ata."
 
 ### Lavagem Genética
 
@@ -2779,10 +3074,10 @@ não bebe: "Um pote não tem o que lavar. Beba com o corpo no lugar." Hospedeiro
 Toda criatura vanilla natural agora carrega pelo menos um gene: quarenta novos, oitenta e nove ao todo. "Após revisão,
 constatou-se que a vaca carrega genes, sim. O RH pede desculpas à vaca." (a conquista oculta **Desculpas à Vaca**).
 Amostras e frações antigas são sequenciadas nos genes novos: uma amostra de vaca guardada num baú desde uma versão
-anterior é lida como Pança Ruminante. A amostra de um Bobo diz "Não carrega genes legíveis. O RH conferiu duas vezes.";
-todos os outros aldeões continuam carregando Sangue de Herói. O cavalo-zumbi continua sem nenhum; o gigante e o
-ilusionista cederam um gene cada na 0.8.2, por fóssil (abaixo), o que dá noventa e um, e o Nas Nuvens do ghast feliz
-(0.8.3, abaixo) dá noventa e dois.
+anterior é lida como Pança Ruminante. A amostra de um Bobo diz "Não carrega genes legíveis. O RH conferiu duas
+vezes."; todos os outros aldeões continuam carregando Sangue de Herói. O cavalo-zumbi continua sem nenhum; o gigante e
+o ilusionista cederam um gene cada na 0.8.2, por fóssil (abaixo), o que dá noventa e um, o Nas Nuvens do ghast feliz
+(0.8.3, abaixo) dá noventa e dois, e o Arquivo Vivo e a Pátina do golem de cobre (0.8.4, abaixo), noventa e quatro.
 
 Os genes novos seguem as regras antigas: estabilidade 5 por peso, peso de 1 a 3 cabe num corpo, peso 4 (Atravessar,
 Fileira de Presas, Trator, Glândulas Chorosas, Disparo Levitante) só num hospedeiro ou numa Porta Genética, e os
@@ -2878,12 +3173,28 @@ o dos outros.
 
 </details>
 
+<details><summary>Os genes do golem de cobre (0.8.4)</summary>
+
+Com o Vanilla Backport: colha amostra de um golem de cobre com a Torneira de Óleo.
+
+| Gene | Carregado por | Tipo | O que faz | Custo | Peso | Aceita |
+|---|---|---|---|---|---|---|
+| **Arquivo Vivo** | golem de cobre | passivo | O que você pega completa uma pilha que já carrega; um tipo novo vai para um bolso, não para a barra, enquanto houver um livre. Corpo ou hospedeiro; num mecha não faz nada. | você faz tim quando arquiva. Todo mundo ouve. Ninguém comenta. | 1 | C H |
+| **Pátina** | golem de cobre | passivo | Cada dia sem se machucar, +1 de armadura*, até +4; qualquer dano zera. Raio cura 4 em vez de ferir ("Registrado como manutenção de rotina."). | você fica verde. Um tom por dia. O RH chama de tempo de casa. | 2 | C H M |
+
+A DOLORES no primeiro soro de Arquivo Vivo: "O Arquivo Vivo agora corre no seu sangue. Seus bolsos vão ficar em ordem.
+Sua cabeça, não." O tim é um som novo ("Colega faz tim"); a opção do cliente `geneQuirks` silencia o dos outros. A
+Pátina conta os dias ("Dias sem acidentes: 3. Um tom mais verde.") e perde todos de uma vez ("Acidente registrado.
+Dias sem acidentes: 0.").
+
+</details>
+
 <details><summary>Pares nomeados</summary>
 
 Um par na mesma fita tem nome: uma sinergia soma 10 de estabilidade, um conflito tira 15. A maioria dos pares novos só
-cabe num hospedeiro ou numa Porta Genética. Duas sinergias fazem algo a mais: **Naja Cuspideira** (Glândula de Cuspe e
-Bolsa de Veneno: o cuspe envenena por 3 s) e **Raizeiro** (Tolerância a Poções e Glândulas de Ensopado: ensopado
-suspeito conta como poção).
+cabe num hospedeiro ou numa Porta Genética. Três sinergias fazem algo a mais: **Prata da Casa** (Pátina e Estrutura de
+Golem: um ponto a mais de armadura), **Naja Cuspideira** (Glândula de Cuspe e Bolsa de Veneno: o cuspe envenena por 3
+s) e **Raizeiro** (Tolerância a Poções e Glândulas de Ensopado: ensopado suspeito conta como poção).
 
 | Par | Genes | Tipo | O Emendador diz |
 |---|---|---|---|
@@ -2915,6 +3226,7 @@ suspeito conta como poção).
 | **Chororô** | Glândulas Chorosas + Olho de Guardião | +10 | Abre o berreiro, depois o laser. |
 | **Alpino** | Cascos de Montanha + Salto de Coelho | +10 | Sobe o morro e desce aos pulos. |
 | **Lavou a Alma** | Nas Nuvens + Glândulas Chorosas | +10 | Lágrima e chuva. O RH chama de encerramento de ciclo. |
+| **Prata da Casa** | Pátina + Estrutura de Golem | +10 | E +1 de armadura. Metal da casa, de pai para filho. |
 | **Vapor** | Núcleo de Blaze + Guelras | -15 | Fogo e água. Escolha um. |
 | **Calor Seco** | Núcleo de Blaze + Regeneração de Axolote | -15 | O axolote resseca perto da fornalha. |
 | **Excesso de Bagagem** | Piscar do Ender + Estrutura de Golem | -15 | Ferro não se teletransporta bem. |
@@ -3018,7 +3330,7 @@ para retirá-la.
 
 ### Pedestal de Torreta
 
-![Um Pedestal de Torreta com uma cabeça de blaze no pote girando enquanto um zumbi de capacete de ferro está por perto, uma chama acendendo sobre o pote](docs/images/turret_pedestal.gif)
+![Um Pedestal de Torreta segurando o pote de uma cabeça de blaze na sua morsa de latão gira até um zumbi a nove blocos e atira; as bolas de fogo fazem um arco, o zumbi pega fogo e cai](docs/images/turret_vise.gif)
 
 *Um Pedestal de Torreta girando para um zumbi: encaixe uma cabeça de criatura no pote e dê energia.*
 
@@ -3048,7 +3360,8 @@ Só atira em criaturas hostis que consegue ver, as mais próximas primeiro: nunc
 do dono), em bichos domesticados, aldeões, golens de ferro ou na equipe do dono, e suas flechas, bolas de fogo, poções,
 presas e rajadas passam por cima de todos eles.
 
-O pote da cabeça fica no berço do suporte. Sem nada para atirar, varre 60 graus para cada lado da frente; com um alvo,
+O pote da cabeça fica em tamanho real na morsa do suporte, que abre para uma Campânula de Excesso, S ou M. Sem nada
+para atirar, varre 60 graus para cada lado da frente; com um alvo,
 gira até ele e se inclina para mirar; sem energia, murcha. Cada tiro dá um coice no cano, e cada cabeça tem o seu: o
 blaze se prepara com uma chama na boca do cano, o zumbi dá uma cabeçada, o creeper chia, o invocador acena com a
 cabeça. A trava de mira de um guardião aparece como um raio de guardião saindo da boca do cano até o alvo, esquentando
@@ -3082,18 +3395,24 @@ Escolha o lugar."
 
 ### Matriz Cerebral
 
-![Uma Matriz Cerebral com seu rack de nove cabeças (entre elas a de um porco e a de um creeper) em potinhos, o martelo no topo subindo e descendo](docs/images/cerebral_array.gif)
+![Uma Matriz Cerebral de três blocos por três em três degraus, nove cabeças em potes de tamanho real (entre elas a de um aldeão, a de um creeper e a de um porco): o martelo na mesa do presidente desce, os cartões dos membros sobem verdes ou vermelhos um depois do outro e depois se recolhem](docs/images/cerebral_array_jury.gif)
 
-*Uma Matriz Cerebral alimentada trabalhando, o martelo do presidente subindo.*
+*Uma Reunião do Conselho numa Matriz Cerebral: o martelo desce e os membros votam.*
 
 **Matriz Cerebral:** um Pote de Suporte Vital entre dois Lingotes de Aço Cirúrgico, Chips Sinápticos em cima e embaixo,
-Fio de Neurocobre nos cantos. Uma bancada de júri com nove potes de espécimes e a mesa do presidente em cima, com dois
-blocos de altura.
+Fio de Neurocobre nos cantos. Uma bancada de júri três por três em três degraus, cada membro no próprio pote em tamanho
+real, a mesa do presidente em cima. Precisa de três por três livres e quatro de altura: "A Diretoria precisa de três
+por três livres, quatro de altura. Não é corredor."
 
 Até nove cabeças no pote geram FE pensando muito, muito forte em caldo. **Use** para abrir o rack: nove espaços para
 cabeças e um décimo para o **Núcleo da Sala de Reuniões**. Cabeças e o Núcleo só entram à mão. Cada cabeça bebe 1 mB
 de **Caldo Nutritivo** por segundo; **Use** um balde de caldo na Matriz ou abasteça por cano (tanque de 8.000 mB,
 mostrado na urna). Sem caldo, sem energia.
+
+**A Galeria.** Uma cabeça numa Campânula de Excesso senta só na Galeria, o centro da última fila, uma de cada vez, e só
+com as duas cadeiras ao lado vagas; enquanto ela está lá, essas cadeiras ficam retiradas, com uma placa em cada.
+"Assento retirado enquanto há campânula na Galeria. Não se apoie na placa." Uma cabeça reduzida na admissão não é
+campânula e senta em qualquer lugar.
 
 
 | Cabeça | FE/t |
@@ -3120,6 +3439,11 @@ mostrado na urna). Sem caldo, sem energia.
   pauta: "tombar o musgo como patrimônio histórico" e "restaurar os jardins de antigamente".
 - **Com o Vanilla Backport**, mais duas moções entram na pauta, "um dirigível da empresa" e "um lugar na janelinha
   para cada pote", e um Diretor de Felicidade no Conselho faz 40 FE/t em vez de 20 enquanto chove ou neva na Matriz.
+- **Com golens de cobre** (Vanilla Backport), mais três: "automatizar o refeitório", "antiferrugem para todos" e "uma
+  estátua do presidente". Quando a moção do presidente é aprovada, a estátua de golem de cobre mais próxima a até 32
+  blocos do Conselho se vira de frente para ele numa nuvenzinha: "[Reunião do Conselho] Uma estátua foi encontrada e
+  virada de frente para o Conselho." (ou "Já estava de frente para o Conselho. Sempre esteve.", ou "Nenhuma estátua
+  foi encontrada. O presidente foi informado por escrito.").
 - A **Cabeça de Dragão** é a vanilla. Não gera nada sem um Núcleo da Sala de Reuniões, e só uma se senta à cabeceira da
   mesa: uma segunda não gera nada.
 - A Matriz comporta 500.000 FE e empurra energia para todas as máquinas encostadas na metade de baixo. A tela mostra o
@@ -3133,13 +3457,14 @@ só: deixa a Cabeça de Dragão assumir a presidência.
 
 ### Suporte de Funcionário
 
-![Um Suporte de Funcionário visto de lado: dia de pagamento, uma esmeralda na bandeja com brilhos verdes](docs/images/employee_mount.gif)
+![Um Suporte de Funcionário, uma baia de dois blocos com a cabeça de um aldeão num pote de tamanho real sobre a mesa: o fone sai da divisória, fica junto do pote enquanto ele reclama e é desligado de novo](docs/images/employee_mount_cubicle.gif)
 
-*Dia de pagamento num Suporte de Funcionário: uma esmeralda do baú ao lado.*
+*Um aldeão no seu Suporte de Funcionário pega o telefone para reclamar.*
 
 **Suporte de Funcionário:** quatro Lingotes de Aço Cirúrgico e duas lingotes de ferro: um lingote de aço em cada canto
 de cima, uma lingote de ferro entre dois de aço na fileira do meio, uma lingote de ferro embaixo, no centro. Uma baia
-pequena, com um bloco de altura.
+de dois blocos de altura: mesa, divisória, telefone, carimbo e luminária, o aldeão no pote de verdade. Precisa do
+bloco de cima livre: "Sem espaço acima. Precisa de dois blocos de altura."
 
 Pendure numa máquina: segure **Agachar** enquanto **Usa** na máquina (sem Agachar, uma máquina com tela abre em vez
 disso, como um baú quando você coloca um bloco encostado nele). Depois **Use** o suporte com um aldeão no pote. O
@@ -3291,6 +3616,12 @@ relógio para vinculá-la ("Prancheta vinculada a este local."). Depois, dentro 
   trancas) é recusado.
 - **Usar** um fragmento de cerâmica numa Entrega marcada a etiqueta com um pictograma (veja Arquivo por Pictograma
   abaixo).
+- Com o Vanilla Backport: **Agachar** + **Usar** num baú de cobre já marcado como Entrega o torna a **Caixa de
+  Entrada** do local ("Toda entrega vai para a caixa de entrada. A caixa de entrada é de cobre."): uma carga sem
+  destino (uma Entrega cheia, as sobras da Triagem Terceirizada) vai para lá ("Entrega cheia. Deixei na caixa de
+  entrada."). Uma por local; **Usar** nela a fecha. **Usar** num para-raios do local marca um Ponto de Bem-Estar (veja
+  [O Programa de Bem-Estar](#o-programa-de-bem-estar)). **Agachar** + **Usar** numa estátua de golem de cobre escolhe
+  o Funcionário do Mês dela, ou, duas vezes num aposentado, o esquece (veja [O Mascote](#o-mascote)).
 - **Usar** no ar: a tela de pedido. Escolha a tarefa, defina um filtro para cada Entrega, marque uma como "Todo o resto",
   dê nome ao pedido e **Imprimir**: um Papel do seu inventário vira um **Cartão de Tarefa**.
 
@@ -3305,6 +3636,7 @@ linhas de giz; ninguém mais as vê.
 | **Triagem** | esvazia uma Coleta nas Entregas por filtro, o resto em "Todo o resto"; um pictograma numa Entrega é um dos filtros dela; funcionários Desmotivados arquivam errado 1 item em 20 (um Bibliotecário, nunca), numa outra figura se o cartão tiver uma |
 | **Lavoura** | colhe as plantações maduras do seu campo e replanta, semeando a terra arada vazia com sementes da Coleta; num cercado, tosquia ovelhas e ordenha vacas com tesouras e baldes da Coleta; nunca pisoteia |
 | **Segurança** | patrulha sua área ou o local inteiro e expulsa hostis com o próprio ataque; funcionários de longo alcance pegam flechas da Coleta; nunca sai do local ("Fora do local. Não é problema nosso."). Um farejador (ou uma cabeça de farejador destacada) fareja em vez disso: a cada 10 segundos o hostil mais próximo a até 12 blocos, através de paredes, brilha por 5 segundos e ele aponta o focinho para ele; nunca briga, e os seguranças vão primeiro no que ele apontou |
+| **Triagem Terceirizada** | só golens de cobre (Vanilla Backport), do jeito que o golem do vanilla tria: da Mesa de Origem, dos baús de cobre marcados como Coleta e da Caixa de Entrada do local, até 16 por vez, para o baú que já tem aquele item, senão um vazio. Ele se debruça em cada baú e a tampa abre. Sem onde pôr, ergue o item até o rosto e balança a cabeça ("Tom." (O RH traduz: "Não há baú para isto. Devia haver um baú para isto.")), devolve e deixa aquele item em paz por 30 segundos. As Coletas precisam ser baús de cobre, as Entregas baús comuns ou com armadilha; qualquer outro: "Zumbi não sabe triar só de olhar. Precisa de etiquetas." |
 | **Garimpo** | um farejador cava a área dele (grama, terra, musgo ou lama, até 16 por 16) como um farejador selvagem, uma vez a cada 8 minutos, nunca num dos últimos 20 lugares, e leva cada achado à Entrega; cada achado e cada 10 minutos no cartão contam como tarefa. Só um focinho lê: "Ninguém aqui lê um cartão de Garimpo. Precisa de focinho." Uma cabeça de farejador destacada num porco também lê (**Temporada de Trufas**), achando a cada 4 minutos a partir de 50% de sincronia de equipe; o pote na coleira dele mergulha a cada fuçada e a terra espirra para cima |
 
 O que cada espécie pode fazer vem da ficha de funcionário dela (um pacote de dados pode mudar isso): aldeões fazem as
@@ -3327,6 +3659,28 @@ o intervalo dele."), fica parado enquanto alguém estiver em cima dele ("Por fav
 Apito devagar e não pode ser montado enquanto trabalha ("Funcionário pode dar carona. Funcionário não tem volante.").
 Numa queixa, uma lágrima escorre pelo rosto dele: "Chama-se ghast feliz. É um cargo, não uma garantia." Cinquenta
 viagens rendem **Correio Aéreo**.
+
+**A Sala de Correspondência** (com o Vanilla Backport). Um golem de cobre contratado com o Crachá fica na Logística
+por uma pepita de cobre ao dia ("Por favor, não conte aos outros quanto ele custa."). Ele transporta, faz triagem e lê
+o próprio cartão, a Triagem Terceirizada (acima); não faz lavoura nem Segurança. O baú de cobre sobre o qual ele foi
+construído é a **Mesa de Origem** dele: "Tim." (O RH traduz: "Minha mesa é o baú de cobre em 12, 64, -30."); um golem
+construído antes da 0.8.4 fica com o baú de cobre mais próximo a até 2 blocos. O primeiro rende **A Automação Vem
+Aí**. **Usar** de mão vazia num deles e ele responde conforme a idade, um tom mais grave a cada estágio: "Tim." (O RH
+traduz: "Onde isto vai?"), "Tom.", "Tum.", "Clom." (O RH traduz: "Eu cheguei antes dos baús."). Um golem de ferro do
+quadro dá a papoula dele ao golem de cobre do quadro mais próximo com a antena livre, que a usa ali por +5 por
+amanhecer: a **Condecoração da Papoula**. A tesoura a retira ("Condecoração retirada."), e uma papoula dada à mão é
+recusada ("Condecorações vêm da Segurança, não do jardim."). Uma cabeça destacada num corpo de golem de cobre que vira
+estátua se aposenta no posto: a cabeça volta para casa num Pacote de Demissão e a coleira é deixada ao lado da
+estátua.
+
+Um golem de cobre contratado usa o crachá e o cartão (e a gravata de Líder de Equipe ou a roseta do Sindicato, se
+tiver) e leva o que move com as duas mãos, o item de verdade, onde todo mundo vê. Quanto mais verde ele fica, mais
+baixas as pálpebras e mais lenta a piscada; com uma Queixa ele encara feio, e à noite os olhos dele viram meia-lua.
+Aldeões e animais do quadro viram a cabeça para ver um golem selvagem passar carregando coisas. No quadro ele continua
+oxidando como o golem do vanilla: favo de mel o encera, um machado o raspa e, todo verde e sem cera, ele se aposenta
+como estátua (veja [Aposentadoria e a pensão](#aposentadoria-e-a-pensão)).
+
+<img src="docs/images/copper-contract-sorting.gif" width="480" alt="Um golem de cobre contratado, de crachá e Capacete de Obra, se debruça na mesa de cobre dele, leva um bloco com as duas mãos até o baú ao lado, se debruça, e a tampa abre e fecha">
 
 **Os serviços do golem de neve.** Um golem de neve de crachá com um cartão de Lavoura põe 8 bolas de neve na Gaveta de
 Pagamento do relógio ao amanhecer, antes dos salários: "8 bolas de neve, arquivadas na Folha de Pagamento." A cabeça
@@ -3368,6 +3722,22 @@ trabalhar no turno do Dia e não queimam, e blocos caindo não machucam funcion�
 4.1: capacete de obra, não elmo."). Você também pode usar um: a armadura de um chapéu de couro e metade do dano de blocos
 caindo. Ele nunca se desgasta e vai no Suporte de Chapéu de um pote.
 
+Num golem de cobre (Vanilla Backport) a antena passa por um furo na copa ("A Norma 4.1 agora cobre antenas. A
+Manutenção fez um furo."), e a lanterna do capacete acende à noite. Uma coisa por vez na antena: um golem com a
+papoula recusa o capacete ("Uma coisa por vez na antena. Norma 4.1, com emendas.").
+
+**O Auxílio Uniforme** (sem precisar de outro mod). **Use** um peitoral, calças ou botas num funcionário que tenha
+tamanho de uniforme: zumbis, cascosos, afogados, aldeões zumbis, piglins zumbificados, esqueletos, errantes,
+esqueletos wither, pantanosos, piglins, piglins brutos e gigantes (e o ressecado, com o Vanilla Backport). "Uniforme
+entregue a Ernest. Peças combinando, por favor." Peito, pernas e pés de um só material é **Uniformizado**: +2 de moral
+por amanhecer e a Segurança 10% mais rápida ("Ernest está Uniformizado. O moral será entregue ao amanhecer."; em
+netherita, "Alguém na Contabilidade está chorando."). A cabeça continua sob a Norma 4.1: elmos são recusados, os de
+cobre também ("Cobre ainda é elmo."). A armadura do próprio funcionário não é tomada ("O RH não confisca. Ainda."),
+uma criatura sem tamanho de uniforme é recusada ("Aldeão não tem tamanho de uniforme. O RH procurou."), e as peças
+entregues voltam quando ele é dispensado.
+
+<img src="docs/images/uniform-allowance.gif" width="300" alt="Um zumbi do quadro, de crachá, recebe peitoral, calças e botas de ferro, um por um, até ficar todo de ferro">
+
 ### O Apito do Supervisor
 
 ![Ao pôr do sol, um jogador anda de costas por um campo enquanto uma equipe de seis o acompanha de perto, à frente dele, cada um com um crachá de funcionário azul-petróleo: um zumbi de Capacete de Obra amarelo chamado Ernest, duas aranhas, um esqueleto, um lobo e um gato](docs/images/detail_of_six.gif)
@@ -3383,13 +3753,14 @@ Grade de Alto-falante ("Pote não sabe assobiar. Já tentou.").
 
 ### Manias
 
-O enderman para enquanto você o encara ("Você se importa?") e se abriga da chuva no relógio; um gato senta nos baús; um
-piglin embolsa 1 item em 64 (**Usar** nele com a mão vazia: "Está bem. Estava só descansando no meu bolso.") e vira
+O enderman para enquanto você o encara ("Você se importa?") e se abriga da chuva no relógio; um gato senta nos baús;
+um piglin embolsa 1 item em 64 (**Usar** nele com a mão vazia: "Está bem. Estava só descansando no meu bolso.") e vira
 zumbificado fora do Nether, sem sair do quadro; uma galinha bota os ovos no que está carregando; uma cabra dá uma
 cabeçada num colega de vez em quando; uma lhama sem pagamento cospe em quem abre o relógio dela; um golfinho sobe para
-respirar; um aldeão não negocia no turno ("Estou no expediente. Volte depois do meu turno.") e negocia fora dele; um golem
-de ferro oferece uma papoula aos aldeões do quadro; uma bruxa joga Regeneração nos colegas feridos; um Bobo, uma vaca ou
-um porco são agradáveis de trabalhar junto (+2 de moral ao amanhecer para colegas a até 8 blocos).
+respirar; um aldeão não negocia no turno ("Estou no expediente. Volte depois do meu turno.") e negocia fora dele; um
+golem de ferro oferece uma papoula aos aldeões do quadro (com o Vanilla Backport, primeiro a um golem de cobre do
+quadro: a Condecoração da Papoula); uma bruxa joga Regeneração nos colegas feridos; um Bobo, uma vaca ou um porco são
+agradáveis de trabalhar junto (+2 de moral ao amanhecer para colegas a até 8 blocos).
 
 ### Regras do servidor
 
@@ -3592,6 +3963,110 @@ A moção "formar um sindicato" do Conselho não é mais só palavras: quando um
 todo local a até 48 blocos da Matriz que já cumpre o critério cruza os braços de uma vez, e a linha da votação dá a
 contagem real.
 
+Com o Vanilla Backport, a estátua de um aposentado com a pensão sem pagar há dois amanheceres seguidos conta no
+critério como um funcionário sem salário (uma greve ainda precisa de funcionários vivos para cruzar os braços), e
+nenhuma greve pode começar durante a Celebração do Mascote.
+
+**A automação e o fura-greve** (com o Vanilla Backport). Um golem de cobre selvagem trabalhando de graça no seu local
+não é funcionário, mas entra na conta do local: o Quadro de Pessoal lista "Automação: 3 golens de cobre (sem salário,
+sem ficha)" embaixo da equipe, a DOLORES percebe ("A equipe percebeu. A equipe sempre percebe."), e ao amanhecer a
+equipe a até 8 blocos de um que moveu coisas desde ontem perde 2 de moral por golem, 4 no máximo
+(`staff.automationMorale` desliga isso e mantém o resto). A cada sete amanheceres carregados a DOLORES publica um
+**Estudo de Tempos e Movimentos** com as contagens reais, para o dono e para quem estiver a até 32 blocos do relógio:
+"[Estudo de Tempos e Movimentos] Posto em 12, 64, -30: golens de cobre moveram 380 itens. A equipe moveu 200 e pediu
+bolo. Nenhuma providência está prevista. Ainda." (**Ganhos de Eficiência** quando os golens estão na frente). Um
+funcionário dispensado enquanto um golem trabalhava numa das Entregas dele sai por "cargo automatizado".
+
+Durante uma greve, um golem selvagem a até 6 blocos da roda do piquete é um **fura-greve**: ele abaixa a cabeça e
+apressa o passo, os grevistas se viram para encará-lo, bufadas de raiva sobem de cada um por quem ele passa, e a
+palavra de ordem vira a voz dos próprios grevistas, duas vezes (o RH traduz: "Fura-greve! Fura-greve!"). O
+Representante acrescenta "E o golem se sindicaliza, ou o golem vai embora.", e o Quadro de Pessoal também. Um bolo
+enquanto um golem ainda trabalha em qualquer lugar do local (segurando uma pilha, ou que moveu alguma coisa nos
+últimos 2 minutos) é comido: "Termos recusados. O golem continua trabalhando." Encerar o fura-greve: "Antiferrugem é
+benefício, não acordo." Tire o golem do local, ou contrate-o: o Crachá funciona num golem de cobre mesmo através do
+piquete, e o novo membro entra na roda na hora, sem nada a receber, com uma plaquinha só dele, CERA JUSTA. Golens
+contratados fazem greve como qualquer um, segurando as placas na frente do corpo como correspondência e cantando "Tim!
+Tim!" (o RH traduz: "Cera! Cera!") sob ANTIFERRUGEM JÁ e PEPITA NÃO É SALÁRIO. Feche o acordo com um golem no
+sindicato para **Todo Mundo Sindicalizado**: "O golem agora é sindicalizado. Sua primeira reivindicação é cera." Uma
+greve que aponta um golem: **Furando o Piquete**. Vale oferecido ao Representante é recusado ("O sindicato não aceita
+Vale. O sindicato tem memória longa.", **Dinheiro de Brinquedo**); atrasados continuam sendo salário de verdade.
+
+<img src="docs/images/scab_glare.gif" width="480" alt="Vacas e golens de cobre em greve num piquete, segurando as placas (WE ARE NOT LUNCH, MOO); um golem de cobre carregando pedregulho passa na frente deles da esquerda para a direita, a cabeça da vaca grande vira atrás dele, e sobe sobre um golem grevista, em inglês, &quot;Tink. Tink. (HR translates: &quot;Scab! Scab!&quot;)&quot;">
+
+### O Programa de Bem-Estar
+
+Com o Vanilla Backport. **Usar** com a Prancheta num para-raios dentro do seu local o marca como **Ponto de
+Bem-Estar** ("Ponto de Bem-Estar. Na tempestade, a equipe de cobre fica perto dele."): até quatro por local ("4 Pontos
+de Bem-Estar por posto. O bem-estar tem orçamento."), nunca fora dele ("Esse para-raios está fora do posto. Não é
+problema nosso."); marcar de novo o fecha ("Ponto de Bem-Estar fechado. A equipe vai ouvir que era voluntário.").
+
+Numa tempestade, os golens de cobre do quadro que já começaram a esverdear param o trabalho, vão até um Ponto de
+Bem-Estar e ficam em volta dele, de frente para ele, de braços abertos, bem quietos. Quando o raio cai, cada um que
+ele atinge pisca em branco uma vez e um estágio de verde sai dele em faíscas e fumaça: "Bem-estar concluído: Gary está
+um estágio mais jovem." A sessão dura a tempestade, ou menos de um minuto; um golem que não chegou ao para-raios em 30
+segundos fica onde está. Um golem com uma Queixa fica de fora ("Não vou ficar na chuva por esta empresa."); um com
+menos de metade da vida não é mandado ("Sem saúde para o bem-estar."), nem um cumprindo aviso, em destacamento ou no
+transporte da firma, sentado, fora do local ou em greve. Um que o raio mata saiu por "Incidente 0031: bem-estar". A
+equipe de outra pessoa pega pelo seu para-raios: "Sua equipe estava perto do programa de bem-estar de outra pessoa." O
+primeiro golem rejuvenescido rende **Força Maior**.
+
+<img src="docs/images/wellness_bolt.gif" width="480" alt="Entardecer e chuva: quatro golens de cobre do quadro, gastos e azul-esverdeados, em volta de um para-raios de braços abertos; o raio cai, eles pegam fogo por um instante e saem um estágio menos verdes, e flutuam sobre eles, em inglês, &quot;Wellness session complete: Maureen is one stage younger.&quot; e a fala de Colin">
+
+### Aposentadoria e a pensão
+
+Com o Vanilla Backport. Um golem de cobre do quadro oxida como o do vanilla, um estágio a cada 21 a 23 dias.
+
+- **Antiferrugem:** favo de mel num deles o encera e o inscreve no pacote de benefícios: +10 de moral, uma vez, uma
+  linha na ficha, "Benefícios: proteção contra ferrugem" no Jade e **Pacote de Benefícios**. Um machado tira a cera
+  (-10); um machado num sem cera raspa um estágio, um dia de spa que ninguém pediu (-5). Favo de mel num golem já
+  encerado, e um machado num brilhante e sem cera, são recusados.
+- **Aposentadoria:** todo verde e sem cera, ele vira estátua onde está, como os do vanilla; no quadro isso é
+  aposentadoria, não morte. O que ele carrega cai, o cartão volta ao Quadro de Tarefas, e ele passa do Quadro de
+  Pessoal para a seção **APOSENTADOS** dele, cada linha com "pensão paga" ou "pensão ATRASADA". A ficha dele é fechada
+  como aposentado e vai para a estátua (número, cargo, tarefas e histórico), e fica com ela quando a estátua é
+  minerada (o item diz "Aposentado: Nº 0042, Líder de Equipe") e posta de novo. Cai um **Certificado de Tempo de
+  Casa** ("A empresa agradece a sua ferrugem."); não há Cartão de Condolências. O empregador recebe uma linha "[Tempo
+  de Casa]", um memorando e **Tempo de Casa**. A estátua mantém o crachá na cor do empregador, o cartão com uma fita
+  vermelha atravessada e a gravata de um Líder de Equipe; os olhos estão fechados.
+- **A pensão:** a cada amanhecer, a estátua de todo aposentado dentro de um dos locais do empregador tira uma pepita
+  de cobre da Gaveta de Pagamento daquele relógio, uma vez por amanhecer, não importa quanto tempo ficou fora. Sem
+  pagamento, ela solta fumaça e "E a minha pensão?" flutua sobre ela, ao amanhecer e depois no máximo uma vez por
+  minuto enquanto houver alguém a até 12 blocos; o Jade diz "Pensão: atrasada". Uma pepita posta na gaveta depois paga
+  a pensão.
+- **Recontratação:** raspe a estátua com um machado até o cobre limpo, um estágio por uso, e use o machado mais uma
+  vez para acordá-la: o mesmo golem, com ficha, cargo e tarefas, com 30 de moral, volta ao relógio antigo se o
+  empregador ainda for dono dele ("[Recontratação] Gary (Golem de Cobre) voltou da aposentadoria com 30 de moral. A
+  pensão acaba."). Trazer de volta um Líder de Equipe: **Emérito**.
+- O Crachá num aposentado é recusado ("Um machado o traz de volta; o RH, não."). A Prancheta, agachado, duas vezes em
+  10 segundos num aposentado o esquece: a ficha sai, a pensão acaba e um Crachá de Funcionário volta.
+
+<img src="docs/images/copper-pension.gif" width="480" alt="Amanhecer: sobre a estátua de um golem de cobre aposentado flutua, em inglês, &quot;What about my pension? (a copper nugget, in the Pay Drawer)&quot;">
+
+### O Mascote
+
+Com o Vanilla Backport. A estátua de golem de cobre mais próxima de um Relógio de Ponto, a até 4 blocos, aposentada ou
+não, é o **Mascote** do local. Ao amanhecer o relógio lê a pose dela e define a semana:
+
+| Pose | Semana | O que faz |
+|---|---|---|
+| em pé | expediente normal | nada |
+| correndo | Semana da Correria | a equipe trabalha um décimo mais rápido e perde 2 de moral por amanhecer |
+| sentada | Semana do Bem-Estar | +2 de moral por amanhecer, um décimo mais lenta |
+| estrela | Celebração | nenhuma greve pode começar, e todo salário, os atrasados também, custa um item a mais |
+
+A semana é lida uma vez, ao amanhecer, guardada na estátua e avisada ao dono no chat com o lugar do relógio; mudar a
+pose da estátua não muda nada até a manhã seguinte. O Mascote se veste para a semana: uma faixa na testa na Semana da
+Correria, uma toalha na Semana do Bem-Estar, e numa Celebração um chapéu de festa e um varal de bandeirinhas da mão
+erguida até o relógio; o relógio pendura o cartão da semana na lateral. Qualquer semana que não seja expediente normal
+rende **Fit Cultural**.
+
+**Agachar** + **Usar** com a Prancheta no Mascote para nomear um **Funcionário do Mês**: o próximo do Quadro de
+Pessoal, na vez dele, pulando os grevistas, e depois o cargo fica vago. Ao amanhecer ele ganha 5 e todos os outros
+perdem 1 ("Bessie de novo."). Qualquer outra estátua: "Essa estátua não é o Mascote do local. Só a mais perto do
+relógio é."
+
+<img src="docs/images/copper_week_dressing.gif" width="480" alt="Uma estátua de golem de cobre com o braço erguido e uma fileira de bandeirinhas da mão dela até um Relógio de Ponto, balançando, entre as estátuas e relógios do local">
+
 ## Controles
 
 Seis teclas próprias, em **Cabeça no Pote** na tela de Controles. Troque como quiser; toda linha que o jogo mostra usa a
@@ -3681,6 +4156,8 @@ Tudo fica em `/headoffice`.
 | `/headoffice status <player>` | operadores | O mesmo para outro jogador. |
 | `/headoffice separate <player>` | operadores | Tira a cabeça do jogador na hora, com um **Pote de Suporte Vital**, **Óculos Retransmissores Mk I** e **Câmera de Colar** novos. Sem cadeira, soro ou energia. |
 | `/headoffice restore <player>` | operadores | Põe a cabeça do jogador de volta no corpo (o corpo precisa estar carregado). |
+| `/headoffice downsize <player>` | operadores | Enxuga na hora a própria cabeça do jogador, onde ela estiver, como o Tanque de Enxugamento faria: os dois espaços de módulo de um Pote Reduzido, e qualquer módulo além deles devolvido. Uma cabeça já enxugada, ou num pote Reforçado ou Executivo: "Nada mudou para Steve". |
+| `/headoffice rehydrate <player>` | operadores | Devolve na hora a cabeça enxugada do jogador ao tamanho original, com três espaços de módulo. Uma cabeça em tamanho original: "Nada mudou para Steve". |
 | `/headoffice staff list [player]` | operadores | Uma linha por funcionário (número, nome, espécie, local, tarefa, situação), e quanto o pensamento dos funcionários custa ao servidor. |
 | `/headoffice staff recall <player>` | operadores | Todo funcionário desse jogador devolve o cartão ao quadro e volta ao seu relógio (pelo transporte da empresa, se estiver longe). |
 | `/headoffice staff pause` | operadores | Todo funcionário para onde está: "Todos os funcionários estão em pausa obrigatória." De novo: "De volta ao trabalho." Guardado com o mundo. |
@@ -3690,7 +4167,9 @@ Tudo fica em `/headoffice`.
 ## Configuração
 
 Os valores do servidor são por mundo, em `serverconfig/headinajar-server.toml` dentro da pasta do mundo. Os valores do
-cliente ficam em `config/headinajar-client.toml`.
+cliente ficam em `config/headinajar-client.toml` e, desde a 0.8.4, também numa tela própria: o botão **Configuração** do
+Head in a Jar na lista de mods, com cada opção nomeada e explicada em português ou inglês. Os valores do servidor não
+estão nela.
 
 <details><summary>Valores do servidor</summary>
 
@@ -3736,6 +4215,7 @@ cliente ficam em `config/headinajar-client.toml`.
 | `staff.promotedArrayBonus` | 150 | 100 a 300 | Quanto uma cabeça promovida rende numa Matriz Cerebral, em porcentagem da taxa da espécie. |
 | `staff.strikes` | true | true / false | Locais negligenciados entram em greve ao amanhecer (nunca na primeira semana do mundo). Desligado: sem greves. |
 | `staff.boardUnionises` | true | true / false | Uma moção "formar um sindicato" aprovada de verdade faz cruzar os braços um local perto da Matriz que já cumpre o critério de greve. Desligado: a moção é só palavras. |
+| `staff.automationMorale` | true | true / false | Com o Vanilla Backport: funcionários e cabeças a até 8 blocos de um golem de cobre selvagem que moveu coisas perdem 2 de moral ao amanhecer, 4 no máximo. Desligado: ninguém perde moral; a linha do Quadro de Pessoal e o Estudo de Tempos e Movimentos continuam. |
 | `combat.lanceUnseatsHosts` | true | true / false | Um golpe de lança que desmonta (uma lança em carga, ou qualquer arma em `#minecraft:spears` que derruba quem está montado) tira um pote do corpo hospedeiro, do Rover ou do Andador Aranha. Desligado: hospedeiros seguram, como mechas, Soquetes Neurais e a Cápsula de Passageiro. |
 | `bodies.headlessChicken` | true | true / false | Uma galinha hospedeira que ninguém monta corre em círculos em volta de onde foi cortada. Desligado: fica parada como qualquer hospedeiro. |
 
@@ -3756,12 +4236,14 @@ cliente ficam em `config/headinajar-client.toml`.
 | `staffChalk` | true | true / false | As linhas de giz da Prancheta em volta das paradas e áreas marcadas enquanto você segura uma. |
 | `staffNameplates` | true | true / false | O nome dado a um funcionário acima dele quando você olha para ele de perto. Desligado: sem nomes (as linhas de parada continuam aparecendo). |
 | `geneQuirks` | true | true / false | Ouvir as manias de gene de outros jogadores e hospedeiros (os mugidos, grunhidos, coaxos, espirros e soluços). Desligado: só as suas. |
+| `hostFit.nautilus` | SHELL | SHELL / MOUTH | Como o seu pote é encaixado num náutilo hospedeiro: o Suporte de Concha no topo ou o Suporte de Boca na abertura da concha (veja [Pescoços de Vigia e Suportes de Concha](#pescoços-de-vigia-e-suportes-de-concha)). Só a aparência, e só para você. |
+| `hostFit.zombie_nautilus` | SHELL | SHELL / MOUTH | O mesmo, para o náutilo zumbi. |
 
 </details>
 
 ## Conquistas
 
-Oitenta e uma (noventa e uma com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
+Oitenta e uma (cento e cinco com o Vanilla Backport), numa aba própria, começando em **Dia de Integração**, que todo funcionário recebe no momento em que
 chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada um diz o que fazer em seguida.
 
 <details><summary>Todas as conquistas</summary>
@@ -3831,12 +4313,19 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Olheiro** | Recursos Não Humanos | Contratar uma criatura que o Caça-Talentos indicou. |
 | **Correio Aéreo** (com o Vanilla Backport) | Recursos Não Humanos | Fazer um ghast feliz cumprir 50 viagens. Ele não perguntou para onde. |
 | **Programa de Trainee** (com o Vanilla Backport) | Recursos Não Humanos | Contratar um ghast feliz adulto que, ainda ghastling, acompanhou alguém da sua equipe. |
+| **A Automação Vem Aí** (com o Vanilla Backport) | Recursos Não Humanos | Contratar um golem de cobre. |
 | **Reestruturação** | Recursos Não Humanos | Dispensar um funcionário. |
 | **Batendo o Ponto** | Recursos Não Humanos | Ver um funcionário bater o ponto num **Relógio de Ponto**. |
 | **Por Escrito** | Batendo o Ponto | Entregar um **Cartão de Tarefa** em mãos a um funcionário. |
 | **Hieróglifos** | Por Escrito | Fazer um zumbi arquivar um item numa Entrega com pictograma. |
 | **Trabalho de Campo** | Por Escrito | Fazer um farejador da equipe levar um achado a uma Entrega. |
 | **Passeio da Firma** | Batendo o Ponto | Levar uma equipe de seis a mais de 16 blocos dos seus locais. |
+| **Pacote de Benefícios** (com o Vanilla Backport) | Batendo o Ponto | Proteger contra ferrugem um golem de cobre da equipe. O pacote é só isso. |
+| **Força Maior** (com o Vanilla Backport) | Pacote de Benefícios | Deixar um golem de cobre da equipe mais jovem com um raio num Ponto de Bem-Estar. |
+| **Tempo de Casa** (com o Vanilla Backport) | Batendo o Ponto | Ver um golem de cobre da equipe se aposentar. Ele não pode ir à própria despedida. |
+| **Emérito** (oculta, com o Vanilla Backport) | Tempo de Casa | Trazer um Líder de Equipe de volta da aposentadoria. A gravata ficou com ele. |
+| **Fit Cultural** (com o Vanilla Backport) | Batendo o Ponto | Fazer um Relógio de Ponto ler a semana no seu Mascote. Postura é política. |
+| **Ganhos de Eficiência** (oculta, com o Vanilla Backport) | Batendo o Ponto | Ter um Estudo de Tempos e Movimentos com os golens de cobre na frente. |
 | **Destacamento** | Aquisição Hostil | Encaixar uma cabeça de criatura num hospedeiro com uma **Coleira de Destacamento**. |
 | **Temporada de Trufas** | Destacamento | Fazer uma cabeça de farejador destacada num porco achar alguma coisa. |
 | **Espírito de Equipe** | Destacamento | Um destacado chega a 100% de sincronia de equipe. |
@@ -3846,15 +4335,22 @@ chega. Os passos dali até o seu primeiro mecha são um plano de carreira: cada 
 | **Promovido ao Conselho** | Gerência Intermediária | Promover um Líder de Equipe ao Conselho e fazer uma Reunião do Conselho. |
 | **Ação Sindical** | Batendo o Ponto | Ter uma greve. |
 | **Negociação Coletiva** | Ação Sindical | Encerrar uma greve com acordo. |
+| **Todo Mundo Sindicalizado** (com o Vanilla Backport) | Negociação Coletiva | Encerrar uma greve depois de contratar o golem de cobre que ela apontou. |
 | **Festa da Pizza** (oculta) | Ação Sindical | Dar um bolo ao Representante Sindical sem pagar os atrasados. |
+| **Dinheiro de Brinquedo** (oculta, com o Vanilla Backport) | Ação Sindical | Oferecer Vale a um representante sindical. |
+| **Furando o Piquete** (oculta, com o Vanilla Backport) | Ação Sindical | Ter uma greve apontando um golem de cobre que não parava de trabalhar. |
 | **Funcionário do Mês** | Dia de Integração | Pendurar um aldeão no pote num **Suporte de Funcionário**. |
 | **Faixa Salarial** | Funcionário do Mês | Pagar em mãos o salário de uma cabeça no pote colocada que não seja de aldeão. |
 | **Autofinanciado** (oculta) | Faixa Salarial | Pagar uma cabeça de farejador com uma semente que ela mesma achou. |
+| **Barracão** (oculta, com o Vanilla Backport) | Faixa Salarial | Pagar oito funcionários em Vale num amanhecer. |
 | **Porta-Retrato de Família** | Faixa Salarial | Dar a uma cabeça uma foto de família: um vaso decorado com um fragmento da espécie dela. |
 | **Dedo Verde** | Faixa Salarial | Animar uma cabeça com uma flor-tocha num vaso. |
 | **O Almoço Está Servido** | Funcionário do Mês | Alimentar uma cabeça no pote no pedestal dela com um Balde de Caldo Nutritivo. |
 | **Vizinhança Solidária** | O Almoço Está Servido | Fazer um Vigia dar o alarme. |
 | **Faro para Encrenca** | Vizinhança Solidária | Fazer um farejador dar o alarme por um hostil que ele não vê. |
+| **Rastro de Papel** (com o Vanilla Backport) | O Almoço Está Servido | Fazer um Arquivista arquivar a primeira pilha para você. |
+| **Licença Prolongada** (com o Vanilla Backport) | O Almoço Está Servido | Pôr nove cabeças de licença numa só fileira de prateleiras. |
+| **Caixinha** (oculta, com o Vanilla Backport) | O Almoço Está Servido | Ser registrado por uma cabeça de piglin ao abrir o baú de cobre de outra pessoa. |
 | **Que Comam Bolo** | Faixa Salarial | Encerrar uma Queixa Formal com um bolo. |
 | **Reunião do Conselho** | Funcionário do Mês | Estar a até 16 blocos de uma Matriz Cerebral alimentada com cinco cabeças ou mais. |
 | **Cérebros da Empresa** | Reunião do Conselho | Estar a até 16 blocos de uma Matriz Cerebral alimentada produzindo 500 FE/t. |
@@ -3873,17 +4369,17 @@ cópia perdida é fabricada com um Livro e uma **Mistura de Aço Cirúrgico** (s
 
 Esta é a Segunda Edição: dez capítulos na ordem em que você vai precisar deles (Integração, Instalações, Suporte Vital,
 Separação, A Vida num Pote, De Volta para Casa, Pessoal Temporário, Divisão de Mechas, Pesquisa, Recursos Humanos) e um
-apêndice, 69 entradas. Junto com as explicações, ele traz a papelada da empresa: o Formulário 1-A, a lista de compras de
+apêndice, 70 entradas. Junto com as explicações, ele traz a papelada da empresa: o Formulário 1-A, a lista de compras de
 uma operação; o Formulário 27-B, o checklist da cadeira; o Formulário 12-M, quantos de cada módulo cabem em cada
 estrutura; o Formulário 3-P, os avisos ao piloto; o Formulário 9-H, o que cada hospedeiro faz; o Formulário 31-E,
 funcionários aldeões. Dois memorandos da DOLORES, cinco Ocorrências e uma ou outra nota de rodapé da DOLORES. Toda tecla
 aparece como você a configurou.
 
-Com o Patchouli instalado, é um livro do Patchouli de 231 páginas, com páginas de receita para o que se fabrica à mão e
+Com o Patchouli instalado, é um livro do Patchouli de 233 páginas, com páginas de receita para o que se fabrica à mão e
 os próprios itens à mostra. Os memorandos da DOLORES passam a terminar num link "[Manual]" que o abre na página certa
 (`/headinajar_handbook <entry>` faz o mesmo).
 
-Sem o Patchouli, é um livro escrito da Noggin & Sons com o mesmo texto em 221 páginas, receitas por extenso e um sumário
+Sem o Patchouli, é um livro escrito da Noggin & Sons com o mesmo texto em 225 páginas, receitas por extenso e um sumário
 cujos nomes de capítulo levam até eles quando clicados.
 
 **O apêndice, Uma Breve História da Empresa** (no manual, a categoria História da Empresa), guarda os registros da
@@ -3901,6 +4397,11 @@ de Emergência (não há), altitude e bolas de neve, e o Incidente 0721: "Um pot
 durante a noite. O ghast não se mexeu. Nem o pote. Os dois relatam uma ótima noite. Nenhuma providência." A DOLORES
 acrescenta: "Felicidade é um cargo." O manual impresso deixa o formulário de fora.
 
+Com o Vanilla Backport e o Patchouli, Recursos Humanos também arquiva o **Formulário 52-C, o Aditivo de Cobre**,
+depois das Ocorrências: contratar um golem de cobre e a Mesa de Origem dele, o salário de uma pepita de cobre ao dia,
+as funções, cera, aposentadoria e a pensão, a recontratação por machado e o Ponto de Bem-Estar. A DOLORES acrescenta:
+"A automação não precisa de dentista." O manual impresso deixa o formulário de fora.
+
 Os dois aparecem no idioma do seu jogo, inglês ou português do Brasil.
 
 ![O Manual do Funcionário, segunda edição, aberto no Patchouli na página inicial: o texto de boas-vindas e os ícones dos capítulos](docs/images/handbook.png)
@@ -3910,7 +4411,7 @@ Os dois aparecem no idioma do seu jogo, inglês ou português do Brasil.
 Nenhum é necessário. Cada integração só liga quando o mod dela está presente.
 
 - **JEI:** uma página de informações para cada máquina e para a maioria dos itens da empresa: a Cadeira de Separação, o
-  Berço de Suporte Vital, o Misturador de Soro, a Impressora de Corpos, a Pilha Galvânica, a Garrafa de Leyden, o Nó de
+  Berço de Suporte Vital, o Misturador de Soro, a Impressora de Corpos, o Tanque de Enxugamento, a Pilha Galvânica, a Garrafa de Leyden, o Nó de
   Tesla, a Chave Cirúrgica, a Base de Recarga, o Mastro Retransmissor e o Mk II, o Bloqueador de Sinal, o Armário de
   Corpos, a Placa de Segurança, o Pórtico de Montagem, a Centrífuga, o Sequenciador de DNA, o Emendador de Genes, a
   Estação de Injeção, o Pote de Sanguessugas, o Pedestal de Torreta, a Matriz Cerebral, o Núcleo da Sala de Reuniões, o
@@ -3924,7 +4425,9 @@ Nenhum é necessário. Cada integração só liga quando o mod dela está presen
   com a sincronia em que cada uma abre ("Habilidades: Teleporte (50%) Teleporte (mais longe) (75%)"). O soro e o vidro
   da sua própria cabeça pousada, mostrados só para você. De quem é este corpo ou cadáver. Os genes que qualquer criatura,
   jogador ou mecha carrega. A cabeça que trabalha num Pedestal de Torreta, Suporte de Funcionário ou Soquete Neural, e a
-  profissão de um aldeão ("Funcionário: Bibliotecário").
+  profissão de um aldeão ("Funcionário: Bibliotecário"). Desde a 0.8.4 um hospedeiro também diz o encaixe que usa
+  ("Encaixe: Canga do Depósito Equino", "Encaixe: Canga do Depósito Equino, com Bucha de Redução"), uma cabeça enxugada
+  colocada diz "Enxugada: 60%", e um Tanque de Enxugamento trabalhando diz quanto falta ("Enxugando: 40%").
 
   ![Duas vistas com o Jade: um enderman hospedeiro sem cabeça com frescor, sincronia e habilidades; e a sua própria cabeça pousada com o soro e o vidro, e a barra de conexão abaixo da caixa](docs/images/jade.png)
 
@@ -3991,10 +4494,29 @@ Com ele instalado:
   de até quatro ghasts felizes nas guias dele, amarrados com **Agachar** + **Usar**, que põem Óculos Executivos e
   balançam em sincronia quando ele toca o jingle (**Comitiva**: "Quatro é comitiva. Cinco já é desfile."); um pote num
   barco na guia de um ghast feliz sobe junto (**Classe Carga**).
+- **A força de trabalho de cobre** (0.8.4). Um golem de cobre contratado tria a correspondência a partir da Mesa de
+  Origem no próprio cartão de Triagem Terceirizada, por uma pepita de cobre ao dia ou por Vale, e usa o crachá e um
+  Capacete de Obra furado para a antena (veja [A força de trabalho](#a-força-de-trabalho)). Favo de mel é o pacote de
+  benefícios dele; todo verde, ele se aposenta como uma estátua que guarda a ficha e recebe pensão, volta com um
+  machado e, ao lado de um Relógio de Ponto, define a semana do local como Mascote. Golens selvagens trabalhando de
+  graça preocupam a equipe e furam piquetes, e um para-raios marcado é um Ponto de Bem-Estar (veja
+  [Carreiras](#carreiras-cargos-o-conselho-queixas-e-greves)). A cabeça dele é o Arquivista, Cabeças no Pote saem de
+  licença em prateleiras, e uma cabeça de piglin vigia os baús de cobre (veja [Cabeças no
+  trabalho](#cabeças-no-trabalho-a-campainha-o-almoço-e-os-serviços-de-mesa)). Os genes dele são o Arquivo Vivo e a
+  Pátina (veja [Departamento de Genética](#departamento-de-genética)). O Formulário 52-C, três moções do Conselho e
+  reclamações sobre automação vêm junto, e um rangedor pode ser serrado para virar hospedeiro enquanto você olha para
+  ele.
 - O Formulário 7-A no manual, duas moções do Conselho, três avisos da placa para os novatos e a fala da Esteira para o
   ghast feliz.
-- Sem ele, a 0.8.3 ainda traz os serviços do golem de neve, lágrimas que levam o doador, Cabeça nas Nuvens para
-  qualquer coisa que voe, o Mourão da Cerca e os avisos novos da placa.
+- **Encaixes** (0.8.4): toda criatura nova que pode ser hospedeira é encaixada como as outras (veja [Encaixes de
+  hospedeiro](#encaixes-de-hospedeiro)): o Pescoço de Vigia da versão Carona do ghast feliz, a plataforma com faixas de
+  perigo do golem de cobre, o Suporte de Concha ou de Boca do náutilo, e encaixes pequenos para uma cabeça enxugada num
+  golem de cobre ou num náutilo.
+- Sem ele, a 0.8.4 ainda traz os encaixes de hospedeiro, o Enxugamento, as cabeças em tamanho real, o Auxílio Uniforme
+  e mais três avisos da placa,
+  e a 0.8.3 os serviços do golem de neve,
+  lágrimas que levam o doador, Cabeça nas Nuvens para qualquer coisa que voe, o Mourão da Cerca e os seus próprios
+  avisos da placa.
 
 Tudo é arquivado com os nomes `minecraft:` das criaturas e só carrega quando elas existem, então um mundo que perde o
 fornecedor guarda as cabeças como "Modelo fora de linha" até ele voltar.
@@ -4063,10 +4585,588 @@ ou bigornas fazendo as vezes). Abaixo, os sons são chamados pelas legendas.
 - **O ghast da firma (0.8.3):** quem carrega o Nas Nuvens cantarola o jingle da empresa na chuva ("Alguém cantarola o
   jingle"), um som novo. O resto é do próprio jogo: o arrulho do ghast feliz quando pega o salário, o lamento do ghast
   quando escorre uma lágrima, o arremesso da bola de neve, a batidinha do pote quando a cadeirinha trava o cinto.
+- **A força de trabalho de cobre (0.8.4):** quem carrega o Arquivo Vivo faz tim quando arquiva ("Colega faz tim"), um
+  som novo. O resto é do próprio jogo: o giro do golem de cobre quando é tocado, um tom mais grave a cada estágio, as
+  tampas dos baús que ele abre, o disparo de um ejetor quando um Arquivista arquiva, a cera e o machado.
 
 ## Notas de versão
 
 As notas de cada versão também ficam em [CHANGELOG.md](CHANGELOG.md).
+
+### Novidades da 0.8.4 · A Força de Trabalho de Cobre
+
+A empresa contratou o golem de cobre. Ninguém perguntou ao golem de cobre. Com o Vanilla Backport instalado, um golem
+de cobre que você construiu pode ser contratado para triar a correspondência a partir do próprio baú de cobre por uma
+pepita de cobre ao dia, protegido da ferrugem com favo de mel (esse é o pacote de benefícios inteiro) e, quando fica
+todo verde, aposentado como uma estátua que guarda a ficha e pergunta pela pensão. O sindicato reparou nos golens que
+trabalham de graça, o programa de bem-estar funciona à base de raio, e uma estátua ao lado do Relógio de Ponto agora
+define o clima da semana. Dá para distinguir um golem contratado de um selvagem: ele usa o crachá, um Capacete de Obra
+com um furo para a antena e os olhos cansados da idade dele. Parte disso não precisa de mod nenhum: o Auxílio Uniforme
+e três avisos novos na Placa de Segurança.
+
+Da mesma reunião de orçamento saíram mais três coisas, e nenhuma precisa de outro mod: todo hospedeiro agora usa o
+pote num encaixe feito para o corpo dele; o Tanque de Enxugamento espreme uma cabeça em pote, a sua inclusive, até
+60%, para os funcionários pequenos que andavam carregando um pote maior do que eles; e toda cabeça agora tem o seu
+tamanho real no pote, as grandes numa Campânula de Excesso, sem custo para a empresa, e as máquinas que as empregam
+foram refeitas em volta delas.
+
+<img src="docs/images/hero.gif" width="560" alt="Hora dourada, o sol baixo sobre uma Sala de Correspondência: golens de cobre contratados, de crachá e Capacete de Obra amarelo, do cobre ao verde, levam a correspondência entre as mesas de cobre e uma fileira de baús, as tampas abrindo quando eles se debruçam; uma estátua de golem verde sentada junto ao Relógio de Ponto, à direita">
+
+#### Novidades: a Sala de Correspondência e o golem no trabalho
+
+- **A Mesa de Origem.** Contrate um golem de cobre com o Crachá de Funcionário e o baú de cobre sobre o qual ele foi
+  construído vira a mesa dele: "Tim." (O RH traduz: "Minha mesa é o baú de cobre em...") Contrate o primeiro para **A
+  Automação Vem Aí**.
+
+  <img src="docs/images/copper-home-desk.gif" width="480" alt="Um bloco de cobre com uma abóbora entalhada em cima vira um golem de cobre em pé sobre um baú de cobre; contratado com o Crachá de Funcionário, ele passa a usar o crachá e o nome, Bessie, e flutua sobre ele, em inglês, &quot;Tink.&quot; (HR translates: &quot;My desk is the copper chest at 4, -60, 4.&quot;)">
+
+- **Triagem Terceirizada.** Um sexto Cartão de Tarefa, só para golens de cobre, que tria do jeito que o golem do
+  vanilla tria: da mesa dele e de qualquer baú de cobre que você marcar como Coleta, para o baú que já tem o mesmo
+  item, senão para um vazio. Ele leva o item de verdade com as duas mãos, se debruça em cada baú e a tampa abre.
+  Quando não há onde pôr alguma coisa, ele a ergue até o rosto, balança a cabeça e a devolve.
+
+  <img src="docs/images/copper-contract-sorting.gif" width="480" alt="Um golem de cobre contratado, de crachá e Capacete de Obra, se debruça na mesa de cobre dele, leva um bloco com as duas mãos até o baú ao lado, se debruça, e a tampa abre e fecha">
+  <img src="docs/images/copper-shrug.gif" width="480" alt="Um golem de cobre contratado tira uma barra de ouro da mesa de cobre dele, não acha baú para ela e a devolve; a fala, em inglês: &quot;Tonk.&quot; (HR translates: &quot;There is no chest for this. There should be one.&quot;)">
+
+- **A Caixa de Entrada.** **Agachar** + **Usar** com a Prancheta num baú de cobre que você marcou como Entrega, e ele
+  vira a caixa de entrada do local: "Toda entrega vai para a caixa de entrada. A caixa de entrada é de cobre." Um
+  carregador com a Entrega cheia deixa a carga lá.
+
+  <img src="docs/images/copper-inbox.gif" width="480" alt="Ernest, um aldeão do quadro, leva uma carga até um baú cheio, se vira para o baú de cobre ao lado, e flutua sobre ele, em inglês, &quot;Drop-off full. Left it in the in-tray.&quot;">
+
+- **Toque no golem.** Aperte **Usar** de mão vazia num golem de cobre do quadro e ele responde conforme a idade:
+  "Tim.", "Tom.", "Tum." ou "Clom.", um tom mais grave a cada estágio.
+
+  <img src="docs/images/copper-rung.gif" width="560" alt="Quatro golens de cobre do quadro numa fileira, do cobre brilhante ao verde, cada um respondendo por sua vez um tom mais grave; as falas, em inglês: a primeira sai pela borda esquerda, depois &quot;Tonk.&quot; (HR translates: &quot;Is this the same as that? It is not. I will keep looking.&quot;), &quot;Tunk.&quot; (HR translates: &quot;I have seen this before.&quot;) e &quot;Clonk.&quot; (HR translates: &quot;I was here before the chests.&quot;), cortada na borda direita">
+
+- **A Condecoração da Papoula.** Um golem de ferro do quadro agora dá a papoula dele a um golem de cobre do quadro,
+  que a usa na antena: +5 de moral por amanhecer. "Por favor, não tosquie Gary." A tesoura retira a condecoração.
+
+#### Novidades: salário e sindicato
+
+- **O Vale da Empresa.** Papel e uma pepita de cobre fazem quatro Vales Noggin & Sons. Um funcionário cujo salário
+  falta na Gaveta de Pagamento ao amanhecer pega um Vale no lugar: conta como pago, e custa 3 de moral. Três
+  amanheceres seguidos, ele pergunta onde fica o armazém da empresa. Não há armazém da empresa. Um golem de cobre pago
+  em Vale nem percebeu.
+
+  <img src="docs/images/copper-scrip.gif" width="480" alt="Amanhecer junto ao Relógio de Ponto: uma vaca e golens de cobre do quadro, sem salário na Gaveta de Pagamento; flutuam, em inglês, &quot;Paid in Scrip.&quot; sobre a vaca e &quot;Paid in Scrip. It is paid in copper either way. It has not noticed.&quot; sobre um golem de cobre, as falas empilhadas sem se cobrir">
+
+- **A Questão do Quadro de Pessoal.** Um golem de cobre selvagem que tria os baús do seu local de graça não é
+  funcionário, mas entra na conta do local. O Quadro de Pessoal do Relógio de Ponto lista "Automação: 3 golens de
+  cobre (sem salário, sem ficha)", e ao amanhecer a equipe a até 8 blocos de um deles perde 2 de moral por golem (4 no
+  máximo). A cada sete dias a DOLORES publica um Estudo de Tempos e Movimentos com as contagens reais, e um
+  funcionário dispensado enquanto um golem trabalha a Entrega dele sai por "cargo automatizado".
+
+  <img src="docs/images/automation_roster.gif" width="480" alt="Um golem de cobre selvagem, sem crachá, leva pedregulho do baú de cobre dele para um baú, passando por uma vaca do quadro de crachá; depois o Quadro de Pessoal do Relógio de Ponto, em inglês: a equipe, &quot;Automation: one copper golem (unpaid, not on file)&quot; e uma seção de aposentados, &quot;Janet, Intern · pension OWED&quot;">
+
+- **O Fura-Greve.** Durante uma greve, um golem de cobre selvagem que passa perto do piquete é um fura-greve. Ele
+  abaixa a cabeça e apressa o passo, os grevistas se viram para encará-lo, bufadas de raiva sobem de cada um por quem
+  ele passa, e o coro vira o barulho de cada grevista, "Muu. Muu." de uma vaca e "Tim. Tim." de um golem (o RH traduz:
+  "Fura-greve! Fura-greve!"). O Representante Sindical acrescenta: "E o golem se sindicaliza, ou o golem vai embora."
+
+  <img src="docs/images/scab_glare.gif" width="480" alt="Vacas e golens de cobre em greve num piquete, segurando as placas (WE ARE NOT LUNCH, MOO); um golem de cobre carregando pedregulho passa na frente deles da esquerda para a direita, a cabeça da vaca grande vira atrás dele, e sobe sobre um golem grevista, em inglês, &quot;Tink. Tink. (HR translates: &quot;Scab! Scab!&quot;)&quot;">
+
+- **Todo Mundo Sindicalizado.** Resolva tirando o golem do local, ou contratando-o: o Crachá funciona num golem de
+  cobre mesmo através do piquete, e o novo membro entra na roda com uma plaquinha só dele, CERA JUSTA. Golens em greve
+  cantam "Tim! Tim!" (o RH traduz: "Cera! Cera!") sob ANTIFERRUGEM JÁ e PEPITA NÃO É SALÁRIO. Feche o acordo com um
+  golem no sindicato para **Todo Mundo Sindicalizado**: "O golem agora é sindicalizado. Sua primeira reivindicação é
+  cera."
+
+  <img src="docs/images/fair_wax.gif" width="480" alt="O fura-greve, agora contratado e de crachá, sai de perto da câmera e entra no piquete enquanto os golens grevistas entoam, em inglês, &quot;Tink! Tink! (HR translates: &quot;Wax! Wax!&quot;)&quot;; depois, de perto, ele fica ao lado de uma vaca com a placa MOO, segurando uma plaquinha própria: FAIR WAX">
+
+#### Novidades: aposentadoria, pensão e o Mascote
+
+- **Antiferrugem.** Favo de mel num golem de cobre do quadro o encera e o inscreve no pacote de benefícios da empresa:
+  +10 de moral, uma vez, e **Pacote de Benefícios**. Um machado tira a cera de novo (-10), e um machado num golem sem
+  cera raspa um estágio dele, um dia de spa que ninguém pediu (-5).
+
+  <img src="docs/images/copper-rust-proofing.gif" width="480" alt="Favo de mel na Bessie, um golem de cobre verde do quadro: sobem faíscas laranja de cera em volta dela, aparece, em inglês, &quot;Bessie is enrolled in Rust-Proofing. +10 morale. It will never retire.&quot; com a conquista Benefits Package, e o painel sobre ela passa a mostrar &quot;Benefits: rust-proofing&quot;">
+
+- **Aposentadoria.** Um golem de cobre do quadro sem cera que fica todo verde vira estátua, como os do vanilla, mas no
+  quadro isso é aposentadoria, não morte. A ficha vai para a estátua e fica com ela quando você a minera e a coloca em
+  outro lugar. O RH deixa um Certificado de Tempo de Casa, e o Quadro de Pessoal do Relógio de Ponto ganha uma seção
+  de Aposentados. A estátua mantém o crachá na cor do empregador, o cartão com uma fita vermelha de aposentadoria
+  atravessada, e um Líder de Equipe mantém a gravata. Os olhos estão fechados.
+
+  <img src="docs/images/copper-retirement.gif" width="480" alt="Um golem de cobre verde do quadro congela em estátua onde está, sobem brilhos verdes e o Certificado de Tempo de Casa salta">
+  <img src="docs/images/copper_retiree.png" width="600" alt="Quatro estátuas de golens de cobre aposentados lado a lado, do cobre ao verde, em pé, sentada, correndo e em estrela, cada uma com o crachá e um cartão branco com uma fita vermelha atravessada">
+
+- **A Pensão.** Todo amanhecer a estátua de cada aposentado no local do empregador tira uma pepita de cobre da Gaveta
+  de Pagamento. Se não houver, "E a minha pensão?" flutua sobre ela, e pensões sem pagar dois amanheceres seguidos
+  contam como funcionários sem salário quando a sua equipe pensa em greve.
+
+  <img src="docs/images/copper-pension.gif" width="480" alt="Amanhecer: sobre a estátua de um golem de cobre aposentado flutua, em inglês, &quot;What about my pension? (a copper nugget, in the Pay Drawer)&quot;">
+
+- **Recontratação.** Raspe a estátua de um aposentado com um machado até o cobre limpo e acorde-a com mais uma
+  raspada: o mesmo golem sai com a ficha e o cargo, com 30 de moral, e volta ao relógio dele.
+
+  <img src="docs/images/copper-recall.gif" width="460" alt="Um machado numa estátua verde: três raspadas a devolvem ao cobre, na quarta o golem sai de crachá e volta ao trabalho passando pela câmera">
+
+- **O Mascote.** Uma estátua de golem de cobre a até 4 blocos de um Relógio de Ponto define a semana do local ao
+  amanhecer pela pose: correndo é a Semana da Correria (um décimo mais rápido, -2 de moral por amanhecer), sentada é a
+  Semana do Bem-Estar (+2, um décimo mais lento), a estrela é uma Celebração (nenhuma greve pode começar, e todo
+  salário custa um item a mais). Ele se veste para a semana: uma faixa na testa, uma toalha, ou um chapéu de festa com
+  bandeirinhas até o relógio, que pendura o cartão da semana na lateral. **Agachar** + **Usar** com a Prancheta nele
+  para nomear um Funcionário do Mês: +5 para ele, -1 para todos os outros ("Bessie de novo.").
+
+  <img src="docs/images/copper_week_dressing.gif" width="480" alt="Uma estátua de golem de cobre com o braço erguido e uma fileira de bandeirinhas da mão dela até um Relógio de Ponto, balançando, entre as estátuas e relógios do local">
+
+#### Novidades: o Programa de Bem-Estar
+
+- **O Ponto de Bem-Estar.** Marque um para-raios do seu local com a Prancheta (até quatro por local). Numa tempestade,
+  os golens de cobre do quadro que já começaram a esverdear param o trabalho, vão até o para-raios e ficam em volta
+  dele, de braços abertos, bem quietos. Quando o raio cai, cada um que ele atinge pisca em branco e um estágio de
+  verde sai dele em faíscas e fumaça: "Bem-estar concluído: Gary está um estágio mais jovem." Um golem com uma Queixa
+  fica de fora ("Não vou ficar na chuva por esta empresa."). Um que o raio mata saiu da empresa por "Incidente 0031:
+  bem-estar". Conquista **Força Maior**.
+
+  <img src="docs/images/wellness_bolt.gif" width="480" alt="Entardecer e chuva: quatro golens de cobre do quadro, gastos e azul-esverdeados, em volta de um para-raios de braços abertos; o raio cai, eles pegam fogo por um instante e saem um estágio menos verdes, e flutuam sobre eles, em inglês, &quot;Wellness session complete: Maureen is one stage younger.&quot; e a fala de Colin">
+
+#### Novidades: cabeças no trabalho
+
+- **O Arquivista.** A cabeça de um golem de cobre, alimentada, cuida do arquivo: a cada 30 segundos pega até 16 de
+  alguma coisa de um baú de cobre encostado no pedestal e guarda num contêiner ao lado que já tenha esse item, ou num
+  vazio. O item voa até lá num arquinho com um tump pneumático, e a cabeça vira para vê-lo ir. Toque nela com uma
+  pilha na mão e ela conta esse item em tudo o que encosta: "Registrado: 41 Papel."
+
+  <img src="docs/images/clerk_files.gif" width="400" alt="Um Arquivista, a cabeça de um golem de cobre no pote sobre um pedestal entre um baú e um baú de cobre: um bloco de pedregulho faz um arco saindo do baú de cobre e cai no baú com uma baforada">
+
+- **Cobre envelhece na mesa.** Um Arquivista esverdeia no pote, um estágio a cada 21 a 23 dias. Favo de mel o encera;
+  um machado raspa um estágio de volta. Todo verde, ele para: "Aposentado no posto." Não arquiva nem conta, e faz 10
+  FE/t na Matriz Cerebral.
+
+- **O Arquivo Morto.** Uma Cabeça no Pote numa prateleira de madeira está de licença: sem salário, sem caldo, sem
+  moral, colega de ninguém. Ela fica na prateleira como um potinho com a cabeça cochilando dentro e uma etiqueta de
+  papel pardo embaixo que diz DE LICENÇA quando você chega perto. Tire-a de lá e ela continua de onde parou. Nove em
+  três prateleiras lado a lado é **Licença Prolongada**.
+
+  <img src="docs/images/copper_on_leave.png" width="600" alt="Três estantes de carvalho com cinco cabeças pequenas em potes em cima, uma etiqueta parda embaixo de cada">
+  <img src="docs/images/shelf_leave.gif" width="480" alt="Em primeira pessoa: um jogador põe a cabeça de uma vaca, no pote, numa estante de carvalho, onde o pote fica pequeno, e aparece, em inglês, &quot;On leave: Cow. Ring again when it is back at its desk.&quot;; depois a tira de novo: &quot;Cow is back from leave. It picks up where it left off.&quot;">
+
+- **A Caixinha.** Uma cabeça de piglin alimentada vigia todo baú de cobre a até 8 blocos. Abra um sem a confiança do
+  empregador dela e você brilha por cinco segundos e entra no registro: "A Contabilidade tem dois olhos e nenhum
+  corpo. Os dois estão em você." Toque na cabeça para saber quem mexeu no cofrinho, e quando. Conquista oculta
+  **Caixinha**.
+
+  <img src="docs/images/tin.gif" width="480" alt="Um jogador abre um baú de cobre ao lado de uma cabeça de piglin alimentada, no pote sobre um pedestal; flutua sobre o pote, em inglês, &quot;Accounts has two eyes and no body. Both eyes are on you.&quot;, e o jogador fica com um contorno brilhante">
+
+#### Novidades: genética
+
+- **Dois genes de cobre**, do golem de cobre com a Torneira de Óleo. **Arquivo Vivo**: um tipo novo de item que você
+  pega vai para um bolso, não para a barra de atalhos. "Custo: você faz tim quando arquiva. Todo mundo ouve."
+  **Pátina**: +1 de armadura por dia em que você não se machuca, até +4, e você fica um tom mais verde a cada dia;
+  qualquer dano zera a conta, e raio cura você em vez de ferir. Pátina com Estrutura de Golem é **Prata da Casa**: um
+  ponto a mais de armadura.
+
+  <img src="docs/images/patina.gif" width="300" alt="O mesmo jogador com o gene Pátina em cinco dias, do nenhum ao quarto nível: a pele e a camisa um tom mais verdes a cada vez">
+
+#### Novidades: o visual
+
+- **Uniforme sob medida para o cobre.** Um golem de cobre contratado usa o crachá e o cartão e, se fez por merecer, a
+  gravata de Líder de Equipe ou a roseta do Sindicato. Um golem em greve segura a placa na frente do corpo com as duas
+  mãos, como correspondência.
+
+  <img src="docs/images/golem_row_day_night.png" width="560" alt="Quatro golens de cobre contratados numa fileira, de dia e de noite, do verde ao brilhante, de crachá e Capacete de Obra, as lanternas dos capacetes acesas à noite">
+
+- **O Capacete de Obra, Edição Antena.** "A Norma 4.1 agora cobre antenas. A Manutenção fez um furo." A antena passa
+  pela copa, e a lanterna do capacete acende à noite, porque o turno não acaba ao anoitecer. Uma coisa por vez na
+  antena: um golem condecorado fica com a papoula.
+
+  <img src="docs/images/golem_hard_hat.gif" width="480" alt="De perto, um golem de cobre contratado com o Capacete de Obra amarelo e preto, a antena saindo pela copa, enquanto o céu fica laranja e escuro; ao anoitecer uma lanterna na ponta da antena acende amarela">
+
+- **Olhos Cansados.** Quanto mais velho o cobre, mais baixas as pálpebras e mais lenta a piscada. Um golem com uma
+  Queixa encara feio, e à noite os olhos de todos os golens viram meia-lua.
+
+  <img src="docs/images/golem_blinks.gif" width="280" alt="De perto, um golem de cobre contratado de Capacete de Obra piscando rápido, depois um verde de capacete com as pálpebras baixas piscando devagar">
+
+- **Olhar de Canto.** Aldeões e animais do quadro viram a cabeça para ver um golem selvagem passar carregando coisas.
+  Ninguém diz nada.
+
+  <img src="docs/images/golem_side_eye.gif" width="440" alt="Um aldeão e uma vaca do quadro viram a cabeça para acompanhar um golem de cobre que passa carregando uma carga">
+
+#### Novidades: papelada
+
+- **Três avisos novos**, sem precisar de outro mod. A Placa de Segurança segue para "O COBRE NÃO COBRE A PENSÃO",
+  "COLEGA NÃO SE ENCERA" e "A CAIXA DE ENTRADA É DE COBRE", cada um com um desenho em cobre.
+
+  <img src="docs/images/placard_copper_notices.gif" width="300" alt="Uma Placa de Segurança passando pelos avisos, cada um com seu desenho: COPPER IS NOT A PENSION PLAN, DO NOT WAX YOUR COLLEAGUES, THE IN-TRAY IS COPPER e outros, em inglês">
+
+- **O Auxílio Uniforme**, sem precisar de outro mod. **Use** um peitoral, calças ou botas num zumbi, esqueleto ou
+  piglin do quadro. Peito, pernas e pés de um só material é Uniformizado: +2 de moral por amanhecer e a Segurança um
+  pouco mais rápida. A cabeça fica com o Capacete de Obra (Norma 4.1). "Um uniforme de netherita. Alguém na
+  Contabilidade está chorando."
+
+  <img src="docs/images/uniform-allowance.gif" width="300" alt="Um zumbi do quadro, de crachá, recebe peitoral, calças e botas de ferro, um por um, até ficar todo de ferro">
+
+- **O Conselho discute automação.** Com golens de cobre por perto, o Conselho põe em pauta três moções novas, entre
+  elas "uma estátua do presidente". Se for aprovada, a estátua de golem de cobre mais próxima é virada de frente para
+  o Conselho.
+
+- **O Formulário 52-C**, o Aditivo de Cobre, nos Recursos Humanos do Manual do Funcionário: contratação, salário,
+  cera, aposentadoria, recontratação e bem-estar. "A automação não precisa de dentista." Funcionários que veem um golem
+  de cobre da mesa reclamam dele de vez em quando; a cabeça de um golem de cobre reclama quase sempre do sindicato,
+  que é basicamente um curral.
+
+#### Novidades: Enxugamento
+
+- **O Tanque de Enxugamento.** Um tanque de vidro que espreme uma cabeça em pote até 60% por uma esponja seca: cerca
+  de um minuto a 20 FE/t e um Soro Craniano por cabeça. Ponha a cabeça de uma criatura no compartimento, ou **Use** o
+  tanque sendo você mesmo um pote: você fica de pé na salmoura e é convidado a permanecer imóvel. Cabeça menor, pote
+  menor, um encaixe de módulo a menos, menos soro para manter. Só se desfaz com Reidratação no Berço de Suporte Vital.
+  Há um mínimo.
+
+  <img src="docs/images/tank_head.gif" width="360" alt="Uma cabeça no pote fica na salmoura verde do Tanque de Enxugamento, com bolhas subindo do topo de latão; a salmoura escoa e um Pote Reduzido pequeno fica no tanque vazio">
+
+  <img src="docs/images/tank_self.gif" width="330" alt="A cabeça do próprio jogador, no pote, fica na salmoura do Tanque de Enxugamento; a salmoura escoa e a cabeça fica num Pote Reduzido pequeno">
+
+- **O Pote Reduzido.** Uma cabeça enxugada é pequena em todo lugar: na mão, na prateleira, na mesa, na bolsa, no
+  próprio corpo (com capacete e tudo). Não é desenhada pequena. É pequena.
+
+  <img src="docs/images/reduced_jar.png" width="600" alt="Uma cabeça enxugada num Pote Reduzido: na mão ao lado de um pote normal, numa prateleira entre um pote normal e um Pote Compacto, numa mesa ao lado deles, e pequena no próprio corpo de jogador sob um capacete de ferro">
+
+- **Terapia de Reidratação.** Uma cabeça enxugada usada num Berço de Suporte Vital ligado e com soro passa por quatro
+  etapas e sai no tamanho original. A sua própria cabeça acoplada também: agache e use o Berço (você precisa estar
+  online). O Pote Reduzido volta para o almoxarifado.
+
+  <img src="docs/images/rehydration_head.gif" width="560" alt="Um Pote Reduzido é posto no Berço de Suporte Vital; em inglês, &quot;Admitted for Rehydration Therapy. Four stages back to the old size. Hold still.&quot; O painel do Berço conta as etapas de 1 a 4 de 4 enquanto o soro baixa, sai uma baforada de fumaça, &quot;Rehydrated to full size. The Reduced Jar is returned to stores.&quot;, e a cabeça aparece num pote de tamanho normal ao lado do Berço">
+
+- **Encaixes pequenos para funcionários pequenos.** Gatos, jaguatiricas, raposas, lobos, galinhas, aranhas de caverna,
+  morcegos, sapos e tartarugas (e, onde o fornecedor entrega, golens de cobre e náutilos) ganham cada um um encaixe
+  pequeno, cortado na medida do pé do Pote Reduzido. O do morcego é a Cúpula Sonar: o Departamento de Ecolocalização
+  aparafusa um receptor onde ficava a cabeça e dá ao pote duas cornetas de latão. O náutilo ainda pergunta: Concha ou
+  Boca. Cabeças inteiras continuam nos seus suportes de tamanho normal. Ninguém é encolhido para caber na mobília.
+
+  <img src="docs/images/before_after_cat.gif" width="420" alt="Um gato malhado carrega um Pote de Suporte Vital de tamanho normal numa canga alta de latão; de um quadro para o outro vira um Pote Reduzido pequeno numa bandeja baixa de latão nas costas do gato">
+
+  <img src="docs/images/bat_after_turn.gif" width="400" alt="Um morcego com uma cabeça enxugada faz uma curva voando, o pote pequeno nivelado no receptor da Cúpula Sonar e as duas cornetas de latão em cima">
+
+- **A Bucha de Redução.** Corpos grandes mantêm seus encaixes; uma cabeça enxugada fica numa bucha de latão que reduz
+  o soquete ao tamanho dela.
+
+  <img src="docs/images/before_after_horse.gif" width="420" alt="Um cavalo preto carrega um pote de tamanho normal numa canga de latão no pescoço; de um quadro para o outro o pote vira um Pote Reduzido pequeno sobre um anel escuro, a Bucha de Redução, na mesma canga">
+
+- **Funcionários enxugados** perdem um pouco de moral uma vez, comentam o espaço, têm uma reclamação nova e falam um
+  quarto mais agudo. O salário não muda. O soro, sim.
+
+- A serra não corta um Pote Reduzido; a Cadeira de Separação devolve um paciente enxugado a um.
+
+- O Jade mostra "Enxugada: 60%" numa cabeça colocada e diz o encaixe que um hospedeiro usa.
+
+#### Mudanças
+
+- Com o Vanilla Backport, a Prancheta marca um para-raios no seu local como Ponto de Bem-Estar em vez de um canto de
+  área.
+- Uma papoula dada à mão a um golem de cobre do quadro é recusada, mesmo a de um Líder de Equipe: "Condecorações vêm
+  da Segurança, não do jardim." As outras flores continuam sendo a flor na lapela do Líder de Equipe.
+- Noventa e quatro genes agora: a página Departamentos de Genes do manual conta o Arquivo Vivo e a Pátina.
+- **Cabeças em tamanho real em todo pote.** Cabeças pequenas em potes comuns não são mais aumentadas para enchê-los. A
+  cabeça de uma galinha tem o tamanho da cabeça de uma galinha.
+
+  <img src="docs/images/heads_1to1.png" width="600" alt="Onze cabeças pequenas (galinha, morcego, allay, sapo, gato, abelha, traça, papagaio, coelho, endermite, girino) em mesas, cada uma num Pote Compacto e num Pote de Suporte Vital, cada uma no seu tamanho">
+
+- **A Campânula de Excesso.** Cabeças grandes também não são mais desenhadas menores. Uma cabeça grande demais para o
+  vidro do pote fica numa campânula de vidro com armação de aço sobre a base do pote, de um bloco ou de um bloco e meio:
+  a de um piglin, a de um devastador, a de um farejador. "Excede o invólucro padrão. Campânula de Excesso, sem custo
+  para a empresa."
+
+  <img src="docs/images/overflow_bell.gif" width="480" alt="Chegando perto de uma fileira de cabeças em pote em tamanho real: a de um ghast e a de um lavagante, pequenas, em potes com fita vermelha de admissão; a de um devastador numa Campânula de Excesso alta, de um bloco e meio; a de um piglin numa campânula de um bloco; a de um aldeão e a de uma galinha em potes comuns">
+
+- **Reduzida na admissão.** As poucas grandes demais para qualquer campânula, o ghast, o ghast feliz, o guardião
+  ancião, o guardião, o warden, o gigante, o lavagante, o camelo e um slime de tamanho 4, são reduzidas na serra até um
+  pote padrão, e isso vai para a ficha: "Reduzida na admissão para 15%." O pote leva uma fita vermelha de admissão. É
+  definitivo: sem reidratação, sem enxugamento. "Eu entrei maior que isso."
+
+  <img src="docs/images/intake_tape.png" width="480" alt="Três Potes de Suporte Vital com fita vermelha de admissão, cada um inclinado para olhar a câmera: a cabeça de um camelo reduzida na admissão para 49%, a de um lavagante para 39% e a de um ghast para 15%, cada uma agora pequena o bastante para o vidro de um pote padrão">
+
+- **O Conselho em tamanho real.** A Matriz Cerebral agora é uma bancada de júri três por três, em três degraus, cada
+  membro no próprio pote em tamanho real. Um membro numa Campânula de Excesso senta na Galeria, o centro da última
+  fila, sozinho, e as cadeiras dos dois lados ficam retiradas enquanto ele está lá. "A Diretoria não tem mais assentos
+  de excesso."
+
+  <img src="docs/images/cerebral_array_jury.gif" width="480" alt="Uma Matriz Cerebral de três blocos por três em três degraus, nove cabeças em potes de tamanho real (entre elas a de um aldeão, a de um creeper e a de um porco): o martelo na mesa do presidente desce, os cartões dos membros sobem verdes ou vermelhos um depois do outro e depois se recolhem">
+
+- **O Suporte de Funcionário é uma baia.** Dois blocos de altura: mesa, divisória, telefone, carimbo e luminária, o
+  aldeão no pote de verdade. Continua reclamando por telefone.
+
+  <img src="docs/images/employee_mount_cubicle.gif" width="400" alt="Um Suporte de Funcionário, uma baia de dois blocos com a cabeça de um aldeão num pote de tamanho real sobre a mesa: o fone sai da divisória, fica junto do pote enquanto ele reclama e é desligado de novo">
+
+- **A morsa do Pedestal de Torreta abre para a campânula.** O Pedestal de Torreta segura o pote da cabeça, ou a sua
+  Campânula de Excesso, S ou M, em tamanho real, numa morsa cujas garras se abrem até o pé.
+
+  <img src="docs/images/turret_vise.gif" width="480" alt="Um Pedestal de Torreta segurando o pote de uma cabeça de blaze na sua morsa de latão gira até um zumbi a nove blocos e atira; as bolas de fogo fazem um arco, o zumbi pega fogo e cai">
+
+- **Todo pote, encaixado.** Quarenta e duas espécies de hospedeiro, quarenta e nove com o Vanilla Backport, não usam
+  mais o pote numa coleira de estoque num ponto fixo; as outras continuam com a coleira até o departamento delas
+  chegar lá. Cada espécie é encaixada pelo seu próprio departamento, e o pote acompanha a parte do corpo onde foi
+  encaixado: balança com o pescoço do cavalo, inclina com o corpo do zumbi, mergulha com o voo do phantom. A cabeça no
+  pote tem sempre o seu próprio tamanho.
+
+  <img src="docs/images/horse_tq_before.gif" width="420" alt="0.8.3: um cavalo hospedeiro andando, visto de três quartos: o pote fica numa coleira chata onde era a cabeça">
+
+  <img src="docs/images/horse_tq_after.gif" width="420" alt="0.8.4: a mesma caminhada: o pote vai numa canga de couro rebitado e latão subindo pelo pescoço do cavalo e balança com ele">
+
+- **Estábulo & Currais.** Cavalos, burros e mulas mantêm o pescoço sob uma canga de couro rebitada. Lhamas e camelos
+  recebem um pescoço tecido de reposição. Vacas, ovelhas, porcos, cabras e ursos-polares ganham um suporte no peito.
+  Gatos, jaguatiricas, raposas, lobos e galinhas levam o pote em tamanho real numa canga da empresa e o mantêm
+  nivelado quando se sentam. Os animais não foram consultados.
+
+  <img src="docs/images/chicken_tq_before.gif" width="420" alt="0.8.3: uma galinha hospedeira andando com o pote de tamanho normal numa coleira chata onde era a cabeça">
+
+  <img src="docs/images/chicken_tq_after.gif" width="420" alt="0.8.4: a galinha anda sob o pote de tamanho normal, levado numa bandeja de latão apoiada em hastes nas costas dela">
+
+- **Pessoal e Maquinário Pesado.** A equipe que anda usa o Gorjal de Pessoal: enferrujado para os mortos, polido para
+  os vivos, dourado para os piglins, de pescoço comprido para os endermen, de madeira para o rangedor. O golem de
+  ferro encaixa o pote numa gola de caldeira. O golem de cobre carrega o seu numa plataforma com faixas de perigo. O
+  pote do devastador vai numa gaiola no pescoço, o do warden sob um selo de sculk nos ombros (não mais meio bloco
+  acima deles), o do farejador numa sela.
+
+  <img src="docs/images/pair_warden_before.gif" width="420" alt="0.8.3: um warden hospedeiro andando, o pote flutuando meio bloco acima dos ombros">
+
+  <img src="docs/images/pair_warden_after.gif" width="420" alt="0.8.4: o pote assenta nos ombros do warden numa vedação escura de sculk, com garras em volta">
+
+- **Casos Especiais.** As aranhas usam o Anexo Aracnídeo. Lulas ganham uma vedação de manto e golfinhos um casco.
+  Creepers usam uma gola acolchoada antiexplosão (se ele explodir, o pote sobe, não sai voando). Blazes ganham um anel
+  térmico, breezes uma gaiola, sapos e tartarugas uma sela, e striders um isolador. Um phantom leva o pote entre as
+  asas com luzes de navegação. Um morcego o leva num mastro, com uma bandeira vermelha na carga; a Aviação do Turno da
+  Noite lamenta a carga.
+
+  <img src="docs/images/after_phantom_fly.gif" width="420" alt="Um phantom hospedeiro voando e inclinando, o pote preso deitado nas costas entre as asas">
+
+- **Divisão de Levantamento Aéreo.** "Um ghast enxerga tudo, menos o próprio topo." Os ghasts não ganham mais um
+  pedestal. A Divisão aparafusa na coroa um Pescoço de Vigia de latão em três segmentos, prende com cintas e pendura o
+  pote numa lanterna à frente da testa, para que a cabeça veja para onde o ghast está chorando. O pescoço balança com
+  a flutuação, fica para trás no voo e abre para fora nas curvas; a lanterna fica nivelada. O ghast feliz recebe a
+  versão Carona: mais curta, em laranja de alta visibilidade, à frente dos assentos, porque os passageiros precisam
+  ver quem está dirigindo. A cabeça continua do seu próprio tamanho.
+
+  <img src="docs/images/ghast_before.gif" width="420" alt="0.8.3: um ghast hospedeiro virando e voando, com um pote pequeno no alto da cabeça">
+
+  <img src="docs/images/ghast_after.gif" width="420" alt="0.8.4: o mesmo voo: o pote pende numa lanterna na ponta de um pescoço de latão curvo e articulado que sai do alto do ghast, e balança para fora na curva">
+
+- **O náutilo, de dois jeitos.** O Suporte de Concha é o padrão: um Berço da Coroa na concha e um Fole a Jato onde
+  ficava a cabeça. O Suporte de Boca leva o pote num trenó na abertura da concha. Escolha um por espécie em Encaixes
+  de hospedeiro, nas opções do mod. Só muda a aparência do pote, e só para você: onde você vai montado, de onde vê e
+  onde pode ser atingido continuam os do Suporte de Concha.
+
+- **Opções pela lista de mods.** As opções do cliente agora abrem pela lista de mods, com nomes em inglês e português.
+
+#### Corrigido
+
+- **O Suporte de Concha.** Um náutilo hospedeiro não usa mais o pote na coleira de terra com a cabeça antiga pendurada
+  atrás. A Divisão Marítima tira a cabeça da concha e encaixa no lugar um Fole a Jato, que bombeia no ritmo de antes
+  da cabeça. O pote vai no topo, num berço de latão preso com cintas ao longo da espiral, com uma mangueira de sifão
+  subindo pelas costas. O náutilo zumbi ganha a mesma montagem. "Um náutilo já é uma cabeça numa concha. Ficamos com a
+  concha."
+
+  <img src="docs/images/pair_after_swim.gif" width="480" alt="Debaixo d&#x27;água, ao lado de uma parede de vidro: um náutilo hospedeiro nada com o pote de pé num berço de latão preso ao longo da concha">
+
+- Um rangedor pode ser serrado para virar hospedeiro. Ele tem um ponto de vida e nunca o perde, então nunca dava para
+  desgastá-lo até a metade; agora ele fica parado do jeito que o vanilla o deixa parado: quando alguém olha para ele.
+  Serre-o enquanto olha para ele; com uma abóbora esculpida na cabeça, ou olhando para outro lado: "Ele só fica parado
+  enquanto alguém olha. Olhe direito para ele." Como no vanilla, um jogador no modo criativo não conta como alguém
+  olhando.
+- Uma cabeça destacada num corpo de golem de cobre não some mais, com ficha e tudo, quando o corpo vira estátua: o
+  corpo se aposenta no posto, e a cabeça volta para casa num Pacote de Demissão, com a coleira deixada ao lado da
+  estátua.
+- Um devastador hospedeiro estica o pescoço quando morde, como faz quando morde por conta própria. Um golem de ferro,
+  hoglin, zoglin ou warden hospedeiro também mostra o próprio golpe, com o som.
+
+#### Atualizando
+
+- Mundos da 0.8.3 abrem sem nada perdido, com ou sem o Vanilla Backport; a cabeça de um gigante vinda de um deles é
+  desenhada reduzida na admissão, "antes dos registros". Um jogo 0.8.4 entra num servidor 0.8.3, desde que os dois
+  tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.3, mas ainda desenha o que o seu jogo desenha
+  sozinho: os encaixes de hospedeiro, as cabeças em tamanho real e as suas Campânulas de Excesso, os potes numa
+  prateleira, e o crachá e os olhos cansados de um golem de cobre contratado. As linhas de campânula e de admissão de uma cabeça na mão, e a
+  faixa de admissão no ícone, precisam de um servidor 0.8.4. Ele também senta onde a 0.8.3 põe quem monta, abaixo do encaixe que
+  desenha: em primeira pessoa, num cavalo ou num ghast com encaixe, você vê o lado de dentro da canga ou do Pescoço
+  de Vigia. Um jogo 0.8.3 não entra num servidor 0.8.4: para em "Conexão perdida" (o servidor tem três itens novos, o
+  Vale Noggin & Sons, o Certificado de Tempo de Casa e o Pote Reduzido; uma máquina nova, o Tanque de Enxugamento, com
+  a sua tela; dois tipos novos de dado de item, a ficha de um aposentado e a do Mascote; e um som novo, o tim do
+  Arquivo Vivo). Atualize os dois.
+- Matrizes Cerebrais e Suportes de Funcionário antigos mantêm cada cabeça onde ela foi sentada, até uma campânula em
+  qualquer cadeira. Onde o modelo maior não tem espaço, ele é desenhado através dos blocos no caminho; nada quebra nem
+  cai. O estatuto vale a partir da próxima nomeação: uma Matriz nova precisa de três por três livres e quatro de
+  altura, um Suporte novo do bloco de cima livre.
+- Tudo o que envolve o golem de cobre, a estátua dele, o baú de cobre e a prateleira precisa do Vanilla Backport, que
+  continua opcional; as correções do rangedor e do náutilo também. Sem ele, a 0.8.4 traz os encaixes de hospedeiro, o
+  Enxugamento, as cabeças em tamanho real com a Campânula de Excesso e a redução na admissão, o Auxílio Uniforme e os
+  três avisos novos da placa.
+
+<details><summary>Todos os detalhes</summary>
+
+**A Sala de Correspondência**
+
+- A Mesa de Origem é o baú de cobre sobre o qual o golem foi construído. Para um golem construído antes da 0.8.4, é o
+  baú de cobre mais próximo a até 2 blocos de onde ele está quando é contratado; sem nenhum: "Tim." (O RH traduz: "Eu
+  tinha uma mesa. Alguém tirou do lugar.")
+- A Triagem Terceirizada leva 16 por vez. As Coletas dela precisam ser baús de cobre (a Mesa de Origem conta sem
+  marcar), as Entregas baús comuns ou com armadilha; um cartão pode ser impresso sem Coleta nenhuma, a mesa basta. A
+  impressão é recusada para uma Entrega que não seja baú ("A Triagem Terceirizada entrega em baús. O golem foi bem
+  claro nisso."), uma Coleta que não seja de cobre ("A caixa de entrada é de cobre. Os golens não olham em outro
+  lugar.") ou um local sem golem. Qualquer outro que receba o cartão: "Zumbi não sabe triar só de olhar. Precisa de
+  etiquetas." Uma cabeça destacada num corpo de golem de cobre consegue ler o cartão: o corpo conhece o método.
+- Quando nada aceita um item, o golem diz "Tom." (O RH traduz: "Não há baú para isto. Devia haver um baú para isto."),
+  devolve o item e deixa esse item em paz por 30 segundos. Se o local tiver uma Caixa de Entrada, o item vai para lá
+  primeiro.
+- A Caixa de Entrada: uma por local; **Usar** nela a fecha. Cartões de Transporte e de Triagem sem onde entregar
+  também a usam.
+- As falas do toque: "Onde isto vai?", "Isto é igual àquilo? Não. Sigo procurando.", "Já vi isto antes.",
+  "Eu cheguei antes dos baús."
+- A Condecoração da Papoula: a papoula do golem de ferro vai para o golem de cobre do quadro mais próximo com a antena
+  livre. A papoula e um Capacete de Obra dividem a antena, um de cada vez ("Uma coisa por vez na antena. Norma 4.1,
+  com emendas."). A tesoura: "Condecoração retirada."
+
+**Salário e sindicato**
+
+- O Vale é pago da Gaveta de Pagamento aos funcionários, e de um contêiner ao lado do pedestal às cabeças. Um salário
+  é +10 de moral, o Vale -3; um golem de cobre pago em Vale ganha os +10 mesmo assim. Vale à mão é recusado ("Vale vai
+  na gaveta. Nem o RH entrega em mãos."). Oito do quadro pagos em Vale num amanhecer: **Barracão** (oculta). Vale para
+  o Representante Sindical: "O sindicato não aceita Vale. O sindicato tem memória longa." e **Dinheiro de Brinquedo**
+  (oculta). Atrasados continuam sendo salário de verdade.
+- Um golem conta como trabalhando quando a pilha nas mãos dele muda; a perda de moral conta os golens que moveram
+  itens desde o último amanhecer a até 8 blocos do funcionário ou da cabeça no pedestal. Um servidor pode manter o
+  memorando e desligar a perda de moral com `staff.automationMorale`.
+- O Estudo de Tempos e Movimentos vai para o dono do local (guardado se ele estiver fora) e para quem estiver a até 32
+  blocos do relógio, só se algum golem moveu alguma coisa; quando a equipe moveu mais: "Golens de cobre moveram 200 e
+  não pediram nada. Isso foi anotado." **Ganhos de Eficiência** (oculta) quando os golens estão na frente.
+- Fura-greve é um golem selvagem a até 6 blocos da roda do piquete. Ele se apressa por no máximo 10 segundos. Um bolo
+  dado enquanto um golem ainda trabalha em qualquer lugar do local é comido: "Termos recusados. O golem continua
+  trabalhando." Encerar um fura-greve: "Antiferrugem é benefício, não acordo." **Furando o Piquete** (oculta): uma
+  greve aponta um golem que não parava. Um golem contratado no piquete entra na roda na hora, sem nada a receber, e
+  nunca é o Representante.
+
+**Aposentadoria e o Mascote**
+
+- Favo de mel num golem já encerado, e um machado num que está brilhante e sem cera, são recusados com as suas falas.
+- Ao se aposentar, o golem larga o que carrega e o cartão dele volta ao quadro de cartões. A estátua mantém o número,
+  o cargo, as tarefas e o histórico. O Jade sobre ela mostra a placa e se a pensão está paga; o item de uma estátua
+  minerada diz "Aposentado: Nº 0042, Líder de Equipe". O empregador recebe "[Tempo de Casa]" e ganha **Tempo de
+  Casa**. Não há Cartão de Condolências.
+- A pensão é paga uma vez por amanhecer, não importa quanto tempo a estátua ficou fora: uma estátua num chunk
+  descarregado é paga uma vez quando volta. Uma pepita posta na gaveta depois paga uma pensão atrasada. "E a minha
+  pensão?" flutua ao amanhecer, e depois no máximo uma vez por minuto enquanto houver alguém a até 12 blocos.
+- O Crachá num aposentado: "Um machado o traz de volta; o RH, não." A Prancheta, agachado, duas vezes num aposentado o
+  esquece: a pensão acaba e o crachá volta ao RH. Trazer de volta um Líder de Equipe: **Emérito** (oculta).
+- A semana do Mascote é lida uma vez, ao amanhecer; mexer na estátua não muda nada até a manhã seguinte. Um Mascote
+  por Relógio de Ponto, a estátua mais próxima. Grevistas não podem ser Funcionário do Mês. A estátua de um aposentado
+  também pode ser o Mascote, e aí usa as duas coisas. A semana é avisada ao dono no chat; **Fit Cultural** para
+  qualquer semana que não seja expediente normal.
+
+**O Programa de Bem-Estar**
+
+- Uma sessão dura a tempestade, ou menos de um minuto. Golens com menos de metade da vida, cumprindo aviso, em
+  destacamento ou no transporte da firma, sentados, fora do local ou em greve não são mandados; um golem que não
+  chegou ao para-raios em 30 segundos fica onde está. Marcar de novo fecha um Ponto de Bem-Estar; um para-raios fora
+  do local: "Esse para-raios está fora do posto. Não é problema nosso."; um quinto: "4 Pontos de Bem-Estar por posto.
+  O bem-estar tem orçamento."
+- A equipe de outra pessoa pega pelo seu para-raios: "Sua equipe estava perto do programa de bem-estar de outra
+  pessoa." O clarão branco do raio é um único clarão de dois ticks; o estágio antigo some em dois segundos.
+
+**Cabeças no trabalho**
+
+- O Arquivista arquiva do primeiro baú de cobre encostado no pedestal que tenha alguma coisa, a primeira pilha desse
+  baú, no máximo 16. Nunca arquiva num baú de cobre. Tocado sem caldo, ou de mão vazia, ele toca: "Tim." novo, "Tom.",
+  "Tum.", "Clom." verde. O primeiro arquivamento dele para você rende **Rastro de Papel**. Ele e a cabeça do allay são
+  rivais. Um machado traz de volta um Arquivista aposentado: "Raspado. Voltou a arquivar. Ele tinha planos."
+- Uma cabeça sai de licença quando vai para uma prateleira, à mão ou pela troca de barra de uma prateleira energizada.
+  A ficha dela diz "De licença desde o dia N." e "Voltou da licença no dia N."; os dias na prateleira não são devidos,
+  uma cabeça promovida mantém o assento ("A Diretoria quer de volta."), e o cobre de um Arquivista não envelhece ali.
+  Caldo numa prateleira com cabeças: "Cabeça de licença não almoça. O RH conferiu."
+- O registro da Caixinha guarda as últimas oito aberturas; o empregador dela, quem tem a confiança dele e os
+  companheiros de time dele nunca são registrados.
+
+**Genética** (noventa e quatro genes ao todo)
+
+| Gene | De quem | Peso | O que faz | Custo |
+|---|---|---|---|---|
+| **Arquivo Vivo** | golem de cobre | 1 | O que você pega completa uma pilha que já carrega; um tipo novo vai para um bolso, não para a barra de atalhos, se houver um livre. Corpo ou hospedeiro; nada num mecha | você faz tim quando arquiva |
+| **Pátina** | golem de cobre | 2 | Cada dia sem se machucar, +1 de armadura, até +4 (70% num corpo ou hospedeiro); qualquer dano zera; raio cura 4 em vez de ferir | você fica um tom mais verde por dia |
+
+- Par nomeado: **Prata da Casa** (Pátina + Estrutura de Golem): um ponto a mais de armadura. "Metal da casa, de pai
+  para filho."
+- O tim é um som novo ("Colega faz tim"); a opção do cliente `geneQuirks` silencia o dos outros.
+
+**Papelada**
+
+- Os avisos novos vêm depois dos avisos dos novatos: vinte e sete avisos, trinta com o Vanilla Backport. Os desenhos:
+  um golem aposentado num pedestal, um sinal vermelho de diferente e um porquinho-cofre; um favo de mel, uma seta e o
+  golem num círculo vermelho de proibição; o golem ao lado de um baú de cobre aberto com uma carta entrando.
+- As moções do Conselho, com o Vanilla Backport: "automatizar o refeitório", "antiferrugem para todos" e "uma estátua
+  do presidente", cada uma com a mesma chance. A estátua do presidente é a mais próxima a até 32 blocos do Conselho;
+  se já estiver de frente para o Conselho: "Já estava de frente para o Conselho. Sempre esteve."
+- As reclamações sobre automação vêm uma vez em três, com um golem de cobre a até 16 blocos da mesa: "Disseram que
+  robô não roubava emprego de triagem." (um zumbi: "Cérebrooos."). O Formulário 52-C fica no manual com o Vanilla
+  Backport e o Patchouli.
+- O Uniforme: a armadura do próprio funcionário não é tomada ("O RH não confisca. Ainda."); as peças entregues voltam
+  quando ele é dispensado. Elmos continuam recusados, os de cobre também: "Cobre ainda é elmo."
+- Os memorandos: contratar um golem de cobre, o Vale, o primeiro golem fazendo um trabalho de graça, o Antiferrugem, a
+  primeira aposentadoria, o Mascote, o Programa de Bem-Estar e uma cabeça de licença.
+
+**Conquistas**
+
+- Catorze novas, todas com o Vanilla Backport: A Automação Vem Aí, Barracão, Dinheiro de Brinquedo, Pacote de
+  Benefícios, Tempo de Casa, Emérito, Fit Cultural, Ganhos de Eficiência, Furando o Piquete, Todo Mundo Sindicalizado,
+  Força Maior, Rastro de Papel, Licença Prolongada e Caixinha. Oitenta e uma ao todo, cento e cinco com o Vanilla
+  Backport.
+
+**Enxugamento**
+
+- O Tanque de Enxugamento é uma máquina de laboratório, feita de vidro, um Reciclador de Soro, lingotes de cobre e um
+  caldeirão. Ele aceita a cabeça de uma criatura num Pote de Suporte Vital ou Compacto; uma cabeça que precisa de um
+  pote maior (um slime grande, um devastador) é recusada, assim como um jogador acima do pote padrão ("A gerência não
+  é enxugada."). A esponja seca sai molhada.
+- Um Pote Reduzido tem dois encaixes de módulo, comporta 600 mB de soro e tem vidro fino (6 de integridade). Um vazio
+  vira de novo um Pote de Suporte Vital na bancada.
+- Uma cabeça do quadro perde 15 de moral quando é enxugada, uma vez.
+- A Reidratação segue as quatro etapas do ghast desidratado. Interrompida no meio, a cabeça sai como entrou.
+- Operadores: `/headoffice downsize <jogador>` e `/headoffice rehydrate <jogador>`.
+- Cabeças e potes da 0.8.3 carregam no tamanho original.
+
+**Cabeças grandes**
+
+- A Campânula de Excesso tem dois tamanhos, S (um bloco) e M (um bloco e meio), estampados na tampa. Qual delas uma
+  cabeça recebe, ou nenhuma, é medido pelo modelo da própria criatura, no pote em que ela está; nada disso é guardado. A campânula é só
+  desenhada: o bloco continua sendo o bloco único do pote. Não existe Campânula L; uma de dois blocos parecia vidro que
+  se atravessa andando.
+- Reduzida na admissão: ghast 15%, ghast feliz 12%, guardião ancião 12%, gigante 20%, guardião 28%, warden 26%,
+  lavagante 39%, camelo e camelo-múmia 49%, um slime ou cubo de magma de tamanho 4 35%. O número fica no item da cabeça
+  e no bloco colocado; a cabeça de um gigante de antes da 0.8.4 recebe o mesmo número, "antes dos registros". Uma
+  criatura que outro mod põe na tag `headinajar:saw/intake_reduction` é reduzida pela caixa de colisão;
+  `headinajar:saw/oversize_head` lista as cabeças de campânula.
+- O Tanque de Enxugamento recusa uma cabeça numa campânula e uma cabeça reduzida na admissão; o Berço não reidrata uma
+  cabeça reduzida na admissão.
+- Numa prateleira, uma cabeça numa campânula continua na miniatura de 0,34, ajustada ao seu espaço. A foto da ficha
+  enquadra a campânula.
+
+**Cabeças no trabalho em tamanho real**
+
+- A Matriz Cerebral ocupa três por três e quatro de altura, centrada no seu bloco, e não dá para entrar nela andando.
+  Colocada sem esse espaço: "A Diretoria precisa de três por três livres, quatro de altura. Não é corredor." Um
+  Suporte de Funcionário precisa do bloco de cima: "Sem espaço acima. Precisa de dois blocos de altura."
+- A Galeria é o oitavo espaço do rack, o centro da última fila. Uma cabeça numa Campânula de Excesso senta só ali
+  ("Membros de campânula sentam na Galeria, centro da última fila. É o estatuto."), uma de cada vez ("A Galeria está
+  ocupada. A Diretoria não tem mais assentos de excesso."), e só com as duas cadeiras ao lado vagas ("A campânula exige
+  as cadeiras ao lado da Galeria vagas. Cotovelos são norma."). Enquanto ela está lá, essas duas cadeiras ficam
+  retiradas, com uma placa em cada: "Assento retirado enquanto há campânula na Galeria. Não se apoie na placa." Uma
+  cabeça reduzida na admissão não é campânula e senta em qualquer lugar.
+- Uma Matriz da 0.8.3 mantém a ordem das cadeiras: uma campânula fora da Galeria fica onde está, e as cabeças ao lado
+  dela também.
+- As cabeças no Pedestal de Torreta, no Suporte de Funcionário e na Matriz Cerebral são desenhadas até onde a
+  máquina é desenhada, 32 blocos, não só 16.
+
+**Encaixes de hospedeiro**
+
+- Os pescoços mudaram com os encaixes, então a altura dos olhos de quem monta mudou em muitos hospedeiros. Exemplos,
+  em blocos acima dos pés: cavalo de 1,55 para 2,06; warden desce até os ombros; os animais pequenos 0,3 a 0,6 mais
+  alto; um ghast cerca de 2,7 mais alto e um ghast feliz 1,9, com o pote à frente da testa.
+- Um pacote de recursos que troca os modelos e renomeia as partes de uma criatura recebe o pote da 0.8.3 nessa
+  criatura.
+- Um servidor 0.8.3 não é afetado. Os encaixes são desenhados pelo seu jogo; o Network.VERSION não mudou.
+
+</details>
+
+<details><summary>O que mudou na 0.8.3</summary>
 
 ### Novidades da 0.8.3 · O Dirigível da Empresa
 
@@ -4433,6 +5533,8 @@ direto e a Placa de Segurança ganha três avisos novos.
 - Nove novas: Carona Corporativa, Correio Aéreo, Sorria, Você Está Sendo Hidratado, Programa de Trainee, Cabeça nas
   Nuvens, Aviador Sem Cabeça, Porta-Ghasts, Comitiva e Classe Carga. Só Cabeça nas Nuvens carrega sem o Vanilla
   Backport. Oitenta e uma ao todo, noventa e uma com o Vanilla Backport.
+
+</details>
 
 </details>
 

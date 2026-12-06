@@ -1,0 +1,142 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 30
+@clean
+# 0.8.4 client pass 1g: does a hosted ravager stand still after a bite while walking? The real player's jar drives it,
+# forward held; the target set just ahead on the way; one bite (or, first, none: the comparison); the ravager's
+# position read every line; filmed from the third-person back camera.
+# Real input: the jar boards by use, walks by the forward key, bites by the attack key, gets down by sneaking.
+# Setup (named): noon frozen, Easy, mobs off, resistance; the host made by `hostify`; the player made a jar by `jar`;
+# sync 100 by `sync`; the target a bat held still in the air (NoAI, NoGravity, 200 health) set ahead of the ravager by
+# /tp; the aim by lookat.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+jar
+wait 10
+tp @s 0 -60 4 180 0
+wait 5
+hostify minecraft:ravager 0 -60 0
+wait 5
+tp @s 0.5 -60 3.5 180 0
+wait 5
+lookat ravager 1
+key use
+wait 20
+sync 100
+riding ravager
+summon minecraft:bat 0.5 -50 30 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["walk"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+look 180 20
+view 1
+hud off
+wait 20
+# no bite (the comparison)
+frames f_rav_walk_nobite 50
+key forward down
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+execute at @e[type=minecraft:ravager,limit=1] rotated 180 0 run tp @e[tag=walk] ^ ^1.6 ^3.2
+wait 2
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+key forward up
+wait 20
+tp @e[tag=walk] 0.5 -50 30
+lookpos 0.5 -59 -80
+wait 20
+inspect near ravager 12
+# one bite
+frames f_rav_walk_bite 50
+key forward down
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+execute at @e[type=minecraft:ravager,limit=1] rotated as @e[type=minecraft:ravager,limit=1] run tp @e[tag=walk] ^ ^1.6 ^3.2
+wait 2
+inspect near bat 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+key forward up
+wait 20
+inspect near bat 40
+cmdout data get entity @e[tag=walk,limit=1] Health
+view 0
+hud on
+sneak
+wait 20

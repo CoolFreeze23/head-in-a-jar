@@ -1,0 +1,34 @@
+# sa 3: the client's copy of the copper marks is kept to what it can see. Marks set by the server (setup verb samark,
+# as the retirement would), then the player goes far away (the client forgets those chunks) and comes back; then to
+# the Nether and back (a new level: the copy is forgotten whole). On this branch nothing of the retirement's own
+# server side sends the marks again, so each return finds the copy empty. saknown reads the client's count each time.
+@clean
+@observe 10
+wait 40
+/gamerule doDaylightCycle false
+/time set 6000
+/fill -4 -61 -4 12 -61 4 minecraft:smooth_stone
+/setblock 0 -60 0 minecraft:copper_golem_statue[facing=south,copper_golem_pose=standing]
+/setblock 3 -60 0 minecraft:copper_golem_statue[facing=south,copper_golem_pose=star]
+wait 10
+saknown
+samark 0 -60 0 retiree 3B6FB6 1 Gary
+samark 3 -60 0 retiree BD5444 3 Dennis
+wait 10
+saknown
+/tp @s 3000 -58 3000
+wait 300
+saknown
+/tp @s 2 -58 6 180 10
+wait 100
+saknown
+samark 0 -60 0 retiree 3B6FB6 1 Gary
+wait 10
+saknown
+/execute in minecraft:the_nether run tp @s 0 100 0
+wait 100
+saknown
+/execute in minecraft:overworld run tp @s 2 -58 6 180 10
+wait 100
+saknown
+shot life_back

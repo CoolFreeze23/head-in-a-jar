@@ -1,0 +1,238 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit, family a: the before films (0.8.3 drawing) of the five GIF hosts walking, side and three-quarter.
+# Setup verbs: hostify (spawn and saw a host), jar, mount, sync (finish the handshake so no text floats over the jar).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- horse at 0 0
+tp @s 6 -60 6
+wait 25
+hostify minecraft:horse 0 -60 0
+wait 5
+# --- chicken at 60 -60
+tp @s 66 -60 -54
+wait 25
+hostify minecraft:chicken 60 -60 -60
+wait 5
+# --- cow at 120 -120
+tp @s 126 -60 -114
+wait 25
+hostify minecraft:cow 120 -60 -120
+wait 5
+# --- wolf at 180 -180
+tp @s 186 -60 -174
+wait 25
+hostify minecraft:wolf 180 -60 -180
+wait 5
+# --- llama at 240 -240
+tp @s 246 -60 -234
+wait 25
+hostify minecraft:llama 240 -60 -240
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+# === horse
+report == HOST horse
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding horse
+look 0 0
+wait 20
+hud off
+watch follow 4.4 1.5 0 90 8
+wait 8
+shot horse_side
+watch follow 3.1 1.8 3.1 135 12
+wait 8
+shot horse_tq
+watch follow 0 1.5 4.4 180 8
+wait 8
+shot horse_front
+watch follow 4.4 1.5 0 90 8
+wait 6
+frames horse_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 3.1 1.8 3.1 135 12
+wait 6
+frames horse_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:horse,limit=1,sort=nearest]
+wait 25
+# === chicken
+report == HOST chicken
+tp @s 60.5 -58 -61.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding chicken
+look 0 0
+wait 20
+hud off
+watch follow 1.9 0.6 0 90 8
+wait 8
+shot chicken_side
+watch follow 1.4 0.8999999999999999 1.4 135 12
+wait 8
+shot chicken_tq
+watch follow 0 0.6 1.9 180 8
+wait 8
+shot chicken_front
+watch follow 1.9 0.6 0 90 8
+wait 6
+frames chicken_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 1.4 0.8999999999999999 1.4 135 12
+wait 6
+frames chicken_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+# === cow
+report == HOST cow
+tp @s 120.5 -58 -121.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding cow
+look 0 0
+wait 20
+hud off
+watch follow 3.6 1.2 0 90 8
+wait 8
+shot cow_side
+watch follow 2.6 1.5 2.6 135 12
+wait 8
+shot cow_tq
+watch follow 0 1.2 3.6 180 8
+wait 8
+shot cow_front
+watch follow 3.6 1.2 0 90 8
+wait 6
+frames cow_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 2.6 1.5 2.6 135 12
+wait 6
+frames cow_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:cow,limit=1,sort=nearest]
+wait 25
+# === wolf
+report == HOST wolf
+tp @s 180.5 -58 -181.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding wolf
+look 0 0
+wait 20
+hud off
+watch follow 2.4 0.8 0 90 8
+wait 8
+shot wolf_side
+watch follow 1.8 1.1 1.8 135 12
+wait 8
+shot wolf_tq
+watch follow 0 0.8 2.4 180 8
+wait 8
+shot wolf_front
+watch follow 2.4 0.8 0 90 8
+wait 6
+frames wolf_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 1.8 1.1 1.8 135 12
+wait 6
+frames wolf_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:wolf,limit=1,sort=nearest]
+wait 25
+# === llama
+report == HOST llama
+tp @s 240.5 -58 -241.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding llama
+look 0 0
+wait 20
+hud off
+watch follow 4.2 1.6 0 90 8
+wait 8
+shot llama_side
+watch follow 3.0 1.9000000000000001 3.0 135 12
+wait 8
+shot llama_tq
+watch follow 0 1.6 4.2 180 8
+wait 8
+shot llama_front
+watch follow 4.2 1.6 0 90 8
+wait 6
+frames llama_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 3.0 1.9000000000000001 3.0 135 12
+wait 6
+frames llama_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:llama,limit=1,sort=nearest]
+wait 25
+report == done

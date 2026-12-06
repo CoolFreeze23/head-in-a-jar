@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:lunch_is_served",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "petty_cash"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.headinajar.petty_cash.title",
+      "fallback": "Petty Cash"
+    },
+    "description": {
+      "translate": "advancements.headinajar.petty_cash.description",
+      "fallback": "Be logged by a piglin head for opening someone else's copper chest"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "block",
+      "id": "minecraft:copper_chest"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "entity": "minecraft:sheep",
   "neck": [
     0,
-    1.2,
-    0.55
+    1.1875,
+    0.5
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

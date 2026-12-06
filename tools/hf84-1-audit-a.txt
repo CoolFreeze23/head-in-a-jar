@@ -1,0 +1,1171 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit audit a: every living host with a jar on, as 0.8.3 draws it. Setup: noon frozen, no spawns,
+# hosts made by the setup saw (hostify), the jar by the setup verbs jar and mount (boarding is not what is filmed),
+# the camera by watch. Undead that burn stand under a stone roof lit by light blocks; swimmers in a glass tank.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+# --- horse at 0 0
+tp @s 6 -60 6
+wait 20
+wait 5
+hostify minecraft:horse 0 -60 0
+wait 5
+# --- donkey at 40 -40
+tp @s 46 -60 -34
+wait 20
+wait 5
+hostify minecraft:donkey 40 -60 -40
+wait 5
+# --- mule at 80 -80
+tp @s 86 -60 -74
+wait 20
+wait 5
+hostify minecraft:mule 80 -60 -80
+wait 5
+# --- llama at 120 -120
+tp @s 126 -60 -114
+wait 20
+wait 5
+hostify minecraft:llama 120 -60 -120
+wait 5
+# --- camel at 160 -160
+tp @s 166 -60 -154
+wait 20
+wait 5
+hostify minecraft:camel 160 -60 -160
+wait 5
+# --- camel_husk at 200 -200
+tp @s 206 -60 -194
+wait 20
+wait 5
+hostify minecraft:camel_husk 200 -60 -200
+wait 5
+# --- goat at 240 -240
+tp @s 246 -60 -234
+wait 20
+wait 5
+hostify minecraft:goat 240 -60 -240
+wait 5
+# --- cow at 280 -280
+tp @s 286 -60 -274
+wait 20
+wait 5
+hostify minecraft:cow 280 -60 -280
+wait 5
+# --- sheep at 320 -320
+tp @s 326 -60 -314
+wait 20
+wait 5
+hostify minecraft:sheep 320 -60 -320
+wait 5
+# --- pig at 360 -360
+tp @s 366 -60 -354
+wait 20
+wait 5
+hostify minecraft:pig 360 -60 -360
+wait 5
+# --- polar_bear at 400 -400
+tp @s 406 -60 -394
+wait 20
+wait 5
+hostify minecraft:polar_bear 400 -60 -400
+wait 5
+# --- cat at 440 -440
+tp @s 446 -60 -434
+wait 20
+wait 5
+hostify minecraft:cat 440 -60 -440
+wait 5
+# --- ocelot at 480 -480
+tp @s 486 -60 -474
+wait 20
+wait 5
+hostify minecraft:ocelot 480 -60 -480
+wait 5
+# --- fox at 520 -520
+tp @s 526 -60 -514
+wait 20
+wait 5
+hostify minecraft:fox 520 -60 -520
+wait 5
+# --- wolf at 560 -560
+tp @s 566 -60 -554
+wait 20
+wait 5
+hostify minecraft:wolf 560 -60 -560
+wait 5
+# --- chicken at 600 -600
+tp @s 606 -60 -594
+wait 20
+wait 5
+hostify minecraft:chicken 600 -60 -600
+wait 5
+# --- spider at 640 -640
+tp @s 646 -60 -634
+wait 20
+wait 5
+hostify minecraft:spider 640 -60 -640
+wait 5
+# --- cave_spider at 680 -680
+tp @s 686 -60 -674
+wait 20
+wait 5
+hostify minecraft:cave_spider 680 -60 -680
+wait 5
+# --- iron_golem at 720 -720
+tp @s 726 -60 -714
+wait 20
+wait 5
+hostify minecraft:iron_golem 720 -60 -720
+wait 5
+# --- copper_golem at 760 -760
+tp @s 766 -60 -754
+wait 20
+wait 5
+hostify minecraft:copper_golem 760 -60 -760
+wait 5
+# --- ravager at 800 -800
+tp @s 806 -60 -794
+wait 20
+wait 5
+hostify minecraft:ravager 800 -60 -800
+wait 5
+# --- warden at 840 -840
+tp @s 846 -60 -834
+wait 20
+wait 5
+hostify minecraft:warden 840 -60 -840
+wait 5
+# --- sniffer at 880 -880
+tp @s 886 -60 -874
+wait 20
+wait 5
+hostify minecraft:sniffer 880 -60 -880
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+report == the jar is off
+# === horse
+report == HOST horse
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+riding horse
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.86 4.17 180 6
+wait 6
+shot horse_front
+watch follow 4.17 1.86 0.00 90 6
+wait 6
+shot horse_side
+watch follow 0.00 1.86 -4.17 0 6
+wait 6
+shot horse_back
+watch follow 3.00 1.86 3.00 135 6
+wait 6
+shot horse_tq
+watch follow 1.81 2.45 1.81 135 10
+wait 6
+shot horse_close
+watch follow 4.17 1.86 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst horse_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot horse_rider3p
+view 0
+look 0 35
+wait 6
+shot horse_rider1p
+hud on
+kill @e[type=minecraft:horse,limit=1,sort=nearest]
+wait 25
+# === donkey
+report == HOST donkey
+tp @s 40.5 -58 -41.5
+wait 15
+mount
+wait 30
+riding donkey
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.74 3.92 180 6
+wait 6
+shot donkey_front
+watch follow 3.92 1.74 0.00 90 6
+wait 6
+shot donkey_side
+watch follow 0.00 1.74 -3.92 0 6
+wait 6
+shot donkey_back
+watch follow 2.82 1.74 2.82 135 6
+wait 6
+shot donkey_tq
+watch follow 1.81 2.25 1.81 135 10
+wait 6
+shot donkey_close
+watch follow 3.92 1.74 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst donkey_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot donkey_rider3p
+view 0
+look 0 35
+wait 6
+shot donkey_rider1p
+hud on
+kill @e[type=minecraft:donkey,limit=1,sort=nearest]
+wait 25
+# === mule
+report == HOST mule
+tp @s 80.5 -58 -81.5
+wait 15
+mount
+wait 30
+riding mule
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.80 4.04 180 6
+wait 6
+shot mule_front
+watch follow 4.04 1.80 0.00 90 6
+wait 6
+shot mule_side
+watch follow 0.00 1.80 -4.04 0 6
+wait 6
+shot mule_back
+watch follow 2.91 1.80 2.91 135 6
+wait 6
+shot mule_tq
+watch follow 1.81 2.35 1.81 135 10
+wait 6
+shot mule_close
+watch follow 4.04 1.80 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst mule_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot mule_rider3p
+view 0
+look 0 35
+wait 6
+shot mule_rider1p
+hud on
+kill @e[type=minecraft:mule,limit=1,sort=nearest]
+wait 25
+# === llama
+report == HOST llama
+tp @s 120.5 -58 -121.5
+wait 15
+mount
+wait 30
+riding llama
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.97 4.07 180 6
+wait 6
+shot llama_front
+watch follow 4.07 1.97 0.00 90 6
+wait 6
+shot llama_side
+watch follow 0.00 1.97 -4.07 0 6
+wait 6
+shot llama_back
+watch follow 2.93 1.97 2.93 135 6
+wait 6
+shot llama_tq
+watch follow 1.61 2.65 1.61 135 11
+wait 6
+shot llama_close
+watch follow 4.07 1.97 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst llama_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot llama_rider3p
+view 0
+look 0 35
+wait 6
+shot llama_rider1p
+hud on
+kill @e[type=minecraft:llama,limit=1,sort=nearest]
+wait 25
+# === camel
+report == HOST camel
+tp @s 160.5 -58 -161.5
+wait 15
+mount
+wait 30
+riding camel
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.24 5.13 180 6
+wait 6
+shot camel_front
+watch follow 5.13 2.24 0.00 90 6
+wait 6
+shot camel_side
+watch follow 0.00 2.24 -5.13 0 6
+wait 6
+shot camel_back
+watch follow 3.69 2.24 3.69 135 6
+wait 6
+shot camel_tq
+watch follow 1.93 3.05 1.93 135 9
+wait 6
+shot camel_close
+watch follow 5.13 2.24 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst camel_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot camel_rider3p
+view 0
+look 0 35
+wait 6
+shot camel_rider1p
+hud on
+kill @e[type=minecraft:camel,limit=1,sort=nearest]
+wait 25
+# === camel_husk
+report == HOST camel_husk
+tp @s 200.5 -58 -201.5
+wait 15
+mount
+wait 30
+riding camel_husk
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.24 5.13 180 6
+wait 6
+shot camel_husk_front
+watch follow 5.13 2.24 0.00 90 6
+wait 6
+shot camel_husk_side
+watch follow 0.00 2.24 -5.13 0 6
+wait 6
+shot camel_husk_back
+watch follow 3.69 2.24 3.69 135 6
+wait 6
+shot camel_husk_tq
+watch follow 1.93 3.05 1.93 135 9
+wait 6
+shot camel_husk_close
+watch follow 5.13 2.24 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst camel_husk_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot camel_husk_rider3p
+view 0
+look 0 35
+wait 6
+shot camel_husk_rider1p
+hud on
+kill @e[type=minecraft:camel_husk,limit=1,sort=nearest]
+wait 25
+# === goat
+report == HOST goat
+tp @s 240.5 -58 -241.5
+wait 15
+mount
+wait 30
+riding goat
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.57 3.25 180 7
+wait 6
+shot goat_front
+watch follow 3.25 1.57 0.00 90 7
+wait 6
+shot goat_side
+watch follow 0.00 1.57 -3.25 0 7
+wait 6
+shot goat_back
+watch follow 2.34 1.57 2.34 135 7
+wait 6
+shot goat_tq
+watch follow 1.61 2.00 1.61 135 11
+wait 6
+shot goat_close
+watch follow 3.25 1.57 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst goat_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot goat_rider3p
+view 0
+look 0 35
+wait 6
+shot goat_rider1p
+hud on
+kill @e[type=minecraft:goat,limit=1,sort=nearest]
+wait 25
+# === cow
+report == HOST cow
+tp @s 280.5 -58 -281.5
+wait 15
+mount
+wait 30
+riding cow
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.69 3.50 180 7
+wait 6
+shot cow_front
+watch follow 3.50 1.69 0.00 90 7
+wait 6
+shot cow_side
+watch follow 0.00 1.69 -3.50 0 7
+wait 6
+shot cow_back
+watch follow 2.52 1.69 2.52 135 7
+wait 6
+shot cow_tq
+watch follow 1.61 2.20 1.61 135 11
+wait 6
+shot cow_close
+watch follow 3.50 1.69 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst cow_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot cow_rider3p
+view 0
+look 0 35
+wait 6
+shot cow_rider1p
+hud on
+kill @e[type=minecraft:cow,limit=1,sort=nearest]
+wait 25
+# === sheep
+report == HOST sheep
+tp @s 320.5 -58 -321.5
+wait 15
+mount
+wait 30
+riding sheep
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.63 3.38 180 7
+wait 6
+shot sheep_front
+watch follow 3.38 1.63 0.00 90 7
+wait 6
+shot sheep_side
+watch follow 0.00 1.63 -3.38 0 7
+wait 6
+shot sheep_back
+watch follow 2.43 1.63 2.43 135 7
+wait 6
+shot sheep_tq
+watch follow 1.61 2.10 1.61 135 11
+wait 6
+shot sheep_close
+watch follow 3.38 1.63 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst sheep_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot sheep_rider3p
+view 0
+look 0 35
+wait 6
+shot sheep_rider1p
+hud on
+kill @e[type=minecraft:sheep,limit=1,sort=nearest]
+wait 25
+# === pig
+report == HOST pig
+tp @s 360.5 -58 -361.5
+wait 15
+mount
+wait 30
+riding pig
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.35 2.82 180 8
+wait 6
+shot pig_front
+watch follow 2.82 1.35 0.00 90 8
+wait 6
+shot pig_side
+watch follow 0.00 1.35 -2.82 0 8
+wait 6
+shot pig_back
+watch follow 2.03 1.35 2.03 135 8
+wait 6
+shot pig_tq
+watch follow 1.61 1.65 1.61 135 11
+wait 6
+shot pig_close
+watch follow 2.82 1.35 0.00 90 8
+wait 4
+walk 1
+wait 6
+burst pig_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot pig_rider3p
+view 0
+look 0 35
+wait 6
+shot pig_rider1p
+hud on
+kill @e[type=minecraft:pig,limit=1,sort=nearest]
+wait 25
+# === polar_bear
+report == HOST polar_bear
+tp @s 400.5 -58 -401.5
+wait 15
+mount
+wait 30
+riding polar_bear
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.71 3.85 180 7
+wait 6
+shot polar_bear_front
+watch follow 3.85 1.71 0.00 90 7
+wait 6
+shot polar_bear_side
+watch follow 0.00 1.71 -3.85 0 7
+wait 6
+shot polar_bear_back
+watch follow 2.78 1.71 2.78 135 6
+wait 6
+shot polar_bear_tq
+watch follow 1.81 2.20 1.81 135 10
+wait 6
+shot polar_bear_close
+watch follow 3.85 1.71 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst polar_bear_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot polar_bear_rider3p
+view 0
+look 0 35
+wait 6
+shot polar_bear_rider1p
+hud on
+kill @e[type=minecraft:polar_bear,limit=1,sort=nearest]
+wait 25
+# === cat
+report == HOST cat
+tp @s 440.5 -58 -441.5
+wait 15
+mount
+wait 30
+riding cat
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.25 2.42 180 9
+wait 6
+shot cat_front
+watch follow 2.42 1.25 0.00 90 9
+wait 6
+shot cat_side
+watch follow 0.00 1.25 -2.42 0 9
+wait 6
+shot cat_back
+watch follow 1.74 1.25 1.74 135 9
+wait 6
+shot cat_tq
+watch follow 1.49 1.50 1.49 135 12
+wait 6
+shot cat_close
+watch follow 2.42 1.25 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst cat_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot cat_rider3p
+view 0
+look 0 35
+wait 6
+shot cat_rider1p
+hud on
+kill @e[type=minecraft:cat,limit=1,sort=nearest]
+wait 25
+# === ocelot
+report == HOST ocelot
+tp @s 480.5 -58 -481.5
+wait 15
+mount
+wait 30
+riding ocelot
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.25 2.42 180 9
+wait 6
+shot ocelot_front
+watch follow 2.42 1.25 0.00 90 9
+wait 6
+shot ocelot_side
+watch follow 0.00 1.25 -2.42 0 9
+wait 6
+shot ocelot_back
+watch follow 1.74 1.25 1.74 135 9
+wait 6
+shot ocelot_tq
+watch follow 1.49 1.50 1.49 135 12
+wait 6
+shot ocelot_close
+watch follow 2.42 1.25 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst ocelot_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot ocelot_rider3p
+view 0
+look 0 35
+wait 6
+shot ocelot_rider1p
+hud on
+kill @e[type=minecraft:ocelot,limit=1,sort=nearest]
+wait 25
+# === fox
+report == HOST fox
+tp @s 520.5 -58 -521.5
+wait 15
+mount
+wait 30
+riding fox
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.25 2.42 180 9
+wait 6
+shot fox_front
+watch follow 2.42 1.25 0.00 90 9
+wait 6
+shot fox_side
+watch follow 0.00 1.25 -2.42 0 9
+wait 6
+shot fox_back
+watch follow 1.74 1.25 1.74 135 9
+wait 6
+shot fox_tq
+watch follow 1.49 1.50 1.49 135 12
+wait 6
+shot fox_close
+watch follow 2.42 1.25 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst fox_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot fox_rider3p
+view 0
+look 0 35
+wait 6
+shot fox_rider1p
+hud on
+kill @e[type=minecraft:fox,limit=1,sort=nearest]
+wait 25
+# === wolf
+report == HOST wolf
+tp @s 560.5 -58 -561.5
+wait 15
+mount
+wait 30
+riding wolf
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.34 2.61 180 8
+wait 6
+shot wolf_front
+watch follow 2.61 1.34 0.00 90 8
+wait 6
+shot wolf_side
+watch follow 0.00 1.34 -2.61 0 8
+wait 6
+shot wolf_back
+watch follow 1.88 1.34 1.88 135 8
+wait 6
+shot wolf_tq
+watch follow 1.49 1.65 1.49 135 12
+wait 6
+shot wolf_close
+watch follow 2.61 1.34 0.00 90 8
+wait 4
+walk 1
+wait 6
+burst wolf_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot wolf_rider3p
+view 0
+look 0 35
+wait 6
+shot wolf_rider1p
+hud on
+kill @e[type=minecraft:wolf,limit=1,sort=nearest]
+wait 25
+# === chicken
+report == HOST chicken
+tp @s 600.5 -58 -601.5
+wait 15
+mount
+wait 30
+riding chicken
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.28 2.40 180 9
+wait 6
+shot chicken_front
+watch follow 2.40 1.28 0.00 90 9
+wait 6
+shot chicken_side
+watch follow 0.00 1.28 -2.40 0 9
+wait 6
+shot chicken_back
+watch follow 1.73 1.28 1.73 135 9
+wait 6
+shot chicken_tq
+watch follow 1.41 1.55 1.41 135 13
+wait 6
+shot chicken_close
+watch follow 2.40 1.28 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst chicken_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot chicken_rider3p
+view 0
+look 0 35
+wait 6
+shot chicken_rider1p
+hud on
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+# === spider
+report == HOST spider
+tp @s 640.5 -58 -641.5
+wait 15
+mount
+wait 30
+riding spider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.37 3.17 180 7
+wait 6
+shot spider_front
+watch follow 3.17 1.37 0.00 90 7
+wait 6
+shot spider_side
+watch follow 0.00 1.37 -3.17 0 7
+wait 6
+shot spider_back
+watch follow 2.28 1.37 2.28 135 7
+wait 6
+shot spider_tq
+watch follow 1.81 1.65 1.81 135 10
+wait 6
+shot spider_close
+watch follow 3.17 1.37 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst spider_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot spider_rider3p
+view 0
+look 0 35
+wait 6
+shot spider_rider1p
+hud on
+kill @e[type=minecraft:spider,limit=1,sort=nearest]
+wait 25
+# === cave_spider
+report == HOST cave_spider
+tp @s 680.5 -58 -681.5
+wait 15
+mount
+wait 30
+riding cave_spider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.17 2.40 180 9
+wait 6
+shot cave_spider_front
+watch follow 2.40 1.17 0.00 90 9
+wait 6
+shot cave_spider_side
+watch follow 0.00 1.17 -2.40 0 9
+wait 6
+shot cave_spider_back
+watch follow 1.73 1.17 1.73 135 9
+wait 6
+shot cave_spider_tq
+watch follow 1.53 1.35 1.53 135 12
+wait 6
+shot cave_spider_close
+watch follow 2.40 1.17 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst cave_spider_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot cave_spider_rider3p
+view 0
+look 0 35
+wait 6
+shot cave_spider_rider1p
+hud on
+kill @e[type=minecraft:cave_spider,limit=1,sort=nearest]
+wait 25
+# === iron_golem
+report == HOST iron_golem
+tp @s 720.5 -58 -721.5
+wait 15
+mount
+wait 30
+riding iron_golem
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.35 5.17 180 6
+wait 6
+shot iron_golem_front
+watch follow 5.17 2.35 0.00 90 6
+wait 6
+shot iron_golem_side
+watch follow 0.00 2.35 -5.17 0 6
+wait 6
+shot iron_golem_back
+watch follow 3.72 2.35 3.72 135 6
+wait 6
+shot iron_golem_tq
+watch follow 1.81 3.25 1.81 135 10
+wait 6
+shot iron_golem_close
+watch follow 5.17 2.35 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst iron_golem_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot iron_golem_rider3p
+view 0
+look 0 35
+wait 6
+shot iron_golem_rider1p
+hud on
+kill @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+wait 25
+# === copper_golem
+report == HOST copper_golem
+tp @s 760.5 -58 -761.5
+wait 15
+mount
+wait 30
+riding copper_golem
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.30 2.46 180 9
+wait 6
+shot copper_golem_front
+watch follow 2.46 1.30 0.00 90 9
+wait 6
+shot copper_golem_side
+watch follow 0.00 1.30 -2.46 0 9
+wait 6
+shot copper_golem_back
+watch follow 1.77 1.30 1.77 135 8
+wait 6
+shot copper_golem_tq
+watch follow 1.45 1.59 1.45 135 12
+wait 6
+shot copper_golem_close
+watch follow 2.46 1.30 0.00 90 9
+wait 4
+walk 1
+wait 6
+burst copper_golem_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot copper_golem_rider3p
+view 0
+look 0 35
+wait 6
+shot copper_golem_rider1p
+hud on
+kill @e[type=minecraft:copper_golem,limit=1,sort=nearest]
+wait 25
+# === ravager
+report == HOST ravager
+tp @s 800.5 -58 -801.5
+wait 15
+mount
+wait 30
+riding ravager
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.03 4.87 180 6
+wait 6
+shot ravager_front
+watch follow 4.87 2.03 0.00 90 6
+wait 6
+shot ravager_side
+watch follow 0.00 2.03 -4.87 0 6
+wait 6
+shot ravager_back
+watch follow 3.50 2.03 3.50 135 6
+wait 6
+shot ravager_tq
+watch follow 2.03 2.70 2.03 135 9
+wait 6
+shot ravager_close
+watch follow 4.87 2.03 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst ravager_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot ravager_rider3p
+view 0
+look 0 35
+wait 6
+shot ravager_rider1p
+hud on
+kill @e[type=minecraft:ravager,limit=1,sort=nearest]
+wait 25
+# === warden
+report == HOST warden
+tp @s 840.5 -58 -841.5
+wait 15
+mount
+wait 30
+riding warden
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.49 5.13 180 6
+wait 6
+shot warden_front
+watch follow 5.13 2.49 0.00 90 6
+wait 6
+shot warden_side
+watch follow 0.00 2.49 -5.13 0 6
+wait 6
+shot warden_back
+watch follow 3.69 2.49 3.69 135 6
+wait 6
+shot warden_tq
+watch follow 1.61 3.50 1.61 135 11
+wait 6
+shot warden_close
+watch follow 5.13 2.49 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst warden_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot warden_rider3p
+view 0
+look 0 35
+wait 6
+shot warden_rider1p
+hud on
+kill @e[type=minecraft:warden,limit=1,sort=nearest]
+wait 25
+# === sniffer
+report == HOST sniffer
+tp @s 880.5 -58 -881.5
+wait 15
+mount
+wait 30
+riding sniffer
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.18 5.14 180 6
+wait 6
+shot sniffer_front
+watch follow 5.14 2.18 0.00 90 6
+wait 6
+shot sniffer_side
+watch follow 0.00 2.18 -5.14 0 6
+wait 6
+shot sniffer_back
+watch follow 3.70 2.18 3.70 135 6
+wait 6
+shot sniffer_tq
+watch follow 2.01 2.95 2.01 135 9
+wait 6
+shot sniffer_close
+watch follow 5.14 2.18 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst sniffer_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot sniffer_rider3p
+view 0
+look 0 35
+wait 6
+shot sniffer_rider1p
+hud on
+kill @e[type=minecraft:sniffer,limit=1,sort=nearest]
+wait 25
+report == done

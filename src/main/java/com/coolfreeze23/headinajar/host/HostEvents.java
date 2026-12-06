@@ -313,6 +313,19 @@ public final class HostEvents {
                 living.knockback(knock * 0.5, Math.sin(host.getYRot() * ((float) Math.PI / 180f)), -Math.cos(host.getYRot() * ((float) Math.PI / 180f)));
             }
             host.setLastHurtMob(target);
+            // 0.8.4: its own bite or blow shows, as its own attack shows it (entity event 4: the ravager's neck lunge, the
+            // iron golem's arms, the hoglin's and zoglin's tusks, the warden's swipe), and its sound is played from here:
+            // the one the event plays on the client is heard by nobody (a client plays an entity's own sounds only for
+            // its local player)
+            net.minecraft.sounds.SoundEvent sound = host instanceof net.minecraft.world.entity.monster.Ravager ? net.minecraft.sounds.SoundEvents.RAVAGER_ATTACK
+                    : host instanceof net.minecraft.world.entity.animal.IronGolem ? net.minecraft.sounds.SoundEvents.IRON_GOLEM_ATTACK
+                    : host instanceof net.minecraft.world.entity.monster.hoglin.Hoglin ? net.minecraft.sounds.SoundEvents.HOGLIN_ATTACK
+                    : host instanceof net.minecraft.world.entity.monster.Zoglin ? net.minecraft.sounds.SoundEvents.ZOGLIN_ATTACK
+                    : host instanceof net.minecraft.world.entity.monster.warden.Warden ? net.minecraft.sounds.SoundEvents.WARDEN_ATTACK_IMPACT : null;
+            if (sound != null) {
+                host.level().broadcastEntityEvent(host, (byte) 4);
+                host.level().playSound(null, host.getX(), host.getY(), host.getZ(), sound, host.getSoundSource(), 1.0f, 1.0f);
+            }
         }
         return hurt;
     }

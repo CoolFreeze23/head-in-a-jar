@@ -9,14 +9,14 @@
     {
       "name": "broth_face",
       "from": [
-        2,
-        12,
-        13
+        27,
+        28,
+        30
       ],
       "to": [
-        4,
-        15,
-        14
+        29,
+        31,
+        31
       ],
       "faces": {
         "north": {
@@ -75,5 +75,6 @@
         }
       }
     }
-  ]
+  ],
+  "ambientocclusion": false
 }

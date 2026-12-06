@@ -1,0 +1,121 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.stables_yoke",
+        "texture_width": 64,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "yoke",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -5,
+                -4.5
+              ],
+              "size": [
+                6,
+                6,
+                9
+              ],
+              "uv": [
+                0,
+                11
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -10,
+                -1
+              ],
+              "size": [
+                1,
+                5,
+                2
+              ],
+              "uv": [
+                30,
+                11
+              ]
+            },
+            {
+              "origin": [
+                2,
+                -10,
+                -1
+              ],
+              "size": [
+                1,
+                5,
+                2
+              ],
+              "uv": [
+                36,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "name": "socket",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                1,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -5,
+                -3
+              ],
+              "size": [
+                5,
+                4,
+                6
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

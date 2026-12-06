@@ -153,6 +153,8 @@ final class Hauling {
             t.empty = 0;
             Jobs.working(d);
             mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            // 0.8.4: a copper golem leans in and the lid comes up (the Mailroom)
+            com.coolfreeze23.headinajar.copper.Mailroom.lean(level, mob, stop.pos(), true);
             WorkerLooks.changed(mob);
             if (d.carrying()) t.aim(t.dest.get(0));
             else t.target = null;
@@ -204,7 +206,12 @@ final class Hauling {
                 if (r > 0 && first == null) first = s;
                 room += r;
             }
-            if (first == null) continue;
+            if (first == null) {
+                // 0.8.4: nowhere on the card for it: the site's Inbox takes it, if it has one (the Inbox)
+                first = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, seen, t.target == null ? null : t.target.pos());
+                if (first == null) continue;
+                room = room(level, first, seen);
+            }
             int n = Math.min(Math.min(seen.getCount(), room), Math.min(budget, spec.carryLimit(seen.getMaxStackSize())));
             int cost = 64 / Math.max(1, Math.min(64, seen.getMaxStackSize()));
             if (share != Integer.MAX_VALUE) n = Math.min(n, share / cost);
@@ -260,6 +267,11 @@ final class Hauling {
         }
         ItemStack load = d.carried.get(0);
         Order.Stop dest = t.dest.get(0);
+        if (dest == null && !load.isEmpty()) {
+            // 0.8.4: the site's Inbox before the floor (the Inbox)
+            dest = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, load, null);
+            if (dest != null) t.dest.set(0, dest);
+        }
         if (load.isEmpty() || dest == null) {
             // nothing here takes it: set down where it stands
             if (!load.isEmpty()) mob.spawnAtLocation(load);
@@ -308,7 +320,12 @@ final class Hauling {
         }
         boolean wrong = t.misfiled.get(0);
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, load.copy(), false);
+        // 0.8.4: staff's deliveries, for the Time and Motion Study
+        com.coolfreeze23.headinajar.copper.Automation.staffMoved(mob, load.getCount() - rest.getCount());
         mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        // 0.8.4: a copper golem's lean, and the Inbox's line (the Mailroom, the Inbox)
+        com.coolfreeze23.headinajar.copper.Mailroom.lean(level, mob, dest.pos(), false);
+        if (rest.getCount() < load.getCount()) com.coolfreeze23.headinajar.copper.Inbox.delivered(level, mob, d, dest);
         if (rest.getCount() < load.getCount() && wrong) com.coolfreeze23.headinajar.staff.work.Workforce.say(mob, "misfiled");
         // 0.8.2: a zombie filing into a picture (Hieroglyphics)
         if (sorting && !wrong && rest.getCount() < load.getCount()) com.coolfreeze23.headinajar.heritage.Pictograms.delivered(level, mob, dest, load);
@@ -325,6 +342,14 @@ final class Hauling {
         }
         d.carried.set(0, rest);
         if (!reroute(level, t, rest, dest, sorting)) {
+            // 0.8.4: a full Drop-Off and no other on the card: the site's Inbox, if it has one (the Inbox)
+            Order.Stop inbox = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, rest, dest.pos());
+            if (inbox != null) {
+                t.dest.set(0, inbox);
+                t.misfiled.set(0, false);
+                t.aim(inbox);
+                return;
+            }
             Jobs.held(mob, d, "drop_off_full");
             t.retryAt = now + Jobs.RETRY_TICKS;
         }

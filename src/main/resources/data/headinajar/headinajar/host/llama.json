@@ -2,8 +2,8 @@
   "entity": "minecraft:llama",
   "neck": [
     0,
-    1.75,
-    0.5
+    1.9375,
+    0.5625
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

@@ -47,6 +47,7 @@ public class HeadInAJar {
         // the secondment (0.7.1)
         com.coolfreeze23.headinajar.staff.second.SecondeeEvents.register();
         com.coolfreeze23.headinajar.staff.MomentsEvents.register(); // 0.7.2: promotions, grades, reviews, grievances, strikes
+        com.coolfreeze23.headinajar.copper.Union.register(); // 0.8.4: the Headcount Question, the Scab, the Wellness Programme
         // the workforce (0.7.0)
         NeoForge.EVENT_BUS.register(com.coolfreeze23.headinajar.item.StaffLanyardItem.class);
         com.coolfreeze23.headinajar.staff.work.WorkRules.register();
@@ -62,5 +63,6 @@ public class HeadInAJar {
         // 0.8.3: Grief to Joy (tears that carry their donor, the dried ghast that remembers) and the Graduate Scheme
         com.coolfreeze23.headinajar.airship.Tears.register(modBus);
         com.coolfreeze23.headinajar.airship.Graduates.register();
+        com.coolfreeze23.headinajar.copper.Retirement.register(modBus); // 0.8.4: rust-proofing, retirement, pensions, the Mascot
     }
 }

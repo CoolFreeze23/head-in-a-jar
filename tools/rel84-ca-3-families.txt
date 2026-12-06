@@ -1,0 +1,489 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 client operator A, show a friend: a fitted host from each family, boarded by real input, with VB. The player,
+# as a jar, uses each host to climb on (real key use), rides it forward and through a turn (real keys), and gets off
+# (sneak); a camera follows beside it (watch), then one from below, one from three-quarters and one from 30 blocks off.
+# Families: quadruped (horse), small animal (chicken), spider, undead (zombie), golem (iron golem), big (ravager), odd
+# (creeper, ghast), flier (phantom), fish and squid (squid), and the nautilus (both in a glass tank).
+# Setup (named): noon frozen, no spawns, the hosts made by hostify and each brought to the player before boarding (tp),
+# fire resistance on the undead (so they do not burn by day), the jar by the jar verb, the Neural Handshake done by
+# sync 100 (its minigame is not what is filmed), the water tank by fill, the cameras by watch, the next host by tp.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+effect give @s minecraft:night_vision infinite 0 true
+tp @s 0.5 -60 -6 0 0
+wait 20
+# --- horse
+tp @s 0.5 -60 -6 0 0
+wait 20
+hostify minecraft:horse 0 -60 0
+wait 10
+# --- chicken
+tp @s 14.5 -60 -6 0 0
+wait 20
+hostify minecraft:chicken 14 -60 0
+wait 10
+# --- spider
+tp @s 28.5 -60 -6 0 0
+wait 20
+hostify minecraft:spider 28 -60 0
+wait 10
+# --- zombie
+tp @s 42.5 -60 -6 0 0
+wait 20
+hostify minecraft:zombie 42 -60 0
+effect give @e[type=minecraft:zombie] minecraft:fire_resistance infinite 0 true
+wait 10
+# --- iron_golem
+tp @s 56.5 -60 -6 0 0
+wait 20
+hostify minecraft:iron_golem 56 -60 0
+wait 10
+# --- ravager
+tp @s 70.5 -60 -6 0 0
+wait 20
+hostify minecraft:ravager 70 -60 0
+wait 10
+# --- creeper
+tp @s 84.5 -60 -6 0 0
+wait 20
+hostify minecraft:creeper 84 -60 0
+wait 10
+# --- phantom
+tp @s 98.5 -60 -6 0 0
+wait 20
+hostify minecraft:phantom 98 -58 0
+effect give @e[type=minecraft:phantom] minecraft:fire_resistance infinite 0 true
+wait 10
+# --- ghast
+tp @s 118.5 -60 -6 0 0
+wait 20
+hostify minecraft:ghast 118 -58 0
+wait 10
+# --- squid
+tp @s 150.5 -60 -6 0 0
+wait 20
+fill 140 -64 -8 180 -52 8 minecraft:glass hollow
+fill 141 -63 -7 179 -53 7 minecraft:water
+wait 10
+hostify minecraft:squid 150 -57 0
+wait 10
+# --- nautilus
+tp @s 170.5 -60 -6 0 0
+wait 20
+hostify minecraft:nautilus 170 -57 0
+wait 10
+kill @e[type=minecraft:slime]
+inspect near all 300
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -40 -60 40
+wait 5
+hud off
+# --- ride the horse
+report == HORSE
+tp @s 0.5 -60 -2.5 0 15
+tp @e[type=minecraft:horse,limit=1,sort=nearest] 0.5 -60 0.5 180 0
+wait 10
+lookat horse 1.0
+key use
+wait 30
+riding horse
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_horse 200
+wait 10
+shot horse_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot horse_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot horse_tq
+watch at 0 7 -30 0 10
+wait 5
+shot horse_far30
+watch off
+view 0
+sneak
+wait 20
+riding horse
+# --- ride the chicken
+report == CHICKEN
+tp @s 14.5 -60 -1.5 0 15
+tp @e[type=minecraft:chicken,limit=1,sort=nearest] 14.5 -60 0.5 180 0
+wait 10
+lookat chicken 0.4
+key use
+wait 30
+riding chicken
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 3.6 1.3 0 90 12
+wait 3
+fpscap 30
+frames fam_chicken 200
+wait 10
+shot chicken_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 1.8 0.2 0.6 100 -38
+wait 5
+shot chicken_below
+watch at -2.4 1.6 2.4 225 18
+wait 5
+shot chicken_tq
+watch at 0 7 -30 0 10
+wait 5
+shot chicken_far30
+watch off
+view 0
+sneak
+wait 20
+riding chicken
+# --- ride the spider
+report == SPIDER
+tp @s 28.5 -60 -2.5 0 15
+tp @e[type=minecraft:spider,limit=1,sort=nearest] 28.5 -60 0.5 180 0
+wait 10
+lookat spider 0.5
+key use
+wait 30
+riding spider
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_spider 200
+wait 10
+shot spider_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot spider_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot spider_tq
+watch at 0 7 -30 0 10
+wait 5
+shot spider_far30
+watch off
+view 0
+sneak
+wait 20
+riding spider
+# --- ride the zombie
+report == ZOMBIE
+tp @s 42.5 -60 -2.0 0 15
+tp @e[type=minecraft:zombie,limit=1,sort=nearest] 42.5 -60 0.5 180 0
+wait 10
+lookat zombie 1.0
+key use
+wait 30
+riding zombie
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_zombie 200
+wait 10
+shot zombie_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot zombie_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot zombie_tq
+watch at 0 7 -30 0 10
+wait 5
+shot zombie_far30
+watch off
+view 0
+sneak
+wait 20
+riding zombie
+# --- ride the iron_golem
+report == IRON_GOLEM
+tp @s 56.5 -60 -2.5 0 15
+tp @e[type=minecraft:iron_golem,limit=1,sort=nearest] 56.5 -60 0.5 180 0
+wait 10
+lookat iron_golem 1.5
+key use
+wait 30
+riding iron_golem
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 6.3 2.2 0 90 12
+wait 3
+fpscap 30
+frames fam_iron_golem 200
+wait 10
+shot iron_golem_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 3.1 0.2 0.6 100 -38
+wait 5
+shot iron_golem_below
+watch at -4.2 2.8 4.2 225 18
+wait 5
+shot iron_golem_tq
+watch at 0 7 -30 0 10
+wait 5
+shot iron_golem_far30
+watch off
+view 0
+sneak
+wait 20
+riding iron_golem
+# --- ride the ravager
+report == RAVAGER
+tp @s 70.5 -60 -3.0 0 15
+tp @e[type=minecraft:ravager,limit=1,sort=nearest] 70.5 -60 0.5 180 0
+wait 10
+lookat ravager 1.2
+key use
+wait 30
+riding ravager
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 6.8 2.4 0 90 12
+wait 3
+fpscap 30
+frames fam_ravager 200
+wait 10
+shot ravager_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 3.3 0.2 0.6 100 -38
+wait 5
+shot ravager_below
+watch at -4.5 3.0 4.5 225 18
+wait 5
+shot ravager_tq
+watch at 0 7 -30 0 10
+wait 5
+shot ravager_far30
+watch off
+view 0
+sneak
+wait 20
+riding ravager
+# --- ride the creeper
+report == CREEPER
+tp @s 84.5 -60 -2.0 0 15
+tp @e[type=minecraft:creeper,limit=1,sort=nearest] 84.5 -60 0.5 180 0
+wait 10
+lookat creeper 1.0
+key use
+wait 30
+riding creeper
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_creeper 200
+wait 10
+shot creeper_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot creeper_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot creeper_tq
+watch at 0 7 -30 0 10
+wait 5
+shot creeper_far30
+watch off
+view 0
+sneak
+wait 20
+riding creeper
+# --- ride the phantom
+report == PHANTOM
+tp @s 98.5 -58 -2.5 0 15
+tp @e[type=minecraft:phantom,limit=1,sort=nearest] 98.5 -58 0.5 180 0
+wait 10
+lookat phantom 0.3
+key use
+wait 30
+riding phantom
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_phantom 200
+wait 10
+shot phantom_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot phantom_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot phantom_tq
+watch at 0 7 -30 0 10
+wait 5
+shot phantom_far30
+watch off
+view 0
+sneak
+wait 20
+riding phantom
+# --- ride the ghast
+report == GHAST
+tp @s 118.5 -58 -3.5 0 15
+tp @e[type=minecraft:ghast,limit=1,sort=nearest] 118.5 -58 0.5 180 0
+wait 10
+lookat ghast 2.0
+key use
+wait 30
+riding ghast
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 11.7 4.2 0 90 12
+wait 3
+fpscap 30
+frames fam_ghast 200
+wait 10
+shot ghast_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 5.7 0.2 0.6 100 -38
+wait 5
+shot ghast_below
+watch at -7.8 5.2 7.8 225 18
+wait 5
+shot ghast_tq
+watch at 0 7 -30 0 10
+wait 5
+shot ghast_far30
+watch off
+view 0
+sneak
+wait 20
+riding ghast
+# --- ride the squid
+report == SQUID
+tp @s 150.5 -57 -2.0 0 15
+tp @e[type=minecraft:squid,limit=1,sort=nearest] 150.5 -57 0.5 180 0
+wait 10
+lookat squid 0.5
+key use
+wait 30
+riding squid
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_squid 200
+wait 10
+shot squid_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot squid_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot squid_tq
+watch at 0 7 -30 0 10
+wait 5
+shot squid_far30
+watch off
+view 0
+sneak
+wait 20
+riding squid
+# --- ride the nautilus
+report == NAUTILUS
+tp @s 170.5 -57 -2.0 0 15
+tp @e[type=minecraft:nautilus,limit=1,sort=nearest] 170.5 -57 0.5 180 0
+wait 10
+lookat nautilus 0.5
+key use
+wait 30
+riding nautilus
+sync 100
+wait 30
+look 0 0
+wait 5
+watch follow 4.5 1.6 0 90 12
+wait 3
+fpscap 30
+frames fam_nautilus 200
+wait 10
+shot nautilus_side
+key forward hold 70
+turn 70 0 20
+key forward hold 50
+watch at 2.2 0.2 0.6 100 -38
+wait 5
+shot nautilus_below
+watch at -3.0 2.0 3.0 225 18
+wait 5
+shot nautilus_tq
+watch at 0 7 -30 0 10
+wait 5
+shot nautilus_far30
+watch off
+view 0
+sneak
+wait 20
+riding nautilus
+fpscap 60
+hud on

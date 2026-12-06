@@ -76,7 +76,14 @@ public final class MachineRenderers4 {
 
     static class Turret extends MachineRenderers.Base<com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity> {
         Turret() {
-            super("turret_pedestal", -8, 0, -14, 8, 33, 8);
+            // 0.8.4: room for a Bell M (30 px across, 32 tall on the tray) tilted on the pin
+            super("turret_pedestal", -24, 0, -24, 24, 50, 24);
+        }
+
+        /** 0.8.4: the heads at true size are the point of it: drawn as far as the machine is. */
+        @Override
+        protected double contentDistance() {
+            return getViewDistance();
         }
 
         @Override
@@ -96,6 +103,19 @@ public final class MachineRenderers4 {
             pitch.setRotX(pitch.getInitialSnapshot().getRotX() - (float) Math.toRadians(p));
             pitch.setTrackingMatrices(true);
             if (recoil != null) recoil.setTrackingMatrices(true);
+            // 0.8.4: the vise's jaws stand out to the vessel's foot: the jar (7 px from the centre line), Bell S (11), Bell M (15)
+            float open = jawOpen(t);
+            GeoBone jawL = model.bone("jaw_l"), jawR = model.bone("jaw_r");
+            if (jawL != null) jawL.setPosX(jawL.getInitialSnapshot().getOffsetX() - open);
+            if (jawR != null) jawR.setPosX(jawR.getInitialSnapshot().getOffsetX() + open);
+        }
+
+        /** How far (px) each jaw stands out past the jar's foot for the vessel on the tray: 0 for a jar, 4 for Bell S, 8 for Bell M. */
+        static float jawOpen(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t) {
+            var info = t.headInfo();
+            if (info == null || info.type() == null) return 0;
+            int bell = JarredHeadRenderer.bell(info.type(), info.size(), info.villagerData(), info.jar());
+            return bell <= 0 ? 0 : (JarredHeadRenderer.BELLS[Math.min(bell, JarredHeadRenderer.BELLS.length) - 1] + 6) / 2f - 7;
         }
 
         /** After the bones are drawn: this turret's bore mouth, kept on it for the lock beam (the model's bones are shared by every turret). */

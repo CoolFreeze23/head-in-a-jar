@@ -43,8 +43,13 @@ public class SafetyPlacardBlock extends Block {
     public static final int[] ADDED = {21, 22, 23};
     /** 0.8.3, on the addendum: the induction placard for new starters, in the cycle only while a new arrival is registered. */
     public static final int[] INDUCTION = {24, 25, 26};
-    private static final int[] CYCLE = concat(SHIPPED, ADDED);
-    private static final int[] WITH_INDUCTION = concat(CYCLE, INDUCTION);
+    /**
+     * 0.8.4, on the addendum, in every game (they need no supplier): COPPER IS NOT A PENSION PLAN; DO NOT WAX YOUR
+     * COLLEAGUES; THE IN-TRAY IS COPPER. They come after the induction notices.
+     */
+    public static final int[] COPPER = {27, 28, 29};
+    private static final int[] CYCLE = concat(concat(SHIPPED, ADDED), COPPER);
+    private static final int[] WITH_INDUCTION = concat(concat(concat(SHIPPED, ADDED), INDUCTION), COPPER);
 
     private static int[] concat(int[] a, int[] b) {
         return java.util.stream.IntStream.concat(java.util.Arrays.stream(a), java.util.Arrays.stream(b)).toArray();

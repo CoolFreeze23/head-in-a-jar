@@ -256,6 +256,8 @@ public final class SuppliedMachines {
         if (!Hosts.isHost(mob) && !Workforce.isWorker(mob)) return;
         String why = id.equals(CREAKING) ? creakingReason(level, mob) : statue(level, mob) ? "staff.headinajar.reason.retired" : null;
         if (why == null) return;
+        // 0.8.4: a staff golem retires onto its statue with its file (Retirement); a host retires in place as before
+        if (why.endsWith(".retired") && com.coolfreeze23.headinajar.copper.Retirement.retire(level, mob, f)) return;
         StaffEvents.close(level, mob, f, why, !why.endsWith(".retired"));
     }
 

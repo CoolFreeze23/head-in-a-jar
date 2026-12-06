@@ -8552,5 +8552,15 @@
       }
     ],
     "subtitle": "subtitles.headinajar.gene.quirk.hum"
+  },
+  "gene.quirk.tink": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bell",
+        "type": "event",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.headinajar.gene.quirk.tink"
   }
 }

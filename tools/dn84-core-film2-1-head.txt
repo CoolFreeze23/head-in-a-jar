@@ -1,0 +1,143 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 Rehydration, film 1: a downsized cat's head back to full size at the Life Support Cradle. The head is made in
+# the Downsizing Tank (loaded by real clicks), the Cradle filled with saline by real use, the head used on the Cradle
+# (real input) and filmed through the four stages; out of the seat at full size in a Life Support Jar, picked up and
+# set down on the floor (real input).
+# Setup (named): noon frozen, mobs off; blocks placed by command; the Tank's and the Cradle's power filled by command
+# (no press makes FE); the Tank's minute skipped with /tick sprint; the middle of the therapy (5,000 ticks) run at
+# five times the game speed with /tick rate 100 and put back to 20 before the end.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+fill -6 -61 -4 6 -61 8 minecraft:smooth_stone
+setblock 0 -60 0 headinajar:life_support_cradle[facing=south]
+# a pit a block deep in front of the Cradle, so the camera's eye is level with the head in the jar
+fill 0 -61 1 0 -61 2 minecraft:air
+setblock -5 -60 6 headinajar:downsizing_tank[facing=north]
+wait 10
+data merge block -5 -60 6 {Energy:40000}
+data merge block 0 -60 0 {Energy:50000}
+give @s headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat"}] 1
+give @s minecraft:sponge 1
+give @s headinajar:saline_bottle 5
+# --- the Tank, loaded by real clicks
+tp @s -5 -60 4 0 0
+wait 5
+lookpos -4.5 -59.3 6.5
+wait 5
+key use
+wait 10
+slot item:headinajar:jarred_head shift
+slot item:minecraft:sponge shift
+# one bottle of saline into the Tank's saline slot (pick up the stack, right-click one in, put the rest back)
+slot inv:2
+slot 2 right
+slot inv:2
+wait 3
+slots
+press escape
+wait 5
+inspect block -5 -60 6
+# setup: the Tank's minute
+cmdout tick sprint 1220
+wait 40
+inspect block -5 -60 6
+key use
+wait 10
+slots
+# the downsized head out of the tray onto the cursor and into the first hotbar slot
+slot 3
+slot inv:0
+wait 3
+slots
+press escape
+wait 5
+inspect me
+# --- saline into the Cradle by real use (four bottles)
+tp @s 0.5 -60 2.6 180 20
+wait 5
+lookpos 0.5 -59.6 0.5
+hotbar 3
+wait 3
+inspect me
+key use
+wait 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 10
+inspect block 0 -60 0
+# --- the stand: in front, close, in the pit (eye level with the head); the crosshair on the Cradle's back above the
+# jar (off the head), so Jade names the Cradle and its stage
+tp @s 0.5 -61 2.0 180 0
+wait 5
+lookpos 0.5 -58.95 0.3
+hotbar 1
+wait 3
+inspect me
+hud on
+wait 20
+shot a_before
+# --- the film: admitted (real use), the stages at five times the speed, the end at real speed
+frames rehyd_head 160
+wait 30
+observe 40
+key use
+observe 20
+wait 90
+inspect block 0 -60 0
+shot a_admitted
+# (the client's own ticks, and so this script's waits, stay at 20 a second: 940 of them are 4,700 of the server's)
+tick rate 100
+frames rehyd_head_fast 960
+wait 940
+tick rate 20
+wait 5
+inspect block 0 -60 0
+frames rehyd_head_end 420
+wait 100
+inspect block 0 -60 0
+wait 100
+inspect block 0 -60 0
+inspect near item 4
+wait 100
+inspect block 0 -60 0
+inspect near item 4
+shot a_out
+wait 120
+# setup: the pit filled again
+fill 0 -61 1 0 -61 2 minecraft:smooth_stone
+# the head picked up (walked over) and set down on the floor beside the Cradle (real use)
+tp @s 0.5 -60 1.6 180 20
+wait 20
+inspect me
+tp @s 2.6 -60 3.6 160 30
+wait 5
+lookpos 2.5 -60 0.5
+wait 5
+hotbar 1
+inspect me
+key use
+wait 30
+inspect blocks jarred_head -3 -61 -3 3 -59 3
+hud off
+tp @s 1.0 -60 3.8 165 15
+wait 5
+lookpos 1.5 -59.5 0.5
+wait 10
+shot a_end_wide
+hud on
+wait 10
+lookpos 2.5 -59.6 0.5
+wait 15
+shot a_end_jade

@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:long_service",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "emeritus"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_axe"
+    },
+    "title": {
+      "translate": "advancements.headinajar.emeritus.title",
+      "fallback": "Emeritus"
+    },
+    "description": {
+      "translate": "advancements.headinajar.emeritus.description",
+      "fallback": "Bring a Team Lead back from retirement. They kept the tie."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

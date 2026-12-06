@@ -170,6 +170,11 @@ public class MachineRenderers {
         }
 
         /** Cubes of {@code bone} not drawn for this machine this frame (a bit per cube index). */
+        /** How far (blocks) the contents are drawn: {@link #CONTENT_DISTANCE}, or as far as the machine for one whose contents are the point of it. */
+        protected double contentDistance() {
+            return CONTENT_DISTANCE;
+        }
+
         protected int hiddenCubes(T machine, GeoBone bone) {
             return 0;
         }
@@ -252,7 +257,7 @@ public class MachineRenderers {
             super.postRender(pose, machine, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
             if (isReRender || buffers == null || (debugOff & 1) != 0) return;
             var camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-            if (machine.getBlockPos().getCenter().distanceToSqr(camera) > CONTENT_DISTANCE * CONTENT_DISTANCE) return;
+            if (machine.getBlockPos().getCenter().distanceToSqr(camera) > contentDistance() * contentDistance()) return;
             // inside a machine its own cell's light is dark: take the brighter of its cell and the one in front
             int front = machine.getLevel() == null ? light : LevelRenderer.getLightColor(machine.getLevel(), machine.getBlockPos().relative(facing(machine)));
             contents(machine, pose, buffers, Math.max(light, front), partialTick);
@@ -650,7 +655,8 @@ public class MachineRenderers {
          */
         @Override
         protected void pose(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, Model<com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity> model, float partial) {
-            int sheet = c.drawTherapy() ? c.ghastStage() : chartAfterFling(c);
+            // (0.8.4: a downsized head's Rehydration ticks the same chart)
+            int sheet = c.drawTherapy() ? c.ghastStage() : c.headStage() > 0 ? c.headStage() : chartAfterFling(c);
             for (int n = 0; n <= 4; n++) {
                 GeoBone b = model.bone("chart_" + n);
                 if (b != null) b.setHidden(n != sheet);
@@ -672,10 +678,18 @@ public class MachineRenderers {
                 driedGhast(c, pose, buffers, light, partial);
                 return;
             }
+            if (c.headKind() == com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity.HEAD_CREATURE && c.getLevel() != null) {
+                creatureHead(c, pose, buffers, light, partial);
+                return;
+            }
             if (c.owner() == null || c.getLevel() == null) return;
             pose.pushPose();
             pose.translate(0, 6 / 16.0, -1 / 16.0);
             float age = c.getLevel().getGameTime() + partial;
+            // 0.8.4: a downsized head docked here is in its Reduced Jar; in Rehydration it grows back stage by stage
+            JarRenderer.Shape shape = c.reduced() ? JarRenderer.REDUCED : c.compact() ? JarRenderer.COMPACT : JarRenderer.WIDE;
+            float grown = JarRenderer.headGrowth;
+            if (c.headKind() == com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity.HEAD_OWN) JarRenderer.headGrowth = grown * c.growth(age);
             // the head through the cutout pass: a shader pack draws a block entity's translucent layers in its own
             // order, and with BSL the saline came first and hid the head; cut out, it is drawn before any of them
             net.minecraft.resources.ResourceLocation skin = JarRenderer.skin(c.owner());
@@ -684,8 +698,30 @@ public class MachineRenderers {
             MultiBufferSource atlas = atlas() ? AtlasConsumer.onAtlas(buffers, JarRenderer.TEXTURE, JarRenderer.GOGGLES_TEXTURE) : buffers;
             MultiBufferSource ordered = type -> atlas.getBuffer(type == headLayer ? RenderType.entityCutoutNoCull(skin) : type);
             JarRenderer.draw(pose, ordered, light, OverlayTexture.NO_OVERLAY, skin, 0, 0, age, true,
-                    !c.goggles().isEmpty(), c.compact() ? JarRenderer.COMPACT : JarRenderer.WIDE, c.upsideDown());
+                    !c.goggles().isEmpty(), shape, c.upsideDown());
+            JarRenderer.headGrowth = grown;
             pose.popPose();
+        }
+
+        /**
+         * 0.8.4: a downsized creature's head in Rehydration, its Reduced Jar on the cushion where a docked head's jar
+         * stands, the head inside growing back a little each stage (0.6 to 0.75 of its full size); it leaves at full size in
+         * a Life Support Jar.
+         */
+        private static void creatureHead(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+            com.coolfreeze23.headinajar.block.HeadInfo info = com.coolfreeze23.headinajar.block.HeadInfo.of(c.patient());
+            if (info.type() == null) return;
+            float age = c.getLevel().getGameTime() + partial;
+            pose.pushPose();
+            pose.translate(0, 6 / 16.0, -1 / 16.0);
+            float was = JarredHeadRenderer.headGrowth;
+            JarredHeadRenderer.headGrowth = was * c.growth(age);
+            try {
+                JarredHeadRenderer.drawJar(info.type(), info.villagerData(), info.size(), info.jar(), pose, buffers, light, age, 0, 0, 1);
+            } finally {
+                JarredHeadRenderer.headGrowth = was;
+                pose.popPose();
+            }
         }
 
         /** The dried ghast's place: its body's bottom front centre on the seat (art/machines/cradle/cradle_geo.py GHAST). */

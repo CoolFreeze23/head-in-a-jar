@@ -140,6 +140,8 @@ public class ClipboardMenu extends AbstractContainerMenu {
         ItemStack board = clipboard();
         Order o = order();
         if (id >= JOB && id < JOB + WorkTable.JOBS.size()) {
+            // 0.8.4: no Contract Sorting where there is no copper golem
+            if (WorkTable.JOBS.get(id - JOB).equals(WorkTable.CONTRACT_SORTING) && !com.coolfreeze23.headinajar.copper.Copper.present()) return false;
             ClipboardItem.edit(board, x -> x.withJob(WorkTable.JOBS.get(id - JOB)));
             return true;
         }

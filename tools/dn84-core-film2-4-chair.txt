@@ -1,0 +1,101 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the downsized-head board, part 2: another player's downsized head on their body as this client draws it (the
+# stand-in player downsized in BODY form; then made a jar and put back on its body), and the Separation Chair
+# re-cutting a downsized player (the jar at the outlet, then the head set down there).
+# Setup (named): noon frozen, mobs off; the stand-in downsized by command, its form changed with setup verbs; the
+# operation run on it with bystander operate (its own presses are packets).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+fill -8 -61 -10 10 -61 8 minecraft:smooth_stone
+bystander spawn 4 -60 4 0
+wait 20
+hud off
+# --- full size first, then downsized in BODY form, seen from the front and the side
+tp @s 4.5 -59.8 6.5 180 8
+wait 5
+lookpos 4.5 -58.6 4.5
+wait 10
+shot d_other_full_front
+cmdout headoffice downsize Bystander
+wait 20
+shot d_other_reduced_front_20
+wait 40
+shot d_other_reduced_front_60
+# the stand-in ticked from here on (a real player is ticked by its connection; its equipment is only sent when ticked)
+bystander tick on
+wait 20
+shot d_other_reduced_front_ticked
+cmdout item replace entity Bystander armor.head with minecraft:iron_helmet
+wait 20
+shot d_other_reduced_front_helmet
+tp @s 6.5 -59.8 4.5 90 8
+wait 5
+lookpos 4.5 -58.6 4.5
+wait 10
+shot d_other_reduced_side
+cmdout item replace entity Bystander armor.head with minecraft:air
+wait 10
+shot d_other_reduced_side_bare
+# made a jar and put back on its body (each sends its state again)
+bystander form jar
+wait 30
+shot d_other_jar_side
+bystander form body
+wait 30
+shot d_other_body_again_side
+tp @s 4.5 -59.8 6.5 180 8
+wait 5
+lookpos 4.5 -58.6 4.5
+wait 10
+shot d_other_body_again_front
+# --- the Separation Chair re-cutting the downsized stand-in: it stands at the chair, the operation filmed
+setblock 0 -60 -4 headinajar:separation_chair
+wait 10
+bystander tp 0 -60 -2 180
+wait 10
+bystander state
+tp @s -3.74 -60 -7.74 -45 9
+wait 5
+lookpos 0.5 -59.2 -3.5
+wait 10
+shot d_chair_before
+frames chair_reduced 300
+bystander operate 0 -60 -4
+wait 320
+inspect near head_jar 8
+inspect near player 8
+shot d_chair_after
+tp @s -1.8 -59.4 -6.2 -30 20
+wait 5
+lookat head_jar 0.2
+wait 10
+shot d_chair_outlet_close
+hud on
+wait 10
+shot d_chair_outlet_jade
+# --- the shelf (VB), facing the camera: downsized, full size, compact (stocked by command: VB's shelf takes no Use
+# with a jar in hand)
+hud off
+setblock 5 -60 -6 minecraft:oak_shelf[facing=north]
+wait 10
+data merge block 5 -60 -6 {Items:[{Slot:0b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat",Jar:"headinajar:reduced_jar",Downsized:0L}}},{Slot:1b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat"}}},{Slot:2b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat",Jar:"headinajar:compact_life_support_jar"}}}]}
+wait 20
+inspect block 5 -60 -6
+tp @s 5.5 -60 -8.5 0 0
+wait 3
+lookpos 5.5 -59.5 -5.5
+wait 10
+shot d_shelf_day_near
+time set 18000
+wait 30
+shot d_shelf_night_near
+time set 6000
+wait 25

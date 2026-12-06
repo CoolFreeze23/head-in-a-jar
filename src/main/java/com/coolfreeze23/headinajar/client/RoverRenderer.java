@@ -365,7 +365,7 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             pose.pushPose();
             RenderUtil.translateToPivotPoint(pose, bone);
             JarRenderer.draw(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(rider, 0), rider.getSkin().texture(), head - body, pitch,
-                    rider.tickCount + partialTick, state.charge() > 0, !state.goggles().isEmpty(), JarRenderer.shape(state.compact()), false,
+                    rider.tickCount + partialTick, state.charge() > 0, !state.goggles().isEmpty(), JarRenderer.shape(state), false,
                     JarRenderer.Vitals.of(state, rider.getId(), 180.0f - body));
             JarRenderer.helmet(rider, state, pose, buffers, light);
             JarRenderer.speech(state, pose, buffers, light);

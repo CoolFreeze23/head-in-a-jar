@@ -1,0 +1,62 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 the Reducer Bushing on a zombie by night (retake: in run 3 the roof came off before night fell and it burned).
+# Setup as dn84-jarart-3-bushing.txt; night is set before the roof is taken off.
+#
+#
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- zombie at 40 -40
+tp @s 46 -60 -34
+wait 20
+fill 28 -51 -52 52 -51 -28 minecraft:smooth_stone
+fill 28 -52 -52 52 -52 -28 minecraft:light[level=15]
+wait 5
+hostify minecraft:zombie 40 -60 -40
+wait 5
+tp @s 0 -60 30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 90
+headoffice downsize @s
+wait 25
+kill @e[type=minecraft:slime]
+tp @s 40.5 -58 -41.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding zombie
+time set 18000
+wait 40
+fill 28 -51 -52 52 -51 -28 minecraft:air
+fill 28 -52 -52 52 -52 -28 minecraft:air
+wait 25
+inspect near zombie 4
+hud off
+watch follow 3.62 1.84 0.00 90 7
+wait 6
+shot zombie_night_side
+watch follow 2.56 1.84 2.56 135 7
+wait 6
+shot zombie_night_tq
+watch follow 1.49 2.39 1.49 135 14
+wait 6
+shot zombie_night_close
+watch follow 10.00 2.91 0.00 90 6
+wait 6
+shot zombie_night_far_side
+watch follow 7.07 2.91 7.07 135 6
+wait 6
+shot zombie_night_far_tq
+inspect near zombie 4
+watch off

@@ -1,0 +1,122 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 client pass 7: without Vanilla Backport (SMOKE_MODS=novb leaves its jar and Platform's out of the run's mods).
+# A new world; the Time Clock, the Clipboard (its jobs), the Roster with a hired worker and with none; the placard
+# turned through the copper notices; then the log read for errors. Nothing of the copper golem should show (no golem,
+# no Contract Sorting, no Retired section); the three copper placard notices are in every game.
+# Real input: the clock placed, the Clipboard bound and opened, a cow hired by the Staff Lanyard, the Roster opened, the
+# placard placed by hand and used. Setup: noon frozen, mobs off, items given, the cow held still for its hire; the
+# wall by command; the placard put at notice 23 by command for the copper notices after it.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with headinajar:staff_lanyard
+item replace entity @s hotbar.3 with headinajar:safety_placard
+report copper golem type known: see next lines
+cmdout summon minecraft:copper_golem 30 -60 30
+cmdout give @s minecraft:copper_nugget
+cmdout setblock 40 -60 40 minecraft:copper_golem_statue
+cmdout setblock 41 -60 40 minecraft:copper_chest
+inspect near copper_golem 60
+# --- the clock: the Roster with nobody on it ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+widgets
+shot v_roster_empty
+press escape
+wait 5
+# --- the Clipboard bound and opened: its jobs ---
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+look 0 -90
+key use
+wait 10
+widgets
+shot v_clipboard
+press escape
+wait 5
+# --- a cow hired; the Roster with it ---
+summon minecraft:cow 4.5 -60 4.5 {NoAI:1b,Tags:["c"]}
+wait 5
+hotbar 3
+tp @s 4.5 -60 2.5 0 0
+wait 3
+lookat cow 0.8
+key use
+wait 10
+execute as @e[tag=c] run data merge entity @s {NoAI:0b}
+hotbar 9
+tp @s 0.5 -60 -2.5 0 30
+wait 300
+# (setup) the cow, on the roster now, held still and stood aside so the clock can be reached
+execute as @e[tag=c] run data merge entity @s {NoAI:1b}
+tp @e[tag=c] 6.5 -60 6.5
+wait 10
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot v_roster_cow
+press escape
+wait 5
+# --- night: the Roster again ---
+time set 18000
+wait 30
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+shot v_roster_night
+press escape
+wait 5
+time set 6000
+# --- the placard placed by hand, then turned through the copper notices from 23 ---
+fill 24 -60 26 36 -55 26 minecraft:stone_bricks
+tp @s 29.5 -60 24.4 0 0
+wait 20
+hotbar 4
+lookpos 29.5 -58.5 25.95
+key use
+wait 10
+inspect blocks placard 24 -61 20 36 -54 27
+setblock 29 -59 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+hotbar 9
+wait 10
+lookpos 29.5 -58.5 25.9
+observe 30
+key use
+wait 30
+shot v_pl_27
+key use
+wait 30
+shot v_pl_28
+key use
+wait 30
+shot v_pl_29
+key use
+wait 30
+shot v_pl_0
+observe 20
+time set 18000
+wait 30
+shot v_pl_night
+inspect block 29 -59 25
+report done

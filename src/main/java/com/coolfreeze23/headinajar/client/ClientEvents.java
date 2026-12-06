@@ -34,6 +34,8 @@ public final class ClientEvents {
     public static void renderPlayer(RenderPlayerEvent.Pre event) {
         if (!(event.getEntity() instanceof AbstractClientPlayer player)) return;
         JarState state = state(player);
+        // (a player drawn after one whose render was cancelled before its Post starts at full size all the same)
+        fullSize(event.getRenderer().getModel());
         if (JarRenderer.isJar(player, state)) {
             event.setCanceled(true);
             JarRenderer.render(player, state, event.getPartialTick(), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
@@ -41,6 +43,13 @@ public final class ClientEvents {
             // a headless body: the Collar Cam layer draws what sits on the neck (in the chair, the chair has the head)
             event.getRenderer().getModel().head.visible = false;
             event.getRenderer().getModel().hat.visible = false;
+        } else if (com.coolfreeze23.headinajar.form.Downsizing.reduced(player)) {
+            // 0.8.4: a downsized head back on its body is small there too: the head, its hat layer and (copied from
+            // the head by the armour layer and the head layer) the helmet, about the neck, so it sits on the neck
+            float k = com.coolfreeze23.headinajar.form.Downsizing.RATIO;
+            var model = event.getRenderer().getModel();
+            model.head.xScale = model.head.yScale = model.head.zScale = k;
+            model.hat.xScale = model.hat.yScale = model.hat.zScale = k;
         }
     }
 
@@ -48,8 +57,8 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void renderHostPre(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
         if (com.coolfreeze23.headinajar.client.body.HostFx.headHidden(event.getEntity())) {
-            HostHeads.hide(event.getRenderer().getModel());
-            HostHeads.hideLayers(event.getRenderer());
+            HostHeads.hide(event.getRenderer().getModel(), event.getEntity());
+            HostHeads.hideLayers(event.getRenderer(), event.getEntity().getType());
         }
     }
 
@@ -60,7 +69,15 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void renderPlayerPost(RenderPlayerEvent.Post event) {
-        event.getRenderer().getModel().head.visible = true;
+        var model = event.getRenderer().getModel();
+        model.head.visible = true;
+        // the model is shared by every player this renderer draws: back to full size
+        fullSize(model);
+    }
+
+    private static void fullSize(net.minecraft.client.model.PlayerModel<?> model) {
+        model.head.xScale = model.head.yScale = model.head.zScale = 1;
+        model.hat.xScale = model.hat.yScale = model.hat.zScale = 1;
     }
 
     @SubscribeEvent

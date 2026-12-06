@@ -1,0 +1,126 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A, ruling 3 (Known 15): a head too big for its jar is still drawn smaller. A ravager's and a
+# ghast's jarred heads put on an oak shelf by hand beside a cow's; then the ravager's head seconded onto a cow host by
+# use (collar, broth, head), and the ghast's onto a horse host; each looked at close, from the side and from 10 blocks.
+# Real input: the heads put on the shelf by use; the collar, the broth and the head used on each host.
+# Setup (named): noon frozen, mobs off; the jarred heads, collars and broth given; the shelf by setblock; the hosts by
+# hostify, held still (NoAI) so the camera stays on them; the camera a spectator for the stills.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+wait 10
+setblock 0 -60 4 minecraft:oak_shelf[facing=north]
+setblock 0 -59 4 minecraft:oak_shelf[facing=north]
+item replace entity @s hotbar.0 with headinajar:jarred_head[custom_data={Type:"minecraft:cow",Entity:{id:"minecraft:cow"}}]
+item replace entity @s hotbar.1 with headinajar:jarred_head[custom_data={Type:"minecraft:ravager",Entity:{id:"minecraft:ravager"}}]
+item replace entity @s hotbar.2 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{id:"minecraft:ghast"}}]
+tp @s 0.5 -60 1.6 0 25
+wait 10
+hotbar 1
+lookpos -0.15 -59.6 4.0
+key use
+wait 5
+hotbar 2
+lookpos 0.5 -59.6 4.0
+key use
+wait 5
+hotbar 3
+lookpos 1.15 -59.6 4.0
+key use
+wait 10
+inspect block 0 -60 4
+gamemode spectator
+hud off
+tp @s 0.5 -59.3 2.2 0 5
+lookpos 0.5 -59.5 4.2
+wait 10
+shot k_shelf_front
+tp @s 2.4 -59.2 2.6 45 10
+lookpos 0.5 -59.5 4.2
+wait 10
+shot k_shelf_tq
+tp @s 0.5 -57.5 -6 0 10
+lookpos 0.5 -59.5 4.2
+wait 10
+shot k_shelf_far10
+gamemode creative
+hud on
+# --- the ravager's head seconded onto a cow host, the ghast's onto a horse host ---
+item replace entity @s hotbar.1 with headinajar:jarred_head[custom_data={Type:"minecraft:ravager",Entity:{id:"minecraft:ravager"}}]
+item replace entity @s hotbar.2 with headinajar:jarred_head[custom_data={Type:"minecraft:ghast",Entity:{id:"minecraft:ghast"}}]
+item replace entity @s hotbar.5 with headinajar:secondment_collar 2
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s hotbar.7 with headinajar:nutrient_broth_bucket
+hostify minecraft:cow 10 -60 0
+wait 5
+hostify minecraft:horse 20 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+execute as @e[type=minecraft:cow] run data merge entity @s {NoAI:1b}
+execute as @e[type=minecraft:horse] run data merge entity @s {NoAI:1b}
+tp @e[type=minecraft:cow] 10.5 -60 0.5 180 0
+tp @e[type=minecraft:horse] 20.5 -60 0.5 180 0
+inspect near all 30
+tp @s 10.5 -60 -1.4 0 20
+wait 5
+lookat cow 0.6
+hotbar 6
+key use
+wait 20
+lookat cow 0.6
+hotbar 7
+key use
+wait 20
+lookat cow 0.6
+hotbar 2
+key use
+wait 30
+inspect near cow 6
+tp @s 20.5 -60 -1.6 0 20
+wait 5
+lookat horse 1.0
+hotbar 6
+key use
+wait 20
+lookat horse 1.0
+hotbar 8
+key use
+wait 20
+lookat horse 1.0
+hotbar 3
+key use
+wait 30
+inspect near horse 6
+inspect me
+gamemode spectator
+hud off
+tp @s 12.6 -58.6 -1.6 45 15
+lookpos 10.5 -59.0 0.5
+wait 10
+shot k_cow_tq
+tp @s 13.4 -59.0 0.5 90 5
+lookpos 10.5 -59.0 0.5
+wait 10
+shot k_cow_side
+tp @s 10.5 -57 -9 0 10
+lookpos 10.5 -59.0 0.5
+wait 10
+shot k_cow_far10
+tp @s 23.2 -58.2 -2.0 45 15
+lookpos 20.5 -58.4 0.5
+wait 10
+shot k_horse_tq
+tp @s 24.0 -58.6 0.5 90 5
+lookpos 20.5 -58.4 0.5
+wait 10
+shot k_horse_side
+gamemode creative
+hud on

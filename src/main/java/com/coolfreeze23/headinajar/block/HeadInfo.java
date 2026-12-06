@@ -20,10 +20,17 @@ public record HeadInfo(EntityType<?> type, String profession, CompoundTag villag
 
     /** The jar a head went into, as recorded on it ({@code "Jar"}); none recorded is a Life Support Jar. */
     public static final String LIFE_SUPPORT = "headinajar:life_support_jar", COMPACT = "headinajar:compact_life_support_jar";
+    /** 0.8.4: the Reduced Jar, which only a downsized head is ever in (the Downsizing Tank issues it). */
+    public static final String REDUCED = "headinajar:reduced_jar";
 
     /** Whether this head is in the Compact Jar (drawn in its own shape; the other three jars are drawn alike). */
     public boolean compact() {
         return COMPACT.equals(jar);
+    }
+
+    /** Whether this head is downsized (in a Reduced Jar: drawn at 0.6 in its own jar, everywhere). */
+    public boolean reduced() {
+        return REDUCED.equals(jar);
     }
 
     /** The recorded jar of a jarred head's data, or the Life Support Jar when none is recorded (heads cut before 0.6.0). */

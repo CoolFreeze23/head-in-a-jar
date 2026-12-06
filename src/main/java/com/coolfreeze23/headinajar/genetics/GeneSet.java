@@ -19,12 +19,16 @@ public final class GeneSet {
             // Fleece (0.6.2): how far the fleece has grown back (ticks; grown at GeneNumbers.FLEECE_REGROW) and its dye
             // colour; both optional, so older saves read as a bare, white fleece
             Codec.INT.optionalFieldOf("fleece", 0).forGetter(s -> s.fleece),
-            Codec.INT.optionalFieldOf("fleece_colour", 0).forGetter(s -> s.fleeceColour)
-    ).apply(i, (serums, mutations, fleece, colour) -> {
+            Codec.INT.optionalFieldOf("fleece_colour", 0).forGetter(s -> s.fleeceColour),
+            // Patina (0.8.4): ticks the carrier has gone unhurt (capped at four days); optional, so an older save reads
+            // as none, and a set with none saves and syncs exactly as before (an older client ignores the key)
+            Codec.INT.optionalFieldOf("patina", 0).forGetter(s -> s.patina)
+    ).apply(i, (serums, mutations, fleece, colour, patina) -> {
         GeneSet set = new GeneSet();
         set.serums.addAll(serums);
         set.fleece = fleece;
         set.fleeceColour = colour;
+        set.patina = patina;
         // an unknown gene id (renamed or removed in a later version) is skipped, not fatal
         mutations.forEach(m -> {
             Gene gene = Gene.byId(m);
@@ -39,6 +43,8 @@ public final class GeneSet {
     public Gene graft;
     /** Fleece: ticks of regrowth (fleeced from {@link GeneNumbers#FLEECE_REGROW}) and the fleece's dye colour id. */
     public int fleece, fleeceColour;
+    /** Patina: ticks gone unhurt while carrying it (a level a day, {@code copper.CopperGenes}); any damage sets it to 0. */
+    public int patina;
     private Map<Gene, Float> cache;
 
     /** Whether a Fleece carrier's fleece has grown (the gene itself is asked separately). */
@@ -55,6 +61,7 @@ public final class GeneSet {
         mutations.clear();
         fleece = 0;
         fleeceColour = 0;
+        patina = 0;
         cache = null;
     }
 
@@ -69,6 +76,7 @@ public final class GeneSet {
         mutations.addAll(other.mutations);
         fleece = other.fleece;
         fleeceColour = other.fleeceColour;
+        patina = other.patina;
         cache = null;
     }
 

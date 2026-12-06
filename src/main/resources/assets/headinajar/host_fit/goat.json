@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "entity": "minecraft:goat",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.5,
+      -19.0,
+      -8.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.8
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_bracket",
+      "texture": "stables_bracket",
+      "bones": [
+        "goat"
+      ],
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.5,
+        -19.0,
+        -8.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

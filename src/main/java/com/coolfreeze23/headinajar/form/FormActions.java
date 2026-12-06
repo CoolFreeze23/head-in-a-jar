@@ -57,6 +57,11 @@ public final class FormActions {
         state.setForm(Form.LINKED);
         state.setSlots(jar.getItem() instanceof LifeSupportJarItem j ? j.slots() : 3);
         state.setCompact(jar.getItem() instanceof LifeSupportJarItem j && j.compact());
+        // 0.8.4: a downsized head is cut into a Reduced Jar whatever jar was loaded, and stays downsized
+        if (state.reduced()) {
+            state.setSlots(Downsizing.SLOTS);
+            state.setCompact(false);
+        }
         state.setCharge(state.chargeCapacity());
         state.fillJar();
         state.setGoggles(goggles.copyWithCount(1));
@@ -85,6 +90,7 @@ public final class FormActions {
         head.setOwner(player.getUUID(), player.getGameProfile().getName());
         head.setGoggles(state(player).goggles());
         head.setCompact(state(player).compact());
+        head.setReduced(state(player).reduced());
         level.addFreshEntity(head);
         registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.ENTITY, new HeadRegistry.Spot(level.dimension(), at), head.getUUID()));
         return head;
@@ -93,11 +99,15 @@ public final class FormActions {
     private static void dock(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
         cradle.dock(player.getUUID(), player.getGameProfile().getName(), state(player).goggles());
         cradle.setCompact(state(player).compact());
+        cradle.setReduced(state(player).reduced());
         BlockPos pos = cradle.getBlockPos();
         registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.CRADLE,
                 new HeadRegistry.Spot(cradle.getLevel().dimension(), Vec3.atBottomCenterOf(pos)), null));
         // a Cradle with no power or no saline docks the head and keeps nothing topped up: say so, and what feeds it
-        cradle.tellWhatIsMissing(player);
+        // (0.8.4: else a downsized head is told where its Rehydration is)
+        if (!cradle.tellWhatIsMissing(player) && state(player).reduced()) {
+            player.displayClientMessage(com.coolfreeze23.headinajar.supplier.Lines.of("message.headinajar.therapy.rehydrate_hint"), true);
+        }
     }
 
     // --- swapping between body and head -------------------------------------------------------------
@@ -209,7 +219,7 @@ public final class FormActions {
             // a head set down on a Charging Dock wakes side-on to the dock's column, never looking into it
             float yaw = player.getYRot();
             var dock = head.where() == HeadRegistry.Where.ENTITY ? com.coolfreeze23.headinajar.block.ChargingDockBlock.under(headLevel,
-                    (state.compact() ? FormEvents.COMPACT_SIZE : FormEvents.JAR_SIZE).makeBoundingBox(to)) : null;
+                    FormEvents.jarSize(state).makeBoundingBox(to)) : null;
             if (dock != null) yaw = com.coolfreeze23.headinajar.block.ChargingDockBlock.sideOn(dock.getBlockState(), yaw);
             player.teleportTo(headLevel, to.x, to.y, to.z, yaw, player.getXRot());
             player.setYHeadRot(yaw);
@@ -426,7 +436,7 @@ public final class FormActions {
         if (aimed != null) return setDownHeadAt(player, com.coolfreeze23.headinajar.block.ChargingDockBlock.top(aimed));
         Vec3 at = player.position().add(player.getLookAngle().multiply(1, 0, 1).normalize().scale(0.8));
         // facing a wall, the head goes down at the feet instead of inside the wall (a dock there takes it on its plate)
-        var footprint = (state.compact() ? FormEvents.COMPACT_SIZE : FormEvents.JAR_SIZE).makeBoundingBox(at);
+        var footprint = FormEvents.jarSize(state).makeBoundingBox(at);
         if (com.coolfreeze23.headinajar.block.ChargingDockBlock.under(player.level(), footprint) == null
                 && !player.level().noCollision(net.minecraft.world.phys.AABB.ofSize(at.add(0, 0.5, 0), 0.86, 0.95, 0.86))) at = player.position();
         return setDownHeadAt(player, at);
@@ -439,7 +449,7 @@ public final class FormActions {
     public static boolean setDownHeadAt(ServerPlayer player, Vec3 at) {
         JarState state = state(player);
         if (state.form() != Form.LINKED || !state.carryingHead()) return false;
-        var footprint = (state.compact() ? FormEvents.COMPACT_SIZE : FormEvents.JAR_SIZE).makeBoundingBox(at);
+        var footprint = FormEvents.jarSize(state).makeBoundingBox(at);
         var dock = com.coolfreeze23.headinajar.block.ChargingDockBlock.under(player.level(), footprint);
         if (dock != null) at = com.coolfreeze23.headinajar.block.ChargingDockBlock.top(dock.getBlockPos());
         state.setCarryingHead(false);
@@ -685,8 +695,9 @@ public final class FormActions {
             if (!module.isEmpty()) give(player, module.copy());
             state.setModule(i, ItemStack.EMPTY);
         }
+        // a downsized head's jar is the Reduced Jar (the head stays small on its body, until it is rehydrated)
         give(player, new ItemStack(state.slots() > 5 ? ModRegistry.EXECUTIVE_JAR.get() : state.slots() > 3 ? ModRegistry.REINFORCED_JAR.get()
-                : state.compact() ? ModRegistry.COMPACT_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get()));
+                : state.reduced() ? ModRegistry.REDUCED_JAR.get() : state.compact() ? ModRegistry.COMPACT_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get()));
         state.setCompact(false);
     }
 

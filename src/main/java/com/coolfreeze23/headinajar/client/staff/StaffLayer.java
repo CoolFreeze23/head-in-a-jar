@@ -40,7 +40,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     /** The worn lanyard's sheet (the art's), and rel60's badge sheet when it is not there (before the art is in). */
     public static final ResourceLocation LANYARD = HeadInAJar.id("textures/entity/staff_lanyard.png");
-    public static final String[] HAT_SIZES = {"xs", "s", "m", "l", "xl"};
+    public static final String[] HAT_SIZES = {"xs", "s", "m", "l", "xl", "golem"};
     public static final ResourceLocation CRATE = HeadInAJar.id("entity/staff_crate");
     /**
      * The sheet's regions (px of 16): the full badge's face (its frame by grade is {@link StaffBadge#FRAMES}, at the same

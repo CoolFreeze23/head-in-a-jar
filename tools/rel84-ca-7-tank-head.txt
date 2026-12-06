@@ -1,0 +1,143 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: dn84-tank-1-head as it was, each film at 20 frames a second (fpscap).
+# 0.8.4 the Downsizing Tank, film and board 1: a cat's head through the Tank. The Tank in a row with a copper block, a
+# cauldron, glass and an iron block; loaded by real clicks in its screen (head, dry sponge, saline); the first run
+# filmed every frame (the head shrinking 1.0 to 0.6, the gauge, the sponge, the brine);
+# then a second run for stills at noon and midnight, mid-run and done, from 5 and 8 blocks.
+# Setup: noon frozen, mobs off; blocks placed and the Tank's power filled by command (no press makes FE).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+setblock -4 -60 5 minecraft:copper_block
+setblock -2 -60 5 minecraft:cauldron
+setblock 0 -60 5 headinajar:downsizing_tank[facing=north]
+setblock 2 -60 5 minecraft:glass
+setblock 2 -59 5 minecraft:glass
+setblock 4 -60 5 minecraft:iron_block
+wait 10
+data merge block 0 -60 5 {Energy:40000}
+inspect block 0 -60 5
+inspect block 0 -59 5
+give @s headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat"}] 2
+give @s minecraft:sponge 2
+give @s headinajar:saline_bottle 2
+hud off
+# --- empty, at rest, by day ---
+tp @s 0 -60 0 0 0
+wait 5
+lookpos 0.5 -59 5.5
+wait 25
+shot day_rest_5
+tp @s 0 -60 -3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 10
+shot day_rest_8
+# --- loading it by real clicks ---
+tp @s 0 -60 3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 5
+key use
+wait 10
+slots
+slot item:headinajar:jarred_head shift
+slot item:minecraft:sponge shift
+slot item:headinajar:saline_bottle shift
+wait 5
+hud on
+shot screen_loaded
+hud off
+press escape
+wait 5
+inspect block 0 -60 5
+# --- the first run, filmed every frame (a minute) ---
+tp @s -1.2 -60 3.2 0 0
+wait 2
+lookpos 0.5 -59.3 5.5
+fpscap 20
+frames tank_head 1260
+wait 1260
+wait 30
+inspect block 0 -60 5
+shot day_done_close
+# --- the trays emptied and the second head loaded, by real clicks (the second sponge and saline went in with the
+# first: a shift-click moves the whole stack); the power topped up again by command ---
+data merge block 0 -60 5 {Energy:40000}
+tp @s 0 -60 3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 5
+key use
+wait 10
+slot 3 shift
+slot 4 shift
+slot 5 shift
+slot item:headinajar:jarred_head@cat shift
+wait 5
+slots
+press escape
+wait 5
+# --- mid-run by day (the run is 1200 ticks: shots near 50%) ---
+tp @s 0 -60 0 0 0
+wait 5
+lookpos 0.5 -59 5.5
+wait 540
+inspect block 0 -60 5
+shot day_run_5
+tp @s 0 -60 -3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 5
+shot day_run_8
+tp @s -1.2 -60 3.2 0 0
+wait 3
+lookpos 0.5 -59.3 5.5
+wait 5
+shot day_run_close
+hud on
+shot jade_run_close
+hud off
+# --- by night ---
+time set 18000
+wait 25
+shot night_run_close
+tp @s 0 -60 0 0 0
+wait 5
+lookpos 0.5 -59 5.5
+wait 10
+shot night_run_5
+tp @s 0 -60 -3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 5
+shot night_run_8
+wait 600
+inspect block 0 -60 5
+tp @s 0 -60 0 0 0
+wait 5
+lookpos 0.5 -59 5.5
+wait 10
+shot night_done_5
+time set 6000
+wait 25
+shot day_done_5
+tp @s 0 -60 -3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 10
+shot day_done_8
+# --- what the item and the Tank say ---
+hud on
+tp @s 0 -60 2.5 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+wait 10
+shot jade_done

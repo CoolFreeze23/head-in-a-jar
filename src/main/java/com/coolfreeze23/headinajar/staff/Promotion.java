@@ -410,6 +410,8 @@ public final class Promotion {
         headFile.career.link = file.number;
         headFile.note("promoted", day, "");
         Staff.write(head, headFile);
+        // 0.8.4: a giant's head is reduced on intake here too; an oversize head gets its bell
+        com.coolfreeze23.headinajar.form.BigHeads.admit(head, level, player);
         // off the workforce: the lanyard and a Hard Hat come back to the presser; the roster and the index forget it
         Workforce.discharge(mob);
         com.coolfreeze23.headinajar.form.FormActions.give(player, new ItemStack(com.coolfreeze23.headinajar.registry.WorkRegistry.STAFF_LANYARD.get()));

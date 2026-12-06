@@ -1,0 +1,58 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 client operator A, fix check 3: Jade over a hosted ghast, a hosted happy ghast and a hosted bat names the
+# fitting ("Fitting: Lookout Neck", "Lookout Neck, Rideshare Issue", "Night Shift Mast"), in English and Portuguese.
+# Setup (named): the hosts made by hostify and held still (NoAI) so the crosshair stays on them; noon; the aim by lookat.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+tp @s 0.5 -60 -8.5 0 0
+wait 20
+hostify minecraft:ghast 0 -58 4
+wait 5
+hostify minecraft:happy_ghast 12 -58 4
+wait 5
+hostify minecraft:bat 24 -59 0
+wait 5
+kill @e[type=minecraft:slime]
+execute as @e[type=!player] run data merge entity @s {NoAI:1b}
+wait 30
+inspect near all 40
+hud on
+lookat ghast 2
+wait 20
+shot j_ghast_en
+tp @s 12.5 -60 -8.5 0 0
+wait 10
+lookat happy_ghast 2
+wait 20
+shot j_happy_en
+tp @s 24.5 -60 -3.5 0 0
+wait 10
+lookat bat 0.4
+wait 20
+shot j_bat_en
+lang pt_br
+wait 20
+lookat bat 0.4
+wait 20
+shot j_bat_pt
+tp @s 0.5 -60 -8.5 0 0
+wait 10
+lookat ghast 2
+wait 20
+shot j_ghast_pt
+tp @s 12.5 -60 -8.5 0 0
+wait 10
+lookat happy_ghast 2
+wait 20
+shot j_happy_pt
+lang en_us
+wait 10

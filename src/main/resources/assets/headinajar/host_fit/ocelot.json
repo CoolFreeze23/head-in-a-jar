@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "entity": "minecraft:ocelot",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      8.0,
+      6.0
+    ],
+    "rot": [
+      -90.0,
+      0.0,
+      0.0
+    ],
+    "upright": 1
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_harness",
+      "texture": "stables_harness",
+      "bones": [
+        "cat"
+      ],
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        8.0,
+        6.0
+      ],
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

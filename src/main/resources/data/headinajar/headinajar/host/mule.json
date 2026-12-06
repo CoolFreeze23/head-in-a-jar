@@ -2,8 +2,8 @@
   "entity": "minecraft:mule",
   "neck": [
     0,
-    1.45,
-    0.55
+    1.725,
+    0.8166
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

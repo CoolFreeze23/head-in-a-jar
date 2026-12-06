@@ -21,7 +21,7 @@ import java.util.Optional;
  */
 public record HostDefinition(ResourceLocation entity, List<Double> neck, String blood, float decayPerMinute, Map<String, Double> attributes,
                              List<String> flags, List<String> drawbacks, Optional<Ability> primary, Optional<Ability> secondary,
-                             List<String> neutralTo) {
+                             List<String> neutralTo, List<Double> neckReduced) {
 
     /** An ability: a type the mod implements, with a cooldown in ticks and free parameters. */
     public record Ability(String type, int cooldown, Map<String, Double> params) {
@@ -46,12 +46,19 @@ public record HostDefinition(ResourceLocation entity, List<Double> neck, String 
             Codec.STRING.listOf().optionalFieldOf("drawbacks", List.of()).forGetter(HostDefinition::drawbacks),
             Ability.CODEC.optionalFieldOf("primary").forGetter(HostDefinition::primary),
             Ability.CODEC.optionalFieldOf("secondary").forGetter(HostDefinition::secondary),
-            Codec.STRING.listOf().optionalFieldOf("neutral_to", List.of()).forGetter(HostDefinition::neutralTo)
+            Codec.STRING.listOf().optionalFieldOf("neutral_to", List.of()).forGetter(HostDefinition::neutralTo),
+            // 0.8.4: where a downsized head's jar sits on a small body (its small fitting's seat); none on other bodies
+            Codec.DOUBLE.listOf().optionalFieldOf("neck_reduced", List.of()).forGetter(HostDefinition::neckReduced)
     ).apply(i, HostDefinition::new));
 
     /** The neck relative to the host's feet (x right, y up, z forward), or null to use the default. */
     public Vec3 neckOffset() {
         return neck.size() == 3 ? new Vec3(neck.get(0), neck.get(1), neck.get(2)) : null;
+    }
+
+    /** 0.8.4: the neck a downsized head sits at (as {@link #neckOffset}), or null where it sits at the usual neck. */
+    public Vec3 neckReducedOffset() {
+        return neckReduced.size() == 3 ? new Vec3(neckReduced.get(0), neckReduced.get(1), neckReduced.get(2)) : null;
     }
 
     public boolean has(String flag) {

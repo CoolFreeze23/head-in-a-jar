@@ -69,6 +69,16 @@ public class ClientSetup {
             }
         }));
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, com.coolfreeze23.headinajar.Config.CLIENT_SPEC);
+        // 0.8.4: the client's own options (the host fittings among them) from the mods list; the server's are not shown
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, (mod, parent) -> {
+            for (net.neoforged.fml.config.ModConfig config : net.neoforged.fml.config.ModConfigs.getModConfigs(mod.getModId())) {
+                if (config.getSpec() == com.coolfreeze23.headinajar.Config.CLIENT_SPEC) {
+                    return new net.neoforged.neoforge.client.gui.ConfigurationScreen.ConfigurationSectionScreen(parent,
+                            net.neoforged.fml.config.ModConfig.Type.CLIENT, config, net.minecraft.network.chat.Component.translatable("headinajar.configuration.title"));
+                }
+            }
+            return parent;
+        });
         NeoForge.EVENT_BUS.register(ClientEvents.class);
         NeoForge.EVENT_BUS.register(SocketClient.class);
         NeoForge.EVENT_BUS.register(ClientRefusals.class);
@@ -78,10 +88,13 @@ public class ClientSetup {
         NeoForge.EVENT_BUS.addListener(com.coolfreeze23.headinajar.client.genes.NightShiftClient::movement); // Rampage: no sneaking on a streak
         com.coolfreeze23.headinajar.client.fx.FxClient.init(modBus);
         com.coolfreeze23.headinajar.client.airship.GhastLooks.init(modBus); // 0.8.3: the company ghast's looks
+        com.coolfreeze23.headinajar.client.hostfit.HostFitClient.init(modBus); // 0.8.4: a jar fitted to its host's body
+        com.coolfreeze23.headinajar.client.copper.GolemLooks.init(modBus); // 0.8.4: the copper golem's looks
         RootingOutlines.init(); // a pig's Rooting: outlines for its pilot alone (0.6.3)
         ArchiveClient.init(modBus); // the archive (0.8.2): the Mirror Image and its double vision
         PictogramClient.register(); // the pictures on containers (0.8.2)
         com.coolfreeze23.headinajar.client.jars.JarsClient.init(modBus); // the jars and the Cradle (0.8.3)
+        com.coolfreeze23.headinajar.client.copper.CopperLooks.init(modBus); // the statues' and the furniture's looks (0.8.4)
     }
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -94,6 +107,7 @@ public class ClientSetup {
         event.registerBlockEntityRenderer(ModRegistry.CHAIR_BE.get(), SeparationChairRenderer::new);
         MachineRenderers.register(event);
         MachineRenderers3.register(event);
+        DownsizingTankClient.register(event);
         MachineRenderers4.register(event);
         GantryClient.register(event);
         event.registerBlockEntityRenderer(ModRegistry.JARRED_HEAD_BE.get(), JarredHeadRenderer::new);
@@ -108,6 +122,11 @@ public class ClientSetup {
 
     private static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(JarModel.JAR, JarModel::jar);
+        event.registerLayerDefinition(JarModel.REDUCED, JarModel::reduced);
+        for (int i = 0; i < JarModel.BELL.length; i++) {
+            int n = JarModel.BELL_ROOM[i];
+            event.registerLayerDefinition(JarModel.BELL[i], () -> JarModel.bell(n));
+        }
         event.registerLayerDefinition(JarModel.HEAD, JarModel::head);
         event.registerLayerDefinition(JarModel.STUMP, JarModel::stump);
         event.registerLayerDefinition(JarModel.GOGGLES, JarModel::goggles);

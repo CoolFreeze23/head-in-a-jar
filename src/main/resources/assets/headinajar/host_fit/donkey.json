@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "entity": "minecraft:donkey",
+  "hide": [
+    {
+      "field": "headParts",
+      "path": "head"
+    },
+    {
+      "field": "headParts",
+      "path": "mane"
+    },
+    {
+      "field": "headParts",
+      "path": "upper_mouth"
+    },
+    {
+      "field": "headParts",
+      "path": "left_saddle_mouth"
+    },
+    {
+      "field": "headParts",
+      "path": "right_saddle_mouth"
+    },
+    {
+      "field": "headParts",
+      "path": "left_saddle_line"
+    },
+    {
+      "field": "headParts",
+      "path": "right_saddle_line"
+    },
+    {
+      "field": "headParts",
+      "path": "head_saddle"
+    },
+    {
+      "field": "headParts",
+      "path": "mouth_saddle_wrap"
+    }
+  ],
+  "seat": {
+    "bone": {
+      "field": "headParts",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      -9.761,
+      3.094
+    ],
+    "rot": [
+      -30.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.7
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_yoke",
+      "texture": "stables_yoke_pack",
+      "bones": [
+        "yoke"
+      ],
+      "bone": {
+        "field": "headParts",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        -6.0,
+        1.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "stables_yoke",
+      "texture": "stables_yoke_pack",
+      "bones": [
+        "socket"
+      ],
+      "bone": {
+        "field": "headParts",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        -9.761,
+        3.094
+      ],
+      "rot": [
+        -30.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "head": false
+}

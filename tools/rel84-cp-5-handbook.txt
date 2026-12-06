@@ -1,0 +1,137 @@
+@world flat
+@gamemode creative
+@observe 5
+@clean
+# 0.8.4 client pass 5: Form 52-C (the Copper Addendum, Human Resources) in the Employee Handbook, in Brazilian
+# Portuguese (and English beside it), at GUI scale 3 (the pack profile's) and 2: does every page fit?
+# Real input: the book used from the hotbar; the category and entry buttons clicked. Setup: the book given; the pages
+# opened by /open-patchouli-book (a page a spread); the language and GUI scale switched by the harness.
+wait 40
+/tp @s 0.5 -60 0.5 0 10
+/give @s patchouli:guide_book[patchouli:book="headinajar:handbook"]
+hotbar 1
+wait 5
+lang pt_br full
+guiscale 3
+wait 10
+key use
+wait 15
+mouse 0 0
+shot k_pt_br_g3_landing
+widgets
+widget "Recursos Humanos"
+wait 10
+mouse 0 0
+shot k_pt_br_g3_hr
+widgets
+widget "Aditivo de Cobre"
+wait 10
+mouse 0 0
+shot k_pt_br_g3_click_entry
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 0
+wait 12
+mouse 0 0
+shot k_pt_br_g3_p0
+press escape
+wait 3
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 2
+wait 12
+mouse 0 0
+shot k_pt_br_g3_p2
+press escape
+wait 3
+lang pt_br full
+guiscale 2
+wait 10
+key use
+wait 15
+mouse 0 0
+shot k_pt_br_g2_landing
+widgets
+widget "Recursos Humanos"
+wait 10
+mouse 0 0
+shot k_pt_br_g2_hr
+widgets
+widget "Aditivo de Cobre"
+wait 10
+mouse 0 0
+shot k_pt_br_g2_click_entry
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 0
+wait 12
+mouse 0 0
+shot k_pt_br_g2_p0
+press escape
+wait 3
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 2
+wait 12
+mouse 0 0
+shot k_pt_br_g2_p2
+press escape
+wait 3
+lang en_us full
+guiscale 3
+wait 10
+key use
+wait 15
+mouse 0 0
+shot k_en_us_g3_landing
+widgets
+widget "Human Resources"
+wait 10
+mouse 0 0
+shot k_en_us_g3_hr
+widgets
+widget "Copper Addendum"
+wait 10
+mouse 0 0
+shot k_en_us_g3_click_entry
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 0
+wait 12
+mouse 0 0
+shot k_en_us_g3_p0
+press escape
+wait 3
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 2
+wait 12
+mouse 0 0
+shot k_en_us_g3_p2
+press escape
+wait 3
+lang en_us full
+guiscale 2
+wait 10
+key use
+wait 15
+mouse 0 0
+shot k_en_us_g2_landing
+widgets
+widget "Human Resources"
+wait 10
+mouse 0 0
+shot k_en_us_g2_hr
+widgets
+widget "Copper Addendum"
+wait 10
+mouse 0 0
+shot k_en_us_g2_click_entry
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 0
+wait 12
+mouse 0 0
+shot k_en_us_g2_p0
+press escape
+wait 3
+/open-patchouli-book @s headinajar:handbook headinajar:hr/copper_addendum 2
+wait 12
+mouse 0 0
+shot k_en_us_g2_p2
+press escape
+wait 3

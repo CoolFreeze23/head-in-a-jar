@@ -47,7 +47,7 @@ public final class SecondeeLayer {
     /** How far a dry head sinks in its jar (px) and hangs (degrees, down). */
     public static final float DRY_SAG = 2, DRY_PITCH = 15;
     /** The Hard Hat over the lid: where {@code JarRenderer.helmet} puts a jar's helmet. */
-    private static final double HAT_Y = 0.98;
+    private static final double HAT_Y = 0.98, HAT_Y_REDUCED = 0.6;
     private static final float HAT_SCALE = 0.62f;
     /**
      * The badge clipped to the front of the ring, hanging down over the neck: its frame's top at the ring's top (the ring
@@ -126,10 +126,19 @@ public final class SecondeeLayer {
         boolean compact = rider != null ? rider.getData(ModRegistry.JAR_STATE).compact() : seated && s.compact;
         Vec3 at = Hosts.neck(host).yRot(-bodyYaw * Mth.DEG_TO_RAD);
         pose.pushPose();
-        pose.translate(at.x, at.y, at.z);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
+        // 0.8.4: a fitted host's collar is its fitting's seat, on the body part it follows, as drawn just now
+        boolean fitted = com.coolfreeze23.headinajar.client.hostfit.HostFit.atSeat(pose, host);
+        if (!fitted) {
+            pose.translate(at.x, at.y, at.z);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
+        }
         float twist = CollarRing.twist(host, pt);
-        if (rider == null) CollarRing.render(pose, buffers, light, host, compact, pt);
+        // 0.8.4: a downsized head sits in a Reducer Bushing, not the ring (the fitting's layer draws it on a fitted host)
+        boolean reduced = seated && com.coolfreeze23.headinajar.form.Downsizing.reduced(s.jar);
+        if (reduced) compact = true;
+        if (reduced) {
+            if (!fitted) com.coolfreeze23.headinajar.client.hostfit.HostFitLayer.bushing(pose, buffers, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+        } else if (rider == null && !(fitted && com.coolfreeze23.headinajar.client.hostfit.HostFit.ringless(host))) CollarRing.render(pose, buffers, light, host, compact, pt);
         CollarCanister.render(pose, buffers, light, compact, s.canister, twist);
         if (seated) {
             // the badge turns with the ring (the ring's twist is about its own flipped axes: the other way round here)
@@ -145,8 +154,8 @@ public final class SecondeeLayer {
             }
             // 0.7.2 strikes: the Rep's rosette, the chant's bob (it moves the jar and hat drawn next) and the sign taped to the jar
             com.coolfreeze23.headinajar.client.StrikeClient.collar(host, s, pose, buffers, light, compact, twist, pt);
-            jar(host, s, pt, pose, buffers, light, bodyYaw);
-            hat(host, pose, buffers, light);
+            jar(host, s, pt, pose, buffers, light, fitted ? com.coolfreeze23.headinajar.client.hostfit.HostFit.seatYaw(host, bodyYaw) : bodyYaw);
+            hat(host, pose, buffers, light, reduced);
         }
         pose.popPose();
     }
@@ -174,13 +183,17 @@ public final class SecondeeLayer {
         JarredHeadRenderer.drawJar(s.head, s.villager, s.size, s.jar, pose, buffers, light, age, yaw, pitch, 1, extra);
     }
 
-    /** A Hard Hat in the head slot, on the jar's lid where a jar's Hat Mount wears a helmet. */
-    private static void hat(LivingEntity host, PoseStack pose, MultiBufferSource buffers, int light) {
+    /**
+     * A Hard Hat in the head slot, on the jar's lid where a jar's Hat Mount wears a helmet; on a Reduced Jar, on its lower
+     * lid at the downsized head's size (as {@code JarRenderer.helmet} wears one).
+     */
+    private static void hat(LivingEntity host, PoseStack pose, MultiBufferSource buffers, int light, boolean reduced) {
         ItemStack helmet = host.getItemBySlot(EquipmentSlot.HEAD);
         if (!helmet.is(WorkRegistry.HARD_HAT.get())) return;
         pose.pushPose();
-        pose.translate(0, HAT_Y, 0);
-        pose.scale(HAT_SCALE, HAT_SCALE, HAT_SCALE);
+        pose.translate(0, reduced ? HAT_Y_REDUCED : HAT_Y, 0);
+        float k = HAT_SCALE * (reduced ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1);
+        pose.scale(k, k, k);
         Minecraft.getInstance().getItemRenderer().renderStatic(helmet, ItemDisplayContext.HEAD, light, OverlayTexture.NO_OVERLAY, pose, buffers,
                 host.level(), host.getId());
         pose.popPose();

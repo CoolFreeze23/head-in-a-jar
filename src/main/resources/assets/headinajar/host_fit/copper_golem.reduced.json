@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "entity": "minecraft:copper_golem",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body"
+    },
+    "at": [
+      0.0,
+      -10.0,
+      0.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "personnel_copper_bracket_small",
+      "texture": "personnel_copper_bracket_small",
+      "bones": [
+        "bracket"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "body"
+      },
+      "at": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "personnel_copper_bracket_small",
+      "texture": "personnel_copper_bracket_small",
+      "bones": [
+        "socket"
+      ],
+      "seat": true
+    }
+  ],
+  "size": "reduced"
+}

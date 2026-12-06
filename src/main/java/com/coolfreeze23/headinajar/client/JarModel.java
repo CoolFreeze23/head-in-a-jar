@@ -62,6 +62,73 @@ public final class JarModel {
         return LayerDefinition.create(mesh, 64, 64);
     }
 
+    /**
+     * 0.8.4: the Reduced Jar, its own model at whole pixels (never the jar above drawn smaller), for a downsized head:
+     * 8 px of glass where the Life Support Jar shows 13, 7 tall, on a 9 px steel base, 10 px to the valve's top, so the
+     * head at 0.6 (4.8 px, 5.3 with the hat layer) turns right round inside it. Its base's underside is at y = 24 and its
+     * saline's bottom at 23, as the other jars' are. Texture {@code jar_reduced.png}, 64x64, laid out as {@link #jar()}'s.
+     */
+    public static final ModelLayerLocation REDUCED = new ModelLayerLocation(HeadInAJar.id("jar"), "reduced");
+    /** The Reduced Jar's full saline's top (px, y down): its own level, as the other jars' {@code SALINE_TOP}. */
+    public static final float REDUCED_SALINE_TOP = 18.0f;
+
+    public static LayerDefinition reduced() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("frame", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.5f, 23.0f, -4.5f, 9, 1, 9)          // base plate (steel)
+                .texOffs(0, 12).addBox(-4.5f, 15.0f, -4.5f, 9, 1, 9)         // lid (the stencilled 60% on top)
+                .texOffs(44, 0).addBox(-1.0f, 14.0f, -1.0f, 2, 1, 2)          // valve
+                .texOffs(44, 5).addBox(4.0f, 18.0f, -0.5f, 1, 4, 1)           // side pipe, right
+                .texOffs(52, 5).addBox(-5.0f, 18.0f, -0.5f, 1, 4, 1)          // side pipe, left
+                .texOffs(44, 14).addBox(-1.0f, 22.0f, 4.0f, 2, 1, 1),         // status light
+                PartPose.ZERO);
+        root.addOrReplaceChild("fluid", CubeListBuilder.create()
+                .texOffs(0, 46).addBox(-3.5f, REDUCED_SALINE_TOP, -3.5f, 7, 23 - REDUCED_SALINE_TOP, 7),
+                PartPose.ZERO);
+        root.addOrReplaceChild("glass", CubeListBuilder.create()
+                .texOffs(0, 24).addBox(-4.0f, 16.0f, -4.0f, 8, 7, 8),
+                PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /**
+     * 0.8.4: the Overflow Bells, for a head too big for its jar's glass (a ravager's, a sniffer's), at its true size. Each
+     * its own model at whole pixels, {@code n} px of room inside (16, 24: one block, one and a half), standing on
+     * the ground where the jar would: a steel collar {@code n+6} across and 3 tall (y 21..24, the head's neck on its top),
+     * {@code n+2} of glass on it up to y {@code 19-n}, a steel post up each corner (1 px in from the collar's edge), a lid
+     * {@code n+6} across and the jar's
+     * copper valve on it, 4 x 2. The saline stands 1 px in from the glass, up to {@code 20-n}. Textures
+     * {@code jar_bell_s/m.png}, 256x256, one layout for both (art/entity/jar_bell). There is no Bell L: two blocks of glass
+     * on a one-block jar read on film as something a player walks through, so a head too big for the M is a giant's,
+     * reduced on intake (form/BigHeads).
+     */
+    public static final ModelLayerLocation[] BELL = {new ModelLayerLocation(HeadInAJar.id("jar"), "bell_s"),
+            new ModelLayerLocation(HeadInAJar.id("jar"), "bell_m")};
+    public static final int[] BELL_ROOM = {16, 24};
+
+    public static LayerDefinition bell(int n) {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        float c = (n + 6) / 2f, g = (n + 2) / 2f, top = 19 - n;
+        root.addOrReplaceChild("frame", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-c, 21.0f, -c, n + 6, 3, n + 6)                  // collar
+                .texOffs(0, 42).addBox(-c, top - 1, -c, n + 6, 1, n + 6)              // lid
+                .texOffs(160, 0).addBox(-2.0f, top - 3, -2.0f, 4, 2, 4)               // valve
+                .texOffs(160, 8).addBox(g, top, g, 1, n + 2, 1)                       // post, back left
+                .texOffs(160, 8).addBox(-g - 1, top, g, 1, n + 2, 1)                  // post, back right
+                .texOffs(160, 8).addBox(g, top, -g - 1, 1, n + 2, 1)                  // post, front left
+                .texOffs(160, 8).addBox(-g - 1, top, -g - 1, 1, n + 2, 1),            // post, front right
+                PartPose.ZERO);
+        root.addOrReplaceChild("fluid", CubeListBuilder.create()
+                .texOffs(0, 151).addBox(-n / 2f, top + 1, -n / 2f, n, n + 1, n),
+                PartPose.ZERO);
+        root.addOrReplaceChild("glass", CubeListBuilder.create()
+                .texOffs(0, 82).addBox(-g, top, -g, n + 2, n + 2, n + 2),
+                PartPose.ZERO);
+        return LayerDefinition.create(mesh, 256, 256);
+    }
+
     public static LayerDefinition head() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();

@@ -57,6 +57,12 @@ public class JarredHeadItem extends Item {
         return stack;
     }
 
+    /** The stored creature's record on a jarred head item (empty when there is none). */
+    public static CompoundTag entityTag(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? new CompoundTag() : data.getUnsafe().getCompound("Entity");
+    }
+
     /** The jar recorded on a jarred head item (a Life Support Jar when none is). */
     public static String jar(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
@@ -144,6 +150,21 @@ public class JarredHeadItem extends Item {
         if (type == EntityType.VILLAGER) tooltip.add(Component.translatable("item.headinajar.jarred_head.trades").withStyle(ChatFormatting.GREEN));
         var jar = BuiltInRegistries.ITEM.getOptional(ResourceLocation.tryParse(jar(stack)));
         jar.ifPresent(item -> tooltip.add(Component.translatable("item.headinajar.jarred_head.jar", item.getDescription()).withStyle(ChatFormatting.GRAY)));
+        // 0.8.4: a downsized head says when, and how much of it is left
+        long downsized = com.coolfreeze23.headinajar.form.Downsizing.day(stack);
+        if (com.coolfreeze23.headinajar.form.Downsizing.reduced(stack)) {
+            tooltip.add(Component.translatable("item.headinajar.jarred_head.downsized",
+                    downsized < 0 ? "?" : com.coolfreeze23.headinajar.staff.Staff.shown(downsized)).withStyle(ChatFormatting.RED));
+        }
+        // 0.8.4: a giant's head says it was reduced on intake (its record, or the same rule before records began); an
+        // oversize head, its bell
+        if (type != null && com.coolfreeze23.headinajar.form.BigHeads.giant(type, entityTag(stack))) {
+            int intake = com.coolfreeze23.headinajar.form.BigHeads.recorded(stack);
+            tooltip.add((intake >= 0 ? Component.translatable("item.headinajar.jarred_head.intake", intake)
+                    : Component.translatable("item.headinajar.jarred_head.intake_old", com.coolfreeze23.headinajar.form.BigHeads.percent(type, entityTag(stack)))).withStyle(ChatFormatting.RED));
+        } else if (type != null && com.coolfreeze23.headinajar.form.BigHeads.oversize(type, entityTag(stack))) {
+            tooltip.add(Component.translatable("item.headinajar.jarred_head.bell").withStyle(ChatFormatting.GRAY));
+        }
         var file = com.coolfreeze23.headinajar.staff.Staff.of(stack);
         // a discontinued model has no department on file any more (its row went with its creature): it says so
         if (file != null) tooltip.add(Component.translatable("item.headinajar.jarred_head.staff", com.coolfreeze23.headinajar.staff.Staff.number(file.number),

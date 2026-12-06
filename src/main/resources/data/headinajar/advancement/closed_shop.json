@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:collective_bargaining",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "closed_shop"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:honeycomb"
+    },
+    "title": {
+      "translate": "advancements.headinajar.closed_shop.title",
+      "fallback": "Closed Shop"
+    },
+    "description": {
+      "translate": "advancements.headinajar.closed_shop.description",
+      "fallback": "Settle a strike after hiring the copper golem it named"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

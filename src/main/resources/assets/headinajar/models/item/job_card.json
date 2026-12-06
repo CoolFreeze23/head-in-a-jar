@@ -6,33 +6,39 @@
   "overrides": [
     {
       "predicate": {
-        "headinajar:job": 0.2
+        "headinajar:job": 0.16666666666666666
       },
       "model": "headinajar:item/job_card_hauling"
     },
     {
       "predicate": {
-        "headinajar:job": 0.4
+        "headinajar:job": 0.3333333333333333
       },
       "model": "headinajar:item/job_card_sorting"
     },
     {
       "predicate": {
-        "headinajar:job": 0.6
+        "headinajar:job": 0.5
       },
       "model": "headinajar:item/job_card_farming"
     },
     {
       "predicate": {
-        "headinajar:job": 0.8
+        "headinajar:job": 0.6666666666666666
       },
       "model": "headinajar:item/job_card_security"
     },
     {
       "predicate": {
-        "headinajar:job": 1.0
+        "headinajar:job": 0.8333333333333334
       },
       "model": "headinajar:item/job_card_survey"
+    },
+    {
+      "predicate": {
+        "headinajar:job": 1.0
+      },
+      "model": "headinajar:item/job_card_contract_sorting"
     }
   ]
 }

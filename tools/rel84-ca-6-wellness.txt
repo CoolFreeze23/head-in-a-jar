@@ -1,0 +1,230 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A, show a friend 4 (cp2's film, plus stills from below and from 30 blocks): the Wellness Programme filmed from the same camera as the integrated board (3.5 1.4 -10.5 off the rod,
+# looking at it), a frame a tick (fpscap 20), from the golems standing with their arms out, through the bolt and the
+# flash, to their walk back to work. Real input: the Time Clock placed, the Clipboard bound, a lightning rod placed and
+# marked as a Wellness Point; four copper golems built by hand and hired by the Staff Lanyard. Setup (named): noon
+# frozen, mobs and weather cycle off; each new golem held still (NoAI) for its hire; the Grievance by the operator's
+# check verb; the storm by /weather thunder; the bolt summoned over the rod (in the flat smoke world the storm's own
+# bolts do not fall); the camera a creative player in the air.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with minecraft:lightning_rod
+item replace entity @s hotbar.3 with headinajar:staff_lanyard 4
+item replace entity @s hotbar.4 with minecraft:exposed_copper
+item replace entity @s hotbar.5 with minecraft:weathered_copper 2
+item replace entity @s hotbar.6 with minecraft:copper_block
+item replace entity @s hotbar.7 with minecraft:carved_pumpkin 4
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+tp @s 0.5 -60 -9.5 0 30
+wait 3
+hotbar 3
+lookpos 0.5 -60.05 -6.5
+key use
+wait 10
+inspect block 0 -60 -7
+hotbar 2
+lookpos 0.5 -59.5 -6.5
+key use
+wait 10
+shot e_marked
+tp @s -3.5 -60 1.5 0 30
+wait 3
+hotbar 5
+lookpos -3.5 -60.05 4.5
+key use
+wait 5
+hotbar 8
+lookpos -3.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=-3.5,y=-60,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gExp"]}
+wait 10
+hotbar 4
+lookpos -3.5 -58.5 4.5
+key use
+wait 10
+tp @s 0.5 -60 1.5 0 30
+wait 3
+hotbar 6
+lookpos 0.5 -60.05 4.5
+key use
+wait 5
+hotbar 8
+lookpos 0.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=0.5,y=-60,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gWea"]}
+wait 10
+hotbar 4
+lookpos 0.5 -58.5 4.5
+key use
+wait 10
+tp @s 4.5 -60 1.5 0 30
+wait 3
+hotbar 6
+lookpos 4.5 -60.05 4.5
+key use
+wait 5
+hotbar 8
+lookpos 4.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=4.5,y=-60,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gGri"]}
+wait 10
+hotbar 4
+lookpos 4.5 -58.5 4.5
+key use
+wait 10
+tp @s 8.5 -60 1.5 0 30
+wait 3
+hotbar 7
+lookpos 8.5 -60.05 4.5
+key use
+wait 5
+hotbar 8
+lookpos 8.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=8.5,y=-60,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","gCop"]}
+wait 10
+hotbar 4
+lookpos 8.5 -58.5 4.5
+key use
+wait 10
+execute at @e[tag=gGri,limit=1] run tp @s ~ ~ ~-1
+wait 5
+grievanceforcheck worker
+stafffile copper_golem
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+hotbar 9
+tp @s 0.5 -60 -2.5 0 30
+wait 200
+cmdout execute as @e[tag=g] run data get entity @s Tags
+cmdout execute as @e[tag=g] run data get entity @s weather_state
+cmdout execute as @e[tag=g] run data get entity @s Pos
+bystander spawn 6 -60 -12 0
+wait 10
+bystander mark
+gamemode creative
+wait 5
+key jump
+wait 1
+key jump
+wait 5
+key jump hold 10
+wait 5
+hud off
+weather thunder
+wait 200
+cmdout execute as @e[tag=g] run data get entity @s Pos
+cmdout execute as @e[tag=g] run data get entity @s weather_state
+tp @s 7.5 -57 -14.5 30 20
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot w_ring_day
+tp @s 0.5 -59.0 -2.0 180 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot w_ring_front
+tp @s 0.5 -57 -17.5 0 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot w_far10
+tp @s 6.5 -58.4 -12 0 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot w_bystander_place
+execute at @e[tag=gGri,limit=1] run tp @s ~2 ~1.2 ~-2
+lookat copper_golem 0.4
+wait 10
+shot w_sitin
+tp @s 1.8 -59.8 -4.6 160 -20
+lookpos 0.5 -59.0 -6.5
+wait 5
+shot w_below
+tp @s 0.5 -53 -36.5 0 10
+lookpos 0.5 -59.5 -6.5
+wait 5
+shot w_far30
+tp @s 3.5 -58.6 -10.5 0 15
+lookpos 0.5 -59.4 -6.5
+wait 5
+fpscap 20
+frames f_bolt_day 280
+wait 100
+observe 120
+key use
+summon minecraft:lightning_bolt 0.5 -59 -6.5
+wait 225
+cmdout execute as @e[tag=g] run data get entity @s weather_state
+cmdout execute as @e[tag=g] run data get entity @s Health
+bystander packets headinajar:fx|lightning|worker_say|chat
+shot w_after_bolt
+fpscap 60
+tp @s 0.5 -59.0 -2.0 180 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot w_after_front
+weather clear
+time set 18000
+effect give @e[tag=g] minecraft:instant_health 1 1 true
+wait 60
+weather thunder
+wait 200
+cmdout execute as @e[tag=g] run data get entity @s Pos
+cmdout execute as @e[tag=g] run data get entity @s weather_state
+tp @s 7.5 -57 -14.5 30 20
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot n_ring
+tp @s 0.5 -59.0 -2.0 180 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot n_ring_front
+tp @s 0.5 -57 -17.5 0 10
+lookpos 0.5 -59.5 -6.5
+wait 10
+shot n_far10
+tp @s 3.5 -58.6 -10.5 0 15
+lookpos 0.5 -59.4 -6.5
+wait 5
+bystander mark
+fpscap 20
+frames f_bolt_night 280
+wait 100
+observe 120
+key use
+summon minecraft:lightning_bolt 0.5 -59 -6.5
+wait 225
+cmdout execute as @e[tag=g] run data get entity @s weather_state
+cmdout execute as @e[tag=g] run data get entity @s Health
+bystander packets headinajar:fx|lightning|worker_say|chat
+shot n_after_bolt
+fpscap 60
+hud on
+weather clear
+wait 60
+cmdout execute as @e[tag=g] run data get entity @s Pos
+report done

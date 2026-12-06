@@ -1,0 +1,206 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4, the bat's Sonar Dome, the board: (1) the roost: a downsized chicken's head seconded by real use (saw, collar,
+# broth, head) onto a hostified bat hanging under a stone ceiling, as anyone sees it; (2) a downsized stand-in player
+# riding a bat (a second player's jar, as others see it), standing on barriers three blocks up; (3) the player's own
+# downsized head flying a bat, as the rider sees it. Each by day and by night, close and from 10 blocks.
+# Setup verbs: hostify, jar, the operator's downsize, item modify (the head's jar made the Reduced Jar: no press does
+# that but the Downsizing Tank), mount, sync; the seconding and boarding by real use.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:bat 0 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+# --- (1) the roost: a ceiling, a bat hostified under it (it hangs as a bat does)
+fill -3 -57 57 3 -57 63 minecraft:deepslate_tiles
+fill -3 -56 57 3 -56 63 minecraft:stone
+tp @s 6 -60 66
+wait 20
+hostify minecraft:bat 0 -58 60
+wait 5
+kill @e[type=minecraft:slime]
+summon minecraft:chicken 0 -60 50 {NoAI:1b,Health:1f}
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with headinajar:secondment_collar
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+tp @s 0.5 -60 48.5 0 0
+wait 5
+lookat chicken 0.3
+hotbar 1
+key use
+wait 30
+item replace entity @s weapon.offhand with air
+kill @e[type=minecraft:slime]
+press e
+wait 8
+slot item:headinajar:jarred_head
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+item modify entity @s hotbar.7 {function:"minecraft:set_custom_data",tag:'{Jar:"headinajar:reduced_jar"}'}
+inspect me
+tp @s 0.5 -60 58.3 0 0
+wait 5
+lookat bat 0.5
+hotbar 6
+key use
+wait 30
+lookat bat 0.5
+hotbar 7
+key use
+wait 30
+lookat bat 0.5
+hotbar 8
+key use
+wait 40
+inspect near bat 8
+report == ROOST
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+tp @s 0.5 -60 44 0 0
+wait 25
+hud off
+watch 0.5 -58.3 57.0 0 -4
+wait 10
+shot r_front
+watch 4.0 -58.3 60.5 90 -2
+wait 10
+shot r_side
+watch 3.0 -58.1 58.0 45 4
+wait 10
+shot r_tq
+watch 1.9 -58.0 59.1 45 6
+wait 10
+shot r_close
+watch 2.4 -59.6 58.6 45 -26
+wait 10
+shot r_below
+watch 7.6 -56.5 53.4 45 10
+wait 10
+shot r_far10
+time set 18000
+wait 30
+watch 3.0 -58.1 58.0 45 4
+wait 10
+shot r_night_tq
+watch 1.9 -58.0 59.1 45 6
+wait 10
+shot r_night_close
+watch 7.6 -56.5 53.4 45 10
+wait 10
+shot r_night_far10
+time set 6000
+wait 30
+watch off
+hud on
+# --- (2) a downsized stand-in on a bat, on barriers three blocks up
+fill 38 -58 -2 43 -58 3 minecraft:barrier
+tp @s 46 -60 6
+wait 20
+hostify minecraft:bat 40 -57 0
+wait 5
+kill @e[type=minecraft:slime]
+bystander spawn 40 -57 2 180
+wait 10
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] 60 -60 -60
+headoffice downsize Bystander
+wait 25
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+bystander look 0 0
+kill @e[type=minecraft:slime]
+tp @s 40 -60 30
+wait 30
+report == BYSTANDER
+hud off
+watch 40.5 -56.2 4.0 180 4
+wait 10
+shot b_front
+watch 44.0 -56.2 0.5 90 4
+wait 10
+shot b_side
+watch 43.0 -55.6 3.0 135 14
+wait 10
+shot b_tq
+watch 38.0 -55.6 -2.0 -45 14
+wait 10
+shot b_back
+watch 42.0 -55.6 2.0 135 22
+wait 10
+shot b_close
+watch 42.3 -57.6 2.3 135 -20
+wait 10
+shot b_below
+watch 47.6 -54.0 7.6 135 14
+wait 10
+shot b_far10
+watch 44.0 -56.2 0.5 90 4
+wait 6
+burst b_side_flap 6
+time set 18000
+wait 30
+watch 43.0 -55.6 3.0 135 14
+wait 10
+shot b_night_tq
+watch 42.0 -55.6 2.0 135 22
+wait 10
+shot b_night_close
+watch 47.6 -54.0 7.6 135 14
+wait 10
+shot b_night_far10
+time set 6000
+wait 30
+watch off
+hud on
+# --- (3) the player's own downsized head flying a bat
+clear @s
+tp @s 0 -60 -30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+headoffice downsize @s
+wait 25
+tp @s 0.5 -60 -1.5 0 0
+wait 20
+lookat bat 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding bat
+look 0 0
+wait 20
+key jump hold 20
+wait 10
+hud off
+watch follow 2.30 1.25 2.30 135 15
+wait 8
+shot p_tq
+watch off
+view 1
+look 0 15
+wait 15
+shot p_rider3p
+view 0
+look 0 20
+wait 10
+shot p_rider1p
+hud on
+inspect me

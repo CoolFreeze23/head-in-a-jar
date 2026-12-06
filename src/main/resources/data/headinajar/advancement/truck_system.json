@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:pay_grade",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "truck_system"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:scrip"
+    },
+    "title": {
+      "translate": "advancements.headinajar.truck_system.title",
+      "fallback": "Truck System"
+    },
+    "description": {
+      "translate": "advancements.headinajar.truck_system.description",
+      "fallback": "Pay eight staff in Scrip on one dawn"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

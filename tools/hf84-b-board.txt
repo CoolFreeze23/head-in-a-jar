@@ -1,0 +1,952 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit board, Personnel & Heavy Plant: each fitted host, day and night, a second player's view (watch),
+# close and from 10 blocks, walking, and the rider's third-person view. Setup: noon frozen, no spawns, hosts made
+# by the setup saw (hostify) or summoned grown and sawn (key use), the jar by the setup verbs jar, mount and sync.
+# Undead that burn stand under a stone roof lit by light blocks.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- zombie at 0 0
+tp @s 6 -60 6
+wait 20
+fill -14 -51 -14 14 -51 14 minecraft:smooth_stone
+fill -14 -52 -14 14 -52 14 minecraft:light[level=15]
+fill -14 -56 -14 14 -56 14 minecraft:light[level=15]
+summon minecraft:zombie 0 -60 0 {IsBaby:0b,Health:1f,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+tp @s 0.5 -60 -2.5 0 0
+wait 5
+lookat zombie 1.0
+key use
+wait 10
+inspect near zombie 4
+wait 5
+# --- husk at 60 -60
+tp @s 66 -60 -54
+wait 20
+summon minecraft:husk 60 -60 -60 {IsBaby:0b,Health:1f,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+tp @s 60.5 -60 -62.5 0 0
+wait 5
+lookat husk 1.0
+key use
+wait 10
+inspect near husk 4
+wait 5
+# --- drowned at 120 -120
+tp @s 126 -60 -114
+wait 20
+fill 106 -51 -134 134 -51 -106 minecraft:smooth_stone
+fill 106 -52 -134 134 -52 -106 minecraft:light[level=15]
+fill 106 -56 -134 134 -56 -106 minecraft:light[level=15]
+summon minecraft:drowned 120 -60 -120 {IsBaby:0b,Health:1f,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+tp @s 120.5 -60 -122.5 0 0
+wait 5
+lookat drowned 1.0
+key use
+wait 10
+inspect near drowned 4
+wait 5
+# --- skeleton at 180 -180
+tp @s 186 -60 -174
+wait 20
+fill 166 -51 -194 194 -51 -166 minecraft:smooth_stone
+fill 166 -52 -194 194 -52 -166 minecraft:light[level=15]
+fill 166 -56 -194 194 -56 -166 minecraft:light[level=15]
+hostify minecraft:skeleton 180 -60 -180
+wait 5
+# --- stray at 240 -240
+tp @s 246 -60 -234
+wait 20
+fill 226 -51 -254 254 -51 -226 minecraft:smooth_stone
+fill 226 -52 -254 254 -52 -226 minecraft:light[level=15]
+fill 226 -56 -254 254 -56 -226 minecraft:light[level=15]
+hostify minecraft:stray 240 -60 -240
+wait 5
+# --- parched at 300 -300
+tp @s 306 -60 -294
+wait 20
+hostify minecraft:parched 300 -60 -300
+wait 5
+# --- piglin at 360 -360
+tp @s 366 -60 -354
+wait 20
+summon minecraft:piglin 360 -60 -360 {IsBaby:0b,Health:1f,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+tp @s 360.5 -60 -362.5 0 0
+wait 5
+lookat piglin 1.0
+key use
+wait 10
+inspect near piglin 4
+wait 5
+# --- villager at 420 -420
+tp @s 426 -60 -414
+wait 20
+hostify minecraft:villager 420 -60 -420
+wait 5
+# --- witch at 480 -480
+tp @s 486 -60 -474
+wait 20
+hostify minecraft:witch 480 -60 -480
+wait 5
+# --- enderman at 540 -540
+tp @s 546 -60 -534
+wait 20
+hostify minecraft:enderman 540 -60 -540
+wait 5
+# --- creaking at 600 -600
+tp @s 606 -60 -594
+wait 20
+summon minecraft:creaking 600 -60 -600 {Health:0.5f,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+tp @s 600.5 -60 -602.5 0 0
+wait 5
+lookat creaking 1.0
+key use
+wait 10
+inspect near creaking 4
+wait 5
+# --- iron_golem at 660 -660
+tp @s 666 -60 -654
+wait 20
+hostify minecraft:iron_golem 660 -60 -660
+wait 5
+# --- copper_golem at 720 -720
+tp @s 726 -60 -714
+wait 20
+hostify minecraft:copper_golem 720 -60 -720
+wait 5
+# --- ravager at 780 -780
+tp @s 786 -60 -774
+wait 20
+hostify minecraft:ravager 780 -60 -780
+wait 5
+# --- warden at 840 -840
+tp @s 846 -60 -834
+wait 20
+hostify minecraft:warden 840 -60 -840
+wait 5
+# --- sniffer at 900 -900
+tp @s 906 -60 -894
+wait 20
+hostify minecraft:sniffer 900 -60 -900
+wait 5
+tp @s 0 -60 -30
+wait 10
+jar
+wait 20
+# === zombie
+report == HOST zombie
+tp @s 0.5 -60 -1.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding zombie
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot zombie_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot zombie_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot zombie_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot zombie_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot zombie_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot zombie_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst zombie_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot zombie_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:zombie,limit=1,sort=nearest]
+wait 20
+# === husk
+report == HOST husk
+tp @s 60.5 -60 -61.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding husk
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.76 0.00 90 2
+wait 6
+shot husk_side
+watch follow 0.00 1.76 3.20 180 2
+wait 6
+shot husk_front
+watch follow 2.27 2.16 2.27 135 9
+wait 6
+shot husk_tq
+watch follow 1.34 2.26 1.34 135 18
+wait 6
+shot husk_close
+watch follow 7.07 3.66 7.07 135 11
+wait 6
+shot husk_far
+time set 18000
+wait 30
+watch follow 2.27 2.16 2.27 135 9
+wait 4
+shot husk_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.76 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst husk_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot husk_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:husk,limit=1,sort=nearest]
+wait 20
+# === drowned
+report == HOST drowned
+tp @s 120.5 -60 -121.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding drowned
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot drowned_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot drowned_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot drowned_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot drowned_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot drowned_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot drowned_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst drowned_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot drowned_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:drowned,limit=1,sort=nearest]
+wait 20
+# === skeleton
+report == HOST skeleton
+tp @s 180.5 -60 -181.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding skeleton
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot skeleton_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot skeleton_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot skeleton_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot skeleton_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot skeleton_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot skeleton_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst skeleton_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot skeleton_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:skeleton,limit=1,sort=nearest]
+wait 20
+# === stray
+report == HOST stray
+tp @s 240.5 -60 -241.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding stray
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot stray_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot stray_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot stray_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot stray_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot stray_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot stray_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst stray_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot stray_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:stray,limit=1,sort=nearest]
+wait 20
+# === parched
+report == HOST parched
+tp @s 300.5 -60 -301.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding parched
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot parched_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot parched_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot parched_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot parched_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot parched_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot parched_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst parched_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot parched_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:parched,limit=1,sort=nearest]
+wait 20
+# === piglin
+report == HOST piglin
+tp @s 360.5 -60 -361.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding piglin
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot piglin_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot piglin_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot piglin_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot piglin_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot piglin_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot piglin_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst piglin_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot piglin_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:piglin,limit=1,sort=nearest]
+wait 20
+# === villager
+report == HOST villager
+tp @s 420.5 -60 -421.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding villager
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.59 0.00 90 2
+wait 6
+shot villager_side
+watch follow 0.00 1.59 3.20 180 2
+wait 6
+shot villager_front
+watch follow 2.27 1.99 2.27 135 9
+wait 6
+shot villager_tq
+watch follow 1.34 2.09 1.34 135 18
+wait 6
+shot villager_close
+watch follow 7.07 3.49 7.07 135 11
+wait 6
+shot villager_far
+time set 18000
+wait 30
+watch follow 2.27 1.99 2.27 135 9
+wait 4
+shot villager_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.59 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst villager_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot villager_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:villager,limit=1,sort=nearest]
+wait 20
+# === witch
+report == HOST witch
+tp @s 480.5 -60 -481.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding witch
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.59 0.00 90 2
+wait 6
+shot witch_side
+watch follow 0.00 1.59 3.20 180 2
+wait 6
+shot witch_front
+watch follow 2.27 1.99 2.27 135 9
+wait 6
+shot witch_tq
+watch follow 1.34 2.09 1.34 135 18
+wait 6
+shot witch_close
+watch follow 7.07 3.49 7.07 135 11
+wait 6
+shot witch_far
+time set 18000
+wait 30
+watch follow 2.27 1.99 2.27 135 9
+wait 4
+shot witch_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.59 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst witch_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot witch_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:witch,limit=1,sort=nearest]
+wait 20
+# === enderman
+report == HOST enderman
+tp @s 540.5 -60 -541.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding enderman
+look 0 0
+wait 10
+hud off
+watch follow 4.40 2.79 0.00 90 1
+wait 6
+shot enderman_side
+watch follow 0.00 2.79 4.40 180 1
+wait 6
+shot enderman_front
+watch follow 3.12 3.19 3.12 135 6
+wait 6
+shot enderman_tq
+watch follow 1.85 3.29 1.85 135 13
+wait 6
+shot enderman_close
+watch follow 7.07 4.69 7.07 135 11
+wait 6
+shot enderman_far
+time set 18000
+wait 30
+watch follow 3.12 3.19 3.12 135 6
+wait 4
+shot enderman_night_tq
+time set 6000
+wait 30
+watch follow 4.40 2.79 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst enderman_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot enderman_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:enderman,limit=1,sort=nearest]
+wait 20
+# === creaking
+report == HOST creaking
+tp @s 600.5 -60 -601.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding creaking
+look 0 0
+wait 10
+hud off
+watch follow 4.00 2.04 0.00 90 1
+wait 6
+shot creaking_side
+watch follow 0.00 2.04 4.00 180 1
+wait 6
+shot creaking_front
+watch follow 2.84 2.44 2.84 135 7
+wait 6
+shot creaking_tq
+watch follow 1.68 2.54 1.68 135 14
+wait 6
+shot creaking_close
+watch follow 7.07 3.94 7.07 135 11
+wait 6
+shot creaking_far
+time set 18000
+wait 30
+watch follow 2.84 2.44 2.84 135 7
+wait 4
+shot creaking_night_tq
+time set 6000
+wait 30
+watch follow 4.00 2.04 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst creaking_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot creaking_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:creaking,limit=1,sort=nearest]
+wait 20
+# === iron_golem
+report == HOST iron_golem
+tp @s 660.5 -60 -661.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding iron_golem
+look 0 0
+wait 10
+hud off
+watch follow 4.60 2.23 0.00 90 1
+wait 6
+shot iron_golem_side
+watch follow 0.00 2.23 4.60 180 1
+wait 6
+shot iron_golem_front
+watch follow 3.27 2.63 3.27 135 6
+wait 6
+shot iron_golem_tq
+watch follow 1.93 2.73 1.93 135 12
+wait 6
+shot iron_golem_close
+watch follow 7.07 4.13 7.07 135 11
+wait 6
+shot iron_golem_far
+time set 18000
+wait 30
+watch follow 3.27 2.63 3.27 135 6
+wait 4
+shot iron_golem_night_tq
+time set 6000
+wait 30
+watch follow 4.60 2.23 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst iron_golem_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot iron_golem_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:iron_golem,limit=1,sort=nearest]
+wait 20
+# === copper_golem
+report == HOST copper_golem
+tp @s 720.5 -60 -721.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding copper_golem
+look 0 0
+wait 10
+hud off
+watch follow 2.20 0.91 0.00 90 3
+wait 6
+shot copper_golem_side
+watch follow 0.00 0.91 2.20 180 3
+wait 6
+shot copper_golem_front
+watch follow 1.56 1.31 1.56 135 13
+wait 6
+shot copper_golem_tq
+watch follow 0.92 1.41 0.92 135 25
+wait 6
+shot copper_golem_close
+watch follow 7.07 2.81 7.07 135 11
+wait 6
+shot copper_golem_far
+time set 18000
+wait 30
+watch follow 1.56 1.31 1.56 135 13
+wait 4
+shot copper_golem_night_tq
+time set 6000
+wait 30
+watch follow 2.20 0.91 0.00 90 3
+wait 4
+walk 1
+wait 6
+burst copper_golem_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot copper_golem_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:copper_golem,limit=1,sort=nearest]
+wait 20
+# === ravager
+report == HOST ravager
+tp @s 780.5 -60 -781.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding ravager
+look 0 0
+wait 10
+hud off
+watch follow 5.40 1.48 0.00 90 1
+wait 6
+shot ravager_side
+watch follow 0.00 1.48 5.40 180 1
+wait 6
+shot ravager_front
+watch follow 3.83 1.88 3.83 135 5
+wait 6
+shot ravager_tq
+watch follow 2.27 1.98 2.27 135 11
+wait 6
+shot ravager_close
+watch follow 7.07 3.38 7.07 135 11
+wait 6
+shot ravager_far
+time set 18000
+wait 30
+watch follow 3.83 1.88 3.83 135 5
+wait 4
+shot ravager_night_tq
+time set 6000
+wait 30
+watch follow 5.40 1.48 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst ravager_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot ravager_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:ravager,limit=1,sort=nearest]
+wait 20
+# === warden
+report == HOST warden
+tp @s 840.5 -60 -841.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding warden
+look 0 0
+wait 10
+hud off
+watch follow 5.00 2.29 0.00 90 1
+wait 6
+shot warden_side
+watch follow 0.00 2.29 5.00 180 1
+wait 6
+shot warden_front
+watch follow 3.55 2.69 3.55 135 6
+wait 6
+shot warden_tq
+watch follow 2.10 2.79 2.10 135 11
+wait 6
+shot warden_close
+watch follow 7.07 4.19 7.07 135 11
+wait 6
+shot warden_far
+time set 18000
+wait 30
+watch follow 3.55 2.69 3.55 135 6
+wait 4
+shot warden_night_tq
+time set 6000
+wait 30
+watch follow 5.00 2.29 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst warden_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot warden_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:warden,limit=1,sort=nearest]
+wait 20
+# === sniffer
+report == HOST sniffer
+tp @s 900.5 -60 -901.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding sniffer
+look 0 0
+wait 10
+hud off
+watch follow 6.20 2.32 0.00 90 1
+wait 6
+shot sniffer_side
+watch follow 0.00 2.32 6.20 180 1
+wait 6
+shot sniffer_front
+watch follow 4.40 2.72 4.40 135 5
+wait 6
+shot sniffer_tq
+watch follow 2.60 2.82 2.60 135 9
+wait 6
+shot sniffer_close
+watch follow 7.07 4.22 7.07 135 11
+wait 6
+shot sniffer_far
+time set 18000
+wait 30
+watch follow 4.40 2.72 4.40 135 5
+wait 4
+shot sniffer_night_tq
+time set 6000
+wait 30
+watch follow 6.20 2.32 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst sniffer_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot sniffer_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:sniffer,limit=1,sort=nearest]
+wait 20
+report == done

@@ -1,0 +1,391 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, the small fittings: a first look at every small body with a downsized head,
+# side and three-quarter by day. Setup verbs: hostify (spawn and saw a host), jar, the operator's
+# downsize, sync (no handshake text over the jar); boarding by real use (lookat + key use), the
+# nautili by the setup verb mount (they are in a tank, NoAI); the camera by watch.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:ocelot 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:fox 80 -60 0
+wait 5
+tp @s 126 -60 6
+wait 20
+hostify minecraft:wolf 120 -60 0
+wait 5
+tp @s 166 -60 6
+wait 20
+hostify minecraft:chicken 160 -60 0
+wait 5
+tp @s 206 -60 6
+wait 20
+hostify minecraft:cave_spider 200 -60 0
+wait 5
+tp @s 246 -60 6
+wait 20
+hostify minecraft:bat 240 -60 0
+wait 5
+tp @s 286 -60 6
+wait 20
+hostify minecraft:frog 280 -60 0
+wait 5
+tp @s 326 -60 6
+wait 20
+hostify minecraft:turtle 320 -60 0
+wait 5
+tp @s 366 -60 6
+wait 20
+hostify minecraft:copper_golem 360 -60 0
+wait 5
+fill 394 -62 -6 406 -55 6 minecraft:glass hollow
+fill 395 -61 -5 405 -56 5 minecraft:water
+fill 395 -55 -5 405 -55 5 minecraft:air
+tp @s 406 -60 6
+wait 20
+hostify minecraft:nautilus 400 -59 0
+wait 5
+execute as @e[type=minecraft:nautilus,x=395,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+fill 434 -62 -6 446 -55 6 minecraft:glass hollow
+fill 435 -61 -5 445 -56 5 minecraft:water
+fill 435 -55 -5 445 -55 5 minecraft:air
+tp @s 446 -60 6
+wait 20
+hostify minecraft:zombie_nautilus 440 -59 0
+wait 5
+execute as @e[type=minecraft:zombie_nautilus,x=435,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+kill @e[type=minecraft:slime]
+tp @s 0 -60 -30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+headoffice downsize @s
+wait 25
+inspect me
+# === cat
+report == HOST cat
+tp @s 0.5 -60 -1.5 0 0
+wait 20
+lookat cat 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding cat
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot cat_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot cat_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:cat,limit=1,sort=nearest]
+wait 25
+# === ocelot
+report == HOST ocelot
+tp @s 40.5 -60 -1.5 0 0
+wait 20
+lookat ocelot 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding ocelot
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot ocelot_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot ocelot_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:ocelot,limit=1,sort=nearest]
+wait 25
+# === fox
+report == HOST fox
+tp @s 80.5 -60 -1.5 0 0
+wait 20
+lookat fox 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding fox
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.53 0.55 0.00 90 8
+wait 8
+shot fox_day_side
+watch follow 1.81 0.88 1.81 135 14
+wait 8
+shot fox_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:fox,limit=1,sort=nearest]
+wait 25
+# === wolf
+report == HOST wolf
+tp @s 120.5 -60 -1.5 0 0
+wait 20
+lookat wolf 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding wolf
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.64 0.57 0.00 90 8
+wait 8
+shot wolf_day_side
+watch follow 1.90 0.92 1.90 135 14
+wait 8
+shot wolf_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:wolf,limit=1,sort=nearest]
+wait 25
+# === chicken
+report == HOST chicken
+tp @s 160.5 -60 -1.5 0 0
+wait 20
+lookat chicken 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding chicken
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot chicken_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot chicken_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+# === cave_spider
+report == HOST cave_spider
+tp @s 200.5 -60 -1.5 0 0
+wait 20
+lookat cave_spider 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding cave_spider
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot cave_spider_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot cave_spider_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:cave_spider,limit=1,sort=nearest]
+wait 25
+# === bat
+report == HOST bat
+tp @s 240.5 -60 -1.5 0 0
+wait 20
+lookat bat 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding bat
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot bat_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot bat_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:bat,limit=1,sort=nearest]
+wait 25
+# === frog
+report == HOST frog
+tp @s 280.5 -60 -1.5 0 0
+wait 20
+lookat frog 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding frog
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+shot frog_day_side
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+shot frog_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:frog,limit=1,sort=nearest]
+wait 25
+# === turtle
+report == HOST turtle
+tp @s 320.5 -60 -1.5 0 0
+wait 20
+lookat turtle 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding turtle
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.99 0.65 0.00 90 8
+wait 8
+shot turtle_day_side
+watch follow 2.15 1.04 2.15 135 14
+wait 8
+shot turtle_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:turtle,limit=1,sort=nearest]
+wait 25
+# === copper_golem
+report == HOST copper_golem
+tp @s 360.5 -60 -1.5 0 0
+wait 20
+lookat copper_golem 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding copper_golem
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.88 0.62 0.00 90 8
+wait 8
+shot copper_golem_day_side
+watch follow 2.06 1.00 2.06 135 14
+wait 8
+shot copper_golem_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:copper_golem,limit=1,sort=nearest]
+wait 25
+# === nautilus
+report == HOST nautilus
+tp @s 400.5 -58 -1.5 0 0
+wait 20
+mount
+wait 30
+sync 100
+wait 30
+riding nautilus
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot nautilus_day_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot nautilus_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:nautilus,limit=1,sort=nearest]
+wait 25
+# === zombie_nautilus
+report == HOST zombie_nautilus
+tp @s 440.5 -58 -1.5 0 0
+wait 20
+mount
+wait 30
+sync 100
+wait 30
+riding zombie_nautilus
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot zombie_nautilus_day_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot zombie_nautilus_day_tq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:zombie_nautilus,limit=1,sort=nearest]
+wait 25

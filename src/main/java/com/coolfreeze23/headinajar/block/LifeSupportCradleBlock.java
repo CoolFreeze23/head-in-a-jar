@@ -118,6 +118,11 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
             if (player instanceof ServerPlayer server) com.coolfreeze23.headinajar.airship.Therapy.admit(server, cradle, stack);
             return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        // 0.8.4: a downsized creature's head is admitted for Rehydration (a full-size one is refused: therapy is not a perk)
+        if (stack.is(ModRegistry.JARRED_HEAD.get())) {
+            if (player instanceof ServerPlayer server) com.coolfreeze23.headinajar.airship.Therapy.admitHead(server, cradle, stack);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (player instanceof ServerPlayer server && player.getUUID().equals(cradle.owner()) && FormActions.fitGoggles(server, stack, null, cradle)) {
             stack.shrink(1);
             return net.minecraft.world.ItemInteractionResult.CONSUME;
@@ -156,6 +161,8 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
             com.coolfreeze23.headinajar.airship.Therapy.status(server, cradle);
             return InteractionResult.CONSUME;
         }
+        // 0.8.4: sneaking, the owner of a downsized head docked here asks for Rehydration (anyone else is told no)
+        if (player.isShiftKeyDown() && com.coolfreeze23.headinajar.airship.Therapy.admitOwn(server, cradle)) return InteractionResult.CONSUME;
         Component satchel = Component.translatable("item.headinajar.head_satchel");
         boolean wasEmpty = cradle.isEmpty();
         if (cradle.isEmpty()) {

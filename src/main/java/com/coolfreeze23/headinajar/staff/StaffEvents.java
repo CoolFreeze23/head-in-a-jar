@@ -92,6 +92,9 @@ public final class StaffEvents {
                 && com.coolfreeze23.headinajar.staff.work.Workforce.heartBound(mob)) return "staff.headinajar.reason.heart_broken";
         Entity killer = source.getEntity();
         if (killer != null && f.employer != null && f.employer.equals(killer.getUUID())) return "staff.headinajar.reason.management";
+        // 0.8.4: struck at a Wellness Point (Incident 0031)
+        String wellness = com.coolfreeze23.headinajar.copper.Wellness.reason(dead);
+        if (wellness != null) return wellness;
         if (source.is(DamageTypes.FALL)) return "staff.headinajar.reason.fall";
         if (source.is(DamageTypes.LAVA)) return "staff.headinajar.reason.lava";
         // burning: in a fire, a campfire or on a magma block, or still alight (the sun on the undead, a fire left behind)

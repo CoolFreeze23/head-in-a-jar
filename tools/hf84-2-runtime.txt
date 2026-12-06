@@ -1,0 +1,54 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit runtime check: a horse with the test fit (seat on the neck, skull, mouth and mane left out), still, walking,
+# grazing-free; the rider's third-person view. Setup verbs: hostify, jar, mount, sync.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+hostify minecraft:horse 0 -60 0
+wait 10
+tp @s 0.5 -60 -3
+jar
+wait 20
+mount
+wait 30
+sync 100
+wait 30
+riding horse
+look 0 0
+wait 25
+hud off
+watch follow 3.2 1.6 0 90 6
+wait 8
+shot h_side
+watch follow 2.0 2.3 2.0 135 15
+wait 8
+shot h_tq
+watch follow 0 2.0 3.4 180 6
+wait 8
+shot h_front
+look 0 40
+wait 10
+watch follow 3.2 1.6 0 90 6
+wait 8
+shot h_side_lookdown
+look 0 -30
+wait 10
+shot h_side_lookup
+look 0 0
+wait 10
+frames h_walk 40
+walk 1
+wait 42
+walk 0
+watch off
+view 1
+wait 8
+shot h_rider3p
+view 0
+hud on
+report == done

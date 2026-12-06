@@ -1,0 +1,187 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A, show a friend 1: a golem sorting the post in the Mailroom, by real input, with VB.
+# Real input: the Time Clock placed, the Clipboard bound, the copper block and the carved pumpkin placed (the game builds
+# the golem and turns the block into its copper chest), the hire by the Staff Lanyard (its Home Desk line), the Hard Hat
+# issued by use, the two Drop-Off chests marked, the Contract Sorting card printed on the Clipboard and given by hand;
+# then the golem sorts its desk on its own. Filmed from a fixed camera (watch) while the player acts: the build and
+# hire, then the sorting at full speed; stills from below and from 30 blocks; the Bystander as second player.
+# Setup (named): noon frozen, mobs off; items given (what a player would craft); the new golem held still (NoAI) for
+# its hire and Hard Hat; the Drop-Off chests placed and the
+# first one's cobblestone by command; the post put in the desk by command (the mail arriving); the cameras.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with minecraft:copper_block
+item replace entity @s hotbar.3 with minecraft:carved_pumpkin
+item replace entity @s hotbar.4 with headinajar:staff_lanyard
+item replace entity @s hotbar.5 with headinajar:hard_hat
+item replace entity @s hotbar.6 with minecraft:paper 8
+# --- the clock by real use, the Clipboard bound to it ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+# --- the Drop-Offs: chest A holds cobblestone, chest B is empty (setup) ---
+setblock 7 -60 4 minecraft:chest[facing=west]
+setblock 7 -60 6 minecraft:chest[facing=west]
+item replace block 7 -60 4 container.0 with minecraft:cobblestone 5
+# --- the golem built by hand and hired, filmed from a fixed camera ---
+tp @s 4.5 -60 1.5 0 30
+wait 3
+hud off
+watch 7.2 -58.6 2.0 55 22
+wait 5
+fpscap 30
+frames f_build 300
+wait 20
+hotbar 3
+lookpos 4.5 -60.05 4.5
+key use
+wait 20
+hotbar 4
+lookpos 4.5 -59.05 4.5
+observe 40
+key use
+wait 50
+observe 20
+inspect block 4 -60 4
+# the new golem held still on its chest for the hire, so its line stays over the desk it names
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+hotbar 5
+lookat copper_golem 0.5
+observe 40
+key use
+wait 60
+observe 20
+hotbar 6
+lookat copper_golem 0.8
+key use
+wait 60
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:0b}
+watch off
+view 0
+hud on
+shot h_hired
+stafffile copper_golem
+# --- the Drop-Offs marked with the Clipboard (sneak + use) ---
+hotbar 2
+tp @s 5.5 -60 5.0 -90 30
+wait 3
+lookpos 7.5 -59.5 4.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+lookpos 7.5 -59.5 6.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+# --- the card: Contract Sorting printed, put in the hotbar, given by hand ---
+look 0 -90
+key use
+wait 10
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ~ ~ ~-1.8 0 0
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 20
+inspect near copper_golem 16
+wait 100
+# --- the bystander stands by the chests; the post arrives in the desk; filmed at full speed ---
+bystander spawn 6 -60 -2 0
+wait 10
+bystander mark
+gamemode spectator
+hud off
+tp @s 6.0 -59.0 1.0 0 8
+lookpos 6.0 -59.6 4.8
+wait 10
+shot m_before
+item replace block 4 -60 4 container.0 with minecraft:cobblestone 16
+item replace block 4 -60 4 container.1 with minecraft:dirt 16
+item replace block 4 -60 4 container.2 with minecraft:gold_ingot 4
+frames f_mail 460
+wait 465
+inspect block 4 -60 4
+inspect block 7 -60 4
+inspect block 7 -60 6
+bystander packets headinajar|chest|sound
+# --- the post again, from below and from 30 blocks ---
+item replace block 4 -60 4 container.0 with minecraft:cobblestone 16
+item replace block 4 -60 4 container.1 with minecraft:dirt 16
+tp @s 5.8 -59.75 2.4 0 -18
+lookpos 5.8 -59.0 4.8
+wait 5
+frames f_below 300
+wait 60
+shot b_below_1
+wait 60
+shot b_below_2
+wait 60
+shot b_below_3
+wait 125
+item replace block 4 -60 4 container.0 with minecraft:cobblestone 16
+item replace block 4 -60 4 container.1 with minecraft:dirt 16
+tp @s 6 -54 -25 0 10
+lookpos 6 -59.4 4.5
+wait 5
+frames f_far30 300
+wait 60
+shot f_far30_1
+wait 60
+shot f_far30_2
+wait 185
+# --- close and night ---
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^0.5 ^2.0
+lookat copper_golem 0.6
+wait 10
+shot d_front
+time set 18000
+wait 30
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^0.5 ^2.0
+lookat copper_golem 0.6
+wait 10
+shot n_front
+tp @s 6 -54 -25 0 10
+lookpos 6 -59.4 4.5
+wait 10
+shot n_far30
+time set 6000
+gamemode survival
+hud on

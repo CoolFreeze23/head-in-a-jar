@@ -1,0 +1,263 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 integrated board 5: the Records Clerk at its desk and its post (hd's rules with sa's drawing), the clerks by
+# stage, and heads on leave on a shelf (hd's Archive with sa's tags).
+# Real input: four copper golems built by hand (from a copper, an exposed, a weathered and an oxidized copper block),
+# each struck once with an iron sword and sawn with the Surgical Saw into a Life Support Jar held in the off hand; the
+# jarred heads placed by hand; the first fed Nutrient Broth by hand (that hires it), then rung holding paper; it files
+# from the copper chest touching it into the chest holding paper on its own; three jarred heads put on oak shelves by hand.
+# Setup (named): noon frozen, mobs off; items given (what a player would craft or bring from the Separation Chair);
+# each golem held still (NoAI) for the sword and the saw, the oxidized one also waxed by data (so it cannot turn
+# to a statue first); the copper chest and the chest beside the desk placed and
+# filled by command; the shelves placed by command; the camera a spectator between real uses; night by /time; the
+# second player is the Bystander.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with minecraft:copper_block
+item replace entity @s hotbar.1 with minecraft:exposed_copper
+item replace entity @s hotbar.2 with minecraft:weathered_copper
+item replace entity @s hotbar.3 with minecraft:oxidized_copper
+item replace entity @s hotbar.4 with minecraft:carved_pumpkin 4
+item replace entity @s hotbar.5 with minecraft:iron_sword
+item replace entity @s hotbar.6 with headinajar:surgical_saw
+# --- the four clerks: built, struck, sawn into a jar (the jar in the off hand) ---
+# unaffected, built at x -8
+tp @s -7.5 -60 -9.5 0 30
+wait 3
+hotbar 1
+lookpos -7.5 -60.05 -6.5
+key use
+wait 5
+hotbar 5
+lookpos -7.5 -59.05 -6.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+hotbar 6
+wait 20
+lookat copper_golem 0.5
+key attack
+wait 25
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+hotbar 7
+lookat copper_golem 0.5
+key use
+wait 10
+inspect near copper_golem 6
+# exposed, at x -4
+tp @s -3.5 -60 -9.5 0 30
+wait 3
+hotbar 2
+lookpos -3.5 -60.05 -6.5
+key use
+wait 5
+hotbar 5
+lookpos -3.5 -59.05 -6.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+hotbar 6
+wait 20
+lookat copper_golem 0.5
+key attack
+wait 25
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+hotbar 7
+lookat copper_golem 0.5
+key use
+wait 10
+# weathered, at x 0
+tp @s 0.5 -60 -9.5 0 30
+wait 3
+hotbar 3
+lookpos 0.5 -60.05 -6.5
+key use
+wait 5
+hotbar 5
+lookpos 0.5 -59.05 -6.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+hotbar 6
+wait 20
+lookat copper_golem 0.5
+key attack
+wait 25
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+hotbar 7
+lookat copper_golem 0.5
+key use
+wait 10
+# oxidized, at x 4 (it may turn to a statue first: an oxidized golem petrifies by its own chance)
+tp @s 4.5 -60 -9.5 0 30
+wait 3
+hotbar 4
+lookpos 4.5 -60.05 -6.5
+key use
+wait 5
+hotbar 5
+lookpos 4.5 -59.05 -6.5
+key use
+wait 3
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b,next_weather_age:-2L}
+hotbar 6
+wait 20
+lookat copper_golem 0.5
+key attack
+wait 25
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+hotbar 7
+lookat copper_golem 0.5
+key use
+wait 10
+inspect me
+# --- the jars placed by hand in a row: the unaffected one is the desk clerk at 0 -60 4 ---
+# each jar went into the hotbar slot its copper block had left: 1 unaffected, 2 exposed, 3 weathered, 4 oxidized
+setblock -1 -60 4 minecraft:copper_chest[facing=north]{Items:[{Slot:0b,id:"minecraft:paper",count:40}]}
+setblock 1 -60 4 minecraft:chest[facing=north]{Items:[{Slot:0b,id:"minecraft:paper",count:1}]}
+tp @s 0.5 -60 1.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 4.5
+key use
+wait 10
+tp @s 4.5 -60 1.5 0 30
+wait 3
+hotbar 2
+lookpos 4.5 -60.05 4.5
+key use
+wait 10
+tp @s 5.5 -60 1.5 0 30
+wait 3
+hotbar 3
+lookpos 5.5 -60.05 4.5
+key use
+wait 10
+tp @s 6.5 -60 1.5 0 30
+wait 3
+hotbar 4
+lookpos 6.5 -60.05 4.5
+key use
+wait 10
+inspect blocks jarred_head -8 -61 0 8 -58 8
+inspect block 0 -60 4
+# --- the desk clerk fed by hand (hired), then rung holding paper ---
+item replace entity @s hotbar.7 with headinajar:nutrient_broth_bucket
+item replace entity @s hotbar.8 with minecraft:paper 3
+tp @s 0.5 -60 1.5 0 20
+wait 3
+hotbar 8
+lookpos 0.5 -59.5 4.5
+key use
+wait 20
+hotbar 9
+lookpos 0.5 -59.5 4.5
+key use
+wait 10
+shot c_rung
+# --- the post: it files on its own; filmed close, every frame ---
+bystander spawn 3 -60 0 0
+wait 10
+bystander mark
+gamemode spectator
+hud off
+tp @s 0.5 -58.6 1.4 0 25
+lookpos 0.5 -59.6 4.5
+wait 5
+frames f_post 760
+wait 250
+inspect block -1 -60 4
+inspect block 1 -60 4
+wait 250
+inspect block -1 -60 4
+inspect block 1 -60 4
+wait 265
+inspect block -1 -60 4
+inspect block 1 -60 4
+bystander packets headinajar|sound
+# --- boards: the desk close, the four stages, 10 blocks, the bystander's place ---
+tp @s 0.5 -59.1 2.6 0 15
+lookpos 0.5 -59.6 4.5
+wait 10
+shot d_clerk_close
+tp @s 3.0 -59.0 1.4 0 15
+lookpos 3.0 -59.6 4.5
+wait 10
+shot d_stages
+tp @s 3.0 -56.5 -5.5 0 10
+lookpos 3.0 -59.6 4.5
+wait 10
+shot d_far10
+tp @s 3.5 -58.4 0 0 15
+lookpos 2.0 -59.6 4.5
+wait 10
+shot d_bystander_place
+# --- heads on leave: three jars put on oak shelves by hand ---
+gamemode survival
+hud on
+setblock -7 -60 4 minecraft:oak_shelf[facing=north]
+setblock -6 -60 4 minecraft:oak_shelf[facing=north]
+setblock -5 -60 4 minecraft:oak_shelf[facing=north]
+item replace entity @s hotbar.4 with headinajar:jarred_head[custom_data={Type:"minecraft:cow",Entity:{id:"minecraft:cow"}}]
+item replace entity @s hotbar.5 with headinajar:jarred_head[custom_data={Type:"minecraft:pig",Entity:{id:"minecraft:pig"}}]
+item replace entity @s hotbar.6 with headinajar:jarred_head[custom_data={Type:"minecraft:villager",Entity:{id:"minecraft:villager"}}]
+tp @s -6.5 -60 1.5 0 20
+wait 3
+hotbar 5
+lookpos -6.5 -59.4 4.6
+key use
+wait 10
+tp @s -5.5 -60 1.5 0 20
+wait 3
+hotbar 6
+lookpos -5.5 -59.4 4.6
+key use
+wait 10
+tp @s -4.5 -60 1.5 0 20
+wait 3
+hotbar 7
+lookpos -4.5 -59.4 4.6
+key use
+wait 10
+inspect block -7 -60 4
+inspect block -6 -60 4
+inspect block -5 -60 4
+gamemode spectator
+hud off
+tp @s -6.0 -59.2 2.9 0 15
+lookpos -6.0 -59.6 4.3
+wait 10
+shot l_shelf_close
+tp @s -6.0 -57.5 -5.5 0 10
+lookpos -6.0 -59.6 4.0
+wait 10
+shot l_shelf_far10
+# --- night ---
+time set 18000
+wait 30
+tp @s 0.5 -59.1 2.6 0 15
+lookpos 0.5 -59.6 4.5
+wait 10
+shot n_clerk_close
+tp @s 3.0 -59.0 1.4 0 15
+lookpos 3.0 -59.6 4.5
+wait 10
+shot n_stages
+tp @s 3.0 -56.5 -5.5 0 10
+lookpos 3.0 -59.6 4.5
+wait 10
+shot n_far10
+tp @s -6.0 -59.0 2.3 0 15
+lookpos -6.0 -59.6 4.0
+wait 10
+shot n_shelf_close

@@ -1,0 +1,357 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: the Mailroom's smaller moments again, closer, with VB.
+# Real input: the Time Clock placed; four copper golems built by hand (copper, exposed, weathered and oxidized blocks with
+# a carved pumpkin) and hired by the Staff Lanyard; honeycomb on the oxidized one (Rust-Proofing, its action-bar line
+# filmed); the rung by an empty hand on each in turn; a cow hired by the Lanyard; Scrip shift-clicked into the Pay Drawer
+# and the dawn let run; a wild golem built by hand inside the site sorting its own copper chest; the Roster opened by use;
+# the Clipboard bound, a Pick-Up, a Drop-Off and a copper chest marked (twice: the in-tray); a villager hired, assigned
+# by the Clipboard and given the Hauling card printed on it.
+# Setup (named): noon frozen, mobs off; items given; the player invisible so the fixed cameras see past it; each new
+# golem held still (NoAI) for its hire and set in a row, let go to join the site, then held by the clock until the
+# dawn (the cow too); the dawn by /time set 23930 and the daylight
+# cycle let run, then noon by /time set; the wild golem's cobblestone, the pick-up's dirt and the full Drop-Off by command; the cameras (watch,
+# view, spectator), the GUI scale.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:invisibility infinite 0 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:staff_lanyard 9
+item replace entity @s hotbar.2 with minecraft:carved_pumpkin 6
+item replace entity @s hotbar.3 with minecraft:copper_block
+item replace entity @s hotbar.4 with minecraft:exposed_copper
+item replace entity @s hotbar.5 with minecraft:weathered_copper
+item replace entity @s hotbar.6 with minecraft:oxidized_copper
+item replace entity @s hotbar.7 with minecraft:honeycomb
+item replace entity @s inventory.1 with headinajar:scrip 8
+item replace entity @s inventory.2 with headinajar:clipboard
+item replace entity @s inventory.3 with minecraft:paper 8
+# --- the clock by real use ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+# --- four golems built by hand, one per stage, each held still and hired ---
+tp @s -4.5 -60 1.5 0 30
+wait 3
+hotbar 4
+lookpos -4.5 -60.05 4.5
+key use
+wait 5
+hotbar 3
+lookpos -4.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g0"]}
+wait 5
+hotbar 2
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s -1.5 -60 1.5 0 30
+wait 3
+hotbar 5
+lookpos -1.5 -60.05 4.5
+key use
+wait 5
+hotbar 3
+lookpos -1.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g1"]}
+wait 5
+hotbar 2
+lookpos -1.5 -58.5 4.5
+key use
+wait 10
+tp @s 1.5 -60 1.5 0 30
+wait 3
+hotbar 6
+lookpos 1.5 -60.05 4.5
+key use
+wait 5
+hotbar 3
+lookpos 1.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g2"]}
+wait 5
+hotbar 2
+lookpos 1.5 -58.5 4.5
+key use
+wait 10
+tp @s 4.5 -60 1.5 0 30
+wait 3
+hotbar 7
+lookpos 4.5 -60.05 4.5
+key use
+wait 5
+hotbar 3
+lookpos 4.5 -59.05 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Tags:["g","g3"]}
+wait 5
+hotbar 2
+lookpos 4.5 -58.5 4.5
+key use
+wait 10
+inspect near copper_golem 12
+# the row, north of the clock, facing it; the cameras look north from beside the clock, so the clock is behind them
+tp @e[tag=g0] -2.25 -60 -4.0 0 0
+tp @e[tag=g1] -0.75 -60 -4.0 0 0
+tp @e[tag=g2] 0.75 -60 -4.0 0 0
+tp @e[tag=g3] 2.25 -60 -4.0 0 0
+wait 10
+stafffile copper_golem
+# --- Rust-Proofing: honeycomb on the oxidized golem from behind the row, filmed close from in front with the HUD on ---
+guiscale 3
+hud on
+view 1
+watch 2.0 -59.1 -1.7 180 4
+tp @s 2.25 -60 -6.0 0 20
+wait 5
+fpscap 30
+frames f_wax 150
+wait 20
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 125
+watch off
+view 0
+fpscap 60
+guiscale 0
+# --- the rung: an empty hand on each golem in turn from behind the row, filmed from in front ---
+hotbar 9
+hud off
+view 1
+watch 0.0 -59.15 -0.6 180 2
+wait 5
+fpscap 30
+frames f_rung 330
+tp @s -2.25 -60 -6.0 0 20
+lookat copper_golem 0.5
+key use
+wait 75
+tp @s -0.75 -60 -6.0 0 20
+lookat copper_golem 0.5
+key use
+wait 75
+tp @s 0.75 -60 -6.0 0 20
+lookat copper_golem 0.5
+key use
+wait 75
+tp @s 2.25 -60 -6.0 0 20
+lookat copper_golem 0.5
+key use
+wait 90
+watch off
+view 0
+fpscap 60
+hud on
+# --- Scrip: a cow hired, everyone let go to join the site, then held by the clock; Scrip in the Pay Drawer (no wheat,
+# no copper); the dawn (filmed) ---
+summon minecraft:cow 3.75 -60 -4.0 {NoAI:1b,Tags:["cw"],PersistenceRequired:1b,Rotation:[0f,0f]}
+wait 5
+hotbar 2
+tp @s 3.75 -60 -6.0 0 10
+wait 3
+lookat cow 0.7
+key use
+wait 15
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+execute as @e[tag=cw] run data merge entity @s {NoAI:0b}
+wait 100
+inspect near copper_golem 12
+stafffile cow
+execute as @e[tag=g] run data merge entity @s {NoAI:1b}
+execute as @e[tag=cw] run data merge entity @s {NoAI:1b}
+tp @e[tag=cw] 1.9 -60 -1.0 180 0
+tp @e[tag=g3] -0.4 -60 -1.0 180 0
+tp @e[tag=g2] -1.7 -60 -0.6 160 0
+tp @e[tag=g1] 3.3 -60 -0.6 200 0
+tp @e[tag=g0] -3.0 -60 0.2 150 0
+tp @s 0.5 -60 -2.4 0 30
+wait 3
+hotbar 9
+lookpos 0.5 -59.5 0.5
+key use
+wait 15
+at rel 87 24
+wait 5
+slot item:headinajar:scrip shift
+wait 5
+slots
+shot s_drawer
+press escape
+wait 5
+tp @s 0.5 -60 -7.5 0 0
+hud off
+view 1
+watch 0.5 -59.0 -4.1 0 6
+wait 5
+time set 23930
+wait 20
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+execute as @e[tag=cw] run data merge entity @s {NoAI:0b}
+wait 5
+gamerule doDaylightCycle true
+fpscap 30
+frames f_scrip 240
+wait 245
+gamerule doDaylightCycle false
+time set 30000
+fpscap 60
+watch off
+view 0
+stafffile cow
+stafffile copper_golem
+hud on
+# --- Automation: a wild golem built inside the site sorts its own copper chest into a chest past the cow on staff ---
+execute as @e[tag=cw] run data merge entity @s {NoAI:1b}
+tp @e[tag=cw] -8.3 -60 -1.2 -90 0
+setblock -7 -60 -3 minecraft:chest[facing=east]
+item replace entity @s hotbar.3 with minecraft:copper_block
+item replace entity @s hotbar.2 with minecraft:carved_pumpkin
+tp @s -6.5 -60 3.0 180 30
+wait 3
+hotbar 4
+lookpos -6.5 -60.05 0.5
+key use
+wait 5
+hotbar 3
+lookpos -6.5 -59.05 0.5
+key use
+wait 10
+item replace block -7 -60 0 container.0 with minecraft:cobblestone 64
+item replace block -7 -60 0 container.1 with minecraft:cobblestone 64
+gamemode spectator
+hud off
+tp @s -3.4 -59.0 -1.0 90 8
+lookpos -6.8 -59.5 -1.2
+wait 5
+fpscap 30
+frames f_auto 360
+wait 365
+fpscap 60
+gamemode survival
+hud on
+hotbar 9
+tp @s 0.5 -60 -0.3 0 60
+wait 3
+lookpos 0.5 -59.1 0.5
+key use
+wait 20
+shot a_roster
+press escape
+wait 5
+# --- the in-tray: a Pick-Up of dirt, a full Drop-Off, a copper chest marked twice; a villager hauls (filmed) ---
+setblock 13 -60 0 minecraft:chest[facing=west]
+setblock 13 -60 3 minecraft:chest[facing=west]
+setblock 9 -60 1 minecraft:copper_chest[facing=east]
+item replace block 13 -60 0 container.0 with minecraft:dirt 20
+data merge block 13 -60 3 {Items:[{Slot:0b,id:"minecraft:stone",count:64},{Slot:1b,id:"minecraft:stone",count:64},{Slot:2b,id:"minecraft:stone",count:64},{Slot:3b,id:"minecraft:stone",count:64},{Slot:4b,id:"minecraft:stone",count:64},{Slot:5b,id:"minecraft:stone",count:64},{Slot:6b,id:"minecraft:stone",count:64},{Slot:7b,id:"minecraft:stone",count:64},{Slot:8b,id:"minecraft:stone",count:64},{Slot:9b,id:"minecraft:stone",count:64},{Slot:10b,id:"minecraft:stone",count:64},{Slot:11b,id:"minecraft:stone",count:64},{Slot:12b,id:"minecraft:stone",count:64},{Slot:13b,id:"minecraft:stone",count:64},{Slot:14b,id:"minecraft:stone",count:64},{Slot:15b,id:"minecraft:stone",count:64},{Slot:16b,id:"minecraft:stone",count:64},{Slot:17b,id:"minecraft:stone",count:64},{Slot:18b,id:"minecraft:stone",count:64},{Slot:19b,id:"minecraft:stone",count:64},{Slot:20b,id:"minecraft:stone",count:64},{Slot:21b,id:"minecraft:stone",count:64},{Slot:22b,id:"minecraft:stone",count:64},{Slot:23b,id:"minecraft:stone",count:64},{Slot:24b,id:"minecraft:stone",count:64},{Slot:25b,id:"minecraft:stone",count:64},{Slot:26b,id:"minecraft:stone",count:64}]}
+press e
+wait 5
+slot item:headinajar:clipboard
+wait 2
+slot inv:4
+wait 2
+press escape
+wait 3
+hotbar 5
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+tp @s 11.5 -60 1.5 90 30
+wait 3
+lookpos 13.5 -59.5 0.5
+key use
+wait 10
+lookpos 13.5 -59.5 3.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+lookpos 9.5 -59.5 1.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+lookpos 9.5 -59.5 1.5
+sneak down
+observe 30
+key use
+wait 3
+sneak up
+wait 30
+observe 20
+shot i_inbox_marked
+look 0 -90
+key use
+wait 10
+widgets
+widget "Hauling"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+summon minecraft:villager 11.5 -60 -1.0 {NoAI:1b,Tags:["vh"],PersistenceRequired:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}
+wait 5
+hotbar 2
+tp @s 11.5 -60 0.8 180 10
+wait 3
+lookat villager 1.0
+key use
+wait 15
+hotbar 5
+lookat villager 1.0
+key use
+wait 15
+hotbar 8
+lookat villager 1.0
+key use
+wait 15
+inspect near villager 8
+execute as @e[tag=vh] run data merge entity @s {NoAI:0b}
+gamemode spectator
+hud off
+tp @s 11.0 -58.8 6.4 180 12
+lookpos 11.0 -59.5 1.5
+wait 5
+fpscap 30
+frames f_inbox 600
+wait 605
+fpscap 60
+inspect block 9 -60 1
+inspect block 13 -60 0
+inspect block 13 -60 3
+inspect near villager 16
+gamemode survival
+hud on

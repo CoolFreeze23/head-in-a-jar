@@ -26,25 +26,30 @@ import java.util.Set;
  * a hook on the pose by bone (as the Golden Parachute is drawn, {@code client.Parachute}). The pose it is drawn in is
  * y up with the look's front toward -Z, 16 px to a block.
  */
-final class GeoPiece {
+public final class GeoPiece {
     /** Extra transforms by bone, applied after the bone's own (in its parent's frame, about the bone's pivot). */
-    interface Hook {
+    public interface Hook {
         void apply(GeoBone bone, PoseStack pose);
     }
 
     final ResourceLocation geo;
 
     GeoPiece(String name) {
-        this.geo = HeadInAJar.id("geo/entity/ghast/" + name + ".geo.json");
+        this(HeadInAJar.id("geo/entity/ghast/" + name + ".geo.json"));
+    }
+
+    /** Any of our GeckoLib models by its geometry file (0.8.4: the host fittings use it too). */
+    public GeoPiece(ResourceLocation geo) {
+        this.geo = geo;
     }
 
     /** The baked model, or null before GeckoLib has loaded it (or under a pack that removed it). */
-    BakedGeoModel model() {
+    public BakedGeoModel model() {
         return GeckoLibCache.getBakedModels().get(geo);
     }
 
     /** Draws the bones named in {@code only} (null: every bone) and their children. */
-    void draw(PoseStack pose, VertexConsumer vc, int light, int overlay, int colour, Set<String> only, Hook hook) {
+    public void draw(PoseStack pose, VertexConsumer vc, int light, int overlay, int colour, Set<String> only, Hook hook) {
         BakedGeoModel model = model();
         if (model == null) return;
         for (GeoBone top : model.topLevelBones()) walk(pose, top, vc, light, overlay, colour, only, hook, only == null);

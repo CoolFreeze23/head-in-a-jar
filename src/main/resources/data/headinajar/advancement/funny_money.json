@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:industrial_action",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "funny_money"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:scrip"
+    },
+    "title": {
+      "translate": "advancements.headinajar.funny_money.title",
+      "fallback": "Funny Money"
+    },
+    "description": {
+      "translate": "advancements.headinajar.funny_money.description",
+      "fallback": "Offer Scrip to a union rep"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

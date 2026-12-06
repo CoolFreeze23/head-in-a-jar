@@ -108,6 +108,11 @@ final class JadeStaffData {
             CompoundTag record = head.record();
             data.putString("TitleKey", com.coolfreeze23.headinajar.block.HeadSpeak.titleKey(type, record));
             data.putInt("Bowl", head.bowl);
+            // 0.8.4: a downsized head says so (an older client ignores the key)
+            if (com.coolfreeze23.headinajar.form.Downsizing.reduced(head.jar())) data.putBoolean("Reduced", true);
+            // 0.8.4: a giant's head reduced on intake (its percentage), an oversize head in its bell (older clients ignore both)
+            if (com.coolfreeze23.headinajar.form.BigHeads.giant(type, record)) data.putInt("Intake", head.intake() >= 0 ? head.intake() : com.coolfreeze23.headinajar.form.BigHeads.percent(type, record));
+            else if (com.coolfreeze23.headinajar.form.BigHeads.oversize(type, record)) data.putBoolean("Bell", true);
             String job = com.coolfreeze23.headinajar.staff.StaffTable.desk(type);
             if (job == null) return;
             if (!head.fed()) {
@@ -125,6 +130,13 @@ final class JadeStaffData {
                 return;
             }
             data.putString("Status", job);
+            // 0.8.4: a Records Clerk's copper (its stage, waxed, or retired in place)
+            if (com.coolfreeze23.headinajar.copper.RecordsClerk.is(head)) {
+                int stage = com.coolfreeze23.headinajar.copper.RecordsClerk.stage(record);
+                data.putString("Status", stage >= com.coolfreeze23.headinajar.copper.RecordsClerk.OXIDIZED ? job + "_retired"
+                        : com.coolfreeze23.headinajar.copper.RecordsClerk.waxed(record) ? job + "_waxed" : job);
+                data.putInt("StatusN", stage);
+            }
             if (type == EntityType.GOAT) {
                 int horns = (!record.contains("HasLeftHorn") || record.getBoolean("HasLeftHorn") ? 1 : 0)
                         + (!record.contains("HasRightHorn") || record.getBoolean("HasRightHorn") ? 1 : 0);
@@ -149,6 +161,8 @@ final class JadeStaffData {
             com.coolfreeze23.headinajar.staff.second.SecondeeLook.jadeData(data, mob);
             StaffFile f = Staff.of(mob);
             if (f == null) return;
+            // 0.8.4: "Benefits: rust-proofing" on a waxed staff golem (an older client ignores it)
+            JadeStatues.entity(data, mob);
             // a secondee's file is its seated head's: its species and department are the head's, not the body's
             EntityType<?> type = com.coolfreeze23.headinajar.staff.second.Secondees.seated(mob) ? com.coolfreeze23.headinajar.staff.second.Secondees.headType(mob) : mob.getType();
             if (type == null) type = mob.getType();
@@ -200,6 +214,8 @@ final class JadeStaffData {
         if (data.getBoolean("OnLeave")) out.add(Component.translatable("jade.headinajar.on_leave"));
         if (data.contains("Leech")) out.add(Component.translatable("jade.headinajar.library." + data.getString("Leech")));
         staff(data, out);
+        // 0.8.4: rust-proofing, a retiree's plaque and pension, a Mascot's week and Employee of the Month
+        JadeStatues.lines(data, out);
         work(data, out);
         if (data.getBoolean("Printed")) out.add(Component.translatable("jade.headinajar.printed.no_loot"));
         // the title, when the viewer's language has one for it
@@ -207,6 +223,9 @@ final class JadeStaffData {
         if (!title.isEmpty() && net.minecraft.locale.Language.getInstance().has(title)) {
             out.add(0, Component.translatable("jade.headinajar.title", Component.translatable(title)));
         }
+        if (data.getBoolean("Reduced")) out.add(Component.translatable("jade.headinajar.downsized"));
+        if (data.contains("Intake")) out.add(Component.translatable("jade.headinajar.intake", data.getInt("Intake")));
+        if (data.getBoolean("Bell")) out.add(Component.translatable("jade.headinajar.bell"));
         if (data.contains("Bowl")) out.add(Component.translatable("jade.headinajar.lunch", data.getInt("Bowl")));
         if (data.contains("Status")) out.add(status(data));
         return out;

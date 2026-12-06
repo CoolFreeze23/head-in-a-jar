@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:clocking_in",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "benefits_package"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:honeycomb"
+    },
+    "title": {
+      "translate": "advancements.headinajar.benefits_package.title",
+      "fallback": "Benefits Package"
+    },
+    "description": {
+      "translate": "advancements.headinajar.benefits_package.description",
+      "fallback": "Rust-proof a copper golem on staff. That is the whole package."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

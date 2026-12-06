@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:benefits_package",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "act_of_god"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancements.headinajar.act_of_god.title",
+      "fallback": "Act of God"
+    },
+    "description": {
+      "translate": "advancements.headinajar.act_of_god.description",
+      "fallback": "Have a staff copper golem made younger by lightning at a Wellness Point"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

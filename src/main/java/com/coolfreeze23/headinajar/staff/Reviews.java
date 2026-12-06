@@ -140,6 +140,8 @@ public final class Reviews {
             }
             striking = SiteState.striking.test(clock);
             if (striking) demands = SiteState.demands.apply(clock);
+            // 0.8.4: the Roster's notes (the automation line), striking or not
+            demands = SiteState.withNotes(clock, demands);
         }
         return new ClockNet.ClockCareer(menu, List.copyOf(rows), striking, List.copyOf(demands.size() > 64 ? demands.subList(0, 64) : demands));
     }

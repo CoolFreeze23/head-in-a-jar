@@ -1,0 +1,206 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing check 5: the frame after a stall where the old 100 ms freshness failed. A seat goes stale only for a
+# jar drawn before its host in the frame (the jar's render then reads the seat the host left the frame before), so the
+# rider here is the stand-in player, made before the hosts so that this client draws it first. At a forced 10 frames
+# a second (each frame about as long as the old 100 ms), the stand-in boards by its right-click and gets off by its
+# sneak three times on each host, filmed every frame by this client, a spectator at a fixed camera: full-size on the
+# ringless spider and frog (no bayonet ring on any frame), then downsized on the cat and the chicken (the jar in its
+# small fitting on every frame, no Reducer Bushing). Run on this build and on the one before both fixes (e023b8e9^)
+# for the pair. Setup verbs: bystander spawn and form jar, hostify, mount (the first boarding), sync, the operator's
+# downsize.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+bystander spawn 0 -60 -3 0
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+wait 5
+tp @s 6 -60 6
+wait 20
+hostify minecraft:spider 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:frog 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:cat 80 -60 0
+wait 5
+tp @s 126 -60 6
+wait 20
+hostify minecraft:chicken 120 -60 0
+wait 5
+gamemode spectator
+hud off
+view 0
+fpscap 10
+# === spider
+report == HOST spider (full-size stand-in, 10 fps)
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+tp @s 3.7 -59.82 3.7 135 15
+time set 6000
+wait 30
+frames ctl_spider 150
+wait 3
+report spider cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest spider
+wait 30
+report spider cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest spider
+wait 30
+report spider cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest spider
+wait 30
+wait 10
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+# === frog
+report == HOST frog (full-size stand-in, 10 fps)
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+tp @s 42.9 -60.27 2.9 135 15
+time set 6000
+wait 30
+frames ctl_frog 150
+wait 3
+report frog cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest frog
+wait 30
+report frog cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest frog
+wait 30
+report frog cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest frog
+wait 30
+wait 10
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+cmdout headoffice downsize Bystander
+wait 25
+# === cat
+report == HOST cat (downsized stand-in, 10 fps)
+bystander tp 80 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+tp @s 82.9 -60.27 2.9 135 15
+time set 6000
+wait 30
+frames ctl_cat 150
+wait 3
+report cat cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest cat
+wait 30
+report cat cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest cat
+wait 30
+report cat cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest cat
+wait 30
+wait 10
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+# === chicken
+report == HOST chicken (downsized stand-in, 10 fps)
+bystander tp 120 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+tp @s 122.9 -60.27 2.9 135 15
+time set 6000
+wait 30
+frames ctl_chicken 150
+wait 3
+report chicken cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest chicken
+wait 30
+report chicken cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest chicken
+wait 30
+report chicken cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander useentity nearest chicken
+wait 30
+wait 10
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10

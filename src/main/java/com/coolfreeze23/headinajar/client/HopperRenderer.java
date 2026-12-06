@@ -63,6 +63,8 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
         addRenderLayer(new Parts(this));
         // the Chimera's veins in the grafted creature's blood colour, for the minute the graft lasts
         if (MODELS.get(frame).rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.GRAFT) addRenderLayer(new Veins(this, frame));
+        // Patina's green over the hull, a shade a level
+        addRenderLayer(new Patina(this));
         // the first version's glow, the whole model again through the glow mask: only when LEAN is off
         addRenderLayer(new AutoGlowingGeoLayer<>(this) {
             @Override
@@ -171,8 +173,10 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
     public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour) {
         // the pilot's own first-person eye sits inside these bones: they are not drawn for it
         if (!eyeInside.isEmpty() && eyeInside.contains(bone.getName())) return;
+        // Patina's pass tints the frame's own cubes only: no vent glow kept twice, the Gene Ports keep their serum's colour
+        if (Patina.tinting && bone.getName().startsWith("gene_port_")) return;
         MechaEntity m = drawing;
-        if (m != null && bone.getName().startsWith("vent_") && !bone.isHidden() && MechaWear.ventGlow(m) != 0) VENTS.add(new Object[]{pose.last().copy(), bone});
+        if (m != null && !Patina.tinting && bone.getName().startsWith("vent_") && !bone.isHidden() && MechaWear.ventGlow(m) != 0) VENTS.add(new Object[]{pose.last().copy(), bone});
         if (m != null && bone.getName().equals(MODELS.get(m.frame()).rig.hatBone) && (wearsHelmet(m) || pilotsEye(m))) {
             // the jar wears the Hat Mount's helmet where the frame's own hat would sit: the hat is not drawn, its strut is
             int keep = MODELS.get(m.frame()).rig.hatKeeps;
@@ -229,6 +233,34 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             if (com.coolfreeze23.headinajar.mecha.Chimera.grafted(m) == null) return;
             int c = com.coolfreeze23.headinajar.mecha.Chimera.tint(m);
             getRenderer().reRender(model, pose, buffers, m, type, buffers.getBuffer(type), partialTick, 0xF000F0, overlay, 0xFF000000 | c);
+        }
+    }
+
+    /**
+     * Patina's cost on an animated frame: the frame drawn again in its own sheet, multiplied by verdigris and
+     * see-through, deeper a shade a level ({@code client.genes.PatinaLayer}'s colours). A green machine is not kept as a
+     * parked look (its translucent pass is not one the parked draw keeps): it is drawn the ordinary way.
+     */
+    static class Patina extends GeoRenderLayer<MechaEntity> {
+        /** While the green pass draws (one thread draws entities). */
+        static boolean tinting;
+
+        Patina(GeoRenderer<MechaEntity> renderer) {
+            super(renderer);
+        }
+
+        @Override
+        public void render(PoseStack pose, MechaEntity m, BakedGeoModel model, RenderType renderType, MultiBufferSource buffers, VertexConsumer buffer,
+                           float partialTick, int light, int overlay) {
+            int colour = com.coolfreeze23.headinajar.client.genes.PatinaLayer.tint(com.coolfreeze23.headinajar.genetics.CopperGenes.level(m));
+            if (colour == 0 || m.isInvisible()) return;
+            RenderType type = RenderType.entityTranslucent(getTextureResource(m));
+            tinting = true;
+            try {
+                getRenderer().reRender(model, pose, buffers, m, type, buffers.getBuffer(type), partialTick, light, overlay, colour);
+            } finally {
+                tinting = false;
+            }
         }
     }
 
@@ -544,7 +576,7 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             pose.pushPose();
             RenderUtil.translateToPivotPoint(pose, bone);
             JarRenderer.draw(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(pilot, 0), pilot.getSkin().texture(), head - body, pitch,
-                    pilot.tickCount + partialTick, state.charge() > 0, !state.goggles().isEmpty(), JarRenderer.shape(state.compact()), false,
+                    pilot.tickCount + partialTick, state.charge() > 0, !state.goggles().isEmpty(), JarRenderer.shape(state), false,
                     JarRenderer.Vitals.of(state, pilot.getId(), 180.0f - body));
             // the Hat Mount's helmet and the Speaker Grille's words, by the jar's own code, as on any jar
             JarRenderer.helmet(pilot, state, pose, buffers, light);

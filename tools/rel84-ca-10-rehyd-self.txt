@@ -1,0 +1,147 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: dn84-look-7-rehyd-self as it was, each film at 20 frames a second (fpscap).
+# 0.8.4 Downsizing, last looks 7 (a retake of the Rehydration film 2, with the current admission line): a player's own
+# downsized head taken off and set down, picked up into the Head Satchel and docked in a powered Life Support Cradle
+# (real input); the owner, sneaking, uses the Cradle (real input) and is filmed through the four stages; full size at
+# the end.
+# Setup (named): noon frozen, mobs off; blocks placed and items given by command; the Cradle's power filled by
+# command; this player downsized with /headoffice downsize; the head taken off with the separate verb; the middle of
+# the therapy run at five times the game speed with /tick rate 100, put back to 20 before the end.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+fill -6 -61 -6 8 -61 8 minecraft:smooth_stone
+setblock 0 -60 0 headinajar:life_support_cradle[facing=south]
+# a pit a block deep in front of the Cradle, so the camera's eye is level with the head in the jar
+fill 0 -61 1 0 -61 2 minecraft:air
+wait 10
+data merge block 0 -60 0 {Energy:50000}
+item replace entity @s inventory.0 with headinajar:head_satchel
+item replace entity @s hotbar.1 with headinajar:saline_bottle 4
+tp @s 4 -60 4 180 0
+wait 5
+cmdout headoffice downsize @s
+wait 30
+inspect me
+hud off
+# --- the head taken off (setup) and set down: a HeadJarEntity
+tp @s 3.5 -60 2.5 180 30
+wait 10
+separate
+wait 30
+inspect me
+inspect near head_jar 6
+tp @s 3.5 -60 4.5 180 30
+wait 5
+lookat head_jar 0.2
+wait 10
+shot b_setdown_near
+tp @s 3.5 -59 6.5 180 30
+wait 5
+lookat head_jar 0.2
+wait 10
+shot b_setdown_far
+# --- picked up into the satchel (real use, empty hand) and carried
+tp @s 3.5 -60 4.0 180 30
+wait 5
+lookat head_jar 0.2
+hotbar 3
+wait 5
+hud on
+key use
+wait 20
+inspect me
+hud off
+# --- saline into the Cradle and the head docked (real use)
+tp @s 0.5 -60 2.6 180 20
+wait 5
+lookpos 0.5 -59.6 0.5
+hotbar 2
+wait 3
+key use
+wait 6
+key use
+wait 6
+key use
+wait 6
+key use
+wait 10
+hotbar 3
+wait 3
+hud on
+key use
+wait 30
+inspect me
+inspect block 0 -60 0
+hud off
+tp @s 0.5 -61 2.0 180 0
+wait 5
+lookpos 0.5 -59.2 0.4
+wait 10
+shot b_docked
+# --- the film: the owner, sneaking, uses the Cradle (first person, in the pit in front, the crosshair on the Cradle's
+# back above the jar); four stages; full size at the end
+tp @s 0.5 -61 2.0 180 0
+wait 5
+lookpos 0.5 -58.95 0.3
+wait 5
+hotbar 3
+hud on
+wait 20
+shot b_stand
+fpscap 20
+frames rehyd_self 170
+wait 30
+sneak down
+wait 8
+observe 40
+key use
+observe 20
+wait 20
+sneak up
+wait 60
+inspect block 0 -60 0
+shot b_admitted
+lookpos 0.5 -58.95 0.3
+wait 10
+# (the client's own ticks, and so this script's waits, stay at 20 a second: 940 of them are 4,700 of the server's)
+tick rate 100
+fpscap 20
+frames rehyd_self_fast 960
+wait 470
+# setup: the docked head's upkeep and the therapy together draw 200 FE a second, more than one full buffer lasts over
+# 5,000 ticks; the Cradle's power topped up by command (in play it stands on a Galvanic Pile)
+data merge block 0 -60 0 {Energy:50000}
+wait 470
+tick rate 20
+wait 5
+inspect block 0 -60 0
+fpscap 20
+frames rehyd_self_end 420
+wait 200
+inspect block 0 -60 0
+inspect me
+wait 220
+inspect block 0 -60 0
+inspect me
+hud off
+view 0
+tp @s 0.5 -61 2.0 180 0
+wait 5
+lookpos 0.5 -58.95 0.3
+wait 10
+shot b_full_close
+view 1
+tp @s 2.3 -60 1.6 90 0
+wait 5
+lookpos 0.5 -59.5 0.5
+wait 10
+shot b_full_back

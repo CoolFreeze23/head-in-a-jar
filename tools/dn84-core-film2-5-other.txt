@@ -1,0 +1,56 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the downsized-head board, part 3: another player downsized after this one was (the order the own-head film
+# uses), seen from the front, the side and the back; then this player's own small head from the front and three
+# quarters (third person).
+# Setup (named): noon frozen, mobs off; both players downsized with /headoffice downsize; helmets put on by command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+fill -6 -61 -6 8 -61 8 minecraft:smooth_stone
+bystander spawn 5 -60 4 180
+wait 10
+tp @s 4 -60 4 180 0
+wait 5
+cmdout headoffice downsize @s
+wait 30
+hud off
+view 2
+look 180 0
+wait 10
+shot e_own_front
+look 135 0
+wait 10
+shot e_own_quarter
+look 180 0
+wait 5
+# the stand-in ticked (a real player is ticked by its connection)
+bystander tick on
+cmdout headoffice downsize Bystander
+wait 30
+view 0
+tp @s 5.5 -59.8 2.0 0 8
+wait 5
+lookpos 5.5 -58.6 4.5
+wait 10
+shot e_other_front
+tp @s 7.5 -59.8 4.5 90 8
+wait 5
+lookpos 5.5 -58.6 4.5
+wait 10
+shot e_other_side
+cmdout item replace entity Bystander armor.head with minecraft:iron_helmet
+wait 20
+shot e_other_side_helmet
+tp @s 5.5 -59.8 6.5 180 8
+wait 5
+lookpos 5.5 -58.6 4.5
+wait 10
+shot e_other_back
+wait 5

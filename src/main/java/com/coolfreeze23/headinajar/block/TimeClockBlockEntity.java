@@ -227,8 +227,8 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
     public boolean join(Mob mob) {
         if (!has(mob.getUUID())) {
             if (room() <= 0) return false;
-            // 0.7.2: new staff won't cross the picket line
-            if (strike.active()) return false;
+            // 0.7.2: new staff won't cross the picket line (0.8.4: but a copper golem hired off it joins the ring)
+            if (strike.active() && !com.coolfreeze23.headinajar.staff.Strikes.joinPicket(this, mob)) return false;
             roster.add(mob.getUUID());
             setChanged();
         }
@@ -570,9 +570,13 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
             if (Workforce.enabled()) {
                 // 0.8.3: snow golems on a Farming card make the day's snowballs before anyone is paid
                 com.coolfreeze23.headinajar.airship.AirFreight.golemsDawn(this, server);
+                // 0.8.4: the week is read off the Mascot before anyone is paid
+                com.coolfreeze23.headinajar.copper.Mascot.dawn(this, server);
                 for (UUID id : List.copyOf(roster)) {
                     if (server.getEntity(id) instanceof Mob mob && Workforce.isWorker(mob)) Shifts.dawn(this, mob);
                 }
+                // 0.8.4: the retirees' pensions, a nugget each (Pension)
+                com.coolfreeze23.headinajar.copper.Pensions.dawn(this, server);
                 // 0.7.2: the strike test, once a clock, after everyone's dawn
                 com.coolfreeze23.headinajar.staff.SiteState.afterDawn(this);
             }
@@ -581,6 +585,8 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         }
         // 0.8.2: now and then it looks round for an open eyeblossom and, on the Night shift, fireflies
         com.coolfreeze23.headinajar.staff.DeskDressing.clockTick(this, server, now);
+        // 0.8.4: a retiree back from an unloaded chunk has today's pension; an owed one is paid late (Pension)
+        com.coolfreeze23.headinajar.copper.Pensions.tick(this, server, now);
         punchTick(server, now);
         // 0.7.2: a strike's ring and chant (nothing while there is none)
         com.coolfreeze23.headinajar.staff.Strikes.tick(this, server, now);

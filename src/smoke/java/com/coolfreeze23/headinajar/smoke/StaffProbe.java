@@ -54,6 +54,19 @@ final class StaffProbe {
                 name = "Gloria Wobbleton";
                 species = pt ? "Slime (tamanho 4)" : "Slime (size 4)";
             }
+            case "ravager" -> {
+                // 0.8.4: an oversize head, in its Overflow Bell (M)
+                tag.putString("Type", "minecraft:ravager");
+                name = "Grudge Hornsby";
+                species = pt ? "Devastador" : "Ravager";
+            }
+            case "ghast" -> {
+                // 0.8.4: a giant's head, reduced on intake (15%)
+                tag.putString("Type", "minecraft:ghast");
+                tag.putInt("Intake", 15);
+                name = "Wailing Wendell";
+                species = pt ? "Ghast" : "Ghast";
+            }
             default -> {
                 tag.putString("Type", "minecraft:cow");
                 species = pt ? "Vaca" : "Cow";

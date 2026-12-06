@@ -2,8 +2,8 @@
   "entity": "minecraft:dolphin",
   "neck": [
     0,
-    0.5,
-    0.6
+    0.625,
+    0.4375
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

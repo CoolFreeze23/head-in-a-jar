@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "entity": "minecraft:nautilus",
+  "hide": [
+    {
+      "field": "root",
+      "path": "body"
+    }
+  ],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body"
+    },
+    "at": [
+      0,
+      2.5,
+      14.45
+    ],
+    "rot": [
+      0,
+      180,
+      0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "nautilus_mouth",
+      "texture": "nautilus_mouth",
+      "bones": [
+        "rim"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "shell"
+      },
+      "at": [
+        0,
+        -10,
+        1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "geo": "nautilus_mouth",
+      "texture": "nautilus_mouth",
+      "bones": [
+        "mouth"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "body"
+      },
+      "at": [
+        0,
+        -14.5,
+        -6.3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "variant": "mouth",
+  "alternative": true
+}

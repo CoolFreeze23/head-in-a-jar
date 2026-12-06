@@ -1,0 +1,81 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing, last looks 5: before and after. The stand-in player rides a cat at full size on its yoke and is
+# downsized while mounted (the operator's downsize, a setup verb): the cat's fitting changes to the small one. Then
+# the same on a horse (the yoke, then the Reducer Bushing). Every frame filmed from three-quarter, by day; this player
+# is the camera (a spectator, riding nothing). Peaceful, so no slime gets in the way.
+# Setup verbs (named): hostify, the stand-in's form jar, mount (the stand-in boards the nearest host), sync (no text
+# over the jar), the operator's downsize and rehydrate of the stand-in; the cat killed to get the stand-in off.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:horse 40 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+gamemode spectator
+hud off
+view 0
+# === cat
+report == HOST cat
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 2.50 -60.72 2.50 135 14
+wait 25
+lookat cat 0.75
+wait 10
+shot cat_before
+frames ba_cat 100
+wait 30
+cmdout headoffice downsize Bystander
+wait 75
+bystander state
+shot cat_after
+kill @e[type=minecraft:cat]
+wait 25
+cmdout headoffice rehydrate Bystander
+wait 20
+# === horse
+report == HOST horse
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 44.20 -59.30 4.20 135 10
+wait 25
+lookat horse 1.6
+wait 10
+shot horse_before
+frames ba_horse 100
+wait 30
+cmdout headoffice downsize Bystander
+wait 75
+bystander state
+shot horse_after
+inspect near horse 6

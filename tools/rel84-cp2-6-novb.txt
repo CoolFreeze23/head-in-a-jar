@@ -1,0 +1,169 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client pass 2, item 6, without Vanilla Backport (SMOKE_MODS=novb): a new world; a cat's head sawn off by hand
+# and wrung down in the Downsizing Tank (loaded by clicks in its screen, the run left to finish, the trays emptied by
+# clicks); that head seconded by use onto a second cat sawn into a host (the cat's small fitting); the player
+# downsized riding a hosted horse (the Reducer Bushing). Day and night shots; the log read for errors after.
+# Setup (named): noon frozen, mobs off, mob loot off; the Tank and its power by command (no press makes FE); the cats
+# summoned held still with their health low (so the saw takes them); hostify (the horse); jar; the operator's
+# /headoffice downsize for the player (the Tank's own run is the cat's); mount and sync for the player's jar on the
+# horse; the camera a spectator.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doMobLoot false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+wait 10
+setblock 0 -60 5 headinajar:downsizing_tank[facing=north]
+wait 5
+data merge block 0 -60 5 {Energy:40000}
+# --- a cat's head sawn off by hand into a Life Support Jar ---
+summon minecraft:cat -6.5 -60 0.5 {NoAI:1b,Health:1f}
+wait 5
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+item replace entity @s hotbar.2 with minecraft:sponge
+item replace entity @s hotbar.3 with headinajar:saline_bottle
+tp @s -6.5 -60 -1.5 0 20
+wait 5
+lookat cat 0.3
+hotbar 1
+key use
+wait 30
+item replace entity @s weapon.offhand with minecraft:air
+inspect me
+kill @e[type=minecraft:cat]
+# --- the Tank loaded by clicks, the run left to finish (1,200 ticks) ---
+tp @s 0.5 -60 3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+key use
+wait 10
+slots
+slot item:headinajar:jarred_head shift
+slot item:minecraft:sponge shift
+slot item:headinajar:saline_bottle shift
+wait 5
+shot t_loaded
+press escape
+wait 5
+inspect block 0 -60 5
+hud off
+tp @s -1.2 -60 2.6 0 0
+lookpos 0.5 -59.3 5.5
+wait 600
+shot t_mid
+wait 650
+shot t_done
+hud on
+inspect block 0 -60 5
+tp @s 0.5 -60 3 0 0
+wait 5
+lookpos 0.5 -59.3 5.5
+key use
+wait 10
+slots
+slot 3
+wait 2
+slot inv:1
+wait 2
+slot 4 shift
+slot 5 shift
+wait 5
+slots
+press escape
+wait 5
+inspect me
+# --- the cat host: a second cat sawn (no jar in the off hand), then collar, broth, the downsized head ---
+summon minecraft:cat 10.5 -60 0.5 {NoAI:1b,Health:1f,Rotation:[180f,0f]}
+wait 5
+tp @s 10.5 -60 -1.2 0 20
+wait 5
+lookat cat 0.3
+hotbar 1
+key use
+wait 30
+item replace entity @s hotbar.5 with headinajar:secondment_collar
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+lookat cat 0.3
+hotbar 6
+key use
+wait 30
+lookat cat 0.3
+hotbar 7
+key use
+wait 30
+inspect me
+lookat cat 0.3
+hotbar 2
+key use
+wait 40
+execute as @e[type=minecraft:cat,x=10.5,y=-60,z=0.5,distance=..8] run data merge entity @s {NoAI:1b}
+tp @e[type=minecraft:cat,x=10.5,y=-60,z=0.5,distance=..8] 10.5 -60 0.5 180 0
+inspect near cat 6
+# --- the player downsized on a hosted horse ---
+hostify minecraft:horse 20 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+tp @s 20.5 -60 -2.5 0 0
+wait 10
+jar
+wait 20
+cmdout headoffice downsize @s
+wait 20
+tp @e[type=headinajar:headless_body] -40 -60 40
+tp @s 20.5 -60 -1.5 0 0
+wait 10
+hotbar 5
+lookat horse 1.0
+key use
+wait 30
+riding horse
+sync 100
+wait 40
+look 180 0
+inspect me
+# --- the board (the player's own third-person views of the horse; the cat by a fixed camera) ---
+hud off
+watch 12.7 -58.9 -1.7 45 18
+wait 15
+shot b_cat_tq
+watch 10.5 -59.1 -2.3 0 12
+wait 15
+shot b_cat_front
+watch 8.2 -59.0 0.5 -90 12
+wait 15
+shot b_cat_side
+watch 15.5 -58.0 -4.5 45 15
+wait 15
+shot b_cat_far
+watch off
+view 2
+wait 15
+shot b_horse_front3p
+view 1
+wait 15
+shot b_horse_back3p
+view 0
+watch 23.5 -58.4 -2.5 45 15
+wait 15
+shot b_horse_tq
+watch off
+time set 18000
+wait 40
+watch 12.7 -58.9 -1.7 45 18
+wait 15
+shot b_cat_tq_night
+watch 23.5 -58.4 -2.5 45 15
+wait 15
+shot b_horse_tq_night
+watch off
+time set 6000
+wait 20
+hud on

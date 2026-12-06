@@ -1,0 +1,37 @@
+# An oversize jarred head in its Overflow Bell (0.8.4, client/JarModel.bell): shown by the item's headinajar:bigness
+# override (1). The bell as the game draws it, flattened: the copper valve on a steel lid, a steel post up each side,
+# the glass (jarred_head.png's own glass and saline: #hex below) with a head too big for the standard jar filling it,
+# and the collar's warning stripes (yellow on rubber black) on the ground.
+texture: item/jarred_head_bell.png
+size: 16x16
+key:
+  .  clear
+  a  #1c1f24
+  k  copper.4
+  4  steel.4
+  p  steel.3
+  1  steel.1
+  d  #8fd6e8@110
+  e  #6a8a4a
+  f  #1a1a1a
+  g  #3a5a2a
+  h  #5fc8c0@200
+  Y  warning.2
+  r  rubber.1
+pixels:
+......akka......
+.aaaaaaaaaaaaaa.
+.a444444444444a.
+.pddddddddddddp.
+.pddeeeeeeeeddp.
+.pdeeeeeeeeeedp.
+.pdeefeeeefeedp.
+.pdeeeeeeeeeedp.
+.pdeeeggggeeedp.
+.pdeeeeeeeeeedp.
+.phhhhhhhhhhhhp.
+.phhhhhhhhhhhhp.
+.phhhhhhhhhhhhp.
+aaaaaaaaaaaaaaaa
+aYYrrYYrrYYrrYYa
+a11111111111111a

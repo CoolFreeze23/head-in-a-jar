@@ -1,0 +1,38 @@
+# The Reduced Jar (0.8.4, Downsizing), empty: the Life Support Jar cost-reduced, beside life_support_jar.png and
+# compact_life_support_jar.png. A squat jar on a plain dark steel base, a copper valve, and its lid's face stencilled
+# 60% in red, 3 x 5 figures filling it (the head inside is 60% of what it was), as the jar's lid is in the world.
+# Below it the same glass and saline as the Life Support Jar's sprite (their colours copied from it on purpose: #hex
+# below), a shine at the left, short pipe stubs, the green status light on the base. Outlines in the jar sprites' own near-black.
+texture: item/reduced_jar.png
+size: 16x16
+key:
+  .  clear
+  a  #1c1f24
+  c  #e0905c
+  R  red_ink.2
+  4  steel.4
+  1  steel.1
+  e  #c8f1fa@150
+  f  #8fd6e8@110
+  g  #6fb8cc@150
+  h  #ffffff@200
+  j  #7ce8a0@150
+  k  #48c578@105
+  G  #6ad884
+pixels:
+................
+................
+.......aa.......
+....aaaccaaa....
+..aRRR4RRR4R4Ra.
+..aR444R4R444Ra.
+..aRRR4R4R44R4a.
+..aR4R4R4R4R44a.
+..aRRR4RRR4R4Ra.
+...aeffffffffa..
+..aaehfffffffaa.
+..aaejjjjjjjgaa.
+...aekkkkkkkga..
+..a44444444G44a.
+..a11111111111a.
+...aaaaaaaaaaa..

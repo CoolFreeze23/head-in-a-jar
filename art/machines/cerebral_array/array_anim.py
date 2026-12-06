@@ -95,7 +95,7 @@ REVIEW = [
 
 def write_copy(path, mats):
     """A review copy with the cards in the given placeholder materials, every clip baked."""
-    mv = geo.model(card_mats=mats)
+    mv = geo.model(card_mats=mats, standins=True)
     geo.write(mv, path, check=False)
     with open(path, encoding='utf-8') as f:
         model = json.load(f)

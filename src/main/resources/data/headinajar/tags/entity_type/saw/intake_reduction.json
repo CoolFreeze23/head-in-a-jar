@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:ghast",
+    {
+      "id": "minecraft:happy_ghast",
+      "required": false
+    },
+    "minecraft:elder_guardian",
+    "minecraft:giant",
+    "minecraft:guardian",
+    "minecraft:warden",
+    "minecraft:strider",
+    "minecraft:camel",
+    {
+      "id": "minecraft:camel_husk",
+      "required": false
+    }
+  ]
+}

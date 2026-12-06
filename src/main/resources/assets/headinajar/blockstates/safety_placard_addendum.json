@@ -91,48 +91,48 @@
       "y": 270
     },
     "facing=north,notice=27": {
-      "model": "headinajar:block/safety_placard_0"
+      "model": "headinajar:block/safety_placard_27"
     },
     "facing=east,notice=27": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_27",
       "y": 90
     },
     "facing=south,notice=27": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_27",
       "y": 180
     },
     "facing=west,notice=27": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_27",
       "y": 270
     },
     "facing=north,notice=28": {
-      "model": "headinajar:block/safety_placard_0"
+      "model": "headinajar:block/safety_placard_28"
     },
     "facing=east,notice=28": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_28",
       "y": 90
     },
     "facing=south,notice=28": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_28",
       "y": 180
     },
     "facing=west,notice=28": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_28",
       "y": 270
     },
     "facing=north,notice=29": {
-      "model": "headinajar:block/safety_placard_0"
+      "model": "headinajar:block/safety_placard_29"
     },
     "facing=east,notice=29": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_29",
       "y": 90
     },
     "facing=south,notice=29": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_29",
       "y": 180
     },
     "facing=west,notice=29": {
-      "model": "headinajar:block/safety_placard_0",
+      "model": "headinajar:block/safety_placard_29",
       "y": 270
     },
     "facing=north,notice=30": {

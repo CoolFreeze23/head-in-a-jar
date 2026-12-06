@@ -145,9 +145,15 @@ def _own_uv(e, tex):
     return f
 
 
+# 0.8.4: machines at true size whose baked body stands mostly outside their own cell (the Array three blocks across,
+# the Mount two tall): vanilla's ambient occlusion there is extrapolated from the cell and comes out near black, so
+# they are drawn without it (their faces keep the directional shade)
+NO_AO = {'cerebral_array', 'employee_mount'}
+
+
 def _model(name, elements, textures, parent='minecraft:block/block', ao=True):
     m = {'parent': parent, 'render_type': 'minecraft:cutout', 'textures': textures, 'elements': elements}
-    if not ao:
+    if not ao or name in NO_AO:
         m['ambientocclusion'] = False
     return m
 
@@ -398,15 +404,36 @@ def blockstate(name, parts):
     return {'multipart': multipart}
 
 
+# 0.8.4: a machine at true size whose whole body is past a block model's reach (-16..32) is drawn as an item from a
+# copy of it shrunk about its foot's centre by this much, and its item display scaled up by as much again
+WHOLE_SCALE = {'cerebral_array': 0.5}
+
+
+def _shrunk(el, k):
+    """A Java element scaled by k about the cell's bottom centre (8, 0, 8); its UVs kept."""
+    def at(v):
+        return [_num(8 + (v[0] - 8) * k), _num(v[1] * k), _num(8 + (v[2] - 8) * k)]
+    out = dict(el, **{'from': at(el['from']), 'to': at(el['to'])})
+    if 'rotation' in el:
+        out['rotation'] = dict(el['rotation'], origin=at(el['rotation']['origin']))
+    return out
+
+
 def item_model(name):
     # two blocks tall: smaller in a slot, standing on the hotbar line; the whole body, uncut, lamp green
+    k = 1 / WHOLE_SCALE.get(name, 1)
+    # (a true-size Array is three blocks across: shown a third smaller than its shrunk copy would be)
+    k = k * (0.6 if name in WHOLE_SCALE else 1)
+
+    def sc(v):
+        return [_num(v * k)] * 3
     return {'parent': f'headinajar:block/{name}_whole', 'display': {
-        'gui': {'rotation': [30, 225, 0], 'translation': [0, -3.25, 0], 'scale': [0.4, 0.4, 0.4]},
-        'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.2, 0.2, 0.2]},
-        'fixed': {'rotation': [0, 0, 0], 'translation': [0, -4, 0], 'scale': [0.4, 0.4, 0.4]},
-        'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 1.5, 0], 'scale': [0.25, 0.25, 0.25]},
-        'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.3, 0.3, 0.3]},
-        'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.3, 0.3, 0.3]}}}
+        'gui': {'rotation': [30, 225, 0], 'translation': [0, -3.25, 0], 'scale': sc(0.4)},
+        'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': sc(0.2)},
+        'fixed': {'rotation': [0, 0, 0], 'translation': [0, -4, 0], 'scale': sc(0.4)},
+        'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 1.5, 0], 'scale': sc(0.25)},
+        'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': sc(0.3)},
+        'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': sc(0.3)}}}
 
 
 def _neg_x(v):
@@ -516,8 +543,11 @@ def run(EN, PT, write, shaped):
         lens = _cubes(model, _find(model, 'state_lamp'))[0]
         own = name == 'employee_mount'
         lens_uv = _sprite(lens, '#lens') if own else _own_uv(lens, '#lens')
+        whole_els = whole['elements'] + [_element(model, lens, lens_uv)]
+        if name in WHOLE_SCALE:
+            whole_els = [_shrunk(e, WHOLE_SCALE[name]) for e in whole_els]
         write(f'assets/headinajar/models/block/{name}_whole.json',
-              dict(whole, elements=whole['elements'] + [_element(model, lens, lens_uv)],
+              dict(whole, elements=whole_els,
                    textures=dict(whole['textures'], lens=TEX + ('employee_mount_lamp_ready' if own else 'kit/lamp_ready'))))
         parts = state_models(model, name, write)
         write(f'assets/headinajar/blockstates/{BLOCK[name]}.json', blockstate(name, parts))

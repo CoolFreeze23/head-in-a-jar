@@ -1,0 +1,129 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# The ghasts' fittings, final board: a hosted ghast flown by the player and a harnessed hosted happy ghast flown by
+# the stand-in player (so its jar is a second player's, as others see it), both hovering 12 blocks up, each seen
+# front, side, three-quarter, close, from below and from 30 blocks by fixed cameras, then at night; the player's own
+# first- and third-person views from the ghast. The happy ghast is harnessed and sawn by hand.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+kill @e[type=minecraft:slime]
+tp @s 30 -48 30
+wait 20
+hostify minecraft:ghast 0 -48 0
+wait 5
+# the happy ghast harnessed by hand, then sawn by hand (setup, named: held still with NoAI and its health set low
+# so the saw takes it; NoAI is taken off again once it is a host)
+summon minecraft:happy_ghast 60.5 -48 0.5 {Rotation:[180f,0f],NoAI:1b}
+wait 5
+fill 59 -49 3 62 -49 7 minecraft:barrier
+item replace entity @s weapon.mainhand with minecraft:white_harness
+tp @s 60.5 -48 5.5 180 0
+wait 10
+lookat happy_ghast 2
+key use
+wait 20
+data merge entity @e[type=minecraft:happy_ghast,limit=1] {Health:1f}
+item replace entity @s weapon.mainhand with headinajar:surgical_saw
+lookat happy_ghast 2
+key use
+wait 30
+data merge entity @e[type=minecraft:happy_ghast,limit=1] {NoAI:0b}
+inspect near happy_ghast 12
+item replace entity @s weapon.mainhand with minecraft:air
+bystander spawn 60 -48 4 180
+wait 10
+bystander form jar
+wait 20
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+bystander look 180 0
+wait 20
+fill -1 -49 4 2 -49 7 minecraft:barrier
+jar
+wait 20
+tp @s 0.5 -48 5.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding ghast
+look 0 0
+wait 30
+kill @e[type=minecraft:slime]
+wait 5
+hud off
+report == GHAST
+watch 0.5 -42.5 17.5 180 6
+wait 10
+shot g_front
+watch 0.5 -42.5 -16.5 0 6
+wait 10
+shot g_north
+watch 17.5 -42.5 0.5 90 6
+wait 10
+shot g_side
+watch 12.5 -41.5 12.5 135 10
+wait 10
+shot g_tq
+watch 7.5 -40.5 7.5 135 16
+wait 10
+shot g_close
+watch 6.5 -59 12.5 155 -42
+wait 10
+shot g_below
+watch 21.7 -37 21.7 135 5
+wait 10
+shot g_far30
+report == HAPPY GHAST
+watch 60.5 -43 -15.5 0 6
+wait 10
+shot h_front
+watch 76.5 -43 0.5 90 6
+wait 10
+shot h_side
+watch 71.5 -42 -10.5 45 10
+wait 10
+shot h_tq
+watch 66.5 -41 -5.5 45 16
+wait 10
+shot h_close
+watch 64.5 -59 -9.5 20 -42
+wait 10
+shot h_below
+watch 81.7 -37 -20.7 45 5
+wait 10
+shot h_far30
+time set 18000
+wait 30
+watch 12.5 -41.5 12.5 135 10
+wait 10
+shot g_night
+watch 71.5 -42 -10.5 45 10
+wait 10
+shot h_night
+time set 6000
+wait 30
+watch off
+view 0
+look 0 25
+wait 15
+shot g_rider1p
+look 0 5
+wait 10
+shot g_rider1p_level
+view 1
+look 0 15
+wait 15
+shot g_rider3p
+view 0
+hud on

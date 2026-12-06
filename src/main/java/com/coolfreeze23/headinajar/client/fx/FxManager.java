@@ -42,6 +42,9 @@ public final class FxManager {
             case Fx.CHANT -> com.coolfreeze23.headinajar.client.StrikeClient.chant(fx);
             // 0.8.3: the company ghast's looks (the entourage's shades, a wage caught)
             case Fx.JINGLE, Fx.WAGE_THROW -> com.coolfreeze23.headinajar.client.airship.GhastLooks.fx(fx);
+            // 0.8.4: the copper golem's looks (the chest lean, the shrug, the scab's hurry, the Wellness Point, the strike)
+            case Fx.GOLEM_LEAN, Fx.GOLEM_SHRUG, Fx.SCAB, Fx.WELLNESS, Fx.WELLNESS_STRUCK -> com.coolfreeze23.headinajar.client.copper.GolemLooks.fx(fx);
+            case Fx.CLERK_POST -> com.coolfreeze23.headinajar.client.copper.CopperLooks.fx(fx);
             case Fx.TURRET_SHOT -> {
                 FxParticle r = FxParticle.make(FxParticle.Look.RING, fx.a(), Vec3.ZERO);
                 if (r != null) r.color(FxColors.WARN).size(0.45f).grow(2f).life(7).add();

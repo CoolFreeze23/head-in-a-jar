@@ -107,20 +107,27 @@ public class PlacardAddendumGameTests {
         h.succeed();
     }
 
-    /** The cycle runs from 20 onto the addendum's 21, 22 and 23 (and the induction notices with new arrivals), then back to 0. */
+    /**
+     * The cycle runs from 20 onto the addendum's 21, 22 and 23, the induction notices with new arrivals, then (0.8.4, in
+     * every game) the copper notices 27, 28 and 29, then back to 0.
+     */
     @GameTest(template = "platform")
     public static void theCycleRunsOntoTheAddendumAndBack(GameTestHelper h) {
         h.assertValueEqual(SafetyPlacardBlock.next(20), 21, "after notice 20");
         h.assertValueEqual(SafetyPlacardBlock.next(21), 22, "after notice 21");
         h.assertValueEqual(SafetyPlacardBlock.next(22), 23, "after notice 22");
-        h.assertValueEqual(SafetyPlacardBlock.next(23), induction() ? 24 : 0, "after notice 23");
+        h.assertValueEqual(SafetyPlacardBlock.next(23), induction() ? 24 : 27, "after notice 23");
         if (induction()) {
             h.assertValueEqual(SafetyPlacardBlock.next(24), 25, "after notice 24");
-            h.assertValueEqual(SafetyPlacardBlock.next(26), 0, "after notice 26");
+            h.assertValueEqual(SafetyPlacardBlock.next(26), 27, "after notice 26");
         } else {
             h.assertValueEqual(SafetyPlacardBlock.next(24), 0, "an induction notice set by command, with no new arrivals");
         }
-        h.assertValueEqual(SafetyPlacardBlock.cycle().length, induction() ? 27 : 24, "the cycle's length");
+        h.assertValueEqual(SafetyPlacardBlock.next(27), 28, "after notice 27");
+        h.assertValueEqual(SafetyPlacardBlock.next(28), 29, "after notice 28");
+        h.assertValueEqual(SafetyPlacardBlock.next(29), 0, "after notice 29, the last");
+        h.assertValueEqual(SafetyPlacardBlock.next(30), 0, "a notice not shipped, set by command");
+        h.assertValueEqual(SafetyPlacardBlock.cycle().length, induction() ? 30 : 27, "the cycle's length");
         // real uses: 20 on the placard turns to 21 on the addendum, facing as it did; the cycle's last turns to 0
         BlockPos at = FLOOR;
         h.setBlock(at.north(), Blocks.STONE);
@@ -163,7 +170,7 @@ public class PlacardAddendumGameTests {
                 "the addendum drops " + drops);
         h.assertTrue(state.is(BlockTags.MINEABLE_WITH_PICKAXE), "a pickaxe does not mine the addendum");
         h.assertTrue(state.is(TagKey.create(Registries.BLOCK, HeadInAJar.id("head_operable"))), "a jar cannot press the addendum");
-        for (int n = 21; n <= 26; n++) {
+        for (int n = 21; n <= 29; n++) {
             h.assertTrue(Language.getInstance().has("placard.headinajar." + n), "the line of notice " + n);
         }
         // it hangs as the placard does: no wall, no placard
@@ -178,7 +185,7 @@ public class PlacardAddendumGameTests {
         var blocks = h.getLevel().holderLookup(Registries.BLOCK);
         BlockPos at = FLOOR;
         h.setBlock(at.north(), Blocks.STONE);
-        for (int n : new int[]{21, 22, 23, 24, 25, 26}) {
+        for (int n : new int[]{21, 22, 23, 24, 25, 26, 27, 28, 29}) {
             for (Direction f : FACINGS) {
                 BlockState state = SafetyPlacardBlock.withNotice(ModRegistry.SAFETY_PLACARD.get().defaultBlockState().setValue(SafetyPlacardBlock.FACING, f), n);
                 CompoundTag saved = NbtUtils.writeBlockState(state);
@@ -223,5 +230,87 @@ public class PlacardAddendumGameTests {
         h.assertTrue(Language.getInstance().has("array.headinajar.motion.airship") && Language.getInstance().has("array.headinajar.motion.window_seat"),
                 "the motions' lines");
         h.succeed();
+    }
+
+    /**
+     * 0.8.4: the Board tables "automate the canteen", "rust-proofing for all" and "a statue of the chairman" only while the
+     * copper golem exists; every mix of seats and creatures tables each motion once, in an equal share; 0.8.3's table
+     * is as it was.
+     */
+    @GameTest(template = "platform")
+    public static void theCopperMotionsNeedTheGolem(GameTestHelper h) {
+        h.assertValueEqual(CerebralArrayBlockEntity.motion(12), "canteen", "motion 12");
+        h.assertValueEqual(CerebralArrayBlockEntity.motion(13), "rust_proofing", "motion 13");
+        h.assertValueEqual(CerebralArrayBlockEntity.motion(14), "chairman", "motion 14");
+        boolean copper = CerebralArrayBlockEntity.copperOnFile();
+        h.assertValueEqual(copper, BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.withDefaultNamespace("copper_golem")), "the golem on file");
+        List<String> copperMotions = List.of("canteen", "rust_proofing", "chairman");
+        for (boolean sniffer : new boolean[]{false, true}) {
+            for (boolean ghasts : new boolean[]{false, true}) {
+                for (boolean golems : new boolean[]{false, true}) {
+                    List<String> tabled = new ArrayList<>();
+                    for (int draw = 0; draw < CerebralArrayBlockEntity.motions(sniffer, ghasts, golems); draw++) {
+                        tabled.add(CerebralArrayBlockEntity.motion(CerebralArrayBlockEntity.tabled(draw, sniffer, ghasts, golems)));
+                    }
+                    String mix = "sniffer " + sniffer + ", ghasts " + ghasts + ", golems " + golems;
+                    h.assertValueEqual(tabled.size(), 8 + (sniffer ? 2 : 0) + (ghasts ? 2 : 0) + (golems ? 3 : 0), "the motions with " + mix);
+                    h.assertValueEqual(new java.util.HashSet<>(tabled).size(), tabled.size(), "a motion tabled twice with " + mix + ": " + tabled);
+                    h.assertValueEqual(tabled.containsAll(copperMotions), golems, "the copper motions with " + mix);
+                    h.assertTrue(golems || tabled.stream().noneMatch(copperMotions::contains), "a copper motion without golems: " + tabled);
+                    h.assertValueEqual(tabled.contains("airship"), ghasts, "the airship motion with " + mix);
+                    h.assertValueEqual(tabled.contains("heritage"), sniffer, "the sniffer's motion with " + mix);
+                }
+                // 0.8.3's two-way table, unchanged
+                for (int draw = 0; draw < CerebralArrayBlockEntity.motions(sniffer, ghasts); draw++) {
+                    h.assertValueEqual(CerebralArrayBlockEntity.tabled(draw, sniffer, ghasts, false), CerebralArrayBlockEntity.tabled(draw, sniffer),
+                            "draw " + draw + " with sniffer " + sniffer + ", ghasts " + ghasts);
+                }
+            }
+        }
+        for (String m : copperMotions) h.assertTrue(Language.getInstance().has("array.headinajar.motion." + m), "the line of " + m);
+        // without a single statue in reach, a carried chairman's motion says so (and turns nothing)
+        if (!copper) {
+            BlockPos board = h.absolutePos(FLOOR);
+            h.assertValueEqual(com.coolfreeze23.headinajar.copper.CopperPaperwork.chairman(h.getLevel(), board),
+                    com.coolfreeze23.headinajar.copper.CopperPaperwork.NONE, "the chairman without the golem");
+            h.assertTrue(com.coolfreeze23.headinajar.copper.CopperPaperwork.nearestStatue(h.getLevel(), board) == null, "a statue without the golem");
+        }
+        h.succeed();
+    }
+
+    /**
+     * 0.8.4: staff who can see a copper golem at work complain about automation one time in three (the zombie in its own
+     * words), never when none is in sight, and the golem's own head never; without the golem none is ever in sight.
+     */
+    @GameTest(template = "platform")
+    public static void staffComplainAboutAutomationOnlyInSightOfIt(GameTestHelper h) {
+        var random = net.minecraft.util.RandomSource.create(84L);
+        int cow = 0, zombie = 0;
+        for (int i = 0; i < 300; i++) {
+            String none = key(com.coolfreeze23.headinajar.block.HeadSpeak.complaint(net.minecraft.world.entity.EntityType.COW, random, false));
+            h.assertTrue(!none.endsWith(".automation"), "an automation complaint with no golem in sight: " + none);
+            String c = key(com.coolfreeze23.headinajar.block.HeadSpeak.complaint(net.minecraft.world.entity.EntityType.COW, random, true));
+            if (c.endsWith(".automation")) {
+                h.assertValueEqual(c, "staff.headinajar.complaint.automation", "the cow's automation complaint");
+                cow++;
+            }
+            String z = key(com.coolfreeze23.headinajar.block.HeadSpeak.complaint(net.minecraft.world.entity.EntityType.ZOMBIE, random, true));
+            if (z.endsWith(".automation")) {
+                h.assertValueEqual(z, "complaint.headinajar.minecraft.zombie.automation", "the zombie's automation complaint");
+                zombie++;
+            }
+        }
+        h.assertTrue(cow > 60 && cow < 140, "a cow in sight of a golem complained about automation " + cow + " times in 300");
+        h.assertTrue(zombie > 60 && zombie < 140, "a zombie in sight of a golem complained about automation " + zombie + " times in 300");
+        h.assertValueEqual(Language.getInstance().getOrDefault("staff.headinajar.noise.zombie"), "Braaains.", "the zombie's noise");
+        h.assertValueEqual(Language.getInstance().getOrDefault("complaint.headinajar.minecraft.zombie.automation"), "It has no brain and it has my job.", "the zombie's words");
+        if (!CerebralArrayBlockEntity.copperOnFile()) {
+            h.assertTrue(!com.coolfreeze23.headinajar.copper.CopperPaperwork.automationInSight(h.getLevel(), h.absolutePos(FLOOR)), "automation in sight without the golem");
+        }
+        h.succeed();
+    }
+
+    private static String key(net.minecraft.network.chat.Component[] said) {
+        return said[1].getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : said[1].getString();
     }
 }

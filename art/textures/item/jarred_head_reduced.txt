@@ -1,0 +1,36 @@
+# A jarred head in a Reduced Jar (0.8.4, Downsizing): jarred_head.png's reduced counterpart, shown by the item's
+# headinajar:reduced override. The Reduced Jar's sprite (reduced_jar.txt: 60% stencilled in red on the lid, the dark
+# steel base) with jarred_head.png's head and saline in it (their colours copied from that sprite on purpose: #hex below).
+# The head is smaller in its glass than jarred_head.png's (5 px wide against 6), because it is.
+texture: item/jarred_head_reduced.png
+size: 16x16
+key:
+  .  clear
+  a  #1c1f24
+  c  #e0905c
+  R  red_ink.2
+  4  steel.4
+  1  steel.1
+  d  #8fd6e8@110
+  z  #6a8a4a
+  x  #1a1a1a
+  Z  #3a5a2a
+  t  #5fc8c0@200
+  G  #6ad884
+pixels:
+................
+................
+.......aa.......
+....aaaccaaa....
+..aRRR4RRR4R4Ra.
+..aR444R4R444Ra.
+..aRRR4R4R44R4a.
+..aR4R4R4R4R44a.
+..aRRR4RRR4R4Ra.
+...addzzzzzdda..
+..aaddzxzxzddaa.
+..aaddzZZZzddaa.
+...adtttttttda..
+..a44444444G44a.
+..a11111111111a.
+...aaaaaaaaaaa..

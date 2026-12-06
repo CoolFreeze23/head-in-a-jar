@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:clocking_in",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "culture_fit"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_golem_statue"
+    },
+    "title": {
+      "translate": "advancements.headinajar.culture_fit.title",
+      "fallback": "Culture Fit"
+    },
+    "description": {
+      "translate": "advancements.headinajar.culture_fit.description",
+      "fallback": "Have a Time Clock read a week off its Mascot. Posture is policy."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

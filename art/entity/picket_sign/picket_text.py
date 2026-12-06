@@ -1,7 +1,7 @@
 """Picket signs: the six slogans in English and Brazilian Portuguese, hand-lettered on cardboard in the house 3x5
 capitals of the Safety Placard (art/machines/safety_placard/placard_text.py: same glyphs, accents, spacing).
 
-    python art/entity/picket_sign/picket_text.py            # writes textures/picket/<lang>/sign_<n>.png (12 files)
+    python art/entity/picket_sign/picket_text.py            # writes textures/picket/<lang>/sign_<n>.png (18 files)
     python art/entity/picket_sign/picket_text.py --check    # no writes: fails if a slogan does not fit or a PNG differs
     python art/entity/picket_sign/picket_text.py --sheet OUT.png   # every sign at 6x, for a look
 
@@ -42,6 +42,10 @@ SLOGANS = [
     {'en_us': 'WE ARE NOT LUNCH', 'pt_br': 'NÃO SOMOS ALMOÇO'},
     {'en_us': 'FAIR WAGES', 'pt_br': 'SALÁRIO JUSTO'},
     {'en_us': 'MOO', 'pt_br': 'MUU'},
+    # 0.8.4: the copper golem's own (6, 7: a striking golem; 8: a golem hired off the picket line)
+    {'en_us': 'RUST-PROOFING NOW', 'pt_br': 'ANTIFERRUGEM JÁ'},
+    {'en_us': 'ONE NUGGET IS NOT A WAGE', 'pt_br': 'PEPITA NÃO É SALÁRIO'},
+    {'en_us': 'FAIR WAX', 'pt_br': 'CERA JUSTA'},
 ]
 # a sign is shouted, not read: one or two words a line where the field allows it
 BREAKS = {
@@ -55,6 +59,12 @@ BREAKS = {
     'NÃO SOMOS ALMOÇO': ['NÃO', 'SOMOS', 'ALMOÇO'],
     'FAIR WAGES': ['FAIR', 'WAGES'],
     'SALÁRIO JUSTO': ['SALÁRIO', 'JUSTO'],
+    'RUST-PROOFING NOW': ['RUST-', 'PROOFING', 'NOW'],
+    'ANTIFERRUGEM JÁ': ['ANTI-', 'FERRUGEM', 'JÁ'],
+    'ONE NUGGET IS NOT A WAGE': ['ONE NUGGET', 'IS NOT', 'A WAGE'],
+    'PEPITA NÃO É SALÁRIO': ['PEPITA', 'NÃO É', 'SALÁRIO'],
+    'FAIR WAX': ['FAIR', 'WAX'],
+    'CERA JUSTA': ['CERA', 'JUSTA'],
 }
 # The sign's own few letters where the placard's read wrong at a sign's size (a blind critic read the placard's W as H
 # or N in NOW, WARMER, WE, WAGES): a W whose middle stroke runs to a pointed foot. Everything else is the placard's.
@@ -104,7 +114,9 @@ def fits(text, lang='en_us'):
     """(whether the slogan sets in the field, its lines)."""
     ln = lines(text)
     lay = layout(text)
-    ok = (ln is not None and ' '.join(ln) == text and all(P.known(ch) for ch in text)
+    # a line may end in a hyphen: a hyphenated word goes on on the next line, or a long word is broken there
+    joined = ' '.join(ln) if ln is not None else None
+    ok = (ln is not None and (joined.replace('- ', '-') == text or joined.replace('- ', '') == text) and all(P.known(ch) for ch in text)
           and all(width(x) * k <= FIELD_W for x, k in lay) and _height(ln, [k for _, k in lay], text) <= FIELD_H)
     return ok, ln
 
@@ -175,7 +187,7 @@ def main():
     if args[:1] == ['--sheet']:
         from PIL import Image
         order = sorted(outputs().items(), key=lambda r: (int(r[0].rsplit('_', 1)[1][:-4]), r[0]))
-        out = Image.new('RGB', (2 * (W * 6 + 12), 6 * (H * 6 + 12)), (40, 42, 48))
+        out = Image.new('RGB', (2 * (W * 6 + 12), len(SLOGANS) * (H * 6 + 12)), (40, 42, 48))
         for i, (rel, t) in enumerate(order):
             out.paste(draw(t).resize((W * 6, H * 6), Image.NEAREST), ((i % 2) * (W * 6 + 12), (i // 2) * (H * 6 + 12)))
         out.save(args[1])

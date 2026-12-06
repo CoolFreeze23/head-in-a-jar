@@ -1,0 +1,947 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit, special cases: the after films (spider walking, creeper walking, squid swimming, phantom flying, as the
+# befores were filmed) and every species' board: day and night, close and from 10 blocks, the camera of a second
+# player (watch) and the rider's own third-person view. Swimmers in glass pools filmed from inside the water; the
+# phantom under a roof until midnight; the bat in a glass box until it is boarded.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+gamerule doTraderSpawning false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+# --- spider at 0 0
+tp @s 6 -60 6
+wait 20
+hostify minecraft:spider 0 -60 0
+wait 5
+# --- creeper at 40 -40
+tp @s 46 -60 -34
+wait 20
+hostify minecraft:creeper 40 -60 -40
+wait 5
+# --- cave_spider at 0 60
+tp @s 6 -60 66
+wait 20
+hostify minecraft:cave_spider 0 -60 60
+wait 5
+# --- blaze at 40 60
+tp @s 46 -60 66
+wait 20
+hostify minecraft:blaze 40 -60 60
+wait 5
+# --- breeze at 80 60
+tp @s 86 -60 66
+wait 20
+hostify minecraft:breeze 80 -60 60
+wait 5
+# --- frog at 120 60
+tp @s 126 -60 66
+wait 20
+hostify minecraft:frog 120 -60 60
+wait 5
+# --- turtle at 160 60
+tp @s 166 -60 66
+wait 20
+hostify minecraft:turtle 160 -60 60
+wait 5
+# --- strider at 200 60
+tp @s 206 -60 66
+wait 20
+hostify minecraft:strider 200 -60 60
+wait 5
+# --- bat at 240 60
+tp @s 246 -60 66
+wait 20
+fill 236 -61 56 244 -55 64 minecraft:glass hollow
+wait 5
+hostify minecraft:bat 240 -59 60
+wait 5
+# --- ghast at 0 130
+tp @s 6 -60 136
+wait 20
+hostify minecraft:ghast 0 -60 130
+wait 5
+# --- happy_ghast at 60 130
+tp @s 66 -60 136
+wait 20
+hostify minecraft:happy_ghast 60 -60 130
+wait 5
+# --- squid at 80 -80
+tp @s 86 -60 -74
+wait 20
+fill 67 -64 -93 93 -54 -67 minecraft:glass hollow
+fill 68 -63 -92 92 -55 -68 minecraft:water
+wait 5
+hostify minecraft:squid 80 -58 -80
+wait 5
+# --- dolphin at 130 -80
+tp @s 136 -60 -74
+wait 20
+fill 117 -64 -93 143 -54 -67 minecraft:glass hollow
+fill 118 -63 -92 142 -55 -68 minecraft:water
+wait 5
+hostify minecraft:dolphin 130 -58 -80
+wait 5
+# --- glow_squid at 80 -130
+tp @s 86 -60 -124
+wait 20
+fill 67 -64 -143 93 -54 -117 minecraft:glass hollow
+fill 68 -63 -142 92 -55 -118 minecraft:water
+wait 5
+hostify minecraft:glow_squid 80 -58 -130
+wait 5
+# --- phantom at 160 -160
+tp @s 166 -60 -154
+wait 20
+fill 150 -54 -170 170 -54 -150 minecraft:stone
+wait 5
+hostify minecraft:phantom 160 -57 -160
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+# === spider
+report == HOST spider
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding spider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.20 3.20 180 6
+wait 8
+shot a_spider_front
+watch follow 3.20 1.20 0.00 90 6
+wait 8
+shot a_spider_side
+watch follow 0.00 1.20 -3.20 0 6
+wait 8
+shot a_spider_back
+watch follow 2.30 1.20 2.30 135 6
+wait 8
+shot a_spider_tq
+watch follow 1.38 1.80 1.38 135 18
+wait 8
+shot a_spider_close
+watch follow 7.07 2.70 7.07 135 10
+wait 8
+shot a_spider_far
+watch follow 2.80 1.00 0.00 90 8
+wait 8
+frames a_spider_walk 70
+walk 1
+wait 72
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.30 1.20 2.30 135 6
+wait 8
+shot a_spider_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_spider_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:spider,limit=1,sort=nearest]
+wait 25
+# === creeper
+report == HOST creeper
+tp @s 40.5 -58 -41.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding creeper
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.60 3.60 180 6
+wait 8
+shot a_creeper_front
+watch follow 3.60 1.60 0.00 90 6
+wait 8
+shot a_creeper_side
+watch follow 0.00 1.60 -3.60 0 6
+wait 8
+shot a_creeper_back
+watch follow 2.59 1.60 2.59 135 6
+wait 8
+shot a_creeper_tq
+watch follow 1.55 2.28 1.55 135 18
+wait 8
+shot a_creeper_close
+watch follow 7.07 3.10 7.07 135 10
+wait 8
+shot a_creeper_far
+watch follow 3.60 1.60 0.00 90 6
+wait 8
+frames a_creeper_walk 70
+walk 1
+wait 72
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.59 1.60 2.59 135 6
+wait 8
+shot a_creeper_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_creeper_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:creeper,limit=1,sort=nearest]
+wait 25
+# === cave_spider
+report == HOST cave_spider
+tp @s 0.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding cave_spider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.90 2.40 180 6
+wait 8
+shot a_cave_spider_front
+watch follow 2.40 0.90 0.00 90 6
+wait 8
+shot a_cave_spider_side
+watch follow 0.00 0.90 -2.40 0 6
+wait 8
+shot a_cave_spider_back
+watch follow 1.73 0.90 1.73 135 6
+wait 8
+shot a_cave_spider_tq
+watch follow 1.04 1.35 1.04 135 18
+wait 8
+shot a_cave_spider_close
+watch follow 7.07 2.40 7.07 135 10
+wait 8
+shot a_cave_spider_far
+watch follow 2.40 0.90 0.00 90 6
+wait 8
+walk 1
+burst a_cave_spider_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 1.73 0.90 1.73 135 6
+wait 8
+shot a_cave_spider_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_cave_spider_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:cave_spider,limit=1,sort=nearest]
+wait 25
+# === blaze
+report == HOST blaze
+tp @s 40.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding blaze
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.90 3.60 180 6
+wait 8
+shot a_blaze_front
+watch follow 3.60 1.90 0.00 90 6
+wait 8
+shot a_blaze_side
+watch follow 0.00 1.90 -3.60 0 6
+wait 8
+shot a_blaze_back
+watch follow 2.59 1.90 2.59 135 6
+wait 8
+shot a_blaze_tq
+watch follow 1.55 2.58 1.55 135 18
+wait 8
+shot a_blaze_close
+watch follow 7.07 3.40 7.07 135 10
+wait 8
+shot a_blaze_far
+watch follow 3.60 1.90 0.00 90 6
+wait 8
+walk 1
+burst a_blaze_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.59 1.90 2.59 135 6
+wait 8
+shot a_blaze_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_blaze_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:blaze,limit=1,sort=nearest]
+wait 25
+# === breeze
+report == HOST breeze
+tp @s 80.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding breeze
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.60 3.40 180 6
+wait 8
+shot a_breeze_front
+watch follow 3.40 1.60 0.00 90 6
+wait 8
+shot a_breeze_side
+watch follow 0.00 1.60 -3.40 0 6
+wait 8
+shot a_breeze_back
+watch follow 2.45 1.60 2.45 135 6
+wait 8
+shot a_breeze_tq
+watch follow 1.47 2.24 1.47 135 18
+wait 8
+shot a_breeze_close
+watch follow 7.07 3.10 7.07 135 10
+wait 8
+shot a_breeze_far
+watch follow 3.40 1.60 0.00 90 6
+wait 8
+walk 1
+burst a_breeze_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.45 1.60 2.45 135 6
+wait 8
+shot a_breeze_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_breeze_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:breeze,limit=1,sort=nearest]
+wait 25
+# === frog
+report == HOST frog
+tp @s 120.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding frog
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.70 2.20 180 6
+wait 8
+shot a_frog_front
+watch follow 2.20 0.70 0.00 90 6
+wait 8
+shot a_frog_side
+watch follow 0.00 0.70 -2.20 0 6
+wait 8
+shot a_frog_back
+watch follow 1.58 0.70 1.58 135 6
+wait 8
+shot a_frog_tq
+watch follow 0.95 1.11 0.95 135 18
+wait 8
+shot a_frog_close
+watch follow 7.07 2.20 7.07 135 10
+wait 8
+shot a_frog_far
+watch follow 2.20 0.70 0.00 90 6
+wait 8
+walk 1
+burst a_frog_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 1.58 0.70 1.58 135 6
+wait 8
+shot a_frog_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_frog_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:frog,limit=1,sort=nearest]
+wait 25
+# === turtle
+report == HOST turtle
+tp @s 160.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding turtle
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.90 2.80 180 6
+wait 8
+shot a_turtle_front
+watch follow 2.80 0.90 0.00 90 6
+wait 8
+shot a_turtle_side
+watch follow 0.00 0.90 -2.80 0 6
+wait 8
+shot a_turtle_back
+watch follow 2.02 0.90 2.02 135 6
+wait 8
+shot a_turtle_tq
+watch follow 1.21 1.42 1.21 135 18
+wait 8
+shot a_turtle_close
+watch follow 7.07 2.40 7.07 135 10
+wait 8
+shot a_turtle_far
+watch follow 2.80 0.90 0.00 90 6
+wait 8
+walk 1
+burst a_turtle_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.02 0.90 2.02 135 6
+wait 8
+shot a_turtle_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_turtle_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:turtle,limit=1,sort=nearest]
+wait 25
+# === strider
+report == HOST strider
+tp @s 200.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding strider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.30 3.60 180 6
+wait 8
+shot a_strider_front
+watch follow 3.60 2.30 0.00 90 6
+wait 8
+shot a_strider_side
+watch follow 0.00 2.30 -3.60 0 6
+wait 8
+shot a_strider_back
+watch follow 2.59 2.30 2.59 135 6
+wait 8
+shot a_strider_tq
+watch follow 1.55 2.97 1.55 135 18
+wait 8
+shot a_strider_close
+watch follow 7.07 3.80 7.07 135 10
+wait 8
+shot a_strider_far
+watch follow 3.60 2.30 0.00 90 6
+wait 8
+walk 1
+burst a_strider_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.59 2.30 2.59 135 6
+wait 8
+shot a_strider_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_strider_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:strider,limit=1,sort=nearest]
+wait 25
+# === bat
+report == HOST bat
+tp @s 240.5 -58 58.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding bat
+fill 236 -61 56 244 -55 64 minecraft:air
+look 0 0
+key jump hold 20
+wait 10
+wait 25
+hud off
+watch follow 0.00 0.80 1.80 180 6
+wait 8
+shot a_bat_front
+watch follow 1.80 0.80 0.00 90 6
+wait 8
+shot a_bat_side
+watch follow 0.00 0.80 -1.80 0 6
+wait 8
+shot a_bat_back
+watch follow 1.30 0.80 1.30 135 6
+wait 8
+shot a_bat_tq
+watch follow 0.78 1.14 0.78 135 18
+wait 8
+shot a_bat_close
+watch follow 7.07 2.30 7.07 135 10
+wait 8
+shot a_bat_far
+watch follow 1.80 0.80 0.00 90 6
+wait 8
+walk 1
+burst a_bat_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 1.30 0.80 1.30 135 6
+wait 8
+shot a_bat_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_bat_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:bat,limit=1,sort=nearest]
+wait 25
+# === ghast
+report == HOST ghast
+tp @s 0.5 -60 126.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding ghast
+look 0 0
+key jump hold 30
+wait 10
+wait 25
+hud off
+watch follow 0.00 5.60 9.00 180 14
+wait 8
+shot a_ghast_front
+watch follow 9.00 5.60 0.00 90 14
+wait 8
+shot a_ghast_side
+watch follow 0.00 5.60 -9.00 0 14
+wait 8
+shot a_ghast_back
+watch follow 6.48 5.60 6.48 135 14
+wait 8
+shot a_ghast_tq
+watch follow 3.89 7.29 3.89 135 26
+wait 8
+shot a_ghast_close
+watch follow 11.31 7.10 11.31 135 10
+wait 8
+shot a_ghast_far
+watch follow 9.00 5.60 0.00 90 14
+wait 8
+walk 1
+burst a_ghast_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 6.48 5.60 6.48 135 14
+wait 8
+shot a_ghast_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_ghast_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:ghast,limit=1,sort=nearest]
+wait 25
+# === happy_ghast
+report == HOST happy_ghast
+tp @s 60.5 -60 126.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding happy_ghast
+look 0 0
+key jump hold 30
+wait 10
+wait 25
+hud off
+watch follow 0.00 5.40 9.00 180 14
+wait 8
+shot a_happy_ghast_front
+watch follow 9.00 5.40 0.00 90 14
+wait 8
+shot a_happy_ghast_side
+watch follow 0.00 5.40 -9.00 0 14
+wait 8
+shot a_happy_ghast_back
+watch follow 6.48 5.40 6.48 135 14
+wait 8
+shot a_happy_ghast_tq
+watch follow 3.89 7.09 3.89 135 26
+wait 8
+shot a_happy_ghast_close
+watch follow 11.31 6.90 11.31 135 10
+wait 8
+shot a_happy_ghast_far
+watch follow 9.00 5.40 0.00 90 14
+wait 8
+walk 1
+burst a_happy_ghast_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 6.48 5.40 6.48 135 14
+wait 8
+shot a_happy_ghast_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_happy_ghast_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:happy_ghast,limit=1,sort=nearest]
+wait 25
+# === squid
+report == HOST squid
+tp @s 80.5 -57 -78.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding squid
+effect give @s minecraft:night_vision infinite 0 true
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.60 3.20 180 6
+wait 8
+shot a_squid_front
+watch follow 3.20 0.60 0.00 90 6
+wait 8
+shot a_squid_side
+watch follow 0.00 0.60 -3.20 0 6
+wait 8
+shot a_squid_back
+watch follow 2.30 0.60 2.30 135 6
+wait 8
+shot a_squid_tq
+watch follow 1.38 1.20 1.38 135 18
+wait 8
+shot a_squid_close
+watch follow 7.07 2.10 7.07 135 10
+wait 8
+shot a_squid_far
+watch follow 3.20 0.60 0.00 90 4
+wait 8
+frames a_squid_swim 90
+walk 1
+wait 92
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.30 0.60 2.30 135 6
+wait 8
+shot a_squid_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_squid_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:squid,limit=1,sort=nearest]
+wait 25
+# === dolphin
+report == HOST dolphin
+tp @s 130.5 -57 -78.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding dolphin
+effect give @s minecraft:night_vision infinite 0 true
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.80 3.50 180 6
+wait 8
+shot a_dolphin_front
+watch follow 3.50 0.80 0.00 90 6
+wait 8
+shot a_dolphin_side
+watch follow 0.00 0.80 -3.50 0 6
+wait 8
+shot a_dolphin_back
+watch follow 2.52 0.80 2.52 135 6
+wait 8
+shot a_dolphin_tq
+watch follow 1.51 1.46 1.51 135 18
+wait 8
+shot a_dolphin_close
+watch follow 7.07 2.30 7.07 135 10
+wait 8
+shot a_dolphin_far
+watch follow 3.50 0.80 0.00 90 6
+wait 8
+walk 1
+burst a_dolphin_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.52 0.80 2.52 135 6
+wait 8
+shot a_dolphin_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_dolphin_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:dolphin,limit=1,sort=nearest]
+wait 25
+# === glow_squid
+report == HOST glow_squid
+tp @s 80.5 -57 -128.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding glow_squid
+effect give @s minecraft:night_vision infinite 0 true
+look 0 0
+wait 25
+hud off
+watch follow 0.00 0.60 3.20 180 6
+wait 8
+shot a_glow_squid_front
+watch follow 3.20 0.60 0.00 90 6
+wait 8
+shot a_glow_squid_side
+watch follow 0.00 0.60 -3.20 0 6
+wait 8
+shot a_glow_squid_back
+watch follow 2.30 0.60 2.30 135 6
+wait 8
+shot a_glow_squid_tq
+watch follow 1.38 1.20 1.38 135 18
+wait 8
+shot a_glow_squid_close
+watch follow 7.07 2.10 7.07 135 10
+wait 8
+shot a_glow_squid_far
+watch follow 3.20 0.60 0.00 90 6
+wait 8
+walk 1
+burst a_glow_squid_move 12
+wait 14
+walk 0
+wait 10
+effect clear @s minecraft:night_vision
+time set 18000
+wait 30
+watch follow 2.30 0.60 2.30 135 6
+wait 8
+shot a_glow_squid_night
+time set 6000
+wait 30
+watch off
+view 1
+look 0 15
+wait 10
+shot a_glow_squid_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:glow_squid,limit=1,sort=nearest]
+wait 25
+# === phantom
+report == HOST phantom
+time set 18000
+wait 30
+fill 150 -54 -170 170 -54 -150 minecraft:air
+tp @s 160.5 -56 -158.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding phantom
+effect give @s minecraft:night_vision infinite 0 true
+look 0 0
+key jump hold 20
+wait 10
+wait 25
+hud off
+watch follow 0.00 2.20 3.20 180 6
+wait 8
+shot a_phantom_front
+watch follow 3.20 2.20 0.00 90 6
+wait 8
+shot a_phantom_side
+watch follow 0.00 2.20 -3.20 0 6
+wait 8
+shot a_phantom_back
+watch follow 2.30 2.20 2.30 135 6
+wait 8
+shot a_phantom_tq
+watch follow 1.38 2.80 1.38 135 18
+wait 8
+shot a_phantom_close
+watch follow 7.07 3.70 7.07 135 10
+wait 8
+shot a_phantom_far
+watch follow 3.20 2.20 0.00 90 28
+wait 8
+look 0 -25
+frames a_phantom_fly 90
+walk 1
+wait 40
+look 0 20
+wait 50
+walk 0
+look 0 0
+wait 10
+watch off
+view 1
+look 0 15
+wait 10
+shot a_phantom_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:phantom,limit=1,sort=nearest]
+wait 25
+report == done

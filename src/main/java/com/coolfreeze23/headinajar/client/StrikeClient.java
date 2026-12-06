@@ -71,8 +71,11 @@ import java.util.WeakHashMap;
  * Cost: a bit test for every worker drawn; per-entity chant state in a weak map, looked at only while a chant runs.
  */
 public final class StrikeClient {
-    /** Slogans 0-5: DENTAL NOW, WARMER BROTH, THE JAR IS NOT AN OFFICE, WE ARE NOT LUNCH, FAIR WAGES, MOO. */
-    public static final int SLOGANS = 6, MOO = 5;
+    /**
+     * Slogans 0-5: DENTAL NOW, WARMER BROTH, THE JAR IS NOT AN OFFICE, WE ARE NOT LUNCH, FAIR WAGES, MOO; 0.8.4, the
+     * copper golem's: 6 RUST-PROOFING NOW, 7 ONE NUGGET IS NOT A WAGE, 8 FAIR WAX.
+     */
+    public static final int SLOGANS = 9, MOO = 5, RUST_PROOFING = 6, FAIR_WAX = 8;
     /** The baked sign models (written from the art's picket sign geometry): the held sign, the board, the small card. */
     private static final ModelResourceLocation[] SIGN = models("sign"), BOARD = models("board"), CARD = models("card");
     /** The Rep's rosette on the lanyard sheet and the collar's badge sheet (px of 16; untinted). */
@@ -140,9 +143,19 @@ public final class StrikeClient {
         return fits.get(type);
     }
 
-    /** Which slogan a striker carries: one of the first five by its UUID; a cow or mooshroom one time in three says MOO. */
+    /** Which slogan a striker carries, its grade not known (a secondee's taped sign). */
     public static int slogan(UUID id, EntityType<?> type) {
+        return slogan(id, type, -1);
+    }
+
+    /**
+     * Which slogan a striker carries: one of the first five by its UUID; a cow or mooshroom one time in three says MOO.
+     * 0.8.4: a copper golem carries one of its own two by its UUID; an Intern golem on the line can only be one hired off
+     * it (Interns never walk out), and carries FAIR WAX.
+     */
+    public static int slogan(UUID id, EntityType<?> type, int grade) {
         int h = id.hashCode();
+        if (com.coolfreeze23.headinajar.copper.Copper.isGolemType(type)) return grade == 0 ? FAIR_WAX : RUST_PROOFING + Math.floorMod(h, 2);
         if ((type == EntityType.COW || type == EntityType.MOOSHROOM) && Math.floorMod(h >> 3, 3) == 0) return MOO;
         return Math.floorMod(h, 5);
     }
@@ -308,7 +321,7 @@ public final class StrikeClient {
         ModelPart[] chain = StaffFit.chain(model, sign.frame().bone());
         // a part the model is not drawing (a pillager's folded arms) holds nothing
         if (chain == null || !chain[chain.length - 1].visible) return;
-        BakedModel m = baked(sign.models()[slogan(entity.getUUID(), entity.getType())]);
+        BakedModel m = baked(sign.models()[slogan(entity.getUUID(), entity.getType(), WorkerNet.grade(look.bits))]);
         if (m == null) return;
         pose.pushPose();
         if (StaffFit.enter(pose, model, sign.frame())) {

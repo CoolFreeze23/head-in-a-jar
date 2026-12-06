@@ -53,7 +53,7 @@ HOST_FILE = {
     'entity': 'minecraft:sniffer',
     # the collar sits on top of the long back, just behind the shoulders (vanilla's model: the body's top 33 px up,
     # the head's root 19.5 px forward of the middle)
-    'neck': [0, 2.05, 0.7], 'blood': 'cold', 'decay_per_minute': 2.0, 'attributes': {},
+    'neck': [0, 2.2188, 0.6875], 'blood': 'cold', 'decay_per_minute': 2.0, 'attributes': {},
     'flags': ['keen_nose'], 'drawbacks': [], 'neutral_to': [],
     # Dig: 2 minutes, 1 at 100% sync; Scent: every suspicious block and sniffer egg within 32, for 10 s, every 30 s
     'primary': {'type': 'dig', 'cooldown': 2400, 'params': {'cooldown_full': 1200.0}},

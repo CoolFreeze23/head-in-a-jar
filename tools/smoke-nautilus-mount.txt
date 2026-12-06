@@ -1,0 +1,182 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# The Shell Mount: the jar seated on a nautilus and a zombie nautilus (Vanilla Backport), close, from both sides, front and back,
+# still and swimming, in water. Also a collared nautilus with a seated head (the same neck), and whether a plain jar
+# can ride a nautilus as a passenger (by real use).
+# Setup: noon frozen, no spawns, a glass tank of water built by command, hosts made by the setup saw (hostify), the
+# pilot's jar by the setup verbs jar and mount (boarding is not what is filmed), the camera by watch.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+fill -8 -62 -8 32 -55 40 minecraft:glass hollow
+fill -7 -61 -7 31 -56 39 minecraft:water
+fill -7 -55 -7 31 -55 39 minecraft:air
+wait 20
+hostify minecraft:nautilus 12 -59 0
+hostify minecraft:zombie_nautilus 0 -59 24
+hostify minecraft:nautilus 26 -59 26
+wait 10
+execute as @e[type=minecraft:nautilus,x=20,y=-62,z=20,dx=12,dy=8,dz=12] run data merge entity @s {NoAI:1b}
+tp @e[type=minecraft:nautilus,x=20,y=-62,z=20,dx=12,dy=8,dz=12] 26.5 -60 26.5 180 0
+wait 25
+hud off
+watch 28.3 -58.7 24.4 50 20
+wait 10
+shot e_empty_host
+watch off
+view 0
+hud on
+# --- a head for the collar: a cow's, by the saw with a jar in the off hand (real use) ---
+summon minecraft:cow 12 -60 -12 {NoAI:1b,Health:1f}
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s hotbar.5 with headinajar:secondment_collar
+item replace entity @s hotbar.6 with headinajar:nutrient_broth_bucket
+item replace entity @s weapon.offhand with headinajar:life_support_jar
+tp @s 12.5 -60 -14.5 0 0
+wait 5
+lookat cow 1
+hotbar 1
+key use
+wait 30
+item replace entity @s weapon.offhand with air
+inspect me
+press e
+wait 8
+slot item:headinajar:jarred_head
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+# --- the third nautilus: collar, broth, the head seated (real use) ---
+tp @s 26.5 -59 23.5 0 0
+wait 5
+lookat nautilus 0.6
+hotbar 6
+key use
+wait 30
+lookat nautilus 0.6
+hotbar 7
+key use
+wait 30
+lookat nautilus 0.6
+hotbar 8
+key use
+wait 40
+inspect near nautilus 8
+tp @e[type=minecraft:nautilus,x=20,y=-62,z=20,dx=12,dy=8,dz=12] 26.5 -60 26.5 180 0
+wait 25
+hud off
+watch 26.5 -58.4 23.4 0 8
+wait 10
+shot s_secondee_front
+watch 29.1 -58.4 26.5 90 8
+wait 10
+shot s_secondee_side
+watch 28.3 -57.8 24.4 50 20
+wait 10
+shot s_secondee_three_quarter
+watch off
+view 0
+hud on
+# --- a plain jar and a nautilus: can it ride as a passenger? (real use) ---
+summon minecraft:nautilus 4 -59 6 {SaddleItem:{id:"minecraft:saddle",count:1}}
+jar
+wait 10
+tp @s 4.5 -59 3.5 0 0
+wait 5
+lookat nautilus 0.6
+observe 30
+key use
+wait 30
+riding passenger
+kill @e[type=minecraft:nautilus,x=2,y=-61,z=4,dx=6,dy=6,dz=6]
+wait 5
+# --- the pilot: the jar on the first nautilus ---
+tp @s 12.5 -59 -2 0 0
+mount
+wait 30
+riding nautilus
+look 0 0
+wait 30
+hud off
+watch follow 0 1.6 2.6 180 8
+wait 15
+shot b_front
+watch follow 0 1.6 -2.6 0 8
+wait 15
+shot b_back
+watch follow 2.6 1.6 0 90 8
+wait 15
+shot b_left
+watch follow -2.6 1.6 0 -90 8
+wait 15
+shot b_right
+watch follow 1.9 2.2 1.9 135 20
+wait 15
+shot b_three_quarter
+watch follow 1.4 1.9 0 90 10
+wait 15
+shot b_left_close
+# still in the water: every frame, from the side
+watch follow 2.6 1.6 0 90 8
+frames b_still_side 40
+wait 42
+# swimming forward (held), every frame from the side, then from the front
+frames b_swim_side 50
+walk 1
+wait 52
+walk 0
+wait 20
+riding nautilus
+look 180 0
+wait 30
+watch follow 0 1.6 -3.0 0 8
+frames b_swim_front 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+view 0
+hud on
+riding nautilus
+inspect me
+sneak
+wait 20
+# --- the zombie nautilus ---
+tp @s 0.5 -59 22 0 0
+mount
+wait 30
+riding zombie_nautilus
+look 180 0
+wait 30
+hud off
+watch follow 0 1.6 -2.6 0 8
+wait 15
+shot y_front
+watch follow 2.6 1.6 0 90 8
+wait 15
+shot y_left
+watch follow -2.6 1.6 0 -90 8
+wait 15
+shot y_right
+watch follow 1.9 2.2 -1.9 45 20
+wait 15
+shot y_three_quarter
+watch follow -2.6 1.6 0 -90 8
+frames y_swim_side 50
+walk 1
+wait 52
+walk 0
+wait 10
+watch off
+view 0
+hud on
+inspect me

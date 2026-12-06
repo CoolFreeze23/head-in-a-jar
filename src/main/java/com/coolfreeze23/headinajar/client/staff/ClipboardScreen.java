@@ -145,6 +145,12 @@ public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
     private void sync() {
         Order o = menu.order();
         for (int i = 0; i < jobs.length; i++) jobs[i].on = WorkTable.JOBS.get(i).equals(o.job());
+        // 0.8.4: Contract Sorting is offered only where there are copper golems to read it, and by a server that has the
+        // job (a 0.8.3 server has five; it would print nothing)
+        var connection = minecraft == null ? null : minecraft.getConnection();
+        boolean contract = com.coolfreeze23.headinajar.copper.Copper.present() && connection != null
+                && connection.hasChannel(com.coolfreeze23.headinajar.copper.CopperMarks.Shown.TYPE);
+        for (int i = 0; i < jobs.length; i++) jobs[i].visible = !WorkTable.JOBS.get(i).equals(WorkTable.CONTRACT_SORTING) || contract;
         for (int i = 0; i < unmarkStop.length; i++) {
             Order.Stop s = i < o.stops().size() ? o.stops().get(i) : null;
             unmarkStop[i].visible = s != null;

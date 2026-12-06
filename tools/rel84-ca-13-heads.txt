@@ -1,0 +1,152 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A: the heads' moments still missing from the README, with VB.
+# (1) Heads on leave: a cow's jarred head put on an oak shelf by hand and taken down again by hand, filmed; then a wall
+# of shelves with small heads on leave for the still. (2) The Petty Cash Tin: a fed piglin head on somebody else's
+# payroll beside a copper chest; the chest opened by hand, filmed from beside (the opener glows). (3) Patina: the player
+# with the gene, at each level from none to four, from the front.
+# Setup (named): noon frozen, mobs off; the shelves, the head on its plinth (with its file) and the copper chest by
+# setblock (as hd's board did); the jarred heads given; the piglin head's lunch by real use; the gene by the genes verb
+# and its unhurt time by the patina verb (a level takes an in-game day unhurt); the cameras (watch, view).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+# --- (1) a head on leave and back ---
+setblock 0 -60 4 minecraft:oak_shelf[facing=north]
+setblock -2 -60 4 minecraft:oak_shelf[facing=north]
+setblock 2 -60 4 minecraft:oak_shelf[facing=north]
+setblock -2 -59 4 minecraft:oak_shelf[facing=north]
+setblock 0 -59 4 minecraft:oak_shelf[facing=north]
+setblock 2 -59 4 minecraft:oak_shelf[facing=north]
+item replace entity @s hotbar.0 with headinajar:jarred_head[custom_data={Type:"minecraft:cow",Entity:{id:"minecraft:cow"}}]
+item replace entity @s hotbar.1 with headinajar:jarred_head[custom_data={Type:"minecraft:chicken",Entity:{id:"minecraft:chicken"}}]
+item replace entity @s hotbar.2 with headinajar:jarred_head[custom_data={Type:"minecraft:cat",Entity:{id:"minecraft:cat"}}]
+item replace entity @s hotbar.3 with headinajar:jarred_head[custom_data={Type:"minecraft:rabbit",Entity:{id:"minecraft:rabbit"}}]
+item replace entity @s hotbar.4 with headinajar:jarred_head[custom_data={Type:"minecraft:bat",Entity:{id:"minecraft:bat"}}]
+item replace entity @s hotbar.5 with headinajar:jarred_head[custom_data={Type:"minecraft:parrot",Entity:{id:"minecraft:parrot"}}]
+item replace entity @s hotbar.6 with headinajar:jarred_head[custom_data={Type:"minecraft:frog",Entity:{id:"minecraft:frog"}}]
+tp @s 0.5 -60 1.6 0 25
+wait 10
+hud off
+view 1
+watch 2.6 -58.6 1.4 45 12
+wait 5
+fpscap 30
+frames f_shelf 240
+wait 20
+hotbar 1
+lookpos 0.5 -59.6 4.0
+key use
+wait 90
+lookpos 0.5 -59.6 4.0
+key use
+wait 120
+watch off
+view 0
+hud on
+shot l_shelf_back
+# the wall: every head on leave
+hotbar 1
+lookpos -1.75 -59.6 4.0
+key use
+wait 5
+hotbar 2
+lookpos -1.25 -59.6 4.0
+key use
+wait 5
+hotbar 3
+lookpos 0.25 -59.6 4.0
+key use
+wait 5
+hotbar 4
+lookpos 0.75 -59.6 4.0
+key use
+wait 5
+hotbar 5
+lookpos 2.25 -58.6 4.0
+key use
+wait 5
+hotbar 6
+lookpos -1.5 -58.6 4.0
+key use
+wait 5
+hotbar 7
+lookpos 0.5 -58.6 4.0
+key use
+wait 5
+hud off
+tp @s 0.5 -59.2 1.0 0 5
+lookpos 0.5 -59.2 4.5
+wait 10
+shot l_wall
+time set 18000
+wait 20
+shot l_wall_night
+time set 6000
+hud on
+# --- (2) the Petty Cash Tin ---
+setblock 12 -60 4 headinajar:jarred_head[facing=south]{Type:"minecraft:piglin",Entity:{id:"minecraft:piglin"},Staff:{number:9001,species:"minecraft:piglin",employer:[I;1,2,3,4],employerName:"Accounts",morale:60,joined:0L}}
+setblock 14 -60 4 minecraft:copper_chest[facing=north]
+tp @s 12.5 -60 1.5 0 16
+item replace entity @s weapon.mainhand with headinajar:nutrient_broth_bucket
+wait 20
+key use
+wait 10
+item replace entity @s weapon.mainhand with air
+tp @s 14.5 -60 1.6 0 16
+wait 20
+hud off
+view 1
+watch 11.0 -59.0 0.5 -45 8
+wait 5
+frames f_tin 200
+wait 20
+lookpos 14.5 -59.5 4.5
+key use
+wait 4
+press escape
+wait 170
+watch off
+view 0
+hud on
+tp @s 12.5 -60 1.5 0 16
+wait 10
+lookpos 12.5 -59.6 4.5
+key use
+wait 10
+shot t_log
+# --- (3) Patina: none to four, from the front ---
+tp @s 30.5 -60 0.5 180 0
+wait 10
+genes me patina
+wait 20
+hud off
+view 2
+wait 5
+shot p_level0
+patina me 24000
+wait 25
+shot p_level1
+patina me 48000
+wait 25
+shot p_level2
+patina me 72000
+wait 25
+shot p_level3
+patina me 96000
+wait 25
+shot p_level4
+time set 18000
+wait 20
+shot p_level4_night
+time set 6000
+view 0
+hud on
+fpscap 60

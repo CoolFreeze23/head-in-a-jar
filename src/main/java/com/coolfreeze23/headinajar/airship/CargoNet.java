@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.airship;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.copper.Copper;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.registries.Registries;
@@ -32,7 +33,8 @@ import java.util.WeakHashMap;
  * server sends it only to a game that has the channel); it carries item ids and a rough count, not whole stacks, and
  * goes out only when what shows changes (checked every {@link #EVERY} ticks) and when a player starts seeing the ghast.
  * What a worker carries is read the way the existing carry look reads it ({@link WorkerData#carried}). Nothing here
- * changes what a ghast carries: that is the staff side's.
+ * changes what a ghast carries: that is the staff side's. 0.8.4: a staff copper golem's carry goes out the same way, the
+ * payload's shape unchanged, so the golem's hands show the real thing.
  */
 public final class CargoNet {
     /** At most this many things show in the net: the largest stacks first. */
@@ -89,9 +91,12 @@ public final class CargoNet {
         return out;
     }
 
-    /** What a happy ghast's net shows now (empty for one that is not hauling, or not a hired adult happy ghast). */
+    /**
+     * What a happy ghast's net shows now (empty for one that is not hauling, or not a hired adult happy ghast); 0.8.4: and
+     * what a staff copper golem carries in its hands, the same payload.
+     */
     public static List<Load> now(Entity e) {
-        if (!Airship.isAdultHappyGhast(e)) return List.of();
+        if (!Airship.isAdultHappyGhast(e) && !Copper.isGolem(e)) return List.of();
         WorkerData d = Workforce.data(e);
         return d == null ? List.of() : of(d.carried);
     }
@@ -108,7 +113,7 @@ public final class CargoNet {
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level) || mob.tickCount % EVERY != 0) return;
-        if (!Airship.isHappyGhast(mob)) return;
+        if (!carries(mob)) return;
         List<Load> loads = now(mob);
         List<Load> told = TOLD.get(mob);
         if (loads.equals(told == null ? List.of() : told)) return;
@@ -120,15 +125,22 @@ public final class CargoNet {
     /** A player starts seeing a hauling happy ghast: it is told the load (nothing is sent for an empty net). */
     @SubscribeEvent
     public static void tracking(PlayerEvent.StartTracking event) {
-        if (event.getTarget() instanceof Mob mob && Airship.isHappyGhast(mob) && event.getEntity() instanceof ServerPlayer p) {
+        if (event.getTarget() instanceof Mob mob && carries(mob) && event.getEntity() instanceof ServerPlayer p) {
             List<Load> loads = now(mob);
             if (!loads.isEmpty()) send(p, mob, loads);
         }
     }
 
+    /** A creature whose load is told: a happy ghast (its net), a copper golem (0.8.4: its hands). */
+    private static boolean carries(Mob mob) {
+        return Airship.isHappyGhast(mob) || Copper.isGolem(mob);
+    }
+
     /** Registers the payload (on the workforce's optional registrar). */
     public static void register(PayloadRegistrar registrar) {
-        registrar.playToClient(Cargo.TYPE, Cargo.CODEC, (msg, ctx) -> com.coolfreeze23.headinajar.client.airship.GhastLooks.cargo(msg));
+        registrar.playToClient(Cargo.TYPE, Cargo.CODEC, (msg, ctx) -> {
+            if (!com.coolfreeze23.headinajar.client.copper.GolemLooks.cargo(msg)) com.coolfreeze23.headinajar.client.airship.GhastLooks.cargo(msg);
+        });
     }
 
     /** The load last told for a ghast (tests), or null when none has gone out. */

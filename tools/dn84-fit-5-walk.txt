@@ -1,0 +1,137 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, the small fittings: the chicken, the cat and the wolf walked with a downsized head,
+# every frame, side and three-quarter (a frame after a stall keeps the small fitting, no Reducer Bushing).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:chicken 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:cat 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:wolf 80 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+tp @s 0 -60 -30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+headoffice downsize @s
+wait 25
+inspect me
+# === chicken
+report == HOST chicken
+tp @s 0.5 -60 -1.5 0 0
+wait 20
+lookat chicken 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding chicken
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+frames walk_chicken_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+frames walk_chicken_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+# === cat
+report == HOST cat
+tp @s 40.5 -60 -1.5 0 0
+wait 20
+lookat cat 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding cat
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.30 0.50 0.00 90 8
+wait 8
+frames walk_cat_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch follow 1.65 0.80 1.65 135 14
+wait 8
+frames walk_cat_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:cat,limit=1,sort=nearest]
+wait 25
+# === wolf
+report == HOST wolf
+tp @s 80.5 -60 -1.5 0 0
+wait 20
+lookat wolf 0.3
+key use
+wait 30
+sync 100
+wait 30
+riding wolf
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 2.64 0.57 0.00 90 8
+wait 8
+frames walk_wolf_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch follow 1.90 0.92 1.90 135 14
+wait 8
+frames walk_wolf_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:wolf,limit=1,sort=nearest]
+wait 25

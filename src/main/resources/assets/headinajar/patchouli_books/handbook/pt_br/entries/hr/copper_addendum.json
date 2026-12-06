@@ -1,0 +1,24 @@
+{
+  "name": "Aditivo de Cobre",
+  "icon": "minecraft:copper_ingot",
+  "category": "headinajar:hr",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Pessoal de Cobre$()$(br)$(l)Contratação:$() um Crachá de Funcionário num golem de cobre que você construiu. O baú de cobre dele é a Mesa de Origem.$(br)$(l)Salário:$() uma pepita de cobre por dia. Favor não contar aos outros quanto ele custa.$(br)$(l)Funções:$() Triagem Terceirizada, triagem e transporte. Lavoura não: não tem polegar para a enxada. Segurança não: ele foge.",
+      "title": "Formulário 52-C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Cera:$() favo de mel protege o golem da ferrugem. É o pacote de benefícios inteiro. Um machado tira a cera, ou um estágio de verde.$(br)$(l)Aposentadoria:$() um golem sem cera que fica todo verde vira estátua onde estiver. Recebe pensão, uma pepita de cobre por alvorada da Gaveta de Pagamento. Aposentado sem pagamento pode parar a obra.",
+      "title": "Formulário 52-C (2)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Recontratação:$() raspe uma estátua aposentada com o machado até o cobre limpo, e mais uma vez para acordá-la.$(br)$(l)Bem-estar:$() marque um para-raios com a Prancheta. Na tempestade, os golens que estão ficando verdes ficam perto dele. Um raio tira um estágio. Fique perto do para-raios. Não fique perto demais.$(br2)$(o)A automação não precisa de dentista.$()",
+      "title": "Formulário 52-C (3)"
+    }
+  ],
+  "flag": "mod:vanillabackport"
+}

@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "entity": "minecraft:ghast",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body"
+    },
+    "at": [
+      0.0,
+      -17.366,
+      -9.968
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "piece": 0,
+    "geo_bone": "seat"
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "aerial_neck",
+      "texture": "aerial_neck",
+      "bone": {
+        "field": "root",
+        "path": "body"
+      },
+      "at": [
+        0.0,
+        -8.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": 0.222222,
+      "motion": {
+        "lean": 40,
+        "turn": 1.2,
+        "spring": [
+          0.025,
+          0.125
+        ],
+        "max": 14,
+        "bob": [
+          2.5,
+          90
+        ],
+        "sway": [
+          1.5,
+          140
+        ],
+        "joints": {
+          "neck_a": [
+            0.3,
+            0.3,
+            1,
+            0
+          ],
+          "neck_b": [
+            0.35,
+            0.35,
+            1,
+            10
+          ],
+          "neck_c": [
+            0.35,
+            0.35,
+            1,
+            20
+          ],
+          "cradle": [
+            -0.85,
+            -0.85,
+            -2.6,
+            20
+          ]
+        }
+      }
+    }
+  ]
+}

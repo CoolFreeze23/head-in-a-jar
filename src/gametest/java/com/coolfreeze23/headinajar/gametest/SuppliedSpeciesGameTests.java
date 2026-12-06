@@ -197,9 +197,9 @@ public class SuppliedSpeciesGameTests {
     /** Host files: where the jar sits on each body; the sulfur cube is all head and has none. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void theHostNecks(GameTestHelper h) {
-        Map<String, Vec3> necks = Map.of("creaking", new Vec3(0, 1.85, 0), "happy_ghast", new Vec3(0, 4.0, 0), "copper_golem", new Vec3(0, 0.69, 0),
-                "nautilus", new Vec3(0, 1.15, 0), "zombie_nautilus", new Vec3(0, 1.15, 0), "camel_husk", new Vec3(0, 2.15, 0.7),
-                "parched", new Vec3(0, 1.5, 0));
+        Map<String, Vec3> necks = Map.of("creaking", new Vec3(-0.1875, 1.9375, -0.0312), "happy_ghast", new Vec3(0.0, 5.8717, 2.4139), "copper_golem", new Vec3(0, 0.9375, 0),
+                "nautilus", new Vec3(0, 1.1875, 0), "zombie_nautilus", new Vec3(0, 1.1875, 0), "camel_husk", new Vec3(0, 2.6562, 1.3438),
+                "parched", new Vec3(0, 1.5625, 0));
         necks.forEach((path, neck) -> {
             Mob mob = spawn(h, path, FLOOR);
             h.assertTrue(Hosts.definition(mob) != null, "a host file for a " + path);
@@ -209,6 +209,33 @@ public class SuppliedSpeciesGameTests {
         Mob cube = spawn(h, "sulfur_cube", FLOOR);
         h.assertTrue(Hosts.definition(cube) == null, "a sulfur cube is never a host");
         h.assertTrue(Hosts.definition(spawn(h, "camel_husk", FLOOR.east(3))).decayPerMinute() == 0, "a camel husk never rots");
+        h.succeed();
+    }
+
+    /**
+     * 0.8.4, the Shell Mount: a nautilus's jar stands in its cradle on the shell's crown, 19 px over its feet, and the
+     * pilot rides there. The fit file (a client resource, in this jar) seats it on the shell 11 px over the shell's
+     * origin, which is 16 px up the model (29 - 13), from its 24 px floor: the same 19 px as the host file's neck.
+     */
+    @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
+    public static void theNautilusSitsInItsShellMount(GameTestHelper h) {
+        for (String path : new String[]{"nautilus", "zombie_nautilus"}) {
+            Mob mob = spawn(h, path, FLOOR);
+            Vec3 ride = com.coolfreeze23.headinajar.host.HostControl.ridingPosition(mob).subtract(mob.position());
+            h.assertTrue(ride.distanceTo(new Vec3(0, 19 / 16.0, 0)) < 1e-6, "a " + path + "'s jar rides 19 px over its feet: " + ride);
+            try (var in = SuppliedSpeciesGameTests.class.getResourceAsStream("/assets/headinajar/host_fit/" + path + ".json")) {
+                h.assertTrue(in != null, "a host fit for a " + path);
+                var o = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                var seat = o.getAsJsonObject("seat");
+                h.assertValueEqual(seat.getAsJsonObject("bone").get("path").getAsString(), "shell", "a " + path + "'s jar is seated on its shell");
+                float y = seat.getAsJsonArray("at").get(1).getAsFloat();
+                h.assertTrue(Math.abs((24 - (29 - 13 + y)) / 16.0 - Hosts.neck(mob).y) < 1e-6, "the " + path + "'s fit and neck agree");
+                h.assertValueEqual(o.get("collar").getAsString(), "none", "the cradle holds a " + path + "'s jar, not the ring");
+            } catch (java.io.IOException e) {
+                h.fail("reading the " + path + "'s host fit: " + e);
+            }
+            mob.discard();
+        }
         h.succeed();
     }
 
@@ -239,6 +266,32 @@ public class SuppliedSpeciesGameTests {
         });
         h.assertTrue(TreadmillRate.of(type("sulfur_cube")) == null, "a sulfur cube is never on a belt");
         h.assertTrue(Language.getInstance().has("refusal.headinajar.treadmill.watched"), "the watched line");
+        h.succeed();
+    }
+
+    /**
+     * 0.8.4: a creaking can be a host. It has one point of health and its heart takes every blow for it, so it can never
+     * be worn down to half; the saw takes it while someone holds it still by watching it (vanilla 26.2's rule), and
+     * refuses it unwatched or watched through a carved pumpkin.
+     */
+    @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
+    public static void aCreakingIsSawnWhileWatched(GameTestHelper h) {
+        ServerPlayer p = TestPlayers.at(h, "auditor", FLOOR.south(3));
+        ItemStack saw = SawTableGameTests.arm(p, ItemStack.EMPTY);
+        Mob creaking = spawn(h, "creaking", FLOOR);
+        h.assertTrue(creaking.getHealth() == creaking.getMaxHealth() && creaking.getMaxHealth() == 1, "a creaking has one point of health");
+        // looking away: nobody is watching it
+        p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, creaking.position().add(0, 1, 8));
+        SawTableGameTests.refused(h, p, creaking, "saw.creaking_unwatched", saw, ItemStack.EMPTY, 0);
+        // looking at it through a carved pumpkin does not count
+        p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, creaking.getEyePosition());
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.CARVED_PUMPKIN));
+        SawTableGameTests.refused(h, p, creaking, "saw.creaking_unwatched", saw, ItemStack.EMPTY, 0);
+        // watched: held still, at full health, it is sawn
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+        h.assertTrue(com.coolfreeze23.headinajar.staff.SawTable.watched(creaking), "the player is watching the creaking");
+        p.interactOn(creaking, InteractionHand.MAIN_HAND);
+        h.assertTrue(com.coolfreeze23.headinajar.host.Hosts.isHost(creaking), "a watched creaking at full health became a host");
         h.succeed();
     }
 

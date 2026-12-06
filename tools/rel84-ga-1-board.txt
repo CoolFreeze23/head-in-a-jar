@@ -1,0 +1,708 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the copper golem's looks, board 1: the staff fit and the eyes. Four hired copper golems, one a stage (waxed
+# so they keep it), in the Hard Hat, Antenna Edition, the exposed one a Team Lead (the tie), beside a wild golem;
+# two more hired golems carrying (a block, a sheet of paper); by day, by night (the hat's lamp, half-moon eyes), from
+# 10 blocks, what a second player is sent; Tired Eyes (lids by stage, a Grievance's glare, blinks filmed), the carry
+# filmed walking, and Side-Eye (a hired villager and cow watch a wild golem carry a log past) filmed.
+# Setup: noon frozen, mobs off; golems summoned waxed at their stage (NBT) and still (NoAI, so the board keeps its
+# places and a use aims true); hired by real use of the Staff Lanyard; hats by command (putting a hat on a golem is another
+# feature's press); the Team Lead grade by gradeforbadge and the Grievance by grievanceforcheck (no press gives
+# either today); the carry by golemcargo (a carry needs a Mailroom route and its chests); the walks by command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+wait 10
+bystander spawn 0 -60 -4 0
+wait 10
+bystander mark
+item replace entity @s hotbar.0 with headinajar:staff_lanyard
+hotbar 1
+summon minecraft:copper_golem -3.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["g0"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem -1.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["g1"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+summon minecraft:copper_golem 0.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["g2"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"weathered"}
+summon minecraft:copper_golem 2.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["g3"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"oxidized"}
+summon minecraft:copper_golem 5.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],Tags:["wild"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem -2.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f],Tags:["box"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem 1.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f],Tags:["paper"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+summon minecraft:villager -6.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f],Tags:["clerk"],PersistenceRequired:1b,VillagerData:{profession:"minecraft:librarian",level:2,type:"minecraft:plains"}}
+summon minecraft:cow -8.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f],Tags:["cow"],PersistenceRequired:1b}
+summon minecraft:copper_golem -14.5 -60 10.5 {NoAI:1b,Rotation:[-90f,0f],Tags:["passer"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed",HandItems:[{id:"minecraft:oak_log",count:1},{}]}
+wait 5
+tp @s -3.5 -60 2.9 0 0
+wait 3
+lookpos -3.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=g0] -3.5 -60 4.5 180 0
+tp @s -1.5 -60 2.9 0 0
+wait 3
+lookpos -1.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=g1] -1.5 -60 4.5 180 0
+tp @s 0.5 -60 2.9 0 0
+wait 3
+lookpos 0.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=g2] 0.5 -60 4.5 180 0
+tp @s 2.5 -60 2.9 0 0
+wait 3
+lookpos 2.5 -59.45 4.5
+key use
+wait 20
+tp @e[tag=g3] 2.5 -60 4.5 180 0
+tp @s -2.5 -60 10.9 0 0
+wait 3
+lookpos -2.5 -59.45 12.5
+key use
+wait 20
+tp @e[tag=box] -2.5 -60 12.5 180 0
+tp @s 1.5 -60 10.9 0 0
+wait 3
+lookpos 1.5 -59.45 12.5
+key use
+wait 20
+tp @e[tag=paper] 1.5 -60 12.5 180 0
+tp @s -6.5 -60 10.9 0 0
+wait 3
+lookpos -6.5 -59.45 12.5
+key use
+wait 20
+tp @e[tag=clerk] -6.5 -60 12.5 180 0
+tp @s -8.5 -60 10.9 0 0
+wait 3
+lookpos -8.5 -59.45 12.5
+key use
+wait 20
+tp @e[tag=cow] -8.5 -60 12.5 180 0
+item replace entity @e[tag=g0] armor.head with headinajar:hard_hat
+item replace entity @e[tag=g1] armor.head with headinajar:hard_hat
+item replace entity @e[tag=g2] armor.head with headinajar:hard_hat
+item replace entity @e[tag=g3] armor.head with headinajar:hard_hat
+item replace entity @e[tag=box] armor.head with headinajar:hard_hat
+tp @s -1.5 -60 3 0 0
+wait 3
+gradeforbadge 3
+tp @s -2.5 -60 11 0 0
+wait 3
+golemcargo minecraft:cobblestone*20
+tp @s 1.5 -60 11 0 0
+wait 3
+golemcargo minecraft:paper*1
+item replace entity @s hotbar.0 with minecraft:air
+wait 30
+inspect near copper_golem 24
+bystander packets headinajar
+gamemode spectator
+hud off
+# --- the row by day: from 5 blocks, close on each face, from 10 blocks, from the side, and the second player ---
+tp @s -0.5 -59.62 -1 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot d_row
+tp @s -3.5 -60.77 3.2 0 0
+wait 3
+lookpos -3.5 -59.15 4.5
+wait 10
+shot d_face_g0
+tp @s -1.5 -60.77 3.2 0 0
+wait 3
+lookpos -1.5 -59.15 4.5
+wait 10
+shot d_face_g1
+tp @s 0.5 -60.77 3.2 0 0
+wait 3
+lookpos 0.5 -59.15 4.5
+wait 10
+shot d_face_g2
+tp @s 2.5 -60.77 3.2 0 0
+wait 3
+lookpos 2.5 -59.15 4.5
+wait 10
+shot d_face_g3
+tp @s 5.5 -60.77 3.2 0 0
+wait 3
+lookpos 5.5 -59.15 4.5
+wait 10
+shot d_wild_face
+tp @s -0.5 -58.82 -5.5 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot d_far10
+tp @s 8.5 -60.22 2.5 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot d_side
+tp @s -0.5 -60.02 9 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot d_back
+tp @s 0.5 -60 -4 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot b_bystander
+tp @s -0.5 -60.42 9.5 0 0
+wait 3
+lookpos -0.5 -59.5 12.5
+wait 10
+shot d_carry
+tp @s -1.9 -60.92 10.9 0 0
+wait 3
+lookpos -2.5 -59.3 12.5
+wait 10
+shot d_carry_box
+tp @s 0.9 -60.92 10.9 0 0
+wait 3
+lookpos 1.5 -59.3 12.5
+wait 10
+shot d_carry_paper
+tp @s -0.5 -58.82 2.5 0 0
+wait 3
+lookpos -0.5 -59.5 12.5
+wait 10
+shot d_carry_far10
+# --- a Grievance on the weathered golem: the glare ---
+tp @s 0.5 -60 3 0 0
+wait 3
+gamemode creative
+grievanceforcheck worker
+gamemode spectator
+wait 30
+tp @s 0.5 -60.77 3.2 0 0
+wait 3
+lookpos 0.5 -59.15 4.5
+wait 10
+shot d_glare_g2
+# --- blinks: the unaffected golem (quick, often) and the oxidized one (slow, seldom), every frame ---
+tp @s -3.5 -60.77 3.2 0 0
+wait 3
+lookpos -3.5 -59.15 4.5
+wait 5
+frames f_blink0 200
+wait 205
+tp @s 2.5 -60.77 3.2 0 0
+wait 3
+lookpos 2.5 -59.15 4.5
+wait 5
+frames f_blink3 300
+wait 305
+# --- the carrying golem walks across and back, filmed ---
+tp @s -1 -60.62 9.3 0 0
+wait 3
+lookpos -1 -59.45 12.5
+wait 5
+frames f_carry_walk 175
+wait 2
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~0.08 ~ ~0
+wait 1
+wait 5
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+execute as @e[tag=box] at @s run tp @s ~-0.08 ~ ~0
+wait 1
+wait 5
+# --- Side-Eye: the clerk and the cow follow a wild golem carrying a log past, then look back ---
+tp @s -7.5 -60.52 8.2 0 0
+wait 3
+lookpos -7.5 -59.1 12.5
+wait 5
+frames f_side_eye 330
+wait 2
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+execute as @e[tag=passer] at @s run tp @s ~0.1 ~ ~0
+wait 1
+wait 40
+tp @s -7.5 -60.52 8.2 0 0
+wait 3
+lookpos -7.5 -59.1 12.5
+wait 10
+shot d_side_eye_after
+# --- by night: the row, the faces, from 10 blocks; the hats' lamps lit, the eyes half-moons ---
+time set 18000
+wait 30
+tp @s -0.5 -59.62 -1 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot n_row
+tp @s -3.5 -60.77 3.2 0 0
+wait 3
+lookpos -3.5 -59.15 4.5
+wait 10
+shot n_face_g0
+tp @s -1.5 -60.77 3.2 0 0
+wait 3
+lookpos -1.5 -59.15 4.5
+wait 10
+shot n_face_g1
+tp @s 0.5 -60.77 3.2 0 0
+wait 3
+lookpos 0.5 -59.15 4.5
+wait 10
+shot n_face_g2
+tp @s 2.5 -60.77 3.2 0 0
+wait 3
+lookpos 2.5 -59.15 4.5
+wait 10
+shot n_face_g3
+tp @s -0.5 -58.82 -5.5 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot n_far10
+tp @s 8.5 -60.22 2.5 0 0
+wait 3
+lookpos -0.5 -59.4 4.5
+wait 10
+shot n_side
+tp @s -0.5 -60.42 9.5 0 0
+wait 3
+lookpos -0.5 -59.5 12.5
+wait 10
+shot n_carry
+time set 6000
+wait 30

@@ -1,21 +1,33 @@
-"""Cerebral Array (design B, the Board Room Stand): geometry.
+"""Cerebral Array (design B, the Board Room Stand, 0.8.4 at true size): geometry.
 
     python art/machines/cerebral_array/array_geo.py      # writes cerebral_array.bbmodel and its placeholder PNG
     python art/machines/cerebral_array/array_anim.py     # then writes the clips into it (and the review copies)
 
-A jury box of three raked rows, three seats a row, each seat a size-6 specimen jar (K13: ring 6x1x6, glass 4x4x4, lid
-6x1x6) standing in the box's dark bay; the board's bench across the top with the chairman's gavel, the tea urn of broth
-and the lamp. Faces -Z. +X is the machine's right (the viewer's left).
+A jury box of three raked rows, three seats a row. 0.8.4: each member sits in the real Life Support Jar at 1:1 (drawn
+by the game: 14.3 px across the base, 15.95 to the valve, the side pipes out to 7.8), so the box is three blocks by
+three (48 x 48 px, centred on its block) and stands three blocks tall to the back boards (the chairman's urn and gavel
+on their name rail above, 58 px). Faces -Z; +X is the machine's right (the viewer's left).
 
-Rows (front to back): jar front z A[r] = -8, -4, 0; floor top y H[r] = 3, 11, 19. The rows are 4 px apart in depth and
-8 px in height, so each row's floor slab runs out over the back half of the row below (2 px over the lid, 1 px clear):
-the lower seat sits in a recessed bay whose back is rubber, and only the front 3 px of each lid is in the open (that is
-where the voting card lies). In front of each row an enamel front (the jury box's rail, 3 px tall, hiding the ring and
-the slab's edge) with two posts between the seats; the jars' rings meet side by side (18 wide, 1 px proud of the 16-wide
-stand each side, O6).
+Rows (front to back): jar base centre z ROW_Z = -16, 0, 16; floor top y H = 2, 15, 29. Each row stands 13-14 px over
+the one in front, so the heads of the row behind clear the lids in front: from the front every face is seen whole,
+only the valves stand before the chins. Each row has a 2 px wood rail at its front edge (the jury box's rail; it hides
+the jars' base plates), the tiers under the rows are the dark bay, an ivory cheek strip runs up each tier's ends.
 
-The seats are numbered 1-9 as the ripple runs: front row first, from the viewer's left (+X) to the right, then the
-middle and back rows. Seat i: row (i-1)//3, x = 6, 0, -6.
+The back row's centre seat is the Gallery (CerebralArrayBlockEntity.GALLERY). A head that comes in an Overflow Bell
+sits there and nowhere else, one at a time; its bell stands back over the open centre bay (no back board in the
+middle), BELL_Z by bell, and the two gallery seats beside it are withdrawn: the bone `withdrawn` holds a yellow placard
+for each, shown by the code while the bell sits (and the seat is empty).
+
+The chairman's furniture: on the gallery's back boards (x 8..23 each side, to y 48) the broth gauge (a 2x3 window on
+the left board, the `state_broth` face) and the lamp (the right board); above them the bone `chair` (no motion: it
+only carries what stands over 48 px, past a block model's reach): the brass name rail, the tea urn on the left, the
+gavel's sound block on the right; and on the block the gavel (its own bone, `gavel`).
+
+Voting cards: one bone per seat (card_1..9), a 6x1x4 card lying on the jar's lid at its front edge, hinged there; it
+flips up to stand in front of the valve. The Gallery's card is moved by the code onto a bell's lid.
+
+Seats are numbered 1-9 as the ripple runs: front row first, from the viewer's left (+X) to the right, then the middle
+and back rows. Seat i: row (i-1)//3, x = SEAT_X[(i-1)%3].
 """
 import os
 import sys
@@ -31,19 +43,22 @@ PATH = os.path.join(HERE, 'cerebral_array.bbmodel')
 REVIEW = 'build/machines-review/cerebral_array_review.bbmodel'
 REVIEW_VOTE = 'build/machines-review/cerebral_array_review_vote.bbmodel'
 
-A = [-8, -4, 0]          # jar front z, rows 0-2
-H = [3, 11, 19]          # floor top y (ring bottom), rows 0-2
-SEAT_X = [6, 0, -6]      # left to right as the viewer sees it
-BENCH_Y = 26             # the bench slab y 26-27 (1 px over the back row's lids)
-TOP = 27                 # the bench top
-HEAD_PX = 2.8            # the head's drawn size (largest horizontal extent), px
+SEAT_X = [16, 0, -16]    # left to right as the viewer sees it
+ROW_Z = [-16, 0, 16]     # jar base centre z, front row first
+H = [2, 15, 29]          # floor top y (the jar's foot), rows 0-2
+LID = 14.3               # the jar's lid top over its foot (JarModel at JarRenderer.WIDE)
+LID_HALF = 7.15          # half the jar's lid
+BELL_Z = {16: 16, 24: 17}   # the Gallery bell's foot centre z, by its room (Bell S, Bell M)
+TOP = 48                 # the back boards' top: everything over it is in the bone `chair`
 NAYS_REVIEW = (2, 6, 7)  # seats shown red in the vote review copy (the rest green)
 
-GAVEL_PIVOT = (6, 28.5, 5.5)
-MAT = {'rail': 'rubber', 'carcass': 'enamel'}
+GAVEL_PIVOT = (-13, 51.5, 21.5)
 kit.MATERIALS.setdefault('paper', ('efe6d2', 255))     # the voting cards' pale card (tinted green or red in game)
 if 'paper' not in kit.ORDER:
     kit.ORDER.insert(kit.ORDER.index('glass'), 'paper')
+kit.MATERIALS.setdefault('yellow', ('f2c94c', 255))    # the withdrawn seats' placards
+if 'yellow' not in kit.ORDER:
+    kit.ORDER.insert(kit.ORDER.index('glass'), 'yellow')
 
 
 def seats():
@@ -52,103 +67,103 @@ def seats():
         yield i + 1, r, SEAT_X[c]
 
 
-def jar(m, r, cx):
-    """K13 size 6: brass ring 6x1x6, glass 4x4x4 inset 1, brass lid 6x1x6 (6 tall, no taller than wide)."""
-    h, a = H[r], A[r]
-    p = 'jar_%d%s' % (r, {6: 'l', 0: 'm', -6: 'r'}[cx])
-    m.box(p + '_ring', [cx - 3, h, a], [cx + 3, h + 1, a + 6], 'brass', part=p)
-    m.box(p + '_glass', [cx - 2, h + 1, a + 1], [cx + 2, h + 5, a + 5], 'glass', part=p)
-    m.box(p + '_lid', [cx - 3, h + 5, a], [cx + 3, h + 6, a + 6], 'brass', part=p)
+def standin_jar(m, i, x, y, z):
+    """The Life Support Jar the game draws, to the whole pixel (stand-in, never exported)."""
+    g = m.group('standin_seat%d' % i, None)
+    p = 'sj%d_' % i
+    m.box(p + 'base', [x - 7, y, z - 7], [x + 7, y + 1, z + 7], 'stand', g)
+    m.box(p + 'glass', [x - 6.5, y + 1, z - 6.5], [x + 6.5, y + 13, z + 6.5], 'glass', g)
+    m.box(p + 'head', [x - 4, y + 2, z - 4], [x + 4, y + 10, z + 4], 'standi', g)
+    m.box(p + 'lid', [x - 7, y + 13, z - 7], [x + 7, y + 14, z + 7], 'stand', g)
+    m.box(p + 'valve', [x - 2, y + 14, z - 2], [x + 2, y + 16, z + 2], 'stand', g)
 
 
-def model(card_mats=None):
-    m = kit.Model('cerebral_array', budget=10)
+def model(card_mats=None, standins=False):
+    m = kit.Model('cerebral_array', budget=12)
+    m.max_height = 58
 
-    # ---- the stand ------------------------------------------------------------------------------------------------
-    # recessed rubber kick under everything (the base's dark), the front row's floor on it
-    m.box('kick', [-7, 0, -6], [7, 2, 7], 'rubber')
-    m.box('floor_0', [-8, 2, A[0] + 1], [8, 3, 8], MAT['carcass'], part='carcass')
-    for r in range(3):
-        h, a = H[r], A[r]
-        top = H[r + 1] - 1 if r < 2 else BENCH_Y          # the ceiling of this row's bay
-        # the jury box front: rail 3 px tall (covers the slab edge, the rings and the glass's foot row), two posts
-        # between the seats up to 1 px over the lids (so the lid band is broken into three)
-        m.box('rail_%d' % r, [-8, h - 1, a - 1], [8, h + 1, a], MAT['rail'], part='front_%d' % r)
-        m.box('railcap_%d' % r, [-8, h + 1, a - 1], [8, h + 2, a], 'brass', part='front_%d' % r)
+    # ---- the tiers (the dark bay), the rails at their front edges, the cheeks at their ends --------------------------
+    m.box('tier_0', [-23, 0, -24], [23, 2, -8], 'rubber', part='tier_0')
+    m.box('tier_1', [-23, 0, -8], [23, 15, 8], 'rubber', part='tier_1')
+    m.box('tier_2', [-23, 0, 8], [23, 29, 24], 'rubber', part='tier_2')
+    for r, (z0, z1) in enumerate(((-24, -8), (-8, 8), (8, 24))):
+        h = H[r]
+        m.box('rail_%d' % r, [-23, h, z0], [23, h + 2, z0 + 1], 'enamel2', part='rail_%d' % r)
+        m.box('cheek_l%d' % r, [23, 0, z0], [24, h + 2, z1], 'enamel', part='cheek_l%d' % r)
+        m.box('cheek_r%d' % r, [-24, 0, z0], [-23, h + 2, z1], 'enamel', part='cheek_r%d' % r)
 
-        # the bay: rubber back 1 px behind the jars, the carcass filler behind it, the next row's slab over it
-        m.box('bay_%d' % r, [-8, h, a + 6], [8, top, a + 7], 'rubber', part='carcass')
-        m.box('fill_%d' % r, [-8, h, a + 7], [8, top, 8], MAT['carcass'], part='carcass')
-        if r < 2:
-            m.box('slab_%d' % (r + 1), [-8, H[r + 1] - 1, A[r + 1] + 1], [8, H[r + 1], 8], MAT['carcass'], part='carcass')
-        for cx in SEAT_X:
-            jar(m, r, cx)
-
-    # the stringers: a brass pilaster up each side at the front of the first two rows' risers (1 px behind the jar,
-    # 1 px proud), so the sides step up with the seats
-    for r in (0, 1):
-        for sx in (1, -1):
-            m.box('stringer_%d%s' % (r, 'l' if sx > 0 else 'r'), [8 * sx, H[r], A[r] + 7], [9 * sx, H[r] + 7, A[r] + 8],
-                  'brass')
-
-    # ---- the bench across the top (the board's table): a slab over the back row's bays ------------------------------
-    m.box('bench', [-8, BENCH_Y, 3], [8, TOP, 8], MAT['carcass'], part='carcass')
-    # the desk's front, 1 px over the bench top in front of the gavel (y 26-28 with the slab), so the
-    # top reads as the chairman's desk and the gavel strikes behind a real edge
-    m.box('desk', [-3, TOP, 3], [3, TOP + 1, 4], MAT['carcass'], part='carcass')
-
-    # the tea urn of broth (viewer's right), solid: a brass body 4x5x3 with a 2x3 window recessed 1 px in
-    # its front; the window's back is the broth face, one element in state_broth (five textures, levels 0-4, as the
-    # K4 gauge's face)
-    m.box('urn_body', [-7, TOP, 6], [-3, 32, 7], 'brass', part='urn')
-    m.box('urn_l', [-7, TOP, 4], [-6, 32, 6], 'brass', part='urn')
-    m.box('urn_r', [-4, TOP, 4], [-3, 32, 6], 'brass', part='urn')
-    m.box('urn_foot', [-6, TOP, 4], [-4, 28, 6], 'brass', part='urn')
-    m.box('urn_top', [-6, 31, 4], [-4, 32, 6], 'brass', part='urn')
+    # ---- the gallery's back boards each side of the open centre bay ------------------------------------------------
+    m.box('board_l', [8, H[2], 23], [23, TOP, 24], 'enamel2', part='board_l')
+    m.box('board_r', [-23, H[2], 23], [-8, TOP, 24], 'enamel2', part='board_r')
+    # the broth gauge on the left board, over the left seat's lid and clear of its valve: a brass frame round a 2x3
+    # window recessed 1 px, whose face is the `state_broth` element (five textures, levels 0-4)
+    m.box('gauge_l', [18, 44, 21], [19, TOP, 23], 'brass', part='gauge')
+    m.box('gauge_r', [21, 44, 21], [22, TOP, 23], 'brass', part='gauge')
+    m.box('gauge_t', [19, 47, 21], [21, TOP, 22], 'brass', part='gauge')
     m.group('state_broth', 'static')
-    m.box('broth_face', [-6, 28, 5], [-4, 31, 6], 'saline', 'state_broth')
+    m.box('broth_face', [19, 44, 22], [21, 47, 23], 'saline', 'state_broth')
+    # the lamp on the right board: bezel x -23..-19, y 44-48, z 22..23; lens z 21..22
+    kit.lamp(m, 'north', 23, -23, 44)
 
-    # the gavel: a brass bracket of two cheeks on the bench (viewer's left), the lamp on its front cheek, the gavel
-    # (handle and a 4x2x3 head, v2) pivoting between the cheeks; at rest the head lies on a dark sound block at the
-    # centre, its whole height over the desk's edge
-    m.box('cheek_f', [5, TOP, 4], [7, 31, 5], 'brass', part='bracket')
-    m.box('cheek_b', [5, TOP, 6], [7, 31, 7], 'brass', part='bracket')
-    kit.lamp(m, 'north', 4, 4, 28)                 # bezel x 4..8, y 28-32, z 3..4 (hung on the cheek); lens z 2..3
-    m.box('sound_block', [-3, TOP, 5], [1, TOP + 1, 6], 'dsteel')
+    # ---- the chair: what stands over the boards (name rail, urn, sound block) -----------------------------------------
+    m.bone('chair', [0, TOP, 23])
+    m.box('namerail_l', [8, TOP, 22], [23, TOP + 1, 24], 'brass', 'chair', part='namerail_l')
+    m.box('namerail_r', [-23, TOP, 22], [-8, TOP + 1, 24], 'brass', 'chair', part='namerail_r')
+    m.box('urn_body', [12, TOP + 1, 19], [18, TOP + 9, 24], 'copper', 'chair', part='urn')
+    m.box('urn_lid', [13, TOP + 9, 20], [17, TOP + 10, 23], 'brass', 'chair', part='urn_lid')
+    m.box('urn_tap', [14, TOP + 3, 17], [16, TOP + 5, 19], 'brass', 'chair', part='urn_tap')
+    m.box('sound_block', [-22, TOP + 1, 19], [-12, TOP + 3, 24], 'dsteel', 'chair', part='sound_block')
+    m.locator('urn', [15, TOP + 10, 21.5], None)          # steam while fed
+
+    # ---- the gavel: lying on the sound block, its head at the viewer's right (-X), hinged at its handle's end --------
     m.bone('gavel', list(GAVEL_PIVOT))
-    m.box('gavel_handle', [2, 28, 5], [6, 29, 6], 'steel', 'gavel', part='gavel')
-    m.box('gavel_head', [-2, 28, 4], [2, 30, 7], 'dsteel', 'gavel', part='gavel')
-    m.locator('gavel', [0, 28, 3.5], None)         # the strike (a puff of dust off the desk's edge)
-    m.locator('urn', [-5, 32, 5.5], None)          # steam while fed
+    m.box('gavel_handle', [-17, TOP + 3, 21], [-13, TOP + 4, 22], 'steel', 'gavel', part='gavel')
+    m.box('gavel_head', [-21, TOP + 3, 20], [-17, TOP + 6, 23], 'dsteel', 'gavel', part='gavel')
+    m.locator('gavel', [-19, TOP + 3, 20], None)          # the strike (a puff of dust off the block)
 
-    # ---- the voting cards: one bone per seat, a 4x1x3 card lying on the lid's open front, hinged at its front edge --
+    # ---- the voting cards: one bone per seat, a 6x1x4 card lying on the jar's lid at its front edge, hinged there ----
     for i, r, cx in seats():
         b = 'card_%d' % i
-        lid = H[r] + 6
-        m.bone(b, [cx, lid, A[r]])
+        lid, front = H[r] + LID, ROW_Z[r] - LID_HALF
+        m.bone(b, [cx, lid, front])
         mat = (card_mats or {}).get(i, 'paper')
-        m.box(b + '_card', [cx - 2, lid, A[r]], [cx + 2, lid + 1, A[r] + 3], mat, b, part=b)
-        m.locator('seat_%d' % i, [cx, H[r] + 5, A[r] + 3], None)      # above the head (eureka glyph, speaker)
+        m.box(b + '_card', [cx - 3, lid, front], [cx + 3, lid + 1, front + 4], mat, b, part=b)
+        m.locator('seat_%d' % i, [cx, H[r] + LID + 1, ROW_Z[r]], None)      # over the lid (eureka glyph, speaker)
 
-    # ---- the maker's plate on the back, low ----------------------------------------------------------------------
-    # the back gets one framed field (a 1 px rim, 1 px proud, x -6..6, y 4-22; the field inside is
-    # painted rubber dark), the maker's plate in its lower part
-    kit.rim(m, 'back_rim', 'south', 8, -6, 6, 4, 22, 'enamel2', part='back_rim')
-    kit.makers_plate(m, 'south', 8, -2, 6)
+    # ---- the withdrawn seats' placards (bone `withdrawn`, shown by the code while a bell sits in the Gallery): each a
+    # yellow board on a foot, standing in its empty seat outboard of a Bell M's collar (x 15)
+    m.bone('withdrawn', [0, H[2], 10.5])
+    for side, s in (('l', 1), ('r', -1)):
+        x0, x1 = sorted((s * 16, s * 23))
+        m.box('placard_' + side, [x0, H[2] + 2, 10], [x1, H[2] + 9, 11], 'yellow', 'withdrawn', part='placard_' + side)
+        f0, f1 = sorted((s * 19, s * 20))
+        m.box('placard_%s_foot' % side, [f0, H[2], 10], [f1, H[2] + 2, 11], 'dsteel', 'withdrawn',
+              part='placard_%s_foot' % side)
 
-    # ---- the heads: drawn by the head code at each seat (stand-ins, never exported) --------------------------------
+    # ---- the heads: drawn by the game in their jars at each seat (stand-ins, never exported) -------------------------
     for i, r, cx in seats():
-        m.anchor('head_%d' % i, [cx, H[r] + 1.25, A[r] + 3],
-                 'head slot %d: the mob head part only (no jar), bottom centre here, facing -Z, %.1f px across' % (
-                     i - 1, HEAD_PX), standin=((3, 3, 3), 'stand'))
+        m.anchor('head_%d' % i, [cx, H[r], ROW_Z[r]],
+                 'seat %d (slot %d): the Life Support Jar\'s foot, drawn by JarredHeadRenderer.drawJar' % (i, i - 1))
+        if standins:                    # review copies only: nine jars would triple the shipped sheet
+            standin_jar(m, i, cx, H[r], ROW_Z[r])
 
-    # ---- the cell shapes (Java cell coordinates; upper = the machine_top cell) ------------------------------------
-    m.shape('lower', (0, 0, 0, 16, 10, 16))       # the front row and everything behind it to y 10
-    m.shape('lower', (0, 10, 3, 16, 16, 16))      # the middle row (rail at z -5) and behind
-    m.shape('upper', (0, 0, 3, 16, 2, 16))        # the middle row's posts and lids (to y 18)
-    m.shape('upper', (0, 2, 7, 16, 10, 16))       # the back row (rail at z -1) to the bench
-    m.shape('upper', (0, 10, 10, 16, 16, 16))     # the bench, urn, gavel and lamp (lens at z 2)
+    # ---- the cell shapes (Java cell coordinates; the box reaches a block past its own cell each side: a large
+    # collision shape; upper = the machine_top cell, its own reach a block over the top too) ------------------------
+    m.shape('lower', (-16, 0, -16, 32, 16, 32))      # the three rows and the jars to y 16
+    m.shape('upper', (-16, 0, -16, 32, 2, 0))        # the front row's lids and valves (to y 18)
+    m.shape('upper', (-16, 0, 0, 32, 15, 16))        # the middle row's jars (to y 31)
+    m.shape('upper', (-16, 0, 16, 32, 32, 32))       # the back row, its boards (to y 48)
     return m
+
+
+def java_reach(m):
+    """Every baked element within a block model's reach (-16..32 of its cell: x and z -24..24 here, y up to 48 over
+    the two cells); returns the ones past it."""
+    out = []
+    for name, f, t, mat, parent, kw in m.drawn():
+        if kit.is_static(m, parent) and (min(f[0], f[2]) < -24 or max(t[0], t[2]) > 24 or t[1] > TOP):
+            out.append(name)
+    return out
 
 
 def paint_glass(m, offs, png):
@@ -204,5 +219,8 @@ def write(m, path, check=True):
 
 if __name__ == '__main__':
     m = model()
+    past = java_reach(m)
+    if past:
+        sys.exit('baked past a block model reach: %s' % past)
     write(m, PATH)
     print(kit.shapes_java(m))

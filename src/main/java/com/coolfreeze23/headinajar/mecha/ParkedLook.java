@@ -97,6 +97,8 @@ public final class ParkedLook {
             ports = ports * 1_000_003L + Executive.colour(m, n);
             ports = ports * 31 + (Executive.resting(m, n) ? 1 : 0);
         }
+        // 0.8.4: Patina's shade of green (a green machine is drawn the ordinary way; its look changes when the shade does)
+        ports = ports * 5 + com.coolfreeze23.headinajar.genetics.CopperGenes.level(m);
         int graft = Chimera.grafted(m) == null ? -1 : Chimera.tint(m) & 0xFFFFFF;
         return new Key(m.modulesKey(), m.frame(), light, overlay, yaw, roll, pitch, m.getScale(), lamps(m), ports, graft, extra, dents, pack);
     }

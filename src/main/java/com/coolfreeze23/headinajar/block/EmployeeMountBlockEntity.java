@@ -216,6 +216,11 @@ public class EmployeeMountBlockEntity extends BlockEntity implements HasItems, H
                 : "staff.headinajar.complaint." + COMPLAINTS[level.random.nextInt(COMPLAINTS.length)];
         // 0.7.2: in solidarity with a strike on its site (the same draw, so the cadence and the dice are unchanged)
         if (solidarity && !"nitwit".equals(job)) key = "staff.headinajar.complaint." + (key.hashCode() % 2 == 0 ? "picket" : "dental_now");
+        // 0.8.4: in sight of a copper golem at work, now and then about automation
+        else if (!"nitwit".equals(job) && level instanceof net.minecraft.server.level.ServerLevel server
+                && com.coolfreeze23.headinajar.copper.CopperPaperwork.automationInSight(server, worldPosition) && level.random.nextInt(3) == 0) {
+            key = "staff.headinajar.complaint." + com.coolfreeze23.headinajar.block.HeadSpeak.AUTOMATION;
+        }
         Component line = Component.translatable("staff.headinajar.says", Component.translatable("entity.minecraft.villager." + job), Component.translatable(key));
         kit.event(EV_COMPLAINT, (int) Math.min(255, Math.max(0, day() - paidThrough)));
         for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(12))) p.displayClientMessage(line, false);

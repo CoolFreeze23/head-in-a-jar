@@ -2,8 +2,8 @@
   "entity": "minecraft:horse",
   "neck": [
     0,
-    1.55,
-    0.6
+    2.0625,
+    0.9763
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

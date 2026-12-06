@@ -34,7 +34,9 @@ public final class JarState {
             Codec.INT.optionalFieldOf("roll_ticks", 0).forGetter(s -> s.rollTicks),
             Codec.INT.optionalFieldOf("saline", 0).forGetter(s -> s.saline),
             Codec.INT.optionalFieldOf("integrity", 10).forGetter(s -> s.integrity),
-            Codec.BOOL.optionalFieldOf("compact", false).forGetter(s -> s.compact)
+            Codec.BOOL.optionalFieldOf("compact", false).forGetter(s -> s.compact),
+            // 0.8.4: downsized (a world from before has none: full size)
+            Codec.BOOL.optionalFieldOf("reduced", false).forGetter(s -> s.reduced)
     ).apply(i, JarState::new));
 
     /** What clients need to draw and predict a player: no body id. */
@@ -62,7 +64,7 @@ public final class JarState {
         buf.writeByte(s.headAt);
     }, buf -> {
         JarState s = new JarState(Form.values()[buf.readVarInt()], buf.readVarInt(), ItemStack.OPTIONAL_LIST_STREAM_CODEC.decode(buf),
-                buf.readVarInt(), Optional.empty(), ItemStack.EMPTY, ItemStack.EMPTY, false, 0, 0, 10, false);
+                buf.readVarInt(), Optional.empty(), ItemStack.EMPTY, ItemStack.EMPTY, false, 0, 0, 10, false, false);
         s.heldEntity = buf.readVarInt();
         s.goggles = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
         s.collar = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
@@ -108,6 +110,11 @@ public final class JarState {
     private boolean wheels, tipped;
     /** The head is in a Compact Jar: head-sized, the head facing its front. Saved. */
     private boolean compact;
+    /**
+     * 0.8.4: the head is downsized (0.6, in a Reduced Jar, and small on its own body too). Saved; not in the sync's fixed
+     * layout, so a client learns it from the optional {@code HeadSize} payload instead ({@link #copyFrom} keeps it).
+     */
+    private boolean reduced;
     private long speechUntil;
 
     /** Entity id held by Telekinesis, -1 for none. Not saved. */
@@ -125,11 +132,12 @@ public final class JarState {
     private boolean chargeDirty;
 
     public JarState() {
-        this(Form.BODY, 3, List.of(), 0, Optional.empty(), ItemStack.EMPTY, ItemStack.EMPTY, false, 0, 0, 10, false);
+        this(Form.BODY, 3, List.of(), 0, Optional.empty(), ItemStack.EMPTY, ItemStack.EMPTY, false, 0, 0, 10, false, false);
     }
 
     private JarState(Form form, int slots, List<ItemStack> modules, int charge, Optional<UUID> body,
-                     ItemStack goggles, ItemStack collar, boolean carryingHead, int rollTicks, int saline, int integrity, boolean compact) {
+                     ItemStack goggles, ItemStack collar, boolean carryingHead, int rollTicks, int saline, int integrity, boolean compact,
+                     boolean reduced) {
         this.form = form;
         this.slots = Math.max(1, Math.min(MAX_SLOTS, slots));
         this.modules = new ArrayList<>(modules);
@@ -143,6 +151,7 @@ public final class JarState {
         this.saline = saline;
         this.integrity = integrity;
         this.compact = compact;
+        this.reduced = reduced;
     }
 
     /** Copies what the server sent into the client's copy. */
@@ -180,6 +189,16 @@ public final class JarState {
         dirty = true;
     }
 
+    /** 0.8.4: the head is downsized (see {@link com.coolfreeze23.headinajar.form.Downsizing}). */
+    public boolean reduced() {
+        return reduced;
+    }
+
+    public void setReduced(boolean reduced) {
+        this.reduced = reduced;
+        dirty = true;
+    }
+
     public boolean wheels() {
         return wheels;
     }
@@ -200,11 +219,13 @@ public final class JarState {
 
     /** Saline capacity of this jar, by tier. */
     public int maxSaline() {
+        if (reduced) return Downsizing.SALINE;
         return slots >= 7 ? 2000 : slots >= 5 ? 1500 : 1000;
     }
 
     /** Integrity capacity of this jar, by tier. */
     public int maxIntegrity() {
+        if (reduced) return Downsizing.INTEGRITY;
         return slots >= 7 ? 30 : slots >= 5 ? 20 : 10;
     }
 

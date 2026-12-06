@@ -1,0 +1,51 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 integrated board, probe: do the storm's own bolts fall in the smoke world? A lightning rod with a copper bulb
+# beside it (the bulb toggles each time the rod is struck), a survival player standing by, a thunderstorm by
+# /weather thunder, the bulb read every 200 ticks.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+setblock 0 -60 -7 minecraft:lightning_rod
+setblock 1 -60 -7 minecraft:copper_bulb
+tp @s 0.5 -60 -2.5 180 10
+weather thunder
+wait 100
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+wait 200
+inspect block 1 -60 -7
+cmdout weather query
+report done

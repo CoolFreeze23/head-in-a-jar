@@ -1,0 +1,283 @@
+@world survival
+@seed 12345
+@gamemode survival
+@observe 20
+@clean
+# 0.8.4 client pass 6: a natural bolt. A normal (not flat) world, survival, Easy; a Time Clock, a lightning rod marked as
+# a Wellness Point, two weathered copper golems on staff; then a thunderstorm, and 10 minutes of game time (12,000
+# ticks) of it, read every 600 ticks: the bolts that fell (vanilla draws a bolt within 128 blocks to the highest rod),
+# the golems' place and weathering. Does the session run? A bolt is summoned only if none fell at all.
+# Real input: the Time Clock placed, the Clipboard bound, the rod placed and marked; the golems built by hand from
+# weathered copper and hired by the Staff Lanyard.
+# Setup (named): the player taken over 0,0 first (the world's spawn may be far off); a stone platform at y 120
+# there, fenced (so the rod is the top block of its column and the golems cannot walk off), mobs off (Easy at night would bring zombies; this also stops the storm's trap horses only),
+# resistance; items given; each new golem held still (NoAI) for its hire; the storm started by /weather thunder; the
+# day and the weather left to run (doWeatherCycle, doDaylightCycle on); a counter of bolts: a repeating command block
+# that leaves a marker where each bolt fell; the biome read by /execute if biome.
+gamerule doMobSpawning false
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:fire_resistance infinite 0 true
+wait 10
+tp @s 0.5 130 0.5
+wait 60
+kill @e[type=!player]
+cmdout execute if biome 0 121 0 minecraft:plains
+cmdout execute if biome 0 121 0 minecraft:forest
+cmdout execute if biome 0 121 0 minecraft:desert
+cmdout execute if biome 0 121 0 #minecraft:is_savanna
+cmdout execute if biome 0 121 0 #minecraft:is_badlands
+cmdout execute if biome 0 121 0 #minecraft:is_ocean
+cmdout execute if biome 0 121 0 #minecraft:is_taiga
+cmdout execute if biome 0 121 0 #minecraft:is_forest
+cmdout execute if biome 0 121 0 #minecraft:is_river
+cmdout execute if biome 0 121 0 #minecraft:is_mountain
+cmdout execute if biome 0 121 0 #minecraft:is_hill
+inspect me
+fill -12 120 -14 12 120 10 minecraft:smooth_stone
+fill -12 121 -14 12 121 -14 minecraft:oak_fence
+fill -12 121 10 12 121 10 minecraft:oak_fence
+fill -12 121 -14 -12 121 10 minecraft:oak_fence
+fill 12 121 -14 12 121 10 minecraft:oak_fence
+setblock 0 110 20 minecraft:repeating_command_block[facing=east]{auto:1b,Command:"execute at @e[type=minecraft:lightning_bolt,tag=!seen] run summon minecraft:marker ~ ~ ~ {Tags:[\"boltmark\"]}"}
+setblock 1 110 20 minecraft:chain_command_block[facing=east]{auto:1b,Command:"tag @e[type=minecraft:lightning_bolt] add seen"}
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with minecraft:lightning_rod
+item replace entity @s hotbar.3 with headinajar:staff_lanyard 2
+item replace entity @s hotbar.5 with minecraft:weathered_copper 2
+item replace entity @s hotbar.7 with minecraft:carved_pumpkin 2
+time set 1000
+weather clear
+# --- the clock, the Clipboard bound, the rod placed and marked ---
+tp @s 0.5 121 -2.5 0 30
+wait 20
+hotbar 1
+lookpos 0.5 120.95 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 121.5 0.5
+key use
+wait 10
+tp @s 0.5 121 -9.5 0 30
+wait 3
+hotbar 3
+lookpos 0.5 120.95 -6.5
+key use
+wait 10
+inspect block 0 121 -7
+hotbar 2
+lookpos 0.5 121.5 -6.5
+key use
+wait 10
+shot e_marked
+tp @s -3.5 121 1.5 0 30
+wait 3
+hotbar 6
+lookpos -3.5 120.95 4.5
+key use
+wait 5
+hotbar 8
+lookpos -3.5 121.95 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=-3.5,y=121,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","g0"]}
+wait 10
+hotbar 4
+lookpos -3.5 122.5 4.5
+key use
+wait 10
+tp @s 4.5 121 1.5 0 30
+wait 3
+hotbar 6
+lookpos 4.5 120.95 4.5
+key use
+wait 5
+hotbar 8
+lookpos 4.5 121.95 4.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,tag=!g,x=4.5,y=121,z=4.5,distance=..2,limit=1] run data merge entity @s {NoAI:1b,Tags:["g","g1"]}
+wait 10
+hotbar 4
+lookpos 4.5 122.5 4.5
+key use
+wait 10
+execute as @e[tag=g] run data merge entity @s {NoAI:0b}
+hotbar 9
+tp @s 9.5 121 -7.5 90 20
+wait 200
+inspect near copper_golem 20
+stafffile copper_golem
+shot f_before_storm
+gamerule doWeatherCycle true
+gamerule doDaylightCycle true
+weather thunder 1500s
+wait 600
+report STORM t+600
+lookpos 0.5 121.5 -6.5
+shot s_00600
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+1200
+lookpos 0.5 121.5 -6.5
+shot s_01200
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+1800
+lookpos 0.5 121.5 -6.5
+shot s_01800
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+2400
+lookpos 0.5 121.5 -6.5
+shot s_02400
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+3000
+lookpos 0.5 121.5 -6.5
+shot s_03000
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+3600
+lookpos 0.5 121.5 -6.5
+shot s_03600
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+4200
+lookpos 0.5 121.5 -6.5
+shot s_04200
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+4800
+lookpos 0.5 121.5 -6.5
+shot s_04800
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+5400
+lookpos 0.5 121.5 -6.5
+shot s_05400
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+6000
+lookpos 0.5 121.5 -6.5
+shot s_06000
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+6600
+lookpos 0.5 121.5 -6.5
+shot s_06600
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+7200
+lookpos 0.5 121.5 -6.5
+shot s_07200
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+7800
+lookpos 0.5 121.5 -6.5
+shot s_07800
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+8400
+lookpos 0.5 121.5 -6.5
+shot s_08400
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+9000
+lookpos 0.5 121.5 -6.5
+shot s_09000
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+9600
+lookpos 0.5 121.5 -6.5
+shot s_09600
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+10200
+lookpos 0.5 121.5 -6.5
+shot s_10200
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+10800
+lookpos 0.5 121.5 -6.5
+shot s_10800
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+11400
+lookpos 0.5 121.5 -6.5
+shot s_11400
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+wait 600
+report STORM t+12000
+lookpos 0.5 121.5 -6.5
+shot s_12000
+inspect near marker 200
+inspect near copper_golem 20
+cmdout data get entity @e[tag=g0,limit=1] weather_state
+cmdout data get entity @e[tag=g1,limit=1] weather_state
+# --- only if no bolt fell: one summoned over the rod (said in the notes) ---
+report SUMMON_IF_NONE
+execute unless entity @e[type=minecraft:marker,tag=boltmark] run summon minecraft:lightning_bolt 0.5 122 -6.5
+wait 100
+inspect near marker 200
+inspect near copper_golem 20
+shot s_end

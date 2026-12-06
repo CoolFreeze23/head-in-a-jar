@@ -5,19 +5,19 @@
 Then adopt what it prints with tools/tex/tex.py adopt.
 
 Writes, under textures/block/machine/:
-  cerebral_array.png             128x160, the baked stand and the ten bones (nine cards, the gavel)
-  cerebral_array_broth_0..4.png  the urn's window (element 2x3x1), one per `broth` level, box-UV at (0, 0)
+  cerebral_array.png             128x256, the baked stand and the bones (nine cards, the gavel, the chair, the
+                                 withdrawn seats' placards)
+  cerebral_array_broth_0..4.png  the broth gauge's window (element 2x3x1), one per `broth` level, box-UV at (0, 0)
 
-The value plan (110 px first). It must stop reading as a display shelf: it is a courtroom, so the rails, the
-chairman's bench and the gavel are polished dark WOOD (the brass ramp's darkest steps b0-b2, which read as wood: the
-Hopper's lesson turned round), the jars' rings and lids are dark steel, and the brass stays on the pilasters, the urn and the gavel's bands:
-  DARK   the nine recessed rubber bays (r0) behind the jars and their dark steel rings and lids: each jar a bright thing in a dark seat; the wood rails
-         and the bench; the gavel's dark wood head (it holds against the sky at ten blocks; its handle pale)
-  LIGHT  the jar glass (a g3 frame bright against the bay), the ivory stand's raked sides and the back panel
-  ACCENT the brass pilasters and urn, the nine vote cards (a neutral light base, e5 with an e4 edge, for the code's
-         green, red and buff tints), the broth window
-Story marks, once each: the gavel's sound block worn pale at its centre; the polished brass bands on the gavel head;
-the maker's plate on the back.
+The value plan (110 px first), 0.8.4 at true size: the jars are the game's (real glass, real heads), so the stand
+is a dark courtroom box that lets nine lit jars be the bright things:
+  DARK   the three tiers' rubber risers and floors (r0, r1): a dark bay under each row; the polished wood rails (b1, b2)
+         along each row's front; the gavel's dark wood head and its sound block
+  LIGHT  the ivory cheeks up each tier's ends (the raked silhouette at ten blocks), the buff back boards of the gallery
+  ACCENT the brass name rail, broth gauge and lamp; the copper urn; the nine vote cards (a neutral light base for the
+         code's green, red and buff tints); the yellow withdrawn-seat placards (only while a bell sits)
+Story marks, once each: the sound block worn pale at its centre; the polished brass bands on the gavel head; the
+maker's plate on the back.
 """
 import argparse
 import json
@@ -35,55 +35,55 @@ SHEET = os.path.join(K.OUT, 'cerebral_array.png')
 
 
 def stand(S):
-    K.recess(S, 'kick', 'r0')
-    for n in S.names('floor_') + S.names('fill_') + S.names('slab_'):
+    # the tiers: the dark bay (r0 risers, a r1 top row where the light falls on the floor's edge), their tops the
+    # rows' floors (r1), their undersides unseen
+    for n in S.names('tier_'):
         for f in S.faces(n, K.SIDES):
-            for c, r in f.each():
-                f.put(c, r, 'e3' if r == 0 else ('e1' if r == f.H - 1 and f.H >= 3 else 'e2'))
-        K.enamel_top(S.face(n, 'up'))
-        S.face(n, 'down').fill('e0')
-    # the back panel inside the raised rim: recessed (e1, its top row and left column e0), the rim e3
-    for n in ('fill_0', 'fill_1', 'fill_2'):
-        f = S.face(n, 'south')
+            f.fill('r0')
+        S.face(n, 'up').fill('r1')
+        S.face(n, 'down').fill('r0')
+    # the maker's plate, painted on the back of the top tier, low and centred (a 4x2 brass plate, N&S's name)
+    back = S.face('tier_2', 'south')
 
-        def back(c, r, x, y, z):
-            if -5 < x < 5 and 5 < y < 21:
-                return 'e0' if (y > 20 or x < -4) else 'e1'
-            return None
-        f.by_world(back)
-    for n in S.names('back_rim_'):
-        K.fill(S, n, 'e3')
-        S.face(n, 'up').fill('e4')
-        S.face(n, 'down').fill('e1')
-    K.makers_plate(S, 'makers_plate', 'south')
-    # the bays: the darkest step, every seat a dark recess
-    for n in S.names('bay_'):
-        K.recess(S, n, 'r0')
-    # the jury-box rails: a wood rail (b1, its lit top b2) under a wood cap (b2 top, continuous)
+    def plate(c, r, x, y, z):
+        if -2 <= x < 2 and 4 <= y < 6:
+            return 'b5' if (y == 5 and x in (-2, 1)) else ('b1' if y == 5 else 'b3')
+        return None
+    back.by_world(plate)
+    # the jury-box rails: polished wood (b1, the lit top b2)
     for n in S.names('rail_'):
         for f in S.faces(n, K.SIDES):
             K.wood(f)
         K.wood_top(S.face(n, 'up'))
         S.face(n, 'down').fill('b0')
-    for n in S.names('railcap_'):
+    # the ivory cheeks up each tier's ends: the raked silhouette, lit lip on top
+    for n in S.names('cheek_'):
         for f in S.faces(n, K.SIDES):
-            f.fill('b1')
-        S.face(n, 'up').fill('b2')
-        S.face(n, 'down').fill('b0')
-    for n in S.names('stringer_'):
-        K.brass_post(S, n)
-
-
-def jars(S):
-    for n in S.names('jar_'):
-        if n.endswith('_glass'):
-            # bright against the bay: a g3 top row and side columns, clear between them (the head shows)
-            for f in S.faces(n):
-                K.clear_glass(f, frame=('g3', 'g3'), streaks=False, edges='tlr' if f.side in K.SIDES else 'tblr')
-        else:
-            # rings and lids in dark steel (s1, top s2), not brass: nine light brass lids and rings stacked in three rows
-            # read as shelves; dark caps leave the glass as the one bright thing in each dark seat
-            K.small(S, n, 's', 1, top='s2', bottom='s0')
+            for c, r in f.each():
+                f.put(c, r, 'e3' if r == 0 else ('e1' if r == f.H - 1 else 'e2'))
+        K.enamel_top(S.face(n, 'up'))
+        S.face(n, 'down').fill('e0')
+    # the gallery's back boards: buff panels (e1 field, e2 lit top row), a recessed rubber rectangle low on the front
+    for n in ('board_l', 'board_r'):
+        for f in S.faces(n, K.SIDES):
+            for c, r in f.each():
+                f.put(c, r, 'e2' if r == 0 else 'e1')
+        S.face(n, 'up').fill('e2')
+        S.face(n, 'down').fill('e0')
+    # the withdrawn seats' placards: yellow with a dark band of lettering (SEAT WITHDRAWN at a glance), steel feet
+    for side in ('l', 'r'):
+        n = 'placard_' + side
+        for f in S.faces(n, K.SIDES):
+            f.fill('w2')
+            f.row(0, 'w3')
+        for face in ('north', 'south'):
+            f = S.face(n, face)
+            for c in range(1, f.W - 1):
+                f.put(c, 2, 'r1' if c % 2 else 'w1')
+                f.put(c, 4, 'r1' if c % 3 else 'w1')
+        S.face(n, 'up').fill('w3')
+        S.face(n, 'down').fill('w1')
+        K.small(S, 'placard_%s_foot' % side, 's', 1, top='s2', bottom='s0')
     for i in range(1, 10):
         n = 'card_%d_card' % i
         for f in S.faces(n):
@@ -91,20 +91,30 @@ def jars(S):
 
 
 def bench(S):
-    """The chairman's bench: a wood desk top and front edge, the dark wood sound block (worn pale at its centre), the
-    gavel (a dark wood head with polished brass bands at its ends, a pale ivory handle), the brass urn and cheeks."""
-    for n in ('bench', 'desk'):
+    """The chairman's furniture: the broth gauge's brass frame, the lamp, the brass name rail, the copper urn with a
+    brass lid and tap, the dark sound block (worn pale at its centre), the gavel (a dark wood head with polished brass
+    bands at its ends, a steel handle)."""
+    for n in ('gauge_l', 'gauge_r', 'gauge_t', 'urn_lid', 'urn_tap'):
+        K.small(S, n, 'b', 3, top='b4', bottom='b1')
+    for n in ('namerail_l', 'namerail_r'):
         for f in S.faces(n, K.SIDES):
-            K.wood(f)
-        K.wood_top(S.face(n, 'up'))
-        S.face(n, 'down').fill('b0')
+            K.brass_rail(f)
+        K.brass_top(S.face(n, 'up'), band=False)
+        S.face(n, 'down').fill('b1')
+    u = 'urn_body'
+    for f in S.faces(u, K.SIDES):
+        for c, r in f.each():
+            f.put(c, r, 'c6' if r == 0 else ('c5' if c == 1 else ('c2' if r == f.H - 1 else 'c4')))
+    S.face(u, 'up').fill('c5')
+    S.face(u, 'down').fill('c1')
     sb = 'sound_block'
     for f in S.faces(sb, K.SIDES):
         f.fill('b0')
+        f.row(0, 'b1')
     up = S.face(sb, 'up')
     up.fill('b1')
-    up.put(1, 0, 'b2')
-    up.put(2, 0, 'b2')
+    for c in range(1, 4):
+        up.put(c, 2, 'b2')
     S.face(sb, 'down').fill('b0')
     h = 'gavel_head'
     for f in S.faces(h, K.SIDES):
@@ -114,11 +124,7 @@ def bench(S):
             f.col(f.W - 1, 'b3')
     S.face(h, 'up').fill('b1')
     S.face(h, 'down').fill('b0')
-    K.small(S, 'gavel_handle', 'e', 4, top='e5', bottom='e3')
-    for n in ('urn_body', 'urn_l', 'urn_r'):
-        K.brass_housing(S, n)
-    for n in ('urn_foot', 'urn_top', 'cheek_f', 'cheek_b'):
-        K.small(S, n, 'b', 3, top='b4', bottom='b1')
+    K.small(S, 'gavel_handle', 's', 3, top='s4', bottom='s1')
     K.lamp_bezel(S, face='north')
     K.lens_on_sheet(S, 'lamp_lens', 'ready')
     rows = broth_rows(2)
@@ -157,7 +163,6 @@ def broth_textures():
 
 def paint(S):
     stand(S)
-    jars(S)
     bench(S)
 
 
@@ -167,8 +172,7 @@ def main():
     a = ap.parse_args()
     S = K.Sheet(BBMODEL)
     paint(S)
-    glass = [n for n in S.cubes if n.endswith('_glass')]
-    miss = S.missing(clear_ok=glass)
+    miss = S.missing()
     if miss:
         sys.exit('unpainted faces: %s' % miss)
     out = [S.save(SHEET)] + broth_textures()

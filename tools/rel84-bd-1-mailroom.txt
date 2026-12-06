@@ -1,0 +1,178 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 integrated board 1: the Mailroom from the real logic (ml's rules with ga's drawing).
+# Real input: the Time Clock placed, the Clipboard bound, the copper block and the carved pumpkin placed (the golem is
+# built and its copper chest made by the game), the hire by the Staff Lanyard (its Home Desk line), the two Drop-Off
+# chests marked, the Contract Sorting card printed on the Clipboard and given by hand; the golem then sorts its desk
+# on its own: cobblestone to the chest holding cobblestone, dirt to the empty chest, the gold ingot nowhere (the shrug).
+# Setup (named): noon frozen, mobs off; items given (what a player would craft); the Drop-Off chests placed and the
+# first one's cobblestone by command; the post put in the desk by command (the mail arriving); the camera a spectator
+# between real uses; night by /time; the second player is the Bystander.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with minecraft:copper_block
+item replace entity @s hotbar.3 with minecraft:carved_pumpkin
+item replace entity @s hotbar.4 with headinajar:staff_lanyard
+item replace entity @s hotbar.5 with minecraft:paper 8
+# --- the clock by real use, the Clipboard bound to it ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+inspect blocks time_clock -4 -62 -4 4 -58 4
+# --- the Drop-Offs: chest A holds cobblestone, chest B is empty (setup) ---
+setblock 8 -60 3 minecraft:chest[facing=west]
+setblock 8 -60 6 minecraft:chest[facing=west]
+item replace block 8 -60 3 container.0 with minecraft:cobblestone 5
+# --- the golem built by hand: copper block, then the carved pumpkin on top ---
+tp @s 4.5 -60 1.5 0 30
+wait 3
+hotbar 3
+lookpos 4.5 -60.05 4.5
+key use
+wait 10
+hotbar 4
+lookpos 4.5 -59.05 4.5
+observe 40
+key use
+wait 40
+observe 20
+inspect block 4 -60 4
+inspect near copper_golem 8
+# --- hired at once by the Lanyard (before its own brain sorts anything) ---
+hotbar 5
+lookat copper_golem 0.5
+observe 40
+key use
+wait 40
+observe 20
+shot h_hired_desk_line
+stafffile copper_golem
+cmdout data get entity @e[type=minecraft:copper_golem,limit=1] neoforge:attachments
+# --- the Drop-Offs marked with the Clipboard (sneak + use) ---
+hotbar 2
+tp @s 6.5 -60 4.5 -90 30
+wait 3
+lookpos 8.5 -59.5 3.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+lookpos 8.5 -59.5 6.5
+sneak down
+key use
+wait 3
+sneak up
+wait 10
+# --- the card: Contract Sorting printed, put in the hotbar, given by hand ---
+look 0 -90
+key use
+wait 10
+widgets
+widget "Contract Sorting"
+wait 5
+widget "Print"
+wait 10
+press escape
+wait 5
+press e
+wait 8
+slot item:headinajar:job_card
+wait 2
+slot inv:7
+wait 2
+press escape
+wait 3
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ~ ~ ~-1.8 0 0
+wait 3
+hotbar 8
+lookat copper_golem 0.5
+key use
+wait 20
+inspect near copper_golem 16
+wait 100
+inspect near copper_golem 16
+# --- the bystander stands by the chests; the post arrives in the desk ---
+bystander spawn 6 -60 -2 0
+wait 10
+bystander mark
+gamemode spectator
+hud off
+tp @s 6.0 -57.9 -0.6 0 25
+lookpos 6 -59.6 4.6
+wait 10
+shot m_before
+item replace block 4 -60 4 container.0 with minecraft:cobblestone 16
+item replace block 4 -60 4 container.1 with minecraft:dirt 16
+item replace block 4 -60 4 container.2 with minecraft:gold_ingot 4
+frames f_mail 460
+wait 150
+inspect near copper_golem 16
+inspect block 8 -60 3
+inspect block 8 -60 6
+wait 150
+inspect near copper_golem 16
+inspect block 4 -60 4
+wait 165
+inspect near copper_golem 16
+inspect block 4 -60 4
+inspect block 8 -60 3
+inspect block 8 -60 6
+bystander packets headinajar|chest|sound
+shot m_after
+# --- boards: the golem from the front, 10 blocks, the bystander's place; then night ---
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^0.5 ^2.0
+lookat copper_golem 0.6
+wait 10
+shot d_front
+tp @s 6 -57.6 -5.5 0 10
+lookpos 6 -59.5 4.5
+wait 10
+shot d_far10
+tp @s 6.5 -58.4 -2 0 15
+lookpos 6 -59.5 4.5
+wait 10
+shot d_bystander_place
+time set 18000
+wait 30
+tp @s 6.0 -57.9 -0.6 0 25
+lookpos 6 -59.6 4.6
+wait 10
+shot n_wide
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^0.5 ^2.0
+lookat copper_golem 0.6
+wait 10
+shot n_front
+tp @s 6 -57.6 -5.5 0 10
+lookpos 6 -59.5 4.5
+wait 10
+shot n_far10
+# --- the rung: an empty hand on the staff golem (its stage's noise) ---
+time set 6000
+gamemode survival
+hud on
+hotbar 9
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^ ^1.8
+lookat copper_golem 0.5
+key use
+wait 5
+shot r_rung

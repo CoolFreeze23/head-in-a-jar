@@ -2,5 +2,50 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "headinajar:item/jarred_head"
-  }
+  },
+  "display": {
+    "on_shelf": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "headinajar:bigness": 1
+      },
+      "model": "headinajar:item/jarred_head_bell"
+    },
+    {
+      "predicate": {
+        "headinajar:bigness": 2
+      },
+      "model": "headinajar:item/jarred_head_intake"
+    },
+    {
+      "predicate": {
+        "headinajar:reduced": 1
+      },
+      "model": "headinajar:item/jarred_head_reduced"
+    },
+    {
+      "predicate": {
+        "headinajar:shelved": 1
+      },
+      "model": "headinajar:item/jarred_head_shelved"
+    }
+  ]
 }

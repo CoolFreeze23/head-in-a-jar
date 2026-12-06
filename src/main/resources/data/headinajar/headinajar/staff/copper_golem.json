@@ -10,7 +10,8 @@
     "hire": true,
     "jobs": {
       "hauling": 1.0,
-      "sorting": 1.5
+      "sorting": 1.5,
+      "contract_sorting": 1.5
     },
     "cannot": {
       "farming": "card.cannot.farming_copper",
@@ -38,5 +39,11 @@
       "registry": "item",
       "id": "minecraft:copper_nugget"
     }
-  ]
+  ],
+  "desk": "copper_golem",
+  "bells": 8,
+  "lines": {
+    "complaint.chair": 1,
+    "complaint.union": 1
+  }
 }

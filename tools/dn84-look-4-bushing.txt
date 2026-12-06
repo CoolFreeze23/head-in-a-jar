@@ -1,0 +1,411 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, last looks 4: the Reducer Bushing on the big bodies (horse, zombie, iron golem, ravager): the
+# stand-in player's downsized head, side and three-quarter, near and from 10 blocks, by day and at midnight; then the
+# same body with the head rehydrated (full size, on its yoke) for comparison, by day. This player is the camera (a
+# spectator, riding nothing).
+# Setup verbs (named): hostify (each body made just before its turn: an iron golem made at the start was gone by its
+# turn), the stand-in's form jar, the operator's downsize and rehydrate of the stand-in, mount (the stand-in boards
+# the nearest host), sync (no text over the jar). The zombie stands under a lit stone roof by day (it burns), the roof
+# taken off at night. The host killed to get the stand-in off before the next one.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+kill @e[type=minecraft:experience_orb]
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 90
+hud off
+view 0
+# === horse
+report == HOST horse
+time set 6000
+gamemode creative
+tp @s 6 -60 6
+wait 20
+hostify minecraft:horse 0 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+kill @e[type=minecraft:experience_orb]
+gamemode spectator
+cmdout headoffice downsize Bystander
+wait 20
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 10
+bystander state
+tp @s 5.31 -59.45 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_day_side
+tp @s 3.90 -59.45 3.90
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_day_tq
+tp @s 10.50 -58.44 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_day_far_side
+tp @s 7.57 -58.44 7.57
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_day_far_tq
+time set midnight
+wait 40
+tp @s 5.31 -59.45 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_night_side
+tp @s 3.90 -59.45 3.90
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_night_tq
+tp @s 10.50 -58.44 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_night_far_side
+tp @s 7.57 -58.44 7.57
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_night_far_tq
+# the same body with the head rehydrated: full size, on its yoke
+time set 6000
+cmdout headoffice rehydrate Bystander
+wait 40
+bystander state
+tp @s 5.31 -59.45 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_full_side
+tp @s 3.90 -59.45 3.90
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_full_tq
+tp @s 10.50 -58.44 0.50
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_full_far_side
+tp @s 7.57 -58.44 7.57
+wait 10
+lookat horse 1.55
+wait 5
+shot horse_full_far_tq
+inspect near horse 12
+kill @e[type=minecraft:horse]
+wait 25
+# === zombie
+report == HOST zombie
+time set 6000
+gamemode creative
+tp @s 46 -60 -34
+wait 20
+fill 28 -51 -52 52 -51 -28 minecraft:smooth_stone
+fill 28 -52 -52 52 -52 -28 minecraft:light[level=15]
+wait 5
+hostify minecraft:zombie 40 -60 -40
+wait 5
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+kill @e[type=minecraft:experience_orb]
+gamemode spectator
+cmdout headoffice downsize Bystander
+wait 20
+bystander tp 40 -60 -42 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 10
+bystander state
+tp @s 44.12 -59.78 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_day_side
+tp @s 43.06 -59.78 -36.94
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_day_tq
+tp @s 50.50 -58.71 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_day_far_side
+tp @s 47.57 -58.71 -32.43
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_day_far_tq
+time set midnight
+wait 40
+fill 28 -51 -52 52 -51 -28 minecraft:air
+fill 28 -52 -52 52 -52 -28 minecraft:air
+wait 25
+tp @s 44.12 -59.78 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_night_side
+tp @s 43.06 -59.78 -36.94
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_night_tq
+tp @s 50.50 -58.71 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_night_far_side
+tp @s 47.57 -58.71 -32.43
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_night_far_tq
+# the same body with the head rehydrated: full size, on its yoke
+fill 28 -51 -52 52 -51 -28 minecraft:smooth_stone
+fill 28 -52 -52 52 -52 -28 minecraft:light[level=15]
+time set 6000
+cmdout headoffice rehydrate Bystander
+wait 40
+bystander state
+tp @s 44.12 -59.78 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_full_side
+tp @s 43.06 -59.78 -36.94
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_full_tq
+tp @s 50.50 -58.71 -39.50
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_full_far_side
+tp @s 47.57 -58.71 -32.43
+wait 10
+lookat zombie 1.45
+wait 5
+shot zombie_full_far_tq
+inspect near zombie 12
+kill @e[type=minecraft:zombie]
+wait 25
+# === iron_golem
+report == HOST iron_golem
+time set 6000
+gamemode creative
+tp @s 86 -60 -74
+wait 20
+hostify minecraft:iron_golem 80 -60 -80
+wait 5
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+kill @e[type=minecraft:experience_orb]
+gamemode spectator
+cmdout headoffice downsize Bystander
+wait 20
+bystander tp 80 -60 -82 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 10
+bystander state
+tp @s 85.70 -59.02 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_day_side
+tp @s 84.18 -59.02 -75.82
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_day_tq
+tp @s 90.50 -58.22 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_day_far_side
+tp @s 87.57 -58.22 -72.43
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_day_far_tq
+time set midnight
+wait 40
+tp @s 85.70 -59.02 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_night_side
+tp @s 84.18 -59.02 -75.82
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_night_tq
+tp @s 90.50 -58.22 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_night_far_side
+tp @s 87.57 -58.22 -72.43
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_night_far_tq
+# the same body with the head rehydrated: full size, on its yoke
+time set 6000
+cmdout headoffice rehydrate Bystander
+wait 40
+bystander state
+tp @s 85.70 -59.02 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_full_side
+tp @s 84.18 -59.02 -75.82
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_full_tq
+tp @s 90.50 -58.22 -79.50
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_full_far_side
+tp @s 87.57 -58.22 -72.43
+wait 10
+lookat iron_golem 1.95
+wait 5
+shot iron_golem_full_far_tq
+inspect near iron_golem 12
+kill @e[type=minecraft:iron_golem]
+wait 25
+# === ravager
+report == HOST ravager
+time set 6000
+gamemode creative
+tp @s 126 -60 -114
+wait 20
+hostify minecraft:ravager 120 -60 -120
+wait 5
+kill @e[type=minecraft:slime]
+kill @e[type=minecraft:item]
+kill @e[type=minecraft:experience_orb]
+gamemode spectator
+cmdout headoffice downsize Bystander
+wait 20
+bystander tp 120 -60 -122 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 10
+bystander state
+tp @s 125.90 -59.02 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_day_side
+tp @s 124.32 -59.02 -115.68
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_day_tq
+tp @s 130.50 -58.22 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_day_far_side
+tp @s 127.57 -58.22 -112.43
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_day_far_tq
+time set midnight
+wait 40
+tp @s 125.90 -59.02 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_night_side
+tp @s 124.32 -59.02 -115.68
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_night_tq
+tp @s 130.50 -58.22 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_night_far_side
+tp @s 127.57 -58.22 -112.43
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_night_far_tq
+# the same body with the head rehydrated: full size, on its yoke
+time set 6000
+cmdout headoffice rehydrate Bystander
+wait 40
+bystander state
+tp @s 125.90 -59.02 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_full_side
+tp @s 124.32 -59.02 -115.68
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_full_tq
+tp @s 130.50 -58.22 -119.50
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_full_far_side
+tp @s 127.57 -58.22 -112.43
+wait 10
+lookat ravager 1.75
+wait 5
+shot ravager_full_far_tq
+inspect near ravager 12
+kill @e[type=minecraft:ravager]
+wait 25

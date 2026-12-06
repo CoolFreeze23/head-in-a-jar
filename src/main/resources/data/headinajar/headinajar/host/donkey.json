@@ -2,8 +2,8 @@
   "entity": "minecraft:donkey",
   "neck": [
     0,
-    1.35,
-    0.55
+    1.6313,
+    0.7722
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

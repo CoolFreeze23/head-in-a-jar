@@ -117,7 +117,7 @@ public class HostGameTests {
         h.assertTrue(state(p).form() == Form.HOSTED && p.getVehicle() == zombie, "not riding the host");
         h.assertTrue(zombie.getControllingPassenger() == p, "the host ignores its pilot: " + zombie.getControllingPassenger());
         Vec3 seat = zombie.getPassengerRidingPosition(p);
-        h.assertTrue(Math.abs(seat.y - zombie.getY() - 1.45) < 0.01, "jar not at the neck: " + (seat.y - zombie.getY()));
+        h.assertTrue(Math.abs(seat.y - zombie.getY() - 1.5625) < 0.01, "jar not at the neck: " + (seat.y - zombie.getY()));
         done(h, p);
     }
 

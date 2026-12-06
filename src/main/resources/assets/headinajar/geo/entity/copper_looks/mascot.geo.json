@@ -1,0 +1,392 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mascot",
+        "texture_width": 64,
+        "texture_height": 48,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "sweatband",
+          "pivot": [
+            0,
+            11,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                14,
+                -5
+              ],
+              "size": [
+                8,
+                2,
+                10
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    10,
+                    10
+                  ],
+                  "uv_size": [
+                    8,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    10
+                  ],
+                  "uv_size": [
+                    10,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    28,
+                    10
+                  ],
+                  "uv_size": [
+                    8,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    18,
+                    10
+                  ],
+                  "uv_size": [
+                    10,
+                    2
+                  ]
+                }
+              },
+              "inflate": 0.5
+            }
+          ]
+        },
+        {
+          "name": "party_hat",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                24,
+                -2
+              ],
+              "size": [
+                4,
+                2,
+                4
+              ],
+              "uv": [
+                0,
+                24
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                26,
+                -1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                16,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "name": "towel",
+          "pivot": [
+            0,
+            5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                8,
+                -3
+              ],
+              "size": [
+                8,
+                3,
+                9
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    9,
+                    21
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    21
+                  ],
+                  "uv_size": [
+                    9,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    26,
+                    21
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    17,
+                    21
+                  ],
+                  "uv_size": [
+                    9,
+                    3
+                  ]
+                }
+              },
+              "inflate": 0.5
+            }
+          ]
+        },
+        {
+          "name": "towel_ends",
+          "pivot": [
+            0,
+            5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                5,
+                -4
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                34,
+                12
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                5,
+                -4
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                40,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pennant",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                -4,
+                0
+              ],
+              "size": [
+                4,
+                4,
+                1
+              ],
+              "uv": [
+                0,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "name": "week_crunch",
+          "pivot": [
+            -6,
+            14,
+            1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                9,
+                -1
+              ],
+              "size": [
+                1,
+                5,
+                4
+              ],
+              "uv": [
+                10,
+                35
+              ]
+            },
+            {
+              "origin": [
+                -7,
+                14,
+                0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                4,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "week_wellness",
+          "pivot": [
+            -6,
+            14,
+            1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                9,
+                -1
+              ],
+              "size": [
+                1,
+                5,
+                4
+              ],
+              "uv": [
+                20,
+                35
+              ]
+            },
+            {
+              "origin": [
+                -7,
+                14,
+                0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                8,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "week_celebration",
+          "pivot": [
+            -6,
+            14,
+            1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                9,
+                -1
+              ],
+              "size": [
+                1,
+                5,
+                4
+              ],
+              "uv": [
+                0,
+                35
+              ]
+            },
+            {
+              "origin": [
+                -7,
+                14,
+                0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                44
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

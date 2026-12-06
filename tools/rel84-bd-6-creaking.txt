@@ -1,0 +1,78 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 integrated board 6: the creaking fix, with Vanilla Backport. A creaking sawn while the player looks at it
+# becomes a host; sawn while the player wears a carved pumpkin (so nobody is holding it still) it is refused.
+# Real input: the Surgical Saw used on each creaking; the carved pumpkin put on by hand from the inventory.
+# Setup (named): noon frozen, Easy (a creaking is a monster: Peaceful removes it), resistance (it attacks when not
+# watched), mobs off; the creakings summoned (a creaking without a heart, as a player meets one led away from it);
+# the hands empty but for the saw (with no jar in the off hand the saw makes a host, not a jarred head).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:surgical_saw
+item replace entity @s inventory.0 with minecraft:carved_pumpkin
+tp @s 0.5 -60 0.5 0 0
+summon minecraft:creaking 0.5 -60 2.5 {Rotation:[180f,0f],PersistenceRequired:1b,Tags:["k1"]}
+wait 5
+hotbar 1
+lookat creaking 1.5
+wait 20
+shot k_watched_before
+inspect near creaking 8
+observe 40
+key use
+wait 40
+observe 20
+shot k_watched_after
+inspect near creaking 8
+cmdout data get entity @e[tag=k1,limit=1] neoforge:attachments
+stafffile creaking
+gamemode spectator
+hud off
+tp @s 2.5 -59.0 0.0 30 15
+lookpos 0.5 -59.0 2.5
+wait 10
+shot k_host_side
+gamemode survival
+hud on
+# --- the second creaking, with a carved pumpkin on ---
+tp @s 20.5 -60 0.5 0 0
+summon minecraft:creaking 20.5 -60 2.5 {Rotation:[180f,0f],PersistenceRequired:1b,Tags:["k2"]}
+wait 5
+press e
+wait 8
+slot item:minecraft:carved_pumpkin shift
+wait 3
+press escape
+wait 5
+inspect me
+lookat creaking 1.5
+wait 10
+observe 40
+key use
+wait 40
+observe 20
+shot k_pumpkin_refused
+inspect near creaking 8
+inspect me
+# --- for the board's storm note: do random ticks run in the smoke world? (wheat at age 0, random ticks raised) ---
+setblock 40 -61 0 minecraft:farmland[moisture=7]
+setblock 40 -60 0 minecraft:wheat[age=0]
+setblock 41 -61 0 minecraft:farmland[moisture=7]
+setblock 41 -60 0 minecraft:wheat[age=0]
+tp @s 40.5 -60 -2.5 0 30
+gamerule randomTickSpeed 200
+wait 200
+inspect block 40 -60 0
+inspect block 41 -60 0
+gamerule randomTickSpeed 3
+report done

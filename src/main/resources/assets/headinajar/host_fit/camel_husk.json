@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "entity": "minecraft:camel_husk",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body/head"
+    },
+    "at": [
+      0.0,
+      -19.5,
+      -11.5
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.7
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_cuff",
+      "texture": "stables_cuff_husk",
+      "bones": [
+        "camel"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "body/head"
+      },
+      "at": [
+        0.0,
+        -19.5,
+        -11.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

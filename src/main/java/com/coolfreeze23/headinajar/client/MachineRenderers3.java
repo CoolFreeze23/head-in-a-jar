@@ -320,13 +320,43 @@ public final class MachineRenderers3 {
 
     // --- Cerebral Array ---------------------------------------------------------------------------------------
 
-    static class Array extends MachineRenderers.Base<com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity> {
+    public static class Array extends MachineRenderers.Base<com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity> {
         private static final int AYE = 0x5DBB4A, NAY = 0xD9534F, BUFF = 0xE8DCC0;
-        /** The seats (px): x across from the viewer's left, the three raked rows front first. */
-        private static final double[] SEAT_X = {6, 0, -6}, ROW_Y = {4.25, 12.25, 20.25}, ROW_Z = {-5, -1, 3};
+        /**
+         * 0.8.4, at true size: the seats' jar feet (px), x across from the viewer's left, the three raked rows front
+         * first (art/machines/cerebral_array/array_geo.py: SEAT_X, H, ROW_Z).
+         */
+        static final float[] SEAT_X = {16, 0, -16}, ROW_Y = {2, 15, 29}, ROW_Z = {-16, 0, 16};
+        /** The jar's lid top and half its width (px): where a seat's voting card lies. */
+        static final float LID = 14.3f, LID_HALF = 7.15f;
+        /** The Gallery bell's foot centre z (px) by bell (S, M): it stands back over the open centre bay. */
+        static final float[] BELL_Z = {16, 17};
 
         Array() {
-            super("cerebral_array", -9, 0, -9, 9, 37, 9);
+            // three blocks by three, to the urn's lid (58 px) and a Bell M's valve in the Gallery (62), which stands 8 px past the back
+            super("cerebral_array", -24, 0, -24, 24, 64, 33);
+        }
+
+        /** 0.8.4: the heads at true size are the point of it: drawn as far as the machine is. */
+        @Override
+        protected double contentDistance() {
+            return getViewDistance();
+        }
+
+        /** The bell (0 none, 1 S, 2 M) the head in this slot stands in, as this client draws it. */
+        static int bell(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int slot) {
+            var stack = a.items().getStackInSlot(slot);
+            if (stack.isEmpty() || stack.is(net.minecraft.world.item.Items.DRAGON_HEAD)) return 0;
+            var info = a.headInfo(slot);
+            return info.type() == null ? 0 : JarredHeadRenderer.bell(info.type(), info.size(), info.villagerData(), info.jar());
+        }
+
+        /** Where the jar's foot of the head in this slot stands (px): its seat, or for a bell in the Gallery, back over the centre bay. */
+        static float[] seat(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int slot) {
+            float x = SEAT_X[slot % 3], y = ROW_Y[slot / 3], z = ROW_Z[slot / 3];
+            int bell = slot == com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY ? bell(a, slot) : 0;
+            if (bell > 0) z = BELL_Z[Math.min(bell, BELL_Z.length) - 1];
+            return new float[]{x, y, z};
         }
 
         @Override
@@ -340,6 +370,19 @@ public final class MachineRenderers3 {
          */
         @Override
         protected void pose(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, MachineRenderers.Model<com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity> model, float partial) {
+            // 0.8.4: the Gallery's card lies on its bell's lid when a bell sits there (the bones are shared: set every frame)
+            GeoBone card = model.bone("card_" + (com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY + 1));
+            if (card != null) {
+                int bell = bell(a, com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY);
+                float dy = 0, dz = 0;
+                if (bell > 0) {
+                    int n = JarredHeadRenderer.BELLS[Math.min(bell, JarredHeadRenderer.BELLS.length) - 1];
+                    dy = n + 6 - LID;
+                    dz = (BELL_Z[Math.min(bell, BELL_Z.length) - 1] - (n + 6) / 2f) - (ROW_Z[2] - LID_HALF);
+                }
+                card.setPosY(card.getInitialSnapshot().getOffsetY() + dy);
+                card.setPosZ(card.getInitialSnapshot().getOffsetZ() + dz);
+            }
             GeoBone gavel = model.bone("gavel");
             if (gavel == null || a.getLevel() == null) return;
             double lift = MachineAnimations3.gavelLift(a, a.getLevel().getGameTime() + partial);
@@ -378,11 +421,23 @@ public final class MachineRenderers3 {
             return name.startsWith("card_") ? name.charAt(5) - '1' : -1;
         }
 
-        /** An empty seat's card is not there. */
+        /**
+         * An empty seat's card is not there, nor one inside a bell kept outside the Gallery (an Array from before 0.8.4);
+         * a withdrawn seat's placard stands only while the bell sits in the Gallery and the seat is empty (bone
+         * {@code withdrawn}: cubes 0-1 the left seat's placard and foot, 2-3 the right's).
+         */
         @Override
         protected int hiddenCubes(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, GeoBone bone) {
+            if (bone.getName().equals("withdrawn")) {
+                int hide = 0;
+                if (!a.withdrawn(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.WING_L) || !a.items().getStackInSlot(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.WING_L).isEmpty()) hide |= 0b0011;
+                if (!a.withdrawn(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.WING_R) || !a.items().getStackInSlot(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.WING_R).isEmpty()) hide |= 0b1100;
+                return hide;
+            }
             int seat = seat(bone);
-            return seat >= 0 && a.items().getStackInSlot(seat).isEmpty() ? ~0 : 0;
+            if (seat < 0) return 0;
+            if (a.items().getStackInSlot(seat).isEmpty()) return ~0;
+            return seat != com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY && bell(a, seat) > 0 ? ~0 : 0;
         }
 
         /** A card shows its vote from its rise until it is down again; buff otherwise. */
@@ -399,31 +454,44 @@ public final class MachineRenderers3 {
             return BUFF;
         }
 
-        /** The heads in their specimen jars: each mob's face at the jar's own pixel size (or, for comparison, its head shrunk). */
+        /**
+         * 0.8.4: the heads at their true size, each in the jar it came in, standing in its seat; a head in an Overflow
+         * Bell in the Gallery stands back over the open centre bay. Fed, they look about now and then; unfed, they sag.
+         * An Array saved before 0.8.4 keeps every head where it was: a bell outside the Gallery is drawn in its own
+         * seat (its glass runs into its neighbours'), and the heads in seats beside a Gallery bell stay drawn.
+         */
         @Override
         protected void contents(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light, float partial) {
             float age = a.getLevel() == null ? 0 : a.getLevel().getGameTime() + partial;
             // one staff badge for the whole Board, on the lowest rail
             StaffBadge.draw(pose, buffers, light, a.badge(), StaffBadge.ARRAY);
+            // the nine jars handed on in a few batches, one per render type (BatchedBuffers), not one draw per part
+            net.minecraft.client.renderer.MultiBufferSource level = buffers;
+            if (BATCH) buffers = BATCHED;
             for (int i = 0; i < com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS; i++) {
                 var stack = a.items().getStackInSlot(i);
                 if (stack.isEmpty()) continue;
-                double x = SEAT_X[i % 3], y = ROW_Y[i / 3], z = ROW_Z[i / 3];
+                float[] at = seat(a, i);
                 if (stack.is(net.minecraft.world.item.Items.DRAGON_HEAD)) {
-                    item(pose, buffers, light, a, stack, x, y - 1.5, z, 0.18f, 0, 0);
+                    item(pose, buffers, light, a, stack, at[0], at[1] + 4, at[2], 1f, 0, 0);
                     continue;
                 }
                 var info = a.headInfo(i);
                 if (info.type() == null) continue;
-                var head = JarredHeadRenderer.head(info.type(), info.villagerData());
-                if (head == null) continue;
-                // fed, they bob a little; unfed, they sag
-                float bob = (float) Math.sin((age + i * 17) * 0.08) * 0.15f;
-                float sag = a.fed() ? 0 : 10;
-                if ((MachineRenderers.debugOff & 128) != 0) shrunk(pose, buffers, light, head, x, y + bob, z, sag);
-                else face(pose, buffers, light, head, x, y + bob, z, sag, a.fed() ? alive(a, i, age) : HeadFaces.OPEN);
+                // fed, a glance aside now and then (inside the glass); unfed, they sag
+                float yaw = a.fed() && alive(a, i, age) == HeadFaces.ASIDE ? ((i & 1) == 0 ? 5 : -5) : 0;
+                float pitch = a.fed() ? 0 : 10;
+                pose.pushPose();
+                pose.translate(at[0] / 16.0, at[1] / 16.0, at[2] / 16.0);
+                JarredHeadRenderer.drawJar(info.type(), info.villagerData(), info.size(), info.jar(), pose, buffers, light, age, yaw, pitch, 1);
+                pose.popPose();
             }
+            if (BATCH) BATCHED.flush(level);
         }
+
+        /** 0.8.4: the Board's jars in batches (false: each jar's parts handed on as drawn; for measuring both). */
+        public static boolean BATCH = true;
+        private static final BatchedBuffers BATCHED = new BatchedBuffers();
 
         /**
          * A fed head between votes: a blink (3 ticks) every 3 to 7 seconds and, one cycle in four, a glance aside for a
@@ -439,53 +507,20 @@ public final class MachineRenderers3 {
             if (Math.floorMod(cycle * 13 + seat, 4L) == 0 && t >= period / 2 && t < period / 2 + 20) return HeadFaces.ASIDE;
             return HeadFaces.OPEN;
         }
-
-        /** The face, three texels across, a flat quad just inside the glass's front. */
-        private static void face(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light,
-                                 JarredHeadRenderer.Head head, double x, double y, double z, float sag, int variant) {
-            var texture = HeadFaces.face(head.part(), head.texture(), variant);
-            if (texture == null) return;
-            var v = buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(texture));
-            pose.pushPose();
-            pose.translate(x / 16, (y - 1.5) / 16, (z - 1.5) / 16);
-            pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(sag));
-            var m = pose.last();
-            float h = HeadFaces.SIZE / 32f;
-            // seen from the front (-Z): the texture's left at the viewer's left (+X)
-            faceVertex(v, m, h, 2 * h, 0, 0, light);
-            faceVertex(v, m, h, 0, 0, 1, light);
-            faceVertex(v, m, -h, 0, 1, 1, light);
-            faceVertex(v, m, -h, 2 * h, 1, 0, light);
-            pose.popPose();
-        }
-
-        private static void faceVertex(com.mojang.blaze3d.vertex.VertexConsumer v, com.mojang.blaze3d.vertex.PoseStack.Pose m, float x, float y, float u, float vv, int light) {
-            v.addVertex(m, x, y, 0).setColor(255, 255, 255, 255).setUv(u, vv).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
-                    .setLight(light).setNormal(m, 0, 0, -1);
-        }
-
-        /** As modelled: the mob's head part itself, scaled to about 2.8 px across. */
-        private static void shrunk(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light,
-                                   JarredHeadRenderer.Head head, double x, double y, double z, float sag) {
-            var part = head.part();
-            var saved = part.storePose();
-            part.setPos(0, 0, 0);
-            part.setRotation((float) Math.toRadians(sag), 0, 0);
-            pose.pushPose();
-            pose.translate(x / 16, (y + 0.8) / 16, z / 16);
-            pose.scale(-0.35f, -0.35f, 0.35f);
-            part.render(pose, buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(head.texture())), light,
-                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-            pose.popPose();
-            part.loadPose(saved);
-        }
     }
 
     // --- Employee Mount ---------------------------------------------------------------------------------------
 
     static class Mount extends MachineRenderers.Base<com.coolfreeze23.headinajar.block.EmployeeMountBlockEntity> {
         Mount() {
-            super("employee_mount", -9, 0, -9, 10, 20, 8);
+            // 0.8.4: two blocks tall at true size; the stamp lifted to 34 px, the handset taken down in front of the desk
+            super("employee_mount", -10, 0, -12, 10, 36, 9);
+        }
+
+        /** 0.8.4: the heads at true size are the point of it: drawn as far as the machine is. */
+        @Override
+        protected double contentDistance() {
+            return getViewDistance();
         }
 
         @Override
@@ -493,35 +528,32 @@ public final class MachineRenderers3 {
             return MachineAnimations3.awake(m, now);
         }
 
-        /** The villager's head in its jar (the head part alone, 7/16), the day's emerald on the tray while paid. */
+        /** The Life Support Jar's foot on the desk (px): the jar stands centred, 1 px forward of the block's centre. */
+        static final float JAR_X = 0, JAR_Y = 6, JAR_Z = -1;
+
+        /**
+         * 0.8.4: the villager's head at its true size in the jar it came in, standing on the desk (the jar turns with
+         * the head past a little turn, as a player's does); the day's emerald in the pay cup while paid.
+         */
         @Override
         protected void contents(com.coolfreeze23.headinajar.block.EmployeeMountBlockEntity m, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light, float partial) {
             // the staff badge on the desk's edge
             StaffBadge.draw(pose, buffers, light, m.badge(), StaffBadge.MOUNT);
             if (m.head().isEmpty() || m.getLevel() == null) return;
-            if (m.paid()) item(pose, buffers, light, m, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD), -5, 7, -5.5, 0.25f, 0, 0);
+            if (m.paid()) item(pose, buffers, light, m, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD), -5, 6, -9, 0.25f, 0, 0);
             var info = m.headInfo();
             if (info.type() == null) return;
-            var head = JarredHeadRenderer.head(info.type(), info.villagerData());
-            if (head == null) return;
             float age = m.getLevel().getGameTime() + partial;
             boolean paid = m.paid();
             long missed = m.daysMissed();
-            // paid: a small glance now and then; unpaid: head down; three days or more, or a strike on its site: turned to the wall
-            float yaw = missed >= 3 && !paid || m.solidarity() ? 150 : (float) (8 * Math.sin(age * 0.02 + m.getBlockPos().asLong()));
+            // paid: a small glance now and then (inside the jar); unpaid: head down; three days or more, or a strike on
+            // its site: turned to the wall, jar and all (a half turn, so the jar's square foot stays on the desk)
+            float yaw = missed >= 3 && !paid || m.solidarity() ? 180 : (float) (5 * Math.sin(age * 0.02 + m.getBlockPos().asLong()));
             float pitch = paid ? 0 : 10;
-            var part = head.part();
-            var saved = part.storePose();
-            part.setPos(0, 0, 0);
-            part.setRotation((float) Math.toRadians(pitch), (float) Math.toRadians(yaw), 0);
             pose.pushPose();
-            // the neck on the jar's foot (9.5 px); the head part grows up from its pivot
-            pose.translate(0, 9.5 / 16.0, 0);
-            pose.scale(-7 / 16f, -7 / 16f, 7 / 16f);
-            part.render(pose, buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(head.texture())), light,
-                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            pose.translate(JAR_X / 16.0, JAR_Y / 16.0, JAR_Z / 16.0);
+            JarredHeadRenderer.drawJar(info.type(), info.villagerData(), info.size(), info.jar(), pose, buffers, light, age, yaw, pitch, 1);
             pose.popPose();
-            part.loadPose(saved);
         }
     }
 }

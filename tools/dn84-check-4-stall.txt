@@ -1,0 +1,351 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing check 4: the frame after a stall, at a forced 10 frames a second (each frame about as long as the old
+# 100 ms freshness, as after a stall). A full-size jar on the ringless fittings (spider, frog, bat): five boardings
+# each from a fixed camera, then a walk seen by a following camera, every frame: no bayonet ring on any frame. Then a
+# downsized jar on the cat and the chicken, the same: no Reducer Bushing and no ring on any frame.
+# Setup verbs: hostify, jar, the operator's downsize, sync, watch; boarding and leaving by real input.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:spider 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:frog 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:bat 80 -60 0
+wait 5
+tp @s 126 -60 6
+wait 20
+hostify minecraft:cat 120 -60 0
+wait 5
+tp @s 166 -60 6
+wait 20
+hostify minecraft:chicken 160 -60 0
+wait 5
+tp @s 0 -60 -30
+wait 10
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+wait 5
+hud off
+fpscap 10
+# === spider
+report == HOST spider (full-size, 10 fps)
+tp @s 0.5 -60 -1.5 0 0
+wait 10
+lookat spider 0.4
+key use
+wait 20
+sync 100
+riding spider_first
+watch 3.7 -58.2 3.7 135 15
+time set 6000
+wait 30
+frames stall_spider_board 190
+wait 3
+report spider cycle 1
+key sneak hold 3
+wait 12
+lookat spider 0.4
+key use
+wait 16
+riding spider_1
+report spider cycle 2
+key sneak hold 3
+wait 12
+lookat spider 0.4
+key use
+wait 16
+riding spider_2
+report spider cycle 3
+key sneak hold 3
+wait 12
+lookat spider 0.4
+key use
+wait 16
+riding spider_3
+report spider cycle 4
+key sneak hold 3
+wait 12
+lookat spider 0.4
+key use
+wait 16
+riding spider_4
+report spider cycle 5
+key sneak hold 3
+wait 12
+lookat spider 0.4
+key use
+wait 16
+riding spider_5
+wait 12
+look 0 0
+watch follow 2.0 0.9 2.0 135 15
+wait 8
+frames stall_spider_walk 50
+walk 1
+wait 45
+walk 0
+wait 8
+watch off
+key sneak hold 3
+wait 10
+# === frog
+report == HOST frog (full-size, 10 fps)
+tp @s 40.5 -60 -1.5 0 0
+wait 10
+lookat frog 0.3
+key use
+wait 20
+sync 100
+riding frog_first
+watch 42.9 -58.65 2.9 135 15
+time set 6000
+wait 30
+frames stall_frog_board 190
+wait 3
+report frog cycle 1
+key sneak hold 3
+wait 12
+lookat frog 0.3
+key use
+wait 16
+riding frog_1
+report frog cycle 2
+key sneak hold 3
+wait 12
+lookat frog 0.3
+key use
+wait 16
+riding frog_2
+report frog cycle 3
+key sneak hold 3
+wait 12
+lookat frog 0.3
+key use
+wait 16
+riding frog_3
+report frog cycle 4
+key sneak hold 3
+wait 12
+lookat frog 0.3
+key use
+wait 16
+riding frog_4
+report frog cycle 5
+key sneak hold 3
+wait 12
+lookat frog 0.3
+key use
+wait 16
+riding frog_5
+wait 12
+look 0 0
+watch follow 2.0 0.9 2.0 135 15
+wait 8
+frames stall_frog_walk 50
+walk 1
+wait 45
+walk 0
+wait 8
+watch off
+key sneak hold 3
+wait 10
+# === bat
+report == HOST bat (full-size, 10 fps)
+tp @s 80.5 -60 -1.5 0 0
+wait 10
+lookat bat 0.3
+key use
+wait 20
+sync 100
+riding bat_first
+watch 82.9 -58.65 2.9 135 15
+time set 6000
+wait 30
+frames stall_bat_board 190
+wait 3
+report bat cycle 1
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_1
+report bat cycle 2
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_2
+report bat cycle 3
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_3
+report bat cycle 4
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_4
+report bat cycle 5
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_5
+wait 12
+look 0 0
+watch follow 2.0 0.9 2.0 135 15
+wait 8
+frames stall_bat_walk 50
+walk 1
+wait 45
+walk 0
+wait 8
+watch off
+key sneak hold 3
+wait 10
+headoffice downsize @s
+wait 25
+# === cat
+report == HOST cat (downsized, 10 fps)
+tp @s 120.5 -60 -1.5 0 0
+wait 10
+lookat cat 0.3
+key use
+wait 20
+sync 100
+riding cat_first
+watch 122.9 -58.65 2.9 135 15
+time set 6000
+wait 30
+frames stall_cat_board 190
+wait 3
+report cat cycle 1
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_1
+report cat cycle 2
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_2
+report cat cycle 3
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_3
+report cat cycle 4
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_4
+report cat cycle 5
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_5
+wait 12
+look 0 0
+watch follow 2.0 0.9 2.0 135 15
+wait 8
+frames stall_cat_walk 50
+walk 1
+wait 45
+walk 0
+wait 8
+watch off
+key sneak hold 3
+wait 10
+# === chicken
+report == HOST chicken (downsized, 10 fps)
+tp @s 160.5 -60 -1.5 0 0
+wait 10
+lookat chicken 0.3
+key use
+wait 20
+sync 100
+riding chicken_first
+watch 162.9 -58.65 2.9 135 15
+time set 6000
+wait 30
+frames stall_chicken_board 190
+wait 3
+report chicken cycle 1
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_1
+report chicken cycle 2
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_2
+report chicken cycle 3
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_3
+report chicken cycle 4
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_4
+report chicken cycle 5
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_5
+wait 12
+look 0 0
+watch follow 2.0 0.9 2.0 135 15
+wait 8
+frames stall_chicken_walk 50
+walk 1
+wait 45
+walk 0
+wait 8
+watch off
+key sneak hold 3
+wait 10

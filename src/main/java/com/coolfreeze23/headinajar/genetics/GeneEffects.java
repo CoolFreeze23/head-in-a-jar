@@ -116,6 +116,8 @@ public final class GeneEffects {
         GentleGenes.tick(e, on, k);
         HostileGenes.tick(e, on, k);
         GeneActives.tick(e, on, k);
+        // 0.8.4: Patina's armour and its unhurt days, Heritage Metal's armour
+        CopperGenes.tick(e, on, k);
         java.util.Set<Entity> applied = e.level().isClientSide ? APPLIED_CLIENT : APPLIED_SERVER;
         if (!on) {
             // the modifiers above are now off; the light goes too (washed, detached, in a jar, or no genes left)

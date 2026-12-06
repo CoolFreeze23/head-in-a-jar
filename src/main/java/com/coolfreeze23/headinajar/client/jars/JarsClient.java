@@ -63,6 +63,21 @@ public final class JarsClient {
         // a Ghast Tear the company made carries its donor (the component is the tears' own, looked up by id): it wears
         // a paper tag on a string (models/item/ghast_tear.json overrides on this property)
         ItemProperties.register(Items.GHAST_TEAR, HeadInAJar.id("donor"), (stack, level, entity, seed) -> TearLabel.labelled(stack) ? 1 : 0);
+        // 0.8.4: a jarred head in a Reduced Jar has its own sprite
+        ItemProperties.register(com.coolfreeze23.headinajar.registry.ModRegistry.JARRED_HEAD.get(), HeadInAJar.id("reduced"),
+                (stack, level, entity, seed) -> com.coolfreeze23.headinajar.form.Downsizing.reduced(stack) ? 1 : 0);
+        // 0.8.4: an oversize head in its Overflow Bell (1, as measured and drawn), a giant's reduced on intake (2)
+        ItemProperties.register(com.coolfreeze23.headinajar.registry.ModRegistry.JARRED_HEAD.get(), HeadInAJar.id("bigness"),
+                (stack, level, entity, seed) -> bigness(stack));
+    }
+
+    private static float bigness(net.minecraft.world.item.ItemStack stack) {
+        var type = com.coolfreeze23.headinajar.item.JarredHeadItem.type(stack);
+        if (type == null) return 0;
+        var entity = com.coolfreeze23.headinajar.item.JarredHeadItem.entityTag(stack);
+        if (com.coolfreeze23.headinajar.form.BigHeads.giant(type, entity)) return 2;
+        return com.coolfreeze23.headinajar.client.JarredHeadRenderer.bell(type, com.coolfreeze23.headinajar.client.JarredHeadRenderer.size(entity),
+                entity.contains("VillagerData") ? entity.getCompound("VillagerData") : null, com.coolfreeze23.headinajar.item.JarredHeadItem.jar(stack)) > 0 ? 1 : 0;
     }
 
     // --- the memos --------------------------------------------------------------------------------------------------

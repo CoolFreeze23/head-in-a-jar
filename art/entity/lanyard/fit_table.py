@@ -69,6 +69,7 @@ ACCESS = {
     'axolotl': (('fields', {'body': 'body'}), 'AxolotlModel'), 'bee': (('fields', {'bone': 'bone'}), 'BeeModel'),
     'blaze': ('root', 'BlazeModel'), 'bogged': (HUMANOID, 'BoggedModel'), 'camel': ('root', 'CamelModel'),
     'cat': (QUAD, 'CatModel'), 'cave_spider': ('root', 'SpiderModel'), 'chicken': (QUAD, 'ChickenModel'),
+    'copper_golem': ('root', 'CopperGolemModel'),
     'cow': (QUAD, 'CowModel'), 'dolphin': ('root', 'DolphinModel'),
     'donkey': (('fields', {'head_parts': 'headParts', 'body': 'body'}), 'ChestedHorseModel'),
     'drowned': (HUMANOID, 'DrownedModel'), 'enderman': (HUMANOID, 'EndermanModel'),
@@ -440,6 +441,14 @@ def table():
     # no crate (a hauling happy ghast slings its cargo net instead: GhastLooks draws it, and its Team Lead's tie).
     F['happy_ghast'] = dict(lanyard=lanyard('happy_ghast', 'body', 'h', (0, 21, 0), (-8, 8, -8, 8), drop=1),
                             hat=None, crate=None)
+    # 0.8.4, the copper golem's staff fit (the supplier's golem; vanilla 26.2's layer definition, see vanilla_bones): the
+    # cord round the body's top under the head's overhang (the head is 10 deep on a 6-deep body, so the ring tucks under
+    # it front and back, and shows a half pixel past the head's sides), the full card on the body's 8 x 6 front, behind
+    # the dangling nose (it ends at the card's top). The Hard Hat, Antenna Edition (art/entity/copper_looks/
+    # golem_hat_geo.py) on the head's top, the stalk through its crown. No crate: GolemLayer draws what it carries in its
+    # hands (worker_cargo). The picket card is held in front like post (golem_sign below).
+    F['copper_golem'] = dict(lanyard=lanyard('copper_golem', 'body', 'h', (0, 13, 0), (-4, 4, -3, 3), drop=1),
+                             hat=hat('copper_golem', 'body/head', None, 'golem', local=(0, -5, 0)), crate=None)
     F['magma_cube'] = dict(lanyard=lanyard('magma_cube', 'cube4', 'h', (0, 21, 0), (-4, 4, -4, 4), drop=0, badge='mini'),
                            hat=hat('magma_cube', 'cube4', None, 'm', at=(0, 16, 0)), crate=crate('magma_cube', 'cube4', (0, 16, 0), hat_lift=5))
     return F
@@ -580,9 +589,23 @@ def _strapped(species):
             'straps': {'bone': bone_ref(species, path), 'at': sa, 'rot': sr, 'cord': [_r(b) for b in cord]}}
 
 
+# 0.8.4: the copper golem holds its sign the way it holds everything, in front in both hands (vanilla's held-item arms:
+# GolemPoses puts both arms there while it pickets): the small card (6 x 4, the strapped card's model), its bottom edge
+# 19.5 px down (model space, ground 24), between the hands (their tips are about 1.5 px under the body's foot and
+# 7.8 px in front of the shoulders at that pose), so the hands grip its sides and the golem's eyes clear its top.
+GOLEM_CARD_AT = (0, 19.5, -7.5)
+
+
+def golem_sign():
+    a, r = placement('copper_golem', 'body', GOLEM_CARD_AT)
+    return {'mode': 'held', 'model': 'card', 'bone': bone_ref('copper_golem', 'body'), 'at': a, 'rot': r}
+
+
 def sign(species):
     if species in NO_SIGN:
         return None
+    if species == 'copper_golem':
+        return golem_sign()
     if species == 'snow_golem':
         path, chain, (o, size) = ARMS[species]
         # the stick arm's tip (the arm runs along its own +x), the stick's foot there

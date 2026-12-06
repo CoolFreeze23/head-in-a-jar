@@ -109,7 +109,11 @@ public enum Gene {
     MIRROR_IMAGE(Category.DEFENCE, 4, 20, true, "minecraft:illusioner"),
     // 0.8.3, the Company Airship: the happy ghast's gene (appended: the ordinals above never move). Load 3, so a body may
     // carry it. Numbers are in airship.CloudNine.
-    CLOUD_NINE(Category.METABOLISM, 3, 15, false, "minecraft:happy_ghast");
+    CLOUD_NINE(Category.METABOLISM, 3, 15, false, "minecraft:happy_ghast"),
+    // 0.8.4, the Copper Workforce: the copper golem's two genes, sampled with the Oil Tap (appended: the ordinals above
+    // never move). Numbers are in CopperGenes.
+    FILING_INSTINCT(Category.METABOLISM, 1, 5, false, "minecraft:copper_golem"),
+    PATINA(Category.DEFENCE, 2, 10, false, "minecraft:copper_golem");
 
     public enum Category { MOVEMENT, DEFENCE, SENSES, OFFENCE, METABOLISM, LEGENDARY, MUTATION }
 
@@ -175,7 +179,9 @@ public enum Gene {
             new Gene[]{FANG_LINE, BREAKING_AND_ENTERING}, new Gene[]{SNOW_POUNCE, CAT_EYES}, new Gene[]{UNDERTOW_STRIDE, GILLS},
             new Gene[]{WEEPING_GLANDS, GUARDIAN_EYE}, new Gene[]{MOUNTAIN_HOOVES, RABBIT_SPRING},
             // 0.8.3
-            new Gene[]{CLOUD_NINE, WEEPING_GLANDS});
+            new Gene[]{CLOUD_NINE, WEEPING_GLANDS},
+            // 0.8.4
+            new Gene[]{PATINA, GOLEM_FRAME});
 
     /** The named pairs a strand holds (synergies or conflicts), in table order. */
     public static List<Gene[]> pairsIn(java.util.Collection<Gene> strand, boolean synergies) {

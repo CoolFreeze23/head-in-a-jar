@@ -72,14 +72,14 @@ SPECIES = {
         # unbound one has no heart to answer to
         work={'hire': 'lanyard.creaking'},
         array=10, turret='lookout', socket='none', alarm='entity.creaking.activate',
-        neck=[0, 1.85, 0], decay=0.0, treadmill={'refuse': 'watched'}, items=['resin_clump']),
+        neck=[-0.1875, 1.9375, -0.0312], decay=0.0, treadmill={'refuse': 'watched'}, items=['resin_clump']),
     'happy_ghast': dict(
         title=('Chief Happiness Officer', 'Diretor de Felicidade'), noise=('Oooh!', 'Ôôôh!'), dept='logistics', blood=None,
         wage=('minecraft:snowball', 1),
         work={'hire': True, 'jobs': {'hauling': 1.0}, 'shift': 'any', 'carry': 16, 'hands': False, 'walk': 1.0,
               'move': 'fly_free', 'attack': 'none'},
         array=20, turret='lookout', socket='none', alarm='entity.happy_ghast.ambient',
-        neck=[0, 4.0, 0], decay=2.0, treadmill={'refuse': 'ghast'}, items=[]),
+        neck=[0.0, 5.8717, 2.4139], decay=2.0, treadmill={'refuse': 'ghast'}, items=[]),
     'copper_golem': dict(
         title=('Records Clerk', 'Arquivista'), noise=('Tink.', 'Tim.'), dept='logistics', blood='oil',
         wage=('minecraft:copper_nugget', 1),
@@ -87,14 +87,14 @@ SPECIES = {
               'cannot': {'farming': 'card.cannot.farming_copper', 'security': 'card.cannot.security_copper'},
               'shift': 'any', 'carry': 1, 'carry_items': 16, 'hands': True, 'walk': 1.0, 'move': 'walk', 'attack': 'none'},
         array=30, turret='lookout', socket='none', alarm='entity.copper_golem.spin',
-        neck=[0, 0.69, 0], decay=2.0, treadmill={'fe': 6}, items=['copper_nugget']),
+        neck=[0, 0.9375, 0], decay=2.0, treadmill={'fe': 6}, items=['copper_nugget']),
     'nautilus': dict(
         title=('Diving Officer', 'Oficial de Mergulho'), noise=('Glub.', 'Glub.'), dept='marine', blood='cold',
         wage=('#minecraft:fishes', 1),
         work={'hire': True, 'jobs': {'hauling': 1.5, 'security': 1.0}, 'shift': 'any', 'carry': 2, 'hands': False,
               'walk': 0.8, 'move': 'water', 'attack': 'melee', 'melee': 3, 'water': True},
         array=10, turret='lookout', socket='none', alarm='entity.nautilus.ambient',
-        neck=[0, 1.15, 0], decay=2.0, treadmill={'refuse': 'swimmer'}, items=[]),
+        neck=[0, 1.1875, 0], decay=2.0, treadmill={'refuse': 'swimmer'}, items=[]),
     'zombie_nautilus': dict(
         title=('Salvage', 'Salvados'), noise=('Glurgh.', 'Glurgh.'), dept='marine', blood='grave',
         wage=('minecraft:rotten_flesh', 2),
@@ -102,21 +102,21 @@ SPECIES = {
               'shift': 'night', 'carry': 2, 'hands': False, 'walk': 0.8, 'move': 'water', 'attack': 'melee', 'melee': 3,
               'water': True, 'quirks': ['burns']},
         array=20, turret='bite', socket='none', alarm=None,
-        neck=[0, 1.15, 0], decay=2.0, treadmill={'refuse': 'swimmer'}, items=[]),
+        neck=[0, 1.1875, 0], decay=2.0, treadmill={'refuse': 'swimmer'}, items=[]),
     'camel_husk': dict(
         title=('Desert Operations', 'Operações no Deserto'), noise=('Hhhrrr.', 'Hhhrrr.'), dept='logistics', blood='grave',
         wage=('minecraft:rabbit_foot', 1),
         work={'hire': True, 'jobs': {'hauling': 1.5}, 'cannot': {'sorting': 'card.cannot.sorting_undead'}, 'shift': 'any',
               'carry': 3, 'hands': False, 'walk': 2.4, 'move': 'walk', 'attack': 'none'},
         array=20, turret='lookout', socket='none', alarm='entity.camel_husk.ambient',
-        neck=[0, 2.15, 0.7], decay=0.0, treadmill={'fe': 12}, items=[]),
+        neck=[0, 2.6562, 1.3438], decay=0.0, treadmill={'fe': 12}, items=[]),
     'parched': dict(
         title=('Compliance (Desert)', 'Compliance (Deserto)'), noise=('Rattle.', 'Tlec.'), dept='night_shift', blood='marrow',
         wage=('minecraft:bone', 1),
         work={'hire': True, 'jobs': {'hauling': 1.0, 'sorting': 1.0, 'farming': 1.0, 'security': 1.0}, 'shift': 'any',
               'carry': 1, 'hands': True, 'walk': 0.864, 'move': 'walk', 'attack': 'bow'},
         array=10, turret='bow_weakness', socket='none', alarm=None,
-        neck=[0, 1.5, 0], decay=2.0, treadmill={'fe': 4}, items=[]),
+        neck=[0, 1.5625, 0], decay=2.0, treadmill={'fe': 4}, items=[]),
     'sulfur_cube': dict(
         title=('Containment', 'Contenção'), noise=('Gloop.', 'Glup.'), dept='facilities', blood='brimstone',
         wage=('minecraft:slime_ball', 1),

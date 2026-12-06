@@ -183,6 +183,26 @@ public final class Network {
         }
     }
 
+    /**
+     * 0.8.4: a player's head size (0 full, 1 downsized), which the jar sync's fixed layout cannot carry. Optional: a game
+     * without it still connects and draws every head full size; the server sends it beside every jar sync, only where the
+     * channel is open (a 0.8.3 server never sends one, and nothing there is downsized).
+     */
+    public record HeadSize(int entityId, byte size) implements CustomPacketPayload {
+        public static final Type<HeadSize> TYPE = new Type<>(HeadInAJar.id("head_size"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, HeadSize> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, HeadSize::entityId, ByteBufCodecs.BYTE, HeadSize::size, HeadSize::new);
+
+        @Override
+        public Type<HeadSize> type() {
+            return TYPE;
+        }
+
+        static HeadSize of(Player player) {
+            return new HeadSize(player.getId(), (byte) (player.getData(ModRegistry.JAR_STATE).reduced() ? 1 : 0));
+        }
+    }
+
     /** Sends a shell's remembered blows to a player whose game has the channel for them (a 0.5.1 game has not). */
     public static void shellDents(ServerPlayer player, com.coolfreeze23.headinajar.entity.ShellEntity shell) {
         if (player.connection != null && player.connection.hasChannel(ShellDents.TYPE)) {
@@ -264,6 +284,16 @@ public final class Network {
         com.coolfreeze23.headinajar.staff.second.SecondeeSync.registerPayload(registrar.optional());
         // the pictures on containers (added in 0.8.2), optional too: a game without it draws none
         com.coolfreeze23.headinajar.heritage.PictoNet.register(registrar.optional());
+        // the copper furniture's marks: retired staff and the Mascot (added in 0.8.4), optional too
+        com.coolfreeze23.headinajar.copper.CopperMarks.register(registrar.optional());
+        // a player's head size (added in 0.8.4), optional too: a game without it draws every head full size
+        registrar.optional().playToClient(HeadSize.TYPE, HeadSize.CODEC, (msg, ctx) -> {
+            if (ctx.player().level().getEntity(msg.entityId()) instanceof Player p) {
+                boolean was = p.getData(ModRegistry.JAR_STATE).reduced();
+                p.getData(ModRegistry.JAR_STATE).setReduced(msg.size() == 1);
+                if (was != (msg.size() == 1)) p.refreshDimensions();
+            }
+        });
     }
 
     /** The mecha arm buttons a pilot holds (the ArmInput payload's handler). */
@@ -451,9 +481,14 @@ public final class Network {
     /** Sends a player's state to them and everyone who can see them. */
     public static void sync(ServerPlayer player) {
         FormSync msg = new FormSync(player.getId(), player.getData(ModRegistry.JAR_STATE));
+        HeadSize size = HeadSize.of(player);
         send(player, msg);
+        send(player, size);
         for (ServerPlayer viewer : player.serverLevel().getChunkSource().chunkMap.getPlayersWatching(player)) {
-            if (viewer != player) send(viewer, msg);
+            if (viewer != player) {
+                send(viewer, msg);
+                send(viewer, size);
+            }
         }
     }
 
@@ -492,6 +527,7 @@ public final class Network {
     /** Sends another player's state to one viewer, when they start tracking them. */
     public static void syncTo(ServerPlayer viewer, Player target) {
         send(viewer, new FormSync(target.getId(), target.getData(ModRegistry.JAR_STATE)));
+        send(viewer, HeadSize.of(target));
     }
 
     private Network() {

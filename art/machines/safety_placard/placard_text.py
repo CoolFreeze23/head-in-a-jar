@@ -16,10 +16,11 @@ those texels (x right, y down from the board's top-left):
     screws        four 3x3 steel heads in the board's corners (the fixing, painted)
 The field is 44 x 40 texels. Accented capitals (Brazilian Portuguese) carry their mark in two rows above the letter, so
 a notice with any is set at 8 texels a line, at most 5 lines.
-A notice with a picture (0.8.3: 21, 22, 23; `PICTURES`) has it under the rule, from y 9, centred, and its lines
-set below it at the usual pitch (line by line if that does not fit), the block centred between the picture and the
-board's foot. The pictures are pixel maps in this file, the same in every language: ink r1 on the paper, and the
-prohibition red R1 (indicator_red.1) for a "do not" and the hands of an instruction.
+A notice with a picture (0.8.3: 21, 22, 23; 0.8.4: 27, 28, 29; `PICTURES`) has it under the rule, from y 9, centred,
+and its lines set below it at the usual pitch (line by line if that does not fit), the block centred between the
+picture and the board's foot. The pictures are pixel maps in this file, the same in every language: ink r1 on the
+paper, and the prohibition red R1 (indicator_red.1) for a "do not" and the hands of an instruction; from 0.8.4 the
+copper golem and its chest in vanilla's copper (copper.4) and honey in amber, so the copper notices read as copper.
 The longest notice, 2 ("THIS FACILITY HAS GONE 0 DAYS WITHOUT AN INCIDENT"), takes all six lines, broken by hand so
 "0 DAYS" stays together like a day counter.
 """
@@ -138,9 +139,74 @@ _LIKE_THE_GHAST = [
     '.........................#...r...r...#..',
     '.........................#############..',
 ]
-PICTURES = {21: _BRUSH, 22: _TENTACLES, 23: _LIKE_THE_GHAST}
+# 0.8.4, the copper workforce: the copper colleague (the copper golem: antenna, nose, a body narrower than its head)
+# in copper.4 with ink lines; honey in amber (A dark, a mid, h light). The same figure on all three.
+# 27 COPPER IS NOT A PENSION PLAN: the copper colleague retired on a plinth (a statue), not equal to a piggy bank
+# with a coin going in.
+_PENSION_PLAN = [
+    '.....#.......................###......',
+    '....#c#.....................#...#.....',
+    '.....#..................##...###......',
+    '.#########..............###...........',
+    '.#ccccccc#..............####.#####....',
+    '.#c#ccc#c#......r......######....####.',
+    '.#cc###cc#...rrrrr...#####.#########.#',
+    '.#cc#c#cc#.....r....#.###############.',
+    '.###.#.###...rrrrr..##.##############.',
+    '...#ccc#......r.....#.###############.',
+    '..##ccc##............###############..',
+    '...#####..............#############...',
+    '...#...#...............###......###...',
+    '###########............###......###...',
+]
+# 28 DO NOT WAX YOUR COLLEAGUES: a honeycomb, an arrow, and the colleague in the prohibition ring (the slash behind
+# it, so its face still reads).
+_DO_NOT_WAX = [
+    '..........................rrrrrrrr......',
+    '........................rrr......rrr....',
+    '.......................rr..........rr...',
+    '......................rrr...........rr..',
+    '.....................rr.rr...#.......rr.',
+    '...###.###...........r...rr.#c#.......r.',
+    '..#hhh#hhh#.........rr....rr.#........rr',
+    '.#hhaa#haaa#........r....#########.....r',
+    '.#haaa#aaaa#....#...r....#ccccccc#.....r',
+    '..###a#a###......#..r....#c#ccc#c#.....r',
+    '.#hha###haa#..#####.r....#cc###cc#.....r',
+    '.#haaa#aaaa#.....#..r....#cc#c#cc#.....r',
+    '.#aaaa#aaaa#....#...r....###.#.###.....r',
+    '..#AAA#AAA#.........rr.....#ccc#.rr...rr',
+    '...###.###...........r....##ccc##.rr..r.',
+    '.....................rr....#####...rrrr.',
+    '......................rr...#...#....rr..',
+    '.......................rr..........rr...',
+    '........................rrr......rrr....',
+    '..........................rrrrrrrr......',
+]
+# 29 THE IN-TRAY IS COPPER: the colleague beside an open copper chest; a letter goes in by the red arrow.
+_IN_TRAY = [
+    '.................#########....',
+    '.................##.....##....',
+    '.................#.#...#.#....',
+    '.....#...........#..#.#..#....',
+    '....#c#..........#########....',
+    '.....#...............r........',
+    '.#########...........r........',
+    '.#ccccccc#.........rrrrr......',
+    '.#c#ccc#c#..........rrr.......',
+    '.#cc###cc#...........r........',
+    '.#cc#c#cc#....################',
+    '.###.#.###....#..............#',
+    '...#ccc#......#cccccc##cccccc#',
+    '..##ccc##.....#cccccc##cccccc#',
+    '...#####......#cccccccccccccc#',
+    '...#...#......################',
+]
+PICTURES = {21: _BRUSH, 22: _TENTACLES, 23: _LIKE_THE_GHAST, 27: _PENSION_PLAN, 28: _DO_NOT_WAX, 29: _IN_TRAY}
 PICTURE_TOP = 9
-PICTURE_INK = {'#': (0x27, 0x26, 0x2d, 255), 'r': (0xb8, 0x23, 0x1c, 255)}   # rubber.1 (the ink), indicator_red.1
+PICTURE_INK = {'#': (0x27, 0x26, 0x2d, 255), 'r': (0xb8, 0x23, 0x1c, 255),    # rubber.1 (the ink), indicator_red.1
+               'c': (0xc2, 0x6b, 0x4c, 255),                                # copper.4 (vanilla's copper)
+               'A': (0x6e, 0x36, 0x06, 255), 'a': (0xd4, 0x7c, 0x16, 255), 'h': (0xff, 0xc2, 0x4e, 255)}  # amber.0-2 (honey)
 
 
 def text_top(n):

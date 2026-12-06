@@ -1,0 +1,177 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit, special cases: the before films (spider walking, creeper walking, squid swimming, phantom flying) and stills.
+# Setup verbs: hostify (the setup saw), jar, mount, sync (the handshake done), watch (the camera), look.
+# The squid in a pool walled with glass, filmed from inside the water (a hosted squid is not driven: it pulses where it
+# floats); the phantom kept under a roof until midnight, then flown with night vision on the rider, filmed from above so
+# the ground is behind it.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+gamerule doTraderSpawning false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+# --- spider at 0 0
+tp @s 6 -60 6
+wait 20
+hostify minecraft:spider 0 -60 0
+wait 5
+# --- creeper at 40 -40
+tp @s 46 -60 -34
+wait 20
+hostify minecraft:creeper 40 -60 -40
+wait 5
+# --- squid at 80 -80, a pool x 68..92, z -92..-68, water y -63..-55
+tp @s 96 -60 -74
+wait 20
+fill 67 -64 -93 93 -54 -67 minecraft:glass hollow
+fill 68 -63 -92 92 -55 -68 minecraft:water
+wait 5
+hostify minecraft:squid 80 -58 -80
+wait 5
+# --- phantom at 160 -160, under a roof until its turn
+tp @s 166 -60 -154
+wait 20
+fill 150 -54 -170 170 -54 -150 minecraft:stone
+wait 5
+hostify minecraft:phantom 160 -57 -160
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+# === spider
+report == HOST spider
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding spider
+look 0 0
+wait 25
+hud off
+watch follow 2.80 1.00 0.00 90 8
+wait 8
+shot b_spider_side
+watch follow 2.30 1.70 2.30 135 18
+wait 8
+shot b_spider_tq
+watch follow 0.00 1.10 3.20 180 8
+wait 8
+shot b_spider_front
+watch follow 2.80 1.00 0.00 90 8
+wait 8
+frames b_spider_walk 70
+walk 1
+wait 72
+walk 0
+wait 10
+hud on
+watch off
+kill @e[type=minecraft:spider,limit=1,sort=nearest]
+wait 25
+# === creeper
+report == HOST creeper
+tp @s 40.5 -58 -41.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding creeper
+look 0 0
+wait 25
+hud off
+watch follow 3.60 1.60 0.00 90 6
+wait 8
+shot b_creeper_side
+watch follow 2.60 2.20 2.60 135 15
+wait 8
+shot b_creeper_tq
+watch follow 0.00 1.60 3.60 180 6
+wait 8
+shot b_creeper_front
+watch follow 3.60 1.60 0.00 90 6
+wait 8
+frames b_creeper_walk 70
+walk 1
+wait 72
+walk 0
+wait 10
+hud on
+watch off
+kill @e[type=minecraft:creeper,limit=1,sort=nearest]
+wait 25
+# === squid
+report == HOST squid
+tp @s 80.5 -57 -78.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding squid
+effect give @s minecraft:night_vision infinite 0 true
+look 0 0
+wait 25
+hud off
+watch follow 3.20 0.60 0.00 90 4
+wait 8
+shot b_squid_side
+watch follow 2.30 1.40 2.30 135 15
+wait 8
+shot b_squid_tq
+watch follow 3.20 0.60 0.00 90 4
+wait 8
+frames b_squid_swim 90
+walk 1
+wait 92
+walk 0
+wait 10
+hud on
+watch off
+kill @e[type=minecraft:squid,limit=1,sort=nearest]
+wait 25
+# === phantom, at midnight with night vision
+report == HOST phantom
+time set 18000
+wait 30
+fill 150 -54 -170 170 -54 -150 minecraft:air
+tp @s 160.5 -56 -158.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding phantom
+look 0 0
+key jump hold 20
+wait 10
+hud off
+watch follow 3.20 2.20 0.00 90 28
+wait 8
+shot b_phantom_side
+watch follow 2.30 2.60 2.30 135 35
+wait 8
+shot b_phantom_tq
+watch follow 3.20 2.20 0.00 90 28
+wait 8
+look 0 -25
+frames b_phantom_fly 90
+walk 1
+wait 40
+look 0 20
+wait 50
+walk 0
+look 0 0
+wait 10
+hud on
+watch off
+report == done

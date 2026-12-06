@@ -1,0 +1,131 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, the small fittings: the nautiluses with a downsized head in the Mouth Mount (the
+# player's alternative, picked by the setup verb fitvariant), side and three-quarter, day and night.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+fill -6 -62 -6 6 -55 6 minecraft:glass hollow
+fill -5 -61 -5 5 -56 5 minecraft:water
+fill -5 -55 -5 5 -55 5 minecraft:air
+tp @s 6 -60 6
+wait 20
+hostify minecraft:nautilus 0 -59 0
+wait 5
+execute as @e[type=minecraft:nautilus,x=-5,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+fill 34 -62 -6 46 -55 6 minecraft:glass hollow
+fill 35 -61 -5 45 -56 5 minecraft:water
+fill 35 -55 -5 45 -55 5 minecraft:air
+tp @s 46 -60 6
+wait 20
+hostify minecraft:zombie_nautilus 40 -59 0
+wait 5
+execute as @e[type=minecraft:zombie_nautilus,x=35,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+kill @e[type=minecraft:slime]
+tp @s 0 -60 -30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+headoffice downsize @s
+wait 25
+inspect me
+fitvariant nautilus mouth
+fitvariant zombie_nautilus mouth
+# === nautilus
+report == HOST nautilus
+tp @s 0.5 -58 -1.5 0 0
+wait 20
+mount
+wait 30
+sync 100
+wait 30
+riding nautilus
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot mouth_nautilus_day_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot mouth_nautilus_day_tq
+watch follow -0.60 0.68 -3.45 -10 10
+wait 8
+shot mouth_nautilus_day_front
+watch follow 2.47 1.20 -2.47 45 14
+wait 8
+shot mouth_nautilus_day_mtq
+time set 18000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot mouth_nautilus_night_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot mouth_nautilus_night_tq
+watch follow -0.60 0.68 -3.45 -10 10
+wait 8
+shot mouth_nautilus_night_front
+watch follow 2.47 1.20 -2.47 45 14
+wait 8
+shot mouth_nautilus_night_mtq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:nautilus,limit=1,sort=nearest]
+wait 25
+# === zombie_nautilus
+report == HOST zombie_nautilus
+tp @s 40.5 -58 -1.5 0 0
+wait 20
+mount
+wait 30
+sync 100
+wait 30
+riding zombie_nautilus
+look 0 0
+wait 25
+hud off
+time set 6000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot mouth_zombie_nautilus_day_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot mouth_zombie_nautilus_day_tq
+watch follow -0.60 0.68 -3.45 -10 10
+wait 8
+shot mouth_zombie_nautilus_day_front
+watch follow 2.47 1.20 -2.47 45 14
+wait 8
+shot mouth_zombie_nautilus_day_mtq
+time set 18000
+wait 25
+watch follow 3.45 0.75 0.00 90 8
+wait 8
+shot mouth_zombie_nautilus_night_side
+watch follow 2.47 1.20 2.47 135 14
+wait 8
+shot mouth_zombie_nautilus_night_tq
+watch follow -0.60 0.68 -3.45 -10 10
+wait 8
+shot mouth_zombie_nautilus_night_front
+watch follow 2.47 1.20 -2.47 45 14
+wait 8
+shot mouth_zombie_nautilus_night_mtq
+watch off
+hud on
+inspect me
+kill @e[type=minecraft:zombie_nautilus,limit=1,sort=nearest]
+wait 25

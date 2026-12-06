@@ -42,6 +42,17 @@ public final class FormEvents {
     public static final EntityDimensions JAR_SIZE = EntityDimensions.fixed(0.86f, 0.95f).withEyeHeight(0.5f);
     /** A Compact Jar: head-sized. */
     public static final EntityDimensions COMPACT_SIZE = EntityDimensions.fixed(0.7f, 0.92f).withEyeHeight(0.5f);
+    /**
+     * 0.8.4: a downsized head's Reduced Jar: 9 px of base and 10 tall (0.56 x 0.63 with a pixel's room), its eye at the
+     * head's own middle: a smaller target and a lower view, as the jar is drawn.
+     */
+    public static final EntityDimensions REDUCED_SIZE = EntityDimensions.fixed(0.56f, 0.63f).withEyeHeight(0.3f);
+
+    /** The size of a player's jar: Reduced, Compact or the usual one. */
+    public static EntityDimensions jarSize(JarState state) {
+        return state.reduced() ? REDUCED_SIZE : state.compact() ? COMPACT_SIZE : JAR_SIZE;
+    }
+
     /** A headless body: fits under 1.5-block gaps; the Collar Cam sits on the neck. */
     public static final EntityDimensions LINKED_SIZE = EntityDimensions.fixed(0.6f, 1.45f).withEyeHeight(1.32f);
 
@@ -71,7 +82,7 @@ public final class FormEvents {
         if (event.getEntity() instanceof Player player && player.hasData(ModRegistry.JAR_STATE)) {
             Form form = state(player).form();
             // riding a host the jar keeps its own size: a full player size would seat it 0.6 below the neck, sunk into the body
-            if (form == Form.JAR || form == Form.SOCKET || form == Form.HOSTED) event.setNewSize(state(player).compact() ? COMPACT_SIZE : JAR_SIZE);
+            if (form == Form.JAR || form == Form.SOCKET || form == Form.HOSTED) event.setNewSize(jarSize(state(player)));
             else if (form == Form.LINKED && event.getPose() != net.minecraft.world.entity.Pose.SLEEPING
                     && !com.coolfreeze23.headinajar.item.QuantumItems.has(state(player).collar(), com.coolfreeze23.headinajar.item.QuantumItems.Upgrade.PERISCOPE_STALK)) {
                 event.setNewSize(LINKED_SIZE);

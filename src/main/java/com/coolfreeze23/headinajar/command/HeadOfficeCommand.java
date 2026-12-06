@@ -53,6 +53,23 @@ public final class HeadOfficeCommand {
                             c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.separated" : "command.headinajar.failed", p.getDisplayName()), true);
                             return ok ? 1 : 0;
                         })))
+                // 0.8.4: an operator's Downsizing and Rehydration, for a server's staff (the Tank and the Cradle are the way in play)
+                .then(Commands.literal("downsize").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            boolean ok = com.coolfreeze23.headinajar.form.Downsizing.refusal(p) == null;
+                            if (ok) com.coolfreeze23.headinajar.form.Downsizing.downsize(p).forEach(m -> FormActions.give(p, m));
+                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.downsized" : "command.headinajar.failed", p.getDisplayName()), true);
+                            return ok ? 1 : 0;
+                        })))
+                .then(Commands.literal("rehydrate").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            boolean ok = FormActions.state(p).reduced();
+                            if (ok) com.coolfreeze23.headinajar.form.Downsizing.rehydrate(p);
+                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.rehydrated" : "command.headinajar.failed", p.getDisplayName()), true);
+                            return ok ? 1 : 0;
+                        })))
                 .then(Commands.literal("restore").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");

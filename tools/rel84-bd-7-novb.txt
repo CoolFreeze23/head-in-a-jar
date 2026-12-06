@@ -1,0 +1,131 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 20
+@clean
+# 0.8.4 integrated board 7: without Vanilla Backport (run with SMOKE_MODS=novb). The game loads and plays as 0.8.3,
+# plus the Uniform Allowance and the three copper placard notices.
+# Real input: the Time Clock placed, the Clipboard bound and opened (no Contract Sorting tab without the golem), a husk
+# and a villager hired by the Staff Lanyard, the iron chestplate, leggings and boots issued to the husk by use (In
+# Uniform), the villager refused; the placard used from notice 23 through 27, 28 and 29 back to 0.
+# Setup (named): noon frozen, Easy (a husk is a monster: Peaceful removes it), resistance, mobs off; items given;
+# creatures summoned and held still (NoAI) for the hires and the issue, the husk at half its health (the Lanyard
+# hires a monster only when it is worn down); the wall and the placard at notice 23 by command.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with headinajar:staff_lanyard 2
+item replace entity @s hotbar.3 with minecraft:iron_chestplate
+item replace entity @s hotbar.4 with minecraft:iron_leggings
+item replace entity @s hotbar.5 with minecraft:iron_boots
+item replace entity @s hotbar.6 with minecraft:iron_helmet
+cmdout execute if block 0 -61 0 minecraft:grass_block
+report copper golem type known: see next line
+cmdout summon minecraft:copper_golem 30 -60 30
+inspect near copper_golem 60
+# --- the clock, the Clipboard (its jobs) ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+look 0 -90
+key use
+wait 10
+widgets
+shot u_clipboard_novb
+press escape
+wait 5
+# --- the husk and the villager hired ---
+summon minecraft:husk 4.5 -60 4.5 {Health:10f,NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["h"]}
+summon minecraft:villager -3.5 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["v"]}
+wait 5
+hotbar 3
+tp @s 4.5 -60 2.5 0 0
+wait 3
+lookat husk 1.0
+key use
+wait 10
+tp @s -3.5 -60 2.5 0 0
+wait 3
+lookat villager 1.0
+key use
+wait 10
+# --- the Uniform Allowance: iron chest, legs and feet to the husk; the villager refused; a helmet refused ---
+tp @s 4.5 -60 2.5 0 0
+wait 3
+lookat husk 1.0
+hotbar 4
+hud off
+frames f_uniform 110
+wait 5
+key use
+wait 10
+hotbar 5
+key use
+wait 10
+hotbar 6
+key use
+wait 10
+shot u_in_uniform
+hud on
+hotbar 7
+key use
+wait 10
+tp @s -3.5 -60 2.5 0 0
+wait 3
+lookat villager 1.0
+hotbar 4
+item replace entity @s hotbar.3 with minecraft:iron_chestplate
+key use
+wait 10
+shot u_villager_refused
+stafffile husk
+inspect near husk 6
+gamemode spectator
+hud off
+tp @s 4.5 -59 2.2 0 15
+lookat husk 1.0
+wait 10
+shot u_husk_close
+# --- the placard: 23 -> 27 -> 28 -> 29 -> 0 by use ---
+gamemode survival
+hud on
+fill 24 -60 26 36 -55 26 minecraft:stone_bricks
+setblock 29 -59 25 headinajar:safety_placard_addendum[facing=north,notice=23]
+tp @s 29.5 -60 24.4 0 0
+wait 20
+lookpos 29.5 -58.5 25.9
+wait 3
+hud off
+frames f_placard 150
+wait 5
+observe 30
+key use
+wait 30
+shot pl_27
+key use
+wait 30
+shot pl_28
+key use
+wait 30
+shot pl_29
+key use
+wait 30
+observe 20
+hud on
+inspect block 29 -59 25
+report done

@@ -79,8 +79,9 @@ public final class WorkClient {
     }
 
     private static void properties() {
-        // a Job Card's look: 0 blank, then hauling, sorting, farming, security and (0.8.1) survey in fifths, as the card's
-        // model reads them (art/item/job_card/paint_job_card.py); a job this game does not know is the blank card
+        // a Job Card's look: 0 blank, then hauling, sorting, farming, security, (0.8.1) survey and (0.8.4) contract sorting
+        // in sixths, as the card's model reads them (art/item/job_card/paint_job_card.py); a job this game does not know
+        // is the blank card
         ItemProperties.register(WorkRegistry.JOB_CARD.get(), HeadInAJar.id("job"), (stack, level, entity, seed) -> {
             Order.Card c = Order.card(stack);
             if (c == null) return 0;

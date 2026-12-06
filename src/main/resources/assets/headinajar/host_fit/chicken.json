@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "entity": "minecraft:chicken",
+  "hide": [
+    {
+      "field": "beak",
+      "path": ""
+    },
+    {
+      "field": "redThing",
+      "path": ""
+    }
+  ],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      0.0,
+      11.0
+    ],
+    "rot": [
+      -90.0,
+      0.0,
+      0.0
+    ],
+    "upright": 1
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_harness",
+      "texture": "stables_harness",
+      "bones": [
+        "chicken"
+      ],
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        0.0,
+        11.0
+      ],
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

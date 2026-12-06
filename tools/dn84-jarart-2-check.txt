@@ -1,0 +1,74 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the Reduced Jar's look, second check: the lid's stencil from straight above (placed jars and a player's jar),
+# the item sprites in the hotbar and in hand, the stand-in player downsized in its jar beside a Life Support Jar.
+# Setup: noon frozen, mobs off; placed jars by command (their placing by real clicks was proved in run 1).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+hud off
+tp @s 0 -60 2 0 0
+wait 10
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie",Jar:"headinajar:reduced_jar"}]
+lookpos 2.5 -60.0 5.5
+wait 3
+key use
+wait 5
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie"}]
+lookpos -1.5 -60.0 5.5
+wait 3
+key use
+wait 5
+item replace entity @s weapon.mainhand with minecraft:air
+# straight down on the placed Reduced Jar, the camera's top toward +Z (south)
+tp @s 2.5 -58.0 5.5 0 90
+wait 25
+shot stencil_placed_down
+tp @s 2.5 -58.2 3.6 0 60
+wait 10
+shot stencil_placed_north
+tp @s 2.5 -58.2 7.4 180 60
+wait 10
+shot stencil_placed_south
+# the stand-in player, its own head in a jar, downsized
+bystander spawn 6 -60 6 180
+wait 10
+bystander form jar
+wait 10
+headoffice downsize Bystander
+wait 25
+bystander state
+tp @s 6.5 -58.3 4.6 0 55
+wait 10
+shot stencil_bystander_north
+tp @s 6.5 -57.8 6.5 0 90
+wait 10
+shot stencil_bystander_down
+tp @s 6.5 -59.2 3.0 0 15
+wait 10
+shot bystander_front
+# items: in the hotbar and in hand
+tp @s 0 -60 0 0 0
+wait 5
+item replace entity @s hotbar.0 with headinajar:life_support_jar
+item replace entity @s hotbar.1 with headinajar:compact_life_support_jar
+item replace entity @s hotbar.2 with headinajar:reduced_jar
+item replace entity @s hotbar.3 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie"}]
+item replace entity @s hotbar.4 with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:zombie",Jar:"headinajar:reduced_jar"}]
+hotbar 3
+wait 5
+hud on
+look 0 10
+wait 10
+shot hand_reduced_jar
+hotbar 5
+wait 10
+shot hand_jarred_reduced
+hotbar 4
+wait 10
+shot hand_jarred

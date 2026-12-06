@@ -1,0 +1,46 @@
+{
+  "values": [
+    "minecraft:ravager",
+    "minecraft:shulker",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:witch",
+    "minecraft:sniffer",
+    "minecraft:hoglin",
+    "minecraft:zoglin",
+    "minecraft:salmon",
+    "minecraft:glow_squid",
+    "minecraft:squid",
+    {
+      "id": "minecraft:creaking",
+      "required": false
+    },
+    "minecraft:bee",
+    "minecraft:goat",
+    {
+      "id": "minecraft:copper_golem",
+      "required": false
+    },
+    "minecraft:silverfish",
+    "minecraft:panda",
+    "minecraft:pufferfish",
+    "minecraft:vex",
+    "minecraft:bogged",
+    "minecraft:illusioner",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombie_villager",
+    {
+      "id": "minecraft:nautilus",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_nautilus",
+      "required": false
+    },
+    "minecraft:cod",
+    "minecraft:zombified_piglin",
+    "minecraft:axolotl",
+    "minecraft:horse"
+  ]
+}

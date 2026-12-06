@@ -1,0 +1,95 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.personnel_gorget",
+        "texture_width": 128,
+        "texture_height": 48,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "gorget",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                -1,
+                -9
+              ],
+              "size": [
+                18,
+                1,
+                18
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -7,
+                -3,
+                -6
+              ],
+              "size": [
+                14,
+                2,
+                12
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -5,
+                -4
+              ],
+              "size": [
+                10,
+                2,
+                8
+              ],
+              "uv": [
+                52,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -7,
+                -3
+              ],
+              "size": [
+                6,
+                2,
+                6
+              ],
+              "uv": [
+                88,
+                19
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

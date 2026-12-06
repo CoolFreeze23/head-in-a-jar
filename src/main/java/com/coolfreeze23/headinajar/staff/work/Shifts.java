@@ -605,7 +605,12 @@ public final class Shifts {
         if (f.lastDawn >= day) return;
         f.lastDawn = day;
         StaffTable.Wage wage = com.coolfreeze23.headinajar.staff.Grades.wage(mob);
+        // 0.8.4: in a Celebration week every wage costs one more item (the Mascot's raffle)
+        wage = com.coolfreeze23.headinajar.copper.Mascot.raffle(c, wage);
         boolean paid = f.paidThrough >= day || wage.none() || c.takeWage(wage);
+        // 0.8.4: no wage in the drawer but Scrip: paid as far as the strike test goes, at a cost (Company Scrip)
+        boolean scrip = !paid && com.coolfreeze23.headinajar.copper.Scrip.pay(c, mob, f, day);
+        paid = paid || scrip;
         // 0.7.2: dawns gone unpaid in a row (the strike test) and since the last review (the slip)
         if (paid) f.career.unpaidRun = 0;
         else {
@@ -614,8 +619,8 @@ public final class Shifts {
         }
         if (paid) {
             f.paidThrough = Math.max(f.paidThrough, day);
-            StaffBlocks.adjust(f, StaffBlocks.PAID);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
+            StaffBlocks.adjust(f, scrip ? com.coolfreeze23.headinajar.copper.Scrip.morale(mob) : StaffBlocks.PAID);
+            if (!scrip) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
             // 0.8.3: a happy ghast's snowball is thrown to it (Payday)
             com.coolfreeze23.headinajar.airship.AirFreight.paid(c, mob, level);
         } else {
@@ -628,8 +633,15 @@ public final class Shifts {
         if (spec != null && (spec.quirk("pleasant") || spec.quirk("nitwit"))) StaffBlocks.adjust(f, PLEASANT);
         // 0.8.3: a fed Chief Happiness Officer within 8
         com.coolfreeze23.headinajar.airship.ChiefHappiness.dawn(level, mob.position(), null, f);
+        // 0.8.4: an unhired copper golem moved items within 8 (the Headcount Question)
+        com.coolfreeze23.headinajar.copper.Automation.dawn(level, mob.position(), f);
         // 0.8.2: Desk Dressing round its clock (plants, the buttonhole, and by id fireflies, eyeblossoms, cinnabar, sulfur)
         com.coolfreeze23.headinajar.staff.DeskDressing.dawn(c, mob, f);
+        // 0.8.4: in uniform +2 (the Uniform Allowance); a commendation on the antenna +5 (the Poppy Commendation)
+        Uniforms.dawn(mob, f);
+        com.coolfreeze23.headinajar.copper.Commendation.dawn(mob, f);
+        // 0.8.4: the Mascot's week (Crunch, Wellness) and the Employee of the Month
+        com.coolfreeze23.headinajar.copper.Mascot.morale(c, mob, f);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
         mob.setData(ModRegistry.STAFF, f);
         // 0.7.2: under 15 two dawns running files Form 66-G
@@ -647,7 +659,8 @@ public final class Shifts {
     static boolean payLate(TimeClockBlockEntity c, Mob mob) {
         StaffFile f = Staff.of(mob);
         if (f == null || !(mob.level() instanceof ServerLevel level)) return false;
-        if (!c.takeWage(com.coolfreeze23.headinajar.staff.Grades.wage(mob))) return false;
+        // 0.8.4: the Celebration's raffle costs a late wage its extra item too
+        if (!c.takeWage(com.coolfreeze23.headinajar.copper.Mascot.raffle(c, com.coolfreeze23.headinajar.staff.Grades.wage(mob)))) return false;
         f.paidThrough = Staff.day(level);
         mob.setData(ModRegistry.STAFF, f);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);

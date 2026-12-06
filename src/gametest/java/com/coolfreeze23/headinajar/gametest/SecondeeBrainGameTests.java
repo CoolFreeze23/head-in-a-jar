@@ -633,17 +633,22 @@ public class SecondeeBrainGameTests {
      * of them is hurt or touched; the zombie is.
      */
     private static void sparesFriends(GameTestHelper h, EntityType<? extends Mob> body, boolean secondary, boolean byDamage) {
-        ServerPlayer p = boss(h, new BlockPos(17, 6, 14));
+        sparesFriends(h, body, secondary, byDamage, 6, 6);
+    }
+
+    /** hostY: where the body stands; y: where the zombie and the friends stand. */
+    private static void sparesFriends(GameTestHelper h, EntityType<? extends Mob> body, boolean secondary, boolean byDamage, int hostY, int y) {
+        ServerPlayer p = boss(h, new BlockPos(17, y, 14));
         // the villager stands between the body and the zombie, in a charge's way (a ghast, four blocks wide, stands back)
-        Mob host = secondee(h, p, body, EntityType.ZOMBIE, new BlockPos(16, 6, body == EntityType.GHAST ? 5 : 9));
+        Mob host = secondee(h, p, body, EntityType.ZOMBIE, new BlockPos(16, hostY, body == EntityType.GHAST ? 5 : 9));
         host.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 4, false, false));
         Secondees.data(host).teamSync = 100;
-        Mob zombie = dummy(h, EntityType.ZOMBIE, new BlockPos(16, 6, 13), false);
-        Mob colleague = h.spawn(EntityType.COW, new BlockPos(15, 6, 14));
+        Mob zombie = dummy(h, EntityType.ZOMBIE, new BlockPos(16, y, 13), false);
+        Mob colleague = h.spawn(EntityType.COW, new BlockPos(15, y, 14));
         h.assertTrue(Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), colleague), "setup: the cow was not hired");
-        Villager villager = h.spawn(EntityType.VILLAGER, new BlockPos(16, 6, 11));
+        Villager villager = h.spawn(EntityType.VILLAGER, new BlockPos(16, y, 11));
         villager.setNoAi(true);
-        Wolf wolf = h.spawn(EntityType.WOLF, new BlockPos(17, 6, 12));
+        Wolf wolf = h.spawn(EntityType.WOLF, new BlockPos(17, y, 12));
         wolf.tame(p);
         wolf.setNoAi(true);
         LivingEntity[] friends = {p, colleague, villager, wolf};
@@ -666,9 +671,15 @@ public class SecondeeBrainGameTests {
         });
     }
 
-    @GameTest(template = "platform32", timeoutTicks = 120)
+    /**
+     * On site34, the zombie and the friends on a stage two blocks up: the ghast's jar rides its Lookout Neck about seven
+     * blocks up (over platform32's ceiling), and from there a shot down at a zombie on the floor bursts too high on it
+     * for the blast to reach it (a direct hit is fire, and the zombie is fire resistant).
+     */
+    @GameTest(template = "site34", timeoutTicks = 120)
     public static void aGhastFireballSparesFriends(GameTestHelper h) {
-        sparesFriends(h, EntityType.GHAST, false, true);
+        for (BlockPos q : BlockPos.betweenClosed(new BlockPos(13, 5, 9), new BlockPos(19, 6, 16))) h.setBlock(q, Blocks.STONE);
+        sparesFriends(h, EntityType.GHAST, false, true, 5, 7);
     }
 
     @GameTest(template = "platform32", timeoutTicks = 120)

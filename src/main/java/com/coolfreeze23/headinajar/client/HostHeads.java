@@ -31,6 +31,18 @@ public final class HostHeads {
         if (model instanceof net.minecraft.client.model.HumanoidModel<?> humanoid) HIDDEN.add(humanoid.hat);
     }
 
+    /** The head, and what this species' host fitting says is its head besides (0.8.4: a nautilus's tentacles). */
+    public static void hide(EntityModel<?> model, net.minecraft.world.entity.EntityType<?> type) {
+        if (!com.coolfreeze23.headinajar.client.hostfit.HostFit.keepsHead(type, model)) hide(model);
+        HIDDEN.addAll(com.coolfreeze23.headinajar.client.hostfit.HostFit.hidden(type, model));
+    }
+
+    /** As above, by the fit this host wears now (0.8.4: a downsized head's small fitting may hide other parts). */
+    public static void hide(EntityModel<?> model, net.minecraft.world.entity.Entity host) {
+        if (!com.coolfreeze23.headinajar.client.hostfit.HostFit.keepsHead(host, model)) hide(model);
+        HIDDEN.addAll(com.coolfreeze23.headinajar.client.hostfit.HostFit.hidden(host, model));
+    }
+
     /** Skips one more part while this host draws (a collared host's Hard Hat, worn on its jar's lid instead: 0.7.1). */
     public static void hidePart(ModelPart part) {
         if (part != null) HIDDEN.add(part);
@@ -103,13 +115,21 @@ public final class HostHeads {
      * above the neck (seen at the empty collar in 0.7.1). Armour is left as it always was.
      */
     public static void hideLayers(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer) {
+        hideLayers(renderer, null);
+    }
+
+    /** As {@link #hideLayers(net.minecraft.client.renderer.entity.LivingEntityRenderer)}, with the species' fitted parts too. */
+    public static void hideLayers(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> renderer, net.minecraft.world.entity.EntityType<?> type) {
         java.util.List<?> layers = layers(renderer);
         if (layers == null) return;
         for (Object layer : layers) {
             if (layer instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?>) continue;
             for (Field f : LAYER_MODELS.computeIfAbsent(layer.getClass(), HostHeads::modelFields)) {
                 try {
-                    if (f.get(layer) instanceof EntityModel<?> model && model != renderer.getModel()) hide(model);
+                    if (f.get(layer) instanceof EntityModel<?> model && model != renderer.getModel()) {
+                        if (type == null) hide(model);
+                        else hide(model, type);
+                    }
                 } catch (IllegalAccessException e) {
                     // not readable: that layer draws as before
                 }

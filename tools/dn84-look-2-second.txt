@@ -1,0 +1,280 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing, last looks 2: another player's downsized head seen by this player. The stand-in player (downsized)
+# rides a cat, a wolf and a chicken in their small fittings and a horse with the Reducer Bushing; this player stands on
+# the ground as a body with its own head (riding nothing, so no night vision) and looks at it from 3 blocks (side,
+# three-quarter) and from 10 blocks (side, three-quarter), by day and at midnight.
+# Run with the server option headlessChicken = false (run-smoke/config/headinajar-server.toml): a chicken host
+# otherwise runs its laps and is out of reach or out of frame by its turn.
+# Peaceful, so no slime wanders in. Setup verbs (named): hostify, the stand-in's form jar, the operator's downsize, mount (the stand-in boards the
+# nearest host), sync (no text over the jar); the host killed to get the stand-in off before the next one.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:wolf 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:chicken 80 -60 0
+wait 5
+tp @s 126 -60 6
+wait 20
+hostify minecraft:horse 120 -60 0
+wait 5
+kill @e[type=minecraft:slime]
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+cmdout headoffice downsize Bystander
+wait 25
+bystander state
+hud off
+view 0
+# === cat
+report == HOST cat
+time set 6000
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+time set 6000
+wait 30
+tp @s 3.50 -60 0.50
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_day_near_side
+tp @s 2.62 -60 2.62
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_day_near_tq
+tp @s 10.50 -60 0.50
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_day_far_side
+tp @s 7.57 -60 7.57
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_day_far_tq
+time set midnight
+wait 30
+tp @s 3.50 -60 0.50
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_night_near_side
+tp @s 2.62 -60 2.62
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_night_near_tq
+tp @s 10.50 -60 0.50
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_night_far_side
+tp @s 7.57 -60 7.57
+wait 10
+lookat cat 0.62
+wait 5
+shot cat_night_far_tq
+inspect near cat 12
+time set 6000
+kill @e[type=minecraft:cat]
+wait 25
+# === wolf
+report == HOST wolf
+time set 6000
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+time set 6000
+wait 30
+tp @s 43.50 -60 0.50
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_day_near_side
+tp @s 42.62 -60 2.62
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_day_near_tq
+tp @s 50.50 -60 0.50
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_day_far_side
+tp @s 47.57 -60 7.57
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_day_far_tq
+time set midnight
+wait 30
+tp @s 43.50 -60 0.50
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_night_near_side
+tp @s 42.62 -60 2.62
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_night_near_tq
+tp @s 50.50 -60 0.50
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_night_far_side
+tp @s 47.57 -60 7.57
+wait 10
+lookat wolf 0.83
+wait 5
+shot wolf_night_far_tq
+inspect near wolf 12
+time set 6000
+kill @e[type=minecraft:wolf]
+wait 25
+# === chicken
+report == HOST chicken
+time set 6000
+bystander tp 80 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+time set 6000
+wait 30
+tp @s 83.50 -60 0.50
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_day_near_side
+tp @s 82.62 -60 2.62
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_day_near_tq
+tp @s 90.50 -60 0.50
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_day_far_side
+tp @s 87.57 -60 7.57
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_day_far_tq
+time set midnight
+wait 30
+tp @s 83.50 -60 0.50
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_night_near_side
+tp @s 82.62 -60 2.62
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_night_near_tq
+tp @s 90.50 -60 0.50
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_night_far_side
+tp @s 87.57 -60 7.57
+wait 10
+lookat chicken 0.74
+wait 5
+shot chicken_night_far_tq
+inspect near chicken 12
+time set 6000
+kill @e[type=minecraft:chicken]
+wait 25
+# === horse
+report == HOST horse
+time set 6000
+bystander tp 120 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+time set 6000
+wait 30
+tp @s 123.50 -60 0.50
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_day_near_side
+tp @s 122.62 -60 2.62
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_day_near_tq
+tp @s 130.50 -60 0.50
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_day_far_side
+tp @s 127.57 -60 7.57
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_day_far_tq
+time set midnight
+wait 30
+tp @s 123.50 -60 0.50
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_night_near_side
+tp @s 122.62 -60 2.62
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_night_near_tq
+tp @s 130.50 -60 0.50
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_night_far_side
+tp @s 127.57 -60 7.57
+wait 10
+lookat horse 1.6
+wait 5
+shot horse_night_far_tq
+inspect near horse 12
+time set 6000
+kill @e[type=minecraft:horse]
+wait 25

@@ -69,13 +69,16 @@ public class HardHatItem extends ArmorItem {
         if (!(event.getEntity() instanceof ServerPlayer player) || event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         player.swing(event.getHand(), true);
         if (!hat) {
-            Refusals.deny(player, StaffShake.at((Mob) target), "hard_hat.helmet");
+            // 0.8.4: a piece of a uniform is issued, or the helmet refused (the Uniform Allowance)
+            com.coolfreeze23.headinajar.staff.work.Uniforms.helmet(player, (Mob) target, stack);
             return;
         }
         if (!(target instanceof Mob mob) || !Workforce.isWorker(mob)) {
             Refusals.deny(player, target instanceof Mob m ? StaffShake.at(m) : com.coolfreeze23.headinajar.feedback.Refuser.at(target), "hard_hat.not_staff");
             return;
         }
+        // 0.8.4: a copper golem's antenna: one thing on it at a time, and Facilities' hole (the Poppy Commendation)
+        if (com.coolfreeze23.headinajar.copper.Commendation.hat(player, mob, stack)) return;
         issue(player, mob, stack);
     }
 

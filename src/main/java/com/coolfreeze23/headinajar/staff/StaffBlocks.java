@@ -115,14 +115,17 @@ public final class StaffBlocks {
         StaffTable.Wage wage = StaffTable.wage(head.entityType());
         List<ItemStack> took = new java.util.ArrayList<>();
         boolean paid = f.paidThrough >= day || wage.none() || take(level, pos, wage, took);
+        // 0.8.4: no wage beside it but Scrip: paid as far as the strike test goes, at a cost (Company Scrip)
+        boolean scrip = !paid && com.coolfreeze23.headinajar.copper.Scrip.payHead(level, pos, head, f, day);
+        paid = paid || scrip;
         // 0.8.1: a sniffer head paid from the chest with a seed it found itself (Self-Funding, for its employer)
         if (!took.isEmpty() && f.employer != null && level.getServer() != null) {
             com.coolfreeze23.headinajar.sniffer.HeadGardener.paid(level.getServer().getPlayerList().getPlayer(f.employer), f, took);
         }
         if (paid) {
             f.paidThrough = Math.max(f.paidThrough, day);
-            move(f, PAID);
-            cheer(level, pos);
+            move(f, scrip ? com.coolfreeze23.headinajar.copper.Scrip.headMorale(head) : PAID);
+            if (!scrip) cheer(level, pos);
         } else {
             move(f, UNPAID);
             level.playSound(null, pos, MachineSounds.MOUNT_SIGH.get(), SoundSource.BLOCKS, 1, 0.95f + level.random.nextFloat() * 0.1f);

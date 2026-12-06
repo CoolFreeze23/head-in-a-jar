@@ -82,9 +82,73 @@ public final class Therapy {
         player.displayClientMessage(Lines.of("message.headinajar.therapy.admitted"), true);
     }
 
-    /** Every second while a dried ghast is in therapy: this stage's saline, then the power, then the time. */
+    /**
+     * 0.8.4: a player uses a downsized creature's jarred head on a Cradle: admitted for Rehydration (the same four stages,
+     * saline and power as a dried ghast's), or refused with what is wrong. A head at its full size is refused.
+     */
+    public static void admitHead(ServerPlayer player, LifeSupportCradleBlockEntity cradle, ItemStack stack) {
+        Refuser at = Refuser.at(cradle);
+        if (com.coolfreeze23.headinajar.form.BigHeads.reduced(stack)) {
+            // 0.8.4: reduced on intake, which is final
+            Refusals.deny(player, at, "therapy.intake");
+            return;
+        }
+        if (!com.coolfreeze23.headinajar.form.Downsizing.reduced(stack)) {
+            Refusals.deny(player, at, "therapy.full_size");
+            return;
+        }
+        if (cradle.inTherapy()) {
+            Refusals.deny(player, at, "cradle.ghast_busy");
+            return;
+        }
+        if (!cradle.isEmpty()) {
+            Refusals.deny(player, at, "cradle.ghast_head", Component.literal(cradle.ownerName()));
+            return;
+        }
+        if (!ready(player, cradle)) return;
+        cradle.admitHead(stack, player.getUUID(), player.getGameProfile().getName());
+        stack.consume(1, player);
+        admitted(player, cradle);
+    }
+
+    /**
+     * 0.8.4: the owner of a downsized head docked in a Cradle asks for Rehydration (sneaking, they use the Cradle). Only
+     * the owner: anyone else is told the head must ask in person. Returns false when the docked head is not downsized
+     * (the Cradle does what it always did).
+     */
+    public static boolean admitOwn(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
+        if (cradle.isEmpty() || !cradle.reduced()) return false;
+        Refuser at = Refuser.at(cradle);
+        if (!player.getUUID().equals(cradle.owner())) {
+            Refusals.deny(player, at, "therapy.not_yours");
+            return true;
+        }
+        if (!ready(player, cradle)) return true;
+        cradle.admitHead(ItemStack.EMPTY, player.getUUID(), player.getGameProfile().getName());
+        admitted(player, cradle);
+        return true;
+    }
+
+    /** Power and this stage's saline, or the refusal that says which is missing. */
+    private static boolean ready(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
+        boolean power = cradle.energy().getEnergyStored() > 0, wet = cradle.saline().getFluidAmount() >= STAGE_SALINE;
+        if (power && wet) return true;
+        String why = !power && !wet ? "cradle.starved" : !power ? "cradle.unpowered" : "cradle.ghast_dry";
+        Refusals.deny(player, Refuser.at(cradle), why, Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
+        return false;
+    }
+
+    /** A head is in: the bottle's glug and the line. */
+    private static void admitted(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
+        BlockPos pos = cradle.getBlockPos();
+        player.serverLevel().playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1, 1);
+        player.serverLevel().playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.6f, 0.8f);
+        player.displayClientMessage(Lines.of("message.headinajar.therapy.head_admitted"), true);
+    }
+
+    /** Every second while something is in therapy: this stage's saline, then the power, then the time. */
     public static void tick(ServerLevel level, LifeSupportCradleBlockEntity cradle) {
-        int stage = cradle.ghastStage(), ticks = cradle.stageTicks();
+        int stage = cradle.therapyStage(), ticks = cradle.stageTicks();
         boolean fed = cradle.stageFed();
         if (!fed) {
             if (cradle.saline().getFluidAmount() < STAGE_SALINE) return;
@@ -108,7 +172,45 @@ public final class Therapy {
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 0.7, p.getZ() + 0.5, 12, 0.25, 0.1, 0.25, 0.05);
             return;
         }
-        hatch(level, cradle);
+        if (cradle.headKind() != LifeSupportCradleBlockEntity.HEAD_NONE) rehydrated(level, cradle);
+        else hatch(level, cradle);
+    }
+
+    /** Tests: every head rehydrated in a Cradle ("own" for a player's own), newest last. */
+    public static final List<String> REHYDRATED = new CopyOnWriteArrayList<>();
+
+    /**
+     * 0.8.4: the last stage is done for a downsized head. A creature's comes out at full size in a Life Support Jar,
+     * set out at the seat (where a ghastling leaves); a player's own is full size again where it is docked (its owner is
+     * online: the own-head therapy only goes on while they are). Returns the creature's head, or empty.
+     */
+    public static ItemStack rehydrated(ServerLevel level, LifeSupportCradleBlockEntity cradle) {
+        int kind = cradle.headKind();
+        ItemStack patient = cradle.patient().copy();
+        java.util.UUID by = cradle.admitter();
+        cradle.therapy(0, 0, false);
+        Vec3 at = seat(cradle);
+        level.playSound(null, cradle.getBlockPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1, 1.2f);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, at.x, at.y + 0.5, at.z, 16, 0.25, 0.2, 0.25, 0);
+        ServerPlayer told;
+        ItemStack out = ItemStack.EMPTY;
+        if (kind == LifeSupportCradleBlockEntity.HEAD_OWN) {
+            told = cradle.owner() == null ? null : level.getServer().getPlayerList().getPlayer(cradle.owner());
+            if (told != null) com.coolfreeze23.headinajar.form.Downsizing.rehydrate(told);
+            cradle.setReduced(false);
+            REHYDRATED.add("own");
+        } else {
+            out = com.coolfreeze23.headinajar.form.Downsizing.rehydrate(patient, level);
+            net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y, at.z, out.copy());
+            item.setDeltaMovement(0, 0.15, 0);
+            item.setDefaultPickUpDelay();
+            level.addFreshEntity(item);
+            told = by == null ? null : level.getServer().getPlayerList().getPlayer(by);
+            REHYDRATED.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+                    java.util.Objects.requireNonNullElse(com.coolfreeze23.headinajar.item.JarredHeadItem.type(out), net.minecraft.world.entity.EntityType.PIG)).getPath());
+        }
+        if (told != null && told.distanceToSqr(at) < 64 * 64) told.displayClientMessage(Lines.of("message.headinajar.therapy.rehydrated"), true);
+        return out;
     }
 
     /** The seat of a Cradle, where a head's jar sits: what is in therapy comes out of here. */
@@ -152,13 +254,21 @@ public final class Therapy {
             Refusals.deny(player, Refuser.at(cradle), why, Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
             return;
         }
-        player.displayClientMessage(Lines.of("message.headinajar.therapy.stage", cradle.ghastStage(), STAGES), true);
+        player.displayClientMessage(Lines.of("message.headinajar.therapy.stage", cradle.therapyStage(), STAGES), true);
     }
 
-    /** The Cradle is broken mid-therapy: the dried ghast drops as it came in (fresh: the item carries no stage). */
+    /**
+     * The Cradle is broken mid-therapy: the dried ghast drops as it came in (fresh: the item carries no stage); 0.8.4: a
+     * creature's head drops as it came in (still downsized), and an owner's own head is set down by the Cradle's own
+     * eject, still downsized (nothing to drop here).
+     */
     public static void interrupted(ServerLevel level, LifeSupportCradleBlockEntity cradle) {
         if (!cradle.inTherapy()) return;
-        ItemStack patient = cradle.patient().isEmpty() ? Airship.driedGhast().map(b -> new ItemStack(b.asItem())).orElse(ItemStack.EMPTY) : cradle.patient().copy();
+        if (cradle.headKind() == LifeSupportCradleBlockEntity.HEAD_OWN) {
+            cradle.therapy(0, 0, false);
+            return;
+        }
+        ItemStack patient = cradle.headKind() == LifeSupportCradleBlockEntity.HEAD_CREATURE ? cradle.patient().copy() : cradle.patient().isEmpty() ? Airship.driedGhast().map(b -> new ItemStack(b.asItem())).orElse(ItemStack.EMPTY) : cradle.patient().copy();
         cradle.therapy(0, 0, false);
         if (!patient.isEmpty()) Block.popResource(level, cradle.getBlockPos(), patient);
         Vec3 at = Vec3.atCenterOf(cradle.getBlockPos());

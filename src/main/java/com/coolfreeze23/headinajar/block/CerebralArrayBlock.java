@@ -10,14 +10,54 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The Cerebral Array as a small jury box of nine specimen jars with the chairman's desk on top; the urn shows the broth. */
+/** The Cerebral Array as a jury box of nine seats, each member in its real jar (0.8.4: three blocks by three); the gauge shows the broth. */
 public class CerebralArrayBlock extends KitMachineBlock<CerebralArrayBlockEntity> {
     public static final IntegerProperty BROTH = MachineLamp.level("broth");
 
     public CerebralArrayBlock(Properties properties) {
         super(properties, () -> ModRegistry.ARRAY_BE.get(), CerebralArrayBlockEntity::new, CerebralArrayBlockEntity::kitTick,
-                Shapes.or(Block.box(0, 0, 0, 16, 10, 16), Block.box(0, 10, 3, 16, 16, 16)),
-                Shapes.or(Block.box(0, 0, 3, 16, 2, 16), Block.box(0, 2, 7, 16, 10, 16), Block.box(0, 10, 10, 16, 16, 16)));
+                // 0.8.4, at true size: three blocks by three round its own cell (a large collision shape: the cells beside
+                // it collide with it; the four corner cells do not, which the engine does not look at)
+                Block.box(-16, 0, -16, 32, 16, 32),
+                Shapes.or(Block.box(-16, 0, -16, 32, 2, 0), Block.box(-16, 0, 0, 32, 15, 16), Block.box(-16, 0, 16, 32, 32, 32)));
+    }
+
+    /** 0.8.4: the jury box at true size stands three blocks by three, centred on its block, and four high. */
+    public static final int REACH = 1, HEIGHT = 4;
+
+    /**
+     * 0.8.4: a new Array goes only where its whole box is clear (three by three, four high: every cell replaceable),
+     * and says so when it isn't. One already in a world keeps its place whatever stands round it: the box is drawn
+     * into its neighbours, nothing is broken or dropped.
+     */
+    public static boolean roomFor(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        for (int dy = 0; dy < HEIGHT; dy++) {
+            for (int dx = -REACH; dx <= REACH; dx++) {
+                for (int dz = -REACH; dz <= REACH; dz++) {
+                    if (dy < 2 && dx == 0 && dz == 0) continue;          // its own cell and its top's (TallMachineItem looks at that)
+                    net.minecraft.core.BlockPos p = pos.offset(dx, dy, dz);
+                    if (!level.isInWorldBounds(p) || !level.getBlockState(p).canBeReplaced()) return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context) {
+        if (!roomFor(context.getLevel(), context.getClickedPos())) {
+            if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player)
+                com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "array.no_room");
+            return null;
+        }
+        BlockState placed = super.getStateForPlacement(context);
+        // nor into another machine's drawn box (an Array's jury rows, a Mount's cubicle): those cells hold air
+        if (placed != null && com.coolfreeze23.headinajar.machine.OversizeReach.crowds(context.getLevel(), context.getClickedPos(), placed)) {
+            if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player)
+                com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "array.no_room");
+            return null;
+        }
+        return placed;
     }
 
     @Override

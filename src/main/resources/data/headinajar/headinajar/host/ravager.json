@@ -2,8 +2,8 @@
   "entity": "minecraft:ravager",
   "neck": [
     0,
-    1.8,
-    1.0
+    1.375,
+    1.3438
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

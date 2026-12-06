@@ -1,0 +1,198 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 board: Rust-Proofing, Retirement, the Pension, Recall and the Mascot, with the supplier's copper golem.
+# Real input: the Time Clock placed, the Lanyard hire, the honeycomb and the axe on the golem, the Roster opened, the
+# statue mined with a pickaxe and placed again, the axe on the statue, the Clipboard sneaking on the Mascot.
+# Setup (by command, with the reason): noon frozen and mobs off (a still scene); the golem summoned without AI (held
+# still for the camera); its weathering set to Oxidized (it retires in minutes, not game weeks); a dawn by time add (the
+# pension's dawn); the Mascot's pose by setblock (a right-click cycles it; set to show one pose); a cow summoned without
+# AI and hired (a second worker for Employee of the Month), its AI on for a moment to join the clock (then put back in its place); the mined statue
+# picked up by a teleport to where it fell; nuggets put in the Pay Drawer by a hopper.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+# --- the site: a Time Clock placed by real use ---
+item replace entity @s hotbar.0 with headinajar:time_clock
+tp @s 0.5 -60 0.5 0 0
+wait 3
+lookpos 0.5 -60.0 3.5
+hotbar 1
+key use
+wait 10
+inspect blocks time_clock -4 -62 -2 4 -58 8
+# --- a copper golem hired with the Lanyard ---
+summon minecraft:copper_golem 4.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b}
+summon minecraft:cow -3.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b}
+item replace entity @s hotbar.1 with headinajar:staff_lanyard 2
+tp @s 4.5 -60 4.0 0 0
+wait 5
+lookpos 4.5 -59.4 6.5
+hotbar 2
+key use
+wait 10
+tp @s -3.5 -60 4.0 0 0
+wait 5
+lookpos -3.5 -59.2 6.5
+key use
+wait 10
+# the cow's AI on for a moment (setup): it finds its site and joins the clock's roster, then it is held still again
+data merge entity @e[type=minecraft:cow,limit=1,sort=nearest] {NoAI:0b}
+wait 200
+data merge entity @e[type=minecraft:cow,limit=1,sort=nearest] {NoAI:1b}
+tp @e[type=minecraft:cow,limit=1,sort=nearest] -3.5 -60 6.5
+inspect near cow 12
+inspect near copper_golem 12
+# --- Rust-Proofing: honeycomb enrols it (+10), again is refused, an axe withdraws it (-10) ---
+item replace entity @s hotbar.2 with minecraft:honeycomb 4
+item replace entity @s hotbar.3 with minecraft:iron_axe
+tp @s 4.5 -60 4.5 0 0
+wait 5
+lookpos 4.5 -59.4 6.5
+hotbar 3
+key use
+wait 3
+shot a_enrolled
+wait 30
+shot a_jade_rust_proofed
+key use
+wait 3
+shot a_already
+hotbar 4
+key use
+wait 3
+shot a_withdrawn
+wait 30
+# --- Retirement: Oxidized (setup), it petrifies by itself; the certificate, the line, the plaque ---
+data merge entity @e[type=minecraft:copper_golem,limit=1,sort=nearest] {weather_state:"oxidized",next_weather_age:0L}
+tp @s 4.5 -60 3.5 0 20
+wait 900
+inspect near all 4
+inspect block 4 -60 6
+shot b_retired
+lookpos 4.5 -59.6 6.5
+wait 20
+shot b_jade_plaque
+# the Roster: the Retired section under the cow
+hotbar 9
+tp @s 0.5 -60 1.5 0 20
+wait 3
+lookpos 0.5 -59.5 3.5
+key use
+wait 15
+shot b_roster
+press escape
+wait 5
+# --- the Pension: a dawn with the drawer empty (setup), "What about my pension?" over the statue, owed on Jade ---
+time add 24000
+tp @s 4.5 -60 3.5 0 20
+wait 3
+lookpos 4.5 -59.6 6.5
+wait 3
+shot c_unpaid
+wait 20
+shot c_jade_owed
+inspect block 4 -60 6
+# paid late: nuggets into the Pay Drawer through a hopper (setup), the clock's look round pays it
+setblock 0 -59 3 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:copper_nugget",count:8}]}
+wait 160
+inspect block 4 -60 6
+lookpos 4.5 -59.6 6.5
+wait 10
+shot c_paid_late
+# --- the statue mined with a pickaxe: its item carries the file; placed again, the file is back ---
+item replace entity @s hotbar.4 with minecraft:diamond_pickaxe
+hotbar 5
+tp @s 4.5 -60 4.5 0 20
+wait 3
+lookpos 4.5 -59.6 6.5
+key attack hold 16
+wait 20
+inspect near item 6
+# picked up where it fell
+tp @s @e[type=minecraft:item,limit=1,sort=nearest,nbt={Item:{id:"minecraft:oxidized_copper_golem_statue"}}]
+wait 15
+tp @s 4.5 -60 4.5 0 20
+wait 3
+inspect me
+press e
+wait 8
+slot item:minecraft:oxidized_copper_golem_statue
+wait 2
+slot inv:5
+wait 2
+press escape
+wait 3
+hotbar 6
+tooltip on
+wait 5
+shot d_item_tooltip
+tooltip off
+tp @s 2.5 -60 4.5 0 20
+wait 3
+lookpos 2.5 -60.0 6.5
+key use
+wait 10
+inspect block 2 -60 6
+lookpos 2.5 -59.6 6.5
+wait 20
+shot d_placed_jade
+# --- the Mascot: within 4 of the clock, running (setup pose), read at the next dawn: Crunch Week ---
+setblock -2 -60 3 minecraft:copper_golem_statue[copper_golem_pose=running,facing=south]
+time add 24000
+wait 10
+tp @s -2.5 -60 0.5 0 20
+wait 3
+lookpos -1.5 -59.6 3.5
+wait 20
+shot e_mascot_jade
+# Employee of the Month: the Clipboard bound to the clock, then sneaking on the Mascot
+item replace entity @s hotbar.5 with headinajar:clipboard
+hotbar 6
+tp @s 0.5 -60 1.5 0 20
+wait 3
+lookpos 0.5 -59.5 3.5
+key use
+wait 5
+tp @s -2.5 -60 0.5 0 20
+wait 3
+lookpos -1.5 -59.6 3.5
+sneak down
+key use
+wait 3
+shot e_employee
+key use
+wait 3
+shot e_vacant
+sneak up
+key use
+wait 3
+shot e_clipboard_refused
+inspect block -2 -60 3
+# --- Recall: the placed statue scraped to Unaffected (three axes) and woken (four) ---
+hotbar 4
+tp @s 2.5 -60 4.5 0 20
+wait 3
+lookpos 2.5 -59.6 6.5
+key use
+wait 5
+key use
+wait 5
+key use
+wait 5
+shot f_unaffected
+key use
+wait 10
+shot f_recalled
+inspect near copper_golem 6
+tp @s 2.5 -60 3.0 0 20
+wait 3
+lookpos 2.4 -59.4 6.4
+wait 20
+shot f_recalled_jade

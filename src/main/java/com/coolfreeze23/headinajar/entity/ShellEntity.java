@@ -429,8 +429,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
         // sized as the plain jar it is about to be (a pilot is player-sized in the cockpit)
         var box = passenger instanceof net.minecraft.world.entity.player.Player player && player.hasData(ModRegistry.JAR_STATE)
                 && player.getData(ModRegistry.JAR_STATE).form().isJarred()
-                ? (player.getData(ModRegistry.JAR_STATE).compact() ? com.coolfreeze23.headinajar.form.FormEvents.COMPACT_SIZE
-                        : com.coolfreeze23.headinajar.form.FormEvents.JAR_SIZE).makeBoundingBox(Vec3.ZERO)
+                ? com.coolfreeze23.headinajar.form.FormEvents.jarSize(player.getData(ModRegistry.JAR_STATE)).makeBoundingBox(Vec3.ZERO)
                 : passenger.getBoundingBox().move(passenger.position().reverse());
         double reach = vehicle.getBbWidth() / 2 + box.getXsize() / 2 + 0.1;
         // square to the box (whose sides are the world's axes), the side nearest behind the body first

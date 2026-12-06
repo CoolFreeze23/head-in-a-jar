@@ -1,9 +1,9 @@
 {
   "entity": "minecraft:creaking",
   "neck": [
-    0,
-    1.85,
-    0
+    -0.1875,
+    1.9375,
+    -0.0312
   ],
   "blood": "sap",
   "decay_per_minute": 0.0,

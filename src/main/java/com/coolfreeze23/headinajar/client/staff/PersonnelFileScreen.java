@@ -274,6 +274,12 @@ public final class PersonnelFileScreen extends Screen {
         // the jar's base on the window's floor, the jar filling the window (set up as the inventory draws its mob)
         pose.translate((WIN_X0 + WIN_X1) / 2f, WIN_Y1 - 0.5f, 50);
         float px = 34;
+        // 0.8.4: an oversize head is photographed in its Overflow Bell, the photographer stepping back to fit it in
+        int bell = com.coolfreeze23.headinajar.client.JarredHeadRenderer.bell(type, size, villagerData, jar);
+        if (bell > 0) {
+            int n = com.coolfreeze23.headinajar.client.JarredHeadRenderer.BELLS[bell - 1];
+            px *= Math.min(14.3f / (n + 6), 15.2f / (n + 8));
+        }
         pose.mulPose(new Matrix4f().scaling(px, px, -px));
         pose.mulPose(Axis.ZP.rotation((float) Math.PI));
         pose.mulPose(Axis.XP.rotationDegrees(-8));

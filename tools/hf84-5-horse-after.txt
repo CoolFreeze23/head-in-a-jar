@@ -1,0 +1,66 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit: the horse after film (walking, side and three-quarter) on the final fittings, with the before's cameras.
+# Setup verbs: hostify (spawn and saw a host), jar, mount, sync (finish the handshake so no text floats over the jar).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- horse at 0 0
+tp @s 6 -60 6
+wait 25
+hostify minecraft:horse 0 -60 0
+# the jar is made 30 blocks off, so the body it leaves behind starts out of the films (it walks back in after
+# about a minute: the three-quarter film is cut before it does); slimes from the world's first ticks are cleared
+tp @s 0 -60 30
+wait 20
+jar
+wait 20
+# === horse
+report == HOST horse
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding horse
+kill @e[type=minecraft:slime]
+look 0 0
+wait 20
+hud off
+watch follow 4.4 1.5 0 90 8
+wait 8
+shot horse_side
+watch follow 3.1 1.8 3.1 135 12
+wait 8
+shot horse_tq
+watch follow 0 1.5 4.4 180 8
+wait 8
+shot horse_front
+watch follow 4.4 1.5 0 90 8
+wait 6
+kill @e[type=minecraft:slime]
+frames horse_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 15
+watch follow 3.1 1.8 3.1 135 12
+wait 6
+kill @e[type=minecraft:slime]
+frames horse_walk_tq 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+hud on
+kill @e[type=minecraft:horse,limit=1,sort=nearest]
+wait 25
+report == done

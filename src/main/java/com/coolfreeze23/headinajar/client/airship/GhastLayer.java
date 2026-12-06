@@ -241,6 +241,8 @@ public class GhastLayer<T extends LivingEntity, M extends EntityModel<T>> extend
     private static void booster(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity ghast, GhastLooks.State s, float pt) {
         Entity jar = ghast.level().getEntity(s.boardedBy);
         if (jar == null || jar.getVehicle() != ghast) return;
+        // a hosted happy ghast carries its jar in its own fitting (0.8.4), not on the booster seat
+        if (com.coolfreeze23.headinajar.client.hostfit.HostFit.of(ghast) != null && com.coolfreeze23.headinajar.client.body.HostFx.headHidden(ghast)) return;
         float yaw = Mth.rotLerp(pt, ghast.yBodyRotO, ghast.yBodyRot);
         pose.pushPose();
         // undo the renderer's own steps (rotY(180 - yaw), the flip, its 4x, the 1.501 drop): world axes at the ghast

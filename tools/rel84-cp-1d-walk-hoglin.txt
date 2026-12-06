@@ -1,0 +1,268 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 30
+@clean
+# 0.8.4 client pass 1d (the second half of pass 1): a hosted ravager's bite (HostEvents.hit sends entity event 4), then a hosted iron golem's and a
+# hosted hoglin's blow. Real input: the jar boards each host by use, attacks the target by the attack key (and, on the
+# ravager, again and again while walking forward, to see whether it stops after a bite), gets down by sneaking.
+# Setup (named): noon frozen, Easy (the ravager and the hoglin are monsters: Peaceful removes them), mobs off,
+# resistance; the hosts made by `hostify` (a mob sawn into a host); the player made a jar by `jar`; the host's sync set
+# to 100 by `sync` (its legs wait for the handshake otherwise); the target a bat held still in the air (NoAI,
+# NoGravity, 200 health) at the rider's eye height, small so the third-person front camera sees past it; the camera's
+# views; night by /time; the aim by lookat.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+jar
+wait 10
+# --- the ravager's bite, the bat over its head height (2.4 ahead) so the front camera sees the neck under it ---
+tp @s 0 -60 4 180 0
+wait 5
+hostify minecraft:ravager 0 -60 0
+wait 5
+tp @s 0.5 -60 3.5 180 0
+wait 5
+lookat ravager 1
+key use
+wait 20
+sync 100
+look 180 0
+wait 5
+riding ravager
+execute at @e[type=minecraft:ravager,limit=1] rotated 180 0 run summon minecraft:bat ^ ^2.25 ^2.4 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["walk"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+wait 5
+lookat bat 0.45
+hud off
+view 2
+wait 10
+shot b_rav2_day_before
+frames f_rav2_day 40
+wait 3
+key attack
+wait 40
+lookat bat 0.45
+key attack
+wait 3
+burst b_rav2_day 6
+wait 20
+time set 18000
+wait 20
+lookat bat 0.45
+frames f_rav2_night 40
+wait 3
+key attack
+wait 40
+time set 6000
+view 0
+hud on
+inspect near bat 6
+# --- the ravager walking: does it stand still after a bite? Forward held 70 ticks; the bat 3 blocks ahead over the
+# ravager's height (so it never blocks it); a bite every 12 ticks; the ravager's position read every tick ---
+look 180 0
+execute at @e[type=minecraft:ravager,limit=1] rotated 180 0 run tp @e[tag=walk] ^ ^2.25 ^3.5
+wait 5
+lookat bat 0.45
+view 2
+hud off
+wait 5
+frames f_rav_walk2 80
+key forward down
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+lookat bat 0.45
+key attack
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+inspect near ravager 12
+key forward up
+wait 5
+inspect near ravager 12
+inspect near bat 12
+view 0
+hud on
+# the same walk with no bite, for comparison
+look 180 0
+key forward down
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+inspect near ravager 40
+key forward up
+wait 5
+sneak
+wait 20
+kill @e[type=minecraft:bat]
+tp @e[type=minecraft:ravager] 0 -60 60
+# --- hoglin (next to it first: the saw reaches only so far) ---
+tp @s 20.5 -60 3.5 180 0
+wait 5
+hostify minecraft:hoglin 20 -60 0
+wait 5
+# (a hoglin is born a baby one time in five, and a baby is no host: say which; kept from zombifying in the Overworld)
+inspect near hoglin 6
+execute as @e[type=minecraft:hoglin] run data merge entity @s {IsImmuneToZombification:1b}
+kill @e[type=minecraft:bat]
+summon minecraft:bat 20.5 -58.85 -2.1 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["hog"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 20.5 -60 3.5 180 0
+wait 5
+lookat hoglin 1
+key use
+wait 20
+sync 100
+riding hoglin
+inspect me
+lookat bat 0.45
+wait 5
+hud off
+view 2
+wait 10
+shot b_hog_day_before
+frames f_hog_day 40
+wait 3
+key attack
+wait 40
+inspect near bat 6
+view 1
+wait 5
+lookat bat 0.45
+key attack
+burst b_hog_day_back 8
+wait 20
+view 0
+hud on
+lookat bat 0.45
+lookat bat 0.45
+key attack
+wait 3
+shot b_hog_day_fp
+wait 20
+time set 18000
+wait 20
+hud off
+view 2
+lookat bat 0.45
+wait 5
+frames f_hog_night 40
+wait 3
+key attack
+wait 40
+view 0
+hud on
+time set 6000
+inspect near bat 6
+sneak
+wait 20

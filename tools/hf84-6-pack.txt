@@ -1,0 +1,387 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit with a model-replacing resource pack (Fresh Animations): six common hosts, the audit cameras.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+# --- horse at 0 0
+tp @s 6 -60 6
+wait 20
+wait 5
+hostify minecraft:horse 0 -60 0
+wait 5
+# --- cow at 280 -280
+tp @s 286 -60 -274
+wait 20
+wait 5
+hostify minecraft:cow 280 -60 -280
+wait 5
+# --- sheep at 320 -320
+tp @s 326 -60 -314
+wait 20
+wait 5
+hostify minecraft:sheep 320 -60 -320
+wait 5
+# --- wolf at 560 -560
+tp @s 566 -60 -554
+wait 20
+wait 5
+hostify minecraft:wolf 560 -60 -560
+wait 5
+# --- zombie at 480 -480
+tp @s 486 -60 -474
+wait 20
+fill 468 -51 -492 492 -51 -468 minecraft:smooth_stone
+fill 468 -52 -492 492 -52 -468 minecraft:light[level=15]
+fill 468 -56 -492 492 -56 -468 minecraft:light[level=15]
+wait 5
+hostify minecraft:zombie 480 -60 -480
+wait 5
+# --- spider at 640 -640
+tp @s 646 -60 -634
+wait 20
+wait 5
+hostify minecraft:spider 640 -60 -640
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+# === horse
+report == HOST horse
+tp @s 0.5 -58 -1.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding horse
+look 0 0
+wait 25
+hud off
+watch follow 0.00 2.17 4.81 180 6
+wait 6
+shot horse_front
+watch follow 4.81 2.17 0.00 90 6
+wait 6
+shot horse_side
+watch follow 0.00 2.17 -4.81 0 6
+wait 6
+shot horse_back
+watch follow 3.46 2.17 3.46 135 6
+wait 6
+shot horse_tq
+watch follow 7.07 3.18 7.07 135 9
+wait 6
+shot horse_far
+watch follow 1.81 2.96 1.81 135 10
+wait 6
+shot horse_close
+watch follow 3.46 2.17 3.46 135 6
+time set 18000
+wait 25
+shot horse_night
+time set 6000
+wait 25
+watch follow 4.81 2.17 0.00 90 6
+wait 4
+walk 1
+wait 6
+burst horse_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot horse_rider3p
+view 0
+look 0 35
+wait 6
+shot horse_rider1p
+hud on
+kill @e[type=minecraft:horse,limit=1,sort=nearest]
+wait 25
+# === cow
+report == HOST cow
+tp @s 280.5 -58 -281.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding cow
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.77 3.68 180 7
+wait 6
+shot cow_front
+watch follow 3.68 1.77 0.00 90 7
+wait 6
+shot cow_side
+watch follow 0.00 1.77 -3.68 0 7
+wait 6
+shot cow_back
+watch follow 2.65 1.77 2.65 135 7
+wait 6
+shot cow_tq
+watch follow 7.07 2.84 7.07 135 9
+wait 6
+shot cow_far
+watch follow 1.61 2.34 1.61 135 11
+wait 6
+shot cow_close
+watch follow 2.65 1.77 2.65 135 7
+time set 18000
+wait 25
+shot cow_night
+time set 6000
+wait 25
+watch follow 3.68 1.77 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst cow_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot cow_rider3p
+view 0
+look 0 35
+wait 6
+shot cow_rider1p
+hud on
+kill @e[type=minecraft:cow,limit=1,sort=nearest]
+wait 25
+# === sheep
+report == HOST sheep
+tp @s 320.5 -58 -321.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding sheep
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.62 3.36 180 7
+wait 6
+shot sheep_front
+watch follow 3.36 1.62 0.00 90 7
+wait 6
+shot sheep_side
+watch follow 0.00 1.62 -3.36 0 7
+wait 6
+shot sheep_back
+watch follow 2.42 1.62 2.42 135 7
+wait 6
+shot sheep_tq
+watch follow 7.07 2.70 7.07 135 9
+wait 6
+shot sheep_far
+watch follow 1.61 2.09 1.61 135 11
+wait 6
+shot sheep_close
+watch follow 2.42 1.62 2.42 135 7
+time set 18000
+wait 25
+shot sheep_night
+time set 6000
+wait 25
+watch follow 3.36 1.62 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst sheep_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot sheep_rider3p
+view 0
+look 0 35
+wait 6
+shot sheep_rider1p
+hud on
+kill @e[type=minecraft:sheep,limit=1,sort=nearest]
+wait 25
+# === wolf
+report == HOST wolf
+tp @s 560.5 -58 -561.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding wolf
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.73 3.39 180 7
+wait 6
+shot wolf_front
+watch follow 3.39 1.73 0.00 90 7
+wait 6
+shot wolf_side
+watch follow 0.00 1.73 -3.39 0 7
+wait 6
+shot wolf_back
+watch follow 2.44 1.73 2.44 135 7
+wait 6
+shot wolf_tq
+watch follow 7.07 2.81 7.07 135 9
+wait 6
+shot wolf_far
+watch follow 1.49 2.27 1.49 135 12
+wait 6
+shot wolf_close
+watch follow 2.44 1.73 2.44 135 7
+time set 18000
+wait 25
+shot wolf_night
+time set 6000
+wait 25
+watch follow 3.39 1.73 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst wolf_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot wolf_rider3p
+view 0
+look 0 35
+wait 6
+shot wolf_rider1p
+hud on
+kill @e[type=minecraft:wolf,limit=1,sort=nearest]
+wait 25
+# === zombie
+report == HOST zombie
+tp @s 480.5 -58 -481.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding zombie
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.84 3.62 180 7
+wait 6
+shot zombie_front
+watch follow 3.62 1.84 0.00 90 7
+wait 6
+shot zombie_side
+watch follow 0.00 1.84 -3.62 0 7
+wait 6
+shot zombie_back
+watch follow 2.61 1.84 2.61 135 7
+wait 6
+shot zombie_tq
+watch follow 7.07 2.91 7.07 135 9
+wait 6
+shot zombie_far
+watch follow 1.49 2.46 1.49 135 12
+wait 6
+shot zombie_close
+watch follow 2.61 1.84 2.61 135 7
+time set 18000
+wait 25
+shot zombie_night
+time set 6000
+wait 25
+watch follow 3.62 1.84 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst zombie_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot zombie_rider3p
+view 0
+look 0 35
+wait 6
+shot zombie_rider1p
+hud on
+kill @e[type=minecraft:zombie,limit=1,sort=nearest]
+wait 25
+# === spider
+report == HOST spider
+tp @s 640.5 -58 -641.5
+wait 15
+mount
+wait 30
+sync 100
+wait 30
+riding spider
+look 0 0
+wait 25
+hud off
+watch follow 0.00 1.45 3.32 180 7
+wait 6
+shot spider_front
+watch follow 3.32 1.45 0.00 90 7
+wait 6
+shot spider_side
+watch follow 0.00 1.45 -3.32 0 7
+wait 6
+shot spider_back
+watch follow 2.39 1.45 2.39 135 7
+wait 6
+shot spider_tq
+watch follow 7.07 2.53 7.07 135 9
+wait 6
+shot spider_far
+watch follow 1.81 1.77 1.81 135 10
+wait 6
+shot spider_close
+watch follow 2.39 1.45 2.39 135 7
+time set 18000
+wait 25
+shot spider_night
+time set 6000
+wait 25
+watch follow 3.32 1.45 0.00 90 7
+wait 4
+walk 1
+wait 6
+burst spider_walk 12
+walk 0
+wait 4
+watch off
+view 1
+look 0 15
+wait 6
+shot spider_rider3p
+view 0
+look 0 35
+wait 6
+shot spider_rider1p
+hud on
+kill @e[type=minecraft:spider,limit=1,sort=nearest]
+wait 25
+report == done

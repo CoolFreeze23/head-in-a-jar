@@ -1,0 +1,6 @@
+{
+  "parent": "headinajar:block/downsizing_tank_lamp_lit",
+  "textures": {
+    "lens": "headinajar:block/machine/kit/lamp_ready"
+  }
+}

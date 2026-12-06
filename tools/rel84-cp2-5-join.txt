@@ -1,0 +1,193 @@
+@join 127.0.0.1:25790 play
+@observe 30
+# 0.8.4 client pass 2, item 5: a game joins a dedicated server (both with Vanilla Backport); run by a 0.8.4 game on a
+# 0.8.3 server (the Clipboard's tabs: is Contract Sorting hidden? the host fittings and 1:1 heads there), and as
+# controls by a 0.8.4 game on a 0.8.4 server and a 0.8.3 game on the 0.8.3 server.
+# Real input: the Time Clock placed, the Clipboard bound and opened, its tabs listed; a horse, a ghast and a cat sawn
+# into hosts by hand; the player's jar boards each by use.
+# Setup (chat commands as an operator): noon frozen, mobs off, mob loot off, items given; jarred heads set down by
+# /setblock and /data (a chicken, a bat, a cat, a bee, a parrot) for the 1:1 look; each mob summoned held still with
+# its health low (so the saw takes it); the head taken off by /headoffice separate (the Separation Chair is the way in
+# play); the player into the jar by the swap key; the jar moved to each host by /tp; each host killed to get the jar off before the next; night by /time.
+wait 100
+hud on
+shot j_in
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+gamerule doMobLoot false
+time set 6000
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+wait 10
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with headinajar:surgical_saw
+tp @s 0.5 -60 -2.5 0 30
+wait 40
+# --- the clock, the Clipboard bound and opened: its tabs ---
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+look 0 -90
+key use
+wait 15
+widgets
+shot j_clipboard
+press escape
+wait 5
+# --- 1:1 heads: five small creatures' heads set down in a row ---
+setblock -4 -60 -6 headinajar:jarred_head[facing=south]
+setblock -2 -60 -6 headinajar:jarred_head[facing=south]
+setblock 0 -60 -6 headinajar:jarred_head[facing=south]
+setblock 2 -60 -6 headinajar:jarred_head[facing=south]
+setblock 4 -60 -6 headinajar:jarred_head[facing=south]
+wait 5
+data merge block -4 -60 -6 {Type:"minecraft:chicken"}
+data merge block -2 -60 -6 {Type:"minecraft:bat"}
+data merge block 0 -60 -6 {Type:"minecraft:cat"}
+data merge block 2 -60 -6 {Type:"minecraft:bee"}
+data merge block 4 -60 -6 {Type:"minecraft:parrot"}
+wait 20
+tp @s 0.5 -59 -3.0 180 20
+wait 20
+hud off
+shot h_heads_row
+tp @s -3.0 -59.6 -4.4 180 30
+wait 15
+shot h_heads_chicken_bat
+tp @s 3.0 -59.6 -4.4 180 30
+wait 15
+shot h_heads_bee_parrot
+hud on
+# --- three hosts sawn by hand: a horse, a ghast (on the ground), a cat ---
+summon minecraft:horse 0.5 -60 12.5 {NoAI:1b,Health:1f,Rotation:[180f,0f]}
+summon minecraft:ghast 12.5 -60 12.5 {NoAI:1b,Health:1f,Rotation:[180f,0f]}
+summon minecraft:cat -8.5 -60 12.5 {NoAI:1b,Health:1f,Rotation:[180f,0f]}
+wait 20
+hotbar 3
+tp @s 0.5 -60 9.5 0 0
+wait 10
+lookat horse 1.0
+key use
+wait 30
+tp @s 12.5 -60 8.0 0 0
+wait 10
+lookat ghast 1.5
+key use
+wait 30
+tp @s -8.5 -60 10.5 0 0
+wait 10
+lookat cat 0.3
+key use
+wait 30
+hotbar 9
+# the empty hosts with their fittings
+hud off
+tp @s 4.5 -58.5 8.5 45 15
+wait 15
+lookat horse 1.6
+wait 5
+shot f_horse_empty
+tp @s 19.5 -56.5 5.5 45 15
+wait 15
+lookat ghast 4
+wait 5
+shot f_ghast_empty
+tp @s -6.0 -59.3 10.0 45 25
+wait 15
+lookat cat 0.4
+wait 5
+shot f_cat_empty
+hud on
+# --- the head taken off; the jar boards each host by use ---
+tp @s 0.5 -60 9.0 0 0
+wait 10
+headoffice separate @s
+wait 40
+shot j_separated
+# the player goes into the head set down (the body stays where it stood)
+key swap
+wait 40
+shot j_in_jar
+# the body left standing is moved out of the way (the jar would climb back onto it)
+tp @e[type=headinajar:headless_body] -40 -60 40
+wait 10
+tp @s 0.5 -60 9.0 0 0
+wait 20
+lookat horse 1.0
+key use
+wait 40
+hud off
+view 2
+wait 20
+shot r_horse_front3p
+view 1
+wait 20
+shot r_horse_back3p
+view 0
+look 0 10
+wait 15
+shot r_horse_1p
+look 0 60
+wait 10
+shot r_horse_1p_down
+hud on
+kill @e[type=minecraft:horse]
+wait 40
+tp @s 12.5 -60 8.5 0 0
+wait 20
+lookat ghast 1.5
+key use
+wait 40
+hud off
+view 2
+wait 20
+shot r_ghast_front3p
+view 1
+wait 20
+shot r_ghast_back3p
+view 0
+look 0 10
+wait 15
+shot r_ghast_1p
+look 0 60
+wait 10
+shot r_ghast_1p_down
+time set 18000
+wait 40
+view 2
+wait 20
+shot r_ghast_front3p_night
+view 0
+time set 6000
+wait 30
+hud on
+kill @e[type=minecraft:ghast]
+wait 60
+tp @s -8.5 -60 10.5 0 0
+wait 20
+lookat cat 0.3
+key use
+wait 40
+hud off
+view 2
+wait 20
+shot r_cat_front3p
+view 1
+wait 20
+shot r_cat_back3p
+view 0
+hud on
+key chat
+wait 3
+type /headoffice status
+press enter
+wait 30
+shot j_end

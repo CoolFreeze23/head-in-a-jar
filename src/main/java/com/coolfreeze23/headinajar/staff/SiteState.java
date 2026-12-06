@@ -32,6 +32,19 @@ public final class SiteState {
     };
     /** A striking site's demands as the Roster shows them, one line a striker (the strikes fill it). */
     public static java.util.function.Function<TimeClockBlockEntity, List<net.minecraft.network.chat.Component>> demands = c -> List.of();
+    /**
+     * 0.8.4: lines the Roster shows under its staff whether or not the site is on strike (the Headcount Question's
+     * automation line). Sent with the strike's demands; an older client shows them only during a strike.
+     */
+    public static final List<java.util.function.Function<TimeClockBlockEntity, List<net.minecraft.network.chat.Component>>> ROSTER_NOTES = new ArrayList<>();
+
+    /** The Roster's notes for a clock, after {@code first} (the strike's demands, or nothing). */
+    public static List<net.minecraft.network.chat.Component> withNotes(TimeClockBlockEntity clock, List<net.minecraft.network.chat.Component> first) {
+        if (ROSTER_NOTES.isEmpty()) return first;
+        List<net.minecraft.network.chat.Component> out = new ArrayList<>(first);
+        for (var f : ROSTER_NOTES) out.addAll(f.apply(clock));
+        return out;
+    }
     /** Run for each clock right after its dawn (every worker on its roster has had theirs): the strike test. */
     public static final List<Consumer<TimeClockBlockEntity>> AFTER_DAWN = new ArrayList<>();
 

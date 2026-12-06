@@ -1,0 +1,74 @@
+# Host Fit cost: twelve headless hosts (12 species with fittings) in a two-row pen 9 to 14 blocks north of the camera,
+# frozen; the empty view west as the control. Three 15-second windows of each, interleaved by turning the camera.
+# Run with GAME_EXCLUSIVE=1 on the build before the fittings and the build after, alternately.
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 20
+@clean
+wait 60
+/time set 6000
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+hud off
+fpscap 260 vsync 0
+hostify minecraft:horse -9 -60 -9
+wait 5
+hostify minecraft:cow -5 -60 -9
+wait 5
+hostify minecraft:sheep -2 -60 -9
+wait 5
+hostify minecraft:wolf 2 -60 -9
+wait 5
+hostify minecraft:chicken 5 -60 -9
+wait 5
+hostify minecraft:zombie 8 -60 -9
+wait 5
+hostify minecraft:skeleton -9 -60 -14
+wait 5
+hostify minecraft:iron_golem -5 -60 -14
+wait 5
+hostify minecraft:ravager -2 -60 -14
+wait 5
+hostify minecraft:spider 2 -60 -14
+wait 5
+hostify minecraft:creeper 5 -60 -14
+wait 5
+hostify minecraft:villager 8 -60 -14
+wait 5
+/effect give @e[type=!player] minecraft:slowness infinite 255 true
+/tp @s 0.5 -59 0.5 180 8
+wait 200
+shot bench_pen
+look 90 5
+wait 40
+bench start empty1
+wait 300
+bench stop
+look 180 8
+wait 40
+bench start hosts1
+wait 300
+bench stop
+look 90 5
+wait 40
+bench start empty2
+wait 300
+bench stop
+look 180 8
+wait 40
+bench start hosts2
+wait 300
+bench stop
+look 90 5
+wait 40
+bench start empty3
+wait 300
+bench stop
+look 180 8
+wait 40
+bench start hosts3
+wait 300
+bench stop
+report == done

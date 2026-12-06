@@ -1,0 +1,17 @@
+{
+  "name": "O Tanque de Enxugamento",
+  "icon": "headinajar:downsizing_tank",
+  "category": "headinajar:life_support",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "headinajar:downsizing_tank",
+      "text": "Uma cabeça no pote, uma Esponja seca e Soro Craniano; cerca de um minuto a 20 FE/t. Saem a cabeça num Pote Reduzido e uma Esponja Molhada."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sua própria cabeça: sendo o pote, use o Tanque (agachado, abre a tela). Ponha antes a esponja e o soro. Favor não se mexer: saiu do tanque, parou, e a esponja fica com o que tirou.$(br2)Cabeça enxugada tem dois encaixes de módulo (o terceiro volta ao almoxarifado), 600 mB de soro e vidro fino. A gerência não é enxugada. A Reidratação no Berço de Suporte Vital desfaz."
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "entity": "minecraft:camel_husk",
   "neck": [
     0,
-    2.15,
-    0.7
+    2.6562,
+    1.3438
   ],
   "blood": "grave",
   "decay_per_minute": 0.0,

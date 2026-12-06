@@ -1,0 +1,215 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing check 3: sizes changing hands on one cat, and a downsized head on a horse, every frame from a fixed
+# three-quarter camera. On the cat, five rounds of: the stand-in (a downsized jar) gets off (its sneak); this player
+# (a full-size jar) boards by real input (the empty cat kept the small fitting; it must switch to the full-size yoke
+# on the frame this rider is there or one later); this player gets off (sneak); the stand-in boards again by its
+# right-click (watcher order: the small fitting from the first frame its jar is there). Then this player is
+# downsized and boards a horse five times by real input: the Reducer Bushing under the small jar on every frame,
+# never a bare yoke. Setup verbs: hostify, jar, the stand-in's form jar, the operator's downsize, mount (the stand-in's
+# first boarding), sync, bystander tp (moving the stand-in off the cat's spot so this player's click finds the cat).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:horse 40 -60 0
+wait 5
+bystander spawn 0 -60 -2 0
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+cmdout headoffice downsize Bystander
+wait 10
+tp @s 0 -60 -30
+wait 10
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+wait 5
+hud off
+# === cat
+report == HOST cat (stand-in downsized, this player full-size)
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 5
+tp @s 0.5 -60 -1.5 0 0
+wait 10
+lookat cat 0.3
+key use
+wait 20
+sync 100
+key sneak hold 3
+wait 15
+bystander tp -0.7 -60 0.5 270
+wait 5
+bystander useentity nearest cat
+wait 20
+bystander state
+watch 2.6 -58.55 2.6 135 15
+time set 6000
+wait 30
+shot swap_start
+frames swap_cat 330
+wait 3
+report cat round 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 8
+bystander tp -0.7 -60 0.5 270
+wait 3
+riding before_1
+lookat cat 0.3
+key use
+wait 14
+riding full_1
+key sneak hold 3
+wait 8
+bystander useentity nearest cat
+wait 14
+bystander state
+report cat round 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 8
+bystander tp -0.7 -60 0.5 270
+wait 3
+riding before_2
+lookat cat 0.3
+key use
+wait 14
+riding full_2
+key sneak hold 3
+wait 8
+bystander useentity nearest cat
+wait 14
+bystander state
+report cat round 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 8
+bystander tp -0.7 -60 0.5 270
+wait 3
+riding before_3
+lookat cat 0.3
+key use
+wait 14
+riding full_3
+key sneak hold 3
+wait 8
+bystander useentity nearest cat
+wait 14
+bystander state
+report cat round 4
+bystander sneak on
+wait 3
+bystander sneak off
+wait 8
+bystander tp -0.7 -60 0.5 270
+wait 3
+riding before_4
+lookat cat 0.3
+key use
+wait 14
+riding full_4
+key sneak hold 3
+wait 8
+bystander useentity nearest cat
+wait 14
+bystander state
+report cat round 5
+bystander sneak on
+wait 3
+bystander sneak off
+wait 8
+bystander tp -0.7 -60 0.5 270
+wait 3
+riding before_5
+lookat cat 0.3
+key use
+wait 14
+riding full_5
+key sneak hold 3
+wait 8
+bystander useentity nearest cat
+wait 14
+bystander state
+wait 15
+watch off
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander tp 0 -60 -10 0
+# === horse
+report == HOST horse (this player downsized)
+headoffice downsize @s
+wait 25
+tp @s 40.5 -60 -1.5 0 0
+wait 10
+lookat horse 0.8
+key use
+wait 20
+riding horse_first
+sync 100
+watch 43.4 -57.9 3.4 135 15
+time set 6000
+wait 30
+shot horse_start
+frames swap_horse 200
+wait 3
+report horse cycle 1
+key sneak hold 3
+wait 12
+lookat horse 0.8
+key use
+wait 16
+riding horse_1
+report horse cycle 2
+key sneak hold 3
+wait 12
+lookat horse 0.8
+key use
+wait 16
+riding horse_2
+report horse cycle 3
+key sneak hold 3
+wait 12
+lookat horse 0.8
+key use
+wait 16
+riding horse_3
+report horse cycle 4
+key sneak hold 3
+wait 12
+lookat horse 0.8
+key use
+wait 16
+riding horse_4
+report horse cycle 5
+key sneak hold 3
+wait 12
+lookat horse 0.8
+key use
+wait 16
+riding horse_5
+wait 20
+watch off

@@ -87,6 +87,8 @@ public final class Jobs {
                 case WorkTable.FARMING -> Farming.think(level, mob, d, spec, card);
                 case WorkTable.SECURITY -> Security.think(level, mob, d, spec, card);
                 case WorkTable.SURVEY -> Survey.think(level, mob, d, spec, card);
+                // 0.8.4: the copper golem's own method (the Mailroom)
+                case WorkTable.CONTRACT_SORTING -> ContractSorting.think(level, mob, d, spec, card);
                 default -> {
                 }
             }
@@ -181,6 +183,8 @@ public final class Jobs {
         String job = card.order().job();
         Component species = mob.getType().getDescription(), jobName = com.coolfreeze23.headinajar.supplier.Lines.of("staff.headinajar.job." + job);
         if (spec == null) return new Object[]{"card.cannot", species, jobName};
+        // 0.8.4: Contract Sorting is read by a copper golem's body, whatever head it wears (the Mailroom)
+        if (job.equals(WorkTable.CONTRACT_SORTING)) return ContractSorting.refusal(mob, card);
         // 0.8.1: a Survey card takes a nose, and a seconded nose a pig to root for it
         if (job.equals(WorkTable.SURVEY)) {
             String no = Survey.refusal(mob, spec);
@@ -263,7 +267,11 @@ public final class Jobs {
     static float pace(Mob mob, WorkTable.Spec spec, String job) {
         float a = spec.speed(job);
         return Math.max(0.1f, (a <= 0 ? 1 : a) * morale(mob) * com.coolfreeze23.headinajar.staff.work.GradeWork.speed(mob)
-                * com.coolfreeze23.headinajar.staff.DeskDressing.speed(mob));
+                * com.coolfreeze23.headinajar.staff.DeskDressing.speed(mob)
+                // 0.8.4: a Security detail in uniform (the Uniform Allowance)
+                * com.coolfreeze23.headinajar.staff.work.Uniforms.pace(mob, job)
+                // 0.8.4: Crunch Week a tenth faster, Wellness Week a tenth slower (the Mascot)
+                * com.coolfreeze23.headinajar.copper.Mascot.speed(mob));
     }
 
     /** Ticks an action takes at this pace. */

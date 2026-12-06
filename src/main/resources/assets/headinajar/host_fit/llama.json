@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "entity": "minecraft:llama",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "head",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      -14.0,
+      -3.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.7
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "stables_cuff",
+      "texture": "stables_cuff",
+      "bones": [
+        "llama"
+      ],
+      "bone": {
+        "field": "head",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        -14.0,
+        -3.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

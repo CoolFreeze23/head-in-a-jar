@@ -68,7 +68,9 @@ public final class Secondment {
             "sniffer_pig", "villager_llama", "wandering_trader_camel", "piglin_strider",
             // 0.8.1: the sniffer's head on other bodies, other heads on the sniffer's body, and Truffle Season's second line
             "sniffer_wolf", "sniffer_camel", "sniffer_chicken", "zombie_sniffer", "villager_sniffer", "skeleton_sniffer",
-            "warden_sniffer", "sniffer_pig_truffle");
+            "warden_sniffer", "sniffer_pig_truffle",
+            // 0.8.4: heads on a copper golem's body (seconded copper golems)
+            "allay_copper_golem", "iron_golem_copper_golem", "copper_golem_copper_golem");
     /** The second line of the sniffer head on a pig: said once, the first time its Rooting joins a Survey (0.8.1). */
     public static final String TRUFFLE = "sniffer_pig_truffle";
     /** The vanilla heads that are trophies, not colleagues. */

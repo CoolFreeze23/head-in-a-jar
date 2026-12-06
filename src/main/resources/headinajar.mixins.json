@@ -34,7 +34,9 @@
     "DiscontinuedRecordMixin",
     "BrushableFindMixin",
     "BargeMixin",
-    "DriedGhastCraftMixin"
+    "DriedGhastCraftMixin",
+    "OversizeUseMixin",
+    "OversizePickMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -49,6 +51,7 @@
     "ChatLiftMixin",
     "genes.BambooSitMixin",
     "WalkInPlaceMixin",
-    "LivingRendererPoseMixin"
+    "LivingRendererPoseMixin",
+    "HierarchicalModelPoseMixin"
   ]
 }

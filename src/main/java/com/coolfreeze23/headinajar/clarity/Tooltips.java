@@ -58,6 +58,14 @@ public final class Tooltips {
                 long minutes = (long) max * Config.SALINE_DRAIN_SECONDS.get() / 60;
                 add(tip, Component.translatable("tooltip.headinajar.clarity.saline.lasts", max, minutes / 60, minutes % 60));
             }
+        } else if (stack.is(ModRegistry.REDUCED_JAR.get())) {
+            // 0.8.4: what the Reduced Jar is, and that it is not the Compact Jar
+            add(tip, Component.translatable("item.headinajar.reduced_jar.desc"));
+        } else if (stack.is(ModRegistry.DOWNSIZING_TANK_ITEM.get())) {
+            // 0.8.4: what the Downsizing Tank does, then what it takes and what undoes it (each line goes in under the
+            // name, so the second is put in first)
+            add(tip, Component.translatable("block.headinajar.downsizing_tank.desc2"));
+            add(tip, Component.translatable("block.headinajar.downsizing_tank.desc"));
         } else if (stack.is(ModRegistry.GLASS_PATCH.get())) {
             add(tip, Component.translatable("tooltip.headinajar.clarity.patch", 5));
         } else if (stack.is(ModRegistry.REPLACEMENT_BLADE.get())) {

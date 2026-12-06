@@ -1,0 +1,4 @@
+@join 127.0.0.1:25790
+# 0.8.4 client pass 4b: a game joins a dedicated server and reports how the connection ended (run by a 0.8.3 game on a
+# 0.8.4 server: it should stop at "Connection Lost" naming the new keys).
+wait 20

@@ -1,0 +1,393 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, last looks 1: the twelve small bodies with a downsized head in their small fitting, side and
+# three-quarter, at real night (midnight, the sky dark). The rider is the stand-in player (downsized), so the camera
+# (this player, a spectator, riding nothing) has no night vision from the body: the fox, cave spider and bat give
+# their rider night vision, and a camera that rides sees with it.
+# Run with the server option headlessChicken = false (run-smoke/config/headinajar-server.toml): a chicken host
+# otherwise runs its laps and is out of reach or out of frame by its turn.
+# Setup verbs (named): hostify (spawn and saw a host), the stand-in's form jar, the operator's downsize, mount
+# (the stand-in boards the nearest host), sync (no text over the jar); the nautili in a water tank, NoAI; the host
+# killed to get the stand-in off before the next one.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+effect give @s minecraft:water_breathing infinite 0 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:ocelot 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:fox 80 -60 0
+wait 5
+tp @s 126 -60 6
+wait 20
+hostify minecraft:wolf 120 -60 0
+wait 5
+tp @s 166 -60 6
+wait 20
+hostify minecraft:chicken 160 -60 0
+wait 5
+tp @s 206 -60 6
+wait 20
+hostify minecraft:cave_spider 200 -60 0
+wait 5
+tp @s 246 -60 6
+wait 20
+hostify minecraft:bat 240 -60 0
+wait 5
+tp @s 286 -60 6
+wait 20
+hostify minecraft:frog 280 -60 0
+wait 5
+tp @s 326 -60 6
+wait 20
+hostify minecraft:turtle 320 -60 0
+wait 5
+tp @s 366 -60 6
+wait 20
+hostify minecraft:copper_golem 360 -60 0
+wait 5
+fill 394 -62 -6 406 -55 6 minecraft:glass hollow
+fill 395 -61 -5 405 -56 5 minecraft:water
+fill 395 -55 -5 405 -55 5 minecraft:air
+tp @s 406 -60 6
+wait 20
+hostify minecraft:nautilus 400 -59 0
+wait 5
+execute as @e[type=minecraft:nautilus,x=395,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+fill 434 -62 -6 446 -55 6 minecraft:glass hollow
+fill 435 -61 -5 445 -56 5 minecraft:water
+fill 435 -55 -5 445 -55 5 minecraft:air
+tp @s 446 -60 6
+wait 20
+hostify minecraft:zombie_nautilus 440 -59 0
+wait 5
+execute as @e[type=minecraft:zombie_nautilus,x=435,y=-62,z=-5,dx=10,dy=8,dz=10] run data merge entity @s {NoAI:1b}
+kill @e[type=minecraft:slime]
+# the stand-in: a jar, downsized, ticked like a real player
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+effect give Bystander minecraft:water_breathing infinite 0 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+cmdout headoffice downsize Bystander
+wait 25
+bystander state
+gamemode spectator
+hud off
+view 0
+time set midnight
+wait 40
+# === cat
+report == HOST cat
+kill @e[type=minecraft:slime]
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 2.80 -61.12 0.50 90 8
+wait 25
+lookat cat 0.62
+wait 5
+shot cat_night_side
+tp @s 2.15 -60.82 2.15 135 14
+wait 15
+lookat cat 0.62
+wait 5
+shot cat_night_tq
+inspect near cat 6
+kill @e[type=minecraft:cat]
+wait 25
+# === ocelot
+report == HOST ocelot
+kill @e[type=minecraft:slime]
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 42.80 -61.12 0.50 90 8
+wait 25
+lookat ocelot 0.7
+wait 5
+shot ocelot_night_side
+tp @s 42.15 -60.82 2.15 135 14
+wait 15
+lookat ocelot 0.7
+wait 5
+shot ocelot_night_tq
+inspect near ocelot 6
+kill @e[type=minecraft:ocelot]
+wait 25
+# === fox
+report == HOST fox
+kill @e[type=minecraft:slime]
+bystander tp 80 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 83.03 -61.07 0.50 90 8
+wait 25
+lookat fox 0.72
+wait 5
+shot fox_night_side
+tp @s 82.31 -60.74 2.31 135 14
+wait 15
+lookat fox 0.72
+wait 5
+shot fox_night_tq
+inspect near fox 6
+kill @e[type=minecraft:fox]
+wait 25
+# === wolf
+report == HOST wolf
+kill @e[type=minecraft:slime]
+bystander tp 120 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 123.14 -61.05 0.50 90 8
+wait 25
+lookat wolf 0.83
+wait 5
+shot wolf_night_side
+tp @s 122.39 -60.70 2.39 135 14
+wait 15
+lookat wolf 0.83
+wait 5
+shot wolf_night_tq
+inspect near wolf 6
+kill @e[type=minecraft:wolf]
+wait 25
+# === chicken
+report == HOST chicken
+kill @e[type=minecraft:slime]
+bystander tp 160 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 162.80 -61.12 0.50 90 8
+wait 25
+lookat chicken 0.74
+wait 5
+shot chicken_night_side
+tp @s 162.15 -60.82 2.15 135 14
+wait 15
+lookat chicken 0.74
+wait 5
+shot chicken_night_tq
+inspect near chicken 6
+kill @e[type=minecraft:chicken]
+wait 25
+# === cave_spider
+report == HOST cave_spider
+kill @e[type=minecraft:slime]
+bystander tp 200 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 202.80 -61.12 0.50 90 8
+wait 25
+lookat cave_spider 0.63
+wait 5
+shot cave_spider_night_side
+tp @s 202.15 -60.82 2.15 135 14
+wait 15
+lookat cave_spider 0.63
+wait 5
+shot cave_spider_night_tq
+inspect near cave_spider 6
+kill @e[type=minecraft:cave_spider]
+wait 25
+# === bat
+report == HOST bat
+kill @e[type=minecraft:slime]
+bystander tp 240 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 242.80 -61.12 0.50 90 8
+wait 25
+lookat bat 0.55
+wait 5
+shot bat_night_side
+tp @s 242.15 -60.82 2.15 135 14
+wait 15
+lookat bat 0.55
+wait 5
+shot bat_night_tq
+inspect near bat 6
+kill @e[type=minecraft:bat]
+wait 25
+# === frog
+report == HOST frog
+kill @e[type=minecraft:slime]
+bystander tp 280 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 282.80 -61.12 0.50 90 8
+wait 25
+lookat frog 0.49
+wait 5
+shot frog_night_side
+tp @s 282.15 -60.82 2.15 135 14
+wait 15
+lookat frog 0.49
+wait 5
+shot frog_night_tq
+inspect near frog 6
+kill @e[type=minecraft:frog]
+wait 25
+# === turtle
+report == HOST turtle
+kill @e[type=minecraft:slime]
+bystander tp 320 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 323.49 -60.97 0.50 90 8
+wait 25
+lookat turtle 0.64
+wait 5
+shot turtle_night_side
+tp @s 322.64 -60.58 2.64 135 14
+wait 15
+lookat turtle 0.64
+wait 5
+shot turtle_night_tq
+inspect near turtle 6
+kill @e[type=minecraft:turtle]
+wait 25
+# === copper_golem
+report == HOST copper_golem
+kill @e[type=minecraft:slime]
+bystander tp 360 -60 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 363.38 -61.00 0.50 90 8
+wait 25
+lookat copper_golem 0.77
+wait 5
+shot copper_golem_night_side
+tp @s 362.56 -60.62 2.56 135 14
+wait 15
+lookat copper_golem 0.77
+wait 5
+shot copper_golem_night_tq
+inspect near copper_golem 6
+kill @e[type=minecraft:copper_golem]
+wait 25
+# === nautilus
+report == HOST nautilus
+kill @e[type=minecraft:slime]
+bystander tp 400 -58 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 403.95 -59.87 0.50 90 8
+wait 25
+lookat nautilus 0.92
+wait 5
+shot nautilus_night_side
+tp @s 402.97 -59.42 2.97 135 14
+wait 15
+lookat nautilus 0.92
+wait 5
+shot nautilus_night_tq
+# from outside the tank too (the camera in water sees vanilla's blue water fog, night or day)
+tp @s 408.5 -60 0.5 90 0
+wait 15
+lookat nautilus 0.92
+wait 5
+shot nautilus_night_out_side
+tp @s 407.5 -60 7.5 135 0
+wait 15
+lookat nautilus 0.92
+wait 5
+shot nautilus_night_out_tq
+inspect near nautilus 6
+kill @e[type=minecraft:nautilus]
+wait 25
+# === zombie_nautilus
+report == HOST zombie_nautilus
+kill @e[type=minecraft:slime]
+bystander tp 440 -58 -2 0
+wait 10
+mount bystander
+wait 30
+sync 100 bystander
+wait 10
+bystander state
+tp @s 443.95 -59.87 0.50 90 8
+wait 25
+lookat zombie_nautilus 0.92
+wait 5
+shot zombie_nautilus_night_side
+tp @s 442.97 -59.42 2.97 135 14
+wait 15
+lookat zombie_nautilus 0.92
+wait 5
+shot zombie_nautilus_night_tq
+# from outside the tank too (the camera in water sees vanilla's blue water fog, night or day)
+tp @s 448.5 -60 0.5 90 0
+wait 15
+lookat zombie_nautilus 0.92
+wait 5
+shot zombie_nautilus_night_out_side
+tp @s 447.5 -60 7.5 135 0
+wait 15
+lookat zombie_nautilus 0.92
+wait 5
+shot zombie_nautilus_night_out_tq
+inspect near zombie_nautilus 6
+kill @e[type=minecraft:zombie_nautilus]
+wait 25

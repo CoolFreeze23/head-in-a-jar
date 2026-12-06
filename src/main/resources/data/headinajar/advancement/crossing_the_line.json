@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:industrial_action",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "crossing_the_line"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sign"
+    },
+    "title": {
+      "translate": "advancements.headinajar.crossing_the_line.title",
+      "fallback": "Crossing the Line"
+    },
+    "description": {
+      "translate": "advancements.headinajar.crossing_the_line.description",
+      "fallback": "Have a strike name a copper golem that would not stop working"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

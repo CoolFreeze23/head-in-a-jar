@@ -34,19 +34,19 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Closure: Cloud Nine + Weeping Glands$(br)$(l)Conflicts (-15)$()$(br)Blaze Core + Gills$(br)Blaze Core + Axolotl Regrowth$(br)Ender Blink + Golem Frame$(br)Creeper Gland + Turtle Shell"
+      "text": "Closure: Cloud Nine + Weeping Glands$(br)Heritage Metal: Patina + Golem Frame$(br)$(l)Conflicts (-15)$()$(br)Blaze Core + Gills$(br)Blaze Core + Axolotl Regrowth$(br)Ender Blink + Golem Frame"
     },
     {
       "type": "patchouli:text",
-      "text": "Cat Eyes + Echolocation$(br)Snow Pounce + Rabbit Spring$(br)Roll Up + Spider Climb$(br)Pearl Digestion + Ender Blink$(br)Arctic Coat + Blaze Core$(br)Snow Trail + Blaze Core"
+      "text": "Creeper Gland + Turtle Shell$(br)Cat Eyes + Echolocation$(br)Snow Pounce + Rabbit Spring$(br)Roll Up + Spider Climb$(br)Pearl Digestion + Ender Blink$(br)Arctic Coat + Blaze Core"
     },
     {
       "type": "patchouli:text",
-      "text": "Undeath + Axolotl Regrowth$(br)Breaking and Entering + Hero's Blood$(br)Rehabilitated + Breaking and Entering$(br)Brute Strength + Gold Standard$(br)Spore Arrows + Rime Arrows$(br)Tongue + Spit Gland$(br)Bulldoze + Pollinator"
+      "text": "Snow Trail + Blaze Core$(br)Undeath + Axolotl Regrowth$(br)Breaking and Entering + Hero's Blood$(br)Rehabilitated + Breaking and Entering$(br)Brute Strength + Gold Standard$(br)Spore Arrows + Rime Arrows"
     },
     {
       "type": "patchouli:text",
-      "text": "Phase + Golem Frame$(br)Cloud Nine + Blaze Core"
+      "text": "Tongue + Spit Gland$(br)Bulldoze + Pollinator$(br)Phase + Golem Frame$(br)Cloud Nine + Blaze Core"
     }
   ]
 }

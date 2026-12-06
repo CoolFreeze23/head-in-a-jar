@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "entity": "minecraft:wolf",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "upperBody",
+      "path": ""
+    },
+    "at": [
+      1.0,
+      0.0,
+      7.0
+    ],
+    "rot": [
+      -90.0,
+      0.0,
+      0.0
+    ],
+    "upright": 0.85
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "stables_harness_small",
+      "texture": "stables_harness_small",
+      "bones": [
+        "wolf"
+      ],
+      "bone": {
+        "field": "upperBody",
+        "path": ""
+      },
+      "at": [
+        1.0,
+        0.0,
+        7.0
+      ],
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "stables_harness_small",
+      "texture": "stables_harness_small",
+      "bones": [
+        "socket"
+      ],
+      "seat": true
+    }
+  ],
+  "size": "reduced"
+}

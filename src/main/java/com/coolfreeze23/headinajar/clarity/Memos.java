@@ -102,7 +102,26 @@ public final class Memos {
         /** A graduate first seen following a worker (3.5). */
         SHADOWING("staffing/personnel"),
         // 0.8.3, Air Freight: the first happy ghast hired
-        AIR_FREIGHT("staffing/workforce");
+        AIR_FREIGHT("staffing/workforce"),
+        // 0.8.4, the Copper Workforce (entries may change; the order may not)
+        /** The first copper golem hired (4.1). */
+        COPPER_HIRE("staffing/workforce"),
+        /** The first dawn paid in Scrip (4.3). */
+        SCRIP("staffing/pay"),
+        /** The first head placed on a shelf (4.4). */
+        ON_LEAVE("staffing/desk"),
+        /** Unhired golems first seen moving items on a site (4.5). */
+        AUTOMATION("staffing/workforce"),
+        /** The first staff golem rust-proofed (4.6). */
+        RUST_PROOFING("staffing/pay"),
+        /** The first staff golem retired (4.6). */
+        RETIRED("staffing/personnel"),
+        /** The first Mascot read at dawn (4.7). */
+        MASCOT("staffing/time_clock"),
+        /** The first Wellness Point marked (4.8). */
+        WELLNESS("staffing/workforce"),
+        // 0.8.4, Downsizing: the first time a player is admitted to the Downsizing Tank
+        DOWNSIZING("life_support/downsizing_tank");
 
         public final String entry;
 

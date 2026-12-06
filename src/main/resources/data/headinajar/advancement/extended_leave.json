@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:lunch_is_served",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "extended_leave"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:jarred_head"
+    },
+    "title": {
+      "translate": "advancements.headinajar.extended_leave.title",
+      "fallback": "Extended Leave"
+    },
+    "description": {
+      "translate": "advancements.headinajar.extended_leave.description",
+      "fallback": "Put nine heads on leave on one chain of shelves"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "block",
+      "id": "minecraft:oak_shelf"
+    }
+  ]
+}

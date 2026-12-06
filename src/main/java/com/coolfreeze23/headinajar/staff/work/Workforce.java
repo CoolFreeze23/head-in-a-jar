@@ -273,7 +273,8 @@ public final class Workforce {
         if (spec.refusal() != null) return new Object[]{spec.refusal(), mob.getType().getDescription()};
         if (!Movers.canMove(mob, spec)) return new Object[]{"lanyard.unknown", mob.getType().getDescription()};
         // 0.7.2: new staff won't cross the picket line
-        if (com.coolfreeze23.headinajar.staff.Strikes.hireRefused(player, mob)) return new Object[]{"strike.hire"};
+        // (0.8.4: a copper golem on a striking site may be hired: the union demands it)
+        if (com.coolfreeze23.headinajar.staff.Strikes.hireRefused(player, mob) && !com.coolfreeze23.headinajar.copper.Scab.mayCross(mob)) return new Object[]{"strike.hire"};
         int max = Config.get(Config.MAX_PER_PLAYER, 24);
         int have = WorkerIndex.get(player.server).count(player.getUUID());
         if (have >= max) return new Object[]{"lanyard.headcount", have};
@@ -365,6 +366,8 @@ public final class Workforce {
         com.coolfreeze23.headinajar.heritage.Hatchery.hired(level, mob, f, fresh);
         // 0.8.3: a graduate that shadowed a worker keeps the job it learned (the Graduate Scheme)
         com.coolfreeze23.headinajar.airship.Graduates.hired(player, mob, f, fresh);
+        // 0.8.4: a copper golem's Home Desk, its memo and Automation Is Coming (the Mailroom)
+        com.coolfreeze23.headinajar.copper.Mailroom.hired(player, mob);
         d.status = "staff.headinajar.status.awaiting";
         return d;
     }
@@ -517,6 +520,8 @@ public final class Workforce {
     public static void letGo(ServerPlayer by, Mob mob) {
         WorkerData d = data(mob);
         if (d == null || !(mob.level() instanceof ServerLevel level)) return;
+        // 0.8.4: an unhired copper golem has been working its Drop-Off: "position automated"
+        String why = com.coolfreeze23.headinajar.copper.Automation.letGoReason(level, d, LetGo.REASON);
         ServerPlayer employer = level.getServer().getPlayerList().getPlayer(d.employer);
         ServerPlayer to = employer != null ? employer : by;
         // the badge comes off: the lanyard and Form 45-S to the employer, the Hard Hat with them
@@ -527,6 +532,8 @@ public final class Workforce {
             give(to, head.copy());
             mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
         }
+        // 0.8.4: the uniform it was issued comes back too (the Uniform Allowance)
+        Uniforms.letGo(to, mob);
         setDown(mob, d);
         if (!d.card.isEmpty()) {
             ItemStack card = d.card;
@@ -539,10 +546,10 @@ public final class Workforce {
         StaffFile f = Staff.of(mob);
         if (f != null) {
             long day = Staff.day(level);
-            f.left = new StaffFile.Left(day, LetGo.REASON);
-            f.note("left", day, LetGo.REASON);
+            f.left = new StaffFile.Left(day, why);
+            f.note("left", day, why);
             mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
-            com.coolfreeze23.headinajar.staff.StaffEvents.exitInterview(level, mob, f, LetGo.REASON, false);
+            com.coolfreeze23.headinajar.staff.StaffEvents.exitInterview(level, mob, f, why, false);
         }
         to.displayClientMessage(Component.translatable("message.headinajar.let_go.lanyard", name(mob)), true);
         level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), WorkSounds.LANYARD_OFF.get(), SoundSource.NEUTRAL, 1, 1);

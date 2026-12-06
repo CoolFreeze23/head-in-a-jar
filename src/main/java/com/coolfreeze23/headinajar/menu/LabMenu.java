@@ -27,7 +27,12 @@ public class LabMenu extends MachineMenu {
         /** serum. Data: energy */
         INJECTION_RIG(new int[][]{{80, 30}}, 2),
         /** nine heads and the Board Room Core. Data: energy, output FE/t, broth mB, heads */
-        CEREBRAL_ARRAY(new int[][]{{44, 17}, {62, 17}, {80, 17}, {44, 35}, {62, 35}, {80, 35}, {44, 53}, {62, 53}, {80, 53}, {124, 53}}, 4);
+        CEREBRAL_ARRAY(new int[][]{{44, 17}, {62, 17}, {80, 17}, {44, 35}, {62, 35}, {80, 35}, {44, 53}, {62, 53}, {80, 53}, {124, 53}}, 4),
+        /**
+         * 0.8.4: in: the jarred head, a dry Sponge, a Saline Bottle; out: the downsized head, the Wet Sponge, the empty
+         * bottle, a player's surplus module. Data: energy, progress
+         */
+        DOWNSIZING_TANK(new int[][]{{44, 17}, {44, 35}, {44, 53}, {116, 26}, {134, 26}, {116, 47}, {134, 47}}, 2);
 
         public final int[][] slots;
         public final int data;
@@ -61,6 +66,36 @@ public class LabMenu extends MachineMenu {
     @Override
     public int statusIndex() {
         return kind.data;
+    }
+
+    /**
+     * 0.8.4, the Board's Gallery: a head the Cerebral Array will not seat where it was put is refused with the reason
+     * (the slot's own check then keeps it out, as for anything it does not take).
+     */
+    @Override
+    public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
+        if (kind == Kind.CEREBRAL_ARRAY && player instanceof ServerPlayer server
+                && player.level().getBlockEntity(pos()) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a) {
+            String why = galleryRefusal(a, slotId, button, type, player);
+            if (why != null) com.coolfreeze23.headinajar.feedback.Refusals.deny(server, com.coolfreeze23.headinajar.feedback.Refuser.at(a), why);
+        }
+        super.clicked(slotId, button, type, player);
+    }
+
+    private String galleryRefusal(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int slotId, int button,
+                                  net.minecraft.world.inventory.ClickType type, Player player) {
+        int seats = com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS;
+        if (slotId < 0 || slotId >= slots.size()) return null;
+        if (slotId < seats && type == net.minecraft.world.inventory.ClickType.PICKUP) return a.seatRefusal(slotId, getCarried());
+        if (slotId < seats && type == net.minecraft.world.inventory.ClickType.SWAP && button >= 0 && button < 9)
+            return a.seatRefusal(slotId, player.getInventory().getItem(button));
+        if (slotId >= kind.slots.length && type == net.minecraft.world.inventory.ClickType.QUICK_MOVE) {
+            // shift-clicked in: a belled head goes to the Gallery or nowhere
+            var stack = slots.get(slotId).getItem();
+            if (com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.belled(stack))
+                return a.seatRefusal(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY, stack);
+        }
+        return null;
     }
 
     @Override

@@ -198,7 +198,9 @@ public final class WorkerLines {
         Font font = mc.font;
         String language = mc.getLanguageManager().getSelected();
         float back0 = mc.options.getBackgroundOpacity(0.25f);
-        boolean drew = false;
+        // first where each live line goes (dropping those that have expired), then each one lifted clear of any older
+        // line it would cover as the camera sees them (two workers side by side, both talking), then drawn
+        java.util.List<Placed> placed = new java.util.ArrayList<>();
         for (Iterator<Line> it = LINES.values().iterator(); it.hasNext(); ) {
             Line line = it.next();
             double age = Math.max(0, time - line.said() + pt);
@@ -219,9 +221,32 @@ public final class WorkerLines {
             if (dx * dx + dy * dy + dz * dz > RANGE * RANGE) continue;
             Wrapped w = wrap(line, font, language);
             if (w.rows.isEmpty()) continue;
-            float alpha = (float) Mth.clamp((TICKS - age) / FADE, 0, 1);
+            placed.add(new Placed(line, at, y, age, w));
+        }
+        placed.sort(java.util.Comparator.comparingLong(p -> p.line.said()));
+        // as the camera sees them: a line further off at the same height shows lower on the screen, so the test and the
+        // lift are both made on the screen, and the lift is along the camera's up (the line's own up as it is drawn)
+        View view = new View(cam, event.getCamera());
+        for (int i = 0; i < placed.size(); i++) {
+            Placed a = placed.get(i);
+            for (int pass = 0, moved = 1; moved > 0 && pass < 16; pass++) {
+                moved = 0;
+                for (int j = 0; j < i; j++) {
+                    Placed b = placed.get(j);
+                    if (!a.covers(b, view, font)) continue;
+                    a.lift += view.liftOver(a, b, font);
+                    moved++;
+                }
+            }
+        }
+        boolean drew = false;
+        for (Placed p : placed) {
+            Wrapped w = p.wrapped;
+            org.joml.Vector3f up = view.up;
+            double y = p.y + up.y() * p.lift, dx = p.at.x + up.x() * p.lift - cam.x, dy = y - cam.y, dz = p.at.z + up.z() * p.lift - cam.z;
+            float alpha = (float) Mth.clamp((TICKS - p.age) / FADE, 0, 1);
             int text = argb(alpha, 0xFFFFFF), back = argb(alpha * back0, 0);
-            int light = LevelRenderer.getLightColor(level, BlockPos.containing(at.x, y, at.z));
+            int light = LevelRenderer.getLightColor(level, BlockPos.containing(p.at.x, y, p.at.z));
             pose.pushPose();
             pose.translate(dx, dy, dz);
             pose.mulPose(event.getCamera().rotation());
@@ -242,6 +267,93 @@ public final class WorkerLines {
             drew = true;
         }
         if (drew) buffers.endBatch();
+    }
+
+    /** The gap left between two lines stacked one over the other (blocks). */
+    private static final double GAP = 0.08;
+    /** Workers further apart than this (blocks) never have their lines stacked: one is well behind the other. */
+    private static final double NEIGHBOURS = 6;
+
+    /** A line to draw this frame: its worker's place, the height its last row ends at, its age and its rows. */
+    private static final class Placed {
+        final Line line;
+        final Vec3 at;
+        final double y;
+        final double age;
+        final Wrapped wrapped;
+        /** How far it is lifted along the camera's up to clear the older lines it would cover (blocks). */
+        double lift;
+
+        Placed(Line line, Vec3 at, double y, double age, Wrapped wrapped) {
+            this.line = line;
+            this.at = at;
+            this.y = y;
+            this.age = age;
+            this.wrapped = wrapped;
+        }
+
+        double height(Font font) {
+            return wrapped.rows.size() * (font.lineHeight + 1) * SCALE;
+        }
+
+        double halfWidth() {
+            int most = 0;
+            for (int w : wrapped.widths) most = Math.max(most, w);
+            return (most / 2.0 + 1) * SCALE;
+        }
+
+        /** Whether this line and that one would be drawn over each other on the screen (their workers neighbours). */
+        boolean covers(Placed o, View v, Font font) {
+            double ox = at.x - o.at.x, oz = at.z - o.at.z;
+            if (ox * ox + oz * oz > NEIGHBOURS * NEIGHBOURS) return false;
+            double d = v.depth(this), od = v.depth(o);
+            if (d < NEAR || od < NEAR) return false;
+            // on the screen (as tangents of the view): side to side, then bottom to top
+            if (Math.abs(v.across(this) / d - v.across(o) / od) >= halfWidth() / d + o.halfWidth() / od) return false;
+            double bottom = v.rise(this) / d, top = (v.rise(this) + height(font)) / d;
+            double oBottom = v.rise(o) / od, oTop = (v.rise(o) + o.height(font)) / od;
+            return bottom < oTop + GAP / od && oBottom < top + GAP / d;
+        }
+    }
+
+    /** Lines nearer the camera than this (blocks, along its look) are not stacked: they are behind it or in its face. */
+    private static final double NEAR = 0.3;
+
+    /** The camera's place and axes, for where a line shows on the screen. */
+    private static final class View {
+        final Vec3 cam;
+        final org.joml.Vector3f left, up, look;
+
+        View(Vec3 cam, net.minecraft.client.Camera camera) {
+            this.cam = cam;
+            this.left = camera.getLeftVector();
+            this.up = camera.getUpVector();
+            this.look = camera.getLookVector();
+        }
+
+        private double dot(Placed p, org.joml.Vector3f axis) {
+            return (p.at.x - cam.x) * axis.x() + (p.y - cam.y) * axis.y() + (p.at.z - cam.z) * axis.z();
+        }
+
+        /** How far ahead of the camera the line is (lifting along the camera's up does not change it). */
+        double depth(Placed p) {
+            return dot(p, look);
+        }
+
+        double across(Placed p) {
+            return dot(p, left);
+        }
+
+        /** How far up the camera's view the bottom of the line is, its lift included. */
+        double rise(Placed p) {
+            return dot(p, up) + p.lift;
+        }
+
+        /** The further lift that puts line a's bottom on the screen a gap above line b's top. */
+        double liftOver(Placed a, Placed b, Font font) {
+            double target = (rise(b) + b.height(font) + GAP) / depth(b);
+            return target * depth(a) - rise(a);
+        }
     }
 
     private static Wrapped wrap(Line line, Font font, String language) {

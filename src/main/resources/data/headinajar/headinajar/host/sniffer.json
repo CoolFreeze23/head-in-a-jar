@@ -2,8 +2,8 @@
   "entity": "minecraft:sniffer",
   "neck": [
     0,
-    2.05,
-    0.7
+    2.2188,
+    0.6875
   ],
   "blood": "cold",
   "decay_per_minute": 2.0,

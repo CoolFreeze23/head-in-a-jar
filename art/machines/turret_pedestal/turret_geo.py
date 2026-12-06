@@ -6,14 +6,15 @@
 A ship's searchlight on its mount (the head is the real Life Support Jar
 at 1:1, drawn by the game at an anchor, never a scaled specimen jar): K1 feet and plinth, a steel base drum with the
 lamp and the brass nameplate in its front, a brass turntable (crossed 14x2x10 / 10x2x14) that turns, two dark fork
-cheeks on it with brass pin caps, and on the pin a brass tray with a brass band round the jar's foot. The jar stands on the
-tray and tilts with it; under the tray's front edge the muzzle: a 4x4 brass barrel 7 px long ending in a 6x6 collar
+cheeks on it with brass pin caps, and on the pin a brass tray with a vise of two brass jaws round the vessel's foot
+(0.8.4: the jar, or the Overflow Bell S or M a big head comes in, each at 1:1). The vessel stands on the tray and tilts with it; under the tray's front edge the muzzle: a 4x4 brass barrel 7 px long ending in a 6x6 collar
 round a 2x2 dark bore, so the glass faces front and the gun is plainly below it. 31 px (the jar is 16 tall), top block.
 
-Bones (3):
+Bones (5):
     yaw     pivot (0, 8, 0);    rotation CODE (Y: patrol sweep, target chase, the refusal's "no")
     pitch   pivot (0, 13, 0);   child of yaw; rotation CODE (X: aim, unpowered droop, guardian tremble, evoker nod)
     recoil  pivot (0, 12, -8);  child of pitch; position KEYED (the shot clips, the refusal rattle)
+    jaw_l, jaw_r  pivots (+-7, 14, 0); children of pitch; position X CODE (out to the vessel's foot: JAWS)
 The jar: drawn by the game at 1:1 with its base centre at `jar_anchor` (0, 15, 0), in the pitch bone's frame.
 Faces -Z; +X is the machine's right.
 """
@@ -27,10 +28,11 @@ import kit  # noqa: E402
 PATH = os.path.join(HERE, 'turret_pedestal.bbmodel')
 REVIEW = 'build/machines-review/turret_pedestal_review.bbmodel'
 JAR_Y = 15
+JAWS = (7, 11, 15)      # the jaws' inner face for the jar, Bell S and Bell M (px from the centre line)
 
 
 def model():
-    m = kit.Model('turret_pedestal', budget=3)
+    m = kit.Model('turret_pedestal', budget=5)
     kit.plinth(m, -5, 5, -5, 5)
     kit.casing(m, 'base', -6, 6, -6, 6, 3, 8, mat='steel')
     # v2: the front of the base is left plain under the barrel (the lamp and the plate read as a face); the lamp on
@@ -55,10 +57,19 @@ def model():
     m.box('lug_r', [4, 11, -1], [5, 14, 1], 'brass', 'pitch', part='lug_r')
     m.box('tray', [-7, 14, -7], [7, 15, 7], 'brass', 'pitch')
     J = JAR_Y
-    m.box('band_f', [-8, J, -8], [8, J + 2, -7], 'brass', 'pitch', part='band')
-    m.box('band_b', [-8, J, 7], [8, J + 2, 8], 'brass', 'pitch', part='band')
-    m.box('band_l', [-8, J, -7], [-7, J + 2, 7], 'brass', 'pitch', part='band')
-    m.box('band_r', [7, J, -7], [8, J + 2, 7], 'brass', 'pitch', part='band')
+    # 0.8.4, true size: the band (16 px, the jar's foot only) is now a vise. Two brass jaws 8 wide and 4 tall (y 14-18,
+    # the tray's edge to a bell collar's top), each on a steel arm in a slot in the tray; bones `jaw_l` / `jaw_r`
+    # (position X by code) closed to the vessel's foot: 7 px out for the Life Support Jar (biting its 14.3 px plate by
+    # 0.15, as the band did), 11 for Bell S, 15 for Bell M (JAWS). At rest (the jar) the arms are inside the tray.
+    for side, s in (('l', 1), ('r', -1)):
+        b = m.bone('jaw_' + side, [s * 7, 14, 0], 'pitch', code=('position',))
+        x0, x1 = sorted((s * 7, s * 8))
+        m.box('jaw_' + side, [x0, 14, -4], [x1, 18, 4], 'brass', b, part='jaw_' + side)
+        # the arm under the tray (y 13-14, behind the pin's lugs), 10 long so it still reaches under the tray at 15
+        a0, a1 = sorted((s * -3, s * 7))
+        z0 = 2 if s > 0 else 5
+        m.box('arm_' + side, [a0, 13, z0], [a1, 14, z0 + 2], 'steel', b, part='arm_' + side)
+        m.box('cap_' + side, [x0, 18, -3], [x1, 19, 3], 'brass', b, part='jaw_' + side)
     m.locator('jar_anchor', [0, J, 0], 'pitch')
 
     # ---- the muzzle (recoil): a barrel under the tray's front, a flared frame round a black mouth ----

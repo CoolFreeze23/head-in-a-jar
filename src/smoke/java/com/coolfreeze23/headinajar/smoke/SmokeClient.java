@@ -234,11 +234,13 @@ public class SmokeClient {
         String[] parts = line.split(" ", 2);
         // commands and setup verbs open an unreported observation window, so their effects are not put on the last input
         if (!java.util.Set.of("wait", "waitchant", "shot", "burst", "report", "inspect", "lookat", "riding", "clienthosts", "seatprobe", "hud", "tooltip", "hitboxes",
-                "frames", "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench", "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads", "jcstage", "jctear").contains(parts[0])) {
+                "frames", "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench", "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads", "jcstage", "jctear", "samark", "sapost", "saclerk", "saknown").contains(parts[0])) {
             observer.setup(line);
         }
         switch (parts[0]) {
             case "jcstage", "jchatch", "jccheer", "jctear" -> report.add(JarsProbe.run(mc, parts)); // the jars and the Cradle (0.8.3), until their server sides merge
+            case "samark", "sapost", "saclerk", "saknown" -> report.add(SaProbe.run(mc, parts)); // the statues' and the furniture's looks (0.8.4), until their server sides merge
+            case "blockout", "bojar", "boclear" -> report.add(Blockout.run(mc, parts)); // rough boards: a blockout model with real jars at its seats (0.8.4 true size)
             case "chunkloads" -> report.add(ChunkWatch.run(parts)); // server chunk loads, and those while staff think
             case "stateids" -> report.add(StateIdProbe.ids(dir, parts)); // this game's block state ids (the 0.8.3 placard join)
             case "stateplan" -> {
@@ -290,6 +292,11 @@ public class SmokeClient {
                 // bench start NAME | bench stop: frame and server tick timing without images (Bench.java)
                 String[] a = parts[1].trim().split(" +");
                 report.add(a[0].equals("start") ? Bench.start(a.length > 1 ? a[1] : "bench") : Bench.stop(mc));
+            }
+            case "arraybatch" -> {
+                // arraybatch on|off: the Cerebral Array's jars drawn in batches by render type, or each part as drawn (for measuring both)
+                com.coolfreeze23.headinajar.client.MachineRenderers3.Array.BATCH = parts[1].trim().equals("on");
+                report.add("arraybatch " + com.coolfreeze23.headinajar.client.MachineRenderers3.Array.BATCH);
             }
             case "hopperlean" -> {
                 // hopperlean on|off: the Hopper's cheap drawing path (parked machines run nothing), for measuring both
@@ -491,6 +498,16 @@ public class SmokeClient {
                 mc.options.keyUp.setDown(parts[1].trim().equals("1"));
             }
             case "hud" -> mc.options.hideGui = !parts[1].equals("on");
+            case "fitvariant" -> {
+                // fitvariant SPECIES shell|mouth: the client option "Host fittings" for a species, as the options screen sets it
+                String[] a = parts[1].trim().split(" +");
+                @SuppressWarnings("unchecked")
+                var value = (net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<com.coolfreeze23.headinajar.Config.NautilusFitting>)
+                        com.coolfreeze23.headinajar.Config.CLIENT_SPEC.getValues().get(java.util.List.of("hostFit", a[0]));
+                value.set(com.coolfreeze23.headinajar.Config.NautilusFitting.valueOf(a[1].toUpperCase(java.util.Locale.ROOT)));
+                com.coolfreeze23.headinajar.client.hostfit.HostFit.choose();
+                report.add("fitvariant " + a[0] + " -> " + com.coolfreeze23.headinajar.Config.hostFitVariant(a[0]));
+            }
             case "clienthosts" -> {
                 for (var e : mc.level.entitiesForRendering()) {
                     if (e instanceof net.minecraft.world.entity.Mob) report.add("client " + e.getType().toShortString() + " host=" + com.coolfreeze23.headinajar.host.Hosts.isHost(e)
@@ -773,7 +790,7 @@ public class SmokeClient {
                     furnace.resize(mc, furnace.width, furnace.height);
                 }
             }
-            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote", "odds", "headfile", "ghastleash", "ghastjingle", "ghastwage", "ghastcargo", "grievanceend" -> {
+            case "jar", "jar5", "body", "grab", "tkgrab", "dock", "cradlehead", "mastroute", "jam", "locker", "throw", "fit", "charge", "sign", "swap", "separate", "pickup", "chair", "hostify", "mount", "sync", "jarhead", "mecha", "gantry", "arms", "lab", "genes", "headblock", "pilotgenes", "drive", "compact", "vitals", "headvitals", "refit", "library", "cassette", "file", "pick", "fileraw", "sob", "fleecegrown", "secondee", "secondmentforwalk", "teamleadforpromotion", "gradeforstrike", "gradeforbadge", "tasksforreview", "stafffile", "strikeprobe", "gradeforcheck", "strikeforcheck", "grievanceforcheck", "memos", "boardvote", "blockevent", "odds", "headfile", "ghastleash", "ghastjingle", "ghastwage", "ghastcargo", "golemcargo", "golemfx", "grievanceend", "patina" -> {
                 // jar | jar5 (take the head off) | body (put it back on the nearest own body) | fit MODULE,MODULE | charge N | grab | throw
                 var server = mc.getSingleplayerServer();
                 var uuid = mc.player.getUUID();
@@ -973,6 +990,16 @@ public class SmokeClient {
                             com.coolfreeze23.headinajar.network.Network.syncGenes(target);
                             report.add("genes " + a[0] + " -> " + set.strengths().keySet());
                         }
+                        case "patina" -> {
+                            // patina TARGET TICKS: sets Patina's unhurt time (a level each in-game day) on "me" or "bystander", as if
+                            // that long had passed unhurt (a level takes 24,000 ticks of real play); the client hears it as the game sends it
+                            String[] a = parts[1].split(" ");
+                            net.minecraft.world.entity.LivingEntity target = a[0].equals("bystander") ? server.getPlayerList().getPlayerByName("Bystander") : player;
+                            var set = target.getData(ModRegistry.GENES);
+                            set.patina = Integer.parseInt(a[1]);
+                            com.coolfreeze23.headinajar.network.Network.syncGenes(target);
+                            report.add("patina " + a[0] + " -> " + set.patina + " (level " + com.coolfreeze23.headinajar.genetics.CopperGenes.level(set) + ")");
+                        }
                         case "library" -> {
                             // library all PCT | library GENE:PCT,GENE:PCT: adds reads to the player's gene library (to set up a Splicer)
                             String key = com.coolfreeze23.headinajar.genetics.GeneArchive.key(player);
@@ -1048,11 +1075,15 @@ public class SmokeClient {
                             report.add("fleecegrown -> " + who.getType());
                         }
                         case "headblock" -> {
-                            // headblock X Y Z ENTITY[,ENTITY...]: stock a turret, array, mount or socket with jarred heads (villagers as librarians)
+                            // headblock X Y Z ENTITY[,ENTITY...]: stock a turret, array, mount or socket with jarred heads (villagers as librarians; "none" an empty seat)
                             String[] a = parts[1].split(" ");
                             var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
                             java.util.List<ItemStack> heads = new java.util.ArrayList<>();
                             for (String id : a[3].split(",")) {
+                                if (id.equals("none")) {            // 0.8.4: an empty seat (the Array's Gallery boards)
+                                    heads.add(ItemStack.EMPTY);
+                                    continue;
+                                }
                                 if (id.equals("dragon_head")) {
                                     heads.add(new ItemStack(net.minecraft.world.item.Items.DRAGON_HEAD));
                                     continue;
@@ -1208,6 +1239,16 @@ public class SmokeClient {
                                 report.add(out.toString());
                             }
                         }
+                        case "blockevent" -> {
+                            // blockevent X Y Z ID PARAM: the block at X Y Z gets block event ID (a machine's own clips: the Employee
+                            // Mount's complaint is MachineKit.EV_OWN, its payday EV_OWN + 1), as its own clock would send it
+                            String[] a = parts[1].trim().split(" +");
+                            var at = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            int id = a[3].equals("own") ? com.coolfreeze23.headinajar.machine.MachineKit.EV_OWN : a[3].equals("own1") ? com.coolfreeze23.headinajar.machine.MachineKit.EV_OWN + 1 : Integer.parseInt(a[3]);
+                            var st = player.serverLevel().getBlockState(at);
+                            player.serverLevel().blockEvent(at, st.getBlock(), id, Integer.parseInt(a[4]));
+                            report.add("blockevent " + id + " -> " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()));
+                        }
                         case "boardvote" -> {
                             // boardvote X Y Z AYES MOTION: setup, the Board at X Y Z calls a vote now with that many ayes on that
                             // motion index (a vote comes every 5 minutes by itself; this picks the count, e.g. a tie)
@@ -1287,6 +1328,57 @@ public class SmokeClient {
                                 }
                                 com.coolfreeze23.headinajar.staff.work.WorkerLooks.changed(g);
                                 report.add("ghastcargo -> " + d.carried + ", net shows " + com.coolfreeze23.headinajar.airship.CargoNet.now(g));
+                            }
+                        }
+                        case "golemcargo" -> {
+                            // golemcargo ITEM*COUNT,...: setup for the golem's carry board (a carry needs a Mailroom route
+                            // and its chests): the nearest hired copper golem within 24 carries these (an empty list: nothing)
+                            var lvl = player.serverLevel();
+                            var golems = lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(24),
+                                    m -> com.coolfreeze23.headinajar.copper.Copper.isGolem(m) && com.coolfreeze23.headinajar.staff.work.Workforce.isWorker(m));
+                            golems.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+                            if (golems.isEmpty()) {
+                                report.add("golemcargo -> no hired copper golem within 24");
+                            } else {
+                                var g = golems.get(0);
+                                var d = com.coolfreeze23.headinajar.staff.work.Workforce.data(g);
+                                d.carried.clear();
+                                String list = parts.length > 1 ? parts[1].trim() : "";
+                                for (String one : list.isEmpty() ? new String[0] : list.split(",")) {
+                                    String[] ic = one.trim().split("\\*");
+                                    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(ic[0]));
+                                    d.carried.add(new ItemStack(item, ic.length > 1 ? Integer.parseInt(ic[1]) : 1));
+                                }
+                                com.coolfreeze23.headinajar.staff.work.WorkerLooks.changed(g);
+                                report.add("golemcargo -> " + d.carried + ", hands show " + com.coolfreeze23.headinajar.airship.CargoNet.now(g));
+                            }
+                        }
+                        case "golemfx" -> {
+                            // golemfx lean|shrug|scab|wellness|struck [ARG] [TAG]: a stand-in sender for the golem's looks
+                            // until the chest, the union and the Wellness Point send them: the effect memo for the nearest
+                            // copper golem within 16 (or the one tagged TAG), its point two blocks in front of the golem
+                            String[] a = parts.length > 1 ? parts[1].trim().split(" +") : new String[]{"lean"};
+                            int kind = switch (a[0]) {
+                                case "shrug" -> com.coolfreeze23.headinajar.fx.Fx.GOLEM_SHRUG;
+                                case "scab" -> com.coolfreeze23.headinajar.fx.Fx.SCAB;
+                                case "wellness" -> com.coolfreeze23.headinajar.fx.Fx.WELLNESS;
+                                case "struck" -> com.coolfreeze23.headinajar.fx.Fx.WELLNESS_STRUCK;
+                                default -> com.coolfreeze23.headinajar.fx.Fx.GOLEM_LEAN;
+                            };
+                            float arg = a.length > 1 ? Float.parseFloat(a[1]) : 1;
+                            String tag = a.length > 2 ? a[2] : null;
+                            var lvl = player.serverLevel();
+                            var golems = lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(16),
+                                    m -> com.coolfreeze23.headinajar.copper.Copper.isGolem(m) && (tag == null || m.getTags().contains(tag)));
+                            golems.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+                            if (golems.isEmpty()) {
+                                report.add("golemfx -> no copper golem within 16");
+                            } else {
+                                var g = golems.get(0);
+                                double yaw = Math.toRadians(g.yBodyRot);
+                                var at = g.position().add(-Math.sin(yaw) * 2, 0.5, Math.cos(yaw) * 2);
+                                int n = com.coolfreeze23.headinajar.fx.Fx.send(lvl, com.coolfreeze23.headinajar.fx.Fx.of(kind, at, null, g.getId(), -1, arg));
+                                report.add("golemfx -> " + a[0] + " " + arg + " sent to " + n);
                             }
                         }
                         case "grievanceend" -> {

@@ -4,14 +4,14 @@
     python -I art/machines/turret_pedestal/paint/paint_turret.py --preview DIR  # also DIR/turret_rest.png, _work.png
 Then: python -I tools/tex/tex.py adopt block/machine/turret_pedestal.png
 
-One sheet, 128x144, for the baked base and the three bones (yaw, pitch, recoil). The jar is the game's (JarRenderer
+One sheet, 128x144, for the baked base and the five bones (yaw, pitch, recoil, the two jaws). The jar is the game's (JarRenderer
 at 1:1); the stand-in jar is never exported.
 
 The value plan (110 px first). The jar is the subject; the mount frames it quietly:
   DARK   the turntable and the fork cheeks (s1, s2 lit rows), the plinth and feet, the muzzle
   MID    the steel base drum (s3 field, s4 lit row: a K2 crossed drum in steel), the nameplate on its back, the lamp on
          its right flank
-  ACCENT the brass: the tray and the foot band (the jar's frame: plain b3 with b4 lit rows, no polish band), the pin
+  ACCENT the brass: the tray and the vise's jaws (the jar's frame: plain b3 with b4 lit rows, no polish band), the pin
          caps (b4 with a b5 glint), the lugs, the barrel (b3, b4 top row, b2 underside row)
 The muzzle, not an eye: the collar round the bore is blackened steel. From the front it is a 1 px rim (s2 top, s1)
 round a 4x4 sooty mouth (s0) with the 2x2 bore (r0) deep in it: one big dark hole, not a ring round a pupil. A dark
@@ -55,11 +55,17 @@ def paint(S):
         f.fill('b3')
     K.brass_top(S.face('tray', 'up'), band=False)
     S.face('tray', 'down').fill('b1')
-    for n in S.names('band_'):
+    # 0.8.4: the vise. Each jaw a brass rail (as the band was) under a brass cap with a lit top; the arms bright
+    # steel (they show only when the jaws are out for a bell: a slide drawn out of the tray)
+    for n in ('jaw_l', 'jaw_r'):
         for f in S.faces(n, K.SIDES):
             K.brass_rail(f)
         S.face(n, 'up').fill('b4')
         S.face(n, 'down').fill('b1')
+    for n in ('cap_l', 'cap_r'):
+        K.small(S, n, 'b', 3, top='b4', bottom='b1')
+    for n in ('arm_l', 'arm_r'):
+        K.steel_part(S, n, field='s3', lit='s4', under='s1')
     # the barrel
     for f in S.faces('barrel', K.SIDES):
         for c, r in f.each():

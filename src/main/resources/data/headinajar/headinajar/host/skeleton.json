@@ -2,7 +2,7 @@
   "entity": "minecraft:skeleton",
   "neck": [
     0,
-    1.5,
+    1.5625,
     0
   ],
   "blood": "marrow",

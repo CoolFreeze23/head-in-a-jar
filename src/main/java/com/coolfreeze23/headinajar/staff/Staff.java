@@ -266,6 +266,8 @@ public final class Staff {
                         com.coolfreeze23.headinajar.supplier.Lines.of("staff.headinajar.job." + parts[0]), day);
             }
             case "gave_rise" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, e.a(), day);
+            // 0.8.4: reduced on intake (the percentage left)
+            case "intake" -> com.coolfreeze23.headinajar.supplier.Lines.of(key, day, e.a());
             default -> Component.translatable(key, day);
         };
     }

@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "entity": "minecraft:husk",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "ring",
+  "pieces": [
+    {
+      "geo": "personnel_gorget",
+      "texture": "personnel_gorget_rusted",
+      "bone": {
+        "field": "body",
+        "path": ""
+      },
+      "at": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

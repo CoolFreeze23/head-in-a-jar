@@ -49,11 +49,13 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     private String lastVote;
     public static final int HEAD_SLOTS = 9, SLOT_CORE = 9, TANK = 8000, MEETING = 5, VOTE_TICKS = 6000;
     private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic", "heritage", "gardens",
-            "airship", "window_seat"};
+            "airship", "window_seat", "canteen", "rust_proofing", "chairman"};
     /** The motions any board may table; the next two (0.8.1) only while a sniffer sits on it. */
     public static final int OPEN_MOTIONS = 8;
     /** 0.8.3: the two motions any board may table while the company has happy ghasts to acquire (the supplier's). */
     public static final int GHAST_MOTIONS = 10;
+    /** 0.8.4: the three motions any board may table while the company has copper golems (the supplier's). */
+    public static final int COPPER_MOTIONS = 12;
     private final FluidTank broth = new FluidTank(TANK, f -> f.getFluid().isSame(ModFluids.BROTH.source.get())) {
         @Override
         protected void onContentsChanged() {
@@ -73,7 +75,43 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     @Override
     protected boolean valid(int slot, ItemStack stack) {
         if (slot == SLOT_CORE) return stack.is(ModRegistry.BOARD_ROOM_CORE.get());
-        return HeadJobs.type(stack) != null || stack.is(Items.DRAGON_HEAD);
+        return (HeadJobs.type(stack) != null || stack.is(Items.DRAGON_HEAD)) && seatRefusal(slot, stack) == null;
+    }
+
+    /**
+     * 0.8.4, the Gallery: the back row's centre seat (slot 7). At true size a head in an Overflow Bell sits there and
+     * nowhere else, one at a time, and while it sits the two seats beside it (slots 6 and 8) are withdrawn: its bell
+     * stands over their room. A head already in a seat stays there whatever the rule says (an Array saved before 0.8.4
+     * keeps every head where it was; the renderer draws such a bell in its own seat).
+     */
+    public static final int GALLERY = 7, WING_L = 6, WING_R = 8;
+
+    /** A head that comes in an Overflow Bell (too big for its jar's glass, not a giant reduced on intake). */
+    public static boolean belled(ItemStack stack) {
+        return stack.is(ModRegistry.JARRED_HEAD.get()) && com.coolfreeze23.headinajar.form.BigHeads.oversize(
+                com.coolfreeze23.headinajar.item.JarredHeadItem.type(stack), com.coolfreeze23.headinajar.item.JarredHeadItem.entityTag(stack));
+    }
+
+    /**
+     * Why this head may not take this seat now (a refusal key, {@code refusal.headinajar.<key>}), or null when it may:
+     * a belled head anywhere but the Gallery, a second belled head, a belled head while a seat beside the Gallery is
+     * taken, any head in a seat withdrawn for the bell. Anything that is not a head is not the Gallery's business.
+     */
+    public String seatRefusal(int slot, ItemStack stack) {
+        if (slot < 0 || slot >= HEAD_SLOTS || stack.isEmpty() || HeadJobs.type(stack) == null) return null;
+        boolean galleryBelled = belled(items.getStackInSlot(GALLERY));
+        if (belled(stack)) {
+            if (galleryBelled) return "array.gallery_taken";
+            if (slot != GALLERY) return "array.gallery_only";
+            if (!items.getStackInSlot(WING_L).isEmpty() || !items.getStackInSlot(WING_R).isEmpty()) return "array.gallery_elbows";
+            return null;
+        }
+        return galleryBelled && (slot == WING_L || slot == WING_R) ? "array.seat_withdrawn" : null;
+    }
+
+    /** Whether a seat is withdrawn for the bell in the Gallery now (the renderer's placards). */
+    public boolean withdrawn(int slot) {
+        return (slot == WING_L || slot == WING_R) && belled(items.getStackInSlot(GALLERY));
     }
 
     /** Heads and the Board Room Core go in by hand only. */
@@ -129,6 +167,8 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
                 HeadInfo info = headInfo(i);
                 // 0.8.3: the Chief Happiness Officer thinks twice as hard in the rain
                 int rate = com.coolfreeze23.headinajar.airship.ChiefHappiness.arrayRate(info.type(), HeadJobs.arrayOutput(info.type()), wet());
+                // 0.8.4: a fully oxidised Records Clerk is retired in place (4.2)
+                if (com.coolfreeze23.headinajar.copper.RecordsClerk.is(info.type())) rate = com.coolfreeze23.headinajar.copper.RecordsClerk.arrayRate(head, rate);
                 if (info.promoted() && promotedLeft > 0) {
                     promotedLeft--;
                     rate = promotedRate(rate, bonus);
@@ -212,7 +252,8 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     /** The motion and its count, decided as the gavel lifts; the cards show them as it falls. Its mover votes aye. */
     private void callVote(Level level) {
-        callVote(level, 1 + level.random.nextInt(heads()), tabled(level.random.nextInt(motions(oldest() >= 0, ghastsOnFile()))));
+        boolean sniffer = oldest() >= 0, ghasts = ghastsOnFile(), copper = copperOnFile();
+        callVote(level, 1 + level.random.nextInt(heads()), tabled(level.random.nextInt(motions(sniffer, ghasts, copper)), sniffer, ghasts, copper));
     }
 
     /**
@@ -223,15 +264,38 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         return OPEN_MOTIONS + (sniffer ? 2 : 0) + (ghasts ? 2 : 0);
     }
 
-    /** The motion a draw of {@link #motions} stands for: past the open ones, the sniffer's first if one sits, then the ghasts'. */
-    private int tabled(int draw) {
-        return tabled(draw, oldest() >= 0);
-    }
-
-    /** The same, for a board with or without a sniffer seated (tests). */
+    /** The motion a draw of {@link #motions(boolean, boolean)} stands for (0.8.3's table: the open ones, the sniffer's first if one sits, then the ghasts'). */
     public static int tabled(int draw, boolean sniffer) {
         if (draw < OPEN_MOTIONS) return draw;
         return sniffer ? draw : draw + 2;
+    }
+
+    /**
+     * 0.8.4: the same with the copper golem's three ("automate the canteen", "rust-proofing for all", "a statue of the
+     * chairman") while it exists. Each motion tabled keeps an equal share.
+     */
+    public static int motions(boolean sniffer, boolean ghasts, boolean copper) {
+        return motions(sniffer, ghasts) + (copper ? 3 : 0);
+    }
+
+    /** The motion a draw of {@link #motions(boolean, boolean, boolean)} stands for: the open ones, the sniffer's, the ghasts', the copper golem's. */
+    public static int tabled(int draw, boolean sniffer, boolean ghasts, boolean copper) {
+        if (draw < OPEN_MOTIONS) return draw;
+        draw -= OPEN_MOTIONS;
+        if (sniffer) {
+            if (draw < 2) return OPEN_MOTIONS + draw;
+            draw -= 2;
+        }
+        if (ghasts) {
+            if (draw < 2) return GHAST_MOTIONS + draw;
+            draw -= 2;
+        }
+        return copper && draw < 3 ? COPPER_MOTIONS + draw : 0;
+    }
+
+    /** 0.8.4: whether the copper golem is in the game (the supplier's), so the Board may table its motions. */
+    public static boolean copperOnFile() {
+        return com.coolfreeze23.headinajar.copper.Copper.present();
     }
 
     /** 0.8.3: whether the happy ghast is in the game (the supplier's), so the Board may table the airship motions. */
@@ -321,6 +385,10 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         Component motion = voteMotion >= OPEN_MOTIONS ? com.coolfreeze23.headinajar.supplier.Lines.of(motionKey) : Component.translatable(motionKey);
         Component line = cast ? com.coolfreeze23.headinajar.supplier.Lines.of(key, motion, ayes, nays) : Component.translatable(key, motion, ayes, nays);
         for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(32))) p.displayClientMessage(line, false);
+        // 0.8.4: "a statue of the chairman", carried: the nearest copper golem statue turns to face the Board
+        if (carried && "chairman".equals(MOTIONS[voteMotion]) && level instanceof net.minecraft.server.level.ServerLevel server) {
+            com.coolfreeze23.headinajar.copper.CopperPaperwork.chairman(server, worldPosition);
+        }
         // the gavel's strike and the room's murmur
         level.playSound(null, worldPosition, com.coolfreeze23.headinajar.machine.MachineSounds.ARRAY_GAVEL.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
         level.playSound(null, worldPosition, com.coolfreeze23.headinajar.machine.MachineSounds.ARRAY_MURMUR.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);

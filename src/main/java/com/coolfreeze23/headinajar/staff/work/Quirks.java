@@ -798,6 +798,11 @@ public final class Quirks {
     /** Now and then it holds out a poppy (vanilla's) to villager staff within 4. */
     private static void poppy(IronGolem golem, QuirkState q, ServerLevel level, long now) {
         if (now < q.nextPoppy || golem.getOfferFlowerTick() > 0) return;
+        // 0.8.4: a staff copper golem near by is commended first (the Poppy Commendation)
+        if (com.coolfreeze23.headinajar.copper.Commendation.offer(golem, level)) {
+            q.nextPoppy = now + 800 + golem.getRandom().nextInt(800);
+            return;
+        }
         AbstractVillager v = nearest(level, golem, AbstractVillager.class, NEAR, Workforce::isWorker);
         if (v == null) {
             q.nextPoppy = now + 100;

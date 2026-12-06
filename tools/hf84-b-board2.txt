@@ -1,0 +1,243 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit board, Personnel & Heavy Plant: each fitted host, day and night, a second player's view (watch),
+# close and from 10 blocks, walking, and the rider's third-person view. Setup: noon frozen, no spawns, hosts made
+# by the setup saw (hostify) or summoned grown and sawn (key use), the jar by the setup verbs jar, mount and sync.
+# Undead that burn stand under a stone roof lit by light blocks.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- zombie at 0 0
+tp @s 6 -60 6
+wait 20
+fill -14 -51 -14 14 -51 14 minecraft:smooth_stone
+fill -14 -52 -14 14 -52 14 minecraft:light[level=15]
+fill -14 -56 -14 14 -56 14 minecraft:light[level=15]
+hostify minecraft:zombie 0 -60 0
+wait 5
+# --- copper_golem at 60 -60
+tp @s 66 -60 -54
+wait 20
+hostify minecraft:copper_golem 60 -60 -60
+wait 5
+# --- warden at 120 -120
+tp @s 126 -60 -114
+wait 20
+hostify minecraft:warden 120 -60 -120
+wait 5
+# --- sniffer at 180 -180
+tp @s 186 -60 -174
+wait 20
+hostify minecraft:sniffer 180 -60 -180
+wait 5
+tp @s 0 -60 -30
+wait 10
+jar
+wait 20
+# === zombie
+report == HOST zombie
+tp @s 0.5 -60 -1.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding zombie
+look 0 0
+wait 10
+hud off
+watch follow 3.20 1.66 0.00 90 2
+wait 6
+shot zombie_side
+watch follow 0.00 1.66 3.20 180 2
+wait 6
+shot zombie_front
+watch follow 2.27 2.06 2.27 135 9
+wait 6
+shot zombie_tq
+watch follow 1.34 2.16 1.34 135 18
+wait 6
+shot zombie_close
+watch follow 7.07 3.56 7.07 135 11
+wait 6
+shot zombie_far
+time set 18000
+wait 30
+watch follow 2.27 2.06 2.27 135 9
+wait 4
+shot zombie_night_tq
+time set 6000
+wait 30
+watch follow 3.20 1.66 0.00 90 2
+wait 4
+walk 1
+wait 6
+burst zombie_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot zombie_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:zombie,limit=1,sort=nearest]
+wait 20
+# === copper_golem
+report == HOST copper_golem
+tp @s 60.5 -60 -61.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding copper_golem
+look 0 0
+wait 10
+hud off
+watch follow 2.20 0.98 0.00 90 3
+wait 6
+shot copper_golem_side
+watch follow 0.00 0.98 2.20 180 3
+wait 6
+shot copper_golem_front
+watch follow 1.56 1.38 1.56 135 13
+wait 6
+shot copper_golem_tq
+watch follow 0.92 1.48 0.92 135 25
+wait 6
+shot copper_golem_close
+watch follow 7.07 2.88 7.07 135 11
+wait 6
+shot copper_golem_far
+time set 18000
+wait 30
+watch follow 1.56 1.38 1.56 135 13
+wait 4
+shot copper_golem_night_tq
+time set 6000
+wait 30
+watch follow 2.20 0.98 0.00 90 3
+wait 4
+walk 1
+wait 6
+burst copper_golem_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot copper_golem_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:copper_golem,limit=1,sort=nearest]
+wait 20
+# === warden
+report == HOST warden
+tp @s 120.5 -60 -121.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding warden
+look 0 0
+wait 10
+hud off
+watch follow 5.00 2.29 0.00 90 1
+wait 6
+shot warden_side
+watch follow 0.00 2.29 5.00 180 1
+wait 6
+shot warden_front
+watch follow 3.55 2.69 3.55 135 6
+wait 6
+shot warden_tq
+watch follow 2.10 2.79 2.10 135 11
+wait 6
+shot warden_close
+watch follow 7.07 4.19 7.07 135 11
+wait 6
+shot warden_far
+time set 18000
+wait 30
+watch follow 3.55 2.69 3.55 135 6
+wait 4
+shot warden_night_tq
+time set 6000
+wait 30
+watch follow 5.00 2.29 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst warden_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot warden_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:warden,limit=1,sort=nearest]
+wait 20
+# === sniffer
+report == HOST sniffer
+tp @s 180.5 -60 -181.5
+wait 10
+mount
+wait 20
+sync 100
+wait 60
+riding sniffer
+look 0 0
+wait 10
+hud off
+watch follow 6.20 2.32 0.00 90 1
+wait 6
+shot sniffer_side
+watch follow 0.00 2.32 6.20 180 1
+wait 6
+shot sniffer_front
+watch follow 4.40 2.72 4.40 135 5
+wait 6
+shot sniffer_tq
+watch follow 2.60 2.82 2.60 135 9
+wait 6
+shot sniffer_close
+watch follow 7.07 4.22 7.07 135 11
+wait 6
+shot sniffer_far
+time set 18000
+wait 30
+watch follow 4.40 2.72 4.40 135 5
+wait 4
+shot sniffer_night_tq
+time set 6000
+wait 30
+watch follow 6.20 2.32 0.00 90 1
+wait 4
+walk 1
+wait 6
+burst sniffer_walk 6
+walk 0
+watch off
+view 1
+look 0 15
+wait 8
+shot sniffer_rider3p
+view 0
+look 0 0
+hud on
+kill @e[type=minecraft:sniffer,limit=1,sort=nearest]
+wait 20
+report == done

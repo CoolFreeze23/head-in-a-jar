@@ -1,0 +1,205 @@
+# 0.8.4 true size, phase B: the Turret Pedestal, the Employee Mount and the Cerebral Array as built (real models, real
+# jars). Rows face north toward the camera; +X on screen left. Standard head, Bell S, Bell M, an intake giant; day,
+# night and from ten blocks; a second player (the bystander) seating heads in the Array's Gallery; the Array's
+# corners walked into; the receiver's complaint and the vote filmed.
+@clean
+wait 60
+/time set 6000
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/gamerule doMobSpawning false
+/weather clear
+/fill -10 -61 -10 120 -61 40 minecraft:smooth_stone
+/fill -10 -60 -10 120 -50 40 minecraft:air
+/gamemode spectator
+hud off
+/setblock 0 -60 10 headinajar:turret_pedestal[facing=north]
+/setblock 6 -60 10 headinajar:turret_pedestal[facing=north]
+/setblock 12 -60 10 headinajar:turret_pedestal[facing=north]
+/setblock 18 -60 10 headinajar:turret_pedestal[facing=north]
+/setblock 30 -60 10 headinajar:employee_mount[facing=north]
+/setblock 36 -60 10 headinajar:employee_mount[facing=north]
+/setblock 50 -60 12 headinajar:cerebral_array[facing=north]
+/setblock 62 -60 12 headinajar:cerebral_array[facing=north]
+/setblock 74 -60 12 headinajar:cerebral_array[facing=north]
+/setblock 86 -60 12 headinajar:cerebral_array[facing=north]
+wait 40
+headblock 0 -60 10 minecraft:skeleton
+headblock 6 -60 10 minecraft:piglin
+headblock 12 -60 10 minecraft:ravager
+headblock 18 -60 10 minecraft:ghast
+headblock 30 -60 10 minecraft:villager
+headblock 36 -60 10 minecraft:villager
+headblock 50 -60 12 minecraft:villager,minecraft:zombie,minecraft:skeleton,minecraft:pillager,minecraft:creeper,minecraft:vindicator,minecraft:evoker,minecraft:husk,minecraft:stray
+headblock 62 -60 12 minecraft:villager,minecraft:zombie,minecraft:skeleton,minecraft:pillager,minecraft:creeper,minecraft:vindicator,none,minecraft:piglin,none
+headblock 74 -60 12 minecraft:villager,minecraft:zombie,minecraft:skeleton,minecraft:pillager,minecraft:creeper,minecraft:vindicator,none,minecraft:ravager,none
+headblock 86 -60 12 minecraft:zombie,minecraft:ghast,minecraft:skeleton,minecraft:pillager,minecraft:warden,minecraft:vindicator,minecraft:evoker,minecraft:husk,minecraft:stray
+wait 60
+/tp @s 1.90 -58.70 7.30
+lookpos 0.50 -59.05 10.5
+wait 20
+shot turret_std_day
+/tp @s 7.90 -58.70 7.30
+lookpos 6.50 -59.05 10.5
+wait 20
+shot turret_bell_s_day
+/tp @s 13.90 -58.70 7.30
+lookpos 12.50 -59.05 10.5
+wait 20
+shot turret_bell_m_day
+/tp @s 19.90 -58.70 7.30
+lookpos 18.50 -59.05 10.5
+wait 20
+shot turret_giant_day
+/tp @s 31.70 -58.95 7.90
+lookpos 30.50 -59.20 10.5
+wait 20
+shot mount_std_day
+/tp @s 53.10 -57.40 6.10
+lookpos 50.50 -58.55 12.8
+wait 20
+shot array_std_day
+/tp @s 65.10 -57.40 6.10
+lookpos 62.50 -58.55 12.8
+wait 20
+shot array_bell_s_day
+/tp @s 77.10 -57.40 6.10
+lookpos 74.50 -58.55 12.8
+wait 20
+shot array_bell_m_day
+/tp @s 89.10 -57.40 6.10
+lookpos 86.50 -58.55 12.8
+wait 20
+shot array_giant_day
+/time set 18000
+wait 40
+/tp @s 1.90 -58.70 7.30
+lookpos 0.50 -59.05 10.5
+wait 20
+shot turret_std_night
+/tp @s 7.90 -58.70 7.30
+lookpos 6.50 -59.05 10.5
+wait 20
+shot turret_bell_s_night
+/tp @s 13.90 -58.70 7.30
+lookpos 12.50 -59.05 10.5
+wait 20
+shot turret_bell_m_night
+/tp @s 19.90 -58.70 7.30
+lookpos 18.50 -59.05 10.5
+wait 20
+shot turret_giant_night
+/tp @s 31.70 -58.95 7.90
+lookpos 30.50 -59.20 10.5
+wait 20
+shot mount_std_night
+/tp @s 53.10 -57.40 6.10
+lookpos 50.50 -58.55 12.8
+wait 20
+shot array_std_night
+/tp @s 65.10 -57.40 6.10
+lookpos 62.50 -58.55 12.8
+wait 20
+shot array_bell_s_night
+/tp @s 77.10 -57.40 6.10
+lookpos 74.50 -58.55 12.8
+wait 20
+shot array_bell_m_night
+/tp @s 89.10 -57.40 6.10
+lookpos 86.50 -58.55 12.8
+wait 20
+shot array_giant_night
+/time set 6000
+wait 40
+/tp @s 3.50 -57.40 1.00
+lookpos 0.50 -59.0 10.5
+wait 20
+shot turret_std_10b
+/tp @s 9.50 -57.40 1.00
+lookpos 6.50 -59.0 10.5
+wait 20
+shot turret_bell_s_10b
+/tp @s 15.50 -57.40 1.00
+lookpos 12.50 -59.0 10.5
+wait 20
+shot turret_bell_m_10b
+/tp @s 21.50 -57.40 1.00
+lookpos 18.50 -59.0 10.5
+wait 20
+shot turret_giant_10b
+/tp @s 33.50 -57.40 1.00
+lookpos 30.50 -59.2 10.5
+wait 20
+shot mount_std_10b
+/tp @s 53.50 -56.60 2.00
+lookpos 50.50 -58.6 12.5
+wait 20
+shot array_std_10b
+/tp @s 65.50 -56.60 2.00
+lookpos 62.50 -58.6 12.5
+wait 20
+shot array_bell_s_10b
+/tp @s 77.50 -56.60 2.00
+lookpos 74.50 -58.6 12.5
+wait 20
+shot array_bell_m_10b
+/tp @s 89.50 -56.60 2.00
+lookpos 86.50 -58.6 12.5
+wait 20
+shot array_giant_10b
+# --- a second player seats heads in a fresh Array (the server's own click path, LabMenu.clicked); this client watches ---
+/setblock 98 -60 12 headinajar:cerebral_array[facing=north]
+wait 40
+bystander spawn 98 -60 8 0
+bystander gamemode creative
+wait 5
+bystander useblock 98 -60 12 north
+wait 5
+bystander seat 0 minecraft:witch
+bystander seat 7 minecraft:witch
+wait 3
+bystander seat 6 minecraft:zombie
+bystander seat 3 minecraft:zombie
+bystander seat 4 minecraft:villager
+bystander seat quick minecraft:ravager
+bystander state
+bystander close
+wait 30
+/tp @s 101.10 -57.40 6.10
+lookpos 98.50 -58.55 12.8
+wait 20
+shot array_bystander_seated
+bystander remove
+# --- the receiver's complaint and the vote, filmed ---
+/tp @s 31.70 -58.95 7.90
+lookpos 30.50 -59.20 10.5
+wait 20
+blockevent 30 -60 10 own 1
+frames mount_complaint 80
+wait 85
+/tp @s 53.10 -57.40 6.10
+lookpos 50.50 -58.30 12.8
+wait 20
+boardvote 50 -60 12 5 0
+frames array_vote 75
+wait 80
+# --- the Array's box walked into: an edge (solid) and a front corner (the engine does not look there) ---
+/gamemode creative
+view 1
+/tp @s 50.5 -60 7.5 0 10
+wait 10
+walk 1
+wait 30
+walk 0
+inspect me
+shot walk_edge
+/tp @s 54.2 -60 8.6 45 10
+wait 10
+walk 1
+wait 30
+walk 0
+inspect me
+shot walk_corner
+view 0
+/gamemode spectator
+wait 5

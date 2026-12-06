@@ -78,6 +78,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     private String jar;
     /** A seconded head's jar glass, kept while it sits here (0.7.1: a head that landed keeps its cracks), or -1. */
     private int glass = -1;
+    /** 0.8.4: a giant's head's size after intake (percent), kept while it sits here, or -1 (none recorded). */
+    private int intake = -1;
     /** Its Personnel File (server; null until it is registered). */
     private com.coolfreeze23.headinajar.staff.StaffFile staff;
     /** Whether this load has been checked for a file yet (not saved: the first tick after every load looks). */
@@ -113,6 +115,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public boolean toldDisengaged;
     /** A big head in a big jar has said its first line, "It is a snug fit." (once per head). */
     public boolean snug;
+    /** 0.8.4: a downsized head has said its first line since, "Plenty of room. Too much room." */
+    public boolean roomy;
     /** 0.8.1, a sniffer head: Engaged dawns running toward its grandmother's picture. */
     public int engagedDawns;
     /** 0.8.2, Desk Dressing's own state on this desk (DeskDressing reads and writes its keys). */
@@ -165,12 +169,20 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (tag.contains("LastRestock")) lastRestock = tag.getLong("LastRestock");
         jar = tag.contains("Jar") ? tag.getString("Jar") : null;
         glass = tag.contains(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS) ? tag.getInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS) : -1;
+        intake = tag.contains(com.coolfreeze23.headinajar.form.BigHeads.KEY) ? tag.getInt(com.coolfreeze23.headinajar.form.BigHeads.KEY) : -1;
         staff = com.coolfreeze23.headinajar.staff.Staff.fromHeadTag(tag);
         // the file goes on the block, not also inside the stored mob
         com.coolfreeze23.headinajar.staff.Staff.stripEntity(entity);
         readDesk(tag.getCompound("Desk"));
+        // 0.8.4: a head brought straight back from leave on a shelf picks up where it left off (4.4)
+        if (level instanceof ServerLevel server) com.coolfreeze23.headinajar.copper.Archive.placed(server, this, tag);
         setChanged();
         if (level instanceof ServerLevel server) DeskIndex.update(server, this);
+    }
+
+    /** 0.8.4: a giant's head's recorded size after intake (percent), or -1 when none is recorded. */
+    public int intake() {
+        return intake;
     }
 
     /** The jar this head is in (an item id; a Life Support Jar when none is recorded). */
@@ -285,6 +297,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (lastRestock != 0) tag.putLong("LastRestock", lastRestock);
         if (jar != null) tag.putString("Jar", jar);
         if (glass >= 0) tag.putInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS, glass);
+        if (intake >= 0) tag.putInt(com.coolfreeze23.headinajar.form.BigHeads.KEY, intake);
         if (staff != null) tag.put("Staff", staff.save());
         // the bowl's broth, the day it last gave blood and its other days go with it: breaking a head is no fresh start
         CompoundTag desk = writeDesk();
@@ -314,6 +327,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (shrieked) d.putBoolean("Shrieked", true);
         if (toldDisengaged) d.putBoolean("ToldDisengaged", true);
         if (snug) d.putBoolean("Snug", true);
+        if (roomy) d.putBoolean("Roomy", true);
         if (engagedDawns > 0) d.putInt("EngagedDawns", engagedDawns);
         if (!dressing.isEmpty()) d.put("Dressing", dressing.copy());
         if (!noiseLog.isEmpty()) {
@@ -342,6 +356,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         shrieked = d.getBoolean("Shrieked");
         toldDisengaged = d.getBoolean("ToldDisengaged");
         snug = d.getBoolean("Snug");
+        roomy = d.getBoolean("Roomy");
         engagedDawns = d.getInt("EngagedDawns");
         dressing = d.getCompound("Dressing").copy();
         noiseLog.clear();
@@ -591,7 +606,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         visit += ((visitor != null ? 1 : 0) - visit) * 0.2f;
         if (entityType() == EntityType.WARDEN) {
             if (heard != -1) eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
-        } else if (entityType() == EntityType.SNIFFER && heard != -1) {
+        } else if ((entityType() == EntityType.SNIFFER || com.coolfreeze23.headinajar.copper.RecordsClerk.is(entityType())) && heard != -1) {
+            // 0.8.4: a Records Clerk turns to the chest it is filing from, then to where it files it
             // 0.8.1: a Talent Scout turns to the creature it smelt (its spot rides the warden's)
             eye = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(heard));
         } else if (photo != -1 && Math.floorMod(level.getGameTime() + worldPosition.asLong(), (long) PHOTO_CYCLE) < PHOTO_GAZE) {
@@ -683,6 +699,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         // written only once known, so an old head's save keeps exactly its old keys until it is registered
         if (jar != null) tag.putString("Jar", jar);
         if (glass >= 0) tag.putInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS, glass);
+        if (intake >= 0) tag.putInt(com.coolfreeze23.headinajar.form.BigHeads.KEY, intake);
         if (staff != null) tag.put("Staff", staff.save());
         CompoundTag desk = writeDesk();
         if (!desk.isEmpty()) tag.put("Desk", desk);
@@ -701,6 +718,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         lastRestock = tag.getLong("LastRestock");
         jar = tag.contains("Jar") ? tag.getString("Jar") : null;
         glass = tag.contains(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS) ? tag.getInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS) : -1;
+        intake = tag.contains(com.coolfreeze23.headinajar.form.BigHeads.KEY) ? tag.getInt(com.coolfreeze23.headinajar.form.BigHeads.KEY) : -1;
         staff = com.coolfreeze23.headinajar.staff.StaffFile.load(tag.get("Staff"));
         filed = false;
         readDesk(tag.getCompound("Desk"));
@@ -711,7 +729,9 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     }
 
     /** The parts of the stored mob that change how its head is drawn (only those: never the whole record). */
-    private static final String[] LOOK_KEYS = {"Color", "Sheared", "HasLeftHorn", "HasRightHorn", "IsScreamingGoat", "HandItems"};
+    private static final String[] LOOK_KEYS = {"Color", "Sheared", "HasLeftHorn", "HasRightHorn", "IsScreamingGoat", "HandItems",
+            // 0.8.4: a Records Clerk's copper stage, the golem's own key ("unaffected" to "oxidized"; an older game ignores it)
+            com.coolfreeze23.headinajar.copper.RecordsClerk.STATE};
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {

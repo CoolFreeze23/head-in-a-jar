@@ -145,7 +145,7 @@ public final class ModRegistry {
     // P3: Hostile Takeover
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.JarredHeadBlock> JARRED_HEAD_BLOCK = BLOCKS.register("jarred_head",
             () -> new com.coolfreeze23.headinajar.block.JarredHeadBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.6f)
-                    .sound(SoundType.GLASS).noOcclusion()));
+                    .sound(SoundType.GLASS).noOcclusion().dynamicShape()));
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.BodyLockerBlock> BODY_LOCKER =
             BLOCKS.register("body_locker", () -> new com.coolfreeze23.headinajar.block.BodyLockerBlock(steel().noOcclusion()));
 
@@ -176,6 +176,10 @@ public final class ModRegistry {
 
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.NeuralSocketBlock> NEURAL_SOCKET = BLOCKS.register("neural_socket",
             () -> new com.coolfreeze23.headinajar.block.NeuralSocketBlock(steel().noOcclusion().lightLevel(s -> 5)));
+
+    /** 0.8.4: the Downsizing Tank, a lab machine that wrings a head to 0.6 through a dry sponge. */
+    public static final DeferredBlock<com.coolfreeze23.headinajar.block.DownsizingTankBlock> DOWNSIZING_TANK = BLOCKS.register("downsizing_tank",
+            () -> new com.coolfreeze23.headinajar.block.DownsizingTankBlock(steel().noOcclusion()));
 
     // --- items -------------------------------------------------------------------------------
     private static <T extends Item> DeferredItem<T> item(String name, Supplier<T> sup) {
@@ -254,6 +258,11 @@ public final class ModRegistry {
             () -> new LifeSupportJarItem(3, new Item.Properties().stacksTo(1)));
     public static final DeferredItem<LifeSupportJarItem> COMPACT_JAR = item("compact_life_support_jar",
             () -> new LifeSupportJarItem(3, true, new Item.Properties().stacksTo(1)));
+    /**
+     * 0.8.4: the Reduced Jar, issued by the Downsizing Tank round a downsized head (never crafted from scratch, never
+     * filled at the saw); empty, it is what a downsized player's head leaves when it goes back on its body.
+     */
+    public static final DeferredItem<Item> REDUCED_JAR = item("reduced_jar", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<LifeSupportJarItem> REINFORCED_JAR = item("reinforced_life_support_jar",
             () -> new LifeSupportJarItem(5, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()));
     public static final DeferredItem<RelayGogglesItem> RELAY_GOGGLES = item("relay_goggles",
@@ -296,6 +305,7 @@ public final class ModRegistry {
     public static final DeferredItem<BlockItem> EMPLOYEE_MOUNT_ITEM = blockItem(EMPLOYEE_MOUNT);
     public static final DeferredItem<BlockItem> CEREBRAL_ARRAY_ITEM = tallItem(CEREBRAL_ARRAY);
     public static final DeferredItem<BlockItem> NEURAL_SOCKET_ITEM = blockItem(NEURAL_SOCKET);
+    public static final DeferredItem<BlockItem> DOWNSIZING_TANK_ITEM = tallItem(DOWNSIZING_TANK);
     public static final DeferredItem<Item> QUANTUM_KNOT = item("quantum_knot", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredItem<LifeSupportJarItem> EXECUTIVE_JAR = item("executive_life_support_jar",
             () -> new LifeSupportJarItem(7, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
@@ -452,6 +462,8 @@ public final class ModRegistry {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.coolfreeze23.headinajar.block.NeuralSocketBlockEntity>> SOCKET_BE = BLOCK_ENTITIES.register("neural_socket",
             () -> BlockEntityType.Builder.of(com.coolfreeze23.headinajar.block.NeuralSocketBlockEntity::new, NEURAL_SOCKET.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.coolfreeze23.headinajar.block.DownsizingTank>> DOWNSIZING_TANK_BE = BLOCK_ENTITIES.register("downsizing_tank",
+            () -> BlockEntityType.Builder.of(com.coolfreeze23.headinajar.block.DownsizingTank::new, DOWNSIZING_TANK.get()).build(null));
 
     // --- menus -------------------------------------------------------------------------------
     public static final DeferredHolder<MenuType<?>, MenuType<JarMenu>> JAR_MENU = MENUS.register("jar",
@@ -496,6 +508,10 @@ public final class ModRegistry {
         SecondRegistry.register(bus);
         // and the archive's (0.8.2)
         ArchiveRegistry.register(bus);
+        // and the Mailroom's (0.8.4)
+        MailRegistry.register(bus);
+        // and retirement's and the Mascot's (0.8.4)
+        RetirementRegistry.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);
@@ -544,7 +560,7 @@ public final class ModRegistry {
         for (var type : java.util.List.of(MAST_BE.get(), MAST2_BE.get(), JAMMER_BE.get())) {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.energy());
         }
-        for (var type : java.util.List.of(CENTRIFUGE_BE.get(), SEQUENCER_BE.get(), SPLICER_BE.get(), RIG_BE.get())) {
+        for (var type : java.util.List.of(CENTRIFUGE_BE.get(), SEQUENCER_BE.get(), SPLICER_BE.get(), RIG_BE.get(), DOWNSIZING_TANK_BE.get())) {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> ((com.coolfreeze23.headinajar.block.LabMachine) be).energy());
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> ((com.coolfreeze23.headinajar.block.LabMachine) be).automation(side));
         }

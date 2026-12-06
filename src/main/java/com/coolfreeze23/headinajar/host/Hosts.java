@@ -85,8 +85,21 @@ public final class Hosts {
         return out;
     }
 
-    /** The neck relative to the host's feet, in the host's facing frame (x right, y up, z forward). */
+    /**
+     * The neck relative to the host's feet, in the host's facing frame (x right, y up, z forward). 0.8.4: where the head
+     * on it is downsized and its file has a {@code neck_reduced} (a small body's small fitting), that neck instead.
+     */
     public static Vec3 neck(Entity host) {
+        return neck(host, com.coolfreeze23.headinajar.form.Downsizing.headReduced(host));
+    }
+
+    /** As {@link #neck(Entity)}, for a head of the given size on it. */
+    public static Vec3 neck(Entity host, boolean reduced) {
+        if (reduced) {
+            HostDefinition def = host instanceof Mob ? definition(host) : null;
+            Vec3 small = def == null ? null : def.neckReducedOffset();
+            if (small != null) return small.scale(host instanceof LivingEntity l ? l.getScale() : 1);
+        }
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(host.getType());
         Vec3 offset = host.level().isClientSide ? clientNecks.get(id) : definitions.get(id) == null ? null : definitions.get(id).neckOffset();
         if (offset != null) return offset.scale(host instanceof LivingEntity l ? l.getScale() : 1);

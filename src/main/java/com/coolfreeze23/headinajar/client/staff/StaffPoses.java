@@ -28,6 +28,8 @@ public final class StaffPoses {
         // vanilla never poses a villager's or an illager's folded arms: put them back at rest before anything is added
         // to them (a chant's lift added frame on frame to the one model every villager shares turned them right over)
         restFoldedArms(model);
+        // 0.8.4: the copper golem's poses (and a staff head's Side-Eye at a golem carrying past)
+        com.coolfreeze23.headinajar.client.copper.GolemPoses.after(model, entity, pt);
         WorkerLines.Look look = WorkerLines.look(entity);
         if (look == null) return;
         // 0.7.2 strikes: a held picket sign's arm pose and the chant's lifts

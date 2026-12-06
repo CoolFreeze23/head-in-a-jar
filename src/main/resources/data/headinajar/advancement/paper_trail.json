@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:lunch_is_served",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "paper_trail"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancements.headinajar.paper_trail.title",
+      "fallback": "Paper Trail"
+    },
+    "description": {
+      "translate": "advancements.headinajar.paper_trail.description",
+      "fallback": "Have a Records Clerk file its first stack for you"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

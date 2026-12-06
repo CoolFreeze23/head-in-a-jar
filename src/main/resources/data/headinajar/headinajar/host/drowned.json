@@ -2,7 +2,7 @@
   "entity": "minecraft:drowned",
   "neck": [
     0,
-    1.45,
+    1.5625,
     0
   ],
   "blood": "grave",

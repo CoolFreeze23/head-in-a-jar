@@ -1,0 +1,81 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# Host Fit, family a: each host with a jar on, from a second player's view (watch) and the rider's own (view 1).
+# Setup verbs: hostify (spawn and saw a host), jar, mount, sync (finish the handshake first).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+# --- chicken at 48 -48
+tp @s 54 -60 -42
+wait 25
+hostify minecraft:chicken 48 -60 -48
+wait 5
+tp @s 0 -60 4
+wait 20
+jar
+wait 20
+# === chicken
+report == HOST chicken
+tp @s 48.5 -58 -49.5
+wait 15
+mount
+wait 30
+sync 100
+wait 40
+riding chicken
+look 0 0
+wait 20
+hud off
+watch follow 2.6 0.9 0 90 8
+wait 8
+shot chicken_side
+watch follow 1.9 1.2 1.9 135 12
+wait 8
+shot chicken_tq
+watch follow 0 0.9 2.6 180 8
+wait 8
+shot chicken_front
+watch follow 1.04 1.4 1.04 135 18
+wait 8
+shot chicken_close
+watch follow 1.9 1.2 -1.9 45 12
+wait 8
+shot chicken_back
+watch follow 7.07 2.5 7.07 135 8
+wait 8
+shot chicken_far
+watch follow 2.6 0.9 0 90 8
+look 0 35
+wait 12
+shot chicken_lookdown
+look 0 -30
+wait 12
+shot chicken_lookup
+look 60 0
+wait 12
+shot chicken_lookleft
+look 0 0
+wait 12
+frames chicken_walk_side 40
+walk 1
+wait 42
+walk 0
+wait 10
+watch off
+view 1
+look 0 15
+wait 10
+shot chicken_rider3p
+view 0
+look 0 0
+watch off
+hud on
+kill @e[type=minecraft:chicken,limit=1,sort=nearest]
+wait 25
+report == done

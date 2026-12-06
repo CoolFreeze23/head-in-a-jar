@@ -313,7 +313,7 @@ public final class RestBake {
                     ModRegistry.CRADLE.get(), ModRegistry.BODY_PRINTER.get(), ModRegistry.GENE_SPLICER.get(),
                     ModRegistry.CHARGING_DOCK.get(), ModRegistry.TESLA_NODE.get(), ModRegistry.INJECTION_RIG.get(), ModRegistry.DNA_SEQUENCER.get(), ModRegistry.CEREBRAL_ARRAY.get(), ModRegistry.EMPLOYEE_MOUNT.get(),
                     ModRegistry.RELAY_MAST.get(), ModRegistry.RELAY_MAST_MK2.get(), ModRegistry.SIGNAL_JAMMER.get(), ModRegistry.TURRET_PEDESTAL.get(), ModRegistry.BODY_LOCKER.get(),
-                    ModRegistry.NEURAL_SOCKET.get(), ModRegistry.LEECH_JAR.get());
+                    ModRegistry.NEURAL_SOCKET.get(), ModRegistry.LEECH_JAR.get(), ModRegistry.DOWNSIZING_TANK.get());
         }
     }
 

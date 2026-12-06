@@ -1,0 +1,179 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 the downsized-head board: one downsized cat head (with a full-size one beside it for scale) in hand, on a
+# shelf, placed on the floor (the desk: its outline under the crosshair, Jade "Downsized: 60%"); a downsized player
+# riding a horse host and a cat host (Jade's fitting line, with and without the Reducer Bushing, then the same player
+# rehydrated). Day and night. (The Separation Chair and the shelf seen from the front are in part 2.)
+# Setup (named): noon frozen, mobs off; heads placed and given by command (setblock + data merge, give); the shelf
+# stocked by command (VB's shelf takes no Use with a jar in hand); the stand-in player downsized, rehydrated and made a
+# jar by command and setup verbs, its hosts made with hostify and boarded with mount.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+weather clear
+kill @e[type=!player]
+wait 10
+fill -8 -61 -8 12 -61 12 minecraft:smooth_stone
+# --- placed: a downsized cat head (left as seen) and a full-size one (right), facing the camera to the south
+setblock 1 -60 5 headinajar:jarred_head[facing=south]
+data merge block 1 -60 5 {Type:"minecraft:cat",Jar:"headinajar:reduced_jar",Downsized:0L}
+setblock 0 -60 5 headinajar:jarred_head[facing=south]
+data merge block 0 -60 5 {Type:"minecraft:cat"}
+setblock -2 -60 5 headinajar:jarred_head[facing=south]
+data merge block -2 -60 5 {Type:"minecraft:cat",Jar:"headinajar:compact_life_support_jar"}
+# --- the shelf (VB): downsized, full size, compact
+setblock 5 -60 5 minecraft:oak_shelf[facing=south]
+wait 10
+data merge block 5 -60 5 {Items:[{Slot:0b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat",Jar:"headinajar:reduced_jar",Downsized:0L}}},{Slot:1b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat"}}},{Slot:2b,id:"headinajar:jarred_head",count:1,components:{"minecraft:custom_data":{Type:"minecraft:cat",Jar:"headinajar:compact_life_support_jar"}}}]}
+wait 20
+inspect block 1 -60 5
+inspect block 5 -60 5
+hud off
+# placed, near and 5 blocks, day
+tp @s 0.5 -60 2.8 0 0
+wait 3
+lookpos 0.5 -59.6 5.5
+wait 10
+shot c_placed_day_near
+tp @s 0.0 -60 0.5 0 0
+wait 3
+lookpos 0.0 -59.6 5.5
+wait 10
+shot c_placed_day_5b
+tp @s 2.6 -59.6 3.4 45 0
+wait 3
+lookpos 1.5 -59.7 5.5
+wait 10
+shot c_placed_day_quarter
+# the outline under the crosshair (HUD on for the crosshair), each jar
+hud on
+tp @s 0.5 -60 3.0 0 0
+wait 3
+lookpos 1.5 -59.75 5.5
+wait 15
+shot c_outline_reduced
+lookpos 0.5 -59.6 5.5
+wait 15
+shot c_outline_full
+lookpos -1.5 -59.65 5.5
+wait 15
+shot c_outline_compact
+lookpos 1.5 -59.75 5.5
+hitboxes on
+wait 10
+shot c_outline_reduced_hitboxes
+hitboxes off
+hud off
+# --- the shelf, day
+tp @s 5.5 -60 3.0 0 0
+wait 3
+lookpos 5.5 -59.5 5.5
+wait 10
+shot c_shelf_day_near
+# --- night
+time set 18000
+wait 30
+tp @s 0.5 -60 2.8 0 0
+wait 3
+lookpos 0.5 -59.6 5.5
+wait 10
+shot c_placed_night_near
+tp @s 5.5 -60 3.0 0 0
+wait 3
+lookpos 5.5 -59.5 5.5
+wait 10
+shot c_shelf_night_near
+time set 6000
+wait 25
+# --- Jade on the downsized placed head and on the full-size one
+hud on
+tp @s 1.5 -60 3.3 0 0
+wait 3
+lookpos 1.5 -59.75 5.5
+wait 15
+shot c_jade_reduced
+tp @s 0.5 -60 3.3 0 0
+wait 3
+lookpos 0.5 -59.6 5.5
+wait 15
+shot c_jade_full
+# --- in hand: the downsized head in the main hand, a full-size one in the off hand; the tooltip
+item replace entity @s weapon.mainhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat",Jar:"headinajar:reduced_jar",Downsized:0L}]
+item replace entity @s weapon.offhand with headinajar:jarred_head[minecraft:custom_data={Type:"minecraft:cat"}]
+tp @s -4 -60 -4 0 0
+wait 3
+look 0 10
+wait 15
+shot c_hand_day
+tooltip on
+wait 5
+shot c_hand_tooltip
+tooltip off
+view 2
+look 0 0
+hud off
+wait 10
+shot c_hand_third_front
+view 0
+time set 18000
+wait 30
+hud on
+look 0 10
+wait 10
+shot c_hand_night
+time set 6000
+wait 25
+item replace entity @s weapon.mainhand with minecraft:air
+item replace entity @s weapon.offhand with minecraft:air
+# --- hosts: the stand-in downsized, made a jar, on a horse host and then a cat host; then rehydrated on each
+hostify minecraft:horse 8 -60 -4
+hostify minecraft:cat 8 -60 0
+wait 20
+bystander spawn 6 -60 -4 0
+wait 10
+cmdout headoffice downsize Bystander
+wait 10
+bystander form jar
+wait 20
+mount bystander
+wait 40
+riding a
+inspect near horse 4
+hud off
+tp @s 5 -60 -6.5 -45 0
+wait 3
+lookat horse 1.4
+wait 10
+shot c_host_horse_reduced
+hud on
+wait 10
+shot c_host_horse_reduced_jade
+cmdout headoffice rehydrate Bystander
+wait 30
+shot c_host_horse_full_jade
+hud off
+shot c_host_horse_full
+# the cat
+cmdout headoffice downsize Bystander
+wait 10
+bystander tp 7 -60 1 0
+wait 10
+mount bystander
+wait 40
+inspect near cat 4
+tp @s 5.5 -60 -2.0 -30 0
+wait 3
+lookat cat 0.4
+wait 10
+shot c_host_cat_reduced
+hud on
+wait 10
+shot c_host_cat_reduced_jade
+cmdout headoffice rehydrate Bystander
+wait 30
+shot c_host_cat_full_jade
+hud off
+shot c_host_cat_full

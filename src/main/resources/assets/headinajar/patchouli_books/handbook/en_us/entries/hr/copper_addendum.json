@@ -1,0 +1,24 @@
+{
+  "name": "Copper Addendum",
+  "icon": "minecraft:copper_ingot",
+  "category": "headinajar:hr",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Copper Staff$()$(br)$(l)Hiring:$() a Staff Lanyard on a copper golem you built. Its copper chest is its Home Desk.$(br)$(l)Wages:$() one copper nugget a day. Please do not tell the others what it costs.$(br)$(l)Duties:$() Contract Sorting, sorting and hauling. Not farming; it has no thumbs for a hoe. Not Security; it runs away.",
+      "title": "Form 52-C"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Wax:$() honeycomb rust-proofs a golem. It is the whole benefits package. An axe takes the wax off, or a stage of green.$(br)$(l)Retirement:$() an unwaxed golem that goes fully green becomes a statue where it stands. It is paid a pension, one copper nugget a dawn from the Pay Drawer. Unpaid pensioners can bring the site out.",
+      "title": "Form 52-C (2)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Recall:$() scrape a retired statue back to bare copper with an axe, then once more to wake it.$(br)$(l)Wellness:$() mark a lightning rod with the Clipboard. In a storm, golems that are going green stand by it. A bolt takes a stage off. Please stand by the rod. Please do not stand too close to the rod.$(br2)$(o)Automation does not need dental.$()",
+      "title": "Form 52-C (3)"
+    }
+  ],
+  "flag": "mod:vanillabackport"
+}

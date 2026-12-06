@@ -1,0 +1,202 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 client operator A, show a friend 2, third take: a fixed camera low and 3 blocks south of the Scab's path, the
+# picket line just behind the path, so the Scab crosses the frame left to right in front of two or three strikers; a
+# chant timed into the film; then the Scab hired off the line beside the camera and walking into the ring (FAIR WAX).
+# Real input: the Time Clock placed; four cows and two copper golems hired by the Staff Lanyard (the golems built by
+# hand from a copper block and an exposed copper block with a carved pumpkin); the Pay Drawer left empty, so the
+# clock's own dawns leave everyone unpaid and its own strike test walks them out; a wild golem built by hand south-west of
+# the ring, sorting its copper chest into a chest south-east of it past the picket line (vanilla's own brain): the Scab;
+# then it is hired off the line with the Lanyard and joins the ring (FAIR WAX); the Roster opened by hand.
+# Setup (named): day 7 by /time (no strike starts in a world's first week), noon frozen, mobs off; items given; the
+# cows and the new golems held still with NoAI for the hire, then let go to join the clock; every hired worker an Associate by
+# gradeforstrike (Interns never strike; a grade takes 100 tasks); the dawns by /time add (each dawn is the clock's
+# own); the east chest placed and the wild golem's post put in its copper chest by command; the Scab tagged as the one
+# golem built last and held still and moved beside the camera for its hire (NoAI, tp); the player invisible behind the
+# fixed camera (watch); the second player is the Bystander.
+time set 174000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:staff_lanyard 8
+item replace entity @s hotbar.2 with minecraft:copper_block 2
+item replace entity @s hotbar.3 with minecraft:exposed_copper
+item replace entity @s hotbar.4 with minecraft:carved_pumpkin 3
+# --- the clock by real use ---
+tp @s 0.5 -60 -2.5 0 30
+wait 3
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+inspect blocks time_clock -4 -62 -4 4 -58 4
+# --- four cows hired by the Lanyard ---
+summon minecraft:cow 6.5 -60 6.5 {NoAI:1b,Tags:["c1"],PersistenceRequired:1b}
+summon minecraft:cow -5.5 -60 6.5 {NoAI:1b,Tags:["c2"],PersistenceRequired:1b}
+summon minecraft:cow 6.5 -60 -5.5 {NoAI:1b,Tags:["c3"],PersistenceRequired:1b}
+summon minecraft:cow -5.5 -60 -5.5 {NoAI:1b,Tags:["c4"],PersistenceRequired:1b}
+wait 5
+hotbar 2
+tp @s 6.5 -60 4.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s -5.5 -60 4.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s 6.5 -60 -7.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s -5.5 -60 -7.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+execute as @e[type=minecraft:cow] run data merge entity @s {NoAI:0b}
+# --- two copper golems built by hand and hired at once ---
+tp @s 9.5 -60 -2.5 0 30
+wait 3
+hotbar 3
+lookpos 9.5 -60.05 0.5
+key use
+wait 5
+hotbar 5
+lookpos 9.5 -59.05 0.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,x=9.5,y=-60,z=0.5,distance=..3] run data merge entity @s {NoAI:1b}
+wait 5
+hotbar 2
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s -8.5 -60 -2.5 0 30
+wait 3
+hotbar 4
+lookpos -8.5 -60.05 0.5
+key use
+wait 5
+hotbar 5
+lookpos -8.5 -59.05 0.5
+key use
+wait 5
+execute as @e[type=minecraft:copper_golem,x=-8.5,y=-60,z=0.5,distance=..3] run data merge entity @s {NoAI:1b}
+wait 5
+hotbar 2
+lookat copper_golem 0.5
+key use
+wait 10
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:0b}
+tp @s 0.5 -60 -2.5 0 30
+wait 200
+inspect near cow 14
+inspect near copper_golem 14
+gradeforstrike 1 16
+wait 5
+stafffile copper_golem
+# --- the dawns: the drawer is empty, nobody is paid ---
+time add 24000
+wait 60
+stafffile cow
+stafffile copper_golem
+strikeprobe 0 -60 0
+time add 24000
+wait 60
+stafffile cow
+stafffile copper_golem
+strikeprobe 0 -60 0
+wait 300
+strikeprobe 0 -60 0
+# --- the Scab: a wild golem built by hand west of the line, its post into a chest east of it, its path just south of
+# the ring (a striker stands at 0 3); the camera fixed, low and 3 blocks south of the path, looking north ---
+gamemode survival
+hud on
+setblock 4 -60 4 minecraft:chest[facing=west]
+tag @e[type=minecraft:copper_golem] add old
+tp @s -3.5 -60 1.5 0 30
+wait 3
+hotbar 3
+lookpos -3.5 -60.05 4.5
+key use
+wait 5
+hotbar 5
+lookpos -3.5 -59.05 4.5
+key use
+wait 10
+inspect block -4 -60 4
+tag @e[type=minecraft:copper_golem,tag=!old] add scab
+inspect near copper_golem 3
+item replace block -4 -60 4 container.0 with minecraft:cobblestone 64
+item replace block -4 -60 4 container.1 with minecraft:cobblestone 64
+item replace block -4 -60 4 container.2 with minecraft:cobblestone 64
+effect give @s minecraft:invisibility infinite 0 true
+hud off
+bystander spawn 0 -60 -10 0
+wait 10
+bystander mark
+tp @s 0.5 -60 12.5 180 0
+view 1
+watch 0.5 -59.35 7.6 180 0
+wait 5
+shot c_frame
+waitchant 0 -60 0 300
+fpscap 30
+frames f_scab 900
+wait 120
+inspect near copper_golem 8
+wait 120
+inspect near copper_golem 8
+wait 120
+inspect near copper_golem 8
+wait 120
+inspect near copper_golem 8
+wait 125
+fpscap 60
+bystander packets headinajar|sound
+inspect block 4 -60 4
+inspect block -4 -60 4
+strikeprobe 0 -60 0
+# --- the scab hired off the line by the Lanyard beside the camera (held still for the hire); it joins the ring ---
+execute as @e[tag=scab] run data merge entity @s {NoAI:1b}
+wait 3
+tp @e[tag=scab] -1.0 -60 5.6 180 0
+tp @s -1.0 -60 7.9 180 10
+wait 5
+hud on
+hotbar 2
+lookat copper_golem 0.5
+observe 40
+key use
+wait 40
+observe 20
+hud off
+tp @s 0.5 -60 12.5 180 0
+wait 3
+fpscap 30
+frames f_fairwax 420
+execute as @e[tag=scab] run data merge entity @s {NoAI:0b}
+wait 425
+fpscap 60
+watch off
+view 0
+strikeprobe 0 -60 0
+stafffile copper_golem
+execute at @e[tag=scab,limit=1] run tp @s ^ ^0.6 ^2.2
+lookat copper_golem 0.6
+wait 10
+shot q_fair_wax
+hud on

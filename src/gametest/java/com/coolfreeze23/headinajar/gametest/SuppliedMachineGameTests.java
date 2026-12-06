@@ -83,6 +83,8 @@ public class SuppliedMachineGameTests {
     private static Mob host(GameTestHelper h, ServerPlayer p, String path, BlockPos at) {
         Mob mob = SuppliedSpeciesGameTests.spawn(h, path, at);
         mob.setHealth(mob.getMaxHealth() * 0.4f);
+        // a creaking is held still by being watched (0.8.4), so the sawyer looks at what it saws
+        p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, mob.getEyePosition());
         h.assertTrue(SurgicalSawItem.saw(p, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
                 "the saw did not make a host of a " + path);
         h.assertTrue(Hosts.isHost(mob), "a " + path + " host");

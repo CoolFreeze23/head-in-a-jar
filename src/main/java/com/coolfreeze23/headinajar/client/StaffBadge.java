@@ -31,10 +31,10 @@ public final class StaffBadge {
     public static final Anchor PLINTH = new Anchor(-7, 1, -2, 6, -6, 2, -3, 4, -8.05f);
     /** On the Turret Pedestal's base drum, under the turntable's lip, right of the barrel. */
     public static final Anchor TURRET = new Anchor(-5, 3, 0, 8, -4, 4, -1, 6, -6.05f);
-    /** On the Cerebral Array's lowest front rail, in front of the middle seat (one for the whole Board). */
-    public static final Anchor ARRAY = new Anchor(-2, 1, 3, 6, -1, 2, 2, 4, -9.05f);
-    /** On the Employee Mount's desk edge, right of the nameplate, under the pay tray. */
-    public static final Anchor MOUNT = new Anchor(-8, 1, -3, 6, -7, 2, -4, 4, -8.05f);
+    /** On the Cerebral Array's lowest front rail, in front of the middle seat (one for the whole Board; 0.8.4: at true size). */
+    public static final Anchor ARRAY = new Anchor(-2, 0, 3, 5, -1, 1, 2, 3, -24.05f);
+    /** On the Employee Mount's desk edge, left of the nameplate as seen (0.8.4: the pay cup has the other end). */
+    public static final Anchor MOUNT = new Anchor(3, 1, 8, 6, 4, 2, 7, 4, -8.05f);
     /** On the Neural Socket's foot, under the level slot. */
     public static final Anchor SOCKET = new Anchor(-5, 0, 0, 5, -4, 1, -1, 3, -7.05f);
 

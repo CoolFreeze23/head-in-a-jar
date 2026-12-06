@@ -453,17 +453,18 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
             return;
         }
         List<ClockNet.Row> rows = rows();
-        if (rows.isEmpty()) {
+        // 0.8.4: with nobody on it but the retired, the list goes on (their section, which scrolls) under a short note
+        if (rows.isEmpty() && !RetiredSection.any(menu.pos())) {
             wrapped(g, Component.translatable(KEY + "nobody"), ROW_Y + 2, 6);
             return;
         }
         int x1 = listRight(rows), hovered = rowAt(rows, mx, my, ROW_H, x1);
-        List<Component> strike = strikeLines();
+        List<Component> strike = underLines(rows);
         for (int i = 0; i < visibleRows() && scroll + i < rows.size() + strike.size(); i++) {
             int r = scroll + i, y = ROW_Y + i * ROW_H;
             if (r >= rows.size()) {
                 // the strike's section under the staff: its heading, then each striker's back pay (0.7.2)
-                g.drawString(font, cut(strike.get(r - rows.size()), x1 - X0), X0, y + 1, STRIKE, false);
+                g.drawString(font, cut(strike.get(r - rows.size()), x1 - X0), X0, y + 1, menu.career != null && menu.career.striking() ? STRIKE : NOTE, false);
                 continue;
             }
             ClockNet.Row row = rows.get(r);
@@ -894,15 +895,48 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
 
     /** The rows' count, and on the Roster the strike's lines under them. */
     private int size(List<ClockNet.Row> rows) {
-        return rows.size() + (menu.tab() == TimeClockMenu.ROSTER ? strikeLines().size() : 0);
+        // 0.8.4: and the Retired section under them (Retirement)
+        return rows.size() + (menu.tab() == TimeClockMenu.ROSTER ? underLines(rows).size() : 0);
+    }
+
+    /**
+     * The Roster's lines under the staff: the strike's, then the Retired section (0.8.4), each fitted to the list's width
+     * with a scroll bar (so the count does not depend on whether there is one); with nobody on the roster, a note first.
+     */
+    private List<Component> underLines(List<ClockNet.Row> rows) {
+        List<Component> above = strikeLines();
+        int width = X1 - SCROLL_W - 2 - X0;
+        if (menu.career != null && !menu.career.striking() && !above.isEmpty()) {
+            // the Roster's notes (the automation line) on as many rows as they need, not cut short as a striker's are
+            List<Component> notes = new ArrayList<>();
+            for (Component note : above) notes.addAll(rowsOf(note, width));
+            above = notes;
+        }
+        if (rows.isEmpty()) {
+            // the note on as many rows as it needs (in Portuguese it does not fit on one)
+            above = new java.util.ArrayList<>(above);
+            above.addAll(0, rowsOf(Component.translatable(KEY + "nobody_retired"), width));
+        }
+        return RetiredSection.with(above, menu.pos(), font, width);
+    }
+
+    /** A line split to the width given (panel px), a row each. */
+    private List<Component> rowsOf(Component line, int width) {
+        List<Component> out = new ArrayList<>();
+        for (net.minecraft.network.chat.FormattedText row : font.getSplitter().splitLines(line, width, net.minecraft.network.chat.Style.EMPTY)) {
+            out.add(Component.literal(row.getString()));
+        }
+        return out;
     }
 
     /** A striking site's section of the Roster: "ON STRIKE" and the demands' heading, then a line a striker. */
     private List<Component> strikeLines() {
         ClockNet.ClockCareer c = menu.career;
-        if (c == null || !c.striking()) return List.of();
+        if (c == null) return List.of();
+        // 0.8.4: the Roster's notes (the automation line) come in the same list when there is no strike
+        if (!c.striking()) return c.demands();
         List<Component> out = new ArrayList<>();
-        out.add(Component.translatable(KEY + "strike").append(" Â· ").append(Component.translatable(KEY + "demands")));
+        out.add(Component.translatable(KEY + "strike").append(" \u00b7 ").append(Component.translatable(KEY + "demands")));
         out.addAll(c.demands());
         return out;
     }

@@ -75,6 +75,11 @@ public final class Strikes {
         long cooldownUntil = -1;
         /** Tests: the day the strike rules read (the first week, the cool-down) in place of the world's, or -1. */
         public long dayOverride = -1;
+        /**
+         * 0.8.4: the unhired copper golems this strike has named (scabs: one came within the ring's reach), and the ones of
+         * them hired since, which joined the ring. Saved with the strike (an older game ignores them).
+         */
+        final java.util.Set<UUID> scabs = new java.util.LinkedHashSet<>(), joined = new java.util.LinkedHashSet<>();
         /** Not saved: the game time of the chant now going round (-1 none). */
         long chantAt = -1;
         /** Not saved: the ring's slots, worked out once a strike (and again after a load). */
@@ -114,12 +119,24 @@ public final class Strikes {
             return cooldownUntil;
         }
 
+        /** 0.8.4: the golems this strike has named (live: the Scab adds to it). */
+        public java.util.Set<UUID> scabs() {
+            return scabs;
+        }
+
+        /** 0.8.4: the named golems hired since, standing in the ring. */
+        public java.util.Set<UUID> joined() {
+            return joined;
+        }
+
         void clear() {
             since = -1;
             dawns = 0;
             rep = null;
             ring.clear();
             owed.clear();
+            scabs.clear();
+            joined.clear();
             chantAt = -1;
             slots = null;
             walking.clear();
@@ -140,6 +157,14 @@ public final class Strikes {
             }
             t.put("Ring", list);
             t.putLong("CooldownUntil", cooldownUntil);
+            ListTag named = new ListTag();
+            for (UUID id : scabs) {
+                CompoundTag s = new CompoundTag();
+                s.putUUID("Id", id);
+                if (joined.contains(id)) s.putBoolean("Joined", true);
+                named.add(s);
+            }
+            if (!named.isEmpty()) t.put("Scabs", named);
             tag.put("Strike", t);
         }
 
@@ -159,6 +184,12 @@ public final class Strikes {
                 if (s.contains("Owed")) owed.put(id, Math.max(0, Math.min(BACK_PAY_DAWNS, s.getInt("Owed"))));
             }
             cooldownUntil = t.contains("CooldownUntil") ? t.getLong("CooldownUntil") : -1;
+            for (Tag e : t.getList("Scabs", Tag.TAG_COMPOUND)) {
+                CompoundTag s = (CompoundTag) e;
+                if (!s.hasUUID("Id")) continue;
+                scabs.add(s.getUUID("Id"));
+                if (s.getBoolean("Joined")) joined.add(s.getUUID("Id"));
+            }
         }
     }
 
@@ -260,6 +291,8 @@ public final class Strikes {
             if (f.morale < LOW_MORALE) low++;
             if (f.career.unpaidRun >= UNPAID_RUN) unpaid++;
         }
+        // 0.8.4: a retiree's pension unpaid two dawns running counts as unpaid staff (Pension)
+        unpaid += com.coolfreeze23.headinajar.copper.Pensions.unpaid(c);
         if (counted < AT_LEAST) return false;
         return low >= AT_LEAST && 2 * low >= counted || unpaid >= AT_LEAST;
     }
@@ -268,7 +301,9 @@ public final class Strikes {
     public static boolean mayStart(TimeClockBlockEntity c) {
         if (!enabled() || !Workforce.enabled() || c.strike.active()) return false;
         long day = day(c);
-        return day >= FIRST_WEEK && day >= c.strike.cooldownUntil;
+        return day >= FIRST_WEEK && day >= c.strike.cooldownUntil
+                // 0.8.4: no strike starts in a Celebration week (the Mascot)
+                && !com.coolfreeze23.headinajar.copper.Mascot.celebrating(c);
     }
 
     /** The striking clock a worker stands in the ring of, or null. */
@@ -456,7 +491,8 @@ public final class Strikes {
         BlockPos slot = i >= 0 && i < r.slots.size() ? r.slots.get(i) : null;
         if (Boolean.TRUE.equals(STATE.get(mob))) {
             Picket.stand(mob);
-            if ((mob.tickCount + mob.getId()) % 40 == 0) Picket.face(mob, c);
+            // 0.8.4: the ring glares at a scab (the Scab), else faces the clock
+            if (!com.coolfreeze23.headinajar.copper.Scab.glare(mob, c) && (mob.tickCount + mob.getId()) % 40 == 0) Picket.face(mob, c);
             return true;
         }
         // after a load (the standing flags are not saved): a striker already standing in the ring stays where it is,
@@ -469,6 +505,8 @@ public final class Strikes {
         }
         // no slot left on the ground for it, or no way there: it stands where it stopped
         long now = mob.level().getGameTime();
+        // 0.8.4: a golem that joined from the picket line shows its sign as it sets off
+        if (!SET_OFF.containsKey(mob) && r.joined.contains(mob.getUUID())) WorkerLooks.changed(mob);
         long off = SET_OFF.computeIfAbsent(mob, m -> now);
         boolean there = slot == null || Picket.toSlot(mob, d, slot, c.box()) || now - off > WALK_TICKS;
         if (there) {
@@ -504,6 +542,8 @@ public final class Strikes {
 
     /** Each loaded tick of a clock: the chant (nothing while there is no strike). */
     public static void tick(TimeClockBlockEntity c, ServerLevel level, long now) {
+        // 0.8.4: unhired copper golems near the ring (the Scab)
+        com.coolfreeze23.headinajar.copper.Scab.tick(c, level, now);
         Record r = c.strike;
         if (!r.active()) return;
         if (Math.floorMod(now + c.getBlockPos().asLong(), (long) CHANT_TICKS) == 0) {
@@ -539,11 +579,16 @@ public final class Strikes {
         if (standing.isEmpty()) return;
         level.playSound(null, c.getBlockPos(), WorkSounds.STAFF_CHANT.get(), SoundSource.NEUTRAL, 1, 1);
         Mob who = standing.get(level.random.nextInt(standing.size()));
-        Workforce.sayNow(who, Component.translatable("staff.headinajar.say.chant." + chantLine(who, level.random.nextInt(4))));
+        // 0.8.4: with a scab in reach the chant is "Scab! Scab!" in the chanter's own noise
+        Component scab = com.coolfreeze23.headinajar.copper.Scab.chant(c, who);
+        Workforce.sayNow(who, scab != null ? scab : Component.translatable("staff.headinajar.say.chant." + chantLine(who, level.random.nextInt(4))));
     }
 
     /** Which chant line a striker floats: the cows moo, the zombie family groans for brains, everyone says the rest. */
     static int chantLine(Mob mob, int roll) {
+        // 0.8.4: a copper golem chants "Tink! Tink!"
+        int golem = com.coolfreeze23.headinajar.copper.Scab.chantLine(mob, roll);
+        if (golem >= 0) return golem;
         EntityType<?> t = species(mob);
         if ((t == EntityType.COW || t == EntityType.MOOSHROOM) && roll == 0) return 3;
         if ((t == EntityType.ZOMBIE || t == EntityType.HUSK || t == EntityType.DROWNED || t == EntityType.ZOMBIE_VILLAGER
@@ -563,7 +608,9 @@ public final class Strikes {
                 if (speaker == null) return null;
             }
         }
-        return ((com.coolfreeze23.headinajar.mixin.MobAmbientInvoker) speaker).headinajar$ambient();
+        SoundEvent own = ((com.coolfreeze23.headinajar.mixin.MobAmbientInvoker) speaker).headinajar$ambient();
+        // 0.8.4: a copper golem has no ambient sound; it chants in tinks
+        return own != null ? own : com.coolfreeze23.headinajar.copper.Scab.voice(mob);
     }
 
     // --- the Rep ----------------------------------------------------------------------------------------------------
@@ -623,6 +670,8 @@ public final class Strikes {
             Component owes = w.none() || dawns == 0 ? Component.literal("0") : new Owed(w, w.count() * dawns).line();
             out.add(Component.translatable("gui.headinajar.time_clock.back_pay", Workforce.name(mob), dawns, owes));
         }
+        // 0.8.4: a line for each unhired golem still working on site
+        out.addAll(com.coolfreeze23.headinajar.copper.Scab.rosterLines(c));
         return out;
     }
 
@@ -645,6 +694,8 @@ public final class Strikes {
             player.displayClientMessage(demands(c), true);
             mob.level().playSound(null, mob.getX(), mob.getEyeY(), mob.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 0.8f, 0.9f);
             note(c, "demands");
+            // 0.8.4: "And the golem joins the union or the golem goes."
+            com.coolfreeze23.headinajar.copper.Scab.demand(c, mob);
         } else if (held.is(Items.CAKE)) cake(player, held, c, mob);
         else if (tool(held)) return;
         else Refusals.deny(player, StaffShake.at(mob), "strike.gift");
@@ -690,6 +741,11 @@ public final class Strikes {
         level.playSound(null, rep.getX(), rep.getEyeY(), rep.getZ(), SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 1, 1);
         level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.CAKE)),
                 rep.getX(), rep.getEyeY(), rep.getZ(), 8, 0.2, 0.1, 0.2, 0.05);
+        // 0.8.4: an unhired golem still working on site: eaten, and the strike goes on
+        if (com.coolfreeze23.headinajar.copper.Scab.cakeRefused(player, c, rep)) {
+            note(c, "cake golem");
+            return;
+        }
         List<Owed> bill = bill(c);
         List<Owed> short_ = new ArrayList<>();
         int had = 0;
@@ -707,6 +763,8 @@ public final class Strikes {
             return;
         }
         for (Owed o : bill) c.takeWage(new StaffTable.Wage(o.wage().item(), o.wage().tag(), o.count()));
+        // 0.8.4: a golem that joined from the picket line makes it a closed shop
+        com.coolfreeze23.headinajar.copper.Scab.settled(player, c);
         end(c, level, AGREED_MORALE, true);
         note(c, "agreed");
         player.displayClientMessage(Component.translatable("message.headinajar.strike.agreed"), true);
@@ -731,6 +789,29 @@ public final class Strikes {
             if (c.has(target.getUUID()) || c.room() > 0) return c.strike.active();
         }
         return false;
+    }
+
+    /**
+     * 0.8.4: one call in {@code TimeClockBlockEntity.join} while its strike runs: a copper golem hired off the picket line
+     * joins the roster and the ring (it walks to a slot of its own; it is owed nothing and is never the Rep). Returns
+     * whether it may join (anyone else still may not cross).
+     */
+    public static boolean joinPicket(TimeClockBlockEntity c, Mob mob) {
+        if (!com.coolfreeze23.headinajar.copper.Scab.joins(c, mob)) return false;
+        Record r = c.strike;
+        if (!r.ring.contains(mob.getUUID())) {
+            r.ring.add(mob.getUUID());
+            r.walking.add(mob.getUUID());
+            r.scabs.add(mob.getUUID());
+            r.joined.add(mob.getUUID());
+            // the ring is laid again for one more; those standing stay where they stand
+            r.slots = null;
+            SET_OFF.remove(mob);
+            STATE.remove(mob);
+        }
+        c.setChanged();
+        note(c, "joined " + mob.getUUID());
+        return true;
     }
 
     // --- the Board --------------------------------------------------------------------------------------------------

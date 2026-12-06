@@ -127,8 +127,9 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         draw(type, record.contains("VillagerData") ? record.getCompound("VillagerData") : null, size(record), head.jar(),
                 pose, buffers, light, age, yaw, pitch, bob, true, extra);
         // 0.8.3: the marks on the glass (the Cure's splat, the happy ghast's breath)
-        com.coolfreeze23.headinajar.client.jars.JarDecals.draw(head.getBlockPos(), head.getBlockState().getValue(JarredHeadBlock.FACING), type,
-                HeadInfo.COMPACT.equals(head.jar()), pose, buffers, light, now);
+        // (not on the Reduced Jar, nor on an Overflow Bell: their glass is not where the marks are laid)
+        if (!HeadInfo.REDUCED.equals(head.jar()) && bell(type, size(record), null, head.jar()) == 0) com.coolfreeze23.headinajar.client.jars.JarDecals.draw(head.getBlockPos(),
+                head.getBlockState().getValue(JarredHeadBlock.FACING), type, HeadInfo.COMPACT.equals(head.jar()), pose, buffers, light, now);
         pose.popPose();
     }
 
@@ -158,19 +159,35 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         final int wool;
         final boolean sheared, brown, leftHorn, rightHorn;
         final ItemStack held;
+        /** 0.8.4: a copper golem's head (a Records Clerk) at its copper stage, 1-3 (0 unaffected). */
+        final int copper;
 
         Dress(int wool, boolean sheared, boolean brown, boolean leftHorn, boolean rightHorn, ItemStack held) {
+            this(wool, sheared, brown, leftHorn, rightHorn, held, 0);
+        }
+
+        Dress(int wool, boolean sheared, boolean brown, boolean leftHorn, boolean rightHorn, ItemStack held, int copper) {
             this.wool = wool;
             this.sheared = sheared;
             this.brown = brown;
             this.leftHorn = leftHorn;
             this.rightHorn = rightHorn;
             this.held = held;
+            this.copper = copper;
+        }
+
+        /** 0.8.4: a copper golem's head at its stage (0-3). */
+        static Dress copper(int stage) {
+            return stage <= 0 ? NONE : new Dress(-1, false, false, true, true, ItemStack.EMPTY, stage);
         }
 
         /** Read from a look tag (the client's registries for the held item). */
         static Dress of(EntityType<?> type, CompoundTag look) {
             if (look.isEmpty() || type == null) return NONE;
+            // 0.8.4: the Records Clerk weathers in its jar; its stage is the golem's own weather_state in the look
+            if (com.coolfreeze23.headinajar.copper.Copper.COPPER_GOLEM.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type))) {
+                return copper(com.coolfreeze23.headinajar.copper.LookFrames.stage(look));
+            }
             int wool = -1;
             boolean sheared = false, brown = false, left = true, right = true;
             ItemStack held = ItemStack.EMPTY;
@@ -237,17 +254,35 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         return s[0];
     }
 
-    /** The jar's lid and valve rise 7 px over the cell; the bowl reaches 2 px past the plinth's front. */
+    /**
+     * The jar's lid and valve rise 7 px over the cell; the bowl reaches 2 px past the plinth's front. 0.8.4: an Overflow
+     * Bell reaches past the cell all round and up to its valve (the biggest: 2.4 blocks across, 2.5 tall).
+     */
     @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox(JarredHeadBlockEntity head) {
         var front = head.getBlockState().getValue(JarredHeadBlock.FACING).getOpposite();
-        return new net.minecraft.world.phys.AABB(head.getBlockPos()).expandTowards(0, 0.5, 0)
+        var box = new net.minecraft.world.phys.AABB(head.getBlockPos()).expandTowards(0, 0.5, 0)
                 .expandTowards(front.getStepX() * 2 / 16.0, 0, front.getStepZ() * 2 / 16.0);
+        int bell = bell(head.entityType(), size(head.entityTag()), null, head.jar());
+        if (bell == 0) return box;
+        double half = (BELLS[bell - 1] + 6) / 32.0, up = (BELLS[bell - 1] + 8) / 16.0;
+        var c = head.getBlockPos().getCenter();
+        return box.minmax(new net.minecraft.world.phys.AABB(c.x - half, head.getBlockPos().getY(), c.z - half, c.x + half, head.getBlockPos().getY() + up, c.z + half));
     }
 
     /** A whole jarred head (jar and the mob's head inside), at the pose's origin; {@code entityTag}: the villager data, or null. */
     public static void drawJar(EntityType<?> type, CompoundTag entityTag, PoseStack pose, MultiBufferSource buffers, int light, float age) {
         draw(type, entityTag, 0, null, pose, buffers, light, age, 0, 0, 1, false);
+    }
+
+    /**
+     * 0.8.4: a jarred head on a shelf (on leave): still (it does not tick, so its saline does not bob), its chin down
+     * {@code pitch} degrees, in the jar it went into, a Records Clerk at its copper stage ({@code copperStage} 0-3).
+     */
+    public static void drawShelved(EntityType<?> type, CompoundTag record, String jar, int copperStage, PoseStack pose, MultiBufferSource buffers,
+                                   int light, float pitch) {
+        CompoundTag villager = record != null && record.contains("VillagerData") ? record.getCompound("VillagerData") : null;
+        draw(type, villager, size(record), jar, pose, buffers, light, 0, 0, pitch, 0, true, Extra.of(Dress.copper(copperStage)));
     }
 
     /** As above, the head inside turned {@code yaw} degrees (clockwise from above, as a player turns) and tipped {@code pitch} (down). */
@@ -291,75 +326,154 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
     private static void draw(EntityType<?> type, CompoundTag villagerData, int size, String jar, PoseStack pose, MultiBufferSource buffers, int light, float age,
                              float yaw, float pitch, float bobScale, boolean world, Extra extra) {
         boolean compact = HeadInfo.COMPACT.equals(jar);
-        JarRenderer.Shape shape = compact ? JarRenderer.COMPACT : JarRenderer.WIDE;
+        // 0.8.4: a downsized head is in the Reduced Jar, at 0.6 of its true size
+        boolean reduced = HeadInfo.REDUCED.equals(jar);
+        JarRenderer.Shape shape = JarRenderer.shape(jar);
         Look look = type == null ? null : look(type, size, villagerData);
         boolean far = false;
         if (world && look != null && look.whole) {
             var m = pose.last().pose();
             far = m.m30() * m.m30() + m.m31() * m.m31() + m.m32() * m.m32() > WHOLE_DISTANCE * WHOLE_DISTANCE;
         }
+        int kind = reduced ? 2 : compact ? 1 : 0;
+        // 0.8.4: the head at its true size (a giant's as reduced on intake), in this jar or in an Overflow Bell on its base
+        boolean asWhole = look != null && look.whole && !far;
+        // (sized by the whole creature even where its head part alone is drawn, far off: the bell does not come and go)
+        Fit fit = look == null ? null : fit(look, kind, (reduced ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1) * headGrowth, look.whole);
+        int bell = fit == null ? 0 : fit.bell();
         pose.pushPose();
         float turn = Mth.wrapDegrees(yaw);
-        if (compact) {
-            // the Compact Jar holds the head close: past its little turn, the whole jar turns, as a player's does
-            float inside = Mth.clamp(turn, -shape.turn(), shape.turn());
+        if (compact || fit != null && fit.held()) {
+            // the Compact Jar, a long head and a bell hold the head close: past a little turn, the whole jar turns, as a
+            // player's does
+            float limit = compact ? shape.turn() : HELD_TURN;
+            float inside = Mth.clamp(turn, -limit, limit);
             pose.mulPose(Axis.YP.rotationDegrees(-(turn - inside)));
             turn = inside;
         }
-        float bob = JarRenderer.openWith(pose, buffers, light, age, shape) * bobScale;
-        float saline = SALINE;
+        float bob = (bell > 0 ? JarRenderer.openBelled(pose, buffers, light, age, shape) : JarRenderer.openWith(pose, buffers, light, age, shape)) * bobScale;
+        float saline = SALINE_TOP[kind];
         if (extra.ripple() > 0) {
             // a Lookout's alarm: the saline stirs (its top rises and falls, never below its rest level, so no head pokes
             // out of it) and the head bobs quicker in it
             float r = extra.ripple();
-            saline -= r * (0.6f + 0.45f * Mth.sin(age * 1.3f) + 0.15f * Mth.sin(age * 3.1f + 1));
+            saline -= r * (0.6f + 0.45f * Mth.sin(age * 1.3f) + 0.15f * Mth.sin(age * 3.1f + 1)) * shape.head();
             bob += r * 0.4f * Mth.sin(age * 1.9f);
         }
         if (look != null) {
-            if (look.whole && !far) drawWhole(look, pose, buffers, light, age, bob, turn, pitch, compact, extra);
-            else if (look.head != null && !(look.whole && look.headIsRoot)) drawHead(look, villagerData, pose, buffers, light, bob, turn, pitch, compact, extra);
+            if (asWhole) drawWhole(look, pose, buffers, light, age, bob, turn, pitch, fit, kind, extra);
+            else if (look.head != null && !(look.whole && look.headIsRoot)) drawHead(look, villagerData, pose, buffers, light, bob, turn, pitch, fit, kind, extra);
         }
-        JarRenderer.closeWith(pose, buffers, light, shape, saline);
+        if (bell > 0) JarRenderer.closeBell(pose, buffers, light, bell);
+        else {
+            // a giant's head, reduced on intake, wears the intake band
+            JarRenderer.intakeBand = look != null && look.giant;
+            JarRenderer.closeWith(pose, buffers, light, shape, saline);
+            JarRenderer.intakeBand = false;
+        }
         pose.popPose();
     }
 
     // --- the room inside the jars (jar model space: px, y down, the base's underside at 24) --------------------------
 
-    /** Where a head's neck sits, and where a whole creature stands, in each jar (wide, compact). */
-    private static final float[] NECK = {22.0f, 22.3f}, FLOOR = {22.0f, 22.3f};
     /**
-     * The saline's top in a jar that holds a creature's head (px, y down): fuller than a player's own jar, so the head
-     * floats inside it rather than poking out of its surface.
+     * 0.8.4, true size. The room a head has in each jar (wide, compact and the Reduced Jar), in the jar model's space (px,
+     * y down, the base's underside at 24), as the glass really stands once {@link JarRenderer} has scaled it (the wide
+     * jar's 10 px glass is 13 px across and 12.1 tall). Where a head's neck sits (and a whole creature's feet): on the
+     * base plate.
      */
-    static final float SALINE = 14.5f;
-    /** The highest a head or creature may reach: under the saline's surface, with room for the bob. */
-    private static final float TOP = SALINE + 0.5f;
-    /** How far from the jar's axis anything may reach (wide: turning right round; compact: facing the front). */
-    private static final float[] ROOM = {5.4f, 4.0f};
+    static final float[] NECK = {22.55f, 22.6f, 22.95f}, FLOOR = NECK;
+    /** How far from the axis a head may reach and still turn right round (the wide jar's is a player's head's room). */
+    private static final float[] TURN_REACH = {6.4f, 4.6f, 3.8f};
+    /** Half the width and depth a head held close (facing the front, the jar turning for it) may have. */
+    private static final float[] HELD_HALF = {6.2f, 4.6f, 3.8f};
+    /** How tall a head may be: its top under the lid, with room for the bob. */
+    private static final float[] HEIGHT = {11.2f, 10.1f, 6.75f};
+    /**
+     * The saline's top in a jar that holds a creature's head (the jar model's own units, as {@code closeWith} takes them):
+     * topped up to just under the lid, so a head at its true size floats under the surface.
+     */
+    static final float[] SALINE_TOP = {12.2f, 12.3f, 16.2f};
+    /** A head held close turns this far inside its jar (degrees); past it the jar turns, as the Compact Jar's does. */
+    private static final float HELD_TURN = 6;
+    /**
+     * The Overflow Bells (0.8.4): a head too big for its jar's glass stands on the jar's base in a glass bell of its own,
+     * {@link JarModel#bell} at 16 or 24 px inside (1 and 1.5 blocks), never drawn smaller. Its neck is on the bell's
+     * collar. A head too big for the M is a giant's (reduced on intake): a two-block Bell L read on film as glass a player
+     * walks through.
+     */
+    public static final int[] BELLS = {16, 24};
+    static final float BELL_NECK = 21;
     /** How far a goat's head is raised in its jar (degrees about its own x; negative lifts the muzzle). */
     private static final float GOAT_RAISE = -50f;
-    /** The most a head is enlarged: a small head (a cat's, an allay's) fills its jar as far as this, so it reads. */
-    private static final float MAX_SCALE = 1.4f;
+    /**
+     * 0.8.4: the head's size in the jar being drawn now, on top of its jar's own (1 always, but while a machine changes
+     * it: the Downsizing Tank's wringing, a Cradle's rehydration). Set round one draw by whoever draws it, then put back.
+     */
+    public static float headGrowth = 1;
 
-    private static float scale(float reach, float height, float floor, boolean compact) {
-        int j = compact ? 1 : 0;
-        float s = MAX_SCALE;
-        if (reach > 0) s = Math.min(s, ROOM[j] / reach);
-        if (height > 0) s = Math.min(s, (floor - TOP) / height);
-        return s;
+    /**
+     * How a head sits in its jar: {@code size}, its size against its true size (1, but 0.6 downsized, a giant's ratio
+     * reduced on intake, a machine's growth); {@code lift}, how far it floats above its neck (px); {@code held}, whether
+     * it is held close (the jar turns past {@link #HELD_TURN}); {@code bell}, 0 in the jar's own glass, else the
+     * Overflow Bell it stands in (1-2, {@link #BELLS}).
+     */
+    public record Fit(float size, float lift, boolean held, int bell) {
     }
 
-    /** How far to raise something {@code height} px tall drawn at {@code s} so it floats in the middle of the saline (px). */
-    private static float lift(float height, float s, float floor) {
-        return Math.max(0, (floor - TOP - height * s) / 2);
+    /**
+     * 0.8.4: how {@code look} sits in a jar of {@code kind} at {@code k} times its true size (whole: the creature drawn
+     * whole). The head is never drawn smaller than it is: past its jar's glass it gets a bell. Only a giant (the
+     * {@code saw/intake_reduction} tag, or a creature too big for the biggest bell) is smaller, because it was reduced on
+     * intake: then {@code size} carries that ratio too.
+     */
+    static Fit fit(Look look, int kind, float k, boolean whole) {
+        float f = k * intake(look, whole);
+        float w = (whole ? look.ww : look.tw) * f, d = (whole ? look.wd : look.td) * f, h = (whole ? look.wh : look.th) * f;
+        float reach = (whole ? look.wreach : look.treach) * f, room = Math.max(w, d);
+        if (h <= HEIGHT[kind] + 0.01f) {
+            if (reach <= TURN_REACH[kind] + 0.01f) return new Fit(f, Math.max(0, (HEIGHT[kind] - h) / 2), false, 0);
+            if (room <= 2 * HELD_HALF[kind] + 0.01f) return new Fit(f, Math.max(0, (HEIGHT[kind] - h) / 2), true, 0);
+        }
+        for (int i = 0; i < BELLS.length; i++) {
+            int n = BELLS[i];
+            if (room <= n + 0.5f && h <= n + 0.5f) return new Fit(f, Math.max(0, (n + 0.5f - h) / 2), reach > n / 2f + 0.75f, i + 1);
+        }
+        return new Fit(f, 0, true, BELLS.length);
+    }
+
+    /**
+     * The size a giant is reduced to on intake: the one on its record (the saw's table, so what is drawn is what the file
+     * says), or for a creature too big for the biggest bell and not on the list, the wide jar's glass, held close.
+     */
+    private static float intake(Look look, boolean whole) {
+        if (!look.giant) return 1;
+        if (com.coolfreeze23.headinajar.form.BigHeads.giant(look.type)) return com.coolfreeze23.headinajar.form.BigHeads.percent(look.type) / 100f;
+        float room = Math.max(whole ? look.ww : look.tw, whole ? look.wd : look.td), h = whole ? look.wh : look.th;
+        return Math.min(1, Math.min(2 * HELD_HALF[0] / Math.max(0.01f, room), HEIGHT[0] / Math.max(0.01f, h)));
+    }
+
+    /** 0.8.4: the bell (0 none, 1-2) a kept head stands in, in the jar it went into ({@code jar}: its item id, null for a Life Support Jar). */
+    public static int bell(EntityType<?> type, int size, CompoundTag villagerData, String jar) {
+        Look look = type == null ? null : look(type, size, villagerData);
+        if (look == null) return 0;
+        int kind = HeadInfo.REDUCED.equals(jar) ? 2 : HeadInfo.COMPACT.equals(jar) ? 1 : 0;
+        return fit(look, kind, kind == 2 ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1, look.whole).bell();
+    }
+
+    /** 0.8.4: a giant's size after its reduction on intake (0-1), or 1 for any other head. */
+    public static float intake(EntityType<?> type, int size) {
+        Look look = type == null ? null : look(type, size, null);
+        return look == null ? 1 : intake(look, look.whole);
     }
 
     /** The head part (and what goes with it), its box's bottom centre at the jar's neck, turned and tipped about it. */
     private static void drawHead(Look look, CompoundTag villagerData, PoseStack pose, MultiBufferSource buffers, int light, float bob,
-                                 float yaw, float pitch, boolean compact, Extra extra) {
-        float neck = NECK[compact ? 1 : 0];
-        float s = compact ? look.headScaleCompact : look.headScale;
-        float lift = compact ? look.headLiftCompact : look.headLift;
+                                 float yaw, float pitch, Fit fit, int kind, Extra extra) {
+        float neck = fit.bell() > 0 ? BELL_NECK : NECK[kind];
+        // its model drawn at its renderer's own scale (a ghast's 4.5, a cat's 0.8) times its size: true size
+        float s = look.rs * fit.size();
+        float lift = fit.lift();
         Dress dress = extra.dress();
         pose.pushPose();
         pose.translate(0, (neck - lift + bob) / 16f, 0);
@@ -379,6 +493,8 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         if (look.leftHorn != null) look.leftHorn.visible = dress.leftHorn;
         if (look.rightHorn != null) look.rightHorn.visible = dress.rightHorn;
         ResourceLocation texture = dress.brown && look.textureBrown != null ? look.textureBrown : look.texture;
+        // 0.8.4: a Records Clerk drawn greener by its stage (the stage's sheet found by path beside the golem's own)
+        if (dress.copper > 0) texture = com.coolfreeze23.headinajar.client.copper.CopperTextures.stage(texture, dress.copper);
         VertexConsumer base = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
         part(look.head, pose, base, light, overlay, 0, 0, 0, 0, 0, 0, -1);
         if (look.leftHorn != null) look.leftHorn.visible = true;
@@ -447,11 +563,12 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
 
     /** The whole creature through its own renderer (no shadow, no name), standing on the jar's floor, turned about its middle. */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void drawWhole(Look look, PoseStack pose, MultiBufferSource buffers, int light, float age, float bob, float yaw, float pitch, boolean compact,
-                                  Extra extra) {
-        float floor = FLOOR[compact ? 1 : 0];
-        float s = compact ? look.wholeScaleCompact : look.wholeScale;
-        float lift = compact ? look.wholeLiftCompact : look.wholeLift;
+    private static void drawWhole(Look look, PoseStack pose, MultiBufferSource buffers, int light, float age, float bob, float yaw, float pitch, Fit fit,
+                                  int kind, Extra extra) {
+        float floor = fit.bell() > 0 ? BELL_NECK : FLOOR[kind];
+        // drawn through its own renderer, which applies its own scale: its size alone
+        float s = fit.size();
+        float lift = fit.lift();
         Entity e = look.entity;
         int tick = Mth.floor(age);
         e.tickCount = tick;
@@ -579,15 +696,22 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         String dressPrefix;
         /** A villager's hat brim (a child of its head), left off in the jar. */
         ModelPart rim;
-        /** The head's box (px, part space, y down): its bottom centre, and the scale it is drawn at in each jar. */
-        float hcx, hbottom, hcz, hminZ, headScale = MAX_SCALE, headScaleCompact = MAX_SCALE, headLift, headLiftCompact;
+        /** The head's box (px, part space, y down): its bottom centre and its front. */
+        float hcx, hbottom, hcz, hminZ;
         /** The head part's own turn as the model rests (null when none). */
         org.joml.Quaternionf rest;
-        /** The whole creature's box (px, the renderer's space, y up): its bottom centre, and its scale in each jar. */
-        float wcx, wbottom, wcz, wholeScale = MAX_SCALE, wholeScaleCompact = MAX_SCALE, wholeLift, wholeLiftCompact;
+        /** The whole creature's box (px, the renderer's space, y up): its bottom centre. */
+        float wcx, wbottom, wcz;
+        /**
+         * 0.8.4, true size: the renderer's own scale (a ghast's 4.5, a cat's 0.8); the head's true box (its model's box at
+         * that scale: width, depth, height, and its farthest reach from its turning axis); the whole creature's, as its
+         * renderer draws it; and whether it is a giant (reduced on intake).
+         */
+        float rs = 1, tw, td, th, treach, ww, wd, wh, wreach;
+        boolean giant;
         /** The head and texture for the renderers that take a face from it. */
         Head asHead;
-        /** What was measured, for the notes and the species board. */
+        /** What was measured (the model's own px), for the notes and the species board. */
         float headReach, headHeight, wholeReach, wholeHeight;
 
         Look(EntityType<?> type, Entity entity, EntityRenderer<?> renderer, boolean whole) {
@@ -826,6 +950,7 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
     /** The boxes once: the head with all that goes with it, and the whole creature as its renderer draws it. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static void measure(Look look) {
+        look.rs = rendererScale(look);
         Bounds b = new Bounds();
         boolean rim = look.rim != null && look.rim.visible;
         if (look.rim != null) look.rim.visible = false;
@@ -860,10 +985,10 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
                 look.hminZ = b.minZ * 16;
                 look.headReach = b.reach();
                 look.headHeight = (b.maxY - b.minY) * 16;
-                look.headScale = scale(look.headReach, look.headHeight, NECK[0], false);
-                look.headScaleCompact = scale(b.half() * 1.05f, look.headHeight, NECK[1], true);
-                look.headLift = lift(look.headHeight, look.headScale, NECK[0]);
-                look.headLiftCompact = lift(look.headHeight, look.headScaleCompact, NECK[1]);
+                look.tw = (b.maxX - b.minX) * 16 * look.rs;
+                look.td = (b.maxZ - b.minZ) * 16 * look.rs;
+                look.th = look.headHeight * look.rs;
+                look.treach = look.headReach * look.rs;
             }
         }
         if (look.rim != null) look.rim.visible = rim;
@@ -885,22 +1010,66 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
                 look.wbottom = b.minY * 16;
                 look.wholeReach = b.reach();
                 look.wholeHeight = (b.maxY - b.minY) * 16;
-                look.wholeScale = scale(look.wholeReach, look.wholeHeight, FLOOR[0], false);
-                look.wholeScaleCompact = scale(b.half() * 1.05f, look.wholeHeight, FLOOR[1], true);
-                look.wholeLift = lift(look.wholeHeight, look.wholeScale, FLOOR[0]);
-                look.wholeLiftCompact = lift(look.wholeHeight, look.wholeScaleCompact, FLOOR[1]);
+                look.ww = (b.maxX - b.minX) * 16;
+                look.wd = (b.maxZ - b.minZ) * 16;
+                look.wh = look.wholeHeight;
+                look.wreach = look.wholeReach;
             }
+        }
+        // a giant: reduced on intake (the tag), or too big for the biggest bell however it came to be in a jar
+        look.giant = look.type.is(com.coolfreeze23.headinajar.staff.SawTable.INTAKE) || fit(look, 0, 1, look.whole).bell() == BELLS.length
+                && (look.whole ? Math.max(look.ww, look.wd) > BELLS[BELLS.length - 1] + 0.5f || look.wh > BELLS[BELLS.length - 1] + 0.5f
+                : Math.max(look.tw, look.td) > BELLS[BELLS.length - 1] + 0.5f || look.th > BELLS[BELLS.length - 1] + 0.5f);
+    }
+
+    /**
+     * The scale a creature's renderer draws it at (a ghast's 4.5, a cat's 0.8, a baby's half): its {@code scale} method
+     * (the most derived one) run on a blank pose, times the creature's own scale. The head part alone is drawn through
+     * the model, not the renderer, so this is what makes it its true size.
+     */
+    private static float rendererScale(Look look) {
+        if (!(look.renderer instanceof LivingEntityRenderer<?, ?>) || !(look.entity instanceof LivingEntity le)) return 1;
+        try {
+            java.lang.reflect.Method m = null;
+            for (Class<?> c = look.renderer.getClass(); c != null && m == null; c = c.getSuperclass()) {
+                for (java.lang.reflect.Method x : c.getDeclaredMethods()) {
+                    var p = x.getParameterTypes();
+                    if (x.getName().equals("scale") && p.length == 3 && p[1] == PoseStack.class && p[2] == float.class) {
+                        m = x;
+                        break;
+                    }
+                }
+            }
+            if (m == null) return le.getScale();
+            m.setAccessible(true);
+            PoseStack ps = new PoseStack();
+            m.invoke(look.renderer, le, ps, 0f);
+            var mat = ps.last().pose();
+            float sx = (float) Math.sqrt(mat.m00() * mat.m00() + mat.m01() * mat.m01() + mat.m02() * mat.m02());
+            float s = sx * le.getScale();
+            return s > 0.01f && s < 64 ? s : 1;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            return 1;
         }
     }
 
-    /** What a creature's look measured, for the species board: "head" or "whole", reach and height (px), and the scale. */
+    /** What a creature's look measured, for the species board: "head" or "whole", its true box (px), and how it sits in each jar. */
     public static String describe(EntityType<?> type, int size) {
         Look look = look(type, size, null);
         if (look == null) return "none";
-        if (look.whole) return String.format(java.util.Locale.ROOT, "whole reach %.1f height %.1f scale %.2f/%.2f%s", look.wholeReach, look.wholeHeight,
-                look.wholeScale, look.wholeScaleCompact, look.headIsRoot ? "" : " (head part beyond 48)");
-        return String.format(java.util.Locale.ROOT, "head reach %.1f height %.1f scale %.2f/%.2f extras %d layers %d", look.headReach, look.headHeight,
-                look.headScale, look.headScaleCompact, look.extras.length, look.overlays.length);
+        boolean whole = look.whole;
+        StringBuilder out = new StringBuilder();
+        out.append(String.format(java.util.Locale.ROOT, "%s true %.1fx%.1fx%.1f reach %.1f rscale %.3f%s", whole ? "whole" : "head",
+                whole ? look.ww : look.tw, whole ? look.wd : look.td, whole ? look.wh : look.th, whole ? look.wreach : look.treach, look.rs,
+                look.giant ? " giant" : ""));
+        String[] kinds = {"wide", "compact", "reduced"};
+        for (int k = 0; k < 3; k++) {
+            Fit f = fit(look, k, k == 2 ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1, whole);
+            out.append(String.format(java.util.Locale.ROOT, " %s %.3f%s%s", kinds[k], f.size(), f.held() ? " held" : "",
+                    f.bell() > 0 ? " bell" + BELLS[f.bell() - 1] : ""));
+        }
+        if (!whole) out.append(" extras ").append(look.extras.length).append(" layers ").append(look.overlays.length);
+        return out.toString();
     }
 
     /** The smallest box round every vertex drawn into it (it takes every buffer and draws nothing). */

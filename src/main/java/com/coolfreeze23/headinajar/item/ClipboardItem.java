@@ -111,9 +111,14 @@ public class ClipboardItem extends Item {
         GlobalPos site = o.clock().get();
         int state = siteState(player, o);
         if (state == ClipboardMenu.CLOSED) return Refusals.deny(player, here, "clipboard.closed");
+        // 0.8.4: a lightning rod is a Wellness Point (the Wellness Programme; only where there are copper golems)
+        if (com.coolfreeze23.headinajar.copper.Wellness.isRod(level, pos)) return com.coolfreeze23.headinajar.copper.Wellness.mark(player, level, pos, site, here);
         if (!site.dimension().equals(level.dimension()) || !Workforce.inBox(site.pos(), pos)) {
             return Refusals.deny(player, here, "clipboard.outside", Workforce.radius());
         }
+        // 0.8.4: the site's Inbox, opened (Sneak + Use on a copper Drop-Off) and closed (the Inbox)
+        Boolean inbox = com.coolfreeze23.headinajar.copper.Inbox.mark(player, level, board, o, pos);
+        if (inbox != null) return inbox;
         // a mark again: unmark it
         Order.Stop stop = o.stopAt(pos);
         if (stop != null) {
@@ -136,7 +141,8 @@ public class ClipboardItem extends Item {
         }
         if (!player.mayBuild() || !level.mayInteract(player, pos)) return Refusals.deny(player, here, "clipboard.not_yours");
         // a copper golem statue holds nothing and is not a corner either
-        if (level.getBlockState(pos).is(com.coolfreeze23.headinajar.supplier.SuppliedContainers.STATUES)) return Refusals.deny(player, here, "clipboard.statue");
+        // 0.8.4: sneaking, the Mascot's Employee of the Month or a retiree forgotten; else refused as before (the Mascot)
+        if (level.getBlockState(pos).is(com.coolfreeze23.headinajar.supplier.SuppliedContainers.STATUES)) return com.coolfreeze23.headinajar.copper.Mascot.clipboard(player, level, pos, site, here);
         boolean container = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, face) != null
                 || level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null;
         if (container) {
@@ -240,6 +246,11 @@ public class ClipboardItem extends Item {
                 if (nothing) return Refusals.deny(player, "clipboard.empty");
                 if (o.areas().isEmpty()) return Refusals.deny(player, "clipboard.no_field");
                 if (o.dropOffs().isEmpty()) return Refusals.deny(player, "clipboard.field_drop_off");
+            }
+            case WorkTable.CONTRACT_SORTING -> {
+                // 0.8.4: the golem's own method: copper in-trays, chests out (the Mailroom)
+                String no = com.coolfreeze23.headinajar.staff.work.jobs.ContractSorting.printRefusal(player, o);
+                if (no != null) return Refusals.deny(player, no);
             }
             case WorkTable.SURVEY -> {
                 // 0.8.1: soil to dig, somewhere for the finds, and a nose on the site to read it

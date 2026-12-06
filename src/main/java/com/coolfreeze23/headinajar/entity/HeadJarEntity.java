@@ -77,7 +77,7 @@ public class HeadJarEntity extends Entity {
         int charge = Math.round(100f * state.charge() / Math.max(1, state.chargeCapacity()));
         int glass = Math.round(100f * state.integrity() / Math.max(1, state.maxIntegrity()));
         boolean rising = saline > (before & 127);
-        entityData.set(VITALS, saline | charge << 7 | glass << 14 | (rising ? 1 << 21 : 0));
+        entityData.set(VITALS, saline | charge << 7 | glass << 14 | (rising ? 1 << 21 : 0) | before & REDUCED_BIT);
     }
 
     /** Sets what watchers see directly (the dev client's films; an owner who is online overwrites it). */
@@ -103,6 +103,25 @@ public class HeadJarEntity extends Entity {
         return entityData.get(OWNER_NAME);
     }
 
+    /**
+     * 0.8.4: the head is downsized (in a Reduced Jar), carried in the vitals' bit 22 so watchers learn it with no new
+     * synced field (a 0.8.3 server never sets it).
+     */
+    public static final int REDUCED_BIT = 1 << 22;
+
+    /** Whether the hitbox was last sized for a Reduced Jar (so a vitals update resizes only when that changes). */
+    private boolean sizedReduced;
+
+    public boolean reduced() {
+        return (entityData.get(VITALS) & REDUCED_BIT) != 0;
+    }
+
+    public void setReduced(boolean reduced) {
+        int v = entityData.get(VITALS);
+        entityData.set(VITALS, reduced ? v | REDUCED_BIT : v & ~REDUCED_BIT);
+        refreshDimensions();
+    }
+
     /** The head is in a Compact Jar (head-sized). */
     public boolean compact() {
         return entityData.get(COMPACT);
@@ -116,11 +135,13 @@ public class HeadJarEntity extends Entity {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (COMPACT.equals(key)) refreshDimensions();
+        if (COMPACT.equals(key) || VITALS.equals(key) && reduced() != sizedReduced) refreshDimensions();
     }
 
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        sizedReduced = reduced();
+        if (sizedReduced) return com.coolfreeze23.headinajar.form.FormEvents.REDUCED_SIZE;
         return compact() ? com.coolfreeze23.headinajar.form.FormEvents.COMPACT_SIZE : super.getDimensions(pose);
     }
 
@@ -347,6 +368,7 @@ public class HeadJarEntity extends Entity {
         setGoggles(ItemStack.parseOptional(registryAccess(), tag.getCompound("Goggles")));
         health = tag.contains("Health") ? tag.getFloat("Health") : MAX_HEALTH;
         setCompact(tag.getBoolean("Compact"));
+        setReduced(tag.getBoolean("Reduced"));
         setUpsideDown(tag.getInt("UpsideDownTicks"));
     }
 
@@ -357,6 +379,7 @@ public class HeadJarEntity extends Entity {
         tag.put("Goggles", goggles().saveOptional(registryAccess()));
         tag.putFloat("Health", health);
         tag.putBoolean("Compact", compact());
+        if (reduced()) tag.putBoolean("Reduced", true);
         if (upsideDownTicks > 0) tag.putInt("UpsideDownTicks", upsideDownTicks);
     }
 }

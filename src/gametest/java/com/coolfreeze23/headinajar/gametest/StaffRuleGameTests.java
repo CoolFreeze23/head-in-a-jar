@@ -216,6 +216,9 @@ public class StaffRuleGameTests {
         ServerPlayer p = player(h, new BlockPos(3, 2, 3));
         Villager v = wild(h, EntityType.VILLAGER, new BlockPos(10, 2, 10));
         Zombie z = hire(h, p, EntityType.ZOMBIE, FLOOR);
+        // let go, it is a zombie in whatever daylight the test server has reached: it must not burn to death before its
+        // notice runs out (a dead worker's notice never ends)
+        z.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 600));
         Workforce.letGo(p, z);
         WorkerData d = Workforce.data(z);
         h.assertTrue(d != null && d.state == WorkerData.State.NOTICE, "Let go did not start the notice");
@@ -227,7 +230,9 @@ public class StaffRuleGameTests {
             });
         }
         h.runAtTickTime(260, () -> {
-            h.assertTrue(!Workforce.isWorker(z), "the notice never ended");
+            h.assertTrue(!Workforce.isWorker(z), "the notice never ended (at " + z.blockPosition().toShortString() + ", ticking there: "
+                    + h.getLevel().isPositionEntityTicking(z.blockPosition()) + ", alive: " + z.isAlive()
+                    + (z.getLastDamageSource() == null ? "" : ", last hurt by " + z.getLastDamageSource().getMsgId()) + ")");
             z.setTarget(v);
             h.assertTrue(z.getTarget() == v, "after its notice it is not an ordinary zombie again");
             z.setTarget(null);

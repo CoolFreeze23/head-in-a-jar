@@ -1,0 +1,447 @@
+@world flat
+@gamemode creative
+@difficulty easy
+@observe 10
+@clean
+# 0.8.4 Downsizing, last looks 3: from 10 blocks by day. Each small body twice, three blocks apart: in front (z 0) the
+# stand-in player's downsized head in its small fitting, behind (z 3) this player's full-size head on the full-size
+# yoke; seen from the side and three-quarter at 10 blocks, and from the side at 4 blocks to know which is which.
+# Run with the server option headlessChicken = false (run-smoke/config/headinajar-server.toml): a chicken host
+# otherwise runs its laps and is out of reach or out of frame by its turn.
+# Setup verbs (named): hostify, jar (this player's head off), the stand-in's form jar, the operator's downsize of the
+# stand-in, mount (both), sync (no text over the jars), watch (a fixed camera); the hosts killed to get both off.
+# Run with the client option handshake = false (run-smoke/config/headinajar-client.toml), so the Neural Handshake's
+# ring and lines are not drawn over this player's jar; slimes killed before each pair.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 8
+wait 20
+hostify minecraft:cat 0 -60 0
+wait 5
+hostify minecraft:cat 0 -60 3
+wait 5
+tp @s 46 -60 8
+wait 20
+hostify minecraft:ocelot 40 -60 0
+wait 5
+hostify minecraft:ocelot 40 -60 3
+wait 5
+tp @s 86 -60 8
+wait 20
+hostify minecraft:fox 80 -60 0
+wait 5
+hostify minecraft:fox 80 -60 3
+wait 5
+tp @s 126 -60 8
+wait 20
+hostify minecraft:wolf 120 -60 0
+wait 5
+hostify minecraft:wolf 120 -60 3
+wait 5
+tp @s 166 -60 8
+wait 20
+hostify minecraft:chicken 160 -60 0
+wait 5
+hostify minecraft:chicken 160 -60 3
+wait 5
+tp @s 206 -60 8
+wait 20
+hostify minecraft:cave_spider 200 -60 0
+wait 5
+hostify minecraft:cave_spider 200 -60 3
+wait 5
+tp @s 246 -60 8
+wait 20
+hostify minecraft:bat 240 -60 0
+wait 5
+hostify minecraft:bat 240 -60 3
+wait 5
+tp @s 286 -60 8
+wait 20
+hostify minecraft:frog 280 -60 0
+wait 5
+hostify minecraft:frog 280 -60 3
+wait 5
+tp @s 326 -60 8
+wait 20
+hostify minecraft:turtle 320 -60 0
+wait 5
+hostify minecraft:turtle 320 -60 3
+wait 5
+tp @s 366 -60 8
+wait 20
+hostify minecraft:copper_golem 360 -60 0
+wait 5
+hostify minecraft:copper_golem 360 -60 3
+wait 5
+kill @e[type=minecraft:slime]
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+cmdout headoffice downsize Bystander
+wait 10
+tp @s 0 -60 -40
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+wait 10
+bystander state
+inspect me
+# === cat
+report == HOST cat
+kill @e[type=minecraft:slime]
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 0.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding cat
+hud off
+watch 5.00 -59.2 2.0 90 6
+wait 8
+shot cat_near_side
+watch 10.50 -59.0 2.0 90 3
+wait 8
+shot cat_far_side
+watch 7.57 -59.0 9.07 135 3
+wait 8
+shot cat_far_tq
+watch off
+hud on
+inspect near cat 6
+kill @e[type=minecraft:cat]
+wait 25
+# === ocelot
+report == HOST ocelot
+kill @e[type=minecraft:slime]
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 40.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding ocelot
+hud off
+watch 45.00 -59.2 2.0 90 6
+wait 8
+shot ocelot_near_side
+watch 50.50 -59.0 2.0 90 3
+wait 8
+shot ocelot_far_side
+watch 47.57 -59.0 9.07 135 3
+wait 8
+shot ocelot_far_tq
+watch off
+hud on
+inspect near ocelot 6
+kill @e[type=minecraft:ocelot]
+wait 25
+# === fox
+report == HOST fox
+kill @e[type=minecraft:slime]
+bystander tp 80 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 80.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding fox
+hud off
+watch 85.00 -59.2 2.0 90 6
+wait 8
+shot fox_near_side
+watch 90.50 -59.0 2.0 90 3
+wait 8
+shot fox_far_side
+watch 87.57 -59.0 9.07 135 3
+wait 8
+shot fox_far_tq
+watch off
+hud on
+inspect near fox 6
+kill @e[type=minecraft:fox]
+wait 25
+# === wolf
+report == HOST wolf
+kill @e[type=minecraft:slime]
+bystander tp 120 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 120.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding wolf
+hud off
+watch 125.00 -59.2 2.0 90 6
+wait 8
+shot wolf_near_side
+watch 130.50 -59.0 2.0 90 3
+wait 8
+shot wolf_far_side
+watch 127.57 -59.0 9.07 135 3
+wait 8
+shot wolf_far_tq
+watch off
+hud on
+inspect near wolf 6
+kill @e[type=minecraft:wolf]
+wait 25
+# === chicken
+report == HOST chicken
+kill @e[type=minecraft:slime]
+bystander tp 160 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 160.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding chicken
+hud off
+watch 165.00 -59.2 2.0 90 6
+wait 8
+shot chicken_near_side
+watch 170.50 -59.0 2.0 90 3
+wait 8
+shot chicken_far_side
+watch 167.57 -59.0 9.07 135 3
+wait 8
+shot chicken_far_tq
+watch off
+hud on
+inspect near chicken 6
+kill @e[type=minecraft:chicken]
+wait 25
+# === cave_spider
+report == HOST cave_spider
+kill @e[type=minecraft:slime]
+bystander tp 200 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 200.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding cave_spider
+hud off
+watch 205.00 -59.2 2.0 90 6
+wait 8
+shot cave_spider_near_side
+watch 210.50 -59.0 2.0 90 3
+wait 8
+shot cave_spider_far_side
+watch 207.57 -59.0 9.07 135 3
+wait 8
+shot cave_spider_far_tq
+watch off
+hud on
+inspect near cave_spider 6
+kill @e[type=minecraft:cave_spider]
+wait 25
+# === bat
+report == HOST bat
+kill @e[type=minecraft:slime]
+bystander tp 240 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 240.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding bat
+hud off
+watch 245.00 -59.2 2.0 90 6
+wait 8
+shot bat_near_side
+watch 250.50 -59.0 2.0 90 3
+wait 8
+shot bat_far_side
+watch 247.57 -59.0 9.07 135 3
+wait 8
+shot bat_far_tq
+watch off
+hud on
+inspect near bat 6
+kill @e[type=minecraft:bat]
+wait 25
+# === frog
+report == HOST frog
+kill @e[type=minecraft:slime]
+bystander tp 280 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 280.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding frog
+hud off
+watch 285.00 -59.2 2.0 90 6
+wait 8
+shot frog_near_side
+watch 290.50 -59.0 2.0 90 3
+wait 8
+shot frog_far_side
+watch 287.57 -59.0 9.07 135 3
+wait 8
+shot frog_far_tq
+watch off
+hud on
+inspect near frog 6
+kill @e[type=minecraft:frog]
+wait 25
+# === turtle
+report == HOST turtle
+kill @e[type=minecraft:slime]
+bystander tp 320 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 320.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding turtle
+hud off
+watch 325.00 -59.2 2.0 90 6
+wait 8
+shot turtle_near_side
+watch 330.50 -59.0 2.0 90 3
+wait 8
+shot turtle_far_side
+watch 327.57 -59.0 9.07 135 3
+wait 8
+shot turtle_far_tq
+watch off
+hud on
+inspect near turtle 6
+kill @e[type=minecraft:turtle]
+wait 25
+# === copper_golem
+report == HOST copper_golem
+kill @e[type=minecraft:slime]
+bystander tp 360 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+tp @s 360.5 -60 5.5 180 0
+wait 15
+mount
+wait 20
+sync 100
+# let the pale ground ring of a full sync (HostFx.syncPulse) fade before the shots
+wait 40
+wait 20
+bystander state
+riding copper_golem
+hud off
+watch 365.00 -59.2 2.0 90 6
+wait 8
+shot copper_golem_near_side
+watch 370.50 -59.0 2.0 90 3
+wait 8
+shot copper_golem_far_side
+watch 367.57 -59.0 9.07 135 3
+wait 8
+shot copper_golem_far_tq
+watch off
+hud on
+inspect near copper_golem 6
+kill @e[type=minecraft:copper_golem]
+wait 25

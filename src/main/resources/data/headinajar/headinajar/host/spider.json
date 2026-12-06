@@ -2,8 +2,8 @@
   "entity": "minecraft:spider",
   "neck": [
     0,
-    0.75,
-    0.55
+    0.875,
+    0.1875
   ],
   "blood": "ichor",
   "decay_per_minute": 2.0,

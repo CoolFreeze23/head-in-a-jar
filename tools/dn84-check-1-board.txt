@@ -1,0 +1,239 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing check 1: a downsized jar gets off its host and boards it again by real input (sneak; lookat + use),
+# five times each on a bat, a cat and a chicken, every frame filmed from a fixed three-quarter camera (watch), from
+# before the first dismount to well past 40 frames after the last boarding. The host must never wear its full-size
+# fitting while the downsized jar is on it or arriving. A full-size reference shot of each host's yoke first.
+# Setup verbs: hostify, jar, the operator's downsize, sync, watch. Local config: handshake off, headlessChicken off.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:bat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:cat 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:chicken 80 -60 0
+wait 5
+tp @s 0 -60 -30
+wait 20
+jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+wait 5
+hud off
+# full-size reference on the bat
+tp @s 0.5 -60 -1.5 0 0
+wait 20
+lookat bat 0.3
+key use
+wait 20
+sync 100
+wait 40
+watch 2.2 -58.75 2.2 135 17
+wait 25
+shot ref_full_bat
+watch off
+key sneak hold 3
+wait 15
+# full-size reference on the cat
+tp @s 40.5 -60 -1.5 0 0
+wait 20
+lookat cat 0.3
+key use
+wait 20
+sync 100
+wait 40
+watch 42.2 -58.75 2.2 135 17
+wait 25
+shot ref_full_cat
+watch off
+key sneak hold 3
+wait 15
+# full-size reference on the chicken
+tp @s 80.5 -60 -1.5 0 0
+wait 20
+lookat chicken 0.3
+key use
+wait 20
+sync 100
+wait 40
+watch 82.2 -58.75 2.2 135 17
+wait 25
+shot ref_full_chicken
+watch off
+key sneak hold 3
+wait 15
+headoffice downsize @s
+wait 25
+inspect me
+# === bat
+report == HOST bat (downsized)
+tp @s 0.5 -60 -1.5 0 0
+wait 20
+lookat bat 0.3
+key use
+wait 20
+riding bat_first
+watch 2.2 -58.75 2.2 135 17
+time set 6000
+wait 30
+shot ref_small_bat
+frames board_bat 200
+wait 3
+report bat cycle 1
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_1
+report bat cycle 2
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_2
+report bat cycle 3
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_3
+report bat cycle 4
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_4
+report bat cycle 5
+key sneak hold 3
+wait 12
+lookat bat 0.3
+key use
+wait 16
+riding bat_5
+wait 20
+watch off
+key sneak hold 3
+wait 15
+# === cat
+report == HOST cat (downsized)
+tp @s 40.5 -60 -1.5 0 0
+wait 20
+lookat cat 0.3
+key use
+wait 20
+riding cat_first
+watch 42.2 -58.75 2.2 135 17
+time set 6000
+wait 30
+shot ref_small_cat
+frames board_cat 200
+wait 3
+report cat cycle 1
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_1
+report cat cycle 2
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_2
+report cat cycle 3
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_3
+report cat cycle 4
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_4
+report cat cycle 5
+key sneak hold 3
+wait 12
+lookat cat 0.3
+key use
+wait 16
+riding cat_5
+wait 20
+watch off
+key sneak hold 3
+wait 15
+# === chicken
+report == HOST chicken (downsized)
+tp @s 80.5 -60 -1.5 0 0
+wait 20
+lookat chicken 0.3
+key use
+wait 20
+riding chicken_first
+watch 82.2 -58.75 2.2 135 17
+time set 6000
+wait 30
+shot ref_small_chicken
+frames board_chicken 200
+wait 3
+report chicken cycle 1
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_1
+report chicken cycle 2
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_2
+report chicken cycle 3
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_3
+report chicken cycle 4
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_4
+report chicken cycle 5
+key sneak hold 3
+wait 12
+lookat chicken 0.3
+key use
+wait 16
+riding chicken_5
+wait 20
+watch off
+key sneak hold 3
+wait 15

@@ -1,0 +1,236 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 10
+@clean
+# 0.8.4 Downsizing check 2: the same boardings seen from a second client watching. The stand-in player (a downsized
+# jar) gets off its host and boards it again, five times each on a bat, a cat and a chicken, through the server's
+# real paths (its sneak, then its right-click on the host, as its client would send them); this client is a
+# spectator standing still at a fixed three-quarter view and films every frame. A watcher gets the rider's seat and
+# its form in a different order from the rider, so the host must not wear its full-size fitting on any frame here
+# either. Setup verbs: hostify, the stand-in's form jar, the operator's downsize, mount (the first boarding), sync.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule mobGriefing false
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+tp @s 6 -60 6
+wait 20
+hostify minecraft:bat 0 -60 0
+wait 5
+tp @s 46 -60 6
+wait 20
+hostify minecraft:cat 40 -60 0
+wait 5
+tp @s 86 -60 6
+wait 20
+hostify minecraft:chicken 80 -60 0
+wait 5
+bystander spawn 0 -60 -30 180
+wait 10
+bystander tick on
+effect give Bystander minecraft:resistance infinite 4 true
+bystander form jar
+wait 20
+tp @e[type=headinajar:headless_body] -60 -60 -90
+cmdout headoffice downsize Bystander
+wait 25
+gamemode spectator
+hud off
+view 0
+# === bat
+report == HOST bat (the stand-in, downsized)
+bystander tp 0 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 10
+bystander state
+tp @s 2.2 -60.37 2.2 135 17
+time set 6000
+wait 30
+shot watch_small_bat
+frames watch_bat 200
+wait 3
+report bat cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest bat
+wait 17
+bystander state
+report bat cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest bat
+wait 17
+bystander state
+report bat cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest bat
+wait 17
+bystander state
+report bat cycle 4
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest bat
+wait 17
+bystander state
+report bat cycle 5
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest bat
+wait 17
+bystander state
+wait 20
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+# === cat
+report == HOST cat (the stand-in, downsized)
+bystander tp 40 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 10
+bystander state
+tp @s 42.2 -60.37 2.2 135 17
+time set 6000
+wait 30
+shot watch_small_cat
+frames watch_cat 200
+wait 3
+report cat cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest cat
+wait 17
+bystander state
+report cat cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest cat
+wait 17
+bystander state
+report cat cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest cat
+wait 17
+bystander state
+report cat cycle 4
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest cat
+wait 17
+bystander state
+report cat cycle 5
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest cat
+wait 17
+bystander state
+wait 20
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+# === chicken
+report == HOST chicken (the stand-in, downsized)
+bystander tp 80 -60 -2 0
+wait 10
+mount bystander
+wait 20
+sync 100 bystander
+wait 10
+bystander state
+tp @s 82.2 -60.37 2.2 135 17
+time set 6000
+wait 30
+shot watch_small_chicken
+frames watch_chicken 200
+wait 3
+report chicken cycle 1
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest chicken
+wait 17
+bystander state
+report chicken cycle 2
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest chicken
+wait 17
+bystander state
+report chicken cycle 3
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest chicken
+wait 17
+bystander state
+report chicken cycle 4
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest chicken
+wait 17
+bystander state
+report chicken cycle 5
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10
+bystander state
+bystander useentity nearest chicken
+wait 17
+bystander state
+wait 20
+bystander sneak on
+wait 3
+bystander sneak off
+wait 10

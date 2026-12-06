@@ -1,0 +1,35 @@
+{
+  "parent": "headinajar:clocking_in",
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "long_service"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_golem_statue"
+    },
+    "title": {
+      "translate": "advancements.headinajar.long_service.title",
+      "fallback": "Long Service"
+    },
+    "description": {
+      "translate": "advancements.headinajar.long_service.description",
+      "fallback": "See a copper golem on staff retire. It cannot come to its own leaving do."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "minecraft:copper_golem"
+    }
+  ]
+}

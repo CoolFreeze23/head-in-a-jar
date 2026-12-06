@@ -41,6 +41,14 @@ public class JarredHeadBlock extends BaseEntityBlock {
             // the bowl's shelf at the front corner (it reaches 2 px past the block), so a click on the bowl lands here
             Block.box(13, 6, -2, 16, 8, 2));
     private static final VoxelShape[] SHAPES = new VoxelShape[4];
+    /**
+     * 0.8.4: a downsized head's plinth carries the Reduced Jar: 9 px across and 9 up to its lid (the valve above is drawn,
+     * not solid), so it is clicked and bumped where it is drawn. Chosen by the jar the placed head records (dynamic: the
+     * same block state holds either jar).
+     */
+    private static final VoxelShape REDUCED_NORTH = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 2, 16, 7, 16),
+            Block.box(3.5, 7, 3.5, 12.5, 16, 12.5), Block.box(13, 6, -2, 16, 8, 2));
+    private static final VoxelShape[] REDUCED_SHAPES = new VoxelShape[4];
 
     public JarredHeadBlock(Properties properties) {
         super(properties);
@@ -69,6 +77,10 @@ public class JarredHeadBlock extends BaseEntityBlock {
         Direction facing = state.getValue(FACING);
         int i = facing.get2DDataValue();
         // the plinth's front is toward where the head looks (the opposite of the block's facing)
+        if (level.getBlockEntity(pos) instanceof JarredHeadBlockEntity head && com.coolfreeze23.headinajar.form.Downsizing.reduced(head.jar())) {
+            if (REDUCED_SHAPES[i] == null) REDUCED_SHAPES[i] = com.coolfreeze23.headinajar.machine.TallMachine.rotate(REDUCED_NORTH, facing.getOpposite());
+            return REDUCED_SHAPES[i];
+        }
         if (SHAPES[i] == null) SHAPES[i] = com.coolfreeze23.headinajar.machine.TallMachine.rotate(SHAPE_NORTH, facing.getOpposite());
         return SHAPES[i];
     }

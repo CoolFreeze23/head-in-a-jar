@@ -2,7 +2,12 @@
   "entity": "minecraft:nautilus",
   "neck": [
     0,
-    1.15,
+    1.1875,
+    0
+  ],
+  "neck_reduced": [
+    0,
+    1.25,
     0
   ],
   "blood": "cold",

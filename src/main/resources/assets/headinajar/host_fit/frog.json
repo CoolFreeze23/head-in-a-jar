@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "entity": "minecraft:frog",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "body"
+    },
+    "at": [
+      0.0,
+      -3.0,
+      -3.5
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "special_frog_saddle",
+      "texture": "special_frog_saddle",
+      "bone": {
+        "field": "root",
+        "path": "body"
+      },
+      "at": [
+        0.0,
+        -3.0,
+        -3.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

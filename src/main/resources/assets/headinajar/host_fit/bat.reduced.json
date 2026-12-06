@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "entity": "minecraft:bat",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "root",
+      "path": "head"
+    },
+    "at": [
+      0.0,
+      -4.0,
+      -6.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upright": 1,
+    "upright_within": 90
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "sonar_dome",
+      "texture": "sonar_dome",
+      "bones": [
+        "receiver"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "head"
+      },
+      "at": [
+        0.0,
+        -4.0,
+        -6.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "sonar_dome",
+      "texture": "sonar_dome",
+      "bones": [
+        "harness"
+      ],
+      "bone": {
+        "field": "root",
+        "path": "body"
+      },
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "geo": "sonar_dome",
+      "texture": "sonar_dome",
+      "bones": [
+        "socket"
+      ],
+      "seat": true
+    },
+    {
+      "geo": "sonar_dome",
+      "texture": "sonar_dome",
+      "bones": [
+        "horns"
+      ],
+      "seat": true,
+      "motion": {
+        "lean": 24,
+        "turn": 0.9,
+        "spring": [
+          0.09,
+          0.32
+        ],
+        "max": 14,
+        "bob": [
+          4,
+          46
+        ],
+        "sway": [
+          3,
+          64
+        ],
+        "joints": {
+          "horn_l": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "horn_r": [
+            1,
+            1,
+            1,
+            19
+          ]
+        }
+      }
+    }
+  ],
+  "size": "reduced"
+}

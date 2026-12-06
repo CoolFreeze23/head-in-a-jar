@@ -1,0 +1,209 @@
+@world flat
+@gamemode survival
+@difficulty easy
+@observe 30
+@clean
+# 0.8.4 client pass 2, item 4b: after the fix, a hosted ravager's bite (HostEvents.hit sends entity event 4 and plays
+# the attack sound), then a hosted iron golem's and a hosted hoglin's blow: heard by the rider (the subtitle log) and
+# sent to a second player standing by (the stand-in's packets). Real input: the jar boards each host by use, attacks the target by the attack key (and, on the
+# ravager, again and again while walking forward, to see whether it stops after a bite), gets down by sneaking.
+# Setup (named): noon frozen, Easy (the ravager and the hoglin are monsters: Peaceful removes them), mobs off,
+# resistance; the hosts made by `hostify` (a mob sawn into a host); the player made a jar by `jar`; the host's sync set
+# to 100 by `sync` (its legs wait for the handshake otherwise); the target a bat held still in the air (NoAI,
+# NoGravity, 200 health) at the rider's eye height, small so the third-person front camera sees past it; the camera's
+# views; night by /time; the aim by lookat; the stand-in second player spawned 4 blocks off to listen.
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+effect give @s minecraft:resistance infinite 4 true
+wait 10
+clear @s
+bystander spawn 4 -60 2 90
+wait 10
+bystander tick on
+jar
+wait 10
+# --- ravager ---
+hostify minecraft:ravager 0 -60 0
+wait 5
+kill @e[type=minecraft:bat]
+summon minecraft:bat 0.5 -58.25 -2.1 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["rav"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 0.5 -60 3.5 180 0
+wait 5
+lookat ravager 1
+key use
+wait 20
+sync 100
+riding ravager
+inspect me
+lookat bat 0.45
+wait 5
+hud off
+view 2
+wait 10
+shot b_rav_day_before
+subtitles clear
+bystander mark
+frames f_rav_day 40
+wait 3
+key attack
+wait 40
+subtitles
+bystander packets sound
+inspect near bat 6
+view 1
+wait 5
+lookat bat 0.45
+key attack
+burst b_rav_day_back 8
+wait 20
+view 0
+hud on
+lookat bat 0.45
+lookat bat 0.45
+key attack
+wait 3
+shot b_rav_day_fp
+wait 20
+time set 18000
+wait 20
+hud off
+view 2
+lookat bat 0.45
+wait 5
+frames f_rav_night 40
+wait 3
+key attack
+wait 40
+view 0
+hud on
+time set 6000
+inspect near bat 6
+sneak
+wait 20
+riding none
+kill @e[type=minecraft:bat]
+tp @e[type=minecraft:ravager] 0 -60 40
+bystander tp 14 -60 2 90
+# --- iron_golem ---
+hostify minecraft:iron_golem 10 -60 0
+wait 5
+kill @e[type=minecraft:bat]
+summon minecraft:bat 10.5 -57.70 -1.7 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["gol"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 10.5 -60 3.5 180 0
+wait 5
+lookat iron_golem 1
+key use
+wait 20
+sync 100
+riding iron_golem
+inspect me
+lookat bat 0.45
+wait 5
+hud off
+view 2
+wait 10
+shot b_gol_day_before
+subtitles clear
+bystander mark
+frames f_gol_day 40
+wait 3
+key attack
+wait 40
+subtitles
+bystander packets sound
+inspect near bat 6
+view 1
+wait 5
+lookat bat 0.45
+key attack
+burst b_gol_day_back 8
+wait 20
+view 0
+hud on
+lookat bat 0.45
+lookat bat 0.45
+key attack
+wait 3
+shot b_gol_day_fp
+wait 20
+time set 18000
+wait 20
+hud off
+view 2
+lookat bat 0.45
+wait 5
+frames f_gol_night 40
+wait 3
+key attack
+wait 40
+view 0
+hud on
+time set 6000
+inspect near bat 6
+sneak
+wait 20
+kill @e[type=minecraft:bat]
+tp @e[type=minecraft:iron_golem] 10 -60 40
+bystander tp 24 -60 2 90
+# --- hoglin ---
+hostify minecraft:hoglin 20 -60 0
+wait 5
+kill @e[type=minecraft:bat]
+summon minecraft:bat 20.5 -58.85 -2.1 {NoAI:1b,NoGravity:1b,Silent:1b,Tags:["hog"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
+tp @s 20.5 -60 3.5 180 0
+wait 5
+lookat hoglin 1
+key use
+wait 20
+sync 100
+riding hoglin
+inspect me
+lookat bat 0.45
+wait 5
+hud off
+view 2
+wait 10
+shot b_hog_day_before
+subtitles clear
+bystander mark
+frames f_hog_day 40
+wait 3
+key attack
+wait 40
+subtitles
+bystander packets sound
+inspect near bat 6
+view 1
+wait 5
+lookat bat 0.45
+key attack
+burst b_hog_day_back 8
+wait 20
+view 0
+hud on
+lookat bat 0.45
+lookat bat 0.45
+key attack
+wait 3
+shot b_hog_day_fp
+wait 20
+time set 18000
+wait 20
+hud off
+view 2
+lookat bat 0.45
+wait 5
+frames f_hog_night 40
+wait 3
+key attack
+wait 40
+view 0
+hud on
+time set 6000
+inspect near bat 6
+sneak
+wait 20

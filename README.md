@@ -17,7 +17,7 @@ Prospective employees may tour the premises first at the
 *The operation, seen by a colleague (shown at double speed). Sit down with **Use** and hold the Sign button on its screen.*
 
 Fully playable in **English** and **Brazilian Portuguese** (every line of text, the handbook, the advancements and
-DOLORES's voice). This page describes release **0.8.3**.
+DOLORES's voice). This page describes release **0.8.4**.
 
 ## Requirements
 
@@ -41,8 +41,16 @@ default key for each is in [Controls](#controls).
 - [Living with your head off](#living-with-your-head-off)
 - [Jars and telepresence gear](#jars-and-telepresence-gear)
 - [Power and life-support blocks](#power-and-life-support-blocks)
+- [Downsizing](#downsizing)
+  - [The Downsizing Tank](#the-downsizing-tank)
+  - [The Reduced Jar](#the-reduced-jar)
+  - [Rehydration Therapy](#rehydration-therapy)
+  - [Downsized heads on hosts](#downsized-heads-on-hosts)
+  - [Downsized staff](#downsized-staff)
 - [Jar modules](#jar-modules)
 - [Hostile Takeover: mob bodies](#hostile-takeover-mob-bodies)
+  - [Host fittings](#host-fittings)
+  - [Lookout Necks and Shell Mounts](#lookout-necks-and-shell-mounts)
 - [Utility Shells](#utility-shells)
 - [Jarred heads](#jarred-heads)
 - [Staff files, pay and lanyards](#staff-files-pay-and-lanyards)
@@ -206,7 +214,9 @@ professional about it.
 ### What it needs
 
 - **Parts**: one jar (any of the four), one pair of goggles (any tier), one **Collar Cam**, four bottles of
-  **Cranial Saline**. Hoppers and pipes can load it. Empty slots show what goes in them.
+  **Cranial Saline**. Hoppers and pipes can load it. Empty slots show what goes in them. A patient whose head was
+  downsized is cut into a Reduced Jar whatever jar was loaded, and the loaded jar is spent all the same (see
+  [The Reduced Jar](#the-reduced-jar)).
 - **Power**: 40,000 FE stored before it will start. It holds 50,000 and takes up to 2,000 FE a tick. A Galvanic Pile
   touching it is the usual supply.
 - **Room** (left and right as the patient sits): the block to the left of the seat and the block above that (the tray: a jar can't even be loaded with them
@@ -422,10 +432,11 @@ reported to you with what is left. While you are offline it is safe. A friend yo
 | Life Support Jar, Compact Jar | 1,000 mB |
 | Reinforced | 1,500 mB |
 | Executive | 2,000 mB |
+| Reduced Jar | 600 mB |
 
 A head out in the world drinks 1 mB every 12 seconds (half that with a Saline Recycler): a full basic jar lasts about 3
-hours 20 minutes. A docked or carried head drinks nothing. A **Saline Bottle** adds 250 mB; its tooltip says how long
-your jar's saline lasts out in the world on this server's settings.
+hours 20 minutes, a full Reduced Jar 2 hours. A docked or carried head drinks nothing. A **Saline Bottle** adds 250 mB;
+its tooltip says how long your jar's saline lasts out in the world on this server's settings.
 
 Run dry and "Out of saline: the glass cracks every 30 s, then you die. Find saline." Every 30 seconds after that the
 jar loses a point of glass; once the glass is gone, a jar loses half a heart every 30 seconds, and **a set-down head
@@ -433,7 +444,8 @@ dies for real**. A basic head left dry dies five minutes after it runs out.
 
 ### Jar Integrity
 
-The glass soaks up damage before you do. Life Support and Compact Jars have 10 points, Reinforced 20, Executive 30.
+The glass soaks up damage before you do. Life Support and Compact Jars have 10 points, Reinforced 20, Executive 30,
+and a Reduced Jar 6.
 Any hit on a jar costs at least one point. The jar tells you: "Glass hit: 7/10 left. A Glass Patch mends it." At 3 or
 fewer: "Glass 3/10: deadly. Flee, then a Glass Patch." At 0: "No glass left: every hit now is real. Get away, then
 rest in a Life Support Cradle."
@@ -445,7 +457,7 @@ on its cushion.
 
 | Jar | Charge |
 |---|---|
-| Life Support Jar, Compact Jar | 100,000 FE |
+| Life Support Jar, Compact Jar, Reduced Jar | 100,000 FE |
 | Reinforced | 250,000 FE |
 | Executive | 500,000 FE |
 
@@ -639,10 +651,12 @@ no body to print.", "That model is not on our approved list." (creatures from ot
 | **Compact Jar** | a Life Support Jar alone in the grid (and back) | 3 | 100 kFE | 1,000 mB | 10 |
 | **Reinforced Life Support Jar** | netherite scrap; tinted glass, Life Support Jar, tinted glass; obsidian. Fire-proof | 5 | 250 kFE | 1,500 mB | 20 |
 | **Executive Life Support Jar** | shulker shell, Synapse Chip, shulker shell; gold block, Reinforced Jar, gold block. Fire-proof | 7 | 500 kFE | 2,000 mB | 30 |
+| **Reduced Jar** | not made: issued by the [Downsizing Tank](#the-downsizing-tank) with a downsized head in it. Alone in the grid, an empty one gives a Life Support Jar back | 2 | 100 kFE | 600 mB | 6 |
 
 The Life Support, Reinforced and Executive jars are roomy: your head turns right round inside. The Compact Jar is
 head-sized: your head faces its front and the whole jar turns with it. A jar goes into the Separation Chair. You get it
-back only from a Suture Kit.
+back only from a Suture Kit. The Reduced Jar is the exception: it holds a head wrung down to 60%, roomy for that head,
+and an empty one goes into neither the saw's off hand nor the Chair (see [Downsizing](#downsizing)).
 
 ### Relay Goggles
 
@@ -909,13 +923,14 @@ alive.
   your head here in a Head Satchel and use it.", "Your head is docked here. Bring a Head Satchel to take it out.", "The
   Cradle's tank is full. Keep the bottle.", "The Cradle takes Cranial Saline only.", "No room to climb in. Clear the
   space above the Cradle."
-- **Rehydration Therapy** (with Vanilla Backport): **Use** a dried ghast on a Cradle with no head, power and at least
+- **Rehydration Therapy**, for a dried ghast (with Vanilla Backport) or, since 0.8.4, a downsized head (see
+  [Rehydration Therapy](#rehydration-therapy)). **Use** a dried ghast on a Cradle with no head, power and at least
   100 mB of saline. It sits in the chair under the blanket for four stages of about a minute (100 mB of saline a
   stage, 100 FE a second), going from grey and grimacing to white and smiling and floating a little higher each stage,
   while the bellows quicken and the chart on the arm gets a red tick. Then the blanket is flung onto the arm and a
   ghastling floats out, on Work Experience: "Your new colleague is ready. It is a little damp." Dry or unpowered, it
   waits; broken, the dried ghast comes back ("Therapy interrupted. It will have to start again."). With an empty hand:
-  "In rehydration: stage 2 of 4. Please do not tap the glass." No head docks while a ghast is in therapy. The chart
+  "In rehydration: stage 2 of 4. Please do not tap the glass." No head docks while anything is in therapy. The chart
   hangs on every Cradle, blank when nobody is in.
 
 ### Safety Placard
@@ -925,11 +940,13 @@ alive.
 *A Safety Placard changing notices: **Use** it.*
 
 **Safety Placard**: yellow dye, black dye, yellow dye; yellow dye, ingot, yellow dye (makes 4). Hangs on a wall.
-**Use** it to show the next of twenty-four company notices, from "HEADS MUST BE SECURED AT ALL TIMES" to "THE GHAST IS
-HAPPY. BE LIKE THE GHAST", "A HEALTHY BODY IS A PRODUCTIVE BODY" among them; with Vanilla Backport, three more for new
-starters. The last three have pictures: a brush and a struck-out pickaxe for "BRUSH, DO NOT BREAK", a tentacle patting
-a head for "MIND THE TENTACLES", and a jarred head pushed into a smile. The notice is painted on the board in your
-game's language, and read out above your hotbar.
+**Use** it to show the next of twenty-seven company notices, from "HEADS MUST BE SECURED AT ALL TIMES" to "THE IN-TRAY IS
+COPPER", "A HEALTHY BODY IS A PRODUCTIVE BODY" among them; with Vanilla Backport, three more for new starters. Six have
+pictures: a brush and a struck-out pickaxe for "BRUSH, DO NOT BREAK", a tentacle patting a head for "MIND THE
+TENTACLES", a jarred head pushed into a smile for "THE GHAST IS HAPPY. BE LIKE THE GHAST", and, in copper, a retired
+golem beside a piggy bank for "COPPER IS NOT A PENSION PLAN", a honeycomb and the golem in a red ring for "DO NOT WAX
+YOUR COLLEAGUES", and a letter going into an open copper chest for "THE IN-TRAY IS COPPER". The notice is painted on
+the board in your game's language, and read out above your hotbar.
 
 ### Materials
 
@@ -945,6 +962,130 @@ game's language, and read out above your hotbar.
 | **Excision Head** | Block of Surgical Steel on top; servo, lens, shears; redstone block below |
 | **Booth Console** | wire, glass pane, wire; ingot, repeater, ingot; wire below |
 | **Replacement Blade** | two ingots and a diamond, shapeless |
+
+## Downsizing
+
+*"Downsizing. The head is smaller; the company is not. Saline costs are down 40%. Wages are unchanged. Morale is a
+separate matter."* (DOLORES's memo, the first time you are admitted)
+
+A head is mostly water, and water costs money. The **Downsizing Tank** wrings a jarred head down to 60% of its size
+through a dry sponge, a creature's or your own, and the head stays that size everywhere it goes, in a **Reduced Jar**
+made to fit it, until a Life Support Cradle puts the water back. No other mod is needed.
+
+### The Downsizing Tank
+
+<img src="docs/images/tank_head.gif" width="360" alt="A jarred head sits in the green brine of the Downsizing Tank, bubbles rising from its brass top; the brine drains away and a small Reduced Jar stands in the empty tank">
+
+**Downsizing Tank**: glass, Saline Recycler, glass; glass, gap, glass; copper ingot, cauldron, copper ingot. A glass vat
+on a cauldron, two blocks tall, with a gauge on the front and a sponge on a tray. It takes FE from any side, as every
+machine does, holds 40 kFE, and runs at 20 FE a tick.
+
+- **A creature's head:** put its Jarred Head (in a Life Support or Compact Jar), a dry Sponge and a bottle of Cranial
+  Saline in the Tank's screen, and it starts by itself. About a minute later the head comes out at 60% in a Reduced
+  Jar, with a Wet Sponge and the empty bottle, and everyone within 8 blocks is told: "No. 0042 (Cat) downsized. Wages
+  unchanged. Saline is not." One sponge and one bottle a head. Take the head out halfway and it comes out as it went in;
+  the sponge keeps what it took.
+- **Your own head:** as a jar, **Use** the Tank (**Sneak** and **Use** opens its screen). Load the sponge and the saline
+  first. "Admitted for Downsizing. About a minute. Please remain still." You are stood in the vat, facing out through
+  the glass. Leave the vat, or have it broken round you, and you come out as you went in: "Downsizing interrupted. The
+  sponge keeps what it took." At the end: "Downsized. Your head is 60% of what it was. Your hat fits loosely." Your jar
+  is a Reduced Jar now. Its third module goes into the Tank's surplus tray ("One module surplus to requirements.
+  Returned to stores."). Short of power it waits, and so do you.
+- **Refusals**, each with the refusal sound and the red lamp: a head in a bigger jar, or a head that needs one ("The
+  Ravager's head is above standard. Heavy heads stay heavy."); your own Reinforced or Executive jar ("Your jar is above
+  the standard grade. Management is not downsized."); a head already done, or reduced on intake ("Already downsized.
+  There is a minimum."); a head in an Overflow Bell ("The Piglin exceeds standard enclosure. Not downsized further.");
+  no sponge ("Needs a dry sponge. The water has to go somewhere."), a wet one ("That sponge is full. Dry it first."),
+  no saline ("Needs Cranial Saline. The brine does not top itself up."), no power ("No power. A Galvanic Pile beside
+  it, please."), full trays ("The trays are full. Empty them first; this is not storage."), someone or something
+  already in it ("The Tank is occupied. One head at a time.") and no room to stand in the vat ("No room in the vat.
+  Clear it before you are admitted.").
+- While it runs, the gauge's needle sweeps the minute, the sponge swells and darkens, the brine fizzes over the drum and
+  the head in the glass shrinks as you watch. At the end the brine drains and the wet sponge drips. Jade shows how far
+  along it is ("Downsizing: 40%"). The handbook's Life Support chapter has its page.
+
+<img src="docs/images/tank_self.gif" width="330" alt="A player&#x27;s own head in its jar sits in the Downsizing Tank&#x27;s brine; the brine drains away and the head is left in a small Reduced Jar">
+
+### The Reduced Jar
+
+A downsized head is 60% of what it was wherever it goes, and its jar is made to fit it, not drawn smaller: in your hand
+and hotbar, set down on a plinth (only as big as its jar), on a wooden shelf, on a desk, at a Cerebral Array or Employee
+Mount, in a Head Satchel, docked in a Cradle, on a host. A downsized player's head is small on their own body too, hat
+and helmet with it, for everyone who looks, and a Suture Kit gives the Reduced Jar back and leaves the head as it is.
+A creature's head says when ("Downsized day 12: 60%.").
+
+| | Slots | Charge | Saline | Glass |
+|---|---|---|---|---|
+| **Reduced Jar** | 2 | 100 kFE | 600 mB | 6 |
+
+The memo says saline costs are down 40%. The jar holds 40% less. It drinks at the usual rate, so a full one lasts two
+hours out in the world, not three and a third. Accounts are aware.
+
+- The saw will not cut into one: "Reduced Jars are issued, not filled. Use the Downsizing Tank." The Separation Chair has
+  no slot for one. It does put a downsized patient back into one: whatever jar was loaded, the head under the blade goes
+  into a Reduced Jar, and the loaded jar is spent all the same.
+- An empty Reduced Jar, alone in the crafting grid, gives a Life Support Jar back.
+- Operators can do it without the Tank: `/headoffice downsize <player>` and `/headoffice rehydrate <player>` (see
+  [Commands](#commands)).
+- Heads and jars from 0.8.3 load at full size.
+
+<img src="docs/images/reduced_jar.png" width="600" alt="A downsized head in a Reduced Jar: in hand beside a full-size jar, on a shelf between a full-size jar and a Compact Jar, on a desk beside them, and small on its own player&#x27;s body under an iron helmet">
+
+### Rehydration Therapy
+
+The only way back is the Life Support Cradle's Rehydration Therapy, the same four stages a dried ghast goes through.
+
+- **A creature's head:** **Use** a downsized Jarred Head on a Cradle with no head in it, power and at least 100 mB of
+  saline: "Admitted for Rehydration Therapy. Four stages back to the old size. Hold still." It sits in the chair under
+  the blanket in its Reduced Jar, a little bigger at each stage, about a minute a stage (100 mB of saline a stage,
+  100 FE a second). Then it comes out of the seat at full size in a Life Support Jar: "Rehydrated to full size. The
+  Reduced Jar is returned to stores." Dry or unpowered, it waits; broken, the Cradle drops the head as it went in. A
+  head at its full size: "That head is already its full size. Therapy is not a perk."
+- **Your own head:** dock it in a Cradle as usual ("Downsized head docked. Sneak and use the Cradle for Rehydration."),
+  then **Sneak** + **Use** the Cradle. Only you may ask: anyone else hears "That head is not yours to rehydrate. It must
+  ask in person." It goes on only while you are online, and your head stays docked and topped up throughout, so the
+  Cradle spends its usual 100 FE a second on you on top of the therapy's 100: keep it fed. At the end your head is full
+  size again where it lies, with three module slots. Broken halfway, the Cradle sets your head down, still downsized.
+
+<img src="docs/images/rehydration_head.gif" width="560" alt="A Reduced Jar is seated in the Life Support Cradle: &quot;Admitted for Rehydration Therapy. Four stages back to the old size. Hold still.&quot; The Cradle&#x27;s panel counts stages 1 to 4 of 4 as its saline falls, a puff of smoke, &quot;Rehydrated to full size. The Reduced Jar is returned to stores.&quot;, and the head stands in a full-size jar beside the Cradle">
+
+### Downsized heads on hosts
+
+A downsized head rides any host, yours or a seconded creature's. A small body gets a small fitting of its own, cut to the
+Reduced Jar's foot, and you sit where it sits:
+
+| Body | Its small fitting |
+|---|---|
+| Cat, ocelot, fox, wolf, chicken | Small Animals Harness, Reduced Grade |
+| Cave spider | Arachnid Annexe Webbing, Reduced Grade |
+| Bat | **Sonar Dome** |
+| Frog | Frog Saddle, Reduced Grade |
+| Turtle | Turtle Saddle, Reduced Grade |
+| Copper golem (with Vanilla Backport) | Facilities Copper Bracket, Reduced Grade |
+| Nautilus and zombie nautilus (with Vanilla Backport) | Shell Mount, Reduced Grade, or Mouth Mount, Reduced Grade, as your option picks |
+
+- **The Sonar Dome.** The Echolocation Department takes the bat's head off, ears and all, bolts a steel receiver in its
+  place and stands the Reduced Jar on it, level and clear of the wings. The bat came with ears; the head did not. Both
+  now have brass ones: two ear horns on the lid that sweep back as the bat flies, lean into its turns and twitch now and
+  then while it listens. A seconded head on a roosting bat hangs upside down with it.
+- At the small size the Mouth Mount stands the jar on a tray at the shell's opening, not inside it. The jar is taller
+  than the hole.
+- A full-size head on a small body keeps its full-size yoke. Nobody is shrunk to fit the furniture.
+- Every other fitted body keeps its fitting, and the downsized head sits in a **Reducer Bushing**: a brass bushing that
+  steps the socket down to its size. A body with no fitting of its own gets the bushing too.
+- Jade says which: "Fitting: Small Animals Harness, Reduced Grade (downsized head)", "Fitting: Full-Size Yoke
+  (full-size head)", "Fitting: Equine Depot Yoke, with Reducer Bushing".
+
+<img src="docs/images/before_after_cat.gif" width="420" alt="A tabby cat wears a full-size Life Support Jar on a tall brass yoke; in one frame it becomes a small Reduced Jar on a low brass tray on the cat&#x27;s back">
+<img src="docs/images/bat_after_turn.gif" width="400" alt="A bat carrying a downsized head flies through a turn, the small jar level on the Sonar Dome&#x27;s receiver and its two brass ear horns on top">
+<img src="docs/images/before_after_horse.gif" width="420" alt="A black horse carries a full-size jar on a brass yoke at its neck; in one frame the jar becomes a small Reduced Jar standing on a dark ring, the Reducer Bushing, on the same yoke">
+
+### Downsized staff
+
+A head on staff loses 15 morale when it is downsized, once, and its file says so ("Downsized day 12.", and later
+"Rehydrated day 20."). Its wage is not touched. The first time it is rung in its new jar it mentions the room: "Plenty
+of room. Too much room." It has one complaint more than it had ("I used to be bigger than this."), and its voice is a
+quarter higher. Jade over a placed one says "Downsized: 60%".
 
 ## Jar modules
 
@@ -1116,7 +1257,7 @@ All recipes are shaped, on a crafting table. "Needs some charge" means it stops 
 
 ## Hostile Takeover: mob bodies
 
-![Three hosts each carrying a jar on its neck in a brass collar: a cow, an enderman and a bat](docs/images/hosts.png)
+![Three hosts each carrying a jar in its own fitting: a cow under a brass yoke strapped round its body, an enderman with the jar on a dark tray at its shoulders, and a bat hanging under the jar's brass tray](docs/images/hosts.png)
 
 A creature with its head taken off keeps walking, provided someone steers. Noggin & Sons calls this a **host**. You
 are the someone.
@@ -1174,7 +1315,7 @@ The saw does one of two things, depending on your **off hand**:
 | Anything but a Life Support Jar | The head comes off and the body stays standing as a **host**: "Cow is now a host body". It is raised to a quarter of its health if it was lower. |
 | An empty Life Support Jar (basic, Compact, Reinforced or Executive, big enough for the head) | The head does not fly off: it arcs from the neck into the jar in your hand. You keep the **head** in the jar, and the body falls (normal drops). A creature that is all head goes into the jar whole and leaves nothing. The head remembers which jar it went into. See [Jarred heads](#jarred-heads). |
 
-![A size-4 slime sawn whole into an Executive Life Support Jar and set down on its plinth: the green cube floats in the middle of the saline, its face to you, the plinth's empty bowl and spoon at its front corner](docs/images/slime_executive.png)
+![A size-4 slime sawn whole into an Executive Life Support Jar, reduced on intake to 35%, and set down on its plinth: the green cube fills the glass under a band of red intake tape, the plinth's bowl and spoon at its front corner](docs/images/slime_executive_intake.png)
 
 Every creature the saw cuts is put on file: see [Staff files](#staff-files-pay-and-lanyards).
 
@@ -1187,13 +1328,15 @@ that flies off is the creature's own model head; under such a pack it may be the
 
 ### Boarding and getting off
 
-- **Board:** as a **jar**, **Use** the host. You climb onto its neck and are now **hosted**. If you are **carrying your
+- **Board:** as a **jar**, **Use** the host. You climb into its fitting (see [Host fittings](#host-fittings)) and are now
+  **hosted**. If you are **carrying your
   head** in the Head Satchel, **Use** works too: your body is left standing and you go up in the jar.
 - With your head on, **Use** on a host only reads it out: "Host: freshness 87%, sync 40%".
 - Someone already aboard: "Someone is already in that body".
-- Boarding, the jar locks onto the neck with a bayonet twist and a soft seal ("Jar locks on"): a brass collar round the
-  jar's base turns a quarter turn home, the body braces under the weight and settles, and a moment later it mumbles in
-  its own voice, low and groggy. The collar stays for as long as you ride.
+- Boarding, the jar locks on with a bayonet twist and a soft seal ("Jar locks on"): a brass collar round the jar's base
+  turns a quarter turn home, the body braces under the weight and settles, and a moment later it mumbles in its own
+  voice, low and groggy. The collar stays for as long as you ride. A fitting that holds the jar itself (a spider's, a
+  flier's, a squid's) has no collar.
 - **Get off:** **Sneak**. On a flier more than three blocks up, sneak does not drop you: "Too high to get off Bat.
   Hold (your **Sneak** key) to fly down and off." Keep holding it and the flier sinks; within three blocks of the
   ground or water you get off by yourself. Getting off a flier puts you on the ground beside it (under it if there is
@@ -1207,6 +1350,99 @@ that flies off is the creature's own model head; under such a pack it may be the
 - Hosted, you have no hands. **Use** on anything else gets "A host has no hands for that. Get down first." (on another
   host: "One body at a time. Get down from this one first."). **Swap** and **Drive** get "Not from up here. Get down
   first."
+
+### Host fittings
+
+<img src="docs/images/horse_tq_before.gif" width="420" alt="0.8.3: a hosted horse walking, seen from three-quarters: the jar sits on a flat collar over where its head was">
+<img src="docs/images/horse_tq_after.gif" width="420" alt="0.8.4: the same walk: the jar rides a riveted leather and brass yoke up the horse&#x27;s neck and nods with it">
+
+A host no longer wears your jar on a stock collar at a fixed point over its neck. Since 0.8.4 each species is fitted by
+its own department, and the jar rides the part of the body it is fitted to: it nods with a horse's neck, leans with a
+zombie's body, pitches with a phantom's flight and rides a squid's mantle as it swims. The head in the jar is always its
+own size, on every body: the fitting is made to the creature, never the jar. The animals were not consulted.
+
+| Department | Bodies | Fitting (as Jade names it) |
+|---|---|---|
+| Stables & Pens | horse, donkey, mule | **Equine Depot Yoke**: the neck is kept, the skull is not. The jar rides the top of the neck in a riveted leather yoke |
+| | llama, camel, camel husk | **Caravan Cuff**: a woven replacement neck with the jar on top |
+| | cow, sheep, pig, goat, polar bear | **Dairy & Pork Bracket**: a bracket where the head was, and a girth band round the chest to keep it there |
+| | cat, ocelot, fox, wolf, chicken | **Small Animals Harness**: the full-size jar on a company yoke, kept level when the animal sits |
+| Personnel | zombie, husk, drowned, skeleton, stray, parched, piglin, creaking | **Personnel Gorget**: a plate on the shoulders with the jar socketed in. Rusted for the dead, polished for the living, gilt for piglins, wood for the creaking |
+| | enderman | **Personnel Gorget, Long Neck** |
+| | villager, witch | **Personnel Gorget, Robed** |
+| Facilities | iron golem | **Facilities Boiler Collar**: the jar taken down into a riveted boiler collar on the shoulders |
+| | copper golem | **Facilities Copper Bracket**: a hazard-striped deck over its shoulders |
+| Heavy Plant | ravager | **Heavy Plant Cage Bracket**: a cage on its neck |
+| | warden | **Heavy Plant Sculk Seal**: down on its shoulders, no longer half a block over them |
+| | sniffer | **Heavy Plant Saddle Plate**, which goes down with its front when it digs |
+| Special Cases | spider | **Arachnid Annexe Webbing**: strapped to the thorax, with lamps under the jar |
+| | cave spider | **Arachnid Annexe Webbing, Cave Grade** |
+| | squid, glow squid | **Marine Wing Mantle Seal**: a rubber cap sealed over the mantle and clamped. Water in, water out |
+| | dolphin | **Marine Wing Hull Collar**: a riveted steel nose where the head was, a brass saddle and a depth gauge |
+| | creeper | **Padded Blast Collar**: quilted leather round the jar's foot under a warning band. If it goes off, the jar goes up, not out |
+| | blaze | **Heat-Shielded Ring**: tiled, resting on its rods, with a heat sink hanging into the smoke |
+| | breeze | **Tethered Cage**: brass, set into the top of the wind, a line down to a sinker |
+| | frog | **Frog Saddle**: a brass tray the frog disappears under, legs excepted |
+| | turtle | **Turtle Saddle**: a brass plate on the shell, the jar standing on it like a howdah |
+| | strider | **Insulated Gasket**: a quilted pad that keeps the jar off the heat |
+| | phantom | **Night Shift Harness**: a brass saddle between the wings, with running lights, red to port and green to starboard |
+| | bat | **Night Shift Mast**: a steel mast and a brass tray on its head, a red flag on the load. Night Shift Aviation regrets the payload |
+| Aerial Survey Division | ghast, happy ghast | the **Lookout Neck** (see [Lookout Necks and Shell Mounts](#lookout-necks-and-shell-mounts)) |
+| Marine Division | nautilus, zombie nautilus | the **Shell Mount** or the **Mouth Mount** (see the same section) |
+
+The camel husk, parched, creaking, copper golem, happy ghast and the nautiluses need Vanilla Backport. A downsized head
+gets a small fitting on a small body and a Reducer Bushing on a big one (see [Downsized heads on
+hosts](#downsized-heads-on-hosts)).
+
+- **Where you sit.** Only the drawing moves with the body: where you ride, what you see from and where you can be hit is
+  the fitting's place at rest. Those places moved with the fittings, so your eye height on many hosts changed from
+  0.8.3 (in blocks over the feet): a horse from 1.55 to 2.06; the warden down to its shoulders; the small animals 0.3 to
+  0.6 higher; a ghast about 2.7 higher and a happy ghast 1.9, the jar out ahead of the brow.
+- **Anything else.** A host with no fitting of its own (a hoglin, a rabbit, a creature from another mod) still wears
+  0.8.3's brass collar on its neck, and so does any creature under a resource pack that replaces its model and renames
+  its parts. Under packs that only re-pose it, such as Fresh Animations, the fitting is found and leans with the pack's
+  poses.
+- **Whose drawing.** The fittings are drawn by your own game from its own files: nothing is sent, and a 0.8.3 server
+  neither knows nor minds. A 0.8.4 game on a 0.8.3 server still draws them.
+
+<img src="docs/images/chicken_tq_before.gif" width="420" alt="0.8.3: a hosted chicken walking with the full-size jar on a flat collar where its head was">
+<img src="docs/images/chicken_tq_after.gif" width="420" alt="0.8.4: the chicken walks under the full-size jar, carried on a brass tray held up by struts from its back">
+<img src="docs/images/pair_warden_before.gif" width="420" alt="0.8.3: a hosted warden walking, its jar floating half a block over its shoulders">
+<img src="docs/images/pair_warden_after.gif" width="420" alt="0.8.4: the jar sits down on the warden&#x27;s shoulders in a dark sculk seal with claws gripping round it">
+<img src="docs/images/after_phantom_fly.gif" width="420" alt="A hosted phantom flying and banking, its jar strapped flat on its back between the wings">
+
+### Lookout Necks and Shell Mounts
+
+**The ghasts.** The Aerial Survey Division's view is that a ghast can see everything except its own top, and a jar on
+its top can see nothing but ghast. So a ghast gets no plinth. The Division straps a steel turret down over the crown and
+raises a three-length brass **Lookout Neck** from it, which hangs the jar out past the brow in a lantern cage, so the head
+can see what the ghast is crying at. The neck nods with the float a joint at a time, trails in flight and swings out on
+a turn; the lantern takes most of it back, and the jar rides level. In first person you look out of the lantern; your
+third-person camera sits just behind it, so what you see of yourself is mostly neck. With Vanilla Backport, the happy
+ghast gets the **Rideshare issue**: shorter, hi-vis orange with reflector bands, mounted ahead of the passenger seats,
+because passengers must be able to see who is driving. Its harness and goggles stay where they were. The head stays
+its own size on both.
+
+<img src="docs/images/ghast_before.gif" width="420" alt="0.8.3: a hosted ghast turning and flying, a small jar sitting on its crown">
+<img src="docs/images/ghast_after.gif" width="420" alt="0.8.4: the same flight: the jar hangs in a lantern at the end of a curved, jointed brass neck rising from the ghast&#x27;s crown, and swings out on the turn">
+
+**The nautilus** (with Vanilla Backport) can be fitted two ways, and you pick per species:
+
+- **The Shell Mount**, the default. Marine Division takes the head out of the shell and fits a **Jet Bellows** in its
+  place, pumping on the head's old schedule. The jar rides the crown in a brass **Crown Cradle** strapped down the coil,
+  with a siphon hose up the back. A nautilus is already a head in a shell; the company kept the shell.
+- **The Mouth Mount.** The jar rides a sled in the shell's opening, where the head used to be.
+
+The zombie nautilus is fitted the same way. The choice changes only how the jar looks, and only for you: where you
+ride, what you see from and where you can be hit stay with the Shell Mount. A downsized head gets the same choice in
+its own size.
+
+<img src="docs/images/pair_after_swim.gif" width="480" alt="Underwater beside a glass wall: a nautilus host swims along with its jar standing in a brass cradle strapped down its shell">
+
+**The client options** open from the mods list: Head in a Jar's **Config** button, every option named and explained in
+English or Portuguese. **Host fittings...** opens the nautilus's page: Nautilus and Zombie nautilus, each Shell or
+Mouth. In the client file they are `hostFit.nautilus` and `hostFit.zombie_nautilus` (see
+[Configuration](#configuration)).
 
 ### Steering
 
@@ -1609,9 +1845,26 @@ its owner ("Jarred Villager Head"). It keeps everything the creature was.
   its own still says "A jarred Cow head. It looks at you."
 - **Break it** to get the item back with everything in it, mid-trade included, its bowl's broth too. A head with an
   employer can be broken only by its employer or someone they trust: "Bessie reports to Steve. Ask them to trust you."
-- **Every creature's head is drawn** in its jar, scaled to float inside the saline (the jar is kept fuller than a
-  player's own); the creatures that are all head (a slime, a shulker, a bee) are drawn whole, a ghast as its face, a goat with its head raised and horns swept back. A head in a Compact Jar is drawn in the Compact Jar's shape; the Life Support, Reinforced
+- **Every creature's head is drawn** in its jar at its own size, floating in the saline (the jar is kept fuller than a
+  player's own). Since 0.8.4 a small head is no longer enlarged to fill its jar: a chicken's head is the size of a
+  chicken's head. A big head is not drawn smaller either:
+  - **The Overflow Bell.** A head too big for its jar's glass stands in a steel-framed glass bell on the jar's base, one
+    block across (a piglin's, a goat's) or one and a half (a ravager's, a sniffer's, a witch's), with the jar's valve on
+    its lid. The saw says so: "Exceeds standard enclosure. Overflow Bell fitted, at no cost to the company." Jade and the
+    tooltip say it too, and the head's item shows its bell.
+  - **Reduced on intake.** A head too big for any bell (a ghast's, a happy ghast's, an elder guardian's, a guardian's, a
+    warden's, a giant's, a strider's, a camel's, or a slime's or magma cube's of size 4) is taken down at the saw to a
+    standard jar's glass, and it goes on file: "Head exceeds every enclosure in stores. Reduced on intake to 15%." Its jar
+    wears red intake tape, Jade and the tooltip give the figure, and now and then it mentions it: "I came in bigger than
+    this." It is final: the Life Support Cradle will not rehydrate it and the Downsizing Tank will not take it. A giant's
+    head cut before 0.8.4 is reduced by the same rule, "before records began".
+
+  The creatures that are all head (a slime, a shulker, a bee) are drawn whole, a ghast as its face, a goat with its head raised and horns swept back. A head in a Compact Jar is drawn in the Compact Jar's shape; the Life Support, Reinforced
   and Executive jars look alike. Its tooltip says which jar it is in ("In a Reinforced Life Support Jar").
+- A **downsized** head (see [Downsizing](#downsizing)) stands in its Reduced Jar on a plinth no bigger than the jar, 60%
+  of its old size, and Jade says "Downsized: 60%".
+
+<img src="docs/images/heads_1to1.png" width="600" alt="Eleven small heads (chicken, bat, allay, frog, cat, bee, silverfish, parrot, rabbit, endermite, tadpole) on desks, each in a Compact Jar and a Life Support Jar, each its own size">
 - **Sneak** and **Use** the placed head with an empty hand to open its file card (see below). A plain **Use** does what
   it always did.
 - Only villagers trade. Fed, a head does a desk job (see [Heads at work](#heads-at-work-the-bell-lunch-and-desk-jobs)),
@@ -1671,6 +1924,14 @@ occasionally misplace them."
   twice in a day: "It was paid today." The wrong wage: "Bessie is paid in Wheat. HR has the paperwork." Creatures that
   want nothing (a slime, a ghast) count as paid and cannot be hired by hand: "A Slime draws no wage. HR files it as a
   trophy." A trophy never takes anything from a chest beside it.
+- **Scrip** (with Vanilla Backport): Noggin & Sons Scrip, four from Paper and a copper nugget, is a wage that is not a
+  wage ("Accepted at the company store. There is no company store."). A head whose wage is missing from the chest
+  beside it, or a worker whose wage is missing from the Pay Drawer, takes one Scrip at dawn instead: it counts as paid,
+  but costs 3 morale where a wage gives 10. On the third dawn running it asks, in its own noise, "Where is the company
+  store?" A copper golem paid in Scrip gets its 10 anyway: "It is paid in copper either way. It has not noticed."
+  Scrip by hand is refused ("Scrip goes in the drawer. Even HR will not hand it over in person."), and so is Scrip for
+  the union (see [Strikes](#strikes)). Eight staff paid in Scrip on one dawn: **Truck System**.
+<img src="docs/images/copper-scrip.gif" width="480" alt="Dawn by the Time Clock: a cow and copper golems on staff, no wage in the Pay Drawer; &quot;Paid in Scrip.&quot; floats over the cow and &quot;Paid in Scrip. It is paid in copper either way. It has not noticed.&quot; over a copper golem, the lines stacked clear of each other">
 - **Villager heads** are never paid by hand: an emerald in hand still trades. A villager head, or a creature that
   wants no wage, is hired by lunch instead (see [Heads at work](#heads-at-work-the-bell-lunch-and-desk-jobs)).
 - **Morale**, for heads on the payroll: they start at 50, gain 10 for each paid dawn (to 100) and lose 15 for each
@@ -1680,6 +1941,12 @@ occasionally misplace them."
   An Employee Mount's villager shows a band read from
   its pay record (paid today and yesterday Engaged, paid today Content, unpaid one or two days Disengaged, three or more
   Grievance); nothing about the Mount changes. The server value `staff.morale` turns morale off.
+- **The copper workforce** moves morale too (with Vanilla Backport), for living staff and heads alike: paid in Scrip
+  -3 at dawn instead of +10; rust-proofed with honeycomb +10, once (an axe takes the wax off, -10, or scrapes a stage,
+  -5); the Poppy Commendation on a copper golem's antenna +5 a dawn; each wild copper golem that moved things within 8
+  blocks since yesterday -2 at dawn, 4 at most (server value `staff.automationMorale`); and the site's Mascot: Crunch
+  Week -2 a dawn, Wellness Week +2, the Employee of the Month +5 and everyone else -1 (see [The
+  Mascot](#the-mascot)). In Uniform is +2 a dawn, with no other mod (see [The Hard Hat](#the-hard-hat)).
 - **Lanyards:** a head on the payroll, and every Turret Pedestal, Employee Mount, Neural Socket and Cerebral Array with
   a head in it, wears a small badge in its employer's scoreboard team colour, or the company's teal. The client value
   `lanyards` hides them.
@@ -1688,7 +1955,9 @@ occasionally misplace them."
   place." The reasons: a fall, lava (or fire), drowning, an explosion, "management" (killed by its employer), the name
   of whatever killed it, "natural wastage" (a host that rotted away) or "a workplace incident". A **Condolence Card**
   drops where it happened: "HR is sorry for your loss of Bessie. The desk will be cleared by Tuesday." In lava or the
-  void it is lost with everything else. A host farm sends a line for every host that rots away.
+  void it is lost with everything else. A host farm sends a line for every host that rots away. A copper golem on staff
+  that turns into a statue has not died: it has retired (see [Retirement and the
+  pension](#retirement-and-the-pension)).
 
 ## Heads at work: the bell, lunch and desk jobs
 
@@ -1735,7 +2004,8 @@ occasionally misplace them."
 | Ghast | A Ghast Tear at dawn (two when Disengaged). Wails once a night, heard far off. Each tear carries the Counsellor's number and name, "Ghast Tear (Grief Counsellor No. 0042)", and a paper tag; with Vanilla Backport a dried ghast crafted from them remembers its donor, and the dawn after the ghastling grows up the Counsellor gains 15: "Ooooooh." (HR translates: "Is that mine? It looks like me. It looks happy."). Within 8 of a fed Chief Happiness Officer it cries one tear, never two: "The Grief Counsellor still cries. It cries less." |
 | Happy Ghast (Vanilla Backport) | **The Chief Happiness Officer.** Staff within 8 gain 2 at dawn. A snowball on it, once a day, with a Disengaged or aggrieved head within 8: it throws the snowball at the gloomiest one's jar, which is Content again (40) and its grievance over: "The Chief Happiness Officer has spoken to Sandra. Sandra is fine now. Please do not ask how." With nobody gloomy, the snowball is its wage. Its own morale never falls under 40 ("It refuses to be disengaged. HR has tried."), and its glass fogs from inside every 3 seconds. |
 | Snow Golem | **The Cold Room.** A snowball at dawn into a container touching the plinth ("One snowball, filed in the cold store."), two where it snows, none where a snow golem melts ("It is melting. Slowly. Professionally."). |
-| Piglin | A gold ingot: it inspects it for 6 seconds, then one vanilla barter. Outside the Nether, off a Nether block (netherrack, nylium, soul sand or soil, blackstone, basalt), a fed piglin head turns into a zombified piglin's after 15 seconds, for good; you are warned as you feed it. |
+| Copper Golem (Vanilla Backport) | **The Records Clerk.** Every 30 seconds it takes up to 16 of the first stack in a copper chest touching its plinth and puts them in a container touching the plinth that already holds that item, else an empty one, never a copper chest; the item flies across on a little arc and the head turns to watch it go. Rung with a stack in hand it counts that item in everything it touches ("Logged: 41 Paper."); unfed or empty-handed it rings by its age, "Tink." to "Clonk.". It goes green in its jar, a stage every 21 to 23 days: honeycomb waxes it, an axe scrapes a stage back. Fully green it is "Retired in place.": it neither files nor counts and makes 10 FE/t at a Cerebral Array, until an axe brings it back ("Scraped. It is filing again. It had plans."). Its first filing for you earns **Paper Trail**. |
+| Piglin | A gold ingot: it inspects it for 6 seconds, then one vanilla barter. Outside the Nether, off a Nether block (netherrack, nylium, soul sand or soil, blackstone, basalt), a fed piglin head turns into a zombified piglin's after 15 seconds, for good; you are warned as you feed it. With Vanilla Backport, fed and hired, it is also **the Petty Cash Tin**: it guards every copper chest within 8 blocks, and anyone its employer does not trust who opens one glows for 5 seconds and goes in its log ("Accounts has two eyes and no body. Both eyes are on you.", **Petty Cash**); rung, it reads back the newest entry ("Logged: Steve opened the tin at 14:02.") and strikes it off. It keeps the last eight. |
 | Allay | Use any item on it: it takes one (another swaps, the old one back to you). Every 30 seconds it calls one dropped item of that kind within 16 blocks into a container touching the plinth. |
 | Frog | Croaks a minute before rain or a thunderstorm: "Frog head croaks: rain is due within the minute." |
 | Squid | A glass bottle: an Ink Sac, once a day; the bottle stays in your hand. |
@@ -1750,13 +2020,17 @@ occasionally misplace them."
   inspection) a fifth faster, **Disengaged** ones at half speed, and a Disengaged ghast cries two tears. A Disengaged
   head complains over its jar every two minutes in its own voice ("Moo." (HR translates: "I was promised dental.")),
   never in chat; the first time, DOLORES tells its employer. The server value `staff.complaints` silences them.
+  With Vanilla Backport, one complaint in three from a head that can see a copper golem within 16 blocks of its desk is
+  about automation: "They said the robots would not take the sorting jobs." (a zombie: "Braaains." (HR translates: "It
+  has no brain and it has my job.")). A copper golem's own head says "I do not even get a chest. I get a copper
+  chest." and "I am talking to the union. It is mostly cows."
 - **What moves morale** for a placed head on staff, at dawn: fed +5 (never above 60 from lunch alone); on lunch with an
   empty bowl -5 (never below 30 from hunger alone); a colleague of its department within 8 blocks +2; a ghastling it
   can see within 8 +1 ("A visitor. How lovely."; heads also turn to watch one go by); a rival within 4
   (villager and zombie villager, pillager or vindicator; skeleton and wolf; piglin and wither skeleton; creeper and cat
-  or ocelot; spider and armadillo) -5; something its species dislikes -5 (rain for a bee or an enderman, thunder for a
-  panda, open sky for a zombie, skeleton or phantom, a hot biome for a polar bear, the Overworld for a strider, warped
-  fungus within 8 for a hoglin). Any time: a cake used on it +40, once a day ("It is not hungry for cake."; on a station
+  or ocelot; spider and armadillo; with Vanilla Backport, copper golem and allay) -5; something its species dislikes
+  -5 (rain for a bee or an enderman, thunder for a panda, open sky for a zombie, skeleton or phantom, a hot biome for a
+  polar bear, the Overworld for a strider, warped fungus within 8 for a hoglin). Any time: a cake used on it +40, once a day ("It is not hungry for cake."; on a station
   head "The Board does not eat cake. It takes broth."); a blood sample -10. Heads at stations stay Content.
 - **Desk Dressing** moves it too, at dawn, for a placed head on staff (and, for plants, staff at a Time Clock). All the
   bonuses together give at most +5 a dawn ("Decor is capped at +5. The rest is just furniture."); the penalties always
@@ -1781,6 +2055,14 @@ occasionally misplace them."
     makes the staff it watches work 1.2 times as fast and costs them 3 ("It looked at me all night."); polished
     cinnabar, cinnabar bricks or chiseled cinnabar within 4 of a promoted head or a Team Lead +2 ("Befitting."); sulfur
     or potent sulfur within 4 -2 ("It smells of eggs."), but +2 for a sulfur cube ("It smells of home.").
+- **On leave (the Archive)**, with Vanilla Backport: a Jarred Head put on a wooden shelf, by hand or by a powered
+  shelf's hotbar swap, is on leave: no wage, no broth, no morale, nobody's colleague. "On leave: Cow. Ring again when it
+  is back at its desk." It stands on the shelf as a small jar, its head dozing inside, with a manila tag under it that
+  reads ON LEAVE when you come close. Taken down, it is back ("Cow is back from leave. It picks up where it left off.")
+  and owes nothing for the days away; its file notes both days. A promoted head keeps its seat ("The Board would like
+  it back."), a Records Clerk's copper does not age on a shelf, and broth on a shelf with heads is refused ("Heads on
+  leave do not take lunch. HR checked."). Nine heads on three shelves side by side: **Extended Leave**.
+<img src="docs/images/copper_on_leave.png" width="600" alt="Three oak shelves with five small jarred heads standing on them, a manila tag under each">
 - **Goodbyes:** a member of staff broken off its plinth, or taken out of a Turret Pedestal, says goodbye where it stood:
   "Clearing my desk." (a zombie: "Braaains." (HR translates: "I'll see myself out.")).
 - The server value `heads.deskJobs` turns desk jobs off (titles, bells and lunch stay).
@@ -2605,7 +2887,7 @@ a moment.", "Guardian Eye needs something in reach to aim at."
 
 *A row's department chip pressed through the departments: the title strip names each one.*
 
-Ninety-two genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
+Ninety-four genes need sorting, so each Splicer row starts with a **department chip**: press it for the next
 department that has a gene you can use (the other mouse button goes back), then **<** and **>** for that department's
 genes. The title strip names the department while you point at its chip ("Legal: Fangs, contracts, axes.").
 Point at a gene's name for its card: full name, department, load and stability, where it fits and, for the forty new
@@ -2630,8 +2912,8 @@ the cow has been found to carry genes after all. HR apologises to the cow." (the
 the Cow**). Old samples and fractions sequence into the new genes: a cow sample kept in a chest since an earlier
 release reads into Ruminant Gut. A Nitwit's sample "Carries no readable genes. HR has checked twice."; every other
 villager still carries Hero's Blood. The zombie horse still carries none; the giant and the illusioner each gave up a
-gene in 0.8.2, from fossils (below), which makes ninety-one, and the happy ghast's Cloud Nine (0.8.3, below) makes
-ninety-two.
+gene in 0.8.2, from fossils (below), which makes ninety-one, the happy ghast's Cloud Nine (0.8.3, below) makes
+ninety-two, and the copper golem's Filing Instinct and Patina (0.8.4, below) ninety-four.
 
 The new genes keep the old rules: stability 5 per load, load 1 to 3 fits a body, load 4 (Phase, Fang Line, Bulldoze,
 Weeping Glands, Levitation Bolt) only a host or a Gene Port, and numbers work at 70% in bodies and hosts. Food, bows,
@@ -2723,10 +3005,27 @@ own note ("Someone hums the jingle"); the client option `geneQuirks` mutes other
 
 </details>
 
+<details><summary>The genes from the copper golem (0.8.4)</summary>
+
+With Vanilla Backport: sample a copper golem with the Oil Tap.
+
+| Gene | Carried by | Kind | What it does | Cost | Load | Takes it |
+|---|---|---|---|---|---|---|
+| **Filing Instinct** | copper golem | passive | A pickup tops up a stack you carry; a new kind goes in a pocket, not the hotbar, while one is free. Body or host; in a mecha it does nothing. | you tink when you file. Everyone hears it. Nobody says anything. | 1 | B H |
+| **Patina** | copper golem | passive | Each day unhurt, +1 armour*, up to +4; any damage starts it again. Lightning heals you 4 instead of hurting ("Logged as routine maintenance."). | you turn green. A shade a day. HR calls it seniority. | 2 | B H M |
+
+DOLORES on the first Filing Instinct serum: "Filing Instinct is now in your blood. Your pockets will be tidier. Your
+mind will not." The tink is a new sound ("Colleague tinks"); the client option `geneQuirks` mutes other people's.
+Patina counts its days ("Days without an accident: 3. A shade greener.") and loses them all at once ("Accident logged.
+Days without an accident: 0.").
+
+</details>
+
 <details><summary>Named pairs</summary>
 
 A pair in one strand is named: a synergy adds 10 stability, a conflict takes 15. Most of the new pairs only fit a host
-or a Gene Port. Two synergies do something extra: **Spitting Cobra** (Spit Gland and Venom Sac: the spit poisons for
+or a Gene Port. Three synergies do something extra: **Heritage Metal** (Patina and Golem Frame: one more point of
+armour), **Spitting Cobra** (Spit Gland and Venom Sac: the spit poisons for
 3 s) and **Herbalist** (Potion Tolerance and Stew Glands: suspicious stew counts as a potion).
 
 | Pair | Genes | Kind | The Splicer says |
@@ -2759,6 +3058,7 @@ or a Gene Port. Two synergies do something extra: **Spitting Cobra** (Spit Gland
 | **Waterworks** | Weeping Glands + Guardian Eye | +10 | Turns on the waterworks, then the laser. |
 | **Alpine** | Mountain Hooves + Rabbit Spring | +10 | Up the cliff, and down it again. |
 | **Closure** | Cloud Nine + Weeping Glands | +10 | Tears and rain. HR calls it closure. |
+| **Heritage Metal** | Patina + Golem Frame | +10 | And +1 armour. Two generations of company metal. |
 | **Steam** | Blaze Core + Gills | -15 | Fire and water. Pick one. |
 | **Dry Heat** | Blaze Core + Axolotl Regrowth | -15 | The axolotl dries out next to the furnace. |
 | **Excess Baggage** | Ender Blink + Golem Frame | -15 | Iron does not teleport well. |
@@ -2861,7 +3161,7 @@ it back.
 
 ### Turret Pedestal
 
-![A Turret Pedestal with a blaze head in its jar swinging round as a zombie in an iron helmet stands nearby, a flame flaring over the jar](docs/images/turret_pedestal.gif)
+![A Turret Pedestal holding a blaze head's jar in its brass vise swings round onto a zombie nine blocks off and fires; the fireballs arc over, the zombie burns and falls](docs/images/turret_vise.gif)
 
 *A Turret Pedestal swinging onto a zombie: fit a jarred mob head and give it power.*
 
@@ -2890,7 +3190,7 @@ placed it), other players (unless the server sets `pvpTurrets`, then only player
 pets, villagers, iron golems or the owner's team, and its arrows, fireballs, splashes, fangs and blasts pass over all
 of them.
 
-The head's jar sits on the mount's cradle. With nothing to shoot it sweeps 60 degrees either side of its front; given a
+The head's jar sits at full size in the mount's vise, which opens for an Overflow Bell, S or M. With nothing to shoot it sweeps 60 degrees either side of its front; given a
 target it swings round onto it and tilts to aim; without power it droops. Each shot kicks the barrel back, and each
 head has its own: the blaze winds up with a flame at the muzzle, the zombie headbutts, the creeper hisses, the evoker
 nods. A guardian's lock shows as a guardian beam from the muzzle to its target, warming from cold purple to yellow over
@@ -2922,16 +3222,23 @@ head goes off once and is spent. Choose the spot."
 
 ### Cerebral Array
 
-![A Cerebral Array with its rack of nine heads (a pig's and a creeper's among them) in their small jars, the gavel on top lifting and dropping](docs/images/cerebral_array.gif)
+![A Cerebral Array three blocks by three on three tiers, nine heads in full-size jars (a villager's, a creeper's and a pig's among them): the gavel on the chairman's desk comes down, the members' cards turn up green or red one after another, then fold away](docs/images/cerebral_array_jury.gif)
 
-*A fed Cerebral Array at work, the chairman's gavel lifting.*
+*A Board Meeting at a Cerebral Array: the gavel comes down and the members vote.*
 
 **Cerebral Array:** a Life Support Jar between two Surgical Steel Ingots, Synapse Chips above and below, Neuro-Copper
-Wire in the corners. A jury box of nine specimen jars with the chairman's desk on top, two blocks tall.
+Wire in the corners. A jury box three by three on three tiers, each member in its own full-size jar, the chairman's
+desk on top. It needs three by three clear and four high: "The Board needs three by three clear, four high. It does
+not sit in halls."
 
 Up to nine jarred heads make FE by thinking very hard about broth. **Use** it to open the rack: nine head slots and a
 tenth for the **Board Room Core**. Heads and the Core go in by hand only. Each head drinks 1 mB of **Nutrient Broth**
 a second; **Use** a broth bucket on the Array or pipe it in (tank 8,000 mB, shown on the urn). No broth, no power.
+
+**The Gallery.** A head in an Overflow Bell sits only in the Gallery, the back row's centre, one at a time, and only
+with both seats beside it empty; while it sits, those seats are withdrawn and a placard stands on each. "Seat
+withdrawn while a bell sits in the Gallery. Do not lean on the placard." A head reduced on intake is no bell and sits
+anywhere.
 
 
 | Head | FE/t |
@@ -2957,6 +3264,10 @@ a second; **Use** a broth bucket on the Array or pipe it in (tank 8,000 mB, show
   "restore the old gardens".
 - **With Vanilla Backport**, two more motions join the agenda, "a company airship" and "a window seat for every jar",
   and a Chief Happiness Officer on the Board makes 40 FE/t instead of 20 while rain or snow falls on the Array.
+- **With copper golems** (Vanilla Backport), three more: "automate the canteen", "rust-proofing for all" and "a statue
+  of the chairman". When the chairman's motion carries, the nearest copper golem statue within 32 blocks of the Board
+  turns round to face it with a puff: "[Board Meeting] A statue has been found and turned round." (or "It was already
+  facing the Board. It always was.", or "No statue could be found. The chairman has been informed in writing.").
 - The **Dragon Head** is the vanilla one. It makes nothing without a Board Room Core, and only one sits at the head of
   the table: a second makes nothing.
 - The Array holds 500,000 FE and pushes power into every machine touching its lower half. The screen shows broth, FE/t
@@ -2970,12 +3281,14 @@ take the chair.
 
 ### Employee Mount
 
-![An Employee Mount seen from its own side: payday, an emerald on the tray with green sparkles](docs/images/employee_mount.gif)
+![An Employee Mount, a two-block cubicle with a villager's head in a full-size jar on the desk: the telephone receiver comes off the partition, is held to the jar while it complains, and is hung up again](docs/images/employee_mount_cubicle.gif)
 
-*Payday at an Employee Mount: an emerald from the chest beside it.*
+*A villager at its Employee Mount picks up the phone to complain.*
 
 **Employee Mount:** four Surgical Steel Ingots and two iron ingots: a steel ingot in each top corner, an iron ingot
-between two steel ones in the middle row, an iron ingot at the bottom centre. A small cubicle, one block tall.
+between two steel ones in the middle row, an iron ingot at the bottom centre. A cubicle two blocks tall: a desk, a
+partition, a telephone, a stamp and a lamp, the villager in its real jar. It needs the block above it clear: "No
+headroom. Needs two blocks of height."
 
 Hang it on a machine: hold **Sneak** as you **Use** it on the machine (without Sneak, a machine with a screen opens
 instead, as a chest does when you place a block against it). Then **Use** the mount with a jarred villager. The
@@ -3120,6 +3433,12 @@ clock to bind it ("Clipboard bound to this site."). Then, inside the site:
 - **Use** two blocks that are not containers: the corners of an **area** (a field, a pen or a patrol; at most 16 by 16).
 - **Use** a marked stop again to unmark it. A container you may not open (claims, locks) is refused.
 - **Use** a pottery sherd on a marked Drop-Off to label it with a pictogram (see Pictogram Filing below).
+- With Vanilla Backport: **Sneak** + **Use** a copper chest already marked as a Drop-Off to make it the site's
+  **Inbox** ("All deliveries to the in-tray. The in-tray is copper."): a load with nowhere to go (a full Drop-Off,
+  Contract Sorting's leftovers) goes there instead ("Drop-off full. Left it in the in-tray."). One a site; **Use** it
+  to close it. **Use** a lightning rod on the site to mark a Wellness Point (see [The Wellness
+  Programme](#the-wellness-programme)). **Sneak** + **Use** a copper golem statue for its Employee of the Month, or
+  twice on a retiree to forget it (see [The Mascot](#the-mascot)).
 - **Use** it in the air: the order screen. Choose the job, set one filter for each Drop-Off, mark one "Everything
   else", name the order, and **Print**: one Paper from your inventory becomes a **Job Card**.
 
@@ -3133,6 +3452,7 @@ it alone. While you hold the Clipboard its marks show as chalk lines; nobody els
 | **Sorting** | empties one Pick-Up into Drop-Offs by filter, the rest to "Everything else"; a pictogram on a Drop-Off is one of its filters; Disengaged staff misfile 1 item in 20 (a Librarian never), into another picture if the card has one |
 | **Farming** | harvests ripe crops in its field and replants, planting bare farmland from the Pick-Up's seeds; in a pen, shears sheep and milks cows with shears and buckets from the Pick-Up; never tramples |
 | **Security** | patrols its area or the whole site and sees hostiles off with its own attack; ranged staff take arrows from the Pick-Up; it never leaves the site ("Off site. Not our problem."). A sniffer (or a seconded sniffer head) smells instead: every 10 seconds the nearest hostile within 12 blocks, through walls, glows for 5 seconds and it points its nose at it; it never fights, and the guards go for what it pointed at first |
+| **Contract Sorting** | copper golems only (Vanilla Backport), the way vanilla's golem sorts: from its Home Desk, any copper chests marked as Pick-Ups and the site's Inbox, up to 16 at a time, to the chest already holding that item, else an empty one. It leans into each chest and the lid opens. With nowhere to put it, it lifts the item to its face and shakes its head ("Tonk." (HR translates: "There is no chest for this. There should be one.")), puts it back and leaves that item for 30 seconds. Pick-Ups must be copper chests, Drop-Offs plain or trapped chests; anyone else: "Zombie cannot sort by looking. It needs labels." |
 | **Survey** | a sniffer digs its area (grass, dirt, moss or mud, up to 16 by 16) as a wild sniffer does, once every 8 minutes, never in one of its last 20 spots, and carries each find to the Drop-Off; each find and each 10 minutes on the card is a task. Only a nose reads it: "Nobody here can read a Survey card. It takes a nose." A sniffer head seconded onto a pig reads it too (**Truffle Season**), finding every 4 minutes from 50% team sync; the jar on its collar dips with each stroke and the soil bursts up |
 
 What each species can do comes from its staff file (a data pack can change it): villagers do the first four (a Farmer
@@ -3153,6 +3473,27 @@ the job ("It is standing in the rain. This is its break."), holds still while an
 stand on colleagues."), follows the Whistle slowly, and cannot be ridden while it works ("Staff may give lifts. Staff
 may not be steered."). On a grievance a tear runs down its face: "It is called a happy ghast. That is a job title, not
 a guarantee." Fifty trips earn **Airmail**.
+
+**The Mailroom** (with Vanilla Backport). A copper golem hired with the Lanyard is in Logistics for one copper nugget a
+day ("Please do not tell the others what it costs."). It hauls, sorts and reads its own card, Contract Sorting
+(above); it cannot farm or stand Security. The copper chest it was built over is its **Home Desk**: "Tink." (HR
+translates: "My desk is the copper chest at 12, 64, -30."); a golem built before 0.8.4 takes the nearest copper chest
+within 2 blocks. Your first earns **Automation Is Coming**. **Use** an empty hand on one and it answers by its age, a
+step lower each stage: "Tink." (HR translates: "Where does this go?"), "Tonk.", "Tunk.", "Clonk." (HR translates: "I
+was here before the chests."). An iron golem on staff gives its poppy to the nearest copper golem on staff with a bare
+antenna, which wears it there for +5 a dawn: the **Poppy Commendation**. Shears withdraw it ("Commendation
+withdrawn."), and a poppy by hand is refused ("Commendations come from Security, not from the garden."). A head
+seconded onto a copper golem's body that turns into a statue retires in place: the head comes home in a Redundancy
+Package and the collar is set down beside the statue.
+
+A hired copper golem wears the lanyard and card (and the Team Lead tie or the Union rosette, if it has one) and
+carries what it moves in both hands, the real item, where everyone can see it. The greener it gets, the lower its lids
+sit and the slower it blinks; with a Grievance it glares, and at night its eyes are half-moons. Staff villagers and
+animals turn their heads to watch a wild golem carry things past. On staff it still weathers as vanilla's golem does:
+honeycomb waxes it, an axe scrapes it, and, fully green and unwaxed, it retires as a statue (see [Retirement and the
+pension](#retirement-and-the-pension)).
+
+<img src="docs/images/copper-contract-sorting.gif" width="480" alt="A hired copper golem in its lanyard and Hard Hat leans into its copper desk, carries a block in both hands to the chest beside it, leans in, and the lid opens and shuts">
 
 **The snow golem's jobs.** A lanyarded snow golem on a Farming card puts 8 snowballs in its clock's Pay Drawer at
 dawn, before the wages: "8 snowballs, filed under Payroll." Its head on a plinth is the Cold Room (see [Heads at
@@ -3191,6 +3532,21 @@ helmet it wore comes back to you): undead staff wearing one may work the Day shi
 do staff no harm. Only a Hard Hat counts ("Policy 4.1: hard hats, not helmets."). You can wear one too: a leather
 helmet's armour, and half the harm from falling blocks. It never wears out, and it sits on a jar's Hat Mount.
 
+On a copper golem (Vanilla Backport) the antenna goes through a hole in the crown ("Policy 4.1 now covers antennae.
+Facilities drilled a hole."), and the hat's lamp comes on at night. One thing on the antenna at a time: a golem wearing
+its poppy refuses the hat ("One thing on the antenna at a time. Policy 4.1, as amended.").
+
+**The Uniform Allowance** (no other mod needed). **Use** a chestplate, leggings or boots on a worker with a uniform
+size: zombies, husks, drowned, zombie villagers, zombified piglins, skeletons, strays, wither skeletons, bogged,
+piglins, piglin brutes and giants (and the parched, with Vanilla Backport). "Uniform issued to Ernest. Matching
+pieces, please." Chest, legs and feet of one material is **In Uniform**: +2 morale a dawn and Security 10% faster
+("Ernest is In Uniform. Morale will be issued at dawn."; in netherite, "Someone in Accounts is crying."). The head
+stays Policy 4.1's: helmets are refused, copper ones too ("Copper is still a helmet."). A worker's own armour is not
+taken ("HR does not confiscate. Yet."), a creature with no uniform size is refused ("Villager does not have a uniform
+size. HR has looked."), and the pieces issued come back on Let go.
+
+<img src="docs/images/uniform-allowance.gif" width="300" alt="A zombie on staff with its lanyard is issued an iron chestplate, leggings and boots, one by one, until it stands in full iron">
+
 ### The Supervisor's Whistle
 
 ![At sunset a player walks backwards across a field while a detail of six keeps close in front of them, each wearing a teal staff badge: a zombie in a yellow Hard Hat named Ernest, two spiders, a skeleton, a wolf and a cat](docs/images/detail_of_six.gif)
@@ -3211,8 +3567,9 @@ chests; a piglin skims one item in 64 into its pocket (**Use** it with an empty 
 pocket.") and zombifies outside the Nether, staying on staff; a chicken lays its eggs into what it carries; a goat
 rams a colleague now and then; an unpaid llama spits at whoever opens its clock; a dolphin surfaces for air; a villager
 will not trade on shift ("I'm on the clock. Come back after my shift.") and trades off shift; an iron golem offers
-villager staff a poppy; a witch splashes hurt colleagues with Regeneration; a Nitwit, a cow or a pig is pleasant to
-work with (+2 morale at dawn for colleagues within 8).
+villager staff a poppy (with Vanilla Backport, a copper golem on staff first: the Poppy Commendation); a witch
+splashes hurt colleagues with Regeneration; a Nitwit, a cow or a pig is pleasant to work with (+2 morale at dawn for
+colleagues within 8).
 
 ### Server rules
 
@@ -3405,6 +3762,104 @@ recalled or promoted. An Employee Mount on the site turns to the wall in solidar
 The Board's "unionise" motion is no longer only words: when a vote on it really carries, every site within 48 blocks of
 the Array that already meets the test walks out at once, and the vote's line gives the real count.
 
+With Vanilla Backport, a retiree's statue whose pension has gone unpaid two dawns running counts in the test as an
+unpaid member of staff (a strike still needs living staff to walk out), and no strike may start during the Mascot's
+Celebration.
+
+**Automation and the Scab** (with Vanilla Backport). A wild copper golem working on your site for nothing is not
+staff, but the site counts it: the Roster lists "Automation: 3 copper golems (unpaid, not on file)" under the staff,
+DOLORES notices ("Staff have noticed. Staff always notice."), and at dawn staff within 8 blocks of one that moved
+things since yesterday lose 2 morale a golem, 4 at most (`staff.automationMorale` turns that off and keeps the rest).
+Every seven loaded dawns DOLORES posts a **Time and Motion Study** from the real counts, to the owner and anyone within
+32 blocks of the clock: "[Time and Motion Study] Site at 12, 64, -30: copper golems moved 380 items. Staff moved 200
+and asked for cake. No action is planned. Yet." (**Efficiency Savings** when the golems are ahead). A worker let go
+while a golem has been working one of its Drop-Offs leaves for "position automated".
+
+During a strike, a wild golem within 6 blocks of the picket ring is a **scab**: it ducks its head and hurries, the
+strikers turn to glare, angry puffs rise over each one it passes, and the chant becomes the strikers' own noise, twice
+(HR translates: "Scab! Scab!"). The Rep adds "And the golem joins the union or the golem goes.", and so does the
+Roster. A cake while a golem is still working anywhere on the site (holding a stack, or moved something in the last 2
+minutes) is eaten: "Terms not agreed. The golem is still working." Waxing the scab: "Rust-proofing is a benefit, not a
+settlement." Take the golem off site, or hire it: the Lanyard works on a copper golem through a picket line, and the
+new member walks into the ring at once, owed nothing, with a small sign of its own, FAIR WAX. Hired golems strike like
+anyone, holding their signs in front of them like post and chanting "Tink! Tink!" (HR translates: "Wax! Wax!") under
+RUST-PROOFING NOW and ONE NUGGET IS NOT A WAGE. Settle with a golem in the union for **Closed Shop**: "The golem is
+now a union member. Its first demand is wax." A strike that names a golem: **Crossing the Line**. Scrip offered to the
+Rep is refused ("The union does not accept Scrip. The union has a long memory.", **Funny Money**); back pay is still
+real wages.
+
+<img src="docs/images/scab_glare.gif" width="480" alt="Cows and copper golems on strike stand in a picket line holding their signs (WE ARE NOT LUNCH, MOO); a copper golem carrying cobblestone walks past in front of them from left to right, the big cow&#x27;s head turning after it, and &quot;Tink. Tink. (HR translates: &quot;Scab! Scab!&quot;)&quot; floats up over a striking golem">
+
+### The Wellness Programme
+
+With Vanilla Backport. **Use** the Clipboard on a lightning rod inside your site to mark it a **Wellness Point**
+("Wellness Point. In a storm, copper staff will stand by it."): up to four a site ("4 Wellness Points a site. Wellness
+has a budget."), never off it ("That rod is off site. Not our problem."); marking it again closes it ("Wellness Point
+closed. Staff will be told it was voluntary.").
+
+In a thunderstorm, copper golems on staff that have started to go green stop work, walk to a Wellness Point and stand
+round it, facing it, arms out, very still. When the bolt comes, each one it strikes flashes white once and a stage of
+green comes off it in sparks and smoke: "Wellness session complete: Gary is one stage younger." The session lasts the
+storm, or under a minute; a golem that has not reached the rod in 30 seconds stands where it is. A golem with a
+Grievance sits it out ("I am not standing in the rain for this company."); one under half health is not sent ("Not
+well enough for wellness."), nor one on notice, on a detail or the shuttle, seated, off site or on strike. One the bolt
+kills left for "Incident 0031: wellness". Someone else's staff caught by your rod: "Your staff were near someone
+else's wellness programme." The first golem made younger earns **Act of God**.
+
+<img src="docs/images/wellness_bolt.gif" width="480" alt="Dusk and rain: four weathered blue-green copper golems on staff stand round a lightning rod with their arms out; the bolt strikes, they burn for a moment and come out a stage less green, and &quot;Wellness session complete: Maureen is one stage younger.&quot; and Colin&#x27;s line float over them">
+
+### Retirement and the pension
+
+With Vanilla Backport. A copper golem on staff weathers as vanilla's does, a stage every 21 to 23 days.
+
+- **Rust-Proofing:** honeycomb on one waxes it and enrols it in the benefits package: +10 morale, once, a line on its
+  file, "Benefits: rust-proofing" on Jade and **Benefits Package**. An axe takes the wax off (-10); an axe on an
+  unwaxed one scrapes a stage off, a spa day nobody asked for (-5). Honeycomb on a waxed golem, and an axe on a shiny
+  unwaxed one, are refused.
+- **Retirement:** fully green and unwaxed, it turns into a statue where it stands, as vanilla's do; on staff that is
+  retirement, not a death. What it carries drops, its card goes back to the rack, and it moves from the Roster to its
+  **Retired** section, each line with "pension paid" or "pension OWED". Its file closes as retired and goes onto the
+  statue (number, grade, tasks and history), and stays with it when the statue is mined (its item says "Retired: No.
+  0042, Team Lead") and set down again. A **Long Service Certificate** drops ("The company thanks you for your rust.");
+  there is no Condolence Card. The employer gets a "[Long Service]" line, a memo and **Long Service**. The statue keeps
+  its lanyard in the employer's colour, its card with a red ribbon across it, and a Team Lead's tie; its eyes are
+  closed.
+- **The pension:** at each dawn every retiree's statue inside one of its employer's sites takes one copper nugget from
+  that clock's Pay Drawer, once a dawn however long it was away. Unpaid, it smokes and "What about my pension?" floats
+  over it, at dawn and then at most once a minute while someone is within 12 blocks; Jade says "Pension: owed". A
+  nugget put in the drawer later pays it.
+- **Recall:** scrape the statue back to bare copper with an axe, a stage a use, and use the axe once more to wake it:
+  the same golem, with its file, grade and tasks, on 30 morale, goes back to its old clock if its employer still owns
+  it ("[Rehire] Gary (Copper Golem) is back from retirement on 30 morale. The pension stops."). Bringing back a Team
+  Lead: **Emeritus**.
+- The Lanyard on a retiree is refused ("An axe will bring it back; HR will not."). The Clipboard, sneaking, twice
+  within 10 seconds on a retiree forgets it: the file comes off, the pension stops and a Staff Lanyard comes back.
+
+<img src="docs/images/copper-pension.gif" width="480" alt="Dawn: &quot;What about my pension? (a copper nugget, in the Pay Drawer)&quot; floats over a retired copper golem statue">
+
+### The Mascot
+
+With Vanilla Backport. The copper golem statue nearest a Time Clock, within 4 blocks, retired or not, is the site's
+**Mascot**. At dawn the clock reads its pose and sets the week:
+
+| Pose | Week | What it does |
+|---|---|---|
+| standing | business as usual | nothing |
+| running | Crunch Week | staff work a tenth faster and lose 2 morale a dawn |
+| sitting | Wellness Week | +2 morale a dawn, a tenth slower |
+| star | Celebration | no strike may start, and every wage, late ones too, costs one more item |
+
+The week is read once, at dawn, kept on the statue and told to the owner in chat with the clock's place; turning the
+statue to another pose does nothing until the next morning. The Mascot dresses for its week: a sweatband for Crunch
+Week, a towel for Wellness Week, and for a Celebration a party hat and a line of bunting from its raised hand to the
+clock; the clock hangs the week's card on its side. Any week but business as usual earns **Culture Fit**.
+
+**Sneak** + **Use** the Clipboard on the Mascot to name an **Employee of the Month**: the next on the Roster in turn,
+strikers skipped, then the post is vacant. At dawn they gain 5 and everyone else loses 1 ("Bessie again."). Any other
+statue: "That statue is not this site's Mascot. Only the one nearest the clock is."
+
+<img src="docs/images/copper_week_dressing.gif" width="480" alt="A copper golem statue with a raised arm, a line of bunting from its hand to a Time Clock swaying, among the site&#x27;s statues and clocks">
+
 ## Controls
 
 Six keys of your own, under **Head in a Jar** in the Controls screen. Rebind them as you like; every line the game shows
@@ -3492,6 +3947,8 @@ Everything is under `/headoffice`.
 | `/headoffice status <player>` | operators | The same for another player. |
 | `/headoffice separate <player>` | operators | Takes the player's head off on the spot, with a new **Life Support Jar**, **Relay Goggles Mk I** and **Collar Cam**. No chair, saline or power needed. |
 | `/headoffice restore <player>` | operators | Puts the player's head back on their body (the body must be loaded). |
+| `/headoffice downsize <player>` | operators | Downsizes the player's own head on the spot, wherever it is, as the Downsizing Tank would: a Reduced Jar's two module slots, any module beyond them handed back. A head already downsized, or in a Reinforced or Executive jar: "Nothing changed for Steve". |
+| `/headoffice rehydrate <player>` | operators | Puts the player's downsized head back to full size at once, with three module slots. A head at full size: "Nothing changed for Steve". |
 | `/headoffice staff list [player]` | operators | One line per worker (number, name, species, site, job, status), and what staff thinking costs the server. |
 | `/headoffice staff recall <player>` | operators | Every worker of that player drops its card back in its rack and goes back to its clock (by the company shuttle if far away). |
 | `/headoffice staff pause` | operators | Every worker stops where it is: "All staff are on a mandatory break." Again: "Back to work." Kept with the world. |
@@ -3501,7 +3958,8 @@ Everything is under `/headoffice`.
 ## Configuration
 
 The server values are per world, in `serverconfig/headinajar-server.toml` inside the world folder. The client values
-are in `config/headinajar-client.toml`.
+are in `config/headinajar-client.toml`, and since 0.8.4 on a screen of their own too: Head in a Jar's **Config** button
+in the mods list, each option named and explained in English or Portuguese. The server values are not on it.
 
 <details><summary>Server values</summary>
 
@@ -3547,6 +4005,7 @@ are in `config/headinajar-client.toml`.
 | `staff.promotedArrayBonus` | 150 | 100 to 300 | What a promoted head makes at a Cerebral Array, in percent of its species' rate. |
 | `staff.strikes` | true | true / false | Neglected sites go on strike at dawn (never in a world's first week). Off: no strikes. |
 | `staff.boardUnionises` | true | true / false | A "unionise" motion that really carries walks out a site near the Array that already meets the strike test. Off: the motion is only words. |
+| `staff.automationMorale` | true | true / false | With Vanilla Backport: staff and heads within 8 blocks of a wild copper golem that moved things lose 2 morale at dawn, 4 at most. Off: nobody loses morale; the Roster line and the Time and Motion Study go on. |
 | `combat.lanceUnseatsHosts` | true | true / false | A lance's unseating hit (a charging spear, or any weapon in `#minecraft:spears` that knocks a rider off) takes a jar off its host body, Rover or Spider Walker. Off: hosts hold, as mechas, Neural Sockets and the Passenger Pod do. |
 | `bodies.headlessChicken` | true | true / false | A chicken host nobody rides runs in circles round where it was cut. Off: it stands still like any host. |
 
@@ -3567,12 +4026,14 @@ are in `config/headinajar-client.toml`.
 | `staffChalk` | true | true / false | The Clipboard's chalk lines round marked stops and areas while you hold one. |
 | `staffNameplates` | true | true / false | A worker's given name over it when you look at it from close by. Off: no names (their stop lines still show). |
 | `geneQuirks` | true | true / false | Hear other players' and hosts' gene quirks (the moos, oinks, croaks, sneezes and sobs). Off: only your own. |
+| `hostFit.nautilus` | SHELL | SHELL / MOUTH | How your jar is fitted on a hosted nautilus: the Shell Mount on the crown or the Mouth Mount in the shell's opening (see [Lookout Necks and Shell Mounts](#lookout-necks-and-shell-mounts)). Only how it looks, and only for you. |
+| `hostFit.zombie_nautilus` | SHELL | SHELL / MOUTH | The same, for the zombie nautilus. |
 
 </details>
 
 ## Advancements
 
-Eighty-one (ninety-one with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
+Eighty-one (a hundred and five with Vanilla Backport), in their own tab, starting at **Orientation Day**, which every employee is given the moment they
 arrive. The steps from there to your first mecha are a career ladder: each says what to do next.
 
 <details><summary>All advancements</summary>
@@ -3642,12 +4103,19 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Scouted** | Non-Human Resources | Hire a creature the Talent Scout pointed out. |
 | **Airmail** (with Vanilla Backport) | Non-Human Resources | Have a happy ghast make 50 trips. It did not ask where to. |
 | **Graduate Scheme** (with Vanilla Backport) | Non-Human Resources | Hire a grown happy ghast that shadowed one of your staff as a ghastling. |
+| **Automation Is Coming** (with Vanilla Backport) | Non-Human Resources | Hire a copper golem. |
 | **Restructuring** | Non-Human Resources | Let a member of staff go. |
 | **Clocking In** | Non-Human Resources | Have a worker punch in at a **Time Clock**. |
 | **In Writing** | Clocking In | Give a worker a **Job Card** by hand. |
 | **Hieroglyphics** | In Writing | Have a zombie sort an item into a pictogram Drop-Off. |
 | **Field Work** | In Writing | Have a sniffer on staff deliver a find to a Drop-Off. |
 | **Away Day** | Clocking In | Take a detail of six more than 16 blocks out of their sites. |
+| **Benefits Package** (with Vanilla Backport) | Clocking In | Rust-proof a copper golem on staff. That is the whole package. |
+| **Act of God** (with Vanilla Backport) | Benefits Package | Have a copper golem on staff made younger by lightning at a Wellness Point. |
+| **Long Service** (with Vanilla Backport) | Clocking In | See a copper golem on staff retire. It cannot come to its own leaving do. |
+| **Emeritus** (hidden, with Vanilla Backport) | Long Service | Bring a Team Lead back from retirement. They kept the tie. |
+| **Culture Fit** (with Vanilla Backport) | Clocking In | Have a Time Clock read a week off its Mascot. Posture is policy. |
+| **Efficiency Savings** (hidden, with Vanilla Backport) | Clocking In | Have a Time and Motion Study find the copper golems ahead. |
 | **Secondment** | Hostile Takeover | Seat a mob head on a host with a **Secondment Collar**. |
 | **Truffle Season** | Secondment | Have a sniffer head seconded onto a pig find something. |
 | **Team Spirit** | Secondment | A secondee reaches 100% team sync. |
@@ -3657,15 +4125,22 @@ arrive. The steps from there to your first mecha are a career ladder: each says 
 | **Promoted to the Board** | Middle Management | Promote a Team Lead to the Board, and hold a Board Meeting. |
 | **Industrial Action** | Clocking In | Have a strike. |
 | **Collective Bargaining** | Industrial Action | End a strike by agreement. |
+| **Closed Shop** (with Vanilla Backport) | Collective Bargaining | Settle a strike after hiring the copper golem it named. |
 | **Pizza Party** (hidden) | Industrial Action | Give the Union Rep a cake without the back pay. |
+| **Funny Money** (hidden, with Vanilla Backport) | Industrial Action | Offer Scrip to the Union Rep. |
+| **Crossing the Line** (hidden, with Vanilla Backport) | Industrial Action | Have a strike name a copper golem that would not stop working. |
 | **Employee of the Month** | Orientation Day | Hang a jarred villager on an **Employee Mount**. |
 | **Pay Grade** | Employee of the Month | Pay a placed jarred head that is not a villager its wage by hand. |
 | **Self-Funding** (hidden) | Pay Grade | Pay a sniffer head its wage with a seed it found. |
+| **Truck System** (hidden, with Vanilla Backport) | Pay Grade | Pay eight staff in Scrip on one dawn. |
 | **Family Values** | Pay Grade | Give a head a family photo: a decorated pot with a sherd of its kind. |
 | **Green Fingers** | Pay Grade | Cheer a head up with a potted torchflower. |
 | **Lunch Is Served** | Employee of the Month | Feed a jarred head on its plinth a Nutrient Broth Bucket. |
 | **Neighbourhood Watch** | Lunch Is Served | Have a Lookout raise the alarm. |
 | **Nose for Trouble** | Neighbourhood Watch | Have a sniffer raise the alarm on a hostile it cannot see. |
+| **Paper Trail** (with Vanilla Backport) | Lunch Is Served | Have a Records Clerk file its first stack for you. |
+| **Extended Leave** (with Vanilla Backport) | Lunch Is Served | Put nine heads on leave on three shelves side by side. |
+| **Petty Cash** (hidden, with Vanilla Backport) | Lunch Is Served | Be logged by a piglin head for opening someone else's copper chest. |
 | **Let Them Eat Cake** | Pay Grade | End a Grievance with a cake. |
 | **Board Meeting** | Employee of the Month | Be within 16 blocks of a fed Cerebral Array holding five or more heads. |
 | **Brain Trust** | Board Meeting | Be within 16 blocks of a fed Cerebral Array making 500 FE/t. |
@@ -3684,17 +4159,17 @@ crafted from a Book and a **Surgical Steel Blend** (shapeless, any crafting grid
 
 This is the Second Edition: ten chapters in the order you will need them (Orientation, Facilities, Life Support,
 Separation, Life as a Jar, Getting Home, Temporary Staffing, Mecha Division, Research, Human Resources) and an
-appendix, 69 entries.
+appendix, 70 entries.
 Alongside the explanations it carries the company's paperwork: Form 1-A, the shopping list for one operation; Form
 27-B, the chair's checklist; Form 12-M, which frame takes how many of each module; Form 3-P, the pilot's warnings;
 Form 9-H, which host does what; Form 31-E, villager staff. Two memos from DOLORES, five Incident Reports, and the odd
 footnote from DOLORES. Every key is shown as you have bound it.
 
-With Patchouli installed it is a Patchouli book of 231 pages, with crafting pages for the things you make by hand and
+With Patchouli installed it is a Patchouli book of 233 pages, with crafting pages for the things you make by hand and
 the items themselves on show. DOLORES's memos then end in a "[Handbook]" link that opens it at the right page
 (`/headinajar_handbook <entry>` does the same).
 
-Without Patchouli it is a written book from Noggin & Sons with the same text in 221 pages, recipes in
+Without Patchouli it is a written book from Noggin & Sons with the same text in 225 pages, recipes in
 words, and a contents page whose chapter names take you there when clicked.
 
 **The appendix, A Short History of the Company** (in the book, the category Company History), holds the records of
@@ -3711,6 +4186,11 @@ is none), altitude and snowballs, and Incident 0721: "A jar was left on the roof
 not move. Neither did the jar. Both report this as a good night. No action required." DOLORES adds: "Happiness is a
 job title." The printed handbook leaves it out.
 
+With Vanilla Backport and Patchouli, Human Resources also files **Form 52-C, the Copper Addendum**, after the
+Incident Reports: hiring a copper golem and its Home Desk, its wage of one copper nugget a day, its duties, wax,
+retirement and the pension, recall by axe, and the Wellness Point. DOLORES adds: "Automation does not need dental."
+The printed handbook leaves it out.
+
 Both read in your game's language, English or Brazilian Portuguese.
 
 ![The Employee Handbook, second edition, open in Patchouli on its landing page: the welcome text and the chapter icons](docs/images/handbook.png)
@@ -3720,7 +4200,7 @@ Both read in your game's language, English or Brazilian Portuguese.
 None is needed. Each hook turns on only when its mod is there.
 
 - **JEI:** an information page for every machine and most of the company's items: the Separation Chair, Life Support
-  Cradle, Saline Mixer, Body Printer, Galvanic Pile, Leyden Jar, Tesla Node, Surgical Wrench, Charging Dock, Relay Mast
+  Cradle, Saline Mixer, Body Printer, Downsizing Tank, Galvanic Pile, Leyden Jar, Tesla Node, Surgical Wrench, Charging Dock, Relay Mast
   and Mk II, Signal Jammer, Body Locker, Safety Placard, Assembly Gantry, Centrifuge, DNA Sequencer, Gene Splicer,
   Injection Rig, Leech Jar, Turret Pedestal, Cerebral Array, Board Room Core, Employee Mount, Neural Socket; the four
   jars; Cranial Saline and its bucket, the Glass Patch, the Suture Kit and the Replacement Blade; the Manipulator Arm
@@ -3731,7 +4211,9 @@ None is needed. Each hook turns on only when its mod is there.
   rating. A host's freshness and sync, and the abilities riding it would give, with the sync each opens at
   ("Abilities: Teleport (50%) Teleport (further) (75%)"). Your own set-down head's saline and glass, shown to you
   alone. Whose body or corpse this is. The genes any creature, player or mecha carries. The head working a Turret
-  Pedestal, Employee Mount or Neural Socket, and a villager's profession ("On staff: Librarian").
+  Pedestal, Employee Mount or Neural Socket, and a villager's profession ("On staff: Librarian"). Since 0.8.4 a host
+  also names the fitting it wears ("Fitting: Equine Depot Yoke", "Fitting: Equine Depot Yoke, with Reducer Bushing"),
+  a placed downsized head says "Downsized: 60%", and a Downsizing Tank at work how far along it is ("Downsizing: 40%").
 
   ![Two views with Jade: a headless enderman host with its freshness, sync and abilities; and your own set-down head with its saline and glass, the link bar under the box](docs/images/jade.png)
 
@@ -3793,10 +4275,24 @@ With it installed:
   up to four happy ghasts on its leads, tied on with **Sneak** + **Use**, which put on Executive Shades and bob in
   step when it plays its jingle (**Entourage**: "Four is an entourage. Five is a parade."); a jar in a boat on a happy
   ghast's lead is lifted with it (**Cargo Class**).
+- **The copper workforce** (0.8.4). A hired copper golem sorts the post from its Home Desk on its own Contract Sorting
+  card, for a copper nugget a day or for Scrip, and wears the lanyard and a Hard Hat drilled for its antenna (see [The
+  workforce](#the-workforce)). Honeycomb is its benefits package; fully green, it retires as a statue that keeps its
+  file and draws a pension, comes back with an axe, and, by a Time Clock, sets the site's week as its Mascot. Wild
+  golems working for nothing worry the staff and cross picket lines, and a marked lightning rod is a Wellness Point
+  (see [Careers](#careers-grades-the-board-grievances-and-strikes)). Its head is the Records Clerk, Jarred Heads go on
+  leave on shelves, and a piglin head guards the copper chests (see [Heads at
+  work](#heads-at-work-the-bell-lunch-and-desk-jobs)). Its genes are Filing Instinct and Patina (see [Genetics
+  Department](#genetics-department)). Form 52-C, three Board motions and complaints about automation come with it, and
+  a creaking can be sawn into a host while you watch it.
 - Form 7-A in the handbook, two Board motions, three placard notices for new starters, and the Treadmill's line for
   the happy ghast.
-- Without it, 0.8.3 still brings the snow golem's jobs, tears that carry their donor, Head in the Clouds for any
-  flier, the Tethered Post and the new placard notices.
+- **Fittings** (0.8.4): every new arrival that can be a host is fitted like the rest (see [Host
+  fittings](#host-fittings)): the happy ghast's Rideshare Lookout Neck, the copper golem's hazard-striped deck, the
+  nautilus's Shell or Mouth Mount, and small fittings for a downsized head on a copper golem or a nautilus.
+- Without it, 0.8.4 still brings the host fittings, Downsizing, heads at their true size, the Uniform Allowance and three
+  more placard notices,
+  and 0.8.3 the snow golem's jobs, tears that carry their donor, Head in the Clouds for any flier, the Tethered Post and its own placard notices.
 
 Everything is filed under the creatures' `minecraft:` names and loads only when they exist, so a world that drops the
 supplier keeps its heads as "Discontinued model" until it comes back.
@@ -3861,10 +4357,549 @@ hear (no bees, beacons or anvils standing in). Below, sounds are named by their 
 - **The company ghast (0.8.3):** Cloud Nine's carriers hum the company jingle in the rain ("Someone hums the jingle"),
   a new sound. The rest is the game's own: the happy ghast's coo as it catches its wage, the ghast's moan when a tear
   runs, the snowball's throw, the jar's knock as the booster seat buckles.
+- **The copper workforce (0.8.4):** Filing Instinct's carriers tink when they file ("Colleague tinks"), a new
+  sound. The rest is the game's own: the copper golem's spin when it is rung, a step lower each stage, the chest lids
+  it opens, a dispenser's launch as a Records Clerk files, the wax and the axe.
 
 ## Release notes
 
 The notes for every release are also kept in [CHANGELOG.md](CHANGELOG.md).
+
+### What's new in 0.8.4 · The Copper Workforce
+
+The company has taken on the copper golem. Nobody asked the copper golem. With Vanilla Backport installed, a copper
+golem you built can be hired to sort the post from its own copper chest for one copper nugget a day, rust-proofed with
+honeycomb (that is the whole benefits package), and, when it goes fully green, retired as a statue that keeps its file
+and asks about its pension. The union has noticed the golems that work for nothing, the wellness programme runs on
+lightning, and a statue by the Time Clock now sets the mood of the week. A hired golem is easy to tell from a wild one:
+it wears the lanyard, a Hard Hat with a hole for its antenna, and the tired eyes of its age. Some of it needs no other
+mod at all: the Uniform Allowance and three new Safety Placard notices.
+
+Three more things came out of the same budget meeting, and none needs another mod: every host now wears its jar in a
+fitting made for its body; the Downsizing Tank wrings a jarred head, yours included, down to 60%, for the small staff
+who were carrying a jar bigger than they are; and every head is now its true size in its jar, the big ones in an
+Overflow Bell at no cost to the company, and the machines that employ them rebuilt around them.
+
+<img src="docs/images/hero.gif" width="560" alt="Golden hour, the sun low over a Mailroom: hired copper golems in lanyards and yellow Hard Hats, from copper to green, carry the post between their copper desks and a row of chests, the lids opening as they lean in; a green golem statue sits by the Time Clock on the right">
+
+#### New: the Mailroom and the golem at work
+
+- **The Home Desk.** Hire a copper golem with the Staff Lanyard and the copper chest it was built over becomes its
+  desk: "Tink." (HR translates: "My desk is the copper chest at...") Hire your first for **Automation Is Coming**.
+
+  <img src="docs/images/copper-home-desk.gif" width="480" alt="A copper block with a carved pumpkin on it becomes a copper golem standing on a copper chest; hired with the Staff Lanyard, it wears the lanyard and its name, Bessie, and &quot;Tink.&quot; (HR translates: &quot;My desk is the copper chest at 4, -60, 4.&quot;) floats over it">
+
+- **Contract Sorting.** A sixth Job Card, for copper golems only, which sorts the way vanilla's golem does: from its
+  desk and any copper chests you mark as Pick-Ups, to the chest that already holds the same item, else an empty one.
+  It carries the real item in both hands, leans into every chest and the lid opens. When there is nowhere to put
+  something, it holds it up to its face, shakes its head and puts it back.
+
+  <img src="docs/images/copper-contract-sorting.gif" width="480" alt="A hired copper golem in its lanyard and Hard Hat leans into its copper desk, carries a block in both hands to the chest beside it, leans in, and the lid opens and shuts">
+  <img src="docs/images/copper-shrug.gif" width="480" alt="A hired copper golem takes a gold ingot out of its copper desk, finds no chest for it and puts it back: &quot;Tonk.&quot; (HR translates: &quot;There is no chest for this. There should be one.&quot;)">
+
+- **The Inbox.** **Sneak** + **Use** the Clipboard on a copper chest you marked as a Drop-Off and it becomes the site's
+  in-tray: "All deliveries to the in-tray. The in-tray is copper." A hauler whose Drop-Off is full leaves its load
+  there.
+
+  <img src="docs/images/copper-inbox.gif" width="480" alt="Ernest, a villager on staff, carries a load to a full chest, turns away to the copper chest beside it, and &quot;Drop-off full. Left it in the in-tray.&quot; floats over him">
+
+- **Ring a golem.** **Use** an empty hand on a copper golem on staff and it answers by its age: "Tink.", "Tonk.",
+  "Tunk." or "Clonk.", a step lower each stage.
+
+  <img src="docs/images/copper-rung.gif" width="560" alt="Four copper golems on staff in a row, from shiny copper to green, each answering in turn a step lower: the first line runs off the left edge, then &quot;Tonk.&quot; (HR translates: &quot;Is this the same as that? It is not. I will keep looking.&quot;), &quot;Tunk.&quot; (HR translates: &quot;I have seen this before.&quot;) and &quot;Clonk.&quot; (HR translates: &quot;I was here before the chests.&quot;), cut at the right edge">
+
+- **The Poppy Commendation.** An iron golem on staff now gives its poppy to a copper golem on staff, who wears it on
+  its antenna: +5 morale a dawn. "Please do not shear Gary." Shears withdraw it.
+
+#### New: pay and the union
+
+- **Company Scrip.** Paper and a copper nugget make four Noggin & Sons Scrip. A worker whose wage is missing from the
+  Pay Drawer at dawn takes one Scrip instead: it counts as paid, and costs 3 morale. Three dawns running, it asks
+  where the company store is. There is no company store. A copper golem paid in Scrip has not noticed.
+
+  <img src="docs/images/copper-scrip.gif" width="480" alt="Dawn by the Time Clock: a cow and copper golems on staff, no wage in the Pay Drawer; &quot;Paid in Scrip.&quot; floats over the cow and &quot;Paid in Scrip. It is paid in copper either way. It has not noticed.&quot; over a copper golem, the lines stacked clear of each other">
+
+- **The Headcount Question.** A wild copper golem sorting chests on your site for nothing is not staff, but the site
+  counts it. The Time Clock's Roster lists "Automation: 3 copper golems (unpaid, not on file)", and at dawn staff
+  within 8 blocks of one lose 2 morale a golem (4 at most). Every seven days DOLORES posts a Time and Motion Study
+  from the real counts, and a worker let go while a golem works its Drop-Off leaves for "position automated".
+
+  <img src="docs/images/automation_roster.gif" width="480" alt="A wild copper golem with no lanyard carries cobblestone from its copper chest into a chest past a cow on staff in its lanyard; then the Time Clock&#x27;s Roster: the staff, &quot;Automation: one copper golem (unpaid, not on file)&quot;, and a Retired section, &quot;Janet, Intern · pension OWED&quot;">
+
+- **The Scab.** During a strike, a wild copper golem that wanders near the picket line is a scab. It ducks its head
+  and hurries, the strikers turn to glare at it, angry puffs rise over each one it passes, and the chant becomes each
+  striker's own noise, "Moo. Moo." from a cow and "Tink. Tink." from a golem (HR translates: "Scab! Scab!"). The Union
+  Rep adds: "And the golem joins the union or the golem goes."
+
+  <img src="docs/images/scab_glare.gif" width="480" alt="Cows and copper golems on strike stand in a picket line holding their signs (WE ARE NOT LUNCH, MOO); a copper golem carrying cobblestone walks past in front of them from left to right, the big cow&#x27;s head turning after it, and &quot;Tink. Tink. (HR translates: &quot;Scab! Scab!&quot;)&quot; floats up over a striking golem">
+
+- **Closed Shop.** Settle it by taking the golem off site, or by hiring it: the Lanyard works on a copper golem even
+  through a picket line, and the new member walks into the ring with a little sign of its own, FAIR WAX. Golems on
+  strike chant "Tink! Tink!" (HR translates: "Wax! Wax!") under RUST-PROOFING NOW and ONE NUGGET IS NOT A WAGE.
+  Settle with a golem in the union for **Closed Shop**: "The golem is now a union member. Its first demand is wax."
+
+  <img src="docs/images/fair_wax.gif" width="480" alt="The scab, now hired and in its lanyard, walks from beside the camera into the picket line as the striking golems chant &quot;Tink! Tink! (HR translates: &quot;Wax! Wax!&quot;)&quot;; then, close, it stands by a cow holding MOO with a little sign of its own: FAIR WAX">
+
+#### New: retirement, the pension and the Mascot
+
+- **Rust-Proofing.** Honeycomb on a copper golem on staff waxes it and enrols it in the company's benefits package: +10
+  morale, once, and **Benefits Package**. An axe takes the wax off again (-10), and an axe on an unwaxed golem scrapes
+  a stage off it, a spa day nobody asked for (-5).
+
+  <img src="docs/images/copper-rust-proofing.gif" width="480" alt="Honeycomb on Bessie, a green copper golem on staff: orange wax sparkles rise round it, &quot;Bessie is enrolled in Rust-Proofing. +10 morale. It will never retire.&quot; comes up with the advancement Benefits Package, and the panel over it now lists &quot;Benefits: rust-proofing&quot;">
+
+- **Retirement.** A copper golem on staff that is not waxed and goes fully green turns into a statue, as vanilla's do,
+  but on staff that is retirement, not a death. Its file goes onto the statue and stays with it when you mine it and
+  set it down somewhere else. HR leaves a Long Service Certificate, and the Time Clock's Roster gets a Retired
+  section. The statue keeps its lanyard in its employer's colour, its card with a red retirement ribbon across it, and a
+  Team Lead keeps the tie. Its eyes are closed.
+
+  <img src="docs/images/copper-retirement.gif" width="480" alt="A green copper golem on staff freezes into a statue where it stands, green sparkles rise and its Long Service Certificate pops out">
+  <img src="docs/images/copper_retiree.png" width="600" alt="Four retired copper golem statues side by side, from copper to green, standing, sitting, running and in a star, each with its lanyard and a white card with a red ribbon across it">
+
+- **The Pension.** Every dawn each retiree's statue on its employer's site takes one copper nugget from the Pay
+  Drawer. If there isn't one, "What about my pension?" floats over it, and pensions unpaid two dawns running count as
+  unpaid staff when your workforce considers a strike.
+
+  <img src="docs/images/copper-pension.gif" width="480" alt="Dawn: &quot;What about my pension? (a copper nugget, in the Pay Drawer)&quot; floats over a retired copper golem statue">
+
+- **Recall.** Scrape a retiree's statue back to bare copper with an axe and wake it with one more: the same golem steps
+  out with its file and grade, on 30 morale, and goes back to its clock.
+
+  <img src="docs/images/copper-recall.gif" width="460" alt="An axe on a green statue: three scrapes take it back to copper, the fourth and the golem steps out with its lanyard and walks back to work past the camera">
+
+- **The Mascot.** A copper golem statue within 4 blocks of a Time Clock sets the site's week at dawn by its pose:
+  running is Crunch Week (a tenth faster, -2 morale a dawn), sitting is Wellness Week (+2, a tenth slower), the star is
+  a Celebration (no strike may start, and every wage costs one more item). It dresses for the week: a sweatband, a
+  towel, or a party hat with bunting to the clock, which hangs the week's card on its side. **Sneak** + **Use** the
+  Clipboard on it to name an Employee of the Month: +5 for them, -1 for everyone else ("Bessie again.").
+
+  <img src="docs/images/copper_week_dressing.gif" width="480" alt="A copper golem statue with a raised arm, a line of bunting from its hand to a Time Clock swaying, among the site&#x27;s statues and clocks">
+
+#### New: the Wellness Programme
+
+- **The Wellness Point.** Mark a lightning rod on your site with the Clipboard (up to four a site). In a thunderstorm,
+  copper golems on staff that have started to go green stop work, walk to the rod and stand round it, arms out, very
+  still. When the bolt comes, each one it strikes flashes white and a stage of green comes off it in sparks and smoke:
+  "Wellness session complete: Gary is one stage younger." A golem with a Grievance sits it out ("I am not standing in
+  the rain for this company."). One that the bolt kills left the company for "Incident 0031: wellness". Advancement
+  **Act of God**.
+
+  <img src="docs/images/wellness_bolt.gif" width="480" alt="Dusk and rain: four weathered blue-green copper golems on staff stand round a lightning rod with their arms out; the bolt strikes, they burn for a moment and come out a stage less green, and &quot;Wellness session complete: Maureen is one stage younger.&quot; and Colin&#x27;s line float over them">
+
+#### New: heads at work
+
+- **The Records Clerk.** A copper golem's head, fed, does the filing: every 30 seconds it takes up to 16 of something
+  from a copper chest touching its plinth and puts it in a container beside it that already holds that item, or an
+  empty one. The item flies across on a little arc with a pneumatic thup, and the head turns to watch it go. Ring it
+  with a stack in hand and it counts that item in everything it touches: "Logged: 41 Paper."
+
+  <img src="docs/images/clerk_files.gif" width="400" alt="A Records Clerk, a copper golem&#x27;s head in its jar on a plinth between a chest and a copper chest: a block of cobblestone arcs over from the copper chest and lands on the chest with a puff">
+
+- **Copper ages at its desk.** A Records Clerk goes green in its jar, a stage every 21 to 23 days. Honeycomb waxes it;
+  an axe scrapes a stage back. Fully green it stops: "Retired in place." It neither files nor counts, and makes 10 FE/t
+  at the Cerebral Array.
+
+- **The Archive.** A Jarred Head on a wooden shelf is on leave: no wage, no broth, no morale, nobody's colleague. It
+  stands on the shelf as a small jar with its head dozing inside and a manila tag under it that says ON LEAVE when you
+  come close. Take it down and it picks up where it left off. Nine on three shelves side by side is **Extended
+  Leave**.
+
+  <img src="docs/images/copper_on_leave.png" width="600" alt="Three oak shelves with five small jarred heads standing on them, a manila tag under each">
+  <img src="docs/images/shelf_leave.gif" width="480" alt="First person: a player puts a cow&#x27;s head in its jar on an oak shelf, where the jar stands small, and &quot;On leave: Cow. Ring again when it is back at its desk.&quot; comes up; then takes it down again: &quot;Cow is back from leave. It picks up where it left off.&quot;">
+
+- **The Petty Cash Tin.** A fed piglin head guards every copper chest within 8 blocks. Open one without its employer's
+  trust and you glow for five seconds and go in the log: "Accounts has two eyes and no body. Both eyes are on you."
+  Ring the head to hear who, and when. Hidden advancement **Petty Cash**.
+
+  <img src="docs/images/tin.gif" width="480" alt="A player opens a copper chest beside a fed piglin head in its jar on a plinth; &quot;Accounts has two eyes and no body. Both eyes are on you.&quot; floats over the jar and the player glows with an outline">
+
+#### New: genetics
+
+- **Two copper genes**, from the copper golem with the Oil Tap. **Filing Instinct**: a new kind of item you pick up
+  goes to a pocket, not your hotbar. "Cost: you tink when you file. Everyone hears it." **Patina**: +1 armour for each
+  day you are not hurt, up to +4, and you go a shade greener each day; any damage starts it again, and lightning heals
+  you instead. Patina with Golem Frame is **Heritage Metal**: one more point of armour.
+
+  <img src="docs/images/patina.gif" width="300" alt="The same player with the Patina gene on five days, from none to the fourth level: the skin and shirt a shade greener each time">
+
+#### New: the looks
+
+- **A staff fit for copper.** A hired copper golem wears the lanyard and card and, if it earned them, the Team Lead tie
+  or the Union rosette. A golem on strike holds its sign in front of it with both hands, like post.
+
+  <img src="docs/images/golem_row_day_night.png" width="560" alt="Four hired copper golems in a row by day and by night, from green to shiny, in lanyards and Hard Hats, the hat lamps lit at night">
+
+- **The Hard Hat, Antenna Edition.** "Policy 4.1 now covers antennae. Facilities drilled a hole." The antenna goes
+  through the crown, and the hat's lamp comes on at night, because the shift does not end at dusk. One thing on the
+  antenna at a time: a commended golem keeps its poppy.
+
+  <img src="docs/images/golem_hard_hat.gif" width="480" alt="Close on a hired copper golem in its yellow and black Hard Hat, the antenna up through the crown, as the sky turns orange and dark; at dusk a lamp on the antenna&#x27;s tip lights up yellow">
+
+- **Tired Eyes.** The older the copper, the lower the lids, and the slower the blink. A golem with a Grievance glares,
+  and at night every golem's eyes are half-moons.
+
+  <img src="docs/images/golem_blinks.gif" width="280" alt="Close on a hired copper golem in a Hard Hat blinking quickly, then a green one in a Hard Hat with low lids blinking slowly">
+
+- **Side-Eye.** Staff villagers and animals turn their heads to watch a wild golem carry things past. Nobody says
+  anything.
+
+  <img src="docs/images/golem_side_eye.gif" width="440" alt="A villager and a cow on staff turn their heads to follow a copper golem walking past them with a load">
+
+#### New: paperwork
+
+- **Three new notices**, no other mod needed. The Safety Placard goes on to "COPPER IS NOT A PENSION PLAN", "DO NOT
+  WAX YOUR COLLEAGUES" and "THE IN-TRAY IS COPPER", each with a picture in copper.
+
+  <img src="docs/images/placard_copper_notices.gif" width="300" alt="A Safety Placard turned through its notices, each with its picture: COPPER IS NOT A PENSION PLAN, DO NOT WAX YOUR COLLEAGUES, THE IN-TRAY IS COPPER and others, in English">
+
+- **The Uniform Allowance**, no other mod needed. **Use** a chestplate, leggings or boots on a zombie, skeleton or
+  piglin on staff. Chest, legs and feet of one material is In Uniform: +2 morale a dawn and Security a little
+  faster. The head keeps its Hard Hat (Policy 4.1). "A netherite uniform. Someone in Accounts is crying."
+
+  <img src="docs/images/uniform-allowance.gif" width="300" alt="A zombie on staff with its lanyard is issued an iron chestplate, leggings and boots, one by one, until it stands in full iron">
+
+- **The Board discusses automation.** With copper golems about, the Board tables three new motions, among them "a
+  statue of the chairman". If it carries, the nearest copper golem statue is turned round to face the Board.
+
+- **Form 52-C**, the Copper Addendum, in the Employee Handbook's Human Resources: hiring, wages, wax, retirement,
+  recall and wellness. "Automation does not need dental." Staff who can see a copper golem from their desk complain
+  about it now and then; a copper golem's own head complains mostly about the union, which is mostly cows.
+
+#### New: Downsizing
+
+- **The Downsizing Tank.** A glass vat that wrings a jarred head down to 60% through a dry sponge: about a minute at
+  20 FE/t and one Cranial Saline a head. Put a creature's head in its slot, or **Use** it as a jar yourself: you are
+  stood in the brine and asked to remain still. Smaller head, smaller jar, one module slot fewer, less saline to keep.
+  Undone only by Rehydration at a Life Support Cradle. There is a minimum.
+
+  <img src="docs/images/tank_head.gif" width="360" alt="A jarred head sits in the green brine of the Downsizing Tank, bubbles rising from its brass top; the brine drains away and a small Reduced Jar stands in the empty tank">
+
+  <img src="docs/images/tank_self.gif" width="330" alt="A player&#x27;s own head in its jar sits in the Downsizing Tank&#x27;s brine; the brine drains away and the head is left in a small Reduced Jar">
+
+- **The Reduced Jar.** A downsized head is small everywhere it goes: in your hand, on a shelf, on a desk, in a
+  satchel, on its own body (helmet and all). It is not drawn small. It is small.
+
+  <img src="docs/images/reduced_jar.png" width="600" alt="A downsized head in a Reduced Jar: in hand beside a full-size jar, on a shelf between a full-size jar and a Compact Jar, on a desk beside them, and small on its own player&#x27;s body under an iron helmet">
+
+- **Rehydration Therapy.** A downsized head used on a powered, saline-fed Life Support Cradle goes through four stages
+  and leaves at full size. Your own docked head too: sneak and use the Cradle (you must be online for it to work on
+  you). The Reduced Jar is returned to stores.
+
+  <img src="docs/images/rehydration_head.gif" width="560" alt="A Reduced Jar is seated in the Life Support Cradle: &quot;Admitted for Rehydration Therapy. Four stages back to the old size. Hold still.&quot; The Cradle&#x27;s panel counts stages 1 to 4 of 4 as its saline falls, a puff of smoke, &quot;Rehydrated to full size. The Reduced Jar is returned to stores.&quot;, and the head stands in a full-size jar beside the Cradle">
+
+- **Small fittings for small staff.** Cats, ocelots, foxes, wolves, chickens, cave spiders, bats, frogs and turtles
+  (and, where the supplier delivers, copper golems and nautiluses) each get a small fitting cut to the Reduced Jar's
+  own foot. The bat's is the Sonar Dome: the Echolocation Department bolts a receiver where its head was and gives the
+  jar two brass ear horns. A nautilus still asks: Shell or Mouth. Full-size heads keep their full-size yokes. Nobody
+  is shrunk to fit the furniture.
+
+  <img src="docs/images/before_after_cat.gif" width="420" alt="A tabby cat wears a full-size Life Support Jar on a tall brass yoke; in one frame it becomes a small Reduced Jar on a low brass tray on the cat&#x27;s back">
+
+  <img src="docs/images/bat_after_turn.gif" width="400" alt="A bat carrying a downsized head flies through a turn, the small jar level on the Sonar Dome&#x27;s receiver and its two brass ear horns on top">
+
+- **The Reducer Bushing.** Big bodies keep their fittings; a downsized head sits in a brass bushing that steps the
+  socket down to its size.
+
+  <img src="docs/images/before_after_horse.gif" width="420" alt="A black horse carries a full-size jar on a brass yoke at its neck; in one frame the jar becomes a small Reduced Jar standing on a dark ring, the Reducer Bushing, on the same yoke">
+
+- **Downsized staff** lose some morale once, mention the room, have one complaint more and sound a quarter higher.
+  Wages are unchanged. Saline is not.
+
+- The saw will not cut into a Reduced Jar; the Separation Chair puts a downsized patient back into one.
+
+- Jade says "Downsized: 60%" on a placed head and names the fitting a host wears.
+
+#### Changed
+
+- With Vanilla Backport, the Clipboard marks a lightning rod on your site as a Wellness Point instead of a corner.
+- A poppy given by hand to a copper golem on staff is refused, even a Team Lead's: "Commendations come from Security,
+  not from the garden." Other flowers are still a Team Lead's buttonhole.
+- Ninety-four genes now: the handbook's Gene Departments page counts Filing Instinct and Patina.
+- **Heads are 1:1 in every jar.** Small heads in ordinary jars are no longer enlarged to fill them. A chicken's head
+  is the size of a chicken's head.
+
+  <img src="docs/images/heads_1to1.png" width="600" alt="Eleven small heads (chicken, bat, allay, frog, cat, bee, silverfish, parrot, rabbit, endermite, tadpole) on desks, each in a Compact Jar and a Life Support Jar, each its own size">
+
+- **The Overflow Bell.** Big heads are no longer drawn smaller either. A head too big for its jar's glass stands in a
+  steel-framed glass bell on the jar's base, one block across or one and a half: a piglin's, a ravager's, a sniffer's.
+  "Exceeds standard enclosure. Overflow Bell fitted, at no cost to the company."
+
+  <img src="docs/images/overflow_bell.gif" width="480" alt="Walking up to a row of jarred heads at true size: a ghast's and a strider's, small, in jars banded with red intake tape; a ravager's in a tall Overflow Bell one and a half blocks across; a piglin's in a one-block bell; a villager's and a chicken's in ordinary jars">
+
+- **Reduced on intake.** The few too big for any bell, the ghast, happy ghast, elder guardian, guardian, warden, giant,
+  strider, camel and a size-4 slime, are taken down to a standard jar at the saw, and it goes on file: "Reduced on
+  intake to 15%." Their jar wears red intake tape. It is final: no rehydration, no downsizing. "I came in bigger than
+  this."
+
+  <img src="docs/images/intake_tape.png" width="480" alt="Three Life Support Jars banded with red intake tape, each tipped to look at the camera: a camel&#x27;s head reduced on intake to 49%, a strider&#x27;s to 39% and a ghast&#x27;s to 15%, each now small enough for a standard jar&#x27;s glass">
+
+- **The Board sits at true size.** The Cerebral Array is now a jury box three by three, on three tiers, each member in
+  its own full-size jar. A member in an Overflow Bell sits in the Gallery, the back row's centre, alone, and the seats
+  on either side of it are withdrawn while it sits. "The Board has no further overflow seating."
+
+  <img src="docs/images/cerebral_array_jury.gif" width="480" alt="A Cerebral Array three blocks by three on three tiers, nine heads in full-size jars (a villager&#x27;s, a creeper&#x27;s and a pig&#x27;s among them): the gavel on the chairman&#x27;s desk comes down, the members&#x27; cards turn up green or red one after another, then fold away">
+
+- **The Employee Mount is a cubicle.** Two blocks tall: a desk, a partition, a telephone, a stamp and a lamp, the
+  villager in its real jar. It still complains by telephone.
+
+  <img src="docs/images/employee_mount_cubicle.gif" width="400" alt="An Employee Mount, a two-block cubicle with a villager&#x27;s head in a full-size jar on the desk: the telephone receiver comes off the partition, is held to the jar while it complains, and is hung up again">
+
+- **The Turret's vise opens for the bell.** The Turret Pedestal holds its head's jar, or its Overflow Bell, S or M, at
+  full size in a vise whose jaws stand out to the foot.
+
+  <img src="docs/images/turret_vise.gif" width="480" alt="A Turret Pedestal holding a blaze head&#x27;s jar in its brass vise swings round onto a zombie nine blocks off and fires; the fireballs arc over, the zombie burns and falls">
+
+- **Every jar, fitted.** Forty-two kinds of host, forty-nine with Vanilla Backport, no longer wear the jar on a stock
+  collar at a fixed offset; the rest keep the collar until their department gets round to them. Each species is fitted
+  by its own department, and the jar rides the part of the body it is fitted to: it nods with a horse's neck, leans
+  with a zombie's body, pitches with a phantom's flight. The head in the jar is always its own size.
+
+  <img src="docs/images/horse_tq_before.gif" width="420" alt="0.8.3: a hosted horse walking, seen from three-quarters: the jar sits on a flat collar over where its head was">
+
+  <img src="docs/images/horse_tq_after.gif" width="420" alt="0.8.4: the same walk: the jar rides a riveted leather and brass yoke up the horse&#x27;s neck and nods with it">
+
+- **Stables & Pens.** Horses, donkeys and mules keep their necks under a riveted leather yoke. Llamas and camels are
+  issued a woven replacement neck. Cows, sheep, pigs, goats and polar bears get a chest bracket. Cats, ocelots, foxes,
+  wolves and chickens carry the full-size jar on a company yoke and keep it level when they sit. The animals were not
+  consulted.
+
+  <img src="docs/images/chicken_tq_before.gif" width="420" alt="0.8.3: a hosted chicken walking with the full-size jar on a flat collar where its head was">
+
+  <img src="docs/images/chicken_tq_after.gif" width="420" alt="0.8.4: the chicken walks under the full-size jar, carried on a brass tray held up by struts from its back">
+
+- **Personnel and Heavy Plant.** Walking staff wear a Personnel Gorget: rusted for the dead, polished for the living,
+  gilt for piglins, long-necked for endermen, wood for the creaking. Iron golems take the jar down into a boiler
+  collar. Copper golems carry theirs on a hazard-striped deck. The ravager's jar rides a cage on its neck, the
+  warden's a sculk seal on its shoulders (no longer half a block over them), the sniffer's a saddle plate.
+
+  <img src="docs/images/pair_warden_before.gif" width="420" alt="0.8.3: a hosted warden walking, its jar floating half a block over its shoulders">
+
+  <img src="docs/images/pair_warden_after.gif" width="420" alt="0.8.4: the jar sits down on the warden&#x27;s shoulders in a dark sculk seal with claws gripping round it">
+
+- **Special Cases.** Spiders wear the Arachnid Annexe. Squids get a mantle seal and dolphins a hull. Creepers wear a
+  padded blast collar (if it goes off, the jar goes up, not out). Blazes get a heat ring, breezes a cage, frogs and
+  turtles a saddle, and striders an insulator. A phantom carries the jar between its wings with running lights. A bat
+  carries it on a mast, a red flag on the load; Night Shift Aviation regrets the payload.
+
+  <img src="docs/images/after_phantom_fly.gif" width="420" alt="A hosted phantom flying and banking, its jar strapped flat on its back between the wings">
+
+- **Aerial Survey Division.** "A ghast can see everything except its own top." Ghasts no longer get a plinth. The
+  Division bolts a three-length brass Lookout Neck to the crown, straps it down, and hangs the jar out past the brow
+  in a lantern, so the head can see what the ghast is crying at. The neck nods with the float, trails in flight and
+  swings out on a turn; the lantern stays level. Happy ghasts get the Rideshare issue: shorter, hi-vis orange, ahead
+  of the passenger seats, because passengers must be able to see who is driving. The head stays its own size.
+
+  <img src="docs/images/ghast_before.gif" width="420" alt="0.8.3: a hosted ghast turning and flying, a small jar sitting on its crown">
+
+  <img src="docs/images/ghast_after.gif" width="420" alt="0.8.4: the same flight: the jar hangs in a lantern at the end of a curved, jointed brass neck rising from the ghast&#x27;s crown, and swings out on the turn">
+
+- **The nautilus, two ways.** The Shell Mount is the default: a Crown Cradle on the shell and a Jet Bellows where the
+  head was. The Mouth Mount carries the jar on a sled in the shell's opening. Pick one per species under Host fittings
+  in the mod's options. It changes only how the jar looks, and only for you: where you ride, what you see from and
+  where you can be hit stay with the Shell Mount.
+
+- **Options from the mods list.** The client options now open from the mods list, with their names in English and
+  Portuguese.
+
+#### Fixed
+
+- **The Shell Mount.** A nautilus host no longer wears its jar on the land collar with its old head trailing behind
+  it. Marine Division takes the head out of the shell and fits a Jet Bellows in its place, pumping on the head's old
+  schedule. The jar rides the crown in a brass cradle strapped down the coil, with a siphon hose up the back. The
+  zombie nautilus gets the same mount. "A nautilus is already a head in a shell. We kept the shell."
+
+  <img src="docs/images/pair_after_swim.gif" width="480" alt="Underwater beside a glass wall: a nautilus host swims along with its jar standing in a brass cradle strapped down its shell">
+
+- A creaking can be sawn into a host. It has one point of health and never loses it, so it could never be worn down
+  to half; now it is held still the way vanilla holds it, by being watched. Saw it while you look at it; with a
+  carved pumpkin on, or looking away: "It only holds still while someone is watching it. Watch it properly." As in
+  vanilla, a player in creative mode does not count as watching.
+- A head seconded onto a copper golem's body no longer vanishes, file and all, when the body turns into a statue: the
+  body retires in place, and the head comes home in a Redundancy Package, with its collar set down beside the statue.
+- A hosted ravager lunges its neck when it bites, as it does when it bites for itself. A hosted iron golem, hoglin,
+  zoglin or warden shows its own blow too, with its sound.
+
+#### Updating
+
+- 0.8.3 worlds open with nothing lost, with or without Vanilla Backport; a giant's head from one is drawn reduced on
+  intake, "before records began". A 0.8.4 game can join a 0.8.3 server, as long as both have Vanilla Backport or
+  neither does; there it plays as 0.8.3 does, though it still draws what your game draws by itself: the host fittings,
+  heads 1:1 and their Overflow Bells, the jars on a shelf, and a hired copper golem's lanyard and tired eyes. A held head's bell and intake lines, and the intake band on its icon, need a 0.8.4
+  server. It also sits where 0.8.3 seats a rider, below the fitting it draws: in first person on a fitted horse or
+  ghast you see the inside of the yoke or the Lookout Neck. A 0.8.3 game cannot join a 0.8.4 server: it stops at
+  "Connection Lost" (the server has three new items, Noggin & Sons Scrip, the Long Service Certificate and the Reduced
+  Jar; a new machine, the Downsizing Tank, with its screen; two new kinds of item data, a retiree's file and the
+  Mascot's; and a new sound, Filing Instinct's tink). Update both.
+- Old Cerebral Arrays and Employee Mounts keep every head where it was seated, a bell in any seat included. Where the
+  bigger model has no room, it is drawn through the blocks in its way; nothing breaks or drops. The bylaws apply from
+  the next appointment: a new Array needs three by three clear and four high, a new Mount the block above it.
+- Everything about the copper golem, its statue, the copper chest and the shelf needs Vanilla Backport, which stays
+  optional; so do the creaking and nautilus fixes. Without it, 0.8.4 brings the host fittings, Downsizing, heads at
+  their true size with the Overflow Bell and reduction on intake, the Uniform Allowance and the three new placard
+  notices.
+
+<details><summary>Full details</summary>
+
+**The Mailroom**
+
+- The Home Desk is the copper chest a golem was built over. For a golem built before 0.8.4, it is the nearest copper
+  chest within 2 blocks of where it stands when hired; with none: "Tink." (HR translates: "I had a desk. Somebody moved
+  it.")
+- Contract Sorting carries 16 at a time. Its Pick-Ups must be copper chests (the Home Desk counts without marking),
+  its Drop-Offs plain or trapped chests; a card can print with no Pick-Ups at all, the desk is enough. Printing is
+  refused for a Drop-Off that is not a chest ("Contract Sorting delivers to chests. The golem is very clear on this."),
+  a Pick-Up that is not copper ("The in-tray is copper. The golems will not look anywhere else.") or a site with no
+  golem. Anyone else given the card: "Zombie cannot sort by looking. It needs labels." A seconded head on a copper
+  golem's body can read it: the body knows the method.
+- When nothing takes an item, the golem says "Tonk." (HR translates: "There is no chest for this. There should be
+  one."), puts it back, and leaves that item alone for 30 seconds. If the site has an Inbox, the item goes
+  there first.
+- The Inbox: one per site; **Use** on it closes it. Hauling and Sorting cards with nowhere to deliver use it too.
+- The rung lines: "Where does this go?", "Is this the same as that? It is not. I will keep looking.", "I have seen this
+  before.", "I was here before the chests."
+- The Poppy Commendation: the iron golem's poppy goes to the nearest copper golem on staff with a bare antenna. The
+  poppy and a Hard Hat share the antenna, one at a time ("One thing on the antenna at a time. Policy 4.1, as
+  amended."). Shears: "Commendation withdrawn."
+
+**Pay and the union**
+
+- Scrip is paid from the Pay Drawer to workers, and from a container beside the plinth to heads. A wage is +10 morale,
+  Scrip -3; a copper golem paid in Scrip still gets its +10. Scrip by hand is refused ("Scrip goes in the drawer. Even
+  HR will not hand it over in person."). Eight staff paid in Scrip on one dawn: **Truck System** (hidden). Scrip to the
+  Union Rep: "The union does not accept Scrip. The union has a long memory." and **Funny Money** (hidden). Back pay is
+  still real wages.
+- A golem counts as working when the stack in its hands changes; the morale loss counts golems that moved items since
+  the last dawn within 8 blocks of the worker or plinth head. A server can keep the memo and turn the morale off with
+  `staff.automationMorale`.
+- The Time and Motion Study goes to the site's owner (held if they are away) and anyone within 32 blocks of the clock,
+  only if a golem moved anything; when staff moved more: "Copper golems moved 200 and asked for nothing. This has been
+  noted." **Efficiency Savings** (hidden) when the golems are ahead.
+- A scab is a wild golem within 6 blocks of the picket ring. It hurries for at most 10 seconds. A cake given while a
+  golem is still working anywhere on the site is eaten: "Terms not agreed. The golem is still working." Waxing a scab:
+  "Rust-proofing is a benefit, not a settlement." **Crossing the Line** (hidden): a strike names a golem that would not
+  stop. A golem hired off the picket line joins the ring at once, owed nothing, and is never the Rep.
+
+**Retirement and the Mascot**
+
+- Honeycomb on a golem already waxed, and an axe on one that is shiny and unwaxed, are refused with their lines.
+- Retiring, the golem drops what it carries and its card goes back to the rack. Its statue keeps its number, grade,
+  tasks and history. Jade over it shows its plaque and whether its pension is paid; the item of a mined one says
+  "Retired: No. 0042, Team Lead". The employer is told "[Long Service]" and gets **Long Service**. There is no
+  Condolence Card.
+- The pension is paid once a dawn however long the statue was away: a statue in an unloaded chunk is paid once when it
+  is back. A nugget put in the drawer later pays an owed pension. "What about my pension?" floats at dawn, then at most
+  once a minute while someone is within 12 blocks.
+- The Lanyard on a retiree: "An axe will bring it back; HR will not." The Clipboard, sneaking, twice on a retiree
+  forgets it: its pension ends and its badge goes back to HR. Bringing back a Team Lead: **Emeritus** (hidden).
+- The Mascot's week is read once, at dawn; turning the statue does nothing until the next morning. One Mascot per Time
+  Clock, the nearest statue. Strikers cannot be Employee of the Month. A retiree's statue can be the Mascot too, and
+  then wears both. The week is told to the owner in chat; **Culture Fit** for any week but business as usual.
+
+**The Wellness Programme**
+
+- A session lasts the storm, or under a minute. Golems under half health, on notice, on a detail or shuttle, seated,
+  off site or on strike are not sent; a golem that has not reached the rod in 30 seconds stands where it is. Marking
+  again closes a Wellness Point; a rod off the site: "That rod is off site. Not our problem."; a fifth: "4 Wellness
+  Points a site. Wellness has a budget."
+- Someone else's staff caught by your rod: "Your staff were near someone else's wellness programme." The bolt's white
+  flash is one flash of two ticks; the old stage fades over two seconds.
+
+**Heads at work**
+
+- The Records Clerk files from the first copper chest touching its plinth that has anything in it, that chest's first
+  stack, at most 16. It never files into a copper chest. Rung unfed, or with nothing in hand, it rings: "Tink." new,
+  "Tonk.", "Tunk.", "Clonk." green. Its first filing for you earns **Paper Trail**. It and the allay's head are rivals.
+  An axe brings a retired Clerk back: "Scraped. It is filing again. It had plans."
+- A head goes on leave when it goes on a shelf, by hand or by a powered shelf's hotbar swap. Its file says "On leave
+  from day N." and "Back from leave, day N."; days on a shelf are not owed for, a promoted head keeps its seat ("The
+  Board would like it back."), and a Records Clerk's copper does not age there. Broth on a shelf with heads: "Heads on
+  leave do not take lunch. HR checked."
+- The Tin's log keeps the last eight openings; its employer, anyone they trust and their teammates are never logged.
+
+**Genetics** (ninety-four genes in all)
+
+| Gene | Carried by | Load | What it does | Cost |
+|---|---|---|---|---|
+| **Filing Instinct** | copper golem | 1 | A pickup tops up a stack you carry; a new kind goes to a pocket, not the hotbar, while one is free. Body or host; nothing in a mecha | you tink when you file |
+| **Patina** | copper golem | 2 | Each day unhurt, +1 armour, up to +4 (70% in a body or host); any damage resets it; lightning heals 4 instead of hurting | you go a shade greener a day |
+
+- Named pair: **Heritage Metal** (Patina + Golem Frame): one more point of armour. "Two generations of company metal."
+- The tink is a new sound ("Colleague tinks"); the client option `geneQuirks` mutes other people's.
+
+**Paperwork**
+
+- The new notices come after the new starters' ones: twenty-seven notices, thirty with Vanilla Backport. Their
+  pictures: a retired golem on a plinth, a red not-equal sign and a piggy bank; a honeycomb, an arrow and the golem in
+  a red prohibition ring; the golem beside an open copper chest with a letter going in.
+- The Board's motions, with Vanilla Backport: "automate the canteen", "rust-proofing for all" and "a statue of the
+  chairman", each with an equal chance. The chairman's statue is the nearest within 32 blocks of the Board; if it
+  already faces the Board: "It was already facing the Board. It always was."
+- Complaints about automation come one in three, with a copper golem within 16 blocks of the desk: "They said the
+  robots would not take the sorting jobs." (a zombie: "Braaains."). Form 52-C is in the handbook with Vanilla Backport
+  and Patchouli.
+- The Uniform: a worker's own armour is not taken ("HR does not confiscate. Yet."); issued pieces come back on Let
+  go. Helmets are still refused, copper ones too: "Copper is still a helmet."
+- The memos: hiring a copper golem, Scrip, the first golem doing a job for nothing, rust-proofing, the first
+  retirement, the Mascot, the Wellness Programme and a head on leave.
+
+**Advancements**
+
+- Fourteen new, all with Vanilla Backport: Automation Is Coming, Truck System, Funny Money, Benefits Package, Long
+  Service, Emeritus, Culture Fit, Efficiency Savings, Crossing the Line, Closed Shop, Act of God, Paper Trail, Extended
+  Leave and Petty Cash. Eighty-one in all, a hundred and five with Vanilla Backport.
+
+**Downsizing**
+
+- The Downsizing Tank is a lab machine, made from glass, a Saline Recycler, copper ingots and a cauldron. It takes a
+  jarred creature head in a Life Support or Compact Jar; a head that needs a bigger jar (a big slime, a ravager) is
+  refused, and so is a player above the standard jar ("Management is not downsized."). The dry sponge comes out wet.
+- A Reduced Jar has two module slots, holds 600 mB of saline and has thin glass (6 integrity). An empty one crafts
+  back into a Life Support Jar.
+- A head on staff loses 15 morale when it is downsized, once.
+- Rehydration runs the dried ghast's four stages. Broken off halfway, the head comes out as it went in.
+- Operators: `/headoffice downsize <player>` and `/headoffice rehydrate <player>`.
+- 0.8.3 heads and jars load at full size.
+
+**Big heads**
+
+- The Overflow Bell comes in two sizes, S (one block across) and M (one and a half). Which one a head gets, or none, is
+  measured from the creature's own model in the jar it is in; nothing about it is stored. The bell is drawn only: the
+  block is still the jar's one block. There is no Bell L; a two-block bell read as glass you walk through.
+- Reduced on intake: ghast 15%, happy ghast 12%, elder guardian 12%, giant 20%, guardian 28%, warden 26%, strider 39%,
+  camel and camel husk 49%, a slime or magma cube of size 4 35%. The figure is on the head's item and its placed block;
+  a giant's head from before 0.8.4 gets the same figure, "before records began". A creature another mod adds to the
+  `headinajar:saw/intake_reduction` tag is reduced by its hitbox; `headinajar:saw/oversize_head` lists the bell heads.
+- The Downsizing Tank refuses a head in a bell and a head reduced on intake; the Cradle will not rehydrate a head
+  reduced on intake.
+- On a shelf, a head in a bell keeps the 0.34 miniature, fitted to its slot. The file card photo frames the bell.
+
+**Heads at work at true size**
+
+- The Cerebral Array takes up three by three and four high, centred on its block, and you cannot walk into it. Placed
+  without that room: "The Board needs three by three clear, four high. It does not sit in halls." An Employee Mount
+  needs the block above it: "No headroom. Needs two blocks of height."
+- The Gallery is the rack's eighth slot, the back row's centre. A head in an Overflow Bell sits only there ("Members in
+  a bell sit in the Gallery, centre back row. It is in the bylaws."), one at a time ("The Gallery is occupied. The
+  Board has no further overflow seating."), and only with both seats beside it empty ("The bell needs both seats beside
+  the Gallery empty. Elbow room is policy."). While it sits, those two seats are withdrawn, a placard on each: "Seat
+  withdrawn while a bell sits in the Gallery. Do not lean on the placard." A head reduced on intake is no bell and sits
+  anywhere.
+- An Array from 0.8.3 keeps its seat order: a bell outside the Gallery stays where it is, and so do heads beside it.
+- Heads in the Turret Pedestal, the Employee Mount and the Cerebral Array are drawn as far as the machine is, 32
+  blocks, not only within 16.
+
+**Host fittings**
+
+- Necks moved with the fittings, so a rider's eye height on many hosts changed. Examples, in blocks over the feet:
+  horse 1.55 to 2.06; warden down to the shoulders; the small animals 0.3 to 0.6 higher; a ghast about 2.7 higher and
+  a happy ghast 1.9, the jar ahead of the brow.
+- A model-replacing resource pack that renames a creature's parts gets 0.8.3's jar on that creature.
+- A 0.8.3 server is unaffected. The fittings are drawn by your game; Network.VERSION is unchanged.
+
+</details>
+
+<details><summary>What changed in 0.8.3, 0.8.2, 0.8.1, 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.3 · The Company Airship
 
@@ -4219,8 +5254,6 @@ has three new notices.
   Vanilla Backport.
 
 </details>
-
-<details><summary>What changed in 0.8.2, 0.8.1, 0.8.0, 0.7.2, 0.7.1, 0.7.0, 0.6.3, 0.6.2, 0.6.1, 0.6.0, 0.5.4, 0.5.3, 0.5.2, 0.5.1, 0.5.0, 0.4.0, 0.3.0 and 0.2.0</summary>
 
 ### What's new in 0.8.2 · The Heritage Department
 

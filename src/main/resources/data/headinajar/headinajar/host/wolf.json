@@ -2,8 +2,13 @@
   "entity": "minecraft:wolf",
   "neck": [
     0,
-    0.75,
-    0.45
+    1.375,
+    0.1875
+  ],
+  "neck_reduced": [
+    0.0,
+    1.0625,
+    0.1875
   ],
   "blood": "warm",
   "decay_per_minute": 2.0,

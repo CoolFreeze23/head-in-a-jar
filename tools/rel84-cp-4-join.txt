@@ -1,0 +1,135 @@
+@join 127.0.0.1:25790 play
+@observe 30
+# 0.8.4 client pass 4: a game joins a dedicated server (both with Vanilla Backport) and hires a copper golem; run by a
+# 0.8.4 game on a 0.8.3 server (does it play as 0.8.3? what does it draw that 0.8.3 would not?) and, as the control, by
+# a 0.8.3 game on the same 0.8.3 server; a 0.8.4 server too, to see the difference.
+# Real input: the Time Clock placed, the Clipboard bound; the golem built by hand (copper block, carved pumpkin), hired
+# by the Staff Lanyard; the Clipboard's tabs pressed (Contract Sorting, a 0.8.4 job, on a server that has no such
+# job); a Sorting card printed and given by hand; the rung; reads by /data typed in chat.
+# Setup (chat commands as an operator): noon frozen, mobs off, items given; the golem held still for its hire and the
+# camera's places; night by /time.
+wait 100
+hud on
+shot j_in
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+time set 6000
+weather clear
+effect give @s minecraft:resistance infinite 4 true
+clear @s
+wait 10
+item replace entity @s hotbar.0 with headinajar:time_clock
+item replace entity @s hotbar.1 with headinajar:clipboard
+item replace entity @s hotbar.2 with minecraft:copper_block
+item replace entity @s hotbar.3 with minecraft:carved_pumpkin
+item replace entity @s hotbar.4 with headinajar:staff_lanyard
+item replace entity @s hotbar.5 with minecraft:paper 8
+tp @s 0.5 -60 -2.5 0 30
+wait 40
+# --- the clock, the Clipboard bound ---
+hotbar 1
+lookpos 0.5 -60.05 0.5
+key use
+wait 15
+hotbar 2
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+# --- the golem by hand ---
+tp @s 4.5 -60 1.5 0 30
+wait 10
+hotbar 3
+lookpos 4.5 -60.05 4.5
+key use
+wait 10
+hotbar 4
+lookpos 4.5 -59.05 4.5
+key use
+wait 40
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+wait 10
+# --- the hire ---
+hotbar 5
+lookat copper_golem 0.5
+key use
+wait 40
+shot j_hired
+key chat
+wait 3
+type /data get entity @e[type=minecraft:copper_golem,limit=1] neoforge:attachments
+press enter
+wait 30
+# --- the Clipboard: its tabs, Contract Sorting pressed (a 0.8.4 job), then Sorting printed ---
+hotbar 2
+look 0 -90
+key use
+wait 15
+widgets
+shot j_clipboard
+widget "Contract Sorting"
+wait 15
+shot j_clipboard_contract
+widget "Print"
+wait 15
+shot j_clipboard_contract_print
+widget "Sorting"
+wait 10
+widget "Print"
+wait 15
+press escape
+wait 5
+key chat
+wait 3
+type /data get entity @s Inventory
+press enter
+wait 30
+# --- the golem close, day: its fit, its eyes; Jade ---
+hotbar 9
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:0b}
+wait 200
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:1b}
+execute at @e[type=minecraft:copper_golem,limit=1] run tp @s ^ ^ ^2.2
+wait 10
+lookat copper_golem 0.6
+wait 10
+shot j_golem_day_jade
+hud off
+lookat copper_golem 0.5
+wait 5
+shot j_golem_day
+view 2
+wait 10
+view 0
+hud on
+# the rung (an empty hand)
+lookat copper_golem 0.5
+key use
+wait 30
+shot j_rung
+# --- night ---
+time set 18000
+wait 40
+hud off
+lookat copper_golem 0.5
+wait 10
+shot j_golem_night
+hud on
+lookat copper_golem 0.6
+wait 10
+shot j_golem_night_jade
+time set 6000
+# --- let it go to work on its own for a while (no desk: 0.8.3 has none) ---
+execute as @e[type=minecraft:copper_golem] run data merge entity @s {NoAI:0b}
+tp @s 4.5 -57 -4.5 0 25
+wait 10
+hud off
+burst j_work 20
+wait 200
+shot j_work_after
+hud on
+key chat
+wait 3
+type /data get entity @e[type=minecraft:copper_golem,limit=1] neoforge:attachments
+press enter
+wait 30

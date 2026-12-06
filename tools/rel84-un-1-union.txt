@@ -1,0 +1,237 @@
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 20
+@clean
+# 0.8.4 un (the union and the copper golem): the Headcount Question on the Roster (an unhired golem's held stack
+# changing on site), a picket line of four cows and two hired copper golems (their signs: RUST-PROOFING NOW / ONE
+# NUGGET IS NOT A WAGE), an unhired golem carrying cobblestone by the ring (the Scab: glares, "Scab! Scab!", the Rep's
+# demand and the Roster's line), the scab hired off the picket line with the Lanyard (it joins the ring: FAIR WAX); then
+# the Wellness Programme at a second site: a lightning rod marked with the Clipboard, a storm, the Exposed and Weathered
+# golems standing by it (the unaffected one at work), the bolt, one stage younger each.
+# Setup: noon frozen, mobs off; the clocks placed, the staff hired and assigned by real use of the Time Clock, the Staff
+# Lanyard and the Clipboard; the golems' stages by NBT; the moved stack by command (a golem sorts only between copper
+# chests); grades by gradeforstrike and the walk-out by strikeforcheck (a strike otherwise needs a week of neglect and a
+# dawn); the storm by /weather; the bolt by /summon over the rod (vanilla's own bolt, where a storm would put it).
+time set 6000
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+weather clear
+kill @e[type=!player]
+wait 10
+clear @s
+# --- site 1: the clock by real use, the Clipboard bound to it ---
+tp @s 0.5 -60 -2.5 0 30
+item replace entity @s weapon.mainhand with headinajar:time_clock
+wait 3
+lookpos 0.5 -60.05 0.5
+key use
+wait 20
+item replace entity @s weapon.mainhand with headinajar:clipboard
+lookpos 0.5 -59.5 0.5
+key use
+wait 10
+# --- the staff: four cows and two copper golems, hired with the Lanyard; they join the clock by themselves ---
+summon minecraft:cow 6.5 -60 6.5 {NoAI:1b,Tags:["c1"],PersistenceRequired:1b}
+summon minecraft:cow -5.5 -60 6.5 {NoAI:1b,Tags:["c2"],PersistenceRequired:1b}
+summon minecraft:cow 6.5 -60 -5.5 {NoAI:1b,Tags:["c3"],PersistenceRequired:1b}
+summon minecraft:cow -5.5 -60 -5.5 {NoAI:1b,Tags:["c4"],PersistenceRequired:1b}
+summon minecraft:copper_golem 9.5 -60 0.5 {NoAI:1b,Tags:["p1"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+summon minecraft:copper_golem -8.5 -60 0.5 {NoAI:1b,Tags:["p2"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:staff_lanyard
+tp @s 6.5 -60 4.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s -5.5 -60 4.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s 6.5 -60 -7.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s -5.5 -60 -7.5 0 0
+wait 3
+lookat cow 0.7
+key use
+wait 10
+tp @s 9.5 -60 -1.5 0 0
+wait 3
+lookat copper_golem 0.5
+key use
+wait 10
+tp @s -8.5 -60 -1.5 0 0
+wait 3
+lookat copper_golem 0.5
+key use
+wait 10
+execute as @e[tag=c1] run data merge entity @s {NoAI:0b}
+execute as @e[tag=c2] run data merge entity @s {NoAI:0b}
+execute as @e[tag=c3] run data merge entity @s {NoAI:0b}
+execute as @e[tag=c4] run data merge entity @s {NoAI:0b}
+execute as @e[tag=p1] run data merge entity @s {NoAI:0b}
+execute as @e[tag=p2] run data merge entity @s {NoAI:0b}
+item replace entity @s weapon.mainhand with minecraft:air
+tp @s 0.5 -60 -2.5 0 30
+wait 60
+inspect near cow 12
+inspect near copper_golem 12
+# --- the Headcount Question: an unhired golem on site takes up a stack and puts it down ---
+summon minecraft:copper_golem 12.5 -60 0.5 {NoAI:1b,Tags:["sorter"],PersistenceRequired:1b,Rotation:[90f,0f]}
+wait 20
+item replace entity @e[tag=sorter,limit=1] weapon.mainhand with minecraft:cobblestone 16
+wait 20
+item replace entity @e[tag=sorter,limit=1] weapon.mainhand with minecraft:air
+wait 20
+hud on
+shot a_automation_memo
+useblock 0 -60 0
+wait 15
+shot a_roster_automation
+closegui
+wait 5
+# --- the strike: every hired worker an Associate, then the walk-out ---
+tp @s 0.5 -60 0.5 0 30
+wait 3
+gradeforstrike 1 16
+wait 5
+strikeforcheck 0
+wait 200
+strikeprobe 0 -60 0
+tp @s 0.5 -56 -9.5 0 25
+wait 3
+lookpos 0.5 -60 0.5
+wait 10
+shot b_picket
+# the hired golems' signs, close
+execute at @e[tag=p1,limit=1] run tp @s ~ ~0.4 ~-2.2 0 15
+wait 10
+shot b_sign_p1
+execute at @e[tag=p2,limit=1] run tp @s ~ ~0.4 ~-2.2 0 15
+wait 10
+shot b_sign_p2
+# --- the Scab: an unhired golem carrying cobblestone 9 blocks south of the clock ---
+summon minecraft:copper_golem 0.5 -60 9.5 {NoAI:1b,Tags:["scab"],PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:cobblestone",count:16},{}]}
+wait 60
+tp @s 0.5 -55 -7.5 0 30
+wait 3
+lookpos 0.5 -60 3.5
+wait 10
+shot c_scab_glare
+inspect near cow 14
+waitchant 0 -60 0 5
+wait 25
+shot c_scab_chant
+# the Rep's demands and the Roster
+useblock 0 -60 0
+wait 15
+shot c_roster_scab
+closegui
+wait 5
+# --- hired off the picket line: the Lanyard on the scab; it joins the ring ---
+execute as @e[tag=scab] run data merge entity @s {NoAI:0b}
+item replace entity @s weapon.mainhand with headinajar:staff_lanyard
+execute at @e[tag=scab,limit=1] run tp @s ~ ~ ~-1.6 0 0
+wait 3
+lookat copper_golem 0.6
+key use
+wait 120
+item replace entity @s weapon.mainhand with minecraft:air
+strikeprobe 0 -60 0
+stafffile copper_golem
+cmdout data get entity @e[tag=scab,limit=1] Health
+execute at @e[tag=scab,limit=1] run tp @s ~ ~0.4 ~-2.2 0 15
+wait 10
+shot d_fair_wax
+tp @s 0.5 -56 -9.5 0 25
+wait 3
+lookpos 0.5 -60 0.5
+wait 10
+shot d_picket_joined
+# --- site 2: the Wellness Programme ---
+tp @s 40.5 -60 -2.5 0 30
+item replace entity @s weapon.mainhand with headinajar:time_clock
+wait 3
+lookpos 40.5 -60.05 0.5
+key use
+wait 20
+item replace entity @s weapon.mainhand with headinajar:clipboard
+lookpos 40.5 -59.5 0.5
+key use
+wait 10
+setblock 40 -60 -6 minecraft:lightning_rod
+tp @s 40.5 -60 -8.5 0 30
+wait 3
+lookpos 40.5 -59.5 -5.5
+key use
+wait 10
+shot e_marked
+summon minecraft:copper_golem 37.5 -60 3.5 {Tags:["w1"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"exposed"}
+summon minecraft:copper_golem 40.5 -60 3.5 {Tags:["w2"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"weathered"}
+summon minecraft:copper_golem 43.5 -60 3.5 {Tags:["w3"],PersistenceRequired:1b,next_weather_age:-2L,weather_state:"unaffected"}
+wait 5
+item replace entity @s weapon.mainhand with headinajar:staff_lanyard
+execute as @e[tag=w1] run data merge entity @s {NoAI:1b}
+tp @s 37.5 -60 1.9 0 0
+wait 3
+lookpos 37.5 -59.45 3.5
+key use
+wait 10
+execute as @e[tag=w2] run data merge entity @s {NoAI:1b}
+tp @s 40.5 -60 1.9 0 0
+wait 3
+lookpos 40.5 -59.45 3.5
+key use
+wait 10
+execute as @e[tag=w3] run data merge entity @s {NoAI:1b}
+tp @s 43.5 -60 1.9 0 0
+wait 3
+lookpos 43.5 -59.45 3.5
+key use
+wait 10
+execute as @e[tag=w1] run data merge entity @s {NoAI:0b}
+execute as @e[tag=w2] run data merge entity @s {NoAI:0b}
+execute as @e[tag=w3] run data merge entity @s {NoAI:0b}
+item replace entity @s weapon.mainhand with minecraft:air
+tp @s 40.5 -60 -2.5 0 30
+wait 60
+inspect near copper_golem 10
+weather thunder
+cmdout data get entity @e[tag=w1,limit=1] weather_state
+cmdout data get entity @e[tag=w2,limit=1] weather_state
+cmdout data get entity @e[tag=w3,limit=1] weather_state
+wait 200
+inspect near copper_golem 10
+tp @s 46.5 -57 -11.5 30 20
+wait 3
+lookpos 40.5 -59.5 -6
+wait 10
+shot f_wellness_ring
+tp @s 40.5 -59 -1.5 180 10
+wait 3
+lookpos 40.5 -59.5 -6
+wait 10
+shot f_wellness_front
+# the bolt over the rod (where a storm puts it: vanilla draws it to the rod)
+tp @s 46.5 -57 -11.5 30 20
+wait 3
+lookpos 40.5 -59.5 -6
+wait 3
+summon minecraft:lightning_bolt 40.5 -59 -5.5
+wait 4
+shot f_bolt
+wait 30
+shot f_younger
+inspect near copper_golem 10
+cmdout data get entity @e[tag=w1,limit=1] weather_state
+cmdout data get entity @e[tag=w2,limit=1] weather_state
+cmdout data get entity @e[tag=w3,limit=1] weather_state
+weather clear
+wait 40
+inspect near copper_golem 10
