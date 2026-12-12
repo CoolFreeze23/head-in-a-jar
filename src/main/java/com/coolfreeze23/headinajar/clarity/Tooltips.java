@@ -54,10 +54,12 @@ public final class Tooltips {
         } else if (stack.is(ModRegistry.SURGICAL_STEEL_BLEND.get())) {
             add(tip, Component.translatable("tooltip.headinajar.clarity.blend"));
         } else if (stack.is(ModRegistry.SURGICAL_STEEL_INGOT.get())) {
+            add(tip, Component.translatable("tooltip.headinajar.clarity.steel.table"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.steel"));
         } else if (stack.is(ModRegistry.SEPARATION_CHAIR_ITEM.get())) {
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.power"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.space"));
+            add(tip, Component.translatable("tooltip.headinajar.clarity.chair.load"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.pack"));
         } else if (stack.is(ModRegistry.SALINE_BOTTLE.get())) {
             add(tip, Component.translatable("tooltip.headinajar.clarity.saline", 250));

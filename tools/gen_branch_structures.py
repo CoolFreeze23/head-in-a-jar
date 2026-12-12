@@ -4,7 +4,7 @@
 Run python tools/gen_branch_structures.py [--check]. Standard library only.
 Both entrances look north (-Z). A rigid single pool with WORLD_SURFACE_WG
 and absolute start height 0 puts y=0 in the top ground block. Omitted cells
-leave the world alone. Only the rooms and openings contain explicit air.
+leave the world alone. Only the rooms and covered openings contain explicit air.
 """
 import argparse
 import gzip
@@ -100,14 +100,29 @@ class Branch:
         def at(x, y, z):
             return self.cells.get((x, y, z), ({'Name': ''}, None))[0]['Name']
 
+        # The entire approach must work when the original slope fills the first two blocks of headroom.
+        office = self.name == 'field_office'
+        approach = ([(x, z) for z in range(3) for x in (3, 4)] + [(9, 6), (3, 6)] if office else
+                    [(x, 0) for x in range(7)] + [(x, z) for x in (0, 6) for z in (1, 2)] + [(5, 2)])
+        for x, z in approach:
+            assert at(x, 0, z) and at(x, 1, z) == at(x, 2, z) == 'minecraft:air', (self.name, x, z)
+        if office:
+            assert all(at(x, y, 1) == 'minecraft:air' for x in range(7, 11) for y in (2, 3))
         for (x, y, z), (state, entity) in sorted(self.cells.items(), key=lambda p: (p[0][1], p[0][0], p[0][2])):
             if state['Name'] == 'minecraft:suspicious_gravel':
                 assert y == 1 and at(x, y-1, z) == 'minecraft:coarse_dirt'
                 assert at(x, y+1, z) == 'minecraft:air'
+                # Keep the top face brushable even when the biome places snow after the structures.
+                assert any(at(x, h, z) not in ('', 'minecraft:air') for h in range(y+2, self.size[1]))
             if state['Name'] == 'minecraft:barrel':
                 assert at(x, y, z-1) == 'minecraft:air'
             if state['Name'] == 'minecraft:air':
-                assert y > 0 and 0 < x < self.size[0]-1 and 0 < z < self.size[2]-1
+                assert y > 0
+                # Even a hillside is cut only directly above a constructed surface. At the
+                # template edge the eaves must cover it, so no rectangular air trench surrounds a building.
+                assert any(at(x, h, z) not in ('', 'minecraft:air') for h in range(y))
+                if x in (0, self.size[0]-1) or z in (0, self.size[2]-1):
+                    assert any(at(x, h, z) not in ('', 'minecraft:air') for h in range(y+1, self.size[1]))
             if state['Name'] == 'minecraft:stone_button':
                 assert at(x, y, z+1) in ('minecraft:' + LOG, 'minecraft:note_block') or (
                     state['Properties']['face'] == 'floor' and at(x, y-1, z) == 'minecraft:' + TEAL)
@@ -175,7 +190,9 @@ def field_office():
         if x != 5:
             b.shutter(x, 3, 10, 'south')
     # Open entrance and the outside service window. A wall button powers the solid pier next to the bell.
-    b.box((3, 1, 2), (4, 3, 2), 'air')
+    # Carve the covered apron too. Without this the door can open directly into a hillside.
+    b.box((3, 1, 0), (4, 3, 2), 'air')
+    b.box((7, 2, 1), (10, 3, 1), 'air')
     b.box((7, 1, 2), (10, 1, 2), 'spruce_planks')
     b.box((7, 2, 2), (10, 3, 2), 'air')
     b.button(6, 2, 1)
@@ -189,7 +206,7 @@ def field_office():
     b.box((1, 4, 0), (6, 4, 0), LOG, axis='x')
     b.box((1, 4, 1), (6, 4, 1), 'spruce_planks')
     b.lamp(2, 3, 1, hanging=True)
-    # A dark ridge, short overhangs and a daylight hole above the spill. One exposed rafter crosses the breach.
+    # A dark ridge, short overhangs and a daylight hole above the spill. Exposed rafters cross the breach.
     for z in range(1, 11):
         rise = min(z-1, 10-z, 3)
         for x in range(13):
@@ -204,6 +221,9 @@ def field_office():
     for z in (3, 8):
         b.box((1, 5, z), (11, 5, z), LOG, axis='x')
     b.box((1, 6, 6), (6, 6, 6), LOG, axis='x')
+    # A surviving joist bridges the breach. Daylight still gets in on either side,
+    # but snow can't settle directly on the suspicious gravel below.
+    b.box((3, 6, 7), (3, 6, 8), LOG, axis='z')
     b.box((10, 5, 8), (10, 8, 8), 'bricks')
     b.slab(10, 9, 8, 'stone_brick')
     # Projecting timber gable. A lamp shines through the jar outline. The top button is the lid's valve.
@@ -237,7 +257,7 @@ def field_office():
     b.stair(8, 1, 3, 'north')
     b.put(10, 1, 8, 'furnace', facing='north', lit=False)
     b.box((10, 2, 8), (10, 4, 8), 'bricks')
-    # The founder still takes calls on the third shelf. Keep it conspicuously empty.
+    # The founder once took calls on the third shelf. Keep it conspicuously empty.
     for y in (1, 3, 5):
         for z in range(4, 7):
             b.slab(10, y, z, top=True)
@@ -261,6 +281,12 @@ def returns_kiosk():
     b.box((1, 0, 1), (5, 0, 4), 'spruce_planks')
     for x, z in [(1, 1), (1, 2), (2, 1), (4, 1), (5, 1)]:
         b.put(x, 0, z, 'coarse_dirt')
+    # Join the two side hatches under the eaves. Both the brush spot on the left
+    # and the barrel on the right need their own standing room on uneven terrain.
+    for x in range(7):
+        for z in range(4 if x in (0, 6) else 1):
+            b.put(x, 0, z, 'andesite' if (x + z) % 3 == 1 else 'coarse_dirt')
+            b.box((x, 1, z), (x, 3, z), 'air')
     b.box((1, 1, 1), (5, 3, 4), 'air')
     for x in (1, 5):
         for z in (1, 4):

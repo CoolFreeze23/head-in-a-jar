@@ -16,13 +16,15 @@ def world(write):
         'structures': [{'structure': NS + site, 'weight': weight} for site, weight in zip(SITES, (3, 2))],
         'placement': {'type': 'minecraft:random_spread', 'salt': 47511903, 'spacing': 24, 'separation': 10,
                       'exclusion_zone': {'other_set': 'minecraft:villages', 'chunk_count': 6}}})
+    write(BASE + 'worldgen/processor_list/branch_foundation.json',
+          {'processors': [{'processor_type': NS + 'branch_foundation'}]})
     for site in SITES:
         pool = NS + 'branches/' + site
         # No connectors. One start piece, no paths. GroundLevelDelta=1 puts local Y=0 in the turf.
         write(BASE + 'worldgen/template_pool/branches/' + site + '.json', {
             'name': pool, 'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
                 'element_type': 'minecraft:single_pool_element', 'location': NS + site,
-                'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+                'processors': NS + 'branch_foundation', 'projection': 'rigid'}}]})
         write(BASE + 'worldgen/structure/' + site + '.json', {
             'type': 'minecraft:jigsaw', 'biomes': '#headinajar:has_structure/branches',
             'step': 'surface_structures', 'terrain_adaptation': 'beard_thin', 'spawn_overrides': {},

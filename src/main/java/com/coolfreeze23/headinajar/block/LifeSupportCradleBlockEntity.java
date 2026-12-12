@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.block;
 
 import com.coolfreeze23.headinajar.entity.HeadJarEntity;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
+import com.coolfreeze23.headinajar.form.LifeSupport;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -489,7 +490,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         int moved = Math.min(Math.min(10_000, room), energy.getEnergyStored());
         if (moved > 0) {
             energy.set(energy.getEnergyStored() - moved);
-            state.setCharge(state.charge() + moved);
+            LifeSupport.recharge(owner, state, moved);
             lastTopUp = time;
         }
         if (time % 200 == 0 && state.integrity() < state.maxIntegrity()) state.setIntegrity(state.integrity() + 1);

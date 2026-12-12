@@ -7,7 +7,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "headinajar:field_office",
-        "processors": "minecraft:empty",
+        "processors": "headinajar:branch_foundation",
         "projection": "rigid"
       }
     }

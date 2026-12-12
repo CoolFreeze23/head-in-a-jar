@@ -29,7 +29,8 @@ public final class RecipeDiscovery {
     private static final Set<String> JAR_EQUIPMENT = Set.of(
             "armor_plating", "drill_bit", "hat_mount", "heat_shield", "hop_springs", "lacrimal_laser",
             "magnet", "night_lens", "propeller", "self_righting_gyro", "shock_lid",
-            "speaker_grille", "spider_legs", "suction_cups", "water_jet", "wheels");
+            "speaker_grille", "spider_legs", "suction_cups", "water_jet", "wheels",
+            "body_recall_beacon", "cortex_coprocessor", "hub_antenna", "life_sign_monitor");
 
     private static boolean earned(ServerPlayer player, String name) {
         var holder = player.server.getAdvancements().get(HeadInAJar.id(name));
@@ -41,7 +42,9 @@ public final class RecipeDiscovery {
         if (START.contains(id)) return true;
         // The handbook recommends packing the arm while the player still has hands.
         if (id.equals("mecha_plating") || id.equals("manipulator_arm")) return steel;
-        if (id.startsWith("mecha_") || id.endsWith("_frame") || id.endsWith("_chassis")) return gantry;
+        // Utility shells are the jar's first vehicles. They do not use a Gantry or mecha parts.
+        if (id.endsWith("_chassis")) return separated || gantry;
+        if (id.startsWith("mecha_") || id.endsWith("_frame")) return gantry;
         if (JAR_EQUIPMENT.contains(id) || (id.startsWith("collar_") && !id.equals("collar_cam"))) return separated;
         return steel;
     }
@@ -57,7 +60,15 @@ public final class RecipeDiscovery {
         var id = event.getAdvancement().id();
         if (!HeadInAJar.MOD_ID.equals(id.getNamespace()) || !(event.getEntity() instanceof ServerPlayer player)) return;
         switch (id.getPath()) {
-            case "steel", "separated", "gantry", "assembled" -> discover(player, false);
+            case "steel" -> {
+                discover(player, false);
+                // The inventory book only lists 2x2 recipes. Send the table hint on first acquisition,
+                // never on login, recipe backfill, or when the player has already found the chair.
+                if (Memos.sent(player, Memos.Memo.WELCOME) && !Memos.resolved(player, Memos.Memo.FIRST_STEEL)) {
+                    Memos.send(player, Memos.Memo.FIRST_STEEL);
+                }
+            }
+            case "separated", "gantry", "assembled" -> discover(player, false);
         }
     }
 

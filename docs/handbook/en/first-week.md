@@ -14,7 +14,9 @@ something new happens (see [Memos from DOLORES](chair.md#memos-from-dolores)).
 
 ## Day 1: Surgical Steel and parts
 
-Open the **recipe book** at a crafting table to find the blend. Pick up one Surgical Steel Ingot to unlock the chair and its parts. You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust. Separate to learn the other jar modules. Place a Gantry for mecha parts.
+Open the **recipe book** at a crafting table to find the blend. Pick up one Surgical Steel Ingot to unlock the chair and its parts. At a crafting table, show all recipes and search for **27-B** to find the Separation Chair directly. Your inventory grid is too small for this recipe.
+
+You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust. Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Place a Gantry for mecha parts.
 
 **One operation, including a Head Satchel and a Galvanic Pile.** You can gather everything in the Overworld. These counts include the materials for three pistons, the repeater, shears, glass pane and bottles.
 

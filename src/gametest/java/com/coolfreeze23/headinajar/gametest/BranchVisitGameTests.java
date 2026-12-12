@@ -6,10 +6,12 @@ import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
@@ -50,6 +53,9 @@ public class BranchVisitGameTests {
         var settings = new StructurePlaceSettings().setRotation(h.getTestRotation())
                 .setBoundingBox(BoundingBox.fromCorners(h.absolutePos(new BlockPos(1, 1, 1)),
                         h.absolutePos(new BlockPos(32, 17, 32))));
+        var processors = level.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST)
+                .getOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, HeadInAJar.id("branch_foundation")));
+        processors.list().forEach(settings::addProcessor);
         h.assertTrue(template.placeInWorld(level, base, base, settings, level.random, Block.UPDATE_CLIENTS),
                 "failed to place " + site.name);
     }
@@ -119,6 +125,81 @@ public class BranchVisitGameTests {
         h.assertTrue(earned(h, p, "branch"), "no branch visit for the excavator");
         odds(h, p, true);
         return finds.getFirst();
+    }
+
+    /** Reproduce the seven-block air gap measured under the west edge of a natural kiosk on seed 314159. */
+    @GameTest(template = "site34")
+    public static void branchFootingsFollowGroundButLeaveDeepVoidsAndContainersAlone(GameTestHelper h) {
+        Branch raised = new Branch(KIOSK.name, KIOSK.origin.above(7), KIOSK.barrel, KIOSK.gravel, KIOSK.approach);
+        BlockPos ledge = raised.origin.south(2);
+        BlockPos chest = ledge.east();
+        BlockPos ravine = ledge.east(2);
+        BlockPos shallow = ledge.east(3);
+        for (int i = 1; i <= 9; i++) h.setBlock(ravine.below(i), Blocks.AIR);
+        h.setBlock(ravine.below(10), Blocks.STONE);
+        h.setBlock(chest.below(3), Blocks.BARREL);
+        h.setBlock(ledge.below(7), Blocks.AIR);
+        h.setBlock(ledge.below(8), Blocks.STONE);
+        h.setBlock(shallow.below(2), Blocks.DIRT);
+        place(h, raised);
+        h.assertBlockPresent(Blocks.COBBLESTONE, ledge.below());
+        for (int i = 2; i <= 6; i++) h.assertBlockPresent(Blocks.ANDESITE, ledge.below(i));
+        h.assertBlockPresent(Blocks.MOSSY_COBBLESTONE, ledge.below(7));
+        h.assertBlockPresent(Blocks.STONE, ledge.below(8));
+        h.assertBlockPresent(Blocks.COBBLESTONE, shallow.below());
+        h.assertBlockPresent(Blocks.DIRT, shallow.below(2));
+        h.assertBlockPresent(Blocks.BARREL, chest.below(3));
+        h.assertBlockPresent(Blocks.AIR, chest.below());
+        h.assertBlockPresent(Blocks.AIR, ravine.below());
+        h.assertBlockPresent(Blocks.AIR, ledge.west().below());
+        h.succeed();
+    }
+
+    /** A pre-existing bank against the front and both kiosk hatches must not bury the route to the finds. */
+    @GameTest(template = "site34")
+    public static void hillsidesLeaveBothBranchApproachesOpen(GameTestHelper h) {
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= 3; z++) {
+                if (z != 0 && x != 0 && x != 6) continue;
+                BlockPos edge = KIOSK.origin.offset(x, 0, z);
+                h.setBlock(edge, Blocks.AIR);
+                h.setBlock(edge.above(), Blocks.DIRT);
+                h.setBlock(edge.above(2), Blocks.SNOW_BLOCK);
+            }
+        }
+        for (int x : new int[]{3, 4, 7, 8, 9, 10}) {
+            for (int z = x < 5 ? 0 : 1; z <= 1; z++) {
+                for (int y = x < 5 ? 1 : 2; y <= 3; y++) h.setBlock(OFFICE.origin.offset(x, y, z), Blocks.DIRT);
+            }
+        }
+        place(h, OFFICE);
+        place(h, KIOSK);
+        for (int x : new int[]{3, 4}) {
+            for (int z = 0; z <= 2; z++) assertClear(h, OFFICE.origin.offset(x, 1, z));
+        }
+        for (int x = 7; x <= 10; x++) assertClear(h, OFFICE.origin.offset(x, 2, 1));
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= (x == 0 || x == 6 ? 3 : 0); z++) assertClear(h, KIOSK.origin.offset(x, 1, z));
+        }
+        for (Branch site : List.of(OFFICE, KIOSK)) {
+            BlockPos gravel = site.origin.offset(site.gravel);
+            h.assertBlockPresent(Blocks.COARSE_DIRT, gravel.below());
+            h.assertBlockPresent(Blocks.SUSPICIOUS_GRAVEL, gravel);
+            h.assertBlockPresent(Blocks.AIR, gravel.above());
+            // SnowAndFreezeFeature uses MOTION_BLOCKING. Only count blocks in this piece, never the test barrier roof.
+            boolean covered = false;
+            for (int dy = 2; dy <= 5; dy++) {
+                covered |= Heightmap.Types.MOTION_BLOCKING.isOpaque().test(h.getBlockState(gravel.above(dy)));
+            }
+            h.assertTrue(covered, "snow can settle on " + site.name + " gravel");
+        }
+        h.succeed();
+    }
+
+    private static void assertClear(GameTestHelper h, BlockPos at) {
+        h.assertBlockPresent(Blocks.AIR, at);
+        h.assertBlockPresent(Blocks.AIR, at.above());
+        h.assertFalse(h.getBlockState(at.below()).isAir(), "missing footing or sill at " + at);
     }
 
     @GameTest(template = "site34")

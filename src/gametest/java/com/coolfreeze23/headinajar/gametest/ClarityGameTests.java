@@ -1,8 +1,13 @@
 package com.coolfreeze23.headinajar.gametest;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.ChargingDockBlock;
+import com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity;
 import com.coolfreeze23.headinajar.clarity.Guideposts;
+import com.coolfreeze23.headinajar.clarity.MemoQueue;
 import com.coolfreeze23.headinajar.clarity.Memos;
+import com.coolfreeze23.headinajar.feedback.Nudge;
+import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
@@ -11,6 +16,7 @@ import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.menu.JarMenu;
+import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -29,9 +35,11 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -110,13 +118,111 @@ public class ClarityGameTests {
         h.assertTrue(FormActions.state(p).has(com.coolfreeze23.headinajar.module.ModuleType.MANIPULATOR_ARM), "setup: the arm did not go in");
         second(p);
         h.assertTrue(earned(h, p, "first_module") && earned(h, p, "armed"), "a fitted Manipulator Arm earned neither step");
-        // charge rising between two looks (the feed slot, a Dock or a Cradle)
+        // Restoring a saved value or a refund is not a charging action.
         JarState s = FormActions.state(p);
-        s.setCharge(10_000);
-        second(p);
-        s.setCharge(20_000);
-        second(p);
-        h.assertTrue(earned(h, p, "charged"), "charge rising by 10 kFE did not earn Plugged In");
+        s.setCharge(0);
+        Guideposts.check(p);
+        s.setCharge(s.chargeCapacity());
+        Guideposts.check(p);
+        var feed = menu.getSlot(JarState.MAX_SLOTS);
+        feed.set(new ItemStack(Items.REDSTONE));
+        h.assertFalse(earned(h, p, "charged"), "Restoring charge or feeding a full jar earned Plugged In");
+        h.assertTrue(feed.hasItem(), "Full jar consumed redstone");
+        s.setCharge(s.chargeCapacity() - 1);
+        feed.setChanged();
+        h.assertTrue(!feed.hasItem() && s.charge() == s.chargeCapacity(), "A one-FE top-up did not finish");
+        h.assertTrue(earned(h, p, "charged"), "A real feed-slot top-up did not earn Plugged In");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void dockCreditsTheFirstRealTransferFromAnExternalCable(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR.east(2));
+        h.setBlock(FLOOR, ModRegistry.CHARGING_DOCK.get());
+        var cable = h.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, h.absolutePos(FLOOR), Direction.NORTH);
+        h.assertTrue(cable != null, "Missing dock FE capability");
+        FormActions.detach(p, 3);
+        JarState state = FormActions.state(p);
+        state.setCharge(0);
+        Vec3 top = ChargingDockBlock.top(h.absolutePos(FLOOR));
+        p.moveTo(top.x, top.y, top.z, 0, 0);
+        h.assertTrue(cable.receiveEnergy(20, true) == 20, "Cable rejected simulated input");
+        ChargingDockBlock.charge(p, state);
+        h.assertTrue(!earned(h, p, "charged") && state.charge() == 0, "An empty dock charged the jar");
+        cable.receiveEnergy(20, false);
+        h.assertFalse(earned(h, p, "charged"), "Filling the dock counted before it charged the player");
+        ChargingDockBlock.charge(p, state);
+        h.assertTrue(earned(h, p, "charged") && state.charge() == 20 && cable.getEnergyStored() == 0,
+                "A single tick of Pile power failed to charge the jar and earn Plugged In");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 60)
+    public static void aLinkedOwnerGetsCreditWhenTheCradleChargesTheirHead(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR.east(2));
+        h.setBlock(FLOOR, ModRegistry.CRADLE.get());
+        var cradle = (LifeSupportCradleBlockEntity) h.getBlockEntity(FLOOR);
+        h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()),
+                new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()),
+                h.absoluteVec(Vec3.atBottomCenterOf(FLOOR)), cradle), "Setup failed to dock the head");
+        JarState state = FormActions.state(p);
+        h.assertTrue(state.form() == Form.LINKED && !earned(h, p, "charged"), "Initial charge counted as a transfer");
+        state.setCharge(state.chargeCapacity() - 1);
+        cradle.energy().set(101); // 100 FE of upkeep, one FE for the jar
+        h.runAfterDelay(22, () -> {
+            h.assertTrue(state.charge() == state.chargeCapacity() && earned(h, p, "charged"),
+                    "Cradle failed to credit a linked owner for the final FE");
+            done(h, p);
+        });
+    }
+
+    @GameTest(template = "platform")
+    public static void aFlatArmGetsChargingAdviceOnBothInputPaths(GameTestHelper h) {
+        ServerPlayer direct = player(h, FLOOR), forwarded = player(h, FLOOR.east(3));
+        for (ServerPlayer p : List.of(direct, forwarded)) {
+            FormActions.detach(p, 3);
+            JarState state = FormActions.state(p);
+            state.setModule(0, new ItemStack(ModRegistry.MODULES.get(ModuleType.MANIPULATOR_ARM).get()));
+            state.setCharge(0);
+            Guideposts.check(p);
+            h.assertTrue(earned(h, p, "armed") && !state.has(ModuleType.MANIPULATOR_ARM),
+                    "A fitted but unpowered arm must count as installed and stay offline");
+            h.assertTrue(memos(p, Memos.Memo.NO_HANDS) == 0 && memos(p, Memos.Memo.CHARGE_LOW) == 1,
+                    "The memo asked for another arm instead of a recharge");
+        }
+        Refusals.nudge(direct, Nudge.MINE);
+        Refusals.fromClient(forwarded, "jar.arm_empty", -1);
+        h.assertTrue(Refusals.lastDelivered(forwarded) == null, "A client injected a server-only refusal");
+        Refusals.fromClient(forwarded, Nudge.CONTAINER, -1);
+        h.assertValueEqual(Refusals.lastDelivered(direct), "jar.arm_empty", "Direct mining refusal");
+        h.assertValueEqual(Refusals.lastDelivered(forwarded), "jar.arm_empty", "Forwarded container refusal");
+        Refusals.fromClient(forwarded, "jar.refill_feed", -1);
+        h.assertValueEqual(Refusals.lastDelivered(forwarded), "jar.refill_feed", "Lost the saline and glass hint");
+        FormActions.state(direct).setModule(0, ItemStack.EMPTY);
+        Refusals.nudge(direct, Nudge.MINE);
+        h.assertValueEqual(Refusals.lastDelivered(direct), Nudge.MINE, "A missing arm needs the original fitting hint");
+        done(h, direct, forwarded);
+    }
+
+    @GameTest(template = "platform")
+    public static void staleArmAndChargeAdviceDoesNotReachThePlayer(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        Memos.send(p, Memos.Memo.WELCOME);
+        FormActions.detach(p, 3);
+        JarState state = FormActions.state(p);
+        state.setCharge(0);
+        Guideposts.check(p);
+        h.assertTrue(MemoQueue.waiting(p, Memos.Memo.NO_HANDS) == 1 && MemoQueue.waiting(p, Memos.Memo.CHARGE_LOW) == 1,
+                "Setup failed to queue arm and charge advice");
+        state.setModule(0, new ItemStack(ModRegistry.MODULES.get(ModuleType.MANIPULATOR_ARM).get()));
+        state.setCharge(state.chargeCapacity());
+        MemoQueue.backdate(p, MemoQueue.SPACING);
+        MemoQueue.tick(new PlayerTickEvent.Post(p));
+        h.assertTrue(memos(p, Memos.Memo.NO_HANDS) == 0 && memos(p, Memos.Memo.CHARGE_LOW) == 0,
+                "A fix made while the memo waited was ignored");
+        state.setCharge(0);
+        Guideposts.check(p);
+        h.assertTrue(memos(p, Memos.Memo.CHARGE_LOW) == 1, "Skipping stale advice suppressed the next real warning");
         done(h, p);
     }
 

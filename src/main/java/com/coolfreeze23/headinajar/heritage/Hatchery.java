@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -78,6 +79,7 @@ public final class Hatchery {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, BlockEvent.EntityPlaceEvent.class, Hatchery::placed);
         NeoForge.EVENT_BUS.addListener(Hatchery::drops);
         NeoForge.EVENT_BUS.addListener(Hatchery::joined);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, Hatchery::loggedIn);
         NeoForge.EVENT_BUS.addListener(Hatchery::tick);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, Hatchery::died);
     }
@@ -164,7 +166,7 @@ public final class Hatchery {
     public static StaffFile hatched(ServerLevel level, Mob baby, Mark m) {
         if (Staff.of(baby) != null || !onSite(level, baby.blockPosition(), m.placer())) return null;
         StaffRegister register = StaffRegister.get(level.getServer());
-        boolean zero = m.excavated() && register.takeZero();
+        boolean zero = m.excavated() && register.excavatedHatch(m.placer());
         long day = Staff.day(level);
         StaffFile f = new StaffFile();
         f.number = zero ? StaffFile.ZERO : register.take();
@@ -181,11 +183,15 @@ public final class Hatchery {
         if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) HATCHED.add(Staff.number(f.number) + ":" + m.excavated());
         ServerPlayer placer = level.getServer().getPlayerList().getPlayer(m.placer());
         if (placer != null) {
-            if (m.excavated()) com.coolfreeze23.headinajar.Advance.grant(placer, "before_records_began");
-            if (zero) com.coolfreeze23.headinajar.clarity.Memos.send(placer, com.coolfreeze23.headinajar.clarity.Memos.Memo.STAFF_ZERO);
-            else Staff.numbered(placer, f);
+            if (m.excavated()) register.deliverHatch(placer);
+            if (!zero) Staff.numbered(placer, f);
         }
         return f;
+    }
+
+    /** A teammate can keep the nursery loaded while its owner is away. File the hatch before any exit notices. */
+    static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) StaffRegister.get(player.server).deliverHatch(player);
     }
 
     /** Every so often a level looks in on its snifflets: one grown up has the time on its file. */

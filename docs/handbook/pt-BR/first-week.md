@@ -14,7 +14,9 @@ DOLORES chama você no chat na primeira vez que algo novo acontece (veja [Memora
 
 ## Dia 1: Aço Cirúrgico e peças
 
-Abra o **livro de receitas** na bancada para encontrar a mistura. Pegue um Lingote de Aço Cirúrgico para liberar a cadeira e as peças. Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mais três lingotes de ferro, um de cobre e um pó de redstone. A separação libera os outros módulos do pote. Coloque um Pórtico para liberar peças de mecha.
+Abra o **livro de receitas** na bancada para encontrar a mistura. Pegue um Lingote de Aço Cirúrgico para liberar a cadeira e as peças. Na bancada, mostre todas as receitas e procure **27-B** para achar a Cadeira de Separação diretamente. A grade do inventário é pequena demais para essa receita.
+
+Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mais três lingotes de ferro, um de cobre e um pó de redstone. A separação libera mais módulos do pote e os três chassis de serviço. Eles funcionam mesmo sem um Pórtico. Coloque um Pórtico para liberar peças de mecha.
 
 **Uma operação com Bolsa de Cabeça e Pilha Galvânica.** Dá para juntar tudo na Superfície. A conta inclui os materiais dos três pistões, do repetidor, da tesoura, da vidraça e dos frascos.
 

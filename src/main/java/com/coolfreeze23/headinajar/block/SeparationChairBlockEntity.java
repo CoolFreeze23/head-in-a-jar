@@ -409,7 +409,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     public ServerPlayer seated() {
         if (!(level instanceof ServerLevel server)) return null;
         for (SeatEntity seat : server.getEntitiesOfClass(SeatEntity.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(0.5))) {
-            if (seat.getFirstPassenger() instanceof ServerPlayer player) return player;
+            // The search box also clips the seats of neighbouring chairs.
+            if (seat.chairPos().equals(worldPosition) && seat.getFirstPassenger() instanceof ServerPlayer player) return player;
         }
         return null;
     }

@@ -6,6 +6,7 @@ import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.module.ModuleType;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import com.coolfreeze23.headinajar.supplier.Lines;
 import net.minecraft.ChatFormatting;
@@ -127,7 +128,8 @@ public final class Memos {
         /** A choice across departments, with no single handbook destination. */
         NEXT_JOBS(""),
         /** The three old cases are separate from the 77-species census. */
-        SEALED_FILES("research/fossil_record");
+        SEALED_FILES("research/fossil_record"),
+        FIRST_STEEL("orientation/shopping_list");
 
         public final String entry;
 
@@ -160,9 +162,22 @@ public final class Memos {
     private Memos() {
     }
 
+    /** A player can fit an arm or recharge before the one-minute queue releases the advice. */
+    static boolean resolved(ServerPlayer player, Memo memo) {
+        JarState state = player.getData(ModRegistry.JAR_STATE);
+        return switch (memo) {
+            case FIRST_STEEL -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
+                    || earned(player, "chair") || earned(player, "signed") || earned(player, "separated");
+            case NO_HANDS -> state.fitted(ModuleType.MANIPULATOR_ARM);
+            case CHARGE_LOW -> state.charge() * 4 >= state.chargeCapacity();
+            case HEAD_LEFT, HEAD_DRYING -> state.form() == Form.BODY || state.carryingHead();
+            default -> false;
+        };
+    }
+
     static void check(ServerPlayer player, JarState state, boolean justAssembled) {
         Form form = state.form();
-        if (form == Form.JAR && !state.has(ModuleType.MANIPULATOR_ARM)) {
+        if (form == Form.JAR && !state.fitted(ModuleType.MANIPULATOR_ARM)) {
             send(player, Memo.NO_HANDS, Component.keybind("key.headinajar.jar_menu"),
                     Component.translatable("item.headinajar.manipulator_arm"));
         }
@@ -255,7 +270,7 @@ public final class Memos {
     /** The memo goes out now. */
     static void deliver(ServerPlayer player, Memo memo, Object... args) {
         player.sendSystemMessage(line(memo, args));
-        HISTORY.add(player.getUUID() + ":" + memo.name());
+        if (HeadInAJar.TRACE) HISTORY.add(player.getUUID() + ":" + memo.name());
         MemoQueue.delivered(player);
     }
 

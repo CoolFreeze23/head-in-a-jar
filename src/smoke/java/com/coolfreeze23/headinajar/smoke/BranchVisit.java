@@ -21,16 +21,21 @@ final class BranchVisit {
         String name = fields[0];
         boolean office = name.equals("field_office");
         var level = player.serverLevel();
+        boolean terrain = fields[1].equals("terrain");
+        BlockPos search = fields.length == 4
+                ? new BlockPos(Integer.parseInt(fields[2]), 0, Integer.parseInt(fields[3]))
+                : level.getSharedSpawnPos();
         var key = ResourceKey.create(Registries.STRUCTURE, HeadInAJar.id(name));
         var holder = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolderOrThrow(key);
         var nearest = level.getChunkSource().getGenerator().findNearestMapStructure(
-                level, HolderSet.direct(holder), level.getSharedSpawnPos(), 12, false);
+                level, HolderSet.direct(holder), search, 12, false);
         if (nearest == null) return "EXCEPTION no natural " + name;
         var start = level.getChunkAt(nearest.getFirst()).getStartForStructure(holder.value());
         if (start == null || !start.isValid()) return "EXCEPTION no start at " + nearest.getFirst();
         var piece = (PoolElementStructurePiece) start.getPieces().getFirst();
         BlockPos barrel = local(piece, office ? 9 : 5, 1, office ? 7 : 3);
         BlockPos gravel = local(piece, office ? 3 : 1, 1, office ? 7 : 2);
+        if (terrain) return BranchTerrain.measure(level, name, piece, barrel, gravel);
         level.getChunkAt(barrel);
         level.getChunkAt(gravel);
         if (!level.getBlockState(barrel).is(Blocks.BARREL) || !level.getBlockState(gravel).is(Blocks.SUSPICIOUS_GRAVEL))
@@ -52,7 +57,7 @@ final class BranchVisit {
                 + " barrel " + barrel + " gravel " + gravel;
     }
 
-    private static BlockPos local(PoolElementStructurePiece piece, int x, int y, int z) {
+    static BlockPos local(PoolElementStructurePiece piece, int x, int y, int z) {
         return StructureTemplate.transform(new BlockPos(x, y, z), Mirror.NONE, piece.getRotation(), BlockPos.ZERO)
                 .offset(piece.getPosition());
     }

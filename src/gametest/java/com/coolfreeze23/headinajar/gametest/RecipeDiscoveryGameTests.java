@@ -4,7 +4,10 @@ import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.GalvanicPileBlockEntity;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
+import com.coolfreeze23.headinajar.clarity.Memos;
+import com.coolfreeze23.headinajar.clarity.MemoQueue;
 import com.coolfreeze23.headinajar.clarity.TakeASeat;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import com.coolfreeze23.headinajar.machine.TallMachine;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
@@ -54,6 +57,32 @@ public class RecipeDiscoveryGameTests {
     }
 
     @GameTest(template = "platform")
+    public static void firstSteelTeachesTheTableOnlyOnce(GameTestHelper h) {
+        ServerPlayer novice = player(h);
+        ServerPlayer returning = player(h);
+        try {
+            // Mojang's mock overrides isCreative() even after the server switches it to survival.
+            h.assertValueEqual(novice.gameMode.getGameModeForPlayer(), GameType.SURVIVAL, "server game mode");
+            Memos.send(novice, Memos.Memo.WELCOME);
+            for (ServerPlayer p : java.util.List.of(novice, returning)) {
+                p.getInventory().add(new ItemStack(ModRegistry.SURGICAL_STEEL_INGOT.get()));
+                p.inventoryMenu.broadcastChanges();
+                NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
+            }
+            h.assertValueEqual(Memos.told(novice, Memos.Memo.FIRST_STEEL), 1, "new employee missed the recipe book hint");
+            h.assertValueEqual(Memos.told(returning, Memos.Memo.FIRST_STEEL), 0, "backfill sent a tutorial");
+            Advance.grant(novice, "separated");
+            MemoQueue.backdate(novice, MemoQueue.SPACING);
+            MemoQueue.tick(new PlayerTickEvent.Post(novice));
+            h.assertValueEqual(Memos.told(novice, Memos.Memo.FIRST_STEEL), 0, "old table instructions after the operation");
+        } finally {
+            novice.server.getPlayerList().remove(novice);
+            returning.server.getPlayerList().remove(returning);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
     public static void limitedCraftingHasAPathThroughTheChair(GameTestHelper h) {
         var rule = h.getLevel().getGameRules().getRule(GameRules.RULE_LIMITED_CRAFTING);
         boolean previous = rule.get();
@@ -72,7 +101,9 @@ public class RecipeDiscoveryGameTests {
             h.assertTrue(!p.getRecipeBook().contains(HeadInAJar.id("hopper_frame")), "Frame before gantry");
             h.assertTrue(!p.getRecipeBook().contains(HeadInAJar.id("hat_mount")), "Hat mount before separation");
             Advance.grant(p, "separated");
-            craftable(h, p, "hat_mount", "collar_zoom_optic");
+            craftable(h, p, "hat_mount", "collar_zoom_optic", "body_recall_beacon", "cortex_coprocessor",
+                    "hub_antenna", "life_sign_monitor", "lunk_chassis", "rover_chassis", "spider_walker_chassis");
+            h.assertFalse(p.getRecipeBook().contains(HeadInAJar.id("hopper_frame")), "A utility shell unlocked mecha");
             var gantry = p.server.getAdvancements().get(HeadInAJar.id("gantry"));
             p.getAdvancements().award(gantry, "placed");
             craftable(h, p, "hopper_frame", "mecha_hydraulic_legs");

@@ -1,6 +1,6 @@
 [![Head in a Jar — Lose your head. Keep your job.](docs/images/cover-en.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
 
-**[Try the 0.8.4-branches.1 prerelease (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.1/head-in-a-jar-0.8.4-branches.1.jar)** · [Download stable 0.8.4 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4/head-in-a-jar-0.8.4.jar)
+**[Try the 0.8.4-branches.2 prerelease (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.2/head-in-a-jar-0.8.4-branches.2.jar)** · [Download stable 0.8.4 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4/head-in-a-jar-0.8.4.jar)
 
 [Install](#install) · [Gameplay tour](https://coolfreeze23.github.io/head-in-a-jar/) · [Player handbook](docs/handbook/en/README.md) · [Release notes](docs/handbook/en/releases.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -8,11 +8,11 @@
 
 *At Noggin & Sons, we count employees by the head. This used to be easier.*
 
-**Choose one build.** The optional [prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.1) adds the closed branches and recipe book unlocks described below, plus [recovery and model fixes](CHANGELOG.md). Choose stable 0.8.4 to keep playing on a 0.8.4 server.
+**Choose one build.** The optional [prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.2) adds the closed branches and recipe book unlocks described below, plus [recovery and model fixes](CHANGELOG.md). Choose stable 0.8.4 to keep playing on a 0.8.4 server.
 
 ## Install
 
-**Starting fresh?** [Download the Closed Branches profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.1/head-in-a-jar-0.8.4-branches.1.mrpack) and import the `.mrpack` file in a compatible launcher. It includes Head in a Jar and fetches GeckoLib for Minecraft 1.21.1 and NeoForge 21.1.265. Launch the profile and create a world with structures enabled.
+**Starting fresh?** [Download the First Shift profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.2/head-in-a-jar-0.8.4-branches.2.mrpack) and import the `.mrpack` file in a compatible launcher. It includes Head in a Jar and fetches GeckoLib for Minecraft 1.21.1 and NeoForge 21.1.265. Launch the profile and create a world. Leave structures enabled to find the abandoned branches. You can build the chair in either case.
 
 **Already have a profile?** Use the manual steps below.
 
@@ -27,8 +27,8 @@ The prerelease gets you started with a chat memo and the vanilla recipe book. [P
 
 Follow DOLORES’s first memo and the vanilla recipe book. [Your first week](docs/handbook/en/first-week.md) has the complete shopping list. If you spot a giant jar sign, [check the barrel](docs/handbook/en/book.md#closed-branches). Someone left a forwarding address.
 
-1. **Make surgical steel.** Combine an iron ingot, bone meal and coal in any order. Smelt the blend. Pick up the ingot to unlock the chair and its parts in the recipe book.
-2. **Power the chair.** Touch the Separation Chair with the lower half of a Galvanic Pile. Ten rotten flesh supply the **40,000 FE** it needs. [Leave room for the tray and moving parts.](docs/handbook/en/chair.md)
+1. **Make surgical steel.** Combine an iron ingot, bone meal and coal in any order. Smelt the blend. Pick up the ingot. In First Shift, open the recipe book at a **crafting table**, show all recipes and search for **27-B** to see the Separation Chair.
+2. **Power the chair.** Place the lower half of a Galvanic Pile directly behind the Separation Chair. Ten rotten flesh supply the **40,000 FE** it needs. [Leave room for the tray and moving parts.](docs/handbook/en/chair.md)
 3. **Sit down with Use.** Load a Life Support Jar, Relay Goggles Mk I, a Collar Cam and **four bottles of Cranial Saline**.
 4. **Hold Sign for two seconds.** You can cancel with **Sneak** before five seconds. At the default settings, that costs **10,000 FE**.
 

@@ -1,5 +1,8 @@
 package com.coolfreeze23.headinajar.feedback;
 
+import com.coolfreeze23.headinajar.form.Form;
+import com.coolfreeze23.headinajar.form.FormActions;
+import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModSounds;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -130,6 +133,15 @@ public final class Refusals {
 
     /** Answers on every channel; false when the debounce swallowed it. */
     private static boolean deliver(ServerPlayer player, Refuser source, Cue cue, String reason, Object... args) {
+        // Both local interactions and allowlisted client clicks arrive here. Check the server's actual arm.
+        // The saline and glass feed hint also uses Cue.NUDGE and must keep its own instructions.
+        if (cue == Cue.NUDGE && Nudge.REASONS.contains(reason)) {
+            var state = FormActions.state(player);
+            if (state.form() == Form.JAR && state.charge() == 0 && state.fitted(ModuleType.MANIPULATOR_ARM)) {
+                reason = "jar.arm_empty";
+                args = new Object[]{Component.keybind("key.headinajar.jar_menu")};
+            }
+        }
         int now = player.server.getTickCount();
         Map<String, Integer> last = LAST.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
         Integer before = last.get(reason);

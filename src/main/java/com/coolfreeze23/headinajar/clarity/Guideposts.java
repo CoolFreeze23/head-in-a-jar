@@ -20,9 +20,8 @@ import java.util.WeakHashMap;
 
 /**
  * The career ladder's steps that are a change of state rather than an item or a placed block: the first module, the
- * arm, a charge, the head carried, the head back on, a shell, the cockpit. Read once a second from the player's own
- * state, so nothing elsewhere has to remember to fire them; each step's advancement is earned once and kept by id. The
- * same pass hands the state to {@link Memos}, which says the few things a new employee must hear the first time.
+ * arm, the head carried, the head back on, a shell, the cockpit. Checked once a second along with {@link Memos}.
+ * Plugged In is awarded at the transfer itself, even when upkeep eats the entire charge between two checks.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Guideposts {
@@ -30,7 +29,7 @@ public final class Guideposts {
     private static final Map<ServerPlayer, Seen> SEEN = new WeakHashMap<>();
     private static final String NEXT_JOBS_DUE = "headinajar_next_jobs_due";
 
-    record Seen(Form form, int charge, boolean assembled) {
+    record Seen(Form form, boolean assembled) {
     }
 
     private Guideposts() {
@@ -65,19 +64,15 @@ public final class Guideposts {
         Form form = state.form();
         var holder = player.server.getAdvancements().get(HeadInAJar.id("assembled"));
         boolean assembled = holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
-        Seen last = SEEN.put(player, new Seen(form, state.charge(), assembled));
+        Seen last = SEEN.put(player, new Seen(form, assembled));
         if (form.isJarred() && state.modules().stream().anyMatch(s -> !s.isEmpty())) Advance.grant(player, "first_module");
-        if (state.has(ModuleType.MANIPULATOR_ARM)) Advance.grant(player, "armed");
+        if (form.isJarred() && state.fitted(ModuleType.MANIPULATOR_ARM)) Advance.grant(player, "armed");
         if (state.carryingHead()) Advance.grant(player, "head_carried");
         if (form == Form.PILOT && player.getVehicle() instanceof MechaEntity) Advance.grant(player, "boarded");
         if (form == Form.HOSTED && player.getVehicle() != null && Hosts.isHost(player.getVehicle()) && Hosts.data(player.getVehicle()).shell) {
             Advance.grant(player, "shell");
         }
-        if (last != null) {
-            // charge that rose by a real amount between two looks: a Dock, a Cradle or the feed slot
-            if (form.isJarred() && last.form().isJarred() && state.charge() >= last.charge() + 500) Advance.grant(player, "charged");
-            if (form == Form.BODY && last.form().isDecapitated()) Advance.grant(player, "reattached");
-        }
+        if (last != null && form == Form.BODY && last.form().isDecapitated()) Advance.grant(player, "reattached");
         Memos.check(player, state, last != null && assembled && !last.assembled());
         // Safety memos always go first. Choose work when the pager is clear so a job completed in the meantime
         // never appears in an old suggestion, and so this optional memo never queues ahead of an urgent one.

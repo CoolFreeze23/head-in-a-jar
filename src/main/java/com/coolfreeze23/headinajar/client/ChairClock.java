@@ -30,7 +30,7 @@ public final class ChairClock {
     public static boolean seated(SeparationChairBlockEntity chair) {
         Level level = chair.getLevel();
         return level != null && !level.getEntitiesOfClass(SeatEntity.class, new AABB(chair.getBlockPos()).inflate(0.5),
-                seat -> !seat.getPassengers().isEmpty()).isEmpty();
+                seat -> seat.chairPos().equals(chair.getBlockPos()) && !seat.getPassengers().isEmpty()).isEmpty();
     }
 
     public static double cameraDistance(SeparationChairBlockEntity chair) {

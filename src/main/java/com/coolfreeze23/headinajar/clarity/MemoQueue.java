@@ -73,8 +73,15 @@ public final class MemoQueue {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Deque<Pending> q = WAITING.get(player.getUUID());
         if (q == null || q.isEmpty() || !clear(player)) return;
-        Pending next = q.removeFirst();
-        Memos.deliver(player, next.memo(), next.args());
+        while (!q.isEmpty()) {
+            Pending next = q.removeFirst();
+            if (Memos.resolved(player, next.memo())) {
+                forget(player, next.memo());
+                continue;
+            }
+            Memos.deliver(player, next.memo(), next.args());
+            return;
+        }
     }
 
     /** Waiting memos are dropped at logout, and their bits cleared so they can be earned again. */
@@ -83,9 +90,12 @@ public final class MemoQueue {
         Player player = event.getEntity();
         Deque<Pending> q = WAITING.remove(player.getUUID());
         LAST.remove(player.getUUID());
-        if (q == null || q.isEmpty()) return;
+        if (q != null) for (Pending p : q) forget(player, p.memo());
+    }
+
+    private static void forget(Player player, Memos.Memo memo) {
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        for (Pending p : q) kept.putInt(Memos.field(p.memo()), kept.getInt(Memos.field(p.memo())) & ~Memos.bit(p.memo()));
+        kept.putInt(Memos.field(memo), kept.getInt(Memos.field(memo)) & ~Memos.bit(memo));
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 }

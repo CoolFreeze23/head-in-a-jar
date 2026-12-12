@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.form;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.module.ModuleType;
@@ -21,6 +22,14 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  */
 public final class LifeSupport {
     private LifeSupport() {
+    }
+
+    /** External power actually entering a jar. Initial charge and refunded fees are not transfers. */
+    public static void recharge(Player owner, JarState state, int amount) {
+        int moved = Math.min(amount, state.chargeCapacity() - state.charge());
+        if (moved <= 0) return;
+        state.setCharge(state.charge() + moved);
+        if (state.form().isDecapitated()) Advance.grant(owner, "charged");
     }
 
     public static int drainTicks(JarState state) {

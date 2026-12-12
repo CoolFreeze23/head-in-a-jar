@@ -1,17 +1,23 @@
 package com.coolfreeze23.headinajar.staff;
 
+import com.coolfreeze23.headinajar.Advance;
+import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.clarity.Memos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -26,6 +32,10 @@ public final class StaffRegister extends SavedData {
     private int next = 1;
     /** 0.8.2: Staff No. 0000 has been entered in the register (it is never freed, not even by a death). */
     private boolean zero;
+    /** The unique hatch's placer. The pager can drop an undelivered memo at logout, even for an online hatch. */
+    private UUID zeroPlacer;
+    /** One advancement per placer, independent of the capped Exit Interview queue. */
+    private final Set<UUID> excavations = new LinkedHashSet<>();
     /** Waiting lines per employer, as component JSON, oldest first. */
     private final Map<UUID, List<String>> waiting = new HashMap<>();
 
@@ -55,6 +65,28 @@ public final class StaffRegister extends SavedData {
         return zero;
     }
 
+    /** Reserve the discovery before looking for an online player. Only the first hatch is No. 0000. */
+    public boolean excavatedHatch(UUID placer) {
+        if (excavations.add(placer)) setDirty();
+        if (!takeZero()) return false;
+        zeroPlacer = placer;
+        return true;
+    }
+
+    /** On hatching or login. A disabled advancement can wait. The memo's own saved bit prevents repeats. */
+    public void deliverHatch(ServerPlayer player) {
+        UUID id = player.getUUID();
+        if (excavations.contains(id)) {
+            Advance.grant(player, "before_records_began");
+            var award = player.server.getAdvancements().get(HeadInAJar.id("before_records_began"));
+            if (award != null && player.getAdvancements().getOrStartProgress(award).isDone()) {
+                excavations.remove(id);
+                setDirty();
+            }
+        }
+        if (id.equals(zeroPlacer)) Memos.send(player, Memos.Memo.STAFF_ZERO);
+    }
+
     /** The number the next creature will get (tests). */
     public int peek() {
         return next;
@@ -78,6 +110,12 @@ public final class StaffRegister extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("next", next);
         if (zero) tag.putBoolean("zero", true);
+        if (zeroPlacer != null) tag.putUUID("zeroPlacer", zeroPlacer);
+        if (!excavations.isEmpty()) {
+            ListTag list = new ListTag();
+            for (UUID id : excavations) list.add(StringTag.valueOf(id.toString()));
+            tag.put("excavations", list);
+        }
         if (!waiting.isEmpty()) {
             CompoundTag w = new CompoundTag();
             waiting.forEach((id, lines) -> {
@@ -94,6 +132,14 @@ public final class StaffRegister extends SavedData {
         StaffRegister r = new StaffRegister();
         r.next = Math.max(1, tag.getInt("next"));
         r.zero = tag.getBoolean("zero");
+        if (r.zero && tag.hasUUID("zeroPlacer")) r.zeroPlacer = tag.getUUID("zeroPlacer");
+        for (Tag t : tag.getList("excavations", Tag.TAG_STRING)) {
+            try {
+                r.excavations.add(UUID.fromString(t.getAsString()));
+            } catch (IllegalArgumentException ignored) {
+                // An unreadable name must not suppress the other owners' discoveries.
+            }
+        }
         CompoundTag w = tag.getCompound("waiting");
         for (String key : w.getAllKeys()) {
             try {

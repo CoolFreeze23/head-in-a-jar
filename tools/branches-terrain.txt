@@ -1,0 +1,29 @@
+@world survival
+@seed 314159
+@gamemode spectator
+@difficulty peaceful
+@observe 20
+@clean
+wait 48
+time set 3000
+weather clear
+gamerule doDaylightCycle false
+fpscap 30
+# Natural starts near four widely spaced absolute X Z search points. No /place.
+branch field_office terrain 0 0
+wait 100
+branch returns_kiosk terrain 0 0
+wait 100
+branch field_office terrain 4096 0
+wait 100
+branch returns_kiosk terrain 4096 0
+wait 100
+branch field_office terrain -4096 0
+wait 100
+branch returns_kiosk terrain -4096 0
+wait 100
+branch field_office terrain 0 4096
+wait 100
+branch returns_kiosk terrain 0 4096
+wait 100
+wait 160

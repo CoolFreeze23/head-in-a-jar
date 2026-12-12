@@ -4,6 +4,7 @@ import com.coolfreeze23.headinajar.entity.HeadJarEntity;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
+import com.coolfreeze23.headinajar.form.LifeSupport;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -218,7 +219,7 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
             JARS.remove(player.getUUID());
             return;
         }
-        Told told = settle(JARS.get(player.getUUID()), give(dock, state, RATE), state);
+        Told told = settle(JARS.get(player.getUUID()), give(dock, player, state, RATE), state);
         if (told == JARS.put(player.getUUID(), told) || !(player instanceof ServerPlayer server)) return;
         int percent = Math.round(100f * state.charge() / state.chargeCapacity());
         server.displayClientMessage(switch (told) {
@@ -241,7 +242,7 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
         }
         JarState state = FormActions.state(owner);
         if (!state.form().isDecapitated() || state.form().isJarred()) return;
-        Told told = settle(HEADS.get(owner.getUUID()), give(dock, state, RATE * ticks), state);
+        Told told = settle(HEADS.get(owner.getUUID()), give(dock, owner, state, RATE * ticks), state);
         if (told == HEADS.put(owner.getUUID(), told)) return;
         int percent = Math.round(100f * state.charge() / state.chargeCapacity());
         owner.displayClientMessage(switch (told) {
@@ -258,13 +259,13 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
     }
 
     /** Moves up to {@code most} FE into the jar; returns what the dock is doing. */
-    private static Told give(Entity dock, JarState state, int most) {
+    private static Told give(Entity dock, Player owner, JarState state, int most) {
         int room = state.chargeCapacity() - state.charge();
         if (room <= 0) return Told.FULL;
         int moved = Math.min(Math.min(most, room), dock.energy.getEnergyStored());
         if (moved <= 0) return Told.EMPTY;
         dock.energy.set(dock.energy.getEnergyStored() - moved);
-        state.setCharge(state.charge() + moved);
+        LifeSupport.recharge(owner, state, moved);
         dock.sparks();
         return Told.CHARGING;
     }

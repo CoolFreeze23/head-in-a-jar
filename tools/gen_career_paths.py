@@ -3,6 +3,9 @@
 
 def run(EN, PT, write):
     for key, en, pt in (
+        ('refusal.headinajar.jar.arm_empty',
+         'Arm out of charge. Open the jar menu (%s) and feed it redstone.',
+         'Braço sem carga. Abra o menu do pote (%s) e coloque redstone.'),
         ('memo.headinajar.next_jobs', 'Optional overtime. %s', 'Hora extra facultativa. %s'),
         ('memo.headinajar.job.hire',
          'Hire an adult pig with a %s.',

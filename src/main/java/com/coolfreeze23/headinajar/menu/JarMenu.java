@@ -73,14 +73,11 @@ public class JarMenu extends AbstractContainerMenu {
             return;
         }
         int value = chargeValue(stack);
-        while (value > 0 && !stack.isEmpty() && state.charge() + value <= state.chargeCapacity()) {
-            state.setCharge(state.charge() + value);
-            stack.shrink(1);
-        }
-        if (!stack.isEmpty() && value > 0 && state.charge() < state.chargeCapacity()) {
-            state.setCharge(state.chargeCapacity());
-            stack.shrink(1);
-        }
+        int room = state.chargeCapacity() - state.charge();
+        if (value <= 0 || room <= 0 || stack.isEmpty()) return;
+        int used = Math.min(stack.getCount(), Math.ceilDiv(room, value));
+        stack.shrink(used);
+        LifeSupport.recharge(player, state, used * value);
     }
 
     @Override

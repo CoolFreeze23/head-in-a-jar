@@ -2,7 +2,15 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
-## Unreleased · 0.8.4-branches.1
+## 0.8.4-branches.2 · First shift
+
+- DOLORES now gives you a shortcut when you find your first steel. Search for **27-B** in the crafting table’s recipe book to find the Separation Chair. Its tooltip separates the equipment you must load from optional supplies. The vanilla recipe book groups the three ways to make a Life Support Jar.
+- Lunk, Rover and Spider Walker chassis unlock when you separate. Existing Gantry owners keep their recipes.
+- Plugged In now counts even a small top-up at a Dock or Cradle. If your Manipulator Arm is out of power, DOLORES tells you to recharge it.
+- Two chairs side by side now recognize their own patients. A sniffer hatching while its owner is offline leaves credit for their next login.
+- Branches have clearer approaches, open service windows and shelter for the suspicious gravel. Existing buildings keep their original layout.
+
+## 0.8.4-branches.1 · Closed Branches
 
 - For multiplayer, update every client and the server together. Version 7 of the network protocol prevents older clients from misreading the new chair power display.
 - Look for a jar sign above a shuttered Field Office or Returns Kiosk. Check the barrel, read the paperwork and put the brush to work. Both buildings appear in newly generated Overworld terrain with structures enabled. Finding one is optional.

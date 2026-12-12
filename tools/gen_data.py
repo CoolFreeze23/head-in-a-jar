@@ -11,6 +11,11 @@ def write(path, data):
     # Patchouli assets are now source files, also used by print_handbook.py.
     if path.startswith('assets/headinajar/patchouli_books/handbook/'):
         return
+    # Keep both jar conversions with the standard recipe in the vanilla book.
+    if path in ("data/headinajar/recipe/life_support_jar.json",
+                "data/headinajar/recipe/life_support_jar_from_compact.json",
+                "data/headinajar/recipe/life_support_jar_from_reduced.json"):
+        data["group"] = "headinajar:life_support_jar"
     p = os.path.join(RES, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
