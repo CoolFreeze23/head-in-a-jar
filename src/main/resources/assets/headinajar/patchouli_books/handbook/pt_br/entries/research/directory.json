@@ -1,16 +1,22 @@
 {
-  "name": "Cadastro de Pessoal",
+  "name": "Cadastro",
   "icon": "headinajar:dna_sequencer",
   "category": "headinajar:research",
   "sortnum": 22,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Abra um $(item)Sequenciador de DNA$() e aperte a aba $(l)Cadastro$(): as 82 criaturas por departamento, cada uma com seu ovo. A célula ganha carimbo quando a equipe $(l)colhe$() a espécie, $(l)põe a cabeça$() no pote ou a $(l)monta$() como hospedeiro. Colegas de equipe dividem um Cadastro; sozinho, é seu."
+      "text": "Abra o Sequenciador de DNA e escolha $(l)Cadastro$().$(br2)As 82 espécies vanilla ficam por setor. Mods ganham fileiras extras.$(br2)A equipe divide um cadastro. Se joga só, ele é todo seu."
     },
     {
       "type": "patchouli:text",
-      "text": "Aponte uma célula: sangue, ferramenta, genes e leituras, cargo e pote. Célula em branco dá uma pista. Três são $(l)[CONFIDENCIAL]$() até cadastradas. 10 espécies: um memorando. 25 em potes: $(l)Caça-Talentos$(). As 77 espécies cadastradas colhidas: $(l)Censo Completo$().$(br2)$(o)Toda vaga será preenchida.$()"
+      "text": "$(l)Colete$(), $(l:headinajar:staffing/saw)ponha no pote$(/l) ou $(l:headinajar:staffing/riding)monte$(/l) a espécie.$(br2)Aponte para ver sangue, coleta, genes, leituras, cargo e pote.$(br2)Vazios dão pistas. Três ficam em sigilo até o registro. Tente $(l:headinajar:research/fossil_record)fósseis$(/l).",
+      "title": "Ganhe o carimbo"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)10 com carimbo$()$(br)Um memorando.$(br2)$(l)25 espécies no pote$()$(br)Caça-Talentos.$(br2)$(l)77 com amostra$()$(br)Censo Completo conta só a lista original.$(br2)$(o)Toda vaga será preenchida.$()",
+      "title": "Metas"
     }
   ]
 }

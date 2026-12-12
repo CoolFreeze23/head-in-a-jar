@@ -1,52 +1,62 @@
 {
-  "name": "Pares Nomeados",
+  "name": "Pares de genes",
   "icon": "headinajar:serum_cassette",
   "category": "headinajar:research",
   "sortnum": 21,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Um par na mesma fita tem nome. Sinergia soma 10 de estabilidade; conflito tira 15. Aponte para Est na Emendadora para ler os pares da fita. Quase todo par novo só cabe em hospedeiro ou Porta Genética: o soro do corpo leva carga 3."
+      "text": "Aponte para $(l)Est$() no $(l:headinajar:research/splicing)Emendador$(/l).$(br)$(l)Sinergia +10$()$(br)$(item)Múmia$() · Morto-Vivo + Curtido ao Sol$(br)$(l)Conflito −15$()$(br)Núcleo de Blaze $(item)+$() Regeneração de Axolote$(br2)Peso acima de 3 pede hospedeiro ou Porta Genética."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Sinergias (+10)$()$(br)A Aranha Completa: Escalada de Aranha + Bolsa de Veneno$(br)Salto às Cegas: Piscar do Ender + Ecolocalização$(br)Expediente na Lava: Núcleo de Blaze + Solas de Lavagante$(br)Luz de Plantão: Células Brilhantes + Olhos de Gato"
+      "title": "Sinergia +10 · 1",
+      "text": "$(item)A Aranha Completa$() · Escalada de Aranha + Bolsa de Veneno$(br)$(item)Salto às Cegas$() · Piscar do Ender + Ecolocalização$(br2)$(item)Expediente na Lava$() · Núcleo de Blaze + Solas de Lavagante$(br)$(item)Luz de Plantão$() · Células Brilhantes + Olhos de Gato"
     },
     {
       "type": "patchouli:text",
-      "text": "Aríete: Estrutura de Golem + Presas de Hoglin$(br)Invernada: Lã + Pelagem Ártica$(br)Abominável: Rastro de Neve + Pelagem Ártica$(br)Múmia: Morto-Vivo + Curtido ao Sol$(br)Caravana: Glândula de Cuspe + Trago do Anoitecer"
+      "title": "Sinergia +10 · 2",
+      "text": "$(item)Aríete$() · Estrutura de Golem + Presas de Hoglin$(br)$(item)Invernada$() · Lã + Pelagem Ártica$(br2)$(item)Abominável$() · Rastro de Neve + Pelagem Ártica$(br)$(item)Caravana$() · Glândula de Cuspe + Trago do Anoitecer"
     },
     {
       "type": "patchouli:text",
-      "text": "Naja Cuspideira: Glândula de Cuspe + Bolsa de Veneno$(br)Alarme Antecipado: Imitação + Ecolocalização$(br)Biólogo de Campo: Faro Fino + Ecolocalização$(br)Floricultura: Polinizador + Glândulas de Ensopado"
+      "title": "Sinergia +10 · 3",
+      "text": "$(item)Naja Cuspideira$() · Glândula de Cuspe + Bolsa de Veneno$(br)$(item)Alarme Antecipado$() · Imitação + Ecolocalização$(br)$(item)Biólogo de Campo$() · Faro Fino + Ecolocalização$(br)$(item)Floricultura$() · Polinizador + Glândulas de Ensopado"
     },
     {
       "type": "patchouli:text",
-      "text": "Raizeiro: Tolerância a Poções + Glândulas de Ensopado$(br)Casca-Grossa: Retranca + Casco de Tartaruga$(br)Dar um Gelo: Braço de Arqueiro + Flechas de Geada$(br)Javali Solto: Fúria + Presas de Hoglin"
+      "title": "Sinergia +10 · 4",
+      "text": "$(item)Raizeiro$() · Tolerância a Poções + Glândulas de Ensopado$(br)$(item)Casca-Grossa$() · Retranca + Casco de Tartaruga$(br2)$(item)Dar um Gelo$() · Braço de Arqueiro + Flechas de Geada$(br)$(item)Javali Solto$() · Fúria + Presas de Hoglin"
     },
     {
       "type": "patchouli:text",
-      "text": "Berço de Ouro: Padrão-Ouro + Podridão Dourada$(br)Serviço Comunitário: Reabilitado + Sangue de Herói$(br)Fura-Parede: Atravessar + Pulmões de Pedra$(br)Correio Aéreo: Disparo Levitante + Corrente de Breeze$(br)Demolição: Trator + Estrutura de Golem"
+      "title": "Sinergia +10 · 5",
+      "text": "$(item)Berço de Ouro$() · Padrão-Ouro + Podridão Dourada$(br)$(item)Serviço Comunitário$() · Reabilitado + Sangue de Herói$(br2)$(item)Fura-Parede$() · Atravessar + Pulmões de Pedra$(br)$(item)Correio Aéreo$() · Disparo Levitante + Corrente de Breeze"
     },
     {
       "type": "patchouli:text",
-      "text": "Chefe da Invasão: Fileira de Presas + Arrombamento$(br)Caçador Noturno: Bote na Neve + Olhos de Gato$(br)Batimetria: Passo de Ressaca + Guelras$(br)Chororô: Glândulas Chorosas + Olho de Guardião$(br)Alpino: Cascos de Montanha + Salto de Coelho"
+      "title": "Sinergia +10 · 6",
+      "text": "$(item)Demolição$() · Trator + Estrutura de Golem$(br)$(item)Chefe da Invasão$() · Fileira de Presas + Arrombamento$(br2)$(item)Caçador Noturno$() · Bote na Neve + Olhos de Gato$(br)$(item)Batimetria$() · Passo de Ressaca + Guelras"
     },
     {
       "type": "patchouli:text",
-      "text": "Lavou a Alma: Nas Nuvens + Glândulas Chorosas$(br)Prata da Casa: Pátina + Estrutura de Golem$(br)$(l)Conflitos (-15)$()$(br)Núcleo de Blaze + Guelras$(br)Núcleo de Blaze + Regeneração de Axolote$(br)Piscar do Ender + Estrutura de Golem"
+      "title": "Sinergia +10 · 7",
+      "text": "$(item)Chororô$() · Glândulas Chorosas + Olho de Guardião$(br)$(item)Alpino$() · Cascos de Montanha + Salto de Coelho$(br2)$(item)Lavou a Alma$() · Nas Nuvens + Glândulas Chorosas$(br)$(item)Prata da Casa$() · Pátina + Estrutura de Golem"
     },
     {
       "type": "patchouli:text",
-      "text": "Glândula de Creeper + Casco de Tartaruga$(br)Olhos de Gato + Ecolocalização$(br)Bote na Neve + Salto de Coelho$(br)Retranca + Escalada de Aranha$(br)Digestão de Pérolas + Piscar do Ender$(br)Pelagem Ártica + Núcleo de Blaze"
+      "title": "Conflito −15 · 1",
+      "text": "Núcleo de Blaze $(item)+$() Guelras$(br)Piscar do Ender $(item)+$() Estrutura de Golem$(br)Glândula de Creeper $(item)+$() Casco de Tartaruga$(br)Olhos de Gato $(item)+$() Ecolocalização$(br)Bote na Neve $(item)+$() Salto de Coelho$(br)Retranca $(item)+$() Escalada de Aranha"
     },
     {
       "type": "patchouli:text",
-      "text": "Rastro de Neve + Núcleo de Blaze$(br)Morto-Vivo + Regeneração de Axolote$(br)Arrombamento + Sangue de Herói$(br)Reabilitado + Arrombamento$(br)Força Bruta + Padrão-Ouro$(br)Flechas de Esporos + Flechas de Geada"
+      "title": "Conflito −15 · 2",
+      "text": "Digestão de Pérolas $(item)+$() Piscar do Ender$(br)Pelagem Ártica $(item)+$() Núcleo de Blaze$(br)Rastro de Neve $(item)+$() Núcleo de Blaze$(br)Morto-Vivo $(item)+$() Regeneração de Axolote$(br)Arrombamento $(item)+$() Sangue de Herói$(br)Atravessar $(item)+$() Estrutura de Golem"
     },
     {
       "type": "patchouli:text",
-      "text": "Língua + Glândula de Cuspe$(br)Trator + Polinizador$(br)Atravessar + Estrutura de Golem$(br)Nas Nuvens + Núcleo de Blaze"
+      "title": "Conflito −15 · 3",
+      "text": "Força Bruta $(item)+$() Padrão-Ouro$(br)Flechas de Esporos $(item)+$() Flechas de Geada$(br)Língua $(item)+$() Glândula de Cuspe$(br2)Trator $(item)+$() Polinizador$(br)Reabilitado $(item)+$() Arrombamento$(br)Nas Nuvens $(item)+$() Núcleo de Blaze"
     }
   ]
 }

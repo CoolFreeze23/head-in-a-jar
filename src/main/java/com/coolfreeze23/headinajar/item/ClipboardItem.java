@@ -117,7 +117,8 @@ public class ClipboardItem extends Item {
             return Refusals.deny(player, here, "clipboard.outside", Workforce.radius());
         }
         // 0.8.4: the site's Inbox, opened (Sneak + Use on a copper Drop-Off) and closed (the Inbox)
-        Boolean inbox = com.coolfreeze23.headinajar.copper.Inbox.mark(player, level, board, o, pos);
+        Boolean inbox = com.coolfreeze23.headinajar.copper.Inbox.mark(player, level, board, o, pos,
+                () -> canMarkContainer(player, hand, pos, hit));
         if (inbox != null) return inbox;
         // a mark again: unmark it
         Order.Stop stop = o.stopAt(pos);
@@ -147,9 +148,7 @@ public class ClipboardItem extends Item {
                 || level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null;
         if (container) {
             // opening is what a claim protects: ask as if the player were opening it
-            PlayerInteractEvent.RightClickBlock ask = new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit);
-            NeoForge.EVENT_BUS.post(ask);
-            if (ask.isCanceled() || ask.getUseBlock() == net.neoforged.neoforge.common.util.TriState.FALSE) {
+            if (!canMarkContainer(player, hand, pos, hit)) {
                 return Refusals.deny(player, here, "clipboard.not_yours");
             }
             if (o.stops().size() >= Order.MAX_STOPS) return Refusals.deny(player, here, "clipboard.full", Order.MAX_STOPS);
@@ -175,6 +174,20 @@ public class ClipboardItem extends Item {
         player.displayClientMessage(Component.translatable("message.headinajar.clipboard.area", a.sizeX(), a.sizeZ()), true);
         scribble(level, pos);
         return true;
+    }
+
+    /** Binding is a convenience, never a transferable permission to change the site. */
+    public static boolean mayChangeSite(ServerPlayer player, ServerLevel level, GlobalPos site, BlockPos pos) {
+        if (!site.dimension().equals(level.dimension()) || player.level() != level || !player.mayBuild()
+                || !level.mayInteract(player, pos) || !level.mayInteract(player, site.pos())) return false;
+        TimeClockBlockEntity clock = com.coolfreeze23.headinajar.staff.work.Sites.clock(level, site);
+        return clock != null && clock.trusts(player);
+    }
+
+    private static boolean canMarkContainer(ServerPlayer player, InteractionHand hand, BlockPos pos, BlockHitResult hit) {
+        PlayerInteractEvent.RightClickBlock ask = new PlayerInteractEvent.RightClickBlock(player, hand, pos, hit);
+        NeoForge.EVENT_BUS.post(ask);
+        return !ask.isCanceled() && ask.getUseBlock() != net.neoforged.neoforge.common.util.TriState.FALSE;
     }
 
     private static boolean bind(ServerPlayer player, ItemStack board, TimeClockBlockEntity clock) {

@@ -15,7 +15,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
-import java.util.Set;
 
 /**
  * The Noggin & Sons Courier: the safety net for a head stranded away from its body. From the jar menu (or
@@ -26,6 +25,11 @@ import java.util.Set;
  */
 public final class Courier {
     public static final int DELIVERY_TICKS = 600;
+    /** Shared by the booking and the live quote on the jar menu. */
+    public static int fee(JarState state) {
+        return Math.min(state.charge(), JarState.maxCharge() / 5);
+    }
+
     public static final String KEY = "headinajar_courier";
     /** The charge the booking took, for a refund. */
     public static final String FEE = "headinajar_courier_fee";
@@ -58,7 +62,7 @@ public final class Courier {
         if (player.getPersistentData().getInt(KEY) > 0) return "courier.headinajar.on_its_way";
         player.getPersistentData().putInt(KEY, DELIVERY_TICKS);
         int before = state.charge();
-        state.setCharge(state.charge() - JarState.maxCharge() / 5);
+        state.setCharge(before - fee(state));
         player.getPersistentData().putInt(FEE, before - state.charge());
         player.getPersistentData().putInt(SEARCH, SEARCH_TICKS);
         holdChunk(player, body);
@@ -141,7 +145,7 @@ public final class Courier {
             player.displayClientMessage(Component.translatable("courier.headinajar.lost", Component.translatable("block.headinajar.body_printer")), false);
             return false;
         }
-        if (!body.isAlive()) {
+        if (!body.isAlive() || !player.getUUID().equals(body.ownerId())) {
             refund(player);
             player.displayClientMessage(Component.translatable("courier.headinajar.lost", Component.translatable("block.headinajar.body_printer")), false);
             return false;
@@ -159,20 +163,24 @@ public final class Courier {
             if (player.tickCount % 20 == 0) holdChunk(player, record);
             return false;
         }
+        ServerLevel here = player.serverLevel();
+        Vec3 to = ghast == null ? landing(player, body) : new Vec3(ghast.getX(), ghast.getBoundingBox().maxY, ghast.getZ());
+        if (to == null || body.isVehicle()) return retry(player, record);
+        if (body.isPassenger()) body.stopRiding();
+        if (body.isPassenger()) return retry(player, record);
+
+        HeadlessBody arrived = transfer(body, here, to, player.getYRot() + (ghast == null ? 180 : 0));
+        if (arrived == null) return retry(player, record);
+        registry.setBody(player.getUUID(), new HeadRegistry.Body(arrived.getUUID(), HeadRegistry.Spot.of(arrived), arrived.isCorpse()));
+        FormActions.state(player).setBody(arrived.getUUID());
+        if (ghast != null && !com.coolfreeze23.headinajar.airship.Airship.keepSeat(arrived, ghast)) {
+            return retry(player, registry.body(player.getUUID()));
+        }
         player.getPersistentData().remove(KEY);
         player.getPersistentData().remove(FEE);
         player.getPersistentData().remove(SEARCH);
         player.getPersistentData().remove(HELD);
-        if (ghast != null) return seat(player, registry, record, body, ghast);
-        Vec3 look = player.getLookAngle().multiply(1, 0, 1);
-        Vec3 to = player.position().add(look.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : look.normalize().scale(1.5));
-        ServerLevel here = player.serverLevel();
-        body.teleportTo(here, to.x, player.getY(), to.z, Set.of(), player.getYRot() + 180, 0);
-        var moved = here.getEntity(record.entity());
-        if (moved instanceof HeadlessBody arrived) {
-            registry.setBody(player.getUUID(), new HeadRegistry.Body(arrived.getUUID(), HeadRegistry.Spot.of(arrived), record.corpse()));
-            FormActions.state(player).setBody(arrived.getUUID());
-        }
+        if (ghast != null) return seat(player, record, arrived, ghast);
         here.sendParticles(ParticleTypes.CLOUD, to.x, player.getY() + 1, to.z, 20, 0.4, 0.8, 0.4, 0.02);
         here.playSound(null, BlockPos.containing(to), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1, 1.2f);
         // a corpse is not walked into with the Swap key: it takes the Suture Kit
@@ -182,23 +190,58 @@ public final class Courier {
         return true;
     }
 
-    /**
-     * 3.17: the body is seated in a free seat aboard the jar's happy ghast, behind whoever is in front (it is never the
-     * first passenger: the jar is aboard), a little damp, with the Courier's puff and a drip. A corpse is seated too.
-     */
-    private static boolean seat(ServerPlayer player, HeadRegistry registry, HeadRegistry.Body record, HeadlessBody body,
+    private static boolean retry(ServerPlayer player, HeadRegistry.Body record) {
+        int search = player.getPersistentData().getInt(SEARCH);
+        if (search > 0) {
+            player.getPersistentData().putInt(SEARCH, search - 1);
+            player.getPersistentData().putInt(KEY, 1);
+            holdChunk(player, record);
+        } else {
+            refund(player);
+            player.displayClientMessage(Component.translatable("courier.headinajar.lost",
+                    Component.translatable("block.headinajar.body_printer")), false);
+        }
+        return false;
+    }
+
+    private static Vec3 landing(ServerPlayer player, HeadlessBody body) {
+        ServerLevel here = player.serverLevel();
+        Vec3 forward = player.getLookAngle().multiply(1, 0, 1);
+        if (forward.lengthSqr() < 1e-4) forward = new Vec3(1, 0, 0);
+        forward = forward.normalize().scale(1.5);
+        for (int i = 0; i < 8; i++) {
+            Vec3 spot = player.position().add(forward.yRot((float) (i * Math.PI / 4)));
+            var box = body.getBoundingBox().move(spot.subtract(body.position()));
+            if (here.getWorldBorder().isWithinBounds(box) && here.noCollision(body, box)
+                    && (!player.onGround() || !here.noBlockCollision(body, box.move(0, -0.25, 0)))) return spot;
+        }
+        return null;
+    }
+
+    private static HeadlessBody transfer(HeadlessBody body, ServerLevel here, Vec3 to, float yaw) {
+        HeadlessBody arrived = body;
+        if (body.level() != here) {
+            // Vanilla teleport removes the source before checking the destination join.
+            if (here.getEntity(body.getUUID()) != null) return null;
+            arrived = com.coolfreeze23.headinajar.registry.ModRegistry.HEADLESS_BODY.get().create(here);
+            if (arrived == null) return null;
+            arrived.restoreFrom(body);
+            arrived.moveTo(to.x, to.y, to.z, yaw, 0);
+            if (!here.addFreshEntity(arrived)) return null;
+        } else {
+            body.moveTo(to.x, to.y, to.z, yaw, 0);
+        }
+        if (!arrived.isAlive() || here.getEntity(body.getUUID()) != arrived) return null;
+        if (body != arrived) body.setRemoved(net.minecraft.world.entity.Entity.RemovalReason.CHANGED_DIMENSION);
+        arrived.setYHeadRot(yaw);
+        arrived.setDeltaMovement(Vec3.ZERO);
+        arrived.fallDistance = 0;
+        return arrived;
+    }
+
+    private static boolean seat(ServerPlayer player, HeadRegistry.Body record, HeadlessBody arrived,
                                 net.minecraft.world.entity.LivingEntity ghast) {
         ServerLevel here = player.serverLevel();
-        body.teleportTo(here, ghast.getX(), ghast.getBoundingBox().maxY, ghast.getZ(), Set.of(), player.getYRot(), 0);
-        var moved = here.getEntity(record.entity());
-        if (!(moved instanceof HeadlessBody arrived)) return false;
-        if (!com.coolfreeze23.headinajar.airship.Airship.keepSeat(arrived, ghast)) {
-            // the seat went in the same tick: set down beside the jar, as on the ground
-            Vec3 to = player.position().add(1.5, 0, 0);
-            arrived.teleportTo(to.x, player.getY(), to.z);
-        }
-        registry.setBody(player.getUUID(), new HeadRegistry.Body(arrived.getUUID(), HeadRegistry.Spot.of(arrived), record.corpse()));
-        FormActions.state(player).setBody(arrived.getUUID());
         int seat = ghast.getPassengers().indexOf(arrived) + 1;
         Vec3 at = arrived.position().add(0, 1, 0);
         here.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 20, 0.4, 0.6, 0.4, 0.02);

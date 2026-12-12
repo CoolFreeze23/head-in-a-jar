@@ -95,6 +95,7 @@ public class TimeClockBlock extends Block implements EntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level.isClientSide || !(level.getBlockEntity(pos) instanceof TimeClockBlockEntity clock)) return;
+        if (level instanceof ServerLevel server) clock.clearSiteSettings(server);
         if (placer instanceof Player p) clock.setOwner(p);
         clock.registerSite();
         if (placer instanceof ServerPlayer p) com.coolfreeze23.headinajar.clarity.Memos.send(p, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_CLOCK);

@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Os óculos alcançam $(l)48$() blocos (Mk I), $(l)160$() (Mk II), $(l)640$() (Mk III) ou a dimensão inteira (Quânticos). O sinal é cheio até a metade e some na borda. Perto do Bloqueador de Sinal ligado de outro (16 blocos), cai a 30%%. Voltar ao corpo pede mais de 20%%."
+      "text": "$(l)Óculos em blocos$()$(br)Mk I, 48$(br)Mk II, 160$(br)Mk III, 640$(br)Quânticos, toda a dimensão.$(br)Pleno até a metade, 0 no fim. Volte com mais de 20%%.$(br)Bloqueador alheio ligado a até 16 blocos deixa 30%% do sinal."
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:relay_mast",
-      "text": "Um mastro ligado passa a conexão: da cabeça ao mastro no alcance dos óculos, e de mastro em mastro até o corpo em $(l)96$() blocos ($(l)192$() no Mk II). Cada um custa 3%%. Gasta 1 FE/t."
+      "text": "Primeiro mastro no alcance dos óculos a partir da cabeça. Entre mastros e até o corpo, deixe até 96 blocos ou 192 no Mk II.$(br2)Cada mastro custa 1 FE/t e 3%% do sinal."
     }
   ]
 }

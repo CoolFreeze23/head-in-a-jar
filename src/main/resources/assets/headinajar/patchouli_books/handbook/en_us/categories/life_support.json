@@ -1,6 +1,6 @@
 {
   "name": "Life Support",
-  "description": "Saline, glass and spare bodies: keeping a head alive.",
+  "description": "Refill saline, patch cracked glass and dock your head. If the body is beyond repair, print another.",
   "icon": "headinajar:saline_bottle",
   "sortnum": 3
 }

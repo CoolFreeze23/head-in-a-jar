@@ -7,26 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:surgical_saw",
-      "text": "Use numa criatura com metade da vida ou menos: o corpo fica de pé como $(l)hospedeiro$(). Com um pote na outra mão, fica a $(l)cabeça$()."
+      "text": "Use a serra com a criatura na metade da vida ou menos. É preciso ter mãos.$(br2)$(l)Outra mão$()$(br)Sem pote → $(l:headinajar:staffing/riding)corpo$(/l)$(br)Pote vazio → $(l:headinajar:staffing/desk)cabeça$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Quem Dá o Quê$()$(br)Qualquer pote leva a cabeça, e o corpo cai.$(br)$(l)Só cabeça$(), num pote, que leva tudo: slime, cubo de magma, shulker, vex, abelha, traça, endermite, girino.",
-      "title": "Formulário 4-S"
+      "text": "Use um Pote de Suporte Vital que comporte a cabeça. O corpo cai.$(br2)Estes vão inteiros e sempre exigem pote.$(br2)Slime, cubo de magma, shulker, vex, abelha, traça, endermite e girino.",
+      "title": "4-S · Escolha"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Cabeças grandes$(): Pote de Suporte Vital Reforçado ou maior para warden, guardião-ancião, hoglin, zoglin, farejador ou slime médio; Executivo para ghast, devastador ou slime grande.",
-      "title": "Formulário 4-S (2)"
+      "text": "$(l)Reforçado ou maior$()$(br)Warden, guardião-ancião, hoglin, zoglin e farejador.$(br2)$(l)Executivo$()$(br)Ghast e devastador.$(br2)$(l)Slime ou cubo de magma$()$(br)2 pede Reforçado. 4+ pede Executivo.",
+      "title": "Cabeças grandes"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Nada$(): o Dragão, o Wither, outros chefões, filhotes, criaturas com nome, bichos dos outros, hospedeiros, suportes de armadura.$(br)Corte recusado não custa nada.",
-      "title": "Formulário 4-S (3)"
+      "text": "Nada de jogadores, chefões (Dragão e Wither incluídos), filhotes, bichos com etiqueta de nome, pets alheios, hospedeiros ou suportes de armadura.$(br2)Sem corte, sem desgaste. O pote é seu.",
+      "title": "Recusas"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Golem de neve$(): o primeiro corte tira a abóbora. Serre de novo para a cabeça.$(br2)$(l)Filhotes$(): volte quando crescer. Um servidor pode permitir."
+      "text": "$(l)Golem de neve$()$(br)Sai a abóbora. Serre de novo pela cabeça.$(br2)$(l)Filhotes$()$(br)Volte quando crescerem, a menos que o servidor permita.$(br2)O $(l:headinajar:staffing/personnel)nome da ficha$(/l) não é etiqueta.",
+      "title": "Exceções"
     }
   ]
 }

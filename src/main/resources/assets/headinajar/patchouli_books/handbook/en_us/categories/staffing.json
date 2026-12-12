@@ -1,6 +1,6 @@
 {
-  "name": "Temporary Staffing",
-  "description": "Bodies on loan: hosts and robot shells.",
+  "name": "Staff & Hosts",
+  "description": "Borrow a body, hire a crew and keep the Time Clock running. Payroll includes the undead.",
   "icon": "headinajar:surgical_saw",
   "sortnum": 7
 }

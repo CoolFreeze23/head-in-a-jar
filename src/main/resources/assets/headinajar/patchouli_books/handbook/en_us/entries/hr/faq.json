@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Can I drink the saline?$() No.$(br2)$(l)Can a jar sit in the chair?$() No, but it can look at the panel.$(br2)$(l)Can my body take a portal?$() Only carrying its head, or over an Entangled Pair. A jar takes any."
+      "text": "$(l)Drink saline?$() No.$(br2)$(l)Sit in the chair as a jar?$() No. You can admire the panel.$(br2)$(l)Take a portal?$() Jars can. A linked body must carry its head or use an Entangled Pair."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)What if my jar breaks?$() A real death: modules, goggles and collar drop, and you respawn whole. The jar menu's Let Go button does this on purpose.$(br)$(l)Can I saw a colleague?$() No. Nor bosses, named creatures, others' pets or hosts."
+      "text": "$(l)If the jar breaks$()$(br)You die, drop modules, goggles and camera, then respawn whole. $(l:headinajar:jar/jar_menu)Let Go$(/l) does it on purpose.$(br2)$(l)Saw a colleague?$()$(br)No. The $(l:headinajar:staffing/saw)saw$(/l) also spares bosses, named mobs, others' pets and hosts.",
+      "title": "Broken glass"
     }
   ]
 }

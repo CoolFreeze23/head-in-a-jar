@@ -1,5 +1,5 @@
 {
-  "name": "Pranchetas e Cartões",
+  "name": "Cartões de Tarefa",
   "icon": "headinajar:clipboard",
   "category": "headinajar:staffing",
   "sortnum": 14,
@@ -7,24 +7,32 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:clipboard",
-      "text": "Use a Prancheta no seu relógio para vinculá-la. Use um recipiente no local: uma $(l)Coleta$(). $(k:key.sneak) e use um: uma $(l)Entrega$(). Use dois outros blocos: os cantos de uma área."
+      "text": "Use a Prancheta no seu $(l:headinajar:staffing/time_clock)Relógio de Ponto$(/l).$(br)$(l)Coleta$() Use num recipiente do local.$(br)$(l)Entrega$() Segure $(k:key.sneak) e use num recipiente."
     },
     {
       "type": "patchouli:text",
-      "text": "Use no ar: escolha a tarefa, um filtro por Entrega, um nome e $(l)Imprimir$(): uma folha vira Cartão de Tarefa. Ponha os cartões no Quadro de Tarefas, ou entregue um na mão."
+      "text": "Para roça ou cercado, marque dois cantos opostos, até 16 × 16.$(br2)Use a Prancheta no ar. Escolha a tarefa, dê um nome e filtre as Entregas. Com uma folha, aperte $(l)Imprimir$().",
+      "title": "Imprimir cartão"
     },
     {
       "type": "patchouli:text",
-      "text": "Quem está parado pega o primeiro cartão que sabe fazer com menos gente nele: um cartão, oito; oito cartões, um para cada.$(br2)Campos e cercados têm no máximo 16 por 16."
+      "text": "Dê o cartão a alguém ou ponha no Quadro de Tarefas.$(br2)Quem está livre pega o primeiro cartão que sabe fazer com menos gente. Um cartão ocupa oito pessoas. Oito dão um para cada.",
+      "title": "Dar trabalho"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Tarefas$()$(br)$(l)Transporte$(): da Coleta à Entrega$(br)$(l)Triagem$(): uma Coleta, por filtro$(br)$(l)Lavoura$(): colheita madura, replantada; ovelhas e vacas no cercado$(br)$(l)Segurança$(): ronda e expulsa hostis",
-      "title": "Formulário 4-J"
+      "text": "$(l)Transporte$() Da Coleta à Entrega.$(br)$(l)Triagem$() Uma Coleta, por filtro.$(br)$(l)Lavoura$() Colhe, replanta e cuida de ovelhas e vacas no cercado.$(br)$(l)Segurança$() Faz ronda e expulsa hostis.",
+      "title": "4-J · Tarefas"
     },
     {
       "type": "patchouli:text",
-      "text": "Cada espécie tem aptidões: zumbi não lê etiqueta, gato tem uma função, quem voa voa. Funcionário desmotivado arquiva errado um item em vinte. Ninguém pisoteia, quebra bloco ou sai do local.$(br2)$(o)Cartão de Tarefa é promessa. A equipe cumpre promessas. Quase sempre.$()"
+      "text": "$(l)Garimpo$() Marque até 16 × 16 para o farejador cavar.$(br2)$(l)Triagem Terceirizada$() Com Vanilla Backport, o golem de cobre usa a própria mesa.$(br2)Zumbi lê figuras. Marque a Entrega com um caco.",
+      "title": "Especialistas"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Confira o $(l:headinajar:staffing/pay)moral$(/l). Desmotivados erram 1 em 20 itens. Gatos têm uma função. Quem voa voa.$(br2)Ninguém pisa na roça, quebra blocos ou sai do local.$(br2)$(o)A equipe cumpre o que promete. Quase sempre.$()",
+      "title": "Baú errado?"
     }
   ]
 }

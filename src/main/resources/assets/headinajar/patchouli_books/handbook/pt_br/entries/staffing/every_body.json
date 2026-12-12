@@ -1,27 +1,28 @@
 {
-  "name": "Todo Corpo Faz Algo",
+  "name": "Mais truques",
   "icon": "minecraft:wheat",
   "category": "headinajar:staffing",
   "sortnum": 11,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Truques$()$(br)Todo corpo vanilla faz algo com 50%% de sincronia:$(br)Mugido: vaca$(br)Fuçar: porco$(br)Desprender Lã: ovelha$(br)Cuspe: lhama$(br)Tocar o Sino: aldeão$(br)Escambo: piglin (um lingote de ouro)",
-      "title": "Formulário 9-T"
+      "text": "Todo hospedeiro vanilla ganha um truque com 50%% de $(l:headinajar:staffing/sync)sincronia$(/l).$(br2)$(l)Mugir$() Vaca$(br)$(l)Fuçar$() Porco$(br)$(l)Soltar lã$() Ovelha$(br)$(l)Cuspir$() Lhama$(br)$(l)Tocar sino$() Aldeão$(br)$(l)Escambo$() Piglin, uma barra de ouro",
+      "title": "9-T · Truques"
     },
     {
       "type": "patchouli:text",
-      "text": "Esquentar: lavagante, na lava$(br)Recolher: tartaruga$(br)Salto em Distância: sapo$(br)Bufar: gato$(br2)Com 75%%:$(br)Arrancada: camelo$(br)Empinar: cavalo, burro, mula",
-      "title": "Formulário 9-T (2)"
+      "text": "$(l)Aquecer$() Lavagante na lava$(br)$(l)Recolher$() Tartaruga$(br)$(l)Salto longo$() Sapo$(br)$(l)Bufar$() Gato$(br2)Veja $(l:headinajar:staffing/abilities)outras habilidades$(/l).$(br2)Sem pote, a galinha serrada corre em círculos a até 12 blocos do corte.",
+      "title": "Outros truques"
     },
     {
       "type": "patchouli:text",
-      "text": "Remendo: golem de ferro (um lingote de ferro)$(br)Uivo: lobo$(br)Faro de Tesouro: golfinho$(br2)Ouro e ferro saem dos seus bolsos.",
-      "title": "Formulário 9-T (3)"
+      "text": "75%% $(k:key.headinajar.secondary).$(br2)$(l)Arrancada$() Camelo$(br)$(l)Empinar$() Cavalo, burro, mula$(br)$(l)Remendo$() Golem de ferro, uma barra de ferro$(br)$(l)Uivo$() Lobo$(br)$(l)Faro de tesouro$() Golfinho$(br2)Você paga o metal.",
+      "title": "Secundária"
     },
     {
       "type": "patchouli:text",
-      "text": "Traços com 25%%: a ovelha toma metade do dano de queda; golens deixam o aldeão em paz, piglins o piglin. O lavagante anda na lava e o gato afasta phantoms, como sempre.$(br2)Galinha serrada sem pote corre em círculos onde foi cortada, nunca a mais de 12 blocos."
+      "text": "$(l)25%% de sincronia$()$(br)Ovelhas sofrem metade do dano de queda. Golens deixam aldeões em paz. Piglins poupam piglins.$(br2)Lavagantes andam na lava e gatos afastam phantoms como sempre.",
+      "title": "Traços do corpo"
     }
   ]
 }

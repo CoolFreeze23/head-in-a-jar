@@ -202,7 +202,9 @@ public final class ClockNet {
                             "", -1, Band.NONE.ordinal(), status, false));
                 }
                 if (type != null) {
-                    StaffTable.Wage wage = StaffTable.wage(type);
+                    StaffTable.Wage wage = d == null ? StaffTable.wage(type)
+                            : com.coolfreeze23.headinajar.staff.Grades.wage((Mob) e);
+                    wage = com.coolfreeze23.headinajar.copper.Mascot.raffle(clock, wage);
                     Item item = wage.item() != null ? wage.item() : wage.tag() == null ? null
                             : BuiltInRegistries.ITEM.getTag(wage.tag()).flatMap(s -> s.stream().findFirst()).map(h -> h.value()).orElse(null);
                     if (item != null && wage.count() > 0) owed.merge(BuiltInRegistries.ITEM.getKey(item), wage.count(), Integer::sum);

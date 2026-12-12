@@ -504,7 +504,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (trader == null) return;
         var trading = trader.getTradingPlayer();
         trader.setTradingPlayer(null);
-        if (trading instanceof ServerPlayer player && player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu) player.closeContainer();
+        if (trading instanceof ServerPlayer player && player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu menu
+                && menu.getOffers() == trader.getOffers()) player.closeContainer();
         CompoundTag tag = new CompoundTag();
         trader.saveWithoutId(tag);
         entity = tag;
@@ -528,6 +529,8 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     public boolean trade(ServerPlayer player) {
         if (entityType() != EntityType.VILLAGER || level == null) return false;
         if (trader != null && trader.getTradingPlayer() != null) return false;
+        // A menu can close and reopen before the block ticker runs.
+        settle();
         trader = EntityType.VILLAGER.create(level);
         if (trader == null) return false;
         trader.load(entity);
@@ -540,6 +543,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         trader.setTradingPlayer(player);
         trader.openTradingScreen(player, trader.getDisplayName(), trader.getVillagerData().getLevel());
         uses = uses(trader);
+        setChanged();
         // the push bell on the plinth's front
         level.blockEvent(worldPosition, getBlockState().getBlock(), EV_BELL, 0);
         return true;
@@ -635,17 +639,11 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         if (head.trader != null) {
             int now = uses(head.trader);
             if (head.uses >= 0 && now > head.uses) level.blockEvent(pos, state.getBlock(), EV_NOD, 0);
+            if (now != head.uses) head.setChanged();
             head.uses = now;
         }
         // trading has ended: keep what changed (uses, experience) and drop the stand-in
-        if (head.trader != null && head.trader.getTradingPlayer() == null) {
-            CompoundTag tag = new CompoundTag();
-            head.trader.saveWithoutId(tag);
-            head.entity = tag;
-            head.entityStamp = com.coolfreeze23.headinajar.supplier.Records.now();
-            head.trader = null;
-            head.setChanged();
-        }
+        if (head.trader != null && head.trader.getTradingPlayer() == null) head.settle();
         // its Personnel File: registered on the first tick after a load, its dawn, its badge
         com.coolfreeze23.headinajar.staff.StaffBlocks.tick(level, pos, head);
         // 0.8.2: its family photo, and an open eyeblossom watching it (Desk Dressing)
@@ -662,12 +660,14 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
 
     @Override
     public void setRemoved() {
+        settle();
         super.setRemoved();
         if (level instanceof ServerLevel server) DeskIndex.remove(server, this);
     }
 
     @Override
     public void onChunkUnloaded() {
+        settle();
         super.onChunkUnloaded();
         if (level instanceof ServerLevel server) DeskIndex.remove(server, this);
     }
@@ -693,8 +693,14 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putString("Type", type);
-        tag.put("Entity", entity);
-        com.coolfreeze23.headinajar.supplier.Records.put(tag, "Entity", entityStamp);
+        if (trader == null) {
+            tag.put("Entity", entity);
+            com.coolfreeze23.headinajar.supplier.Records.put(tag, "Entity", entityStamp);
+        } else {
+            // Save live offers during autosave without closing the merchant menu.
+            tag.put("Entity", trader.saveWithoutId(new CompoundTag()));
+            com.coolfreeze23.headinajar.supplier.Records.stamp(tag, "Entity");
+        }
         tag.putLong("LastRestock", lastRestock);
         // written only once known, so an old head's save keeps exactly its old keys until it is registered
         if (jar != null) tag.putString("Jar", jar);

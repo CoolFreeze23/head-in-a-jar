@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Os registros da $(l)Noggin & Sons (Holdings) Ltda., em liquidação$(), a firma de antes, mantidos pela $(l)DORIS$(), o sistema antes da DOLORES. Arquivados abaixo conforme aparecem. A Sede não responde por eles."
+      "text": "$(l)12 Fichas Funcionais$()$(br2)DORIS cuidava do arquivo da Noggin & Sons (Holdings) Ltda., em liquidação. DOLORES assumiu.$(br2)Após as 12, use qualquer ficha agachado para reler o recibo."
     },
     {
       "type": "patchouli:text",
-      "text": "Aparecem nas $(l)ruínas da trilha$(): uma pincelada em 20, ou uma escavação em 10 de farejador hospedeiro. Leia a $(item)Ficha Funcional$() (use-a): a primeira leitura a arquiva aqui, só sua. São doze. Manual impresso não cresce: guarde o papel."
+      "text": "$(l)Ruínas da trilha$()$(br)Taigas ou selvas. Pincel, 1 em 20. Cavar como $(l:headinajar:staffing/riding)farejador$(/l), 1 em 10. Desenterre o estandarte da filial para dobrar as chances.$(br2)Leia cada ficha logo e guarde o papel.",
+      "title": "Onde encontrar"
     },
     {
       "type": "patchouli:text",
@@ -62,7 +63,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O farejador está em período de experiência.",
+      "text": "Antes de haver um registro de pessoal, DORIS deu o nº 0000 a um ovo de farejador. O período de experiência começa ao nascer.",
       "title": "Fragmento 9",
       "advancement": "headinajar:fragment_9"
     },
@@ -80,9 +81,21 @@
     },
     {
       "type": "patchouli:text",
-      "text": "DORIS foi substituída. DORIS não foi consultada.$(br2)$(o)Não tenho nada a ver com a DORIS.$()",
+      "text": "DORIS foi substituída. DORIS não foi consultada.",
       "title": "Fragmento 12",
       "advancement": "headinajar:fragment_12"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ao fechar as filiais, enviamos a cabeça do Dr. Cornelius Noggin da terceira prateleira ao Quiosque de Devoluções. Ele mesmo assinou o recibo. O corpo ainda está pendente.",
+      "title": "Liquidação",
+      "advancement": "headinajar:company_history"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Os livros batiam. Os corpos, não. A nova firma ficou com o nome, a cadeira e a DOLORES. DORIS arquivou as fichas nas ruínas da trilha.$(br2)$(o)DOLORES: Não tenho nada a ver com a DORIS.$()",
+      "title": "Transferência",
+      "advancement": "headinajar:company_history"
     }
   ]
 }

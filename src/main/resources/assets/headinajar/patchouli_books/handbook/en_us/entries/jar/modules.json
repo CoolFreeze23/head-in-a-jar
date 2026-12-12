@@ -6,23 +6,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Moving$()$(li)Hop Springs: 60%% speed, 100 FE a hop$(li)Spider Legs: 80%%, steps up$(li)Suction Cups: climb walls$(li)Propeller: fly, 25 FE/t$(li)Water Jet: swim, 50 FE/t"
+      "text": "$(l)Get moving$()$(li)Hop Springs give 60%% speed for 100 FE a hop.$(li)Spider Legs step up blocks at 80%% speed.$(li)Suction Cups climb walls.$(li)Propeller flies for 25 FE/t.$(li)Water Jet swims for 50 FE/t."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Wheels$(): $(k:key.headinajar.drive) drops them; half speed, 10 FE/t moving.$(br2)Without Wheels the same key tips the jar on its side to roll, very slowly, for free."
+      "text": "Press $(k:key.headinajar.drive) to lower $(l)Wheels$(). Drive at half speed for 10 FE/t while moving.$(br2)Without Wheels, the same key tips the jar on its side to roll. Slow. Free. No reimbursement.",
+      "title": "Driving"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Reach$()$(li)Drill Bit: the arm mines 6x faster$(li)Magnet: pulls items in 6 blocks$(li)Telekinesis Module: $(k:key.headinajar.ability) grabs (500 FE) and holds (50 FE/t); attack throws (2,000 FE). No arm needed."
+      "text": "$(l)Drill Bit$()$(br)Mine 6 times faster with the arm.$(br)$(l)Magnet$()$(br)Pick up drops within 6 blocks.$(br2)$(l)Telekinesis Module$()$(br)No arm needed. Grab with $(k:key.headinajar.ability) for 500 FE. Hold for 50 FE/t. Attack to throw for 2,000 FE.",
+      "title": "Reach"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Defence$()$(li)Armour Plating: +6 armour$(li)Heat Shield: no fire harm, 100 FE/t$(li)Shock Lid: zaps hitters, 500 FE$(li)Self-Righting Gyro: no knockback$(li)Lacrimal Laser: $(k:key.headinajar.secondary), 4 damage, 1,500 FE"
+      "text": "$(l)Armour Plating$()$(br)Gain 6 armour.$(br2)$(l)Heat Shield$()$(br)Block fire damage for 100 FE/t.$(br2)$(l)Shock Lid$()$(br)Zap attackers for 500 FE per hit.$(br2)$(l)Self-Righting Gyro$()$(br)Stop knockback.",
+      "title": "Defence"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Upkeep$()$(li)Hub Antenna: +50%% range$(li)Saline Recycler: half saline$(li)Body Recall Beacon: body walks to you, 10 FE/t$(li)Life Sign Monitor: body's health$(br2)The rest: see the tooltips."
+      "text": "$(l)Lacrimal Laser$()$(br)Press $(k:key.headinajar.secondary) to deal 4 damage for 1,500 FE.$(br2)$(l)Body Recall Beacon$()$(br)Your body walks to you for 10 FE/t.$(br2)$(l)Life Sign Monitor$()$(br)Check your body's health on screen.",
+      "title": "Active duty"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Hub Antenna$()$(br)Gain 50%% link range while charged.$(br2)$(l)Saline Recycler$()$(br)Use half as much saline.$(br2)For other modules, read the item tooltips.",
+      "title": "Upkeep"
     }
   ]
 }

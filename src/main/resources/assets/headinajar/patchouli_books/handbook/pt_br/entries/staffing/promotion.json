@@ -1,24 +1,27 @@
 {
-  "name": "Promoção ao Conselho",
+  "name": "Promoção",
   "icon": "headinajar:life_support_jar",
   "category": "headinajar:staffing",
   "sortnum": 20,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Seu próprio $(l)Líder de Equipe$() vivo, um pote vazio do tamanho da cabeça na outra mão, a Serra Cirúrgica na mão principal: $(l)Use$(). A regra da meia vida é dispensada. Ele concordou."
+      "text": "$(l)Seu $(l:headinajar:staffing/grades)líder$(/l) vivo$()$(br2)Serra Cirúrgica na mão principal. Na outra, um pote vazio que comporte a cabeça. Use a serra.$(br2)Dispensa-se a meia vida. Ele concordou. Slimes e afins vão inteiros."
     },
     {
       "type": "patchouli:text",
-      "text": "Oito segundos: DOLORES faz a proposta, a equipe a 16 blocos para e assiste, um aceno, confete, o jingle, o corte, a campainha e \"Parabéns pela promoção.\"$(br2)Ninguém fere o candidato durante a cerimônia."
+      "text": "O candidato fica protegido por 8 s. A equipe a até 16 blocos para e assiste.$(br2)DOLORES faz a oferta. Um aceno, confete, jingle, corte e campainha.$(br2)$(o)Parabéns pela promoção.$()",
+      "title": "A cerimônia"
     },
     {
       "type": "patchouli:text",
-      "text": "Você fica com as duas metades. A $(l)cabeça$() rende metade a mais na Matriz Cerebral: três promovidas por Matriz, as outras no normal. O $(l)corpo$() fica de pé, hospedeiro com 50%% de sincronia com você."
+      "text": "$(l)Cabeça$() As três primeiras promovidas em cada $(l:headinajar:research/array)Matriz$(/l) geram 50%% mais FE. As demais rendem o normal.$(br2)$(l)Corpo$() Vira hospedeiro com 50%% de sincronia. Voltam o crachá e o capacete.",
+      "title": "Duas funções"
     },
     {
       "type": "patchouli:text",
-      "text": "Um Líder destacado é promovido pelo Quadro: $(l)Promover$() a até 8 blocos do relógio.$(br2)Nunca com uma Cadeira de Separação operando a 32 blocos, nunca durante greve. Slimes e afins vão inteiros.$(br2)$(o)O Conselho não aceita estagiários. Já tentou.$()"
+      "text": "Líder $(l:headinajar:staffing/secondment)destacado$(/l)? Aperte $(l)Promover$() no Quadro a até 8 blocos do relógio.$(br2)Só o dono promove. Sem greve nem cadeira operando a até 32 blocos.$(br2)$(o)O Conselho já tentou estagiários.$()",
+      "title": "Outros casos"
     }
   ]
 }

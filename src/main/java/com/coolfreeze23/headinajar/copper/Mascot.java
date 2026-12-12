@@ -71,8 +71,7 @@ public final class Mascot {
     /** The clock's Mascot: the statue nearest it within reach (loaded), or null. */
     @Nullable
     public static BlockEntity find(ServerLevel level, BlockPos clock) {
-        List<BlockEntity> all = StatueFiles.inBox(level, reach(clock));
-        return all.isEmpty() ? null : all.get(0);
+        return Copper.present() ? StatueFiles.nearest(level, reach(clock)) : null;
     }
 
     /**
@@ -81,10 +80,13 @@ public final class Mascot {
      * usual; the memo the first time.
      */
     public static void dawn(TimeClockBlockEntity c, ServerLevel level) {
+        dawn(c, level, find(level, c.getBlockPos()));
+    }
+
+    public static void dawn(TimeClockBlockEntity c, ServerLevel level, @Nullable BlockEntity statue) {
         if (!Copper.present()) return;
         long day = Staff.day(level);
         GlobalPos site = c.site();
-        BlockEntity statue = find(level, c.getBlockPos());
         int before = weekOn(site, day - 1);
         if (statue == null) {
             WEEKS.put(site, new long[]{day, -1});
@@ -174,11 +176,14 @@ public final class Mascot {
      * Month's +5, everyone else's -1 ("Bessie again.").
      */
     public static void morale(TimeClockBlockEntity c, Mob mob, StaffFile f) {
+        if (c.getLevel() instanceof ServerLevel level) morale(c, mob, f, find(level, c.getBlockPos()));
+    }
+
+    public static void morale(TimeClockBlockEntity c, Mob mob, StaffFile f, @Nullable BlockEntity statue) {
         if (!(c.getLevel() instanceof ServerLevel level) || !Copper.present()) return;
         int week = week(c);
         if (week == Copper.RUNNING) StaffBlocks.adjust(f, CRUNCH_MORALE);
         else if (week == Copper.SITTING) StaffBlocks.adjust(f, WELLNESS_MORALE);
-        BlockEntity statue = find(level, c.getBlockPos());
         MascotFile m = StatueFiles.mascot(statue);
         if (m == null || m.employee().isEmpty()) return;
         if (m.employee().get().equals(mob.getUUID())) {
@@ -200,6 +205,8 @@ public final class Mascot {
      */
     public static boolean clipboard(ServerPlayer player, ServerLevel level, BlockPos pos, GlobalPos site, Refuser here) {
         if (!player.isSecondaryUseActive()) return Refusals.deny(player, here, "clipboard.statue");
+        if (!com.coolfreeze23.headinajar.item.ClipboardItem.mayChangeSite(player, level, site, pos))
+            return Refusals.deny(player, here, "clipboard.not_yours");
         TimeClockBlockEntity c = site.dimension().equals(level.dimension()) ? Sites.clock(level, site) : null;
         BlockEntity mascot = c == null ? null : find(level, c.getBlockPos());
         if (mascot != null && mascot.getBlockPos().equals(pos)) return dedicate(player, level, c, mascot, here);

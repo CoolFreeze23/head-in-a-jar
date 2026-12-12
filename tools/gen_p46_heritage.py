@@ -118,18 +118,17 @@ FOSSIL_JEI = {
     'headinajar:fossilised_sample': (
         'One brushing in 15 at a desert well or pyramid, trail ruins or ocean ruins turns one up beside the find. '
         'A Centrifuge spins it in 12 s (3,000 FE) into a DNA Fraction of quality 30 to 50, of a creature fitting '
-        'the site. One in 20 is a creature Head Office has no record of. The Body Printer will not print it.',
+        'the site. Only desert and trail ruins finds have a 1 in 20 chance of a sealed file. The Body Printer will not print it.',
         'Uma pincelada em 15 num poço ou pirâmide do deserto, em ruínas da trilha ou oceânicas faz uma aparecer ao '
         'lado do achado. A Centrífuga a gira em 12 s (3.000 FE) numa Fração de DNA de qualidade 30 a 50, de uma '
-        'criatura do lugar. Uma em 20 é criatura de que a Sede não tem registro. A Impressora de Corpos não a '
+        'criatura do lugar. Só no deserto e nas ruínas da trilha há 1 chance em 20 de ficha sigilosa. A Impressora de Corpos não a '
         'imprime.'),
     'headinajar:personnel_record': (
-        'One brushing in 20 in trail ruins turns one up, or one dig in 10 by a sniffer host inside the ruin. Use it '
-        'to read it: the first reading files it, a page in the handbook\'s appendix. Twelve in all. Duplicates are '
-        'paper.',
-        'Uma pincelada em 20 nas ruínas da trilha faz um aparecer, ou uma escavação em 10 de um farejador hospedeiro '
-        'dentro da ruína. Use para ler: a primeira leitura o arquiva, uma página no apêndice do manual. São doze. '
-        'Cópia é só papel.'),
+        'Trail ruins give a 1 in 20 chance per brushing or 1 in 10 per sniffer host dig. Unearth a branch banner to double both. '
+        'Use each record as you find it. Finds favour unread numbers. After all twelve, sneak and use any record to reread the closing slip.',
+        'Nas ruínas da trilha, a chance é de 1 em 20 com pincel ou 1 em 10 ao cavar como farejador. Desenterre o estandarte '
+        'da filial para dobrar as chances. Leia cada ficha logo para achar números inéditos. Após as doze, use qualquer ficha '
+        'agachado para reler o recibo.'),
 }
 JEI_CENTRIFUGE_MORE = (' A Fossilised Sample spins in 12 s into a fossil fraction and its glass back.',
                        ' Uma Amostra Fossilizada gira em 12 s numa fração fóssil e devolve o vidro.')
@@ -156,10 +155,10 @@ FOSSIL_ENTRY = {
          'Deserto: cascoso, camelo ou coelho.$(br)Ruína oceânica morna: farejador, tartaruga ou golfinho.$(br)Fria: '
          'afogado, bacalhau ou lula.$(br)Ruínas da trilha: um bicho de terra que a equipe ainda não colheu.'),
         ('text',
-         'One fossil in 20 is a creature Head Office has no record of: a $(l)giant$() from a desert; from trail '
+         'Only desert and trail fossils have a 1 in 20 secret. Deserts give a $(l)giant$(); from trail '
          'ruins an $(l)illusioner$(), or a $(l)zombie horse$() where none walk the world. Read it, and its '
          '[REDACTED] cell is filed.',
-         'Um fóssil em 20 é criatura de que a Sede não tem registro: um $(l)gigante$() do deserto; das ruínas da '
+         'Só no deserto e nas ruínas da trilha, 1 em 20. Do deserto vem o $(l)gigante$(); das ruínas da '
          'trilha um $(l)ilusionista$(), ou um $(l)cavalo-zumbi$() onde nenhum anda no mundo. Leia, e a célula '
          '[SIGILOSO] é cadastrada.'),
         ('text',
@@ -237,34 +236,51 @@ TENANT_FRAGMENTS = [
     ('Payroll has been simplified. Staff without bodies will be paid half. Staff without heads will not be told.',
      'A folha de pagamento foi simplificada. Quem não tem corpo recebe metade. Quem não tem cabeça não vai ficar '
      'sabendo.'),
-    ('The sniffer is on probation.', 'O farejador está em período de experiência.'),
+    ('Before we had a staff register, DORIS gave No. 0000 to a sniffer egg. Probation starts at hatching.',
+     'Antes de haver um registro de pessoal, DORIS deu o nº 0000 a um ovo de farejador. O período de experiência começa ao nascer.'),
     ('A successor system has been ordered. It is called DOLORES. DORIS has been asked to train it.',
      'Um sistema sucessor foi encomendado. Chama-se DOLORES. Pediram à DORIS que a treinasse.'),
     ('The receivers have arrived. They have asked to see the books, and the bodies. Only one of these is in order.',
      'Os liquidantes chegaram. Pediram para ver os livros e os corpos. Só um dos dois está em ordem.'),
     ('DORIS has been replaced. DORIS was not consulted.', 'DORIS foi substituída. DORIS não foi consultada.'),
 ]
+# The liquidators speak separately from DORIS and from the optional DOLORES memos.
+TENANTS_RETURN = (
+    'When the branches closed, we sent Dr. Cornelius Noggin’s head from shelf three to the Returns Kiosk. '
+    'He signed for himself. His body is still outstanding.',
+    'Ao fechar as filiais, enviamos a cabeça do Dr. Cornelius Noggin da terceira prateleira ao Quiosque de Devoluções. '
+    'Ele mesmo assinou o recibo. O corpo ainda está pendente.')
+TENANTS_TRANSFER = (
+    'The books balanced. The bodies did not. The new firm kept the name, the chair and DOLORES. '
+    'DORIS filed the records in the trail ruins.',
+    'Os livros batiam. Os corpos, não. A nova firma ficou com o nome, a cadeira e a DOLORES. '
+    'DORIS arquivou as fichas nas ruínas da trilha.')
 TENANTS_LINES = [
     ('item.headinajar.personnel_record', 'Personnel Record (Fragment)', 'Ficha Funcional (Fragmento)'),
     ('item.headinajar.personnel_record.numbered', 'Personnel Record (Fragment %s)', 'Ficha Funcional (Fragmento %s)'),
     ('item.headinajar.personnel_record.from', 'Noggin & Sons (Holdings) Ltd., in liquidation',
      'Noggin & Sons (Holdings) Ltda., em liquidação'),
-    ('item.headinajar.personnel_record.how', 'Use to read it into the record.', 'Use para ler e arquivar.'),
+    ('item.headinajar.personnel_record.how', 'Use to file. After all 12, sneak and use to reread the closing slip.',
+     'Use para arquivar. Após as 12, use agachado para reler o recibo.'),
     ('item.headinajar.personnel_record.blank', 'This page is blank.', 'Esta página está em branco.'),
     ('doris.headinajar.from', '[Record] DORIS:', '[Registro] DORIS:'),
     ('doris.headinajar.fragment', 'Fragment %s: %s', 'Fragmento %s: %s'),
+    ('doris.headinajar.receivers', '[Receivers’ slip]', '[Recibo dos liquidantes]'),
+    ('doris.headinajar.return', *TENANTS_RETURN),
+    ('doris.headinajar.transfer', *TENANTS_TRANSFER),
 ] + [(f'doris.headinajar.fragment.{n}', en, pt) for n, (en, pt) in enumerate(TENANT_FRAGMENTS, 1)] + [
     ('message.headinajar.fragment.filed', 'Filed: Fragment %s. %s of %s on record.', 'Arquivado: Fragmento %s. %s de %s no acervo.'),
-    ('message.headinajar.fragment.duplicate', 'Fragment %s is already on file. Duplicates are paper.',
-     'O Fragmento %s já está arquivado. Cópia é só papel.'),
+    ('message.headinajar.fragment.duplicate', 'Fragment %s is on file. Pass it to a colleague.',
+     'Fragmento %s já arquivado. Passe a um colega.'),
     ('refusal.headinajar.fragment.blank', 'This record is blank. Archives has filed it anyway.',
      'Esta ficha está em branco. O Arquivo arquivou mesmo assim.'),
-    ('memo.headinajar.doris_first', 'This record predates me. Please file it under Not Our Problem.',
-     'Este registro é anterior a mim. Favor arquivar em Não É Problema Nosso.'),
+    ('memo.headinajar.doris_first', 'I inherited this archive. Please file it under Not Our Problem.',
+     'Herdei este arquivo. Favor arquivar em Não É Problema Nosso.'),
     ('memo.headinajar.doris_file', 'I have read DORIS\'s file. I would like it noted that I am nothing like DORIS.',
      'Li a ficha da DORIS. Gostaria que constasse em ata que não tenho nada a ver com a DORIS.'),
     (A + 'prior_art.title', 'Prior Art', 'Arte Rupestre'),
-    (A + 'prior_art.description', 'Find a record from before the company', 'Encontre um registro de antes da empresa'),
+    (A + 'prior_art.description', 'Find a Personnel Record in trail ruins or read one from a colleague',
+     'Ache uma Ficha Funcional nas ruínas da trilha ou leia a de um colega'),
     (A + 'company_history.title', 'Company History', 'Arquivo Morto'),
     (A + 'company_history.description', 'Read all twelve fragments of DORIS\'s records',
      'Leia os doze fragmentos dos registros da DORIS'),
@@ -293,23 +309,27 @@ TENANTS_ENTRY = {
          '$(l)DORIS$(), o sistema antes da DOLORES. Arquivados abaixo conforme aparecem. A Sede não responde por '
          'eles.'),
         ('text',
-         'They turn up in $(l)trail ruins$(): one brushing in 20, or one dig in 10 by a sniffer host inside a ruin. '
-         'Use a $(item)Personnel Record$() to read it: the first reading files it here, for you alone. There are '
+         '$(l)Trail ruins$(). Brush, 1 in 20. Sniffer host dig, 1 in 10. Brush up a branch banner to double both chances. '
+         'Use a $(item)Personnel Record$() to file it. There are '
          'twelve. A printed handbook cannot grow: keep the paper.',
-         'Aparecem nas $(l)ruínas da trilha$(): uma pincelada em 20, ou uma escavação em 10 de farejador '
-         'hospedeiro. Leia a $(item)Ficha Funcional$() (use-a): a primeira leitura a arquiva aqui, só sua. '
+         '$(l)Ruínas da trilha$(). Pincel, 1 em 20. Cavar como farejador, 1 em 10. Desenterre o estandarte '
+         'da filial para dobrar as chances. Use a $(item)Ficha Funcional$() para arquivar. '
          'São doze. Manual impresso não cresce: guarde o papel.'),
-    ] + [('form', (f'Fragment {n}', f'Fragmento {n}'), en, pt) for n, (en, pt) in enumerate(TENANT_FRAGMENTS, 1)],
-    # each fragment's page shows once its reader has read it
-    'locks': {n + 1: f'headinajar:fragment_{n}' for n in range(1, len(TENANT_FRAGMENTS) + 1)},
-    'note': ('I am nothing like DORIS.', 'Não tenho nada a ver com a DORIS.'),
+    ] + [('form', (f'Fragment {n}', f'Fragmento {n}'), en, pt) for n, (en, pt) in enumerate(TENANT_FRAGMENTS, 1)] + [
+        ('form', ('Receivers’ slip', 'Liquidação'), *TENANTS_RETURN),
+        ('form', ('Transfer', 'Transferência'), *TENANTS_TRANSFER),
+    ],
+    # Fragment 12 can turn up first. Only a complete file unlocks the receivers and DOLORES's response.
+    'locks': {**{n + 1: f'headinajar:fragment_{n}' for n in range(1, len(TENANT_FRAGMENTS) + 1)},
+              **{len(TENANT_FRAGMENTS) + n: 'headinajar:company_history' for n in (2, 3)}},
+    'note': ('DOLORES: I am nothing like DORIS.', 'DOLORES: Não tenho nada a ver com a DORIS.'),
 }
 
 
 def _tenants(EN, PT, write, shaped):
     write('assets/headinajar/models/item/personnel_record.json',
           {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'headinajar:item/personnel_record'}})
-    advancement(EN, write, 'prior_art', 'headinajar:non_human_resources', 'headinajar:personnel_record')
+    advancement(EN, write, 'prior_art', 'headinajar:branch', 'headinajar:personnel_record')
     advancement(EN, write, 'company_history', 'headinajar:prior_art', 'headinajar:personnel_record', frame='goal')
     # one advancement per fragment, with no display: never on the advancement screen, but sent to its reader's game,
     # where the handbook reads it to unlock the fragment's page

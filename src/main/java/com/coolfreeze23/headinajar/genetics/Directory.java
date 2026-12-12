@@ -232,6 +232,7 @@ public final class Directory extends SavedData {
             }
             if (book.sets.get(Stamp.SAMPLED).containsAll(arrivals)) com.coolfreeze23.headinajar.Advance.grant(p, "new_starters");
         }
+        if (book.sets.get(Stamp.SAMPLED).containsAll(REDACTED)) Memos.send(p, Memos.Memo.SEALED_FILES);
         for (Set<String> s : book.sets.values()) {
             if (s.stream().anyMatch(REDACTED::contains)) {
                 com.coolfreeze23.headinajar.Advance.grant(p, "off_the_books");

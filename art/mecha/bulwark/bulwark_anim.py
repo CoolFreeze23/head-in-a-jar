@@ -427,6 +427,9 @@ def walk_c(carry=False, high=False):
                                              z=round(-W['surge'] * math.sin(2 * math.pi * ((t - W['surge_ph']) % half) / half), 3)))
                                       for t in range(0, n + 1)]
     if high:
+        # The longer stride raises the hips by seven pixels. Take that rise up at the waist so the jar's
+        # valve stays below the level load deck, without changing a plant, the walking speed or the load.
+        c['bones']['torso']['position'] = const(P(y=0.5 - up))
         hb = high_arms()
         cb, cl = W['carry_bob'] / SC, W['carry_lag']
         ax, ai = HIGH['arm'], HIGH['inward']
@@ -487,6 +490,38 @@ def check_legs(name, clip):
 HIGH = dict(arm=190.0, inward=4.0, fore=-8.0, torso=-3.0, point=(0.0, 57.2, 3.1))
 
 
+def load_deck(name, bones):
+    """Twin telescoping palms. The two bearing surfaces meet exactly at Bulwark.HOLD on the server's tick 21.
+    The grab also runs backwards to lower a load. A throw opens the palms at release. Other frames share the
+    walking code but have neither the overhead pose nor these bones.
+    """
+    if name not in ('grab_high', 'throw_high', 'hold_high', 'carry_walk_high'):
+        # Arm and hit overlays must never change the load's visibility.
+        if name != 'hurt' and not name.startswith(('guard', 'strike', 'sustain', 'recoil', 'spin', 'dry_fire')):
+            bones['load_deck'] = {'scale': lamp([(0, 0)])}
+        return
+    # At full reach the deck spans 32 x 19 px. Leave the pilot's sightline below it and the valve clear.
+    _, height, depth = HIGH['point']
+    visible = {'grab_high': [(0, 0), (18, 1)], 'throw_high': [(0, 1), (6, 0)]}
+    bones['load_deck'] = {'scale': lamp(visible.get(name, [(0, 1)]))}
+    for side, sign in (('l', -1), ('r', 1)):
+        for part, stowed_y, x in [('shoe', 28, 8), ('leaf', 31, 0)]:
+            # Half a pixel of clearance inside each sliding shoe until the inner leaf locks flush.
+            slide = part == 'leaf'
+            locked = P(x=sign * x, y=height - stowed_y, z=depth)
+            folded = P(x=sign * 8.5, y=height - stowed_y - (0.5 if slide else 0), z=depth)
+            if name == 'grab_high':
+                tucked = P(x=sign * 11, y=height - stowed_y - (1 if slide else 0.5), z=-6)
+                keys = [k(0, tucked), k(18, tucked), k(20, locked, 'easeOutQuad')]
+                if slide:
+                    keys = [k(0, tucked), k(18, tucked), k(19, folded), k(21, locked, 'easeInOutSine')]
+            elif name == 'throw_high':
+                keys = [k(0, locked), k(5 if slide else 4, locked), k(6, folded, 'easeInSine')]
+            else:
+                keys = [k(0, locked)]
+            bones['lift_' + part + '_' + side] = {'position': keys}
+
+
 def high_arms():
     return both_arms([k(0, R(x=HIGH['arm'], z=HIGH['inward']))], [k(0, R(x=HIGH['fore']))], [k(0, R())],
                      [k(0, R(x=-35))])
@@ -531,11 +566,11 @@ def hold_high():
 
 def throw_high():
     """Drive again from the overhead hold: a short wind-up back (the torso leans back, the arms go further over),
-    then the heave forward (release on tick 6, the same server release as `throw` at its tick 11), follow through,
-    recover."""
+    then the heave forward. The fists stay under the outer shoes until the server releases the load on tick 6.
+    Most of the forward swing follows the release."""
     arm = [k(0, R(x=HIGH['arm'], z=HIGH['inward'])), k(4, R(x=HIGH['arm'] + 12, z=-6), 'easeInOutCubic'),
-           k(6, R(x=110), 'easeInExpo'), k(9, R(x=55), 'easeOutQuad'), k(16, R(x=-3), 'easeInOutCubic'), k(19, R(), 'easeInOutSine')]
-    fore = [k(0, R(x=HIGH['fore'])), k(4, R(x=-14), 'easeInOutCubic'), k(6, R(x=-20), 'easeInExpo'),
+           k(6, R(x=165), 'easeInExpo'), k(9, R(x=55), 'easeOutQuad'), k(16, R(x=-3), 'easeInOutCubic'), k(19, R(), 'easeInOutSine')]
+    fore = [k(0, R(x=HIGH['fore'])), k(4, R(x=-14), 'easeInOutCubic'), k(6, R(x=-8), 'easeInExpo'),
             k(10, R(x=-15), 'easeOutQuad'), k(19, R(), 'easeInOutSine')]
     grip = [k(0, R(x=-35)), k(5, R(x=-35)), k(6, R(x=30), 'easeOutExpo'), k(13, R(), 'easeInOutSine')]
     bones = dict(both_arms(arm, fore, None, grip))
@@ -1076,6 +1111,8 @@ def build_anims(model, baked=False):
             HA.check_reach(name, clip, G)
         solve_legs(clip)
         vents_to_z(clip)
+        if MODEL == BULWARK_FRAME['model']:
+            load_deck(name, clip['bones'])
         animators = {}
         for bone, chans in clip['bones'].items():
             if bone not in groups:

@@ -52,7 +52,8 @@ def _el(name, frm, to, faces):
 
 
 def stick(y0, y1):
-    faces = {f: {'uv': [7, 0, 8, y1 - y0], 'texture': '#stick'} for f in ('north', 'south', 'east', 'west')}
+    # Map the full spruce sprite along the tall pole. Atlas coordinates past 16 sample a neighbouring tile.
+    faces = {f: {'uv': [7, 0, 8, min(16, y1 - y0)], 'texture': '#stick'} for f in ('north', 'south', 'east', 'west')}
     faces['up'] = {'uv': [7, 7, 8, 8], 'texture': '#stick'}
     faces['down'] = {'uv': [7, 7, 8, 8], 'texture': '#stick'}
     return _el('stick', (-0.5, y0, -0.5), (0.5, y1, 0.5), faces)

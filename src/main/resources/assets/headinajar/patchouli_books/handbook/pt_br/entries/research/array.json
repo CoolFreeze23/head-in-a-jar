@@ -1,12 +1,22 @@
 {
-  "name": "A Matriz",
+  "name": "Matriz Cerebral",
   "icon": "headinajar:cerebral_array",
   "category": "headinajar:research",
   "sortnum": 6,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Até 9 Cabeças no Pote geram FE; cada uma bebe 1 mB de Caldo Nutritivo (balde ou cano) por segundo. A maioria faz 10 FE/t; aldeões 40, endermen 80, evocadores 120; com cinco ou mais, +10%%. $(item)Núcleo da Sala de Reuniões$(): Cabeça de Dragão, 300."
+      "text": "Até 9 cabeças. Dê Caldo Nutritivo por balde ou cano. Cada uma bebe 1 mB/s.$(br2)$(l)Campânula$() Centro da fileira de trás, lados livres.$(br2)$(l)5 ou mais$() +10%% de energia e votação a cada 5 min."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)10$() Maioria$(br)$(l)20$() Zumbi, cascoso, afogado$(br)$(l)40$() Aldeão, aldeão zumbi, ambulante$(br)$(l)60$() Bruxa e piglins$(br)$(l)80$() Enderman$(br)$(l)100$() Esqueleto wither$(br)$(l)120$() Invocador$(br)$(l)300$() Dragão com Núcleo da Sala de Reuniões",
+      "title": "Geração em FE/t"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Almoço mais longo",
+      "text": "Se a moção passar, esta Matriz poupa 1 mB de caldo por segundo por 60 segundos com 5 ou mais cabeças. O desconto não acumula. O mínimo é 1 mB/s.$(br2)Mastiguem devagar."
     }
   ]
 }

@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Toda cabeça serve num $(l)Pedestal de Torreta$(). As treze que lutam seguem lutando. As outras são $(l)Vigias$(): com um hostil à vista a até 16, dão o alarme da espécie a cada 5 s e o fazem brilhar. 1 FE/t, 2 em alarme."
+      "text": "Instale a cabeça no $(l:headinajar:research/turret)Pedestal de Torreta$(/l). Os 13 tipos de combate lutam. Os demais vigiam.$(br2)Hostil à vista a até 16 blocos? Ele brilha. A cabeça alerta a cada 5 s.$(br2)1 FE/t em vigia, 2 em alerta."
     },
     {
       "type": "patchouli:text",
-      "text": "Um $(l)comparador$() no pedestal dá 15 em alarme, ou quando a cabeça que luta tem alvo, e por 2 s depois.$(br2)Ligue numa lâmpada de redstone: a vaca acende o salão.$(br2)$(o)Cabeça de vaca não morde. Não é essa a questão.$()"
+      "text": "Comparador em $(l)15$() durante o alerta ou enquanto a torreta mira, mais 2 s. Ligue uma lâmpada. A vaca acende o salão.$(br2)Farejadores detectam hostis invisíveis até atrás de paredes a 12 blocos.",
+      "title": "Alarme"
     }
   ]
 }

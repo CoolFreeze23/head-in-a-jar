@@ -1,5 +1,5 @@
 {
-  "name": "O Relógio de Ponto",
+  "name": "Relógio de Ponto",
   "icon": "headinajar:time_clock",
   "category": "headinajar:staffing",
   "sortnum": 13,
@@ -7,24 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:time_clock",
-      "text": "Um Relógio de Ponto cria um $(l)local$(): 16 blocos para os lados, 8 para cima e 8 para baixo. Relógios precisam de 8 blocos entre si. Use-o para o Quadro de Pessoal, de Tarefas, a Gaveta e os Turnos."
+      "text": "Deixe 8 blocos entre relógios.$(br2)O local vai até 16 blocos para os lados e 8 para cima ou para baixo. Use o relógio para abrir o Quadro de Pessoal."
     },
     {
       "type": "patchouli:text",
-      "text": "A cada turno a equipe chega, bate o ponto um de cada vez, pega um cartão e vai. Fora do turno fica em fila junto ao relógio, de frente para ele. Quem atrasa ganha o sino."
+      "text": "Defina os turnos e ponha os $(l:headinajar:staffing/job_cards)cartões$(/l) no Quadro de Tarefas.$(br2)Um de cada vez, batem o ponto e pegam um cartão. De folga, fazem fila de frente para o relógio.$(br2)$(o)Atrasou? Sino.$()",
+      "title": "Bater o ponto"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Turnos$()$(br)Dia: 1.000 a 11.000$(br)Noite: 13.000 a 23.000$(br)Redstone: enquanto o relógio tiver sinal$(br2)As horas são as da Superfície em todo lugar. Mortos-vivos começam na Noite; Dia exige Capacete.",
-      "title": "Formulário 11-T"
+      "text": "$(l)Hora da Superfície$()$(br)Dia 1.000–11.000$(br)Noite 13.000–23.000$(br)Redstone com sinal$(br2)Mortos-vivos começam à noite. Para o dia, dê um $(l:headinajar:staffing/hard_hat)Capacete$(/l). O toldo protege a até 2 blocos do relógio.",
+      "title": "11-T · Turnos"
     },
     {
       "type": "patchouli:text",
-      "text": "Ao amanhecer cada funcionário tira o salário da Gaveta de Pagamento, como a cabeça no pedestal tira do baú. Um funil pode encher a gaveta; só a equipe tira dela.$(br2)Quem não tem confiança é barrado."
+      "text": "Abasteça a $(l)Gaveta de Pagamento$() antes do amanhecer. É quando a equipe tira o $(l:headinajar:staffing/pay)salário$(/l).$(br2)Funis abastecem a gaveta. Só a equipe retira. O relógio barra quem não tem permissão.",
+      "title": "Pagamento"
     },
     {
       "type": "patchouli:text",
-      "text": "Mortos-vivos a até 2 blocos do próprio relógio não queimam: o relógio tem toldo.$(br2)Relógio quebrado derruba gaveta e quadro; a equipe espera outro relógio a 16 blocos.$(br2)$(o)Bata o ponto. Bata a saída. Não bata em mais nada.$()"
+      "text": "Ao quebrar o relógio, caem a gaveta e o quadro. A equipe espera outro relógio a até 16 blocos.$(br2)$(o)Bata o ponto. Bata a saída. Não bata em mais nada.$()",
+      "title": "Relógio quebrado"
     }
   ]
 }

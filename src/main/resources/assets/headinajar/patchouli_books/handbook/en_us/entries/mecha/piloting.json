@@ -6,11 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Board your mecha as a jar, or linked while carrying your head: use it. Only its owner and players they trust can. To get out, hold $(k:key.sneak) and $(k:key.headinajar.jar_menu) for a second. Anyone with a body may ride in a Passenger Pod or a Wheelhouse seat."
+      "text": "$(l)Board$()$(br)Use the mecha as a jar, or while linked and carrying your head. Only the owner and trusted players may pilot it.$(br2)$(l)Leave$()$(br)Hold $(k:key.sneak) and $(k:key.headinajar.jar_menu) together for 1 s."
     },
     {
       "type": "patchouli:text",
-      "text": "$(k:key.attack) works the left arm, $(k:key.use) the right. $(k:key.jump) jumps, or fires jets in the air. $(k:key.headinajar.ability) fires the chosen utility, $(k:key.headinajar.secondary) picks the next; add $(k:key.sneak) for the mecha's genes. $(k:key.headinajar.swap) opens the Cargo Hold."
+      "text": "$(k:key.attack) Left arm$(br)$(k:key.use) Right arm$(br2)$(k:key.jump) Jump. In midair, fire fitted jets.$(br2)Anyone with a body can ride in a Passenger Pod or a Wheelhouse seat.",
+      "title": "Cockpit"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(k:key.headinajar.ability) fires the selected utility. $(k:key.headinajar.secondary) selects the next. Hold $(k:key.sneak) with either key to use mecha genes.$(br2)$(k:key.headinajar.swap) opens the Cargo Hold.",
+      "title": "Utility & cargo"
     }
   ]
 }

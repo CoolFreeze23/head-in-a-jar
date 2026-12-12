@@ -199,22 +199,26 @@ def _merge_values(write, tag, values):
 
 
 def _tank(EN, PT, write, shaped):
-    """The Tank on the machine kit (art/machines/downsizing_tank): the baked body (all of it in the lower cell), the lamp,
+    """The Tank on the machine kit (art/machines/downsizing_tank): the split body, the lamp,
     the item, the GeckoLib bones (needle, sponge, bubbles) and their clips."""
     import gen_p18_machines as K
     import gen_p27_handbook_a as ha
-    # the whole body is the lower cell's model, up to 32 px: the top cell keeps its states (it is the kind that draws
-    # nothing), so no top cell's block state is renumbered for an older server
-    K.BLOCK[TANK] = TANK
-    K.ONE_BLOCK.add(TANK)
+    # NONE is the tank's existing top state. No new enum or world migration.
+    # Baking each half in its own cell keeps smooth lighting from extrapolating
+    # the dial and brass above the block. The inventory model remains whole.
+    K.BLOCK[TANK] = 'none'
     model = K._load(TANK)
     whole = K.body(model, TANK)
-    write(f'assets/headinajar/models/block/{TANK}.json', whole)
+    lower, upper = K.split(whole['elements'], TANK)
+    write(f'assets/headinajar/models/block/{TANK}.json', dict(whole, elements=lower))
+    write(f'assets/headinajar/models/block/{TANK}_top.json', dict(whole, elements=upper))
+    K.TOP_PARTS.append(({'machine': K.BLOCK[TANK]}, f'headinajar:block/{TANK}_top'))
     lens = K._cubes(model, K._find(model, 'state_lamp'))[0]
     textures = dict(whole['textures'], lens=K.TEX + 'kit/lamp_ready')
     write(f'assets/headinajar/models/block/{TANK}_whole.json',
           dict(whole, elements=whole['elements'] + [K._element(model, lens, K._own_uv(lens, '#lens'))], textures=textures))
     parts = K.state_models(model, TANK, write)
+    write("assets/headinajar/blockstates/machine_top.json", K.top_blockstate())
     write(f'assets/headinajar/blockstates/{TANK}.json', K.blockstate(TANK, parts))
     write(f'assets/headinajar/models/item/{TANK}.json', K.item_model(TANK))
     write(f'assets/headinajar/geo/block/{TANK}.geo.json', K.geo(model, TANK))

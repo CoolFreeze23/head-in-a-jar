@@ -6,18 +6,18 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0311: Mecha wrecked$()$(br2)Below 10%% health, the Golden Parachute threw the pilot clear. A frame destroyed outright throws the pilot too, with a knock to the glass; about half its modules survive. Next: a Glass Patch.",
-      "title": "Incident Report"
+      "text": "Below 10%% mecha health, the Golden Parachute ejects the pilot.$(br2)Instant destruction ejects them too. The glass takes a hit. About half the modules survive.$(br2)$(l)Next$() Use a Glass Patch.",
+      "title": "0311 · Wreck"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0451: Head left in a fire$()$(br2)The glass lost a point a second until it broke: a real death. Next time: fetch it with the Head Satchel at once, or fit a Heat Shield.",
-      "title": "Incident Report"
+      "text": "$(l)Head left in a fire$()$(br)The glass lost one point per second. Then it broke. A real death.$(br2)$(l)Next time$()$(br)Retrieve it at once with a Head Satchel or fit a $(l:headinajar:jar/modules)Heat Shield$(/l).",
+      "title": "0451 · Fire"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0517: Body died while away$()$(br2)A body left standing was killed and lay down as a corpse. Next: the Courier, then a Suture Kit. A Life Sign Monitor shows its health.$(br2)$(o)HR sends its condolences.$()",
-      "title": "Incident Report"
+      "text": "$(l)Body died while away$()$(br)The unattended body became a $(l:headinajar:getting_home/corpses)corpse$(/l).$(br2)$(l)Next$()$(br)Call the $(l:headinajar:getting_home/courier)Courier$(/l). Use a $(l:headinajar:getting_home/suture)Suture Kit$(/l). A Life Sign Monitor tracks body health.$(br2)$(o)HR sends condolences.$()",
+      "title": "0517 · Body"
     }
   ]
 }

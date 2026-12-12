@@ -116,6 +116,10 @@ public final class WorkerData {
     public static final int FLAG_HAT_THANKED = 1;
     /** It has punched in at least once (the Clocking In advancement fires once per worker). */
     public static final int FLAG_PUNCHED = 1 << 1;
+    /** Saves from before display ownership was recorded have neither bit. */
+    public static final int FLAG_CARRY_CHECKED = 1 << 2, FLAG_CARRY_PROP = 1 << 3;
+    public boolean restoreCarry;
+    public boolean checkCollapse = true;
 
     // --- not saved: the brain's working state ------------------------------------------------------------------------
 
@@ -139,6 +143,7 @@ public final class WorkerData {
     public UUID lookAt;
 
     public WorkerData() {
+        flags = FLAG_CARRY_CHECKED;
     }
 
     private WorkerData(UUID employer, Optional<GlobalPos> clock, State state, Shift shift, ItemStack card, List<ItemStack> carried, ItemStack tool,
@@ -158,6 +163,7 @@ public final class WorkerData {
         this.detail = detail.orElse(null);
         this.hiredDay = hiredDay;
         this.flags = flags;
+        restoreCarry = true;
         this.surveyReady = surveyReady;
     }
 

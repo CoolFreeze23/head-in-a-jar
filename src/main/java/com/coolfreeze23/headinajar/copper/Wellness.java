@@ -109,6 +109,10 @@ public final class Wellness {
         /** Clock (as a long) -> its Wellness Points' rods. */
         final Map<Long, List<BlockPos>> sites = new HashMap<>();
 
+        public void clearSite(BlockPos pos) {
+            if (sites.remove(pos.asLong()) != null) setDirty();
+        }
+
         public static Data get(ServerLevel level) {
             return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Data::new, Data::load, null), NAME);
         }
@@ -167,6 +171,8 @@ public final class Wellness {
      */
     public static boolean mark(ServerPlayer player, ServerLevel level, BlockPos pos, GlobalPos site, Refuser here) {
         if (!site.dimension().equals(level.dimension()) || !Workforce.inBox(site.pos(), pos)) return Refusals.deny(player, here, "wellness.off_site");
+        if (!com.coolfreeze23.headinajar.item.ClipboardItem.mayChangeSite(player, level, site, pos))
+            return Refusals.deny(player, here, "clipboard.not_yours");
         Data data = Data.get(level);
         List<BlockPos> l = data.points(site.pos());
         if (l.remove(pos)) {
@@ -175,7 +181,6 @@ public final class Wellness {
             level.playSound(null, pos, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.6f, 1.3f);
             return true;
         }
-        if (!player.mayBuild() || !level.mayInteract(player, pos)) return Refusals.deny(player, here, "clipboard.not_yours");
         l.removeIf(p -> level.isLoaded(p) && !Copper.isLightningRod(level.getBlockState(p)));
         if (l.size() >= MAX_POINTS) return Refusals.deny(player, here, "wellness.full", MAX_POINTS);
         l.add(pos.immutable());

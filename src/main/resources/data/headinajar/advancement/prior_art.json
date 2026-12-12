@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:non_human_resources",
+  "parent": "headinajar:branch",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",
@@ -18,7 +18,7 @@
     },
     "description": {
       "translate": "advancements.headinajar.prior_art.description",
-      "fallback": "Find a record from before the company"
+      "fallback": "Find a Personnel Record in trail ruins or read one from a colleague"
     },
     "frame": "task",
     "show_toast": true,

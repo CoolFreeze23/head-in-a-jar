@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A placed head gives blood once a day, dawn to dawn, unharmed: its usual tool, quality 70 to 95; 50 to 75 from a trophy or a hungry head. Staff lose 10 morale. Only the employer, and those they trust, may draw one."
+      "text": "Employer or trusted player? Use the $(l:headinajar:research/blood)usual tool$(/l) on a placed head once per dawn. No injury. Staff lose 10 morale.$(br2)$(l)Quality$()$(br)Fed staff 70–95$(br)Trophy or hungry head 50–75"
     },
     {
       "type": "patchouli:text",
-      "text": "A $(l)Leech Jar$() touching a plinth draws it once a day. A station draws its head; a Cerebral Array, its first head not drawn today.$(br2)$(o)The best donor is a head that cannot run away.$()"
+      "text": "Put a Leech Jar against a plinth or station for daily samples.$(br2)An $(l:headinajar:research/array)Array$(/l) gives the first head not sampled today.$(br2)$(o)The ideal donor can't run away.$()",
+      "title": "Automatic draws"
     }
   ]
 }

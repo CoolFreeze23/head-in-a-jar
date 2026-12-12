@@ -1,12 +1,12 @@
 {
-  "name": "The Chain",
+  "name": "First serum",
   "icon": "headinajar:syringe",
   "category": "headinajar:research",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A $(item)Syringe$() draws a $(item)Blood Sample$(). The $(item)Centrifuge$() spins it into a $(item)DNA Fraction$(). The $(item)DNA Sequencer$() reads that into your library. The $(item)Gene Splicer$() makes a $(item)Serum Cassette$(); the $(item)Injection Rig$() puts it in you. All need power."
+      "text": "Power all 4 machines.$(br2)$(l)1$() Take a $(l:headinajar:research/blood)sample$(/l).$(br)$(l)2$() Centrifuge → DNA Fraction$(br)$(l)3$() DNA Sequencer → $(l:headinajar:research/carriers)gene library$(/l)$(br)$(l)4$() Gene Splicer → $(l:headinajar:research/splicing)Serum Cassette$(/l)$(br)$(l)5$() Use the Injection Rig on your body."
     }
   ]
 }

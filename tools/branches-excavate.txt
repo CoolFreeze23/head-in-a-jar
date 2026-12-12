@@ -1,0 +1,57 @@
+@world survival
+@seed 314159
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+fpscap 30
+wait 44
+shot welcome_new
+inspect me
+time set 3500
+weather clear
+gamerule doDaylightCycle false
+gamerule doLimitedCrafting true
+tp @s 173.5 73 21.5 0 89
+wait 65
+inspect block 173 72 21
+look 0 89
+wait 5
+key use
+wait 16
+slots
+slot item:minecraft:paper
+slot inv:2
+wait 12
+shot receipt
+slot item:headinajar:surgical_steel_blend
+slot inv:1
+wait 10
+shot blend
+slot item:minecraft:brush
+slot inv:0
+wait 9
+shot issue
+press escape
+wait 8
+hotbar 1
+inspect me
+tp @s 174.5 73 17.5 0 89
+wait 20
+inspect block 174 72 17
+look 0 89
+wait 5
+key use hold 125
+wait 15
+shot recovered
+inspect block 174 72 17
+inspect me
+cmdout execute if entity @s[advancements={headinajar:forwarding_address=true}] run say Archive found
+wait 10
+tp @s 183.5 75 19.5 90 0
+wait 20
+lookpos 175 74 19.5
+wait 18
+shot kiosk_play
+inspect me
+wait 12

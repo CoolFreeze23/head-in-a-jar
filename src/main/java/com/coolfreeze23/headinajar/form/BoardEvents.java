@@ -28,9 +28,6 @@ public final class BoardEvents {
     private BoardEvents() {
     }
 
-    /** Whether each player's jar had charge last tick (not saved: only the moment it runs out is heard). */
-    private static final java.util.Map<java.util.UUID, Boolean> CHARGED = new java.util.HashMap<>();
-
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
@@ -40,7 +37,6 @@ public final class BoardEvents {
         if (state.form() == Form.JAR && state.wheels() && state.has(com.coolfreeze23.headinajar.module.ModuleType.WHEELS)
                 && player.getDeltaMovement().horizontalDistanceSqr() > 1e-4) {
             state.setCharge(state.charge() - WHEELS_DRAIN);
-            if (player.tickCount % 20 == 0) com.coolfreeze23.headinajar.network.Network.sync(player);
         }
         if (state.form() == Form.JAR && state.wheels() && state.charge() <= 0) {
             // flat: the wheels fold away (they can't turn) and the jar is told how it still gets about
@@ -53,10 +49,10 @@ public final class BoardEvents {
         }
         // the jar's charge running out: the company signs off politely, to its owner only
         boolean charged = state.charge() > 0;
-        if (state.form().isJarred() && !charged && Boolean.TRUE.equals(CHARGED.get(player.getUUID()))) {
+        if (state.form().isJarred() && !charged && state.hadPower) {
             player.playNotifySound(com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE_SHUTDOWN.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
         }
-        CHARGED.put(player.getUUID(), charged);
+        state.hadPower = charged;
         if (state.form() != Form.LINKED || state.collar().isEmpty()) return;
         if (player.tickCount % 100 == 0 && QuantumItems.has(state.collar(), QuantumItems.Upgrade.NIGHT_OPTICS)) {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, false));

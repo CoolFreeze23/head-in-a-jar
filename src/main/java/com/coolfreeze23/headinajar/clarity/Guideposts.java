@@ -11,6 +11,7 @@ import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -27,6 +28,7 @@ import java.util.WeakHashMap;
 public final class Guideposts {
     /** What was seen last second, per player (not saved: a step is the advancement itself, which is). */
     private static final Map<ServerPlayer, Seen> SEEN = new WeakHashMap<>();
+    private static final String NEXT_JOBS_DUE = "headinajar_next_jobs_due";
 
     record Seen(Form form, int charge, boolean assembled) {
     }
@@ -43,6 +45,18 @@ public final class Guideposts {
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) SEEN.remove(player);
+    }
+
+    /** Only a fresh first operation starts this invitation. Loading an existing career must stay quiet. */
+    @SubscribeEvent
+    public static void operated(AdvancementEvent.AdvancementEarnEvent event) {
+        if (event.getAdvancement().id().equals(HeadInAJar.id("separated"))
+                && event.getEntity() instanceof ServerPlayer player
+                && player.getData(ModRegistry.JAR_STATE).form() == Form.LINKED
+                && !Memos.sent(player, Memos.Memo.NEXT_JOBS)) {
+            // Survives logging out before the patient is ready. A death cancels the invitation.
+            player.getPersistentData().putBoolean(NEXT_JOBS_DUE, true);
+        }
     }
 
     /** One look at a player's state: the steps it shows, then the memos it calls for. Public for tests. */
@@ -65,6 +79,23 @@ public final class Guideposts {
             if (form == Form.BODY && last.form().isDecapitated()) Advance.grant(player, "reattached");
         }
         Memos.check(player, state, last != null && assembled && !last.assembled());
+        // Safety memos always go first. Choose work when the pager is clear so a job completed in the meantime
+        // never appears in an old suggestion, and so this optional memo never queues ahead of an urgent one.
+        if (player.getPersistentData().getBoolean(NEXT_JOBS_DUE) && readyForWork(player, state) && Memos.canSendNow(player)) {
+            player.getPersistentData().remove(NEXT_JOBS_DUE);
+            Memos.offerJobs(player);
+        }
+    }
+
+    private static boolean readyForWork(ServerPlayer player, JarState state) {
+        if (!player.isAlive() || player.isSpectator() || state.rollTicks() > 0) return false;
+        return switch (state.form()) {
+            case LINKED -> state.carryingHead() || state.headAt() == JarState.HEAD_DOCKED && state.saline() * 2 >= state.maxSaline();
+            case BODY -> true;
+            case JAR -> state.has(ModuleType.MANIPULATOR_ARM) && state.charge() * 2 >= state.chargeCapacity()
+                    && state.saline() * 2 >= state.maxSaline();
+            default -> false;
+        };
     }
 
     /** Forget what was seen (a test that changes a player's form by hand starts again from here). */

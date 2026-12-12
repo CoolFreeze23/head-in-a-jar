@@ -2,8 +2,8 @@
 tooltips, the career advancements, DOLORES's memos and the Employee Handbook (second edition) in both its editions.
 Called by gen_data.py, last, so its checks see every language line of the mod.
 
-Run on its own, `python tools/gen_p27_clarity.py fit` checks that every handbook page fits its page (both editions)
-without writing anything.
+Check the curated Patchouli assets with python tools/gen_p27_clarity.py fit.
+Check the matching written book with python tools/print_handbook.py --check.
 """
 import json
 import os
@@ -326,44 +326,23 @@ def recipe_component(recipe_id, EN):
 
 
 def emit_handbook(EN, PT, write):
-    """Both editions from the one text. Returns the written edition's page count."""
-    import shutil
+    """Keep translations for existing books, then print from the current Patchouli assets."""
+    from print_handbook import print_handbook
     cats, entries, jei = load_handbook()
-    for code in ('en_us', 'pt_br'):
-        shutil.rmtree(os.path.join(RES, HANDBOOK_DIR, code), ignore_errors=True)
-    tables = {'en': EN, 'pt': PT}
     book = json.load(open(os.path.join(RES, 'data/headinajar/patchouli_books/handbook/book.json'), encoding='utf-8'))
     # the edition, in the reader's language: Patchouli shows the subtitle only for version 0 (any other version is drawn
     # as its own "2nd Edition" in English), and the version is used for nothing else
     book['version'] = 0
     book['subtitle'] = 'book.headinajar.handbook.subtitle'
     write('data/headinajar/patchouli_books/handbook/book.json', book)
-    for lang, code in (('en', 'en_us'), ('pt', 'pt_br')):
-        i = 0 if lang == 'en' else 1
-        base = f'{HANDBOOK_DIR}/{code}'
-        for cid, sort, icon, en_n, en_d, pt_n, pt_d in cats:
-            write(f'{base}/categories/{cid}.json', {'name': (en_n, pt_n)[i], 'description': (en_d, pt_d)[i], 'icon': icon,
-                                                    'sortnum': sort})
-        for e in entries:
-            raw = expand(e, lang, tables[lang])
-            parts = entry_pages(e, lang, tables[lang])
-            pages = [short_title(patchouli_page(p, *parts[n]), p, lang) for n, p in enumerate(raw)]
-            # a page locked behind an advancement shows once its reader has it (0.8.2: the appendix's fragments)
-            for n, adv in e.get('locks', {}).items():
-                pages[n]['advancement'] = adv
-            # an entry that exists only with another mod (0.8.3: the supplier's ghast paperwork) carries Patchouli's flag
-            entry = {'name': e[lang], 'icon': e['icon'], 'category': f'headinajar:{e["cat"]}', 'sortnum': e.get('sort', 0),
-                     'pages': pages}
-            if 'flag' in e:
-                entry['flag'] = e['flag']
-            write(f'{base}/entries/{e["cat"]}/{e["id"]}.json', entry)
     for item, (en, pt) in jei.items():
         key = 'jei.headinajar.' + item.split(':', 1)[1]
         EN[key], PT[key] = en, pt
     for key, en, pt in WRITTEN_LANG:
         EN[key], PT[key] = en, pt
 
-    # the written edition: a title page, a contents page, then every entry, page for page
+    # Existing written books refer to pages by ordinal. Earlier generators also
+    # change the page limit in this function, so keep their layout and keys intact.
     order = {c[0]: c[1] for c in cats}
     entries = sorted(entries, key=lambda e: (order[e['cat']], e.get('sort', 0)))
     pages = [[{'translate': 'book.headinajar.written2.title'}]]
@@ -418,17 +397,7 @@ def emit_handbook(EN, PT, write):
     # a written book has no page limit (only a book and quill stops at 100: WritableBookContent.MAX_PAGES); this cap
     # keeps the edition readable
     assert len(pages) <= 120, f'the written edition is {len(pages)} pages; keep it at 120 or under'
-    book = {'id': 'minecraft:written_book', 'count': 1, 'components': {
-        'minecraft:written_book_content': {'title': 'Employee Handbook', 'author': 'Noggin & Sons', 'generation': 0,
-                                           'pages': [json.dumps(p[0] if len(p) == 1 else [''] + p, ensure_ascii=False) for p in pages],
-                                           'resolved': True},
-        'minecraft:custom_name': json.dumps({'translate': 'book.headinajar.handbook', 'italic': False})}}
-    patchouli = {'type': 'neoforge:mod_loaded', 'modid': 'patchouli'}
-    write('data/headinajar/recipe/handbook_copy_written.json', {
-        'neoforge:conditions': [{'type': 'neoforge:not', 'value': patchouli}],
-        'type': 'minecraft:crafting_shapeless', 'category': 'misc',
-        'ingredients': [{'item': 'minecraft:book'}, {'item': 'headinajar:surgical_steel_blend'}], 'result': book})
-    return len(pages)
+    return print_handbook(EN, PT, write)
 
 
 WRITTEN_LANG = [
@@ -459,11 +428,6 @@ def _placed(block):
         {'condition': 'minecraft:location_check', 'predicate': {'block': {'blocks': block}}}]}}}
 
 
-def _used_on(block):
-    return {'fed': {'trigger': 'minecraft:item_used_on_block', 'conditions': {'location': [
-        {'condition': 'minecraft:location_check', 'predicate': {'block': {'blocks': block}}}]}}}
-
-
 def _event(name):
     return {'done': {'trigger': 'headinajar:event', 'conditions': {'event': name}}}
 
@@ -474,17 +438,17 @@ LADDER = [
      'Steel Yourself', 'Smelt a Surgical Steel Blend (iron ingot, bone meal and coal) into Surgical Steel',
      'Nervos de Aço', 'Funda uma Mistura de Aço Cirúrgico (lingote de ferro, farinha de osso e carvão) em Aço Cirúrgico'),
     ('saline', 'root', 'headinajar:saline_bottle', _inv('headinajar:saline_bottle'),
-     'Stay Hydrated', 'Craft Cranial Saline: a water bottle, sugar, kelp and redstone',
-     'Mantenha-se Hidratado', 'Fabrique Soro Craniano: frasco de água, açúcar, alga e redstone'),
-    ('powered', 'steel', 'headinajar:galvanic_pile', _used_on('headinajar:galvanic_pile'),
+     'Stay Hydrated', 'Mix a water bottle, sugar, kelp and redstone for 2 bottles of Cranial Saline. The chair needs 4',
+     'Mantenha-se Hidratado', 'Junte um frasco de água, açúcar, alga e redstone para fazer 2 frascos de Soro Craniano. A cadeira pede 4'),
+    ('powered', 'steel', 'headinajar:galvanic_pile', {'fed': _event('pile_fed')['done']},
      'Meat-Based Economy', 'Feed a Galvanic Pile: use rotten flesh or raw meat on it',
      'Economia de Carne', 'Alimente uma Pilha Galvânica: use carne podre ou carne crua nela'),
     ('chair', 'powered', 'headinajar:separation_chair', _event('chair_powered'),
-     'Take a Seat', 'Place a Separation Chair touching a fed Galvanic Pile',
-     'Sente-se', 'Coloque uma Cadeira de Separação encostada numa Pilha Galvânica alimentada'),
+     'Take a Seat', 'Set the Separation Chair against the base of a fueled Galvanic Pile',
+     'Sente-se', 'Encoste a Cadeira de Separação na base de uma Pilha Galvânica com combustível'),
     ('head_carried', 'separated', 'headinajar:head_satchel', _event('head_carried'),
-     'Hands-On Management', 'Carry your own head: use it with a Head Satchel on you',
-     'Gestão Prática', 'Carregue a própria cabeça: use-a com uma Bolsa de Cabeça consigo'),
+     'Hands-On Management', 'With a Head Satchel in your inventory, use your jar to pick it up',
+     'Gestão Prática', 'Com uma Bolsa de Cabeça no inventário, use o pote para carregar a própria cabeça'),
     ('first_module', 'separated', 'headinajar:wheels', _event('first_module'),
      'Some Assembly Required', 'As a jar, fit a module from the jar menu',
      'Montagem Necessária', 'Como pote, instale um módulo pelo menu do pote'),
@@ -510,8 +474,8 @@ LADDER = [
 # existing advancements that now hang from a step of the ladder (where they draw in the tab; progress is kept by id)
 REPARENT = {'signed': 'chair', 'assembled': 'gantry'}
 
-ROOT = ('Orientation Day', 'Welcome to Noggin & Sons. Your Handbook is in your pocket. Start with Surgical Steel.',
-        'Dia de Integração', 'Bem-vindo à Noggin & Sons. Seu Manual está no bolso. Comece pelo Aço Cirúrgico.')
+ROOT = ('Orientation Day', 'Smelt Surgical Steel to unlock the Separation Chair recipe. Head removal is voluntary.',
+        'Dia de Integração', 'Funda Aço Cirúrgico para desbloquear a receita da Cadeira de Separação. Remover a cabeça é opcional.')
 
 
 def emit_ladder(EN, PT, write):
@@ -546,14 +510,14 @@ LANG = [
     ('memo.headinajar.link', '[Handbook]', '[Manual]'),
     ('memo.headinajar.link.hover', 'Open the handbook at this entry', 'Abrir o manual nesta seção'),
     ('memo.headinajar.no_hands',
-     'You are a jar now, and jars have no hands. The company’s own machines answer you; nothing else will. Fit a %2$s from the jar menu (%1$s): craft it with your hands on (3 iron ingots, redstone, a copper ingot) and keep it in your pocket.',
-     'Agora você é um pote, e potes não têm mãos. As máquinas da firma atendem você; o resto, não. Instale um %2$s pelo menu do pote (%1$s): fabrique-o ainda com mãos (3 lingotes de ferro, redstone, um lingote de cobre) e guarde-o no bolso.'),
+     'Jars can use company machines. Need hands? Craft a %2$s in your body. Switch to the jar and press %1$s to fit it.',
+     'Potes podem usar as máquinas da empresa. Quer mãos? No corpo, faça um %2$s. Volte ao pote e aperte %1$s para instalar o braço.'),
     ('memo.headinajar.head_left',
-     'You are your body now. Your head waits where it was set down (%2$s switches to it) and drinks saline while you are away. Carried in a %1$s, it drinks none.',
-     'Agora você é o seu corpo. Sua cabeça espera onde foi deixada (%2$s troca para ela) e bebe soro enquanto você está longe. Carregada numa %1$s, não bebe nada.'),
+     'Press %2$s near the chair to switch between body and jar. With a %1$s in your inventory, use your jar to carry it and save saline.',
+     'Aperte %2$s perto da cadeira para alternar entre corpo e pote. Com uma %1$s no inventário, use o pote para carregar a cabeça e poupar soro.'),
     ('memo.headinajar.welcome',
-     'Welcome to Noggin & Sons. Your Employee Handbook is in your inventory: hold it and use it to read. Your first jobs are on the Head in a Jar tab of the advancements.',
-     'Bem-vindo à Noggin & Sons. Seu Manual do Funcionário está no inventário: segure-o e use-o para ler. Suas primeiras tarefas estão na aba Cabeça no Pote das conquistas.'),
+     'Welcome to Noggin & Sons. Combine an iron ingot, bone meal and coal. Smelt the blend to unlock the Separation Chair recipe. Keep your head for now.',
+     'Boas-vindas à Noggin & Sons. Junte um lingote de ferro, farinha de osso e carvão. Funda a mistura para liberar a receita da Cadeira de Separação. Por ora, fique com a cabeça.'),
     ('memo.headinajar.head_drying',
      'Your head is down to a quarter of its saline. When it runs out the glass cracks, then it is a real death. Use %s on it, or carry it in a %s.',
      'Sua cabeça está com um quarto do soro. Quando acabar, o vidro racha, e aí a morte é de verdade. Use %s nela, ou leve-a numa %s.'),
@@ -566,6 +530,32 @@ LANG = [
     ('memo.headinajar.mecha_built',
      'Your mecha is on the pad. Swap to your jar (%1$s) and use the mecha to climb in. To get out: hold %2$s and %3$s.',
      'Seu mecha está na plataforma. Troque para o pote (%1$s) e use o mecha para entrar. Para sair: segure %2$s e %3$s.'),
+
+    # From the first furnace to Form 27-B
+    ('tooltip.headinajar.clarity.blend',
+     'Smelt into Surgical Steel to unlock the chair recipe.',
+     'Funda para obter aço e liberar a receita da cadeira.'),
+    ('tooltip.headinajar.clarity.steel',
+     'Save 24 ingots for the chair, Collar Cam and jar.',
+     'Reserve 24 lingotes para a cadeira, a câmera e o pote.'),
+    ('tooltip.headinajar.clarity.chair.power',
+     'Place a Galvanic Pile directly behind the chair.',
+     'Ponha a Pilha Galvânica logo atrás da cadeira.'),
+    ('tooltip.headinajar.clarity.chair.space',
+     'Leave room in front, above and on the patient’s left.',
+     'Deixe espaço na frente, em cima e à esquerda do paciente.'),
+    ('tooltip.headinajar.clarity.chair.pack',
+     'Pack a Head Satchel, Suture Kit and Manipulator Arm.',
+     'Leve a bolsa, o Kit de Sutura e o Braço Manipulador.'),
+    ('gui.headinajar.chair.energy_fe', '%s FE', '%s FE'),
+    ('gui.headinajar.chair.need.power', 'Power %s', 'Carga %s'),
+    ('gui.headinajar.chair.form.hold', 'Hold for %s seconds to sign.', 'Segure por %s segundos para assinar.'),
+    ('gui.headinajar.chair.form.cancel',
+     'Press %1$s in the first %2$s seconds to cancel.',
+     'Aperte %1$s nos primeiros %2$s segundos para cancelar.'),
+    ('gui.headinajar.chair.form.fee',
+     'Cancellation costs %s. You keep the parts.',
+     'Cancelar custa %s. Você fica com as peças.'),
 
     # the jar's HUD and menu
     ('hud.headinajar.clarity.mb', '%s mB', '%s mB'),
@@ -654,7 +644,8 @@ GLOSSARY_PT = {  # a Portuguese variant the mod no longer uses -> the term it us
     'Óculos de Retransmissão': 'Óculos Retransmissores', 'Estação de Recarga': 'Base de Recarga',
 }
 VOICED = ('dolores.headinajar.',)  # lines DOLORES speaks from a recording: changed with the recording, not alone
-PHYSICAL_KEY = re.compile(r'\b(Press|press|Hold|hold|Sneak\+)\s+[A-Z]\b|\([A-Z]\)|\bShift\b|\b[Rr]ight-click|\b[Ll]eft-click')
+# Night Shift is a department name in the employee handbook.
+PHYSICAL_KEY = re.compile(r'\b(Press|press|Hold|hold|Sneak\+)\s+[A-Z]\b|\([A-Z]\)|(?<!Night )\bShift\b|\b[Rr]ight-click|\b[Ll]eft-click')
 WIDTH_LIMITS = [  # (key prefix, en px, pt px): an action-bar line, a HUD line
     # the action bar at GUI 3 on a 1280-wide window is 426 px wide: 400 leaves its margins
     ('refusal.headinajar.', 400, 400), ('warning.headinajar.', 400, 400),
@@ -726,11 +717,32 @@ def lint(EN, PT, mine):
     assert not bad, f'{len(bad)} lines fail the text check (listed above)'
     return out
 
+# Keep these bilingual strings together, including the corrected legacy printed-book page.
+SURVIVAL_TEXT = [
+    ('refusal.headinajar.gantry.wrong_slot', 'Wrong department for slot %s. Move the module.', 'O encaixe %s pertence a outro setor. Remova ou mova o módulo.'),
+    ('refusal.headinajar.cradle.therapy_power', 'Treatment suspended. Accounts requires %s FE.', 'Tratamento suspenso. O Financeiro exige %s FE.'),
+    ('gui.headinajar.time_clock.owed_estimate', 'Estimated wages at dawn', 'Folha estimada ao amanhecer'),
+    ('refusal.headinajar.strike.short_attendance', 'Attendance incomplete. HR will accept the cake when everyone is present.', 'Presença incompleta. O RH aceitará o bolo quando todos estiverem presentes.'),
+    ('message.headinajar.therapy.waiting', 'Discharge pending. Your patient remains on file.', 'Alta pendente. Seu paciente continua no cadastro.'),
+    ('book.headinajar.written2.mecha.mecha_modules.2', 'Core: Galvanic Stack, Capacitor Bank; the Combustion Kernel, Bio-Reactor Core and Fusion Bottle burn fuel from the Cargo Hold.\n\nThe Signal Booster relays your link. The Bio-Scanner files health and blood type on sight.', 'Núcleo: Pilha Galvânica Compacta, Banco de Capacitores; Núcleo de Combustão, Núcleo Biorreator e Garrafa de Fusão queimam o que há no compartimento.\nO Amplificador de Sinal retransmite o elo. O Bioscanner registra saúde e tipo sanguíneo.'),
+    ('refusal.headinajar.head.no_room', 'Jar placement blocked. Try another spot.', 'Não foi possível colocar o pote. Tente outro lugar.'),
+    ('warning.headinajar.head.cradle_returned', 'Cradle lost. Head returned to you. Swap to wake up in the jar.', 'Berço perdido. Você carrega a cabeça. Use Trocar para acordar no pote.'),
+    ('refusal.headinajar.gantry.saved_serums', 'Serums %1$s, ports %2$s. Fit a Bio-Integration Port.', 'Soros %1$s, portas %2$s. Use a Porta de Biointegração.'),
+    ('hud.headinajar.clarity.ability_locked', '%3$s%% · %2$s', '%3$s%% · %2$s'),
+    ('mecha_module.headinajar.spring_heels.desc', 'Kite only. Tension sets jump height when the battery is empty. With charge, you fly.', 'Só para a Pipa. A tensão regula o salto sem bateria. Com carga, você voa.'),
+    ('mecha_module.headinajar.aqua_fins.desc', 'Kite only. Swim twice as fast.', 'Só para a Pipa. Nade duas vezes mais rápido.'),
+    ('mecha_module.headinajar.anchor_clamps.desc', 'Kite only. Prevents knockback while standing on the ground.', 'Só para a Pipa. Evita repulsão ao ficar de pé no chão.'),
+    ('mecha_module.headinajar.sprint_servos.desc', 'Kite only. Boost adds up to 80% speed for 15 FE/t while moving.', 'Só para a Pipa. Impulso de até 80% por 15 FE/t em movimento.'),
+]
+
+
 def run(EN, PT, write, shaped):
     emit_lang(EN, PT)
     emit_ladder(EN, PT, write)
     before = set(EN)
     pages = emit_handbook(EN, PT, write)
+    for key, english, portuguese in SURVIVAL_TEXT:
+        EN[key], PT[key] = english, portuguese
     print('handbook, written edition:', pages, 'pages')
     mine = {k for k, _e, _p in LANG} | {f'ability.headinajar.{a}' for a in ABILITIES} | (set(EN) - before)
     mine |= {k for k in EN if k.startswith(('advancements.headinajar.',)) and k.split('.')[2] in {l[0] for l in LADDER}}
@@ -739,15 +751,60 @@ def run(EN, PT, write, shaped):
     print(len(problems), 'text check notes on older lines')
 
 
+def check_book_assets():
+    """Check the hand-edited Patchouli pages, including gated pages absent in print."""
+    from pathlib import Path
+    from print_handbook import BOOK, LANGS, read
+
+    problems = []
+    baseline = {}
+    for code in LANGS:
+        root = BOOK / code
+        entries = {path.relative_to(root / 'entries').with_suffix('').as_posix(): read(path)
+                   for path in (root / 'entries').glob('*/*.json')}
+        if not entries:
+            raise ValueError(f'Missing Patchouli entries in {root}')
+        pages = 0
+        for ident, entry in sorted(entries.items()):
+            name = f'{code}/{ident}'
+            cat = ident.split('/')[0]
+            if entry['category'] != 'headinajar:' + cat or not (root / 'categories' / (cat + '.json')).is_file():
+                problems.append(f'{name} missing category')
+            if width(entry['name']) > ENTRY_NAME_PX:
+                problems.append(f'{name} entry name too wide')
+            structure = [entry.get(k) for k in ('category', 'sortnum', 'flag', 'icon')]
+            for n, page in enumerate(entry['pages'], 1):
+                pages += 1
+                at = f'{name} page {n}'
+                kind = page['type'].split(':')[1]
+                title = page.get('title', '')
+                if width(title) > TITLE_PX:
+                    problems.append(f'{at} title too wide')
+                # Patchouli assets already escape percent signs. written_lines takes plain text.
+                text = page['text'].replace('%%', '%')
+                cap = PAGE_LINES['first' if kind == 'text' and (n == 1 or title) else kind]
+                lines = len(written_lines(text))
+                if lines > cap:
+                    problems.append(f'{at} needs {lines} lines, allows {cap}')
+                links = re.findall(r'\$\(l:headinajar:([^)]+)\)', text)
+                if len(links) != text.count('$(/l)') or not set(links) <= entries.keys():
+                    problems.append(f'{at} invalid entry link')
+                if 'recipe' in page:
+                    recipe = page['recipe'].split(':')[1]
+                    if not (Path(RES) / 'data/headinajar/recipe' / (recipe + '.json')).is_file():
+                        problems.append(f'{at} missing recipe {recipe}')
+                structure.append(([page.get(k) for k in ('type', 'item', 'recipe', 'advancement')],
+                                  sorted(links), sorted(KEY.findall(text))))
+            if code == LANGS[0]:
+                baseline[ident] = structure
+            elif baseline.get(ident) != structure:
+                problems.append(f'{name} differs from {LANGS[0]} in structure, links or keys')
+        if set(entries) != set(baseline):
+            problems.append(f'{code} unmatched entries {set(entries) ^ set(baseline)}')
+        print(f'{code}: {len(entries)} entries, {pages} Patchouli pages')
+    if problems:
+        raise SystemExit('\n'.join(problems))
+
+
 if __name__ == '__main__' and sys.argv[1:2] == ['fit']:
-    _cats, _entries, _jei = load_handbook()
-    total = sum(len(expand(e, 'en', lang_table('en_us'))) for e in _entries)
-    bad = fit_problems(_entries)
-    for b in bad:
-        print('TOO LONG' if isinstance(b[3], int) else 'BAD MARKUP', b)
-    print(f'{len(_entries)} entries, {total} pages (the written edition adds its title and contents pages: '
-          f'keep this at 118 or under); {len(bad)} problems')
-    for k, (en, pt) in _jei.items():
-        for lang, t in (('en', en), ('pt', pt)):
-            if '$(' in t:
-                print('JEI page uses handbook markup', k, lang)
+    check_book_assets()

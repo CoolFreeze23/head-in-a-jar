@@ -7,28 +7,37 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:secondment_collar",
-      "text": "Use uma Coleira de Destacamento num hospedeiro, com mãos. Depois use uma cabeça no pote nele: o pote trava e a cabeça dirige o corpo. Agora é da equipe, com a própria ficha, e procura um Relógio de Ponto seu."
+      "text": "Use a Coleira de Destacamento num $(l:headinajar:staffing/saw)hospedeiro$(/l). Você precisa de mãos.$(br2)Encaixe a cabeça no pote. Ela assume e procura seu $(l:headinajar:staffing/time_clock)relógio$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)A cabeça é a competência$(): tarefas e ritmo, salário, posto de torre (cabeça que ataca atira do pote), temperamento.$(br2)$(l)O corpo é o equipamento$(): como anda, mãos, carga, vida e os truques."
+      "text": "$(l)Cabeça$() Ficha, tarefas, ritmo, salário e humor. A de ataque atira do pote.$(br2)$(l)Corpo$() Locomoção, mãos, carga, vida e truques.$(br2)$(o)O RH chama de sinergia.$()",
+      "title": "Quem faz o quê"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Sincronia$()$(br)1%% a cada 24 s de trabalho, no turno e com cartão; metade se o sangue não combina (corpo a óleo aceita qualquer cabeça).$(br)25%%: traços do corpo$(br)50%%: a Habilidade; a renda pega$(br)75%%: a Secundária$(br)100%%: 10%% mais rápido e mais carga",
-      "title": "Formulário 13-S"
+      "text": "No turno com cartão, ganhe 1%% a cada 24 s. Sangue incompatível reduz o ganho à metade. Corpo de golem de ferro aceita todos.$(br2)25%% Traços$(br)50%% Habilidade e renda$(br)75%% Secundária",
+      "title": "13-S · Sincronia"
     },
     {
       "type": "patchouli:text",
-      "text": "O cantil da coleira leva 500 mB: 1 mB a cada 6 segundos, uns 50 minutos. Enche a cada ponto batido, do tanque de Caldo do relógio. Seca, a cabeça murcha e o corpo aguarda.$(br2)O corpo ainda apodrece. Equipe mista precisa de Fluido de Embalsamar antes da renda."
+      "text": "$(l)100%% de sincronia$()$(br)+10%% de ritmo, carga, vida e ataque.$(br2)O corpo apodrece. Dupla mista precisa de Fluido de Embalsamar até poder usar $(l:headinajar:staffing/upkeep)Renda Neural$(/l) aos 50%%.",
+      "title": "Conservação"
     },
     {
       "type": "patchouli:text",
-      "text": "Quando o corpo morre, a coleira dispara o $(l)Pacote de Demissão$(): a cabeça desce sob um pequeno dossel dourado e pousa como cabeça colocada, ficha e cargo mantidos.$(br2)Só se perde sem vidro, no vazio ou caindo em lava."
+      "text": "Ponha $(l)Caldo Nutritivo$() no relógio. A coleira enche ao bater o ponto. Balde também serve.$(br2)500 mB duram 50 min a 1 mB por 6 s.$(br2)Secou? A cabeça murcha. O corpo espera.",
+      "title": "Reabastecer"
     },
     {
       "type": "patchouli:text",
-      "text": "Agache e use com a mão vazia: a cabeça sai para a sua mão. Tesoura tira a coleira vazia. Remendo de Vidro conserta o pote, balde de caldo enche o cantil, seringa agachado tira sangue da cabeça.$(br2)$(o)Corpo sem mente encontra mente sem corpo. O RH chama de sinergia.$()"
+      "text": "Se o corpo morre, a cabeça desce de paraquedas dourado. Pousa no pedestal com ficha e cargo.$(br2)Sem resgate se o vidro quebrou, se caiu no vazio ou se pousou na lava.",
+      "title": "Demissão"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Retirar$() Segure $(k:key.sneak) e use a mão vazia. A tesoura recupera a coleira vazia.$(br2)$(l)Reparar$() Use um Remendo de Vidro.$(br2)$(l)Coletar$() Segure $(k:key.sneak) e use uma seringa para colher da cabeça.",
+      "title": "Manutenção"
     }
   ]
 }

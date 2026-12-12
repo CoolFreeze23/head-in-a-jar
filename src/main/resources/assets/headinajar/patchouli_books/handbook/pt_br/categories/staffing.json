@@ -1,6 +1,6 @@
 {
-  "name": "Pessoal Temporário",
-  "description": "Corpos emprestados: hospedeiros e robôs.",
+  "name": "Equipe e Corpos",
+  "description": "Pegue um corpo emprestado, contrate a equipe e organize os turnos. Mortos-vivos também recebem salário.",
   "icon": "headinajar:surgical_saw",
   "sortnum": 7
 }

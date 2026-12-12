@@ -6,19 +6,27 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "No amanhecer, um posto entra em greve se metade de quem pode fazer greve, dois no mínimo, está abaixo de 40 de moral, ou se dois ficaram dois amanheceres sem salário. Estagiários, lobos e Palermas não contam."
+      "text": "Confira ao amanhecer. Há greve se metade dos aptos, no mínimo dois, estiver abaixo de 40 de moral.$(br2)Dois sem paga por duas manhãs seguidas também bastam. Estagiários, lobos e bobos não aderem."
     },
     {
       "type": "patchouli:text",
-      "text": "Os grevistas fazem uma roda em volta do relógio, com cartazes. O relógio pisca vermelho. Eles entoam. Nada quebra e ninguém se fere.$(br2)O $(l)Representante$() usa uma roseta vermelha."
+      "text": "O $(l:headinajar:staffing/time_clock)relógio$(/l) pisca em vermelho. A equipe faz uma roda e grita. Procure a roseta vermelha do Representante.$(br2)Use a mão vazia para ouvir as exigências. Sem feridos ou danos.",
+      "title": "O representante"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Use$() o Representante de mão vazia para ouvir as reivindicações: o salário de cada grevista por amanhecer sem paga, até 7. Ponha na Gaveta de Pagamento e $(l)use$() um bolo no Representante."
+      "text": "$(l)1$() Ponha os atrasados na Gaveta. Um salário por manhã sem paga por grevista, até 7.$(br2)$(l)2$() Use um bolo no Representante. Todos voltam com 50 de moral.$(br2)Só o bolo? Eles comem assim mesmo.",
+      "title": "Pague primeiro"
     },
     {
       "type": "patchouli:text",
-      "text": "Largada três dias carregada, a greve acaba sozinha: todos com 20. Nenhuma greve na primeira semana do mundo, nem nesse relógio por três dias depois.$(br2)Se o Conselho aprovar de verdade \"formar um sindicato\" perto de um posto elegível, ele sai na hora.$(br2)$(o)A Noggin & Sons respeita o direito de organização. A Noggin & Sons também mantém uma lista.$()"
+      "text": "Após 3 dias com o local carregado, todos voltam com 20 de moral. O relógio ganha 3 dias de paz.$(br2)Sem greve na primeira semana do mundo. Se o local se qualifica, o Conselho pode decretar greve imediata.",
+      "title": "Sem acordo"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Vanilla Backport$()$(br2)Se o sindicato citar um golem de cobre avulso, tire-o do local ou contrate-o. Pague em salário real. Vale não serve.$(br2)$(o)Respeitamos a greve. Também temos uma lista.$()",
+      "title": "Piquete de cobre"
     }
   ]
 }

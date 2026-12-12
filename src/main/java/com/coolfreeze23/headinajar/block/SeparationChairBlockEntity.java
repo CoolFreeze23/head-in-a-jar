@@ -46,6 +46,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.IntSupplier;
 
 /**
  * The Separation Chair: holds the parts and a full energy buffer, and runs the 12-second operation on the player
@@ -58,6 +59,7 @@ import java.util.UUID;
 public class SeparationChairBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity, Refuser {
     public static final int SLOT_JAR = 0, SLOT_GOGGLES = 1, SLOT_COLLAR = 2, SLOT_SALINE = 3;
     public static final int SALINE_NEEDED = 4;
+    /** Original buffer size. Larger operation costs raise this floor. */
     public static final int CAPACITY = 50_000;
     public static final int OP_TICKS = ChairTimeline.LENGTH;
     public static final int CUT_TICK = ChairTimeline.CUT_COMMIT;
@@ -79,7 +81,42 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     public static final Vec3 GAS_MOUTH = new Vec3(0, 26.5, -5.5);
     public static final Vec3 VENT_L = new Vec3(-5, 2, -1), VENT_R = new Vec3(5, 2, -1);
 
-    private final Buffer energy = new Buffer(CAPACITY, 2_000, 0, this::setChanged);
+    private final ChairBuffer energy = new ChairBuffer(SeparationChairBlockEntity::energyCost, this::setChanged);
+
+    /** Keep banked FE after a config change. Once spent, surplus room goes away with it. */
+    static final class ChairBuffer extends Buffer {
+        private final IntSupplier cost;
+
+        ChairBuffer(IntSupplier cost, Runnable onChange) {
+            super(CAPACITY, 2_000, 0, onChange);
+            this.cost = cost;
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return Math.max(getEnergyStored(), Math.max(CAPACITY, cost.getAsInt()));
+        }
+
+        // Both EnergyStorage.receiveEnergy and Buffer.set use the field directly.
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            capacity = getMaxEnergyStored();
+            return super.receiveEnergy(amount, simulate);
+        }
+
+        @Override
+        public void set(int value) {
+            capacity = getMaxEnergyStored();
+            super.set(value);
+        }
+
+        /** A denied spawn can restore banked power above the current input limit. */
+        void refund(int before, int paid) {
+            capacity = Math.max(getMaxEnergyStored(), before);
+            super.set(getEnergyStored() + paid);
+        }
+    }
+
     /** True while the chair itself moves parts in or out (consume, put back): the slots are locked to everyone else. */
     private boolean internal;
     private final ItemStackHandler items = new ItemStackHandler(4) {
@@ -122,7 +159,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     /** Game time the operation started at; the one clock everybody reads. -1 when idle. */
     private long opStart = -1;
     private UUID patient;
-    private ItemStack inJar = ItemStack.EMPTY, inGoggles = ItemStack.EMPTY, inCollar = ItemStack.EMPTY;
+    private int energyBeforeCut, energyPaid;
+    private ItemStack inJar = ItemStack.EMPTY, inGoggles = ItemStack.EMPTY, inCollar = ItemStack.EMPTY, inSaline = ItemStack.EMPTY;
     /** 0.8.4: the patient under the blade is downsized: their head goes into a Reduced Jar (decided at the cut). */
     private boolean inReduced;
     /** Decided at the point of no return, so the machine can fumble the head in front of everyone. */
@@ -145,7 +183,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         @Override
         public int get(int index) {
             return switch (index) {
-                case 0 -> energy.getEnergyStored() / 10;
+                // NeoForge syncs full int data slots. A rounded charge can hide a ready chair.
+                case 0 -> energy.getEnergyStored();
                 case 1 -> opTick;
                 case 2 -> wear;
                 default -> 0;
@@ -271,6 +310,10 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
 
     public static int energyCost() {
         return Config.get(Config.BOOTH_ENERGY, 40_000);
+    }
+
+    public static int cancellationCost() {
+        return energyCost() / 4;
     }
 
     /** What still stops the operation, as translation keys; empty means ready. */
@@ -490,7 +533,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         ServerPlayer player = chair.seated();
         if (player == null || !player.getUUID().equals(chair.patient)) {
             // the patient got up (only possible before the cut) or vanished
-            if (chair.opTick < CUT_TICK) {
+            if (!chair.committed()) {
                 chair.abort(player, "abort");
                 return;
             }
@@ -527,7 +570,13 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
             }
             case CUT_TICK -> {
                 // the critical phase: everything is spent here, and nothing can stop it now
-                consume();
+                if (!committed()) {
+                    if (!inJar.isEmpty() || !inGoggles.isEmpty() || !inCollar.isEmpty() || !missing().isEmpty()) {
+                        abort(player, "abort");
+                        return;
+                    }
+                    consume();
+                }
                 say(player, "cut");
             }
             case ChairTimeline.CUT -> {
@@ -591,14 +640,21 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         server.sendParticles(ParticleTypes.ELECTRIC_SPARK, neck.x, neck.y, neck.z, 1, 0.02, 0.0, 0.02, 0);
     }
 
+    // opTick names the next step. At CUT_TICK payment may still be pending.
+    public boolean committed() {
+        return !inJar.isEmpty() && !inGoggles.isEmpty() && !inCollar.isEmpty();
+    }
+
     private void consume() {
         internal = true;
         inJar = items.extractItem(SLOT_JAR, 1, false);
         inGoggles = items.extractItem(SLOT_GOGGLES, 1, false);
         inCollar = items.extractItem(SLOT_COLLAR, 1, false);
-        items.extractItem(SLOT_SALINE, SALINE_NEEDED, false);
+        inSaline = items.extractItem(SLOT_SALINE, SALINE_NEEDED, false);
         internal = false;
-        energy.set(energy.getEnergyStored() - energyCost());
+        energyBeforeCut = energy.getEnergyStored();
+        energyPaid = energyCost();
+        energy.set(energyBeforeCut - energyPaid);
         // the blade decides now: a worn one fumbles the head on the way to the jar, in front of everyone
         botched = Config.get(Config.BOTCH_ENABLED, true) && wear > 80 && level.random.nextInt(100) < (wear - 80) * 2;
         // 0.8.4: a downsized head is cut into a Reduced Jar (the loaded jar is spent all the same, as stores' issue fee)
@@ -612,7 +668,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     /** Finishes at once (the patient is leaving the server after the cut). */
     public void finishNow(ServerPlayer player) {
         if (!running() || !player.getUUID().equals(patient)) return;
-        if (opTick < CUT_TICK) {
+        if (!committed()) {
             abort(player, "abort");
             return;
         }
@@ -620,6 +676,10 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     }
 
     private void finish(ServerPlayer player) {
+        if (!committed()) {
+            abort(player, "abort");
+            return;
+        }
         ServerLevel server = (ServerLevel) level;
         boolean botch = botched;
         // the op is over: release the restraints before standing the patient up
@@ -627,7 +687,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         opStart = -1;
         patient = null;
         player.stopRiding();
-        if (botch) CollarCamItem.setCrooked(inCollar, true);
+        ItemStack collar = inCollar.copy();
+        if (botch) CollarCamItem.setCrooked(collar, true);
         Direction front = facing();
         Vec3 outlet = outlet(worldPosition, front);
         LifeSupportCradleBlockEntity cradle = LifeSupportCradleBlockEntity.nearbyEmpty(server, worldPosition, 3);
@@ -637,7 +698,13 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         player.teleportTo(server, stand.x, stand.y, stand.z, front.toYRot(), player.getXRot());
         player.setYRot(front.toYRot());
         player.setYHeadRot(front.toYRot());
-        FormActions.separate(player, inJar, inGoggles, inCollar, outlet, cradle);
+        if (!FormActions.separate(player, inJar, inGoggles, collar, outlet, cradle)) {
+            // A denied jar spawn did no work. Restore the payment even though the restraints have already opened.
+            energy.refund(energyBeforeCut, energyPaid);
+            putBack(inSaline, SLOT_SALINE);
+            resetAfterAbort(null, "abort");
+            return;
+        }
         if (!docked) {
             for (var jar : server.getEntitiesOfClass(com.coolfreeze23.headinajar.entity.HeadJarEntity.class, new net.minecraft.world.phys.AABB(outlet, outlet).inflate(0.1),
                     j -> player.getUUID().equals(j.ownerId()))) {
@@ -671,7 +738,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         setWear(wear + Math.round(5 * (1 - 0.5f * HeadJobs.staff(level, worldPosition, "mason"))));
         lastJarKind = cutKind();
         lastPatient = player.getUUID();
-        inJar = inGoggles = inCollar = ItemStack.EMPTY;
+        inJar = inGoggles = inCollar = inSaline = ItemStack.EMPTY;
         inReduced = false;
         botched = false;
         finishAt = level.getGameTime();
@@ -685,17 +752,21 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     /** Stops before the cut: everything is kept except a quarter of the energy. After it, the parts are given back. */
     public void abort(ServerPlayer player, String why) {
         if (!running()) return;
+        resetAfterAbort(player, why);
+    }
+
+    private void resetAfterAbort(ServerPlayer player, String why) {
         internal = true;
-        if (opTick >= CUT_TICK) {
+        if (!inJar.isEmpty() || !inGoggles.isEmpty() || !inCollar.isEmpty()) {
             // after the cut the parts are spent; give back what the chair still holds
             putBack(inJar, SLOT_JAR);
             putBack(inGoggles, SLOT_GOGGLES);
             putBack(inCollar, SLOT_COLLAR);
         } else {
-            energy.set(energy.getEnergyStored() - energyCost() / 4);
+            energy.set(energy.getEnergyStored() - cancellationCost());
         }
         internal = false;
-        inJar = inGoggles = inCollar = ItemStack.EMPTY;
+        inJar = inGoggles = inCollar = inSaline = ItemStack.EMPTY;
         inReduced = false;
         opTick = -1;
         opStart = -1;
@@ -782,6 +853,11 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         tag.put("InJar", inJar.saveOptional(registries));
         tag.put("InGoggles", inGoggles.saveOptional(registries));
         tag.put("InCollar", inCollar.saveOptional(registries));
+        if (!inSaline.isEmpty()) tag.put("InSaline", inSaline.saveOptional(registries));
+        if (committed()) {
+            tag.putInt("EnergyBeforeCut", energyBeforeCut);
+            tag.putInt("EnergyPaid", energyPaid);
+        }
         tag.putBoolean("Botched", botched);
         if (inReduced) tag.putBoolean("InReduced", true);
         if (onTray != null) tag.putUUID("OnTray", onTray);
@@ -798,10 +874,16 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         inJar = ItemStack.parseOptional(registries, tag.getCompound("InJar"));
         inGoggles = ItemStack.parseOptional(registries, tag.getCompound("InGoggles"));
         inCollar = ItemStack.parseOptional(registries, tag.getCompound("InCollar"));
+        energyBeforeCut = tag.getInt("EnergyBeforeCut");
+        // Older cuts could only spend the original buffer, and did not record the actual price.
+        energyPaid = tag.contains("EnergyPaid") ? tag.getInt("EnergyPaid") : Math.min(CAPACITY, energyCost());
+        // Older committed cuts spent the bottles without writing the stack to disk.
+        inSaline = committed() && !tag.contains("InSaline") ? new ItemStack(ModRegistry.SALINE_BOTTLE.get(), SALINE_NEEDED)
+                : ItemStack.parseOptional(registries, tag.getCompound("InSaline"));
         botched = tag.getBoolean("Botched");
         onTray = tag.hasUUID("OnTray") ? tag.getUUID("OnTray") : null;
         inReduced = tag.getBoolean("InReduced");
-        jarKind = opTick >= CUT_TICK ? cutKind() : kindOf(items.getStackInSlot(SLOT_JAR));
+        jarKind = committed() ? cutKind() : kindOf(items.getStackInSlot(SLOT_JAR));
         opStart = -1;
     }
 

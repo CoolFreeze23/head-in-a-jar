@@ -265,6 +265,23 @@ final class ModuleLayer {
 
     /** The loaded size of each module file, by its baked model (a resource reload bakes new models: loaded again). */
     private static final Map<BakedGeoModel, Loaded> LOADED = new IdentityHashMap<>();
+    private static final java.util.Set<com.coolfreeze23.headinajar.mecha.HopperView> FITTED =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    /** Called on the render thread after a resource reload. Fits reference bones from the old bake. */
+    static void clearModels() {
+        for (var view : FITTED) {
+            view.fits = null;
+            view.fitsFor = null;
+        }
+        FITTED.clear();
+        QUEUE.clear();
+        LIT_POSES.clear();
+        LIT_CUBES.clear();
+        LIT_TYPES.clear();
+        LOADED.clear();
+        SHEET.clear();
+    }
 
     /** What one socket carries, worked out when the fitted modules change. */
     record Fit(MechaModule module, int slot, Loaded loaded, GeoBone mount) {
@@ -274,6 +291,7 @@ final class ModuleLayer {
 
     /** The module at a socket of this machine, in the size its frame takes, or NONE. */
     static Fit make(MechaEntity m, String socket) {
+        FITTED.add(m.view);
         int slot = HopperSockets.slotOf(m.frame(), socket);
         MechaModule module = m.moduleAt(slot);
         if (module == null) return NONE;

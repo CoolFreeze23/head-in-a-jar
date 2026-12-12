@@ -5,8 +5,10 @@ import com.coolfreeze23.headinajar.client.HostHeads;
 import com.coolfreeze23.headinajar.client.JarredHeadRenderer;
 import com.coolfreeze23.headinajar.client.StaffBadge;
 import com.coolfreeze23.headinajar.client.body.CollarRing;
+import com.coolfreeze23.headinajar.client.copper.GolemLooks;
 import com.coolfreeze23.headinajar.client.staff.HardHatModel;
 import com.coolfreeze23.headinajar.client.staff.WorkerLines;
+import com.coolfreeze23.headinajar.copper.Copper;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
@@ -77,21 +79,25 @@ public final class SecondeeLayer {
     private static float lifted;
     private static LivingEntity liftedFor;
 
-    /**
-     * How far a seated secondee's name tag and floating lines go up so they clear its jar (and hat), blocks; 0 for
-     * anything else. Vanilla puts a name tag 0.5 over the creature's own name-tag point, which on a headless body is
-     * inside the jar.
-     */
+    /** Shared by vanilla name tags and WorkerLines so the two stay together over a jar or copper antenna. */
     public static float lift(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof LivingEntity living)) return 0;
         SecondeeClient.Seen s = SecondeeClient.of(e);
-        if (s == null || !s.seated || !(e instanceof LivingEntity living) || Hosts.pilot(e) != null) return 0;
+        double top;
+        if (s != null) {
+            if (!s.seated || Hosts.pilot(e) != null) return 0;
+            top = Hosts.neck(e).y + JAR_TOP + (living.getItemBySlot(EquipmentSlot.HEAD).is(WorkRegistry.HARD_HAT.get()) ? HAT_TOP : 0) + 0.2;
+        } else if ((WorkerLines.look(e) != null || e.hasCustomName()) && Copper.isGolem(e) && !Hosts.isHost(e)) {
+            // The name renders down from its anchor at 0.025 blocks per pixel regardless of creature scale.
+            // Leave two model pixels of daylight between the bulb and the bottom of the nine-pixel line.
+            top = GolemLooks.antennaTop(living) + 2 / 16.0 * living.getScale() + 9 * 0.025;
+        } else return 0;
         Vec3 tag = e.getAttachments().getNullable(net.minecraft.world.entity.EntityAttachment.NAME_TAG, 0, e.getYRot());
         double tagY = (tag == null ? e.getBbHeight() : tag.y) + 0.5;
-        double top = Hosts.neck(e).y + JAR_TOP + (living.getItemBySlot(EquipmentSlot.HEAD).is(WorkRegistry.HARD_HAT.get()) ? HAT_TOP : 0) + 0.2;
         return (float) Math.max(0, top - tagY);
     }
 
-    /** A seated secondee's name tag is drawn over its jar: the pose goes up for it, and back down at the Post. */
+    /** Raise the pose for the name tag and restore it at the matching Post. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void nameTag(net.neoforged.neoforge.client.event.RenderNameTagEvent event) {
         if (!(event.getEntity() instanceof LivingEntity e)) return;

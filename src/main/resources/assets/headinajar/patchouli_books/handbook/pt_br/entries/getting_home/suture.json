@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Com um $(item)Kit de Sutura$(): carregando a própria cabeça, segure $(k:key.use) por 3 s; ou, como pote, use no corpo ou cadáver. Você levanta tonto. Voltam os módulos e um pote vazio; óculos e câmera um pouco gastos; o cadáver devolve tudo."
+      "text": "$(l)Use o Kit de Sutura$()$(br)Cabeça na bolsa? Segure $(k:key.use) por 3 s.$(br)Como pote, use no corpo ou cadáver.$(br2)Voltam módulos, pote vazio, óculos e câmera já gastos. O cadáver devolve os itens. Dá tontura."
     }
   ]
 }

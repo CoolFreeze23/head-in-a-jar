@@ -60,8 +60,9 @@ public final class FxClient {
         BlockBeams.tick();
         CameraDesk.tick();
         JarSounds.tick();
-        ArmBeams.tick();
-        com.coolfreeze23.headinajar.client.MechaWear.tick();
+        var nearby = ArmBeams.nearby(Minecraft.getInstance());
+        ArmBeams.tick(nearby);
+        com.coolfreeze23.headinajar.client.MechaWear.tick(nearby);
         SoundLoops.tick();
     }
 

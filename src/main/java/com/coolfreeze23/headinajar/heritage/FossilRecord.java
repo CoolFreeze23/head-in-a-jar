@@ -139,7 +139,7 @@ public final class FossilRecord {
     /**
      * The species a fossil from {@code site} gives a team that has already sampled {@code sampled}: one of the site's
      * creatures, or one time in {@link #RARE} its rare one (the desert's giant; the trail ruins' illusioner, or half the
-     * time the zombie horse when {@code mayhem} is false). Trail ruins give a land creature the team has not sampled,
+     * time the zombie horse when both are equally known and {@code mayhem} is false). Trail ruins give a land creature the team has not sampled,
      * while one is left, else any of them. Only creatures this game has are offered.
      */
     public static String species(Excavation.Site site, Set<String> sampled, boolean mayhem, RandomSource random) {
@@ -150,6 +150,8 @@ public final class FossilRecord {
                 if (rare) {
                     List<String> odd = new ArrayList<>(rareOnes(site, mayhem));
                     odd.removeIf(id -> !exists(id));
+                    // The same one-in-twenty roll. Prefer a missing file before repeating a rare.
+                    if (odd.stream().anyMatch(id -> !sampled.contains(id))) odd.removeIf(sampled::contains);
                     if (!odd.isEmpty()) yield odd.get(random.nextInt(odd.size()));
                 }
                 List<String> fresh = new ArrayList<>(TRAIL_LAND);

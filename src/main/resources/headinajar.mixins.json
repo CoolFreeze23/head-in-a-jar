@@ -25,6 +25,7 @@
     "genes.PiglinBarterMixin",
     "genes.EndermanSightMixin",
     "SunBurnMixin",
+    "StaffDeathMixin",
     "StaffLeashMixin",
     "StaffTetherMixin",
     "VillagerAccessor",

@@ -1,0 +1,111 @@
+"""Abandoned branches. Generate the two NBT pieces separately with gen_branch_structures.py."""
+NS = 'headinajar:'
+BASE = 'data/headinajar/'
+SITES = ('field_office', 'returns_kiosk')
+BIOMES = ('plains', 'sunflower_plains', 'savanna', 'forest', 'birch_forest', 'flower_forest',
+          'old_growth_birch_forest', 'taiga', 'snowy_plains', 'snowy_taiga', 'meadow')
+
+
+def world(write):
+    # One grid for the two sites so they don't cluster together. Stay clear of village starts.
+    write(BASE + 'tags/worldgen/biome/has_structure/branches.json',
+          {'replace': False, 'values': ['minecraft:' + b for b in BIOMES]})
+    write(BASE + 'tags/worldgen/structure/branches.json',
+          {'replace': False, 'values': [NS + site for site in SITES]})
+    write(BASE + 'worldgen/structure_set/branches.json', {
+        'structures': [{'structure': NS + site, 'weight': weight} for site, weight in zip(SITES, (3, 2))],
+        'placement': {'type': 'minecraft:random_spread', 'salt': 47511903, 'spacing': 24, 'separation': 10,
+                      'exclusion_zone': {'other_set': 'minecraft:villages', 'chunk_count': 6}}})
+    for site in SITES:
+        pool = NS + 'branches/' + site
+        # No connectors. One start piece, no paths. GroundLevelDelta=1 puts local Y=0 in the turf.
+        write(BASE + 'worldgen/template_pool/branches/' + site + '.json', {
+            'name': pool, 'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
+                'element_type': 'minecraft:single_pool_element', 'location': NS + site,
+                'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+        write(BASE + 'worldgen/structure/' + site + '.json', {
+            'type': 'minecraft:jigsaw', 'biomes': '#headinajar:has_structure/branches',
+            'step': 'surface_structures', 'terrain_adaptation': 'beard_thin', 'spawn_overrides': {},
+            'start_pool': pool, 'start_height': {'absolute': 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
+            'size': 1, 'max_distance_from_center': 24, 'use_expansion_hack': False})
+
+
+def item(name, *functions):
+    return {'type': 'minecraft:item', 'name': name if ':' in name else 'minecraft:' + name,
+            **({'functions': list(functions)} if functions else {})}
+
+
+def pool(*items, rolls=1):
+    return {'rolls': rolls, 'entries': list(items)}
+
+
+def labelled(name, key, *functions):
+    def line(suffix):
+        return {'translate': 'branch.headinajar.' + key + suffix, 'italic': False}
+    return item(name, {'function': 'minecraft:set_name', 'target': 'item_name', 'name': line('')},
+                {'function': 'minecraft:set_lore', 'mode': 'append',
+                 'lore': [dict(line('.1'), color='gray'), dict(line('.2'), color='aqua')]}, *functions)
+
+
+def salvage(write):
+    for site in SITES:
+        # Bring a new player all the way to the first brushing, even without the recipe book.
+        supplies = [pool(labelled('paper', site)), pool(item('brush', {
+            'function': 'minecraft:set_damage', 'damage': 0.2})), pool(item(NS + 'surgical_steel_blend')),
+            pool(item('copper_ingot'), item('redstone'), item('bone_meal'), item('coal'), rolls=2)]
+        if site == 'field_office':
+            supplies.append(pool(item('glass_bottle'), item('leather'), item('rotten_flesh'), rolls=2))
+        write(BASE + 'loot_table/chests/' + site + '.json', {'type': 'minecraft:chest', 'pools': supplies})
+    # One banner, one stack. A placed banner needs only vanilla components. No numbered file in a branch.
+    badge = [('stripe_center', 'light_blue'), ('circle', 'yellow'), ('stripe_bottom', 'black'),
+             ('stripe_top', 'orange'), ('border', 'cyan')]
+    banner = labelled('cyan_banner', 'standard', {
+        'function': 'minecraft:set_banner_pattern', 'append': False,
+        'patterns': [{'pattern': 'minecraft:' + shape, 'color': color} for shape, color in badge]})
+    write(BASE + 'loot_table/archaeology/branch_records.json',
+          {'type': 'minecraft:archaeology', 'pools': [pool(banner)]})
+
+
+TEXT = {
+    'branch.headinajar.field_office': ('Noggin & Sons · Missed call #62', 'Noggin & Sons · Ligação perdida nº 62'),
+    'branch.headinajar.field_office.1': ('The third shelf rang twice. Nobody picked up.', 'A terceira prateleira tocou duas vezes. Ninguém atendeu.'),
+    'branch.headinajar.field_office.2': ('Brush the suspicious gravel by the counter.', 'Pincele o cascalho suspeito perto do balcão.'),
+    'branch.headinajar.returns_kiosk': ('Noggin & Sons · Return receipt #62', 'Noggin & Sons · Devolução nº 62'),
+    'branch.headinajar.returns_kiosk.1': ('One head returned. Owner still outstanding.', 'Uma cabeça devolvida. Titular ainda em falta.'),
+    'branch.headinajar.returns_kiosk.2': ('Brush the suspicious gravel in the kiosk.', 'Pincele o cascalho suspeito no quiosque.'),
+    'branch.headinajar.standard': ('Old Branch Standard', 'Estandarte da antiga filial'),
+    'branch.headinajar.standard.1': ('DORIS moved the files to the trail ruins.', 'DORIS levou os arquivos para as ruínas da trilha.'),
+    'branch.headinajar.standard.2': ('Brush suspicious gravel there for Personnel Records.', 'Pincele o cascalho suspeito de lá para achar Fichas Funcionais.'),
+    'branch.headinajar.filed': ('[Recorded by DORIS] Office closed. Try the trail ruins. Your odds of finding Personnel Records there have doubled.',
+                                '[Gravação da DORIS] Filial fechada. Procure nas ruínas da trilha. Sua chance de achar Fichas Funcionais lá dobrou.'),
+    'advancements.headinajar.branch.title': ('Closed for Business', 'Encerramos as atividades'),
+    'advancements.headinajar.branch.description': ('Look for a jar sign in open country or woodland. Check the barrel at a Field Office or Returns Kiosk.',
+                                                   'Procure a placa em forma de pote em campos ou florestas. Abra o barril de uma Filial ou de um Quiosque de Devoluções.'),
+    'advancements.headinajar.forwarding_address.title': ('Change of Address', 'Mudança de endereço'),
+    'advancements.headinajar.forwarding_address.description': ('Brush the suspicious gravel at either branch to double your chances of finding Personnel Records in trail ruins.',
+                                                               'Pincele o cascalho suspeito de uma das filiais para dobrar a chance de achar Fichas Funcionais nas ruínas da trilha.'),
+}
+
+
+def ladder(write):
+    def award(name, parent, icon, criteria):
+        key = 'advancements.headinajar.' + name
+        write(BASE + 'advancement/' + name + '.json', {
+            'parent': NS + parent, 'criteria': criteria, 'requirements': [list(criteria)],
+            'display': {'icon': {'id': 'minecraft:' + icon}, 'frame': 'task', 'show_toast': True,
+                        'hidden': False, 'announce_to_chat': False,
+                        'title': {'translate': key + '.title'}, 'description': {'translate': key + '.description'}}})
+    # The gravel can be found first and a barrel can be empty when another player arrives.
+    excavated = {'trigger': NS + 'event', 'conditions': {'event': 'branch_brushed'}}
+    opens = {site: {'trigger': 'minecraft:player_generates_container_loot',
+                    'conditions': {'loot_table': NS + 'chests/' + site}} for site in SITES}
+    award('branch', 'root', 'barrel', {**opens, 'gravel': excavated})
+    award('forwarding_address', 'branch', 'brush', {'gravel': excavated})
+
+
+def run(en, pt, write):
+    world(write)
+    salvage(write)
+    ladder(write)
+    for key, (a, b) in TEXT.items():
+        en[key], pt[key] = a, b

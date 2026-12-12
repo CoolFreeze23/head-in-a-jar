@@ -5,6 +5,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +19,7 @@ public class MachineMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final BlockPos pos;
     private final int machineSlots;
+    private final BlockEntity machine;
 
     public MachineMenu(MenuType<?> type, int id, Inventory inventory, IItemHandler handler, ContainerData data, BlockPos pos, int[][] slotXY) {
         this(type, id, inventory, handler, data, pos, slotXY, 84);
@@ -26,7 +29,10 @@ public class MachineMenu extends AbstractContainerMenu {
     public MachineMenu(MenuType<?> type, int id, Inventory inventory, IItemHandler handler, ContainerData data, BlockPos pos, int[][] slotXY, int invY) {
         super(type, id);
         this.data = data;
-        this.pos = pos;
+        this.pos = pos.immutable();
+        var level = inventory.player.level();
+        BlockEntity at = level.isClientSide ? null : level.getBlockEntity(pos);
+        machine = at instanceof com.coolfreeze23.headinajar.block.HasItems holder && holder.items() == handler ? at : null;
         this.machineSlots = slotXY.length;
         for (int i = 0; i < slotXY.length; i++) addSlot(new MachineSlot(handler, i, slotXY[i][0], slotXY[i][1]));
         for (int row = 0; row < 3; row++) {
@@ -70,7 +76,13 @@ public class MachineMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void clicked(int slot, int button, ClickType type, Player player) {
+        if (stillValid(player)) super.clicked(slot, button, type, player);
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        if (!stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
@@ -94,13 +106,24 @@ public class MachineMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        if (!player.level().isClientSide && player.level().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.machine.KitMachine machine) {
-            machine.kit().stopOpen(player);
+        if (present(player) && machine instanceof com.coolfreeze23.headinajar.machine.KitMachine kitMachine) {
+            kitMachine.kit().stopOpen(player);
         }
+    }
+
+    private boolean present(Player player) {
+        var level = player.level();
+        return machine != null && !machine.isRemoved() && machine.getLevel() == level && level.isLoaded(pos)
+                && level.getBlockEntity(pos) == machine;
+    }
+
+    /** Only ever let a server action reach the machine whose item handler is still bound to these slots. */
+    protected BlockEntity machine(Player player) {
+        return stillValid(player) ? machine : null;
     }
 
     @Override
     public boolean stillValid(Player player) {
-        return player.distanceToSqr(pos.getCenter()) < 64 && player.level().getBlockEntity(pos) != null;
+        return player.level().isClientSide || player.distanceToSqr(pos.getCenter()) < 64 && present(player);
     }
 }

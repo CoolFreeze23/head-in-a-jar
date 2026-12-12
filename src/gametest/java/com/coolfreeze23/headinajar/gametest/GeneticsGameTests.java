@@ -217,6 +217,19 @@ public class GeneticsGameTests {
     }
 
     @GameTest(template = "platform")
+    public static void harmonyProtectsLaterSerum(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        var genes = Genetics.genes(p);
+        genes.mutations.add(Gene.CHIMERIC_HARMONY);
+        genes.changed();
+        Serum borderline = serum(50, Gene.HEROS_BLOOD);
+        h.assertTrue(Genetics.inject(p, borderline, Genetics.Target.BODY, rolls(0.01f)) == Genetics.Result.OK,
+                "Harmony failed to bring effective stability up to 60");
+        h.assertTrue(borderline.stability() == 50 && genes.mutations.size() == 1, "Harmony changed the original serum or rolled another mutation");
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
     public static void mutationChanceFormula(GameTestHelper h) {
         h.assertTrue(Genetics.mutationChance(60) == 0 && Genetics.mutationChance(100) == 0, "no mutation at 60+");
         h.assertTrue(Math.abs(Genetics.mutationChance(20) - 0.6f) < 1e-4 && Math.abs(Genetics.mutationChance(0) - 0.9f) < 1e-4, "mutation odds");

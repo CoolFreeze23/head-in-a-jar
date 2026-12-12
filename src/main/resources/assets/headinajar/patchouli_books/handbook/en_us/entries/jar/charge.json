@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A jar holds 100 kFE, full from the chair. As the jar you spend 2 FE/t: about 40 min. In your body, nothing.$(br)At 0 powered modules stop; Armour Plating, Drill Bit, Magnet, Self-Righting Gyro and Night Lens still work."
+      "text": "A $(l)basic jar$() leaves the chair with 100 kFE. As the jar you spend 2 FE/t, about 42 min. In your body you spend none.$(br2)At 0, powered gear stops. Armour Plating, Drill Bit, Magnet, Self-Righting Gyro and Night Lens remain."
     },
     {
       "type": "patchouli:text",
-      "text": "To recharge:$(li)feed slot: redstone, 5 kFE a dust, 45 a block$(li)Charging Dock: stand on it, 500 FE/t$(li)a Dock under your placed head$(li)a Cradle holding your head: up to 10 kFE a second"
+      "text": "$(l)Feed slot$()$(br)Redstone dust adds 5 kFE. A block adds 45 kFE.$(br2)$(l)Charging Dock$()$(br)Stand on it or set your head on it for up to 500 FE/t.$(br2)$(l)Cradle$()$(br)Dock for up to 10 kFE/s.",
+      "title": "Recharge"
     }
   ]
 }

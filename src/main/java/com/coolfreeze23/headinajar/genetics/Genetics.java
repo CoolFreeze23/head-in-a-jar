@@ -124,7 +124,10 @@ public final class Genetics {
             }
         }
         Result result = Result.OK;
-        if (random.nextFloat() < mutationChance(serum.stability())) {
+        // Harmony is acquired at injection, after the Splicer has priced the serum. Apply its
+        // stability credit to later injections on this recipient without rewriting the serum.
+        int stability = serum.stability() + (set.has(Gene.CHIMERIC_HARMONY) ? 10 : 0);
+        if (random.nextFloat() < mutationChance(stability)) {
             Gene mutation = rollMutation(random, serum.heirloom());
             // the dud: the serum curdled and nothing took (not a rejection: the blood types did not fight)
             if (mutation == null) return Result.DUD;

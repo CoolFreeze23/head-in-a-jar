@@ -60,6 +60,7 @@ public class RedundancyPackageEntity extends Entity {
     private UUID employer;
     /** Ticks since it came down (the fold). */
     private int folded;
+    private long retryLanding;
     /** Client only: the canopy state this client's canopy was last told ({@code Parachute.follow}). */
     public int toldState = -1;
 
@@ -86,10 +87,18 @@ public class RedundancyPackageEntity extends Entity {
             p.setDeltaMovement(Vec3.ZERO);
             p.entityData.set(STATE, (byte) HopperNet.TANGLED);
             p.entityData.set(RATE, HopperNet.FASTEST);
+        }
+        if (!level.addFreshEntity(p)) {
+            // The dying host cannot take the head back. Retain it even if both joins are vetoed.
+            ItemEntity item = new ItemEntity(level, at.x, at.y, at.z, head.copy());
+            item.setDefaultPickUpDelay();
+            if (!level.addFreshEntity(item)) com.coolfreeze23.headinajar.item.RecoveryDrops.defer(level, BlockPos.containing(at), head);
+            return null;
+        }
+        if (p.state() == HopperNet.TANGLED) {
             ServerPlayer boss = p.employer();
             if (boss != null) boss.displayClientMessage(Component.translatable("message.headinajar.secondment.tangled"), true);
         }
-        level.addFreshEntity(p);
         // the collar lets go: its clasp, a little higher than when it locks
         level.playSound(null, at.x, at.y, at.z, SecondRegistry.COLLAR_FITTED.get(), SoundSource.NEUTRAL, 1, RedundancyPackage.PITCH);
         return p;
@@ -180,8 +189,8 @@ public class RedundancyPackageEntity extends Entity {
      */
     float deployRate(Vec3 v) {
         AABB box = getBoundingBox();
-        int touch = 600;
-        for (int t = 1; t < 600; t++) {
+        int touch = HopperNet.SNAP + HopperNet.OPEN_BEFORE;
+        for (int t = 1; t < touch; t++) {
             v = step(v, HopperNet.FIRED);
             AABB moved = box.move(v);
             if (!level().noBlockCollision(this, moved)) {
@@ -220,6 +229,7 @@ public class RedundancyPackageEntity extends Entity {
             discard();
             return;
         }
+        if (level().getGameTime() < retryLanding) return;
         long age = age();
         if (state() == HopperNet.FIRED && age * rate() >= HopperNet.SNAP) {
             entityData.set(STATE, (byte) HopperNet.OPEN);
@@ -251,7 +261,12 @@ public class RedundancyPackageEntity extends Entity {
         if (water || !RedundancyPackage.place(level, this, head)) {
             ItemEntity item = new ItemEntity(level, getX(), getY() + 0.2, getZ(), head.copy());
             item.setDefaultPickUpDelay();
-            level.addFreshEntity(item);
+            if (!level.addFreshEntity(item)) {
+                // The package still owns its saved head. Try again without falling through the water.
+                retryLanding = level.getGameTime() + 20;
+                setDeltaMovement(Vec3.ZERO);
+                return;
+            }
         }
         head = ItemStack.EMPTY;
         RedundancyPackage.landed(this, water);

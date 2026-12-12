@@ -39,7 +39,7 @@ public final class MechaWear {
     private MechaWear() {
     }
 
-    public static void tick() {
+    public static void tick(java.util.List<MechaEntity> nearby) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) {
             SEEN.clear();
@@ -49,7 +49,9 @@ public final class MechaWear {
         Vec3 cam = camera.getPosition();
         Vec3 look = new Vec3(camera.getLookVector());
         long now = mc.level.getGameTime();
-        for (MechaEntity m : mc.level.getEntitiesOfClass(MechaEntity.class, new AABB(cam, cam).inflate(32))) {
+        AABB area = new AABB(cam, cam).inflate(32);
+        for (MechaEntity m : nearby) {
+            if (!m.getBoundingBox().intersects(area)) continue;
             if (!m.frame().animated() || m.isDeadOrDying()) continue;
             Vec3 to = m.position().add(0, m.getBbHeight() / 2, 0).subtract(cam);
             if (to.lengthSqr() > 64 && to.normalize().dot(look) < 0.2) continue;

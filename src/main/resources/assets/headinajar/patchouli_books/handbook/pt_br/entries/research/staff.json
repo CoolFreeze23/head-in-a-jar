@@ -7,17 +7,22 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:employee_mount",
-      "text": "Segure $(k:key.sneak) e use o suporte numa máquina para pendurá-lo: sem $(k:key.sneak), a máquina abre. Depois use o suporte com um aldeão no pote. Use-o para ver como ele está; $(k:key.sneak) e use com a mão vazia para tirá-lo."
+      "text": "Segure $(k:key.sneak) e use o Suporte de Funcionário na máquina. Senão ela abre.$(br2)Use um aldeão no pote no suporte."
     },
     {
       "type": "patchouli:text",
-      "text": "Paga: uma esmeralda por dia, de um baú encostado no suporte; sem paga, metade do bônus.$(br)Bobo: nada$(br)Bibliotecário: o Sequenciador lê a 90%%$(br)Clérigo: +10 de estabilidade$(br)Pescador: soro 25%% mais rápido",
-      "title": "Formulário 31-E"
+      "text": "Use para consultar. Para retirar, segure $(k:key.sneak) e use a mão vazia.$(br2)Deixe uma esmeralda por dia no baú encostado no suporte. Sem paga, metade do bônus.$(br2)$(l)Bobo$() Nada. O RH admira a franqueza.",
+      "title": "31-E · Salário"
     },
     {
       "type": "patchouli:text",
-      "text": "Pedreiro: lâmina gasta metade$(br)Ferreiros: reparo no Pórtico +1/3$(br)Cartógrafo: mastros +50%% de alcance$(br)Açougueiro: sanguessugas +50%%$(br)Fazendeiro: Matriz gasta metade do caldo$(br)Flecheiro: torretas 25%% mais rápidas",
-      "title": "Formulário 31-E (2)"
+      "text": "$(l)Bibliotecário$() Sequenciador lê a 90%%.$(br)$(l)Clérigo$() +10 de $(l:headinajar:research/splicing)estabilidade$(/l).$(br)$(l)Pescador$() Misturador 25%% mais rápido.$(br)$(l)Pedreiro$() Metade do desgaste da lâmina.$(br)$(l)Ferreiros$() Reparo no Pórtico +1/3.",
+      "title": "Laboratório"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Cartógrafo$() Mastro +50%% de alcance.$(br2)$(l)Açougueiro$() Sanguessugas +50%% de qualidade.$(br2)$(l)Fazendeiro$() $(l:headinajar:research/array)Matriz$(/l) bebe metade do caldo.$(br2)$(l)Flecheiro$() $(l:headinajar:research/turret)Torreta$(/l) 25%% mais rápida.",
+      "title": "Outras máquinas"
     }
   ]
 }

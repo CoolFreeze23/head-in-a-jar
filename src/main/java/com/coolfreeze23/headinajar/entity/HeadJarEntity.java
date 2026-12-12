@@ -276,16 +276,9 @@ public class HeadJarEntity extends Entity {
         UUID id = ownerId();
         if (id == null || level().getServer() == null) return;
         HeadRegistry registry = HeadRegistry.get(level().getServer());
-        HeadRegistry.Head head = registry.head(id);
-        if (head == null || head.where() != HeadRegistry.Where.ENTITY || !getUUID().equals(head.entity())) return;
-        registry.setHead(id, null);
+        if (!registry.headDestroyed(id, getUUID(), lastHeat)) return;
         ServerPlayer owner = owner();
-        if (owner != null && owner.getData(ModRegistry.JAR_STATE).form() == Form.LINKED) {
-            FormActions.REAL_DEATH.add(owner.getUUID());
-            owner.hurt(com.coolfreeze23.headinajar.form.JarPeril.source(owner, lastHeat
-                    ? com.coolfreeze23.headinajar.form.JarPeril.HEAD_BURNED : com.coolfreeze23.headinajar.form.JarPeril.HEAD_LOST, null, null), Float.MAX_VALUE);
-            FormActions.REAL_DEATH.remove(owner.getUUID());
-        }
+        if (owner != null) FormActions.reconcileHead(owner);
     }
 
     @Override

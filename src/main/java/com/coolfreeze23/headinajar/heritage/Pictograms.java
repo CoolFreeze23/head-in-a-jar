@@ -311,7 +311,7 @@ public final class Pictograms {
         if (!illiterate(WorkTable.of(mob)) || at(level, to.pos()) == null) return;
         WorkerData d = Workforce.data(mob);
         if (d == null || d.employer == null) return;
-        FILED.add(d.employer + "|" + BuiltInRegistries.ITEM.getKey(what.getItem()) + "|" + to.pos().toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) FILED.add(d.employer + "|" + BuiltInRegistries.ITEM.getKey(what.getItem()) + "|" + to.pos().toShortString());
         ServerPlayer employer = level.getServer().getPlayerList().getPlayer(d.employer);
         if (employer != null) com.coolfreeze23.headinajar.Advance.grant(employer, "hieroglyphics");
     }

@@ -105,7 +105,7 @@ public final class HeadDonor {
         if (drawn >= 10) com.coolfreeze23.headinajar.Advance.grant(player, "out_for_blood");
         tool.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         player.serverLevel().playSound(null, at, com.coolfreeze23.headinajar.fx.HouseSounds.SYRINGE_JAB.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.4f);
-        DRAWN.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type) + "|" + quality);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) DRAWN.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type) + "|" + quality);
     }
 
     private static int quality(ServerLevel level, boolean full) {
@@ -299,7 +299,7 @@ public final class HeadDonor {
         }
         head.setChanged();
         level.blockEvent(head.getBlockPos(), head.getBlockState().getBlock(), JarredHeadBlockEntity.EV_WINCE, 0);
-        DRAWN.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(head.entityType()) + "|" + q);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) DRAWN.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(head.entityType()) + "|" + q);
         return com.coolfreeze23.headinajar.genetics.Samples.mark(GeneticsItems.sample(ModRegistry.BLOOD_SAMPLE.get(), head.entityType(), q),
                 com.coolfreeze23.headinajar.genetics.Samples.nitwit(head.entityTag()));
     }

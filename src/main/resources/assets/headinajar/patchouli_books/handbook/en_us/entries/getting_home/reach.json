@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Goggles reach $(l)48$() blocks (Mk I), $(l)160$() (Mk II), $(l)640$() (Mk III) or the whole dimension (Quantum). Signal is full to half the range, gone at the edge; near another's powered Signal Jammer (16 blocks), 30%%. Going back into your body needs over 20%%."
+      "text": "$(l)Goggle range$()$(br)Mk I, 48 blocks$(br)Mk II, 160$(br)Mk III, 640$(br)Quantum, all of this dimension.$(br)Full to halfway, 0 at the edge. Return above 20%%.$(br2)Another's powered jammer within 16 blocks leaves 30%%."
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:relay_mast",
-      "text": "A powered mast passes the link on: head to mast in goggle range, then mast to mast and on to the body within $(l)96$() blocks ($(l)192$() for Mk II). Each mast costs 3%%. It draws 1 FE/t."
+      "text": "Keep the first mast in goggle range of your head. From mast to mast and on to your body, allow 96 blocks per hop or 192 for Mk II.$(br2)Each mast costs 1 FE/t and 3%% signal."
     }
   ]
 }

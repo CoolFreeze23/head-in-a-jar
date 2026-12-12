@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "headinajar:field_office",
+      "weight": 3
+    },
+    {
+      "structure": "headinajar:returns_kiosk",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 47511903,
+    "spacing": 24,
+    "separation": 10,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}

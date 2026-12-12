@@ -1269,40 +1269,11 @@
         {
          "x": 0,
          "y": 0,
-         "z": 0
+         "z": 170
         }
        ],
        "uuid": "c5d1439e-01f8-47c6-ae57-1c6c4eab6906",
        "time": 0.0,
-       "color": -1,
-       "interpolation": "linear"
-      },
-      {
-       "channel": "rotation",
-       "data_points": [
-        {
-         "x": 0,
-         "y": 0,
-         "z": 170
-        }
-       ],
-       "uuid": "94152996-3ef2-4bdc-8cad-1132eea1147c",
-       "time": 0.2,
-       "color": -1,
-       "interpolation": "linear",
-       "easing": "easeOutCubic"
-      },
-      {
-       "channel": "rotation",
-       "data_points": [
-        {
-         "x": 0,
-         "y": 0,
-         "z": 170
-        }
-       ],
-       "uuid": "766ee521-76e1-4a9a-9dc1-5b160c03de38",
-       "time": 1.0,
        "color": -1,
        "interpolation": "linear"
       }

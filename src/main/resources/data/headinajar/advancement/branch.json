@@ -1,0 +1,45 @@
+{
+  "parent": "headinajar:root",
+  "criteria": {
+    "field_office": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "headinajar:chests/field_office"
+      }
+    },
+    "returns_kiosk": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "headinajar:chests/returns_kiosk"
+      }
+    },
+    "gravel": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "branch_brushed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "field_office",
+      "returns_kiosk",
+      "gravel"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "hidden": false,
+    "announce_to_chat": false,
+    "title": {
+      "translate": "advancements.headinajar.branch.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.branch.description"
+    }
+  }
+}

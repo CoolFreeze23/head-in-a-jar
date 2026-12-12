@@ -171,7 +171,7 @@ def _hidden_faces(e, occluders):
     return out
 
 
-def _element(d, e, shift, own_tex=None, always=()):
+def _element(d, e, shift, own_tex=None, always=(), belt_offset=0):
     """A Java element from a kit cube: kit z + shift into its cell, + 8 on x and z; UVs on the sheet, or for the
     belt's top and ends on `#belt` by the cell's position."""
     su, sv = 16 / d['resolution']['width'], 16 / d['resolution']['height']
@@ -183,7 +183,7 @@ def _element(d, e, shift, own_tex=None, always=()):
         if data.get('texture') is None or face in hidden:
             continue
         if own_tex and face == 'up':
-            tex, uv = own_tex, [f[0], f[2], t[0], t[2]]
+            tex, uv = own_tex, [f[0], f[2] + belt_offset, t[0], t[2] + belt_offset]
         elif own_tex and face == 'south':
             tex, uv = own_tex, [f[0], 16 - t[1], t[0], 16 - f[1]]
         else:
@@ -245,7 +245,8 @@ def item_model(d, cells, always):
         for e in cells[cell]:
             els.append(_element(d, e, sh, always=always))
         for e in cells['belt_' + cell]:
-            els.append(_element(d, e, sh, own_tex='#belt', always=always))
+            # Keep the two cells' own 0..16 belt UVs when their geometry moves into item space.
+            els.append(_element(d, e, sh, own_tex='#belt', always=always, belt_offset=CELL_SHIFT[cell] - sh))
     els += [_element(d, e, sh) for e in cells['dial_2']]
     for el in els:
         for f in el['faces'].values():

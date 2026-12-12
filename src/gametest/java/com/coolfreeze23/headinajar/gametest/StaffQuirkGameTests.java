@@ -258,14 +258,24 @@ public class StaffQuirkGameTests {
         for (int i = 0; i < 2; i++) h.assertValueEqual(Quirks.taken(piglin, d, new ItemStack(Items.GOLD_NUGGET, 64)).getCount(), 63, "a stack of 64");
         h.assertValueEqual(d.pocket.getCount(), 3, "nuggets in the pocket");
         h.assertValueEqual(Quirks.taken(piglin, d, new ItemStack(Items.COBBLESTONE, 64)).getCount(), 64, "a pocket of nuggets took cobblestone");
-        // anyone with an empty hand gets it back
+        // An empty hand is not permission. A trusted supervisor may recover the load.
         ServerPlayer passer = player(h, FLOOR.north(2));
         passer.interactOn(piglin, InteractionHand.MAIN_HAND);
+        h.assertValueEqual(d.pocket.getCount(), 3, "a bystander took the pocket");
+        var trust = com.coolfreeze23.headinajar.form.HeadRegistry.get(p);
+        trust.setTrust(p.getUUID(), passer.getUUID(), true);
+        try {
+            passer.interactOn(piglin, InteractionHand.MAIN_HAND);
+        } finally {
+            trust.setTrust(p.getUUID(), passer.getUUID(), false);
+        }
         h.assertTrue(d.pocket.isEmpty(), "the pocket was not handed back");
         h.assertValueEqual(passer.getInventory().countItem(Items.GOLD_NUGGET), 3, "nuggets handed back");
         h.assertValueEqual(d.status, "staff.headinajar.say.pocket", "the hand-back line");
         passer.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); // the nuggets went to the hand that was empty
         passer.interactOn(piglin, InteractionHand.MAIN_HAND);
+        h.assertValueEqual(d.status, "staff.headinajar.say.pocket", "a former supervisor could still inspect the pocket");
+        p.interactOn(piglin, InteractionHand.MAIN_HAND);
         h.assertValueEqual(d.status, "staff.headinajar.say.pocket_empty", "an empty pocket did not answer");
         done(h, p, passer);
     }
@@ -275,6 +285,9 @@ public class StaffQuirkGameTests {
         ServerPlayer p = player(h, FLOOR.west(3));
         Piglin piglin = hire(h, p, EntityType.PIGLIN, FLOOR);
         int number = Staff.of(piglin).number;
+        piglin.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        piglin.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new ItemStack(Items.GOLDEN_LEGGINGS));
+        piglin.getPersistentData().putInt(com.coolfreeze23.headinajar.staff.work.Uniforms.ISSUED, 1);
         // vanilla's 300 ticks outside the Nether, most of them already served
         ((QuirkPiglinAccessor) piglin).headinajar$setTimeInOverworld(Quirks.CONVERSION_TIME - 20);
         AABB around = new AABB(h.absolutePos(FLOOR)).inflate(8);
@@ -287,6 +300,8 @@ public class StaffQuirkGameTests {
             StaffFile f = Staff.of(z);
             h.assertTrue(f != null && f.number == number, "the file number changed: " + (f == null ? null : f.number) + " for " + number);
             h.assertTrue(z.hasEffect(MobEffects.CONFUSION), "no nausea, as vanilla gives");
+            h.assertValueEqual(z.getPersistentData().getInt(com.coolfreeze23.headinajar.staff.work.Uniforms.ISSUED), 1,
+                    "the conversion lost the chest issue or marked the personal leggings as issued");
             bye(h, p);
         });
     }

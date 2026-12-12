@@ -19,7 +19,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.living.MobSplitEvent;
@@ -56,6 +55,8 @@ public final class StaffEvents {
     public static void joined(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob mob) || mob instanceof MechaEntity) return;
         // only hosts read from a save: a host or a shell made now is put on file by whatever made it
+        var worker = com.coolfreeze23.headinajar.staff.work.Workforce.data(mob);
+        if (worker != null) com.coolfreeze23.headinajar.staff.work.jobs.Jobs.restoreCarry(mob, worker);
         if (!event.loadedFromDisk() || !Hosts.isHost(mob) || Staff.of(mob) != null) return;
         Staff.register(mob, null, "retro", false);
     }
@@ -109,15 +110,13 @@ public final class StaffEvents {
         return "staff.headinajar.reason.other";
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void died(LivingDeathEvent event) {
-        LivingEntity dead = event.getEntity();
-        if (event.isCanceled() || !(dead.level() instanceof ServerLevel level) || !(dead instanceof Mob)) return;
+    public static void died(Mob dead, DamageSource source) {
+        if (!(dead.level() instanceof ServerLevel level)) return;
         StaffFile f = Staff.of(dead);
         // a creature cut into a jar goes on as a head: it has not left
         if (f == null || f.left != null || swallowed(dead) || f.employer == null) return;
         if (!Hosts.isHost(dead) && !com.coolfreeze23.headinajar.staff.work.Workforce.isWorker(dead)) return;
-        close(level, dead, f, reason(dead, event.getSource(), f), true);
+        close(level, dead, f, reason(dead, source, f), true);
     }
 
     /**
@@ -146,7 +145,7 @@ public final class StaffEvents {
         ServerPlayer employer = level.getServer().getPlayerList().getPlayer(f.employer);
         if (employer != null) employer.sendSystemMessage(line);
         else StaffRegister.get(level.getServer()).hold(f.employer, Component.Serializer.toJson(line, level.registryAccess()));
-        EXITS.add(f.employer + "|" + why + "|" + f.number);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EXITS.add(f.employer + "|" + why + "|" + f.number);
         // HR's card, where it happened (lost with everything else in lava or the void)
         if (card) leaver.spawnAtLocation(CondolenceCardItem.of(f, day));
     }

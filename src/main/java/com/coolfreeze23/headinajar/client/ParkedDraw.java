@@ -644,6 +644,11 @@ public final class ParkedDraw {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            viewLevel = null;
+            SHADOW_QUEUE.clear();
+        }
+        if (SHADOW_QUEUE.isEmpty()) shadowLevel = null;
         if (CACHES.isEmpty() || mc.level != null && mc.level.getGameTime() % 20 != 0) return;
         for (Iterator<Map.Entry<MechaEntity, Cache>> it = CACHES.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
@@ -659,6 +664,8 @@ public final class ParkedDraw {
         for (Cache c : CACHES.values()) c.close();
         CACHES.clear();
         QUEUE.clear();
+        SHADOW_QUEUE.clear();
+        shadowLevel = null;
     }
 
     // --- shader packs ------------------------------------------------------------------------------------------
@@ -736,7 +743,10 @@ public final class ParkedDraw {
         /** New textures or models: every kept machine is drawn again from them. */
         @SubscribeEvent
         public static void reload(RegisterClientReloadListenersEvent event) {
-            event.registerReloadListener((ResourceManagerReloadListener) manager -> RenderSystem.recordRenderCall(ParkedDraw::clear));
+            event.registerReloadListener((ResourceManagerReloadListener) manager -> RenderSystem.recordRenderCall(() -> {
+                ParkedDraw.clear();
+                ModuleLayer.clearModels();
+            }));
         }
     }
 }

@@ -189,6 +189,8 @@ public final class PowerBlockEntities {
         private long sentAt = Long.MIN_VALUE / 2;
         /** Server: the game time power last moved over the link (from the plain tick). */
         private long lastFlow = -100;
+        /** Already paid for and still owed to this node's receiver, in hundredths of an FE. */
+        private int deliveryCredit;
         private boolean sending, targetFull;
         /** Client: the ring's spin (degrees) and speed, the ball's drawn aim (degrees, world-relative) and its speed; last tick's too. */
         public float spin, spinPrev, spinSpeed, aim, aimPrev, aimVel;
@@ -211,18 +213,27 @@ public final class PowerBlockEntities {
         /** The server's tick, then what the coil shows: the lamp, sending (held 15 ticks), the link. */
         public static void kitTick(Level level, BlockPos pos, BlockState state, TeslaNode node) {
             // a pair linked before receivers knew their sender (no Source saved): tell the receiver, so its ball faces us
-            if (node.target != null && level.getBlockEntity(node.target) instanceof TeslaNode other && other.source == null) {
+            TeslaNode other = partner(level, pos, node.target);
+            if (other != null && other.source == null) {
                 other.source = pos;
                 other.setChanged();
                 level.sendBlockUpdated(node.target, other.getBlockState(), other.getBlockState(), 3);
             }
             int before = node.energy.getEnergyStored();
-            tick(level, pos, state, node);
+            transfer(level, pos, node, other);
             long now = level.getGameTime();
+            // An unlink while this chunk was asleep cannot notify us until both ends are loaded.
+            if (node.source != null && now % 20 == 0 && level.isLoaded(node.source)) {
+                TeslaNode sender = partner(level, pos, node.source);
+                if (sender == null || !pos.equals(sender.target)) {
+                    node.source = null;
+                    node.setChanged();
+                }
+            }
             boolean sent = node.target != null && node.energy.getEnergyStored() < before;
             if (sent) node.sentAt = now;
             node.sending = node.target != null && now - node.sentAt < 15;
-            node.targetFull = node.target != null && !sent && level.getBlockEntity(node.target) instanceof TeslaNode other
+            node.targetFull = other != null && !sent
                     && other.energy.getEnergyStored() >= other.energy.getMaxEnergyStored();
             com.coolfreeze23.headinajar.machine.MachineLamp lamp;
             if (node.sending) lamp = node.kit.rate() > 0 && node.kit.rate() < 4 ? com.coolfreeze23.headinajar.machine.MachineLamp.LOW : com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
@@ -360,14 +371,26 @@ public final class PowerBlockEntities {
             return target;
         }
 
+        /** A link never tickets a missing chunk. Use the same check for the wrench, back-reference and flow. */
+        public static TeslaNode partner(Level level, BlockPos here, BlockPos there) {
+            if (there == null || level == null || here.equals(there) || here.distSqr(there) > RANGE * RANGE) return null;
+            if (level instanceof ServerLevel server) {
+                var chunk = server.getChunkSource().getChunkNow(there.getX() >> 4, there.getZ() >> 4);
+                return chunk != null && chunk.getBlockEntity(there) instanceof TeslaNode node ? node : null;
+            }
+            return level.getBlockEntity(there) instanceof TeslaNode node ? node : null;
+        }
+
         public void link(BlockPos target) {
             // the receiver is told who sends to it (its ball turns to face the sender); an unlink tells the old one too
-            if (level != null && this.target != null && level.getBlockEntity(this.target) instanceof TeslaNode old && worldPosition.equals(old.source)) {
+            TeslaNode old = partner(level, worldPosition, this.target);
+            if (old != null && worldPosition.equals(old.source)) {
                 old.source = null;
                 old.setChanged();
             }
             this.target = target;
-            if (level != null && target != null && level.getBlockEntity(target) instanceof TeslaNode next) {
+            TeslaNode next = partner(level, worldPosition, target);
+            if (next != null) {
                 next.source = worldPosition;
                 next.setChanged();
             }
@@ -402,16 +425,24 @@ public final class PowerBlockEntities {
         }
 
         public static void tick(Level level, BlockPos pos, BlockState state, TeslaNode node) {
+            transfer(level, pos, node, partner(level, pos, node.target));
+        }
+
+        private static void transfer(Level level, BlockPos pos, TeslaNode node, TeslaNode other) {
             if (node.target == null) {
                 push(level, pos, node.energy, 2_000, TeslaNode.class);
                 return;
             }
-            if (node.target.distSqr(pos) > RANGE * RANGE || !(level.getBlockEntity(node.target) instanceof TeslaNode other)) return;
+            if (other == null) return;
             int send = Math.min(2_000, node.energy.getEnergyStored());
             int room = other.energy.getMaxEnergyStored() - other.energy.getEnergyStored();
-            int arriving = Math.min(room, send * 95 / 100);
+            int arriving = Math.min(room, (send * 95 + node.deliveryCredit) / 100);
             if (arriving <= 0) return;
-            node.energy.set(node.energy.getEnergyStored() - arriving * 100 / 95);
+            // Debit the smallest whole input that pays for this delivery. Carry the excess so even
+            // a one-FE gap filled repeatedly costs 20 FE for every 19 delivered.
+            int debit = (arriving * 100 - node.deliveryCredit + 94) / 95;
+            node.deliveryCredit += debit * 95 - arriving * 100;
+            node.energy.set(node.energy.getEnergyStored() - debit);
             other.energy.set(other.energy.getEnergyStored() + arriving);
             // the arc is drawn by every watching client from the link and the kit's synced send: no particle packets
             node.lastFlow = level.getGameTime();
@@ -422,6 +453,7 @@ public final class PowerBlockEntities {
             super.saveAdditional(tag, registries);
             if (target != null) tag.putLong("Target", target.asLong());
             if (source != null) tag.putLong("Source", source.asLong());
+            if (deliveryCredit != 0) tag.putInt("DeliveryCredit", deliveryCredit);
         }
 
         @Override
@@ -429,6 +461,7 @@ public final class PowerBlockEntities {
             super.loadAdditional(tag, registries);
             target = tag.contains("Target") ? BlockPos.of(tag.getLong("Target")) : null;
             source = tag.contains("Source") ? BlockPos.of(tag.getLong("Source")) : null;
+            deliveryCredit = Math.clamp(tag.getInt("DeliveryCredit"), 0, 94);
         }
     }
 
@@ -451,6 +484,7 @@ public final class PowerBlockEntities {
         private final int radius;
         private final int drain;
         private UUID owner;
+        private long accounted = -1;
 
         public Station(BlockEntityType<?> type, BlockPos pos, BlockState state, RelayRegistry.Kind kind, int radius, int drain) {
             super(type, pos, state, 100_000, 2_000);
@@ -635,8 +669,30 @@ public final class PowerBlockEntities {
             return com.coolfreeze23.headinajar.client.MachineAnimations.now(this);
         }
 
+        /** Match the registry's elapsed game-time drain exactly once, including after a chunk unload.
+         * A save without a timestamp starts at the current tick, never at world creation. */
+        private void drainTo(long now) {
+            long previous = accounted;
+            accounted = now;
+            if (previous < 0 || now <= previous || energy.getEnergyStored() == 0) return;
+            long elapsed = Math.min(now - previous, energy.getMaxEnergyStored());
+            energy.set(energy.getEnergyStored() - (int) elapsed * drain);
+        }
+
+        @Override
+        public void onLoad() {
+            super.onLoad();
+            if (level instanceof ServerLevel server) drainTo(server.getGameTime());
+        }
+
+        @Override
+        public Buffer energy() {
+            if (level instanceof ServerLevel server) drainTo(server.getGameTime());
+            return energy;
+        }
+
         public static void tick(Level level, BlockPos pos, BlockState state, Station station) {
-            if (station.energy.getEnergyStored() > 0) station.energy.set(station.energy.getEnergyStored() - station.drain);
+            station.drainTo(level.getGameTime());
             if (level.getGameTime() % 20 == 0 && level.getServer() != null) {
                 RelayRegistry.get(level.getServer()).put(new RelayRegistry.Station(station.kind, level.dimension(), pos, (int) (station.radius * (station.kind == RelayRegistry.Kind.MAST ? 1 + 0.5f * HeadJobs.staff(level, pos, "cartographer") : 1)),
                         station.owner, station.energy.getEnergyStored(), level.getGameTime(), station.drain));
@@ -647,12 +703,14 @@ public final class PowerBlockEntities {
         protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
             super.saveAdditional(tag, registries);
             if (owner != null) tag.putUUID("Owner", owner);
+            if (accounted >= 0) tag.putLong("Accounted", accounted);
         }
 
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
             super.loadAdditional(tag, registries);
             owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+            accounted = tag.contains("Accounted", net.minecraft.nbt.Tag.TAG_LONG) ? tag.getLong("Accounted") : -1;
         }
     }
 }

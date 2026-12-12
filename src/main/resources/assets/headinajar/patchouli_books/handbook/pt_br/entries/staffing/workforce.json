@@ -1,5 +1,5 @@
 {
-  "name": "Recursos Não Humanos",
+  "name": "Contratação",
   "icon": "headinajar:staff_lanyard",
   "category": "headinajar:staffing",
   "sortnum": 12,
@@ -7,23 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:staff_lanyard",
-      "text": "Use um Crachá de Funcionário numa criatura viva para contratá-la. Ela para, olha para você e fica $(l)aguardando designação$() até um Relógio de Ponto seu a 16 blocos a receber."
+      "text": "Use o Crachá de Funcionário numa criatura viva. Ela espera seu $(l:headinajar:staffing/time_clock)Relógio de Ponto$(/l) a até 16 blocos.$(br2)Hostil? Reduza a vida à metade."
     },
     {
       "type": "patchouli:text",
-      "text": "A mente dela fica desligada: não some, não ataca ninguém e trabalha para você com o temperamento mantido como mania.$(br2)Hostis precisam antes cair a metade da vida. Filhotes, chefões, hospedeiros, creepers, peixes, morcegos, vexes e shulkers não são contratados."
+      "text": "Filhotes, chefões, hospedeiros, creepers, peixes, morcegos, vexes e shulkers ficam de fora.$(br2)A equipe mantém as manias. Não age por conta própria, não ataca sozinha nem some.",
+      "title": "Sem vaga"
     },
     {
       "type": "patchouli:text",
-      "text": "Bicho ou funcionário dos outros, e o golem de ferro da vila, não são seus para roubar. O golem que você construiu é.$(br2)Cada jogador emprega até 24; cada relógio recebe 8."
+      "text": "$(l)8$() por relógio$(br)$(l)24$() por jogador$(br2)Deixe em paz os bichos e funcionários dos outros. O golem de ferro da vila é da vila. Pode contratar o que você fez.$(br2)Emita um $(l:headinajar:staffing/job_cards)Cartão de Tarefa$(/l).",
+      "title": "Limites"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Dispensa$(): $(k:key.sneak) e use uma Prancheta nele, duas vezes em 3 segundos. O crachá volta com um Formulário 45-S (e o Capacete). Ele cumpre 10 segundos de aviso, cabeça baixa, e volta a ser bicho."
+      "text": "Segure $(k:key.sneak) e use a Prancheta no funcionário duas vezes em 3 s.$(br2)Voltam o crachá, o capacete e o Formulário 45-S. A Segurança acompanha a saída.$(br2)Após 10 s, hostis voltam a atacar.",
+      "title": "Dispensa"
     },
     {
       "type": "patchouli:text",
-      "text": "Um colega da Segurança acompanha até a saída. O hostil volta a ser hostil quando o aviso acaba.$(br2)Pedestais de Torreta, golens de ferro e lobos poupam funcionários, a menos que eles comecem.$(br2)$(o)Use o crachá o tempo todo. É assim que sabemos que você é do quadro.$()"
+      "text": "A equipe cumpre o aviso de cabeça baixa. Depois volta a ser bicho.$(br2)Torretas, golens de ferro e lobos poupam a equipe, a menos que ela comece a briga.$(br2)$(o)É pelo crachá que a gente sabe.$()",
+      "title": "Use o crachá"
     }
   ]
 }

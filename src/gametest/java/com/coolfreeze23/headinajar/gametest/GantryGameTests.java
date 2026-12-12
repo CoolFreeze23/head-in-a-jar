@@ -7,6 +7,10 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
+import com.coolfreeze23.headinajar.genetics.Gene;
+import com.coolfreeze23.headinajar.genetics.GeneSet;
+import com.coolfreeze23.headinajar.genetics.Serum;
+import com.coolfreeze23.headinajar.item.MechaFrameItem;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.machine.GantryPlan;
 import com.coolfreeze23.headinajar.machine.MachineLamp;
@@ -23,11 +27,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The Assembly Gantry on the kit: every frame is built on its turntable through the Assemble button's packet; the frame
@@ -92,6 +101,69 @@ public class GantryGameTests {
 
     private static double yawGap(float a, float b) {
         return Math.abs(Mth.wrapDegrees(a - b));
+    }
+
+    private static GeneSet savedWings() {
+        GeneSet genes = new GeneSet();
+        genes.serums.add(new Serum(List.of(new Serum.Entry(Gene.DRACONIC_WINGS, 0.75f)), 87, true));
+        return genes;
+    }
+
+    /** Upgrading twice through the actual crafting recipes must preserve the original serum, including its potency. */
+    @GameTest(template = "platform")
+    public static void frameUpgradesKeepSerums(GameTestHelper h) {
+        var level = h.getLevel();
+        GeneSet genes = savedWings();
+        ItemStack frame = new ItemStack(ModRegistry.frameItem(MechaFrame.BULWARK));
+        MechaFrameItem.setGenes(frame, genes);
+        for (String next : List.of("colossus_frame", "executive_frame")) {
+            var recipe = (ShapedRecipe) level.getRecipeManager().byKey(HeadInAJar.id(next)).orElseThrow().value();
+            List<ItemStack> stacks = new ArrayList<>();
+            for (var ingredient : recipe.getIngredients()) stacks.add(ingredient.getItems()[0].copy());
+            var plain = CraftingInput.of(3, 3, List.copyOf(stacks));
+            stacks.set(4, frame);
+            var input = CraftingInput.of(3, 3, stacks);
+            h.assertTrue(recipe.matches(input, level), next + " refused the populated frame");
+            ItemStack result = recipe.assemble(input, level.registryAccess());
+            h.assertTrue(MechaFrameItem.genes(result).orElseThrow().serums.equals(genes.serums), next + " changed the serum");
+            h.assertTrue(MechaFrameItem.genes(frame).orElseThrow().serums.equals(genes.serums), "preview consumed the source genes");
+            h.assertTrue(MechaFrameItem.genes(recipe.assemble(plain, level.registryAccess())).isEmpty(), "genes leaked into a clean craft");
+            frame = result;
+        }
+        h.succeed();
+    }
+
+    /** A removed port cannot leave an active serum behind. Fit it again and the same build succeeds. */
+    @GameTest(template = "platform", timeoutTicks = 80)
+    public static void savedSerumsNeedFittedPorts(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR.east(3));
+        var gantry = gantry(h, 100_000);
+        MechaFrame frame = MechaFrame.HOPPER;
+        stock(gantry, frame);
+        var items = gantry.items();
+        int legs = AssemblyGantryBlockEntity.FIRST_MODULE + frame.firstIndex(MechaModule.Slot.LEGS);
+        int torso = AssemblyGantryBlockEntity.FIRST_MODULE + frame.firstIndex(MechaModule.Slot.TORSO);
+        GeneSet genes = savedWings();
+        MechaFrameItem.setGenes(items.getStackInSlot(AssemblyGantryBlockEntity.SLOT_FRAME), genes);
+        ItemStack chassis = items.getStackInSlot(AssemblyGantryBlockEntity.SLOT_FRAME).copy();
+        ItemStack walkingLegs = items.getStackInSlot(legs).copy();
+        h.assertFalse(press(p, gantry, AssemblyGantryMenu.ASSEMBLE), "portless frame accepted a saved serum");
+        h.assertValueEqual(Refusals.lastDelivered(p), "gantry.saved_serums", "missing port refusal");
+        h.assertTrue(gantry.job() == AssemblyGantryBlockEntity.JOB_NONE && gantry.energy().getEnergyStored() == 100_000,
+                "a refused build started or spent power");
+        h.assertTrue(ItemStack.matches(items.getStackInSlot(AssemblyGantryBlockEntity.SLOT_FRAME), chassis)
+                && ItemStack.matches(items.getStackInSlot(legs), walkingLegs), "a refused build consumed its frame or legs");
+
+        items.setStackInSlot(torso, module(MechaModule.BIO_INTEGRATION_PORT));
+        h.assertTrue(press(p, gantry, AssemblyGantryMenu.ASSEMBLE), "fitting the port did not allow the build");
+        h.assertTrue(items.getStackInSlot(AssemblyGantryBlockEntity.SLOT_FRAME).isEmpty()
+                && items.getStackInSlot(legs).isEmpty() && items.getStackInSlot(torso).isEmpty(), "assembly left duplicate parts");
+        h.runAfterDelay(GantryPlan.LEAD + 2, () -> {
+            MechaEntity built = h.getEntities(ModRegistry.mechaType(frame)).getFirst();
+            h.assertTrue(built.genePorts() == 1 && built.getData(ModRegistry.GENES).serums.equals(genes.serums),
+                    "rebuilt frame lost its port or serum");
+            done(h, p);
+        });
     }
 
     // --- every frame ---------------------------------------------------------------------------------------------

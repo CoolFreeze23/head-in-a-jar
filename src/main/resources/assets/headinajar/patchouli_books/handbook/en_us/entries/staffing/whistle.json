@@ -1,5 +1,5 @@
 {
-  "name": "The Supervisor's Whistle",
+  "name": "Whistle",
   "icon": "headinajar:supervisors_whistle",
   "category": "headinajar:staffing",
   "sortnum": 16,
@@ -7,15 +7,17 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:supervisors_whistle",
-      "text": "Use it on your staff to put them on your $(l)detail$() (six at most). Use it in the air: Follow or Hold. $(k:key.sneak) and use it: they are stood down and go home."
+      "text": "Use on up to 6 $(l:headinajar:staffing/workforce)workers$(/l).$(br2)Use in air to switch between Follow and Hold.$(br2)Hold $(k:key.sneak) and use to dismiss them."
     },
     {
       "type": "patchouli:text",
-      "text": "Attack with it in hand: the fighters go for what you point at. Cats, wolves, parrots and foxes are pets: they keep you company instead.$(br2)A detail never follows you through a portal."
+      "text": "Attack while holding the whistle. Fighters go for your target.$(br2)Cats, wolves, parrots and foxes keep you company instead.$(br2)No detail follows you through portals.",
+      "title": "Point and send"
     },
     {
       "type": "patchouli:text",
-      "text": "Left far behind, or five minutes away from you, they take the company shuttle back to their clock. Nothing is loaded to fetch them.$(br2)A jar needs a Speaker Grille to whistle.$(br2)$(o)An away day is still a working day.$()"
+      "text": "Too far behind or away for 5 minutes? The company shuttle returns them to the $(l:headinajar:staffing/time_clock)clock$(/l) without loading chunks.$(br2)Jars need a Speaker Grille to whistle.$(br2)$(o)Away days count as work.$()",
+      "title": "Shuttle home"
     }
   ]
 }

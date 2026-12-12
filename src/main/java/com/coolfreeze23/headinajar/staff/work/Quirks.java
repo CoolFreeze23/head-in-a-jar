@@ -508,7 +508,7 @@ public final class Quirks {
         if (spec.quirk("pocket") && held.isEmpty()) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
-            if (event.getHand() == InteractionHand.MAIN_HAND) handBack(player, mob, d);
+            if (event.getHand() == InteractionHand.MAIN_HAND && Workforce.mayExchange(mob, player)) handBack(player, mob, d);
             return;
         }
         if (spec.quirk("no_trade_on_shift") && mob instanceof AbstractVillager v && onShift(d) && !player.isSecondaryUseActive() && !workforceItem(held)) {

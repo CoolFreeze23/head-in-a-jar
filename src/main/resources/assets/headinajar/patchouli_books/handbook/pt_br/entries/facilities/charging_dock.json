@@ -7,11 +7,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:charging_dock",
-      "text": "Carrega o pote em cima dela, 500 FE/t, dos 20 kFE que guarda."
+      "text": "Suba na Base como pote. Ela guarda 20 kFE e fornece até 500 FE/t."
     },
     {
       "type": "patchouli:text",
-      "text": "No corpo, pouse a cabeça nela pela Bolsa de Cabeça: ali ela também carrega.$(br2)Alimente com uma fonte ao lado. Uma pilha sozinha dá só 20 FE/t; uma Garrafa de Leyden mantém o estoque.$(br2)$(o)DOLORES observa: limpe o pote antes.$()"
+      "text": "Encoste uma fonte na Base. A Pilha Galvânica dá 20 FE/t. Use a Garrafa de Leyden como reserva.$(br2)No corpo? Passe a cabeça da Bolsa de Cabeça para a Base.$(br2)$(o)DOLORES pede que seque o pote.$()",
+      "title": "Alimente a Base"
     }
   ]
 }

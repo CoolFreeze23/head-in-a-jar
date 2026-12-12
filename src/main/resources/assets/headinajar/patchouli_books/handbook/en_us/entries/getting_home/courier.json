@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Stranded as a jar? Press $(l)Courier$() in the jar menu, or type /headoffice courier. In 30 s your body, or its corpse, arrives beside you from anywhere, for 20 kFE (or all your charge). Step into a body with $(k:key.headinajar.swap); a corpse takes a Suture Kit."
+      "text": "As a jar, press $(l)Courier$() in the jar menu or type /headoffice courier.$(br2)Body or corpse arrives in 30 s from anywhere. Pay 20 kFE or your balance if less.$(br)Use $(k:key.headinajar.swap) to step in. Corpse? Use a Suture Kit."
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_recall_beacon",
-      "text": "A jar module: while you are a jar, your standing body walks to you, 10 FE/t. Same dimension and loaded chunks only. It halts before lava, fire or a drop of over 3 blocks."
+      "text": "Equip it as a jar. Your body walks to you for 10 FE/t in loaded chunks of the same dimension. It stops before fire, lava or drops over 3 blocks."
     }
   ]
 }

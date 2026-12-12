@@ -1,5 +1,5 @@
 {
-  "name": "A Esteira de Bem-Estar Corporativo",
+  "name": "Esteira",
   "icon": "headinajar:treadmill",
   "category": "headinajar:staffing",
   "sortnum": 10,
@@ -7,15 +7,17 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:treadmill",
-      "text": "Dois blocos de comprimento. Monte um hospedeiro na esteira e desça com $(k:key.sneak): \"Ponto batido.\" Ele anda parado: 4 a 24 FE/t pela espécie (vaca 10, camelo 24, o resto 8)."
+      "text": "Deixe 2 blocos livres. Monte um $(l:headinajar:staffing/riding)hospedeiro$(/l), pare na esteira e aperte $(k:key.sneak).$(br2)$(l)Ponto batido$()$(br)Vaca 10 FE/t$(br)Camelo 24 FE/t$(br)Outros 8 FE/t"
     },
     {
       "type": "patchouli:text",
-      "text": "Guarda 10 kFE e empurra até 1.000 FE/t pela ponta de trás para as máquinas encostadas, como a Pilha Galvânica. O corpo na esteira apodrece em dobro (embalsamado: no ritmo de sempre). Com renda fica $(l)Cansado$(): metade, para sempre. Sincronia cheia: +10%%."
+      "text": "$(l)2–24 FE/t$()$(br)Guarda 10 kFE. Ligue máquinas à ponta de trás para até 1.000 FE/t.$(br2)Apodrece em dobro. $(l:headinajar:staffing/upkeep)Embalsamado$(/l), no ritmo normal. Com renda, fica Cansado e gera metade para sempre. Sincronia plena +10%%.",
+      "title": "Energia e desgaste"
     },
     {
       "type": "patchouli:text",
-      "text": "Montado, também gera, e para a frente não sai do lugar. Use de mão vazia para ler. Os que voam, os que nadam, ghasts, lavagantes, slimes, cascos e os pesados (golens, devastadores, wardens, hoglins) recusam.$(br2)$(o)Corpo saudável, corpo produtivo.$()"
+      "text": "Confira de mão vazia. Montado gera sem avançar.$(br2)Recusam voadores, nadadores, ghasts, lavagantes, slimes, cubos de magma, robôs, mechas, golens de ferro, devastadores, wardens, hoglins e zoglins.",
+      "title": "Parou?"
     }
   ]
 }

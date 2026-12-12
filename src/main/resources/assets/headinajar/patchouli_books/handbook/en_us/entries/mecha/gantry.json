@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Frame top left, modules in slots of their kind, then $(l)Assemble$() (10 kFE). The mecha stands on the Gantry, which charges it at up to 5,000 FE/t. $(l)Repair$() uses Mecha Plating, 20 HP each; $(l)Take apart$() puts the parts back in the slots."
+      "text": "Frame at top left. Match modules to slots.$(br2)$(l)Assemble$() costs 10 kFE. Leave it on the pad for up to 5,000 FE/t.$(br2)$(l)Repair$() adds 20 HP per Mecha Plating. $(l)Take apart$() returns parts to their slots."
     }
   ]
 }

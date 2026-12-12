@@ -60,6 +60,7 @@ public final class Telekinesis {
 
     /** Grabs the nearest thing on the player's line of sight; returns the held entity, or null after saying why not. */
     public static Entity grab(ServerPlayer player, JarState state) {
+        if (state.heldEntity() >= 0 || !canPay(state, 500)) return null;
         ServerLevel level = player.serverLevel();
         double range = Config.TELEKINESIS_RANGE.get();
         Vec3 eye = player.getEyePosition();
@@ -105,9 +106,12 @@ public final class Telekinesis {
                 };
                 return fizzle(player, blockHit.getLocation(), -1, look2, why);
             }
-            level.removeBlock(pos, false);
             held = HeldBlockEntity.lift(level, pos, block);
-            level.addFreshEntity(held);
+            if (!level.addFreshEntity(held)) return null;
+            if (level.getBlockState(pos) != block || !level.removeBlock(pos, false)) {
+                held.discard();
+                return null;
+            }
         }
         if (held == null) return fizzle(player, eye.add(look.scale(4)), -1, Fx.WHY_NOTHING, "tk.nothing");
         state.setHeldEntity(held.getId());
@@ -144,30 +148,33 @@ public final class Telekinesis {
     public static String whyNot(ServerPlayer player, Entity e) {
         if (e.getType().is(Tags.EntityTypes.BOSSES)) return "tk.boss";
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return "tk.untouchable";
-        UUID owner = owner(player, e);
-        if (owner != null && !owner.equals(player.getUUID()) && !HeadRegistry.get(player.server).trusts(owner, player)) return "tk.not_trusted";
+        if (untrustedOwner(player, e) != null) return "tk.not_trusted";
+        if (e.isPassenger()) return "tk.untouchable";
+        if (e.isVehicle()) {
+            for (Entity rider : e.getIndirectPassengers()) {
+                if (rider instanceof Player p && (p.isCreative() || p.isSpectator())) return "tk.untouchable";
+            }
+        }
         return null;
     }
 
-    /**
-     * The player a thing belongs to, for the trust rule: a player, their placed head, their idle body, their mecha
-     * (its owner, parked or not); anything another player rides (a host, a shell, a mount, a mecha with no owner) is
-     * theirs while they ride it. Else null.
-     */
-    private static UUID owner(ServerPlayer lifter, Entity e) {
-        if (e instanceof Player p) return p.getUUID();
-        if (e instanceof HeadJarEntity head) return head.ownerId();
-        if (e instanceof HeadlessBody body) return body.ownerId();
-        if (e instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha && mecha.owner() != null) return mecha.owner();
-        for (Entity rider : e.getIndirectPassengers()) {
-            if (rider instanceof Player p && p != lifter) return p.getUUID();
+    private static UUID untrustedOwner(ServerPlayer lifter, Entity e) {
+        UUID owner = e instanceof Player p ? p.getUUID()
+                : e instanceof HeadJarEntity head ? head.ownerId()
+                : e instanceof HeadlessBody body ? body.ownerId()
+                : e instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha ? mecha.owner() : null;
+        if (owner != null && !HeadRegistry.get(lifter).trusts(owner, lifter)) return owner;
+        if (e.isVehicle()) {
+            for (Entity rider : e.getIndirectPassengers()) {
+                if (rider instanceof Player p && !HeadRegistry.get(lifter).trusts(p.getUUID(), lifter)) return p.getUUID();
+            }
         }
         return null;
     }
 
     private static Component ownerName(ServerPlayer player, Entity e) {
         if (e instanceof Player p) return p.getDisplayName();
-        UUID owner = owner(player, e);
+        UUID owner = untrustedOwner(player, e);
         Player online = owner == null ? null : player.server.getPlayerList().getPlayer(owner);
         if (online != null) return online.getDisplayName();
         var cache = player.server.getProfileCache();
@@ -191,27 +198,38 @@ public final class Telekinesis {
     }
 
     public static void tick(ServerPlayer player, JarState state) {
-        if (state.heldEntity() < 0) return;
+        Entity held = paidHold(player, state, 50);
+        if (held == null) return;
+        move(player, held);
+    }
+
+    private static boolean canPay(JarState state, int cost) {
+        return state.form() == com.coolfreeze23.headinajar.form.Form.JAR
+                && state.has(ModuleType.TELEKINESIS) && state.charge() >= cost;
+    }
+
+    // A rider, owner, trust list or fitted module may have changed since the previous action.
+    private static Entity paidHold(ServerPlayer player, JarState state, int cost) {
+        if (state.heldEntity() < 0) return null;
         Entity held = player.level().getEntity(state.heldEntity());
         double range = Config.TELEKINESIS_RANGE.get() + 8;
-        if (held == null || !held.isAlive()) {
+        if (held == null || !held.isAlive() || whyNot(player, held) != null) {
             release(player, state, Release.GONE);
-            return;
+            return null;
         }
-        // Telekinesis is the bare jar's: on a host, in a cockpit or in a socket the hold ends
-        if (state.form() != com.coolfreeze23.headinajar.form.Form.JAR) {
-            release(player, state, Release.GONE);
-            return;
-        }
-        if (!state.has(ModuleType.TELEKINESIS)) {
-            // fitted but out of charge (or taken out): the hold fails
+        if (!canPay(state, cost)) {
             release(player, state, state.fitted(ModuleType.TELEKINESIS) ? Release.NO_CHARGE : Release.GONE);
-            return;
+            return null;
         }
         if (held.distanceToSqr(player) > range * range) {
             release(player, state, Release.OUT_OF_RANGE);
-            return;
+            return null;
         }
+        state.spend(cost);
+        return held;
+    }
+
+    private static void move(ServerPlayer player, Entity held) {
         Vec3 target = holdPoint(player, held);
         // heavier things follow more slowly, so they lag and swing behind
         Vec3 pull = target.subtract(held.position()).scale(0.35 / (1 + 0.6 * heaviness(held)));
@@ -219,7 +237,7 @@ public final class Telekinesis {
         // items and falling blocks take their gravity before they move: give it back so they hang where the pull puts
         // them (a creature takes it after moving, and the next tick's pull replaces what is left); a placed head adds
         // its own 0.04
-        if (fallsBeforeMoving(held)) pull = pull.add(0, held instanceof HeadJarEntity ? 0.04 : held.getGravity(), 0);
+        if (!held.isNoGravity() && fallsBeforeMoving(held)) pull = pull.add(0, held instanceof HeadJarEntity ? 0.04 : held.getGravity(), 0);
         held.setDeltaMovement(pull);
         held.fallDistance = 0;
         // a creature's client follows its position updates, and a lifted block's go out every tick anyway; a player
@@ -227,7 +245,6 @@ public final class Telekinesis {
         if (held instanceof Player || held instanceof ItemEntity || held instanceof FallingBlockEntity || held instanceof HeadJarEntity) held.hurtMarked = true;
         if (held instanceof HeldBlockEntity block) block.keepHeld();
         if (held instanceof Mob mob) mob.getNavigation().stop();
-        state.spend(50);
     }
 
     /** 0 for a pebble, 1 for a cow or bigger: the held thing's size as a share of a cow's box. */
@@ -285,28 +302,14 @@ public final class Telekinesis {
         if (held == null) return;
         if (held instanceof HeldBlockEntity block) {
             block.drop(block.getDeltaMovement().scale(0.3), false);
-        } else {
-            letFall(held);
         }
-    }
-
-    /**
-     * What is let go falls. Earlier versions switched gravity off with the saved flag and could leave a creature hanging
-     * for good; lifting it once more and letting go gives its gravity back.
-     */
-    private static void letFall(Entity held) {
-        if (held.isNoGravity() && !(held instanceof HeadJarEntity)) held.setNoGravity(false);
     }
 
     /** Throws what is held along the player's look. */
     public static void throwHeld(ServerPlayer player, JarState state) {
-        Entity held = state.heldEntity() >= 0 ? player.level().getEntity(state.heldEntity()) : null;
-        int heldId = state.heldEntity();
+        Entity held = paidHold(player, state, 2000);
+        if (held == null) return;
         state.setHeldEntity(-1);
-        if (held == null) {
-            if (heldId >= 0) Fx.send(player.serverLevel(), Fx.of(Fx.TK_DROP, player.getEyePosition(), null, player.getId(), heldId, Fx.DROP_GONE));
-            return;
-        }
         Vec3 velocity = player.getLookAngle().scale(held instanceof ItemEntity ? 1.2 : 1.6);
         Vec3 from = centre(held);
         Entity flying = held;
@@ -314,11 +317,9 @@ public final class Telekinesis {
             Entity falling = block.drop(velocity, true);
             if (falling != null) flying = falling;
         } else {
-            letFall(held);
             held.setDeltaMovement(velocity);
             held.hurtMarked = true;
         }
-        state.spend(2000);
         // the client follows what flies: the falling block a thrown block becomes reaches it a tick later
         Fx.send(player.serverLevel(), Fx.of(Fx.TK_THROW, from, velocity, player.getId(), flying.getId(), 0));
         play(player.serverLevel(), player.position(), FxSounds.TK_THROW.get(), player);
@@ -331,11 +332,6 @@ public final class Telekinesis {
     /** At volume 1.0 (the file carries its loudness), pitch per play from the takes' range. */
     private static void play(ServerLevel level, Vec3 at, SoundEvent sound, ServerPlayer player, float pitch) {
         level.playSound(null, at.x, at.y, at.z, sound, SoundSource.PLAYERS, 1.0f, pitch * FxSounds.pitch(player.getRandom()));
-    }
-
-    /** A player left floating by an earlier version's hold gets their gravity back when they log in. */
-    public static void landStranded(Player player) {
-        if (player.isNoGravity()) player.setNoGravity(false);
     }
 
     private Telekinesis() {

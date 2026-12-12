@@ -7,6 +7,7 @@ import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
+import com.coolfreeze23.headinajar.machine.MachineLamp;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
@@ -57,6 +58,17 @@ public class DownsizingTankGameTests {
 
     private static void done(GameTestHelper h, ServerPlayer... players) {
         for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void tankGaugeFollowsEveryLampState(GameTestHelper h) {
+        DownsizingTank tank = tank(h);
+        for (MachineLamp lamp : MachineLamp.values()) {
+            h.setBlock(FLOOR, tank.getBlockState().setValue(MachineLamp.LAMP, lamp));
+            h.assertValueEqual(h.getBlockState(FLOOR.above()).getValue(MachineLamp.LAMP), lamp,
+                    "Tank cap must show the active lamp");
+        }
         h.succeed();
     }
 

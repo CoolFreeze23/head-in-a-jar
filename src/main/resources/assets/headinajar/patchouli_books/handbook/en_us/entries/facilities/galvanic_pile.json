@@ -7,11 +7,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:galvanic_pile",
-      "text": "The first generator: 20 FE/t, stores 50 kFE."
+      "text": "Touch the machine with the lower half. Makes 20 FE/t. Stores 50 kFE."
     },
     {
       "type": "patchouli:text",
-      "text": "Use fuel on it, or hopper it in. FE per item:$(li)rotten flesh 4,000$(li)spider eye 6,000$(li)raw meat or fish 3,000$(br2)Cooked food will not burn. It powers any machine touching it: 10 rotten flesh give the chair its 40 kFE in 100 s."
+      "text": "Fuel by hand in a body or by hopper.$(br)$(l)FE per item$()$(li)Rotten flesh 4,000$(li)Spider eye 6,000$(li)Raw meat or fish 3,000$(br2)No cooked food. For the chair, 10 rotten flesh give 40 kFE in 100 s.",
+      "title": "Feed the Pile"
     }
   ]
 }

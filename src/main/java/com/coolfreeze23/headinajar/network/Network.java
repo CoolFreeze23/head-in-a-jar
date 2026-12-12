@@ -215,9 +215,9 @@ public final class Network {
      * NeoForge's reason ("The client wants the payload to be version: 4, but the server wants it to be version: 5!"),
      * before they can disagree about anything else. Raised whenever what is sent changes shape, including a mecha's synced
      * data (5: the remembered blows, which move the later fields' ids; 6: the Body Printer's Template slot and the Safety
-     * Placard's wider notice property).
+     * Placard's wider notice property; 7: the chair now syncs exact FE instead of thousands).
      */
-    public static final String VERSION = "6";
+    public static final String VERSION = "7";
 
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar(VERSION);
@@ -256,6 +256,8 @@ public final class Network {
             if (ctx.player() instanceof ServerPlayer player) com.coolfreeze23.headinajar.block.NeuralSocketBlockEntity.input(player, msg.action(), msg.face(), msg.level());
         });
         registrar.playToClient(SocketStatus.TYPE, SocketStatus.CODEC, (msg, ctx) -> com.coolfreeze23.headinajar.client.SocketClient.status = msg.values());
+        ShoulderBeams.register(registrar.optional());
+        NeuralHandshake.register(registrar.optional());
         registrar.playBidirectional(Handshake.TYPE, Handshake.CODEC, Network::onHandshake);
         registrar.playToServer(ArmInput.TYPE, ArmInput.CODEC, (msg, ctx) -> {
             if (ctx.player() instanceof ServerPlayer player) arms(player, msg.held());
@@ -442,21 +444,11 @@ public final class Network {
             com.coolfreeze23.headinajar.client.ClientHooks.startHandshake(msg.entityId());
             return;
         }
-        if (!(ctx.player() instanceof ServerPlayer player) || !(player.getVehicle() instanceof net.minecraft.world.entity.Mob host)
-                || host.getId() != msg.entityId() || !com.coolfreeze23.headinajar.host.Hosts.isHost(host)) return;
-        var data = com.coolfreeze23.headinajar.host.Hosts.data(host);
-        if (data.handshaken) return;
-        data.handshaken = true;
-        int hits = Math.max(0, Math.min(3, msg.hits()));
-        data.sync = Math.min(100, data.sync + (msg.hits() < 0 ? 5 : hits * 3));
-        if (msg.hits() >= 0 && hits < 3) {
-            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, 40 * (3 - hits)));
-        }
-        syncHost(host);
+        if (ctx.player() instanceof ServerPlayer player) NeuralHandshake.receive(player, msg.entityId(), 0, msg.hits());
     }
 
     public static void startHandshake(ServerPlayer player, net.minecraft.world.entity.Entity host) {
-        send(player, new Handshake(host.getId(), 0));
+        NeuralHandshake.begin(player, host);
     }
 
     public static void syncHost(net.minecraft.world.entity.Entity host) {
@@ -480,15 +472,33 @@ public final class Network {
 
     /** Sends a player's state to them and everyone who can see them. */
     public static void sync(ServerPlayer player) {
-        FormSync msg = new FormSync(player.getId(), player.getData(ModRegistry.JAR_STATE));
-        HeadSize size = HeadSize.of(player);
+        sync(player, true, false);
+    }
+
+    public static void resync(ServerPlayer player) {
+        sync(player, true, true);
+    }
+
+    /** Coalesce routine state changes. Charge is exact for the owner, while other players see
+     * the lamp band, power transitions and saline level. Keep both existing wire formats. */
+    public static void flush(ServerPlayer player, JarState state) {
+        if (!state.pendingSync()) return;
+        boolean full = state.needsObserverSync();
+        if (state.takeDirty(player.tickCount % 10 == 0)) sync(player, full, false);
+    }
+
+    private static void sync(ServerPlayer player, boolean observers, boolean forceSize) {
+        JarState state = player.getData(ModRegistry.JAR_STATE);
+        FormSync msg = new FormSync(player.getId(), state);
+        boolean sizeChanged = state.recordSync() || forceSize;
+        HeadSize size = sizeChanged ? HeadSize.of(player) : null;
         send(player, msg);
-        send(player, size);
+        if (size != null) send(player, size);
+        if (!observers && !sizeChanged) return;
         for (ServerPlayer viewer : player.serverLevel().getChunkSource().chunkMap.getPlayersWatching(player)) {
-            if (viewer != player) {
-                send(viewer, msg);
-                send(viewer, size);
-            }
+            if (viewer == player) continue;
+            send(viewer, msg);
+            if (size != null) send(viewer, size);
         }
     }
 

@@ -86,6 +86,8 @@ public final class JarState {
     });
 
     private Form form;
+    // Session only, never copied, saved or synchronized.
+    HeadRegistry.Spot lastGround;
     private int slots;
     private final List<ItemStack> modules;
     private int charge;
@@ -130,6 +132,31 @@ public final class JarState {
     private int deadLinkTicks;
     private boolean dirty;
     private boolean chargeDirty;
+    boolean hadPower;
+    private int sentLamp = -1, sentSaline = -1, sentSize = -1;
+
+    // Matches JarLife.lampState without loading any client code on the server.
+    private int lampBand() {
+        return charge <= 0 ? 0 : charge / (float) Math.max(1, chargeCapacity()) < 0.25f ? 1 : 2;
+    }
+
+    public boolean pendingSync() {
+        return dirty || chargeDirty;
+    }
+
+    public boolean needsObserverSync() {
+        return dirty || sentLamp != lampBand() || sentSaline != saline;
+    }
+
+    public boolean recordSync() {
+        int size = reduced ? 1 : 0;
+        boolean changed = sentSize != size;
+        sentLamp = lampBand();
+        sentSaline = saline;
+        sentSize = size;
+        dirty = chargeDirty = false;
+        return changed;
+    }
 
     public JarState() {
         this(Form.BODY, 3, List.of(), 0, Optional.empty(), ItemStack.EMPTY, ItemStack.EMPTY, false, 0, 0, 10, false, false);
@@ -291,6 +318,7 @@ public final class JarState {
     }
 
     public void setForm(Form form) {
+        if (this.form != form) lastGround = null;
         this.form = form;
         dirty = true;
     }

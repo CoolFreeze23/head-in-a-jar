@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Linked, you walk your body and see through the Collar Cam. The bar shows LINK %%, delay, which end you are and the distance.$(br2)Signal is full to half the goggles' range, 0 at the range. Your head in the Head Satchel gives 100%%."
+      "text": "$(l)While in your body$()$(br)The bar shows signal, delay and distance. The arrow points to your head.$(br2)Your goggles give a full signal up to half their range. At the limit it hits zero. A carried head gets 100%%."
     },
     {
       "type": "patchouli:text",
-      "text": "Water, deep rock, thunder, portals and Darkness weaken it. Under 20%%, clicks get lost; 5 s at 0%% and you wake in your head.$(br2)The swap key, $(k:key.headinajar.swap), takes your body to head always, but head to body only over 20%%."
+      "text": "Water, deep rock, thunder, portals and Darkness weaken the link. Clicks can fail below 20%%. At 0%% for 5 s, you wake in the jar.$(br2)Swap $(k:key.headinajar.swap) to your head. Return above 20%%.",
+      "title": "Losing signal"
     }
   ]
 }

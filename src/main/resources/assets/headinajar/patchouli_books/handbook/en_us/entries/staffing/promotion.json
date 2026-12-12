@@ -1,24 +1,27 @@
 {
-  "name": "Promotion to the Board",
+  "name": "Board promotion",
   "icon": "headinajar:life_support_jar",
   "category": "headinajar:staffing",
   "sortnum": 20,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Your own living $(l)Team Lead$(), an empty jar big enough for its head in your off hand, the Surgical Saw in your main hand: $(l)Use$(). The half-health rule is waived. It has agreed."
+      "text": "Your living $(l:headinajar:staffing/grades)Team Lead$(/l)$(br2)Main hand, Surgical Saw. Off hand, an empty jar big enough for the head. Use the saw.$(br2)No half-health rule. The candidate agreed. Slimes go whole."
     },
     {
       "type": "patchouli:text",
-      "text": "Eight seconds: DOLORES makes the offer, staff within 16 blocks stop to watch, a nod, confetti, the jingle, the cut, the bell, and \"Congratulations on your promotion.\"$(br2)Nobody may hurt the candidate meanwhile."
+      "text": "For 8 seconds the candidate is protected. Staff within 16 blocks stop to watch.$(br2)DOLORES offers. A nod, confetti, jingle, cut, bell.$(br2)$(o)Congratulations on your promotion.$()",
+      "title": "The ceremony"
     },
     {
       "type": "patchouli:text",
-      "text": "You keep both halves. The $(l)head$() makes half again its species' rate at a Cerebral Array: three promoted heads an Array, the rest at the plain rate. The $(l)body$() stays standing, a host at 50%% sync with you."
+      "text": "$(l)Head$() The first three promoted heads in each $(l:headinajar:research/array)Array$(/l) make 50%% more FE. Extras earn the normal rate.$(br2)$(l)Body$() You keep a host at 50%% sync. You also get the lanyard and any Hard Hat back.",
+      "title": "Two new roles"
     },
     {
       "type": "patchouli:text",
-      "text": "A seconded Team Lead is promoted from the Roster: $(l)Promote$() within 8 blocks of its clock.$(br2)Never with a Separation Chair running within 32 blocks, never during a strike. Slimes and the like go whole.$(br2)$(o)The Board does not take interns. It has tried.$()"
+      "text": "$(l:headinajar:staffing/secondment)Seconded$(/l) Lead? Press $(l)Promote$() on the Roster within 8 blocks of the clock.$(br2)No strikes or running chair within 32 blocks. Owners only.$(br2)$(o)The Board tried interns once.$()",
+      "title": "Other cases"
     }
   ]
 }

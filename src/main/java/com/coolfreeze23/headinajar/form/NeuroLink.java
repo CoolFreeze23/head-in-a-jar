@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * and what happens when it fails. Server side.
  */
 public final class NeuroLink {
+    private static final double HOP_FACTOR = 0.97;
     public static final int QUALITY_TO_LINK = 20;
     /** Link quality across dimensions over an Entangled Pair, before surroundings. */
     public static final int ENTANGLED_ACROSS = 80;
@@ -70,9 +71,29 @@ public final class NeuroLink {
         }
         double range = range(state);
         double best = fromDistance(player.position().distanceTo(other.pos()), range);
-        if (best < 100 && player.getServer() != null) best = Math.max(best, viaMasts(player, other.pos(), range));
-        if (best < 100) best = Math.max(best, viaBoosters(player, other.pos(), range));
+        if (best < 100 * HOP_FACTOR && range > 0 && player.getServer() != null) best = Math.max(best, viaMasts(player, other.pos(), range));
+        // A mobile booster has only one hop. Even perfect legs cost 3%, and the legs must meet.
+        double span = range + BOOSTER_RADIUS;
+        if (best < 100 * HOP_FACTOR && range > 0 && player.position().distanceToSqr(other.pos()) < span * span)
+            best = Math.max(best, viaBoosters(player, other.pos(), range));
         return (int) Math.round(best * environment(player) * jammers(player));
+    }
+
+    private record Hop(int index, double score) implements Comparable<Hop> {
+        @Override
+        public int compareTo(Hop other) {
+            int order = Double.compare(other.score, score);
+            return order == 0 ? Integer.compare(index, other.index) : order;
+        }
+    }
+
+    /** A route must work through unloaded stations. Only notify the dish if its chunk is already available. */
+    private static void show(ServerPlayer player, BlockPos pos, BlockPos next, long now) {
+        var chunk = player.serverLevel().getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk != null && chunk.getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.PowerBlockEntities.Station station) {
+            if (next != null) station.route(next, now);
+            else station.jammed(now);
+        }
     }
 
     /**
@@ -80,50 +101,55 @@ public final class NeuroLink {
      * their radius, and the last mast reaches the body. A path is as good as its weakest hop, less 3% per mast.
      */
     static double viaMasts(ServerPlayer player, net.minecraft.world.phys.Vec3 head, double range) {
-        var masts = RelayRegistry.get(player.getServer()).powered(RelayRegistry.Kind.MAST, player.level().dimension(), player.level().getGameTime());
-        int n = masts.size();
-        if (n == 0) return 0;
-        net.minecraft.world.phys.Vec3[] at = new net.minecraft.world.phys.Vec3[n];
+        var network = RelayRegistry.get(player.getServer()).network(player.level().dimension());
+        if (network == null || network.masts.isEmpty()) return 0;
+        long now = player.level().getGameTime();
+        var masts = network.graph();
+        int n = masts.length;
         double[] q = new double[n];
         int[] via = new int[n];
         java.util.Arrays.fill(via, -1);
-        boolean[] done = new boolean[n];
+        var frontier = new java.util.PriorityQueue<Hop>();
         for (int i = 0; i < n; i++) {
-            at[i] = net.minecraft.world.phys.Vec3.atCenterOf(masts.get(i).pos()).add(0, 1, 0);
-            q[i] = fromDistance(head.distanceTo(at[i]), range) * 0.97;
+            if (!network.masts.get(masts[i].pos()).powered(now)) {
+                q[i] = -1;
+                continue;
+            }
+            q[i] = fromDistance(head.distanceTo(masts[i].at()), range) * HOP_FACTOR;
+            if (q[i] > 0) frontier.add(new Hop(i, q[i]));
         }
-        for (int step = 0; step < n; step++) {
-            int best = -1;
-            for (int i = 0; i < n; i++) if (!done[i] && (best < 0 || q[i] > q[best])) best = i;
-            if (best < 0 || q[best] <= 0) break;
-            done[best] = true;
-            for (int j = 0; j < n; j++) {
-                if (done[j]) continue;
-                double hop = fromDistance(at[best].distanceTo(at[j]), Math.min(masts.get(best).radius(), masts.get(j).radius()));
-                double cand = Math.min(q[best], hop) * 0.97;
+        // Every additional hop reduces the score, so an extracted maximum cannot improve later.
+        while (!frontier.isEmpty()) {
+            Hop step = frontier.remove();
+            int i = step.index();
+            if (step.score() != q[i]) continue;
+            var from = masts[i];
+            for (var bucket : from.nearby()) for (int j : bucket) {
+                if (q[j] < 0 || q[j] >= q[i] * HOP_FACTOR) continue;
+                var to = masts[j];
+                int hop = fromDistance(from.at().distanceTo(to.at()), Math.min(from.radius(), to.radius()));
+                double cand = Math.min(q[i], hop) * HOP_FACTOR;
                 if (cand > q[j]) {
                     q[j] = cand;
-                    via[j] = best;
+                    via[j] = i;
+                    frontier.add(new Hop(j, cand));
                 }
             }
         }
         double result = 0;
         int last = -1;
         for (int i = 0; i < n; i++) {
-            double r = Math.min(q[i], fromDistance(player.position().distanceTo(at[i]), masts.get(i).radius()));
+            if (q[i] <= result) continue;
+            double r = Math.min(q[i], fromDistance(player.position().distanceTo(masts[i].at()), masts[i].radius()));
             if (r > result) {
                 result = r;
                 last = i;
             }
         }
-        // the winning chain, walked back from the body's end: each mast's dish turns to its next hop (the body for the last)
-        if (last >= 0) {
-            long now = player.level().getGameTime();
-            BlockPos next = player.blockPosition();
-            for (int i = last, guard = 0; i >= 0 && guard < n; i = via[i], guard++) {
-                if (player.level().getBlockEntity(masts.get(i).pos()) instanceof com.coolfreeze23.headinajar.block.PowerBlockEntities.Station mast) mast.route(next, now);
-                next = masts.get(i).pos();
-            }
+        BlockPos next = player.blockPosition();
+        for (int i = last; i >= 0; i = via[i]) {
+            show(player, masts[i].pos(), next, now);
+            next = masts[i].pos();
         }
         return result;
     }
@@ -143,7 +169,7 @@ public final class NeuroLink {
                 e -> e.isAlive() && e.battery() > 0 && e.has(com.coolfreeze23.headinajar.mecha.MechaModule.SIGNAL_BOOSTER))) {
             if (m.owner() != null && !m.owner().equals(player.getUUID()) && !heads.trusts(m.owner(), player)) continue;
             var at = m.position().add(0, m.getBbHeight(), 0);
-            best = Math.max(best, Math.min(fromDistance(head.distanceTo(at), range), fromDistance(player.position().distanceTo(at), BOOSTER_RADIUS)) * 0.97);
+            best = Math.max(best, Math.min(fromDistance(head.distanceTo(at), range), fromDistance(player.position().distanceTo(at), BOOSTER_RADIUS)) * HOP_FACTOR);
         }
         return best;
     }
@@ -155,9 +181,7 @@ public final class NeuroLink {
         for (var jammer : RelayRegistry.get(player.getServer()).powered(RelayRegistry.Kind.JAMMER, player.level().dimension(), player.level().getGameTime())) {
             if (jammer.owner() != null && heads.trusts(jammer.owner(), player)) continue;
             if (player.position().distanceTo(net.minecraft.world.phys.Vec3.atCenterOf(jammer.pos())) <= jammer.radius()) {
-                if (player.level().getBlockEntity(jammer.pos()) instanceof com.coolfreeze23.headinajar.block.PowerBlockEntities.Station station) {
-                    station.jammed(player.level().getGameTime());
-                }
+                show(player, jammer.pos(), null, player.level().getGameTime());
                 return 0.3;
             }
         }

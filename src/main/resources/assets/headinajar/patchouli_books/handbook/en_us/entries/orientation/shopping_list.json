@@ -6,17 +6,23 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "One operation, satchel included: 29 iron, 24 bone meal, 24 coal, 14 copper, 21 redstone, 19 glass, 4 amethyst shards, 8 leather, 2 string, 3 white wool, 1 slime ball, 2 kelp, 2 sugar, 11 rotten flesh, wood and stone.",
+      "text": "One operation plus a Head Satchel. Skip the Nether.$(br2)$(l)From the mine$()$(li)29 iron ingots$(li)14 copper ingots$(li)24 coal$(li)21 redstone dust$(li)4 amethyst shards",
       "title": "Form 1-A"
     },
     {
       "type": "patchouli:text",
-      "text": "Far from home:$(li)amethyst: a geode$(li)slime ball: a swamp$(li)kelp: the sea$(br2)No Nether trip is needed. Ten of the rotten flesh are fuel for the chair's 40 kFE."
+      "text": "$(li)24 bone meal$(li)19 glass blocks$(li)8 leather, 2 string$(li)3 white wool$(li)1 slimeball$(li)2 kelp, 2 sugar$(li)11 rotten flesh$(li)Wood, stone and smelting fuel$(br2)Save 10 rotten flesh for the Pile.",
+      "title": "Other supplies"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for amethyst in a geode, slimes in a swamp and kelp in the ocean.$(br2)$(l)At the bench$()$(br)Craft 1 iron ingot, 1 bone meal and 1 coal together. Repeat for 24 Surgical Steel Blends.",
+      "title": "First supplies"
     },
     {
       "type": "patchouli:smelting",
       "recipe": "headinajar:surgical_steel_ingot_from_smelting",
-      "text": "24 ingots, each one Blend: iron, bone meal, coal.$(br2)$(o)DOLORES notes: receipts in triplicate.$()"
+      "text": "Smelt all 24 blends. Bring extra fuel. The coal in the blend is on the payroll already."
     }
   ]
 }

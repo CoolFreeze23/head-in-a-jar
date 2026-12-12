@@ -64,6 +64,77 @@ import java.util.List;
 public class StaffRuleGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
+    @GameTest(template = "platform")
+    public static void oldSiteOrdersAndPermissionsCannotFollowTheClipboard(GameTestHelper h) {
+        var level = h.getLevel();
+        ServerPlayer boss = player(h, FLOOR.west(2));
+        ServerPlayer stranger = player(h, FLOOR.south(2));
+        BlockPos old = FLOOR.west(4), next = FLOOR.east(4);
+        h.setBlock(old, WorkRegistry.TIME_CLOCK.get());
+        h.setBlock(next, WorkRegistry.TIME_CLOCK.get());
+        var former = (TimeClockBlockEntity) h.getBlockEntity(old);
+        var replacement = (TimeClockBlockEntity) h.getBlockEntity(next);
+        former.setOwner(boss);
+        replacement.setOwner(boss);
+        var site = former.site();
+        BlockPos point = site.pos().south();
+        var worker = hire(h, boss, EntityType.COW, FLOOR);
+        h.assertTrue(former.join(worker), "original assignment failed");
+        var d = Workforce.data(worker);
+        d.card = new ItemStack(WorkRegistry.JOB_CARD.get());
+        var order = com.coolfreeze23.headinajar.staff.work.Order.EMPTY.withClock(site).withJob("hauling");
+        d.card.set(WorkRegistry.JOB_CARD_DATA.get(), new com.coolfreeze23.headinajar.staff.work.Order.Card(order, "HR", 0));
+        former.leave(worker.getUUID());
+        h.assertTrue(replacement.join(worker), "new assignment failed");
+        h.assertTrue(d.card.isEmpty() && former.rack().getStackInSlot(0).is(WorkRegistry.JOB_CARD.get()), "personal card followed its worker");
+        com.coolfreeze23.headinajar.copper.Inbox.set(level, site, point);
+        com.coolfreeze23.headinajar.copper.Wellness.Data.get(level).points(site.pos()).add(point);
+        var board = new ItemStack(WorkRegistry.CLIPBOARD.get());
+        board.set(WorkRegistry.ORDER.get(), order);
+        com.coolfreeze23.headinajar.copper.Inbox.mark(stranger, level, board, order, point, () -> true);
+        h.assertTrue(point.equals(com.coolfreeze23.headinajar.copper.Inbox.at(level, site)), "borrowed board closed another site's Inbox");
+        com.coolfreeze23.headinajar.copper.Inbox.mark(boss, level, board, order, point, () -> false);
+        h.assertTrue(point.equals(com.coolfreeze23.headinajar.copper.Inbox.at(level, site)), "claim veto ignored");
+        h.setBlock(old, Blocks.AIR);
+        h.assertTrue(com.coolfreeze23.headinajar.copper.Inbox.at(level, site) == null
+                && com.coolfreeze23.headinajar.copper.Wellness.points(level, site.pos()).isEmpty(), "old site settings survived removal");
+        done(h, boss, stranger);
+    }
+
+    @GameTest(template = "platform")
+    public static void foxDisplayCannotDropTwiceAndRevivalKeepsEmployment(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR.west(3));
+        var fox = hire(h, p, EntityType.FOX, FLOOR);
+        WorkerData d = Workforce.data(fox);
+        d.carried.add(new ItemStack(Items.DIAMOND));
+        com.coolfreeze23.headinajar.staff.work.jobs.Jobs.showCarry(fox, d);
+        fox.setGuaranteedDrop(EquipmentSlot.MAINHAND);
+        h.assertTrue(fox.getMainHandItem().is(Items.DIAMOND), "missing display");
+
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDeathEvent> revive = event -> {
+            if (event.getEntity() != fox) return;
+            event.setCanceled(true);
+            fox.setHealth(fox.getMaxHealth());
+        };
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
+                net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, revive);
+        try {
+            fox.hurt(h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+        } finally {
+            bus.unregister(revive);
+        }
+        h.assertTrue(fox.isAlive() && d.carrying() && Staff.of(fox).left == null, "vetoed death cleared the file or cargo");
+        h.assertTrue(com.coolfreeze23.headinajar.staff.work.WorkerIndex.get(p.server).contains(fox.getUUID()), "vetoed death de-listed the worker");
+        fox.invulnerableTime = 0;
+        fox.hurt(h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+        h.assertFalse(fox.isAlive(), "second death did not complete");
+        int total = h.getLevel().getEntitiesOfClass(ItemEntity.class, fox.getBoundingBox().inflate(4)).stream()
+                .filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum();
+        h.assertValueEqual(total, 1, "fox cargo dropped with its display");
+        done(h, p);
+    }
+
     static ServerPlayer player(GameTestHelper h, BlockPos at) {
         return TestPlayers.at(h, "rules", at);
     }
@@ -255,7 +326,7 @@ public class StaffRuleGameTests {
         d.tool = new ItemStack(Items.SHEARS);
         d.pocket = new ItemStack(Items.GOLD_NUGGET);
         d.card = new ItemStack(WorkRegistry.JOB_CARD.get());
-        // a hand showing the carry (as a carry pose might) must not drop a second copy
+        // Zombies have no display stack. Real equipment must survive a collision with a cargo item.
         z.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.COBBLESTONE, 10));
         z.setGuaranteedDrop(EquipmentSlot.MAINHAND);
         StaffFile f = Staff.of(z);
@@ -267,7 +338,7 @@ public class StaffRuleGameTests {
             java.util.function.Function<net.minecraft.world.item.Item, Integer> count = item ->
                     items.stream().filter(e -> e.getItem().is(item)).mapToInt(e -> e.getItem().getCount()).sum();
             h.assertTrue(count.apply(WorkRegistry.STAFF_LANYARD.get()) == 1, "lanyards dropped: " + count.apply(WorkRegistry.STAFF_LANYARD.get()));
-            h.assertTrue(count.apply(Items.COBBLESTONE) == 10, "the carry dropped " + count.apply(Items.COBBLESTONE) + " of 10");
+            h.assertTrue(count.apply(Items.COBBLESTONE) == 20, "expected 10 real items in each of cargo and hand, found " + count.apply(Items.COBBLESTONE));
             h.assertTrue(count.apply(Items.SHEARS) == 1 && count.apply(Items.GOLD_NUGGET) == 1, "the tool or the pocket did not drop once");
             h.assertTrue(count.apply(WorkRegistry.JOB_CARD.get()) == 1, "the personal card did not drop once");
             h.assertTrue(count.apply(WorkRegistry.HARD_HAT.get()) == 1, "the Hard Hat did not drop");

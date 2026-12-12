@@ -6,11 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Embarque usando o mecha como pote, ou conectado com a cabeça na bolsa; só o dono e aqueles em quem ele confia. Saia segurando $(k:key.sneak) e $(k:key.headinajar.jar_menu) por 1 s. Com corpo, vá na Cápsula de Passageiro ou num assento da Casa sobre Rodas."
+      "text": "$(l)Embarque$()$(br)Use o mecha como pote ou com a cabeça na bolsa e o elo ativo. Só o dono e quem tem a confiança dele podem pilotar.$(br2)$(l)Saída$()$(br)Segure $(k:key.sneak) e $(k:key.headinajar.jar_menu) juntos por 1 s."
     },
     {
       "type": "patchouli:text",
-      "text": "$(k:key.attack) move o braço esquerdo, $(k:key.use) o direito. $(k:key.jump) pula, ou dispara jatos no ar. $(k:key.headinajar.ability) dispara o utilitário, $(k:key.headinajar.secondary) escolhe o próximo; com $(k:key.sneak), os genes do mecha. $(k:key.headinajar.swap) abre o Compartimento de Carga."
+      "text": "$(k:key.attack) Braço esquerdo$(br)$(k:key.use) Braço direito$(br2)$(k:key.jump) Pular. No ar, acionar os jatos.$(br2)Quem tem corpo pode ir na Cápsula de Passageiro ou na Casa sobre Rodas.",
+      "title": "Cabine"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(k:key.headinajar.ability) ativa o utilitário. $(k:key.headinajar.secondary) escolhe o próximo. Segure $(k:key.sneak) junto para usar os genes do mecha.$(br2)$(k:key.headinajar.swap) abre a carga.",
+      "title": "Funções e carga"
     }
   ]
 }

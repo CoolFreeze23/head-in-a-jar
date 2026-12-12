@@ -13,6 +13,8 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(HeadInAJar.MOD_ID)
 public class HeadInAJar {
     public static final String MOD_ID = "headinajar";
+    /** Opt-in observations for GameTests and scripted smoke runs. Never retain personnel histories in normal play. */
+    public static final boolean TRACE = Boolean.getBoolean("headinajar.testTrace") || Boolean.getBoolean("headinajar.smoke");
     public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public static ResourceLocation id(String path) {

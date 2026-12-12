@@ -7,19 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_printer",
-      "text": "A new body, Collar Cam fitted, in 60 s, for 16 rotten flesh, 8 bone blocks, 4 redstone blocks, 8 slime balls, 2,000 mB of saline and 200 kFE stored first."
+      "text": "$(l)Load it early.$() Your supplies stay on your corpse.$(br2)Print a body with a Collar Cam, or a host. No bosses, golems, spirits or heads alone."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Load it before you need it:$() when you do, you are a jar and your things are on your corpse. Saline goes in by bucket or bottle. From a pile alone, 200 kFE take over 8 min.$(br2)Then, as the jar, press Print. Use the new body, or Swap, to step in."
+      "text": "$(l)Stock the printer$()$(li)16 rotten flesh$(li)8 bone blocks$(li)4 redstone blocks$(li)8 slime balls$(li)2,000 mB of saline by bottle or bucket$(br2)Store $(l)200 kFE$() first. A single Galvanic Pile takes over 8 min.",
+      "title": "One full print"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Print-to-Order:$() a DNA Fraction of quality 40 or better in the $(l)Template$() slot prints a headless host of its species, in 60 s, at the fraction's quality as freshness. Anyone may press Print; the presser is its employer. The fraction is used up. Printed hosts drop no loot when they die."
+      "text": "Leave $(l)Template$() empty. Clear the 1 by 2 doorway.$(br2)As a jar, press $(l)Print$(). Wait 60 s.$(br2)Use the new body or press $(k:key.headinajar.swap) to step in. It may be damp.",
+      "title": "Your own body"
     },
     {
       "type": "patchouli:text",
-      "text": "The door is one block wide, two tall. $(l)Tiny$() (chicken, rabbit, frog, fish): a quarter of the materials. $(l)Small$() (pig, sheep, wolf, fox, cat): half. $(l)Medium$() (cow, villager, zombie, creeper, strider, llama, squid): a full print. Marine models need water at the doorstep. No bosses, golems, spirits or heads alone."
+      "text": "Put a $(l)DNA Fraction$() of quality 40+ in $(l)Template$(). Anyone can press $(l)Print$().$(br2)In 60 s the fraction becomes a headless host of that species. Quality sets freshness. Whoever presses it is the employer. It drops no loot on death.",
+      "title": "Print to order"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Tiny$() uses 1/4$(br)Chicken, rabbit, frog, fish.$(br)$(l)Small$() uses 1/2$(br)Pig, sheep, wolf, fox, cat.$(br)$(l)Medium$() uses all$(br)Cow, villager, zombie, creeper, strider, llama, squid.$(br2)Water at the door for marine hosts.",
+      "title": "Host sizes"
     }
   ]
 }

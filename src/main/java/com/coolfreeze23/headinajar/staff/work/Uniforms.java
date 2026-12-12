@@ -49,6 +49,32 @@ public final class Uniforms {
     /** Pieces issued and refused (tests). */
     public static final List<String> EVENTS = new ArrayList<>();
 
+    // convertTo clears the old slots before Post. Remember only issued gear, never the mob or its level.
+    private static final java.util.Map<Mob, java.util.Map<EquipmentSlot, ItemStack>> CONVERTING = new java.util.WeakHashMap<>();
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void converting(net.neoforged.neoforge.event.entity.living.LivingConversionEvent.Pre event) {
+        if (!(event.getEntity() instanceof Mob old) || !Workforce.isWorker(old)) return;
+        int issued = old.getPersistentData().getInt(ISSUED);
+        CONVERTING.remove(old);
+        if (issued == 0) return;
+        var snapshot = new java.util.EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
+        for (EquipmentSlot slot : BODY) {
+            if ((issued & bit(slot)) != 0 && !old.getItemBySlot(slot).isEmpty()) snapshot.put(slot, old.getItemBySlot(slot).copy());
+        }
+        CONVERTING.put(old, snapshot);
+    }
+
+    static void converted(Mob old, Mob now) {
+        var snapshot = CONVERTING.remove(old);
+        if (snapshot == null) return;
+        int issued = 0;
+        for (var entry : snapshot.entrySet()) {
+            if (ItemStack.matches(now.getItemBySlot(entry.getKey()), entry.getValue())) issued |= bit(entry.getKey());
+        }
+        if (issued != 0) now.getPersistentData().putInt(ISSUED, issued);
+    }
+
     private Uniforms() {
     }
 
@@ -85,7 +111,7 @@ public final class Uniforms {
     public static void helmet(ServerPlayer player, Mob mob, ItemStack stack) {
         boolean copper = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("copper");
         Refusals.deny(player, StaffShake.at(mob), copper ? "uniform.copper_helmet" : "hard_hat.helmet");
-        EVENTS.add(copper ? "copper helmet" : "helmet");
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add(copper ? "copper helmet" : "helmet");
     }
 
     /**
@@ -100,17 +126,18 @@ public final class Uniforms {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!Workforce.mayExchange(mob, player)) return;
         EquipmentSlot slot = armor.getEquipmentSlot();
         if (!mob.getType().is(SIZES)) {
             Refusals.deny(player, StaffShake.at(mob), "uniform.no_size", Workforce.name(mob));
-            EVENTS.add("no size");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("no size");
             return;
         }
         int issued = mob.getPersistentData().getInt(ISSUED);
         ItemStack old = mob.getItemBySlot(slot);
         if (!old.isEmpty() && (issued & bit(slot)) == 0) {
             Refusals.deny(player, StaffShake.at(mob), "uniform.own", Workforce.name(mob));
-            EVENTS.add("own");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("own");
             return;
         }
         mob.setItemSlot(slot, stack.copyWithCount(1));
@@ -125,7 +152,7 @@ public final class Uniforms {
                 : uniform.value() == ArmorMaterials.NETHERITE.value() ? "message.headinajar.uniform.netherite" : "message.headinajar.uniform.complete";
         player.displayClientMessage(Component.translatable(key, Workforce.name(mob)), true);
         WorkerLooks.changed(mob);
-        EVENTS.add(uniform == null ? "issued" : "uniform");
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add(uniform == null ? "issued" : "uniform");
     }
 
     /** Let go: the pieces it was issued go back with the Lanyard. */

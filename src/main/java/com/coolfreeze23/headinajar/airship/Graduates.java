@@ -95,6 +95,7 @@ public final class Graduates {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(Graduates::joined);
+        NeoForge.EVENT_BUS.addListener(Graduates::left);
         NeoForge.EVENT_BUS.addListener(Graduates::tick);
     }
 
@@ -106,7 +107,13 @@ public final class Graduates {
 
     /** A baby happy ghast joins the level where a marked dried ghast stood (vanilla puts it at the block's bottom centre). */
     static void joined(EntityJoinLevelEvent event) {
-        if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Mob baby) || !Airship.isGhastling(baby)) return;
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof AgeableMob baby)) return;
+        if (baby.hasData(ModRegistry.STAFF) && baby.getPersistentData().contains(TAG)) {
+            StaffFile f = Staff.of(baby);
+            if (f != null && f.career.hatched >= 0 && f.career.grown == -1) Nursery.of(level).in(baby.getUUID(), true);
+            return;
+        }
+        if (event.loadedFromDisk() || !Airship.isGhastling(baby)) return;
         BlockPos pos = baby.blockPosition();
         Vec3 foot = Vec3.atBottomCenterOf(pos);
         if (Math.abs(baby.getX() - foot.x) > 1e-3 || Math.abs(baby.getY() - foot.y) > 1e-3 || Math.abs(baby.getZ() - foot.z) > 1e-3) return;
@@ -141,7 +148,7 @@ public final class Graduates {
         if (donation != null) record.put("donation", donation.save());
         baby.getPersistentData().put(TAG, record);
         Nursery.of(level).in(baby.getUUID(), true);
-        BORN.add(Staff.number(f.number) + ":" + how);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) BORN.add(Staff.number(f.number) + ":" + how);
         if (donation != null && TearDonor.COUNSELLOR.equals(donation.donor().kind())) Tears.owed(level, donation.donor().number(), f.number, false);
         ServerPlayer boss = level.getServer().getPlayerList().getPlayer(employer);
         if (boss != null) {
@@ -170,14 +177,26 @@ public final class Graduates {
 
     // --- the nursery: shadowing and growing up ----------------------------------------------------------------------
 
-    /** Every {@value #CHECK} ticks a level looks in on its graduates. */
+    static void left(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof AgeableMob baby)
+                || !baby.hasData(ModRegistry.STAFF) || !baby.getPersistentData().contains(TAG)) return;
+        Nursery n = Nursery.of(level);
+        n.active.remove(baby.getUUID());
+        Entity.RemovalReason reason = baby.getRemovalReason();
+        if (reason != null && (reason.shouldDestroy() || reason == Entity.RemovalReason.CHANGED_DIMENSION)) n.in(baby.getUUID(), false);
+    }
+
+    /** Every {@value #CHECK} ticks a level looks in on its loaded graduates. */
     static void tick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || level.getGameTime() % CHECK != 0) return;
         Nursery n = Nursery.of(level);
-        if (n.young.isEmpty()) return;
-        for (UUID id : List.copyOf(n.young)) {
+        if (n.active.isEmpty()) return;
+        for (UUID id : List.copyOf(n.active)) {
             Entity e = level.getEntity(id);
-            if (e == null) continue;
+            if (e == null) {
+                n.active.remove(id);
+                continue;
+            }
             if (!(e instanceof AgeableMob young) || !young.isAlive()) {
                 n.in(id, false);
                 continue;
@@ -307,6 +326,7 @@ public final class Graduates {
     public static void grewUp(ServerLevel level, Mob mob) {
         StaffFile f = Staff.of(mob);
         if (f == null || f.career.hatched < 0 || f.career.grown != -1) return;
+        Nursery.of(level).in(mob.getUUID(), false);
         f.career.grown = level.getGameTime();
         CompoundTag r = record(mob);
         String best = mentor(mob);
@@ -317,7 +337,7 @@ public final class Graduates {
                 f.career.shadowed = job;
                 f.career.mentor = who;
                 f.note("shadowed", Staff.day(level), job + "\n" + who);
-                LEARNED.add(Staff.number(f.number) + ":" + job);
+                if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) LEARNED.add(Staff.number(f.number) + ":" + job);
             }
         }
         mob.setData(ModRegistry.STAFF, f);
@@ -398,12 +418,16 @@ public final class Graduates {
     static final class Nursery extends SavedData {
         private static final String NAME = "headinajar_graduates";
         final Set<UUID> young = new LinkedHashSet<>();
+        // Only currently loaded candidates need mentoring checks. The tag travels with the mob.
+        final Set<UUID> active = new LinkedHashSet<>();
 
         static Nursery of(ServerLevel level) {
             return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Nursery::new, Nursery::load, null), NAME);
         }
 
         void in(UUID id, boolean in) {
+            if (in) active.add(id);
+            else active.remove(id);
             if (in ? young.add(id) : young.remove(id)) setDirty();
         }
 

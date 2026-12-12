@@ -1,51 +1,52 @@
 {
-  "name": "Heads at Work",
+  "name": "Heads at work",
   "icon": "headinajar:jarred_head",
   "category": "headinajar:staffing",
   "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Every placed head has a $(l)title$(): the cow is the Canteen Supervisor.$(br2)Use one with an empty hand: the bell rings, it nods and says something. HR translates.$(br2)Fed, it does its $(l)desk job$()."
+      "text": "Use an empty hand on a placed head to ring its bell. It nods and speaks. HR translates.$(br2)Feed it before asking it to work.$(br2)$(o)The cow is our Canteen Supervisor.$()"
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:nutrient_broth_bucket",
-      "text": "$(l)Lunch$(): use the bucket on the plinth. The bowl holds 1,000 mB, three days of lunch. A cow head within 8 makes it last 10%% longer. The first lunch hires a trophy; then pipes may feed it too."
+      "text": "Use the bucket on the plinth. 1,000 mB feeds a head for 3 days. A cow head within 8 blocks adds 10%%.$(br2)First lunch $(l:headinajar:staffing/pay)hires$(/l) it. Then pipes work too."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Desk Jobs$()$(br)Items are used on the head, fed.$(br)$(l)Villager$(): rung with an emerald in hand, reads its best offer.$(br)$(l)Cow$(): broth near it lasts longer.$(br)$(l)Sheep$(): shears, wool daily; dye, a new colour.",
-      "title": "Form 41-D"
+      "text": "Use items on a $(l)fed head$().$(br2)$(l)Villager$() Ring with an emerald for its best offer.$(br)$(l)Cow$() Nearby broth lasts longer.$(br)$(l)Sheep$() Shear daily for wool. Dye to change colour.",
+      "title": "41-D · Services"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Mooshroom$(): a bowl, stew daily; a brown one fed a flower, suspicious stew.$(br)$(l)Chicken$(): clucks the hour; a feather at dawn.$(br)$(l)Blaze$(): furnaces it touches cook 25%% faster.$(br)$(l)Evoker$(): turns a blue sheep within 8 red.",
-      "title": "Form 41-D (2)"
+      "text": "$(l)Mooshroom$() Bowl for daily stew. Feed a brown one a flower for suspicious stew.$(br)$(l)Chicken$() Clucks the hour. Feather at dawn.$(br)$(l)Blaze$() Touching furnaces run 25%% faster.$(br)$(l)Evoker$() Blue sheep within 8 turn red.",
+      "title": "Production"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Cat$(): creepers keep 6 blocks off, phantoms 16; a dawn gift if its employer slept.$(br)$(l)Ghast$(): a tear at dawn; a wail at night.$(br)$(l)Frog$(): croaks a minute before rain.$(br)$(l)Squid$(): a glass bottle, an ink sac daily.",
-      "title": "Form 41-D (3)"
+      "text": "$(l)Cat$() Creepers stay 6 away, phantoms 16. Dawn gift if its boss slept.$(br)$(l)Ghast$() Tear at dawn, wail at night.$(br)$(l)Frog$() Croaks a minute before rain.$(br)$(l)Squid$() Bottle for an ink sac daily.",
+      "title": "Night shift"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Piglin$(): a gold ingot, one barter. Off a Nether block, out of the Nether, it turns in 15 s.$(br)$(l)Allay$(): use an item on it: every 30 s it fetches one like it within 16 into a chest it touches.",
-      "title": "Form 41-D (4)"
+      "text": "$(l)Piglin$() One gold ingot buys one barter. Outside the Nether, put it on a Nether block or it turns in 15 s.$(br2)$(l)Allay$() Show an item. Every 30 s it fetches a match within 16 blocks into an adjacent chest.",
+      "title": "Logistics"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Goat$(): rung, rams its glass: a horn, twice ever.$(br)$(l)Sniffer$(): on dirt, grass, moss or mud, a seed at dawn.$(br)$(l)Iron Golem$(): villager heads within 16 cheer up; a poppy on the first ring of the day.",
-      "title": "Form 41-D (5)"
+      "text": "$(l)Goat$() Ring for a horn. Two per lifetime.$(br)$(l)Sniffer$() Seed at dawn on dirt, grass, moss or mud.$(br)$(l)Iron golem$() First ring each day gives a poppy. Villager heads within 16 cheer up.",
+      "title": "Gardening"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Zombie$(): knocks on a door when someone comes near.$(br)$(l)Warden$(): logs every sound within 16; rung, reads out the last five. Over 20 a minute: -5 morale. At Grievance, one shriek: Darkness, 10 s, within 16.",
-      "title": "Form 41-D (6)"
+      "text": "$(l)Zombie$() Knocks when someone approaches.$(br2)$(l)Warden$() Logs sounds within 16. Ring for the last 5. Over 20 per minute costs 5 morale. A grievance triggers one shriek and 10 s of Darkness within 16 blocks.",
+      "title": "Security"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Morale$() sets the pace: Engaged, a fifth faster; Disengaged, half speed, and it complains every two minutes. A Disengaged ghast cries two tears.$(br2)$(o)A head taken off its plinth says goodbye. It leaves the stapler.$()"
+      "text": "Check $(l:headinajar:staffing/pay)morale$(/l).$(br2)$(l)Engaged$() 20%% faster.$(br)$(l)Disengaged$() Half speed. Complains every 2 min. Ghasts shed 2 tears.$(br2)$(o)The head says goodbye. It leaves the stapler.$()",
+      "title": "Work rate"
     }
   ]
 }

@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Preso como pote? Aperte $(l)Entregador$() no menu do pote, ou digite /headoffice courier. Em 30 s seu corpo, ou cadáver, chega ao seu lado de onde estiver: 20 kFE, ou toda a sua carga. Entre no corpo com $(k:key.headinajar.swap); no cadáver, com Kit de Sutura."
+      "text": "Como pote, aperte $(l)Entregador$() no menu ou use /headoffice courier.$(br2)Corpo ou cadáver vem de onde estiver em 30 s. São 20 kFE ou o saldo se menor.$(br)Entre com $(k:key.headinajar.swap). Cadáver? Use Kit de Sutura."
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_recall_beacon",
-      "text": "Módulo de pote: sendo você pote, seu corpo em pé anda até você, 10 FE/t. Só na mesma dimensão e em chunk carregado. Para antes de lava, fogo ou queda de mais de 3 blocos.",
+      "text": "Com este módulo, fique no pote. Seu corpo vem a pé por 10 FE/t. Só na mesma dimensão e em chunks carregados. Para antes de lava, fogo ou queda de mais de 3 blocos.",
       "title": "Farol de Chamado"
     }
   ]

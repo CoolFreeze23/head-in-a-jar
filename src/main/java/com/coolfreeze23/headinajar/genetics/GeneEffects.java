@@ -34,7 +34,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -75,11 +74,14 @@ public final class GeneEffects {
         return s(e, g) >= 0.5f;
     }
 
+    // Only the fixed attribute names in the gene handlers populate this shared client/server table.
+    private static final Map<String, ResourceLocation> MODIFIERS = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** Puts (or with 0 takes off) the gene modifier {@code gene_<id>} on an attribute; only touches it when it changes. */
     static void set(LivingEntity e, Holder<Attribute> attr, String id, double amount, AttributeModifier.Operation op) {
         AttributeInstance inst = e.getAttribute(attr);
         if (inst == null) return;
-        ResourceLocation key = HeadInAJar.id("gene_" + id);
+        ResourceLocation key = MODIFIERS.computeIfAbsent(id, name -> HeadInAJar.id("gene_" + name));
         if (amount == 0) {
             if (inst.hasModifier(key)) inst.removeModifier(key);
         } else {
@@ -91,7 +93,7 @@ public final class GeneEffects {
     /** Every tick, both sides (movement effects must match on the client that moves the body). */
     public static void tick(LivingEntity e) {
         GeneSet set = Genetics.genes(e);
-        boolean on = active(e) && !set.isEmpty();
+        boolean on = active(e) && set.effective();
         float k = scale(e);
         set(e, Attributes.JUMP_STRENGTH, "rabbit_spring", on ? 0.15 * s(e, Gene.RABBIT_SPRING) * k : 0, AttributeModifier.Operation.ADD_VALUE);
         set(e, NeoForgeMod.SWIM_SPEED, "dolphin_grace", on ? s(e, Gene.DOLPHIN_GRACE) * k : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -281,9 +283,9 @@ public final class GeneEffects {
 
     /** The active genes of a body, in gene order: the first answers R, the second G. */
     public static List<Gene> actives(LivingEntity e) {
-        List<Gene> out = new ArrayList<>();
-        for (Gene g : Gene.values()) if (g.active && has(e, g)) out.add(g);
-        return out;
+        if (!e.hasData(ModRegistry.GENES) || !active(e)) return List.of();
+        GeneSet set = Genetics.genes(e);
+        return set.effective() ? set.activeGenes() : List.of();
     }
 
     /** Fires an active gene (R = 0, G = 1). {@code aim} is whoever looks: the pilot of a host or mecha, or the body itself. */

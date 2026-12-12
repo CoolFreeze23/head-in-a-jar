@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Um corpo conectado que morre vira um cadáver com sua armadura e inventário, e você acorda na sua cabeça. Nada fere um cadáver. Só você, e quem tem sua confiança (/headoffice trust add), podem usá-lo para abri-lo."
+      "text": "$(l)Use o cadáver$() para abrir. Sua equipe e quem você autorizar têm acesso.$(br)/headoffice trust add$(br2)Morreu o corpo ligado? Você acorda no pote. Itens e armadura ficam no cadáver. Nada o fere."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incidente 0119: Sem Kit$()$(br2)Como pote, use o cadáver. Um kit com você ou nos pertences é usado na hora. Sem kit, o cadáver abre o inventário para você fazer um. Sem corpo: a Impressora de Corpos.",
+      "text": "$(l)0119. Sem kit$()$(br)Como pote, use o cadáver. Se houver Kit de Sutura com você ou nele, o uso é imediato.$(br)Sem kit? O inventário abre. Pegue as peças e faça um.$(br2)Sem corpo? Use a Impressora de Corpos.",
       "title": "Ocorrência"
     }
   ]

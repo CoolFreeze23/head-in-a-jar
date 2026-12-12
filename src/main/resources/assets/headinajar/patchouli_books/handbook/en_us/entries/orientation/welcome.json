@@ -6,12 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Welcome to $(l)Head Office$(). Noggin & Sons takes your head off, keeps it alive in a jar and lets your body walk on without it.$(br2)This handbook is issued on your first day. Lost it? A book and a $(item)Surgical Steel Blend$() make another."
+      "text": "Welcome to Noggin & Sons. After your first operation, you walk around in your body while your head stays in a jar.$(br2)Read the $(l:headinajar:orientation/shopping_list)Shopping List$(/l) first. It is easier to craft while you still have hands."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Smelt Surgical Steel.$(li)Build a Galvanic Pile; fuel it.$(li)Make 4 Cranial Saline.$(li)Build and load the Separation Chair.$(li)Sit, sign, collect your head.$(br2)The Shopping List says what to bring.",
-      "title": "Your First Day"
+      "text": "1. Smelt 24 steel ingots.$(br)2. Fuel a $(l:headinajar:facilities/galvanic_pile)Galvanic Pile$(/l).$(br)3. Make 4 bottles of $(l:headinajar:life_support/saline)Cranial Saline$(/l).$(br)4. Load $(l:headinajar:separation/the_chair)the chair$(/l) and sign.$(br2)Lost this book? Craft a book with Surgical Steel Blend.",
+      "title": "Your first day"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Find a recipe",
+      "text": "Open the recipe book at a crafting table. Take a Surgical Steel Ingot to unlock the chair and parts.$(br2)Separate for jar gear. Place a Gantry for mecha parts."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Closed branches",
+      "text": "Look for jar signs on old offices and kiosks. Check the barrel. Brush suspicious gravel for a banner and a lead on DORIS’s missing files.$(br2)Orientation is optional. So was the roof."
     }
   ]
 }

@@ -71,35 +71,85 @@ public class BodiesAtWorkGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 6200)
     public static void theHeadlessChickenNeverLeavesItsCircle(GameTestHelper h) {
+        runChickenCourse(h, null);
+    }
+
+    @GameTest(template = "platform32", timeoutTicks = 6200)
+    public static void theChickenDoesNotCoastOverThePitCorner(GameTestHelper h) {
+        // This sequence carried a hop over the near corner of the pit on stock 0.8.4.
+        runChickenCourse(h, 54016L);
+    }
+
+    private static String courseState(Chicken c, long seed, Vec3 home) {
+        return " [seed=" + seed + ", position=" + c.position() + ", offset=" + c.position().subtract(home)
+                + ", nodeRadius=" + flat(Vec3.atBottomCenterOf(c.blockPosition()), home) + ", grounded=" + c.onGround()
+                + ", idle=" + MobMotor.idle(c) + ", target=" + c.getNavigation().getTargetPos() + "]";
+    }
+
+    private static void runChickenCourse(GameTestHelper h, Long fixedSeed) {
         // a pond (grass turned to water) and a pit three deep, both well inside 12 blocks of the spot
         for (int x = 8; x <= 10; x++) for (int z = 8; z <= 10; z++) h.setBlock(new BlockPos(x, 5, z), Blocks.WATER);
         for (int x = 22; x <= 24; x++) for (int z = 15; z <= 17; z++) for (int y = 3; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
         ServerPlayer p = player(h, new BlockPos(2, 6, 2));
         Chicken c = chicken(h, CENTRE, p);
+        long seed = fixedSeed == null ? c.getRandom().nextLong() : fixedSeed;
+        c.getRandom().setSeed(seed);
         BlockPos anchor = HeadlessChicken.anchor(c);
         h.assertTrue(anchor != null && anchor.equals(h.absolutePos(CENTRE)), "the saw did not anchor the run where it cut: " + anchor);
         Vec3 home = Vec3.atBottomCenterOf(anchor);
         double floorY = h.absolutePos(CENTRE).getY();
         double[] far = {0}, moved = {0};
+        int[] still = {0}, longestStill = {0};
         Vec3[] last = {c.position()};
         String[] broke = {null};
         h.onEachTick(() -> {
             if (broke[0] != null || !c.isAlive()) return;
             double d = flat(c.position(), home);
             far[0] = Math.max(far[0], d);
-            moved[0] += flat(c.position(), last[0]);
+            double step = flat(c.position(), last[0]);
+            still[0] = step < 0.01 ? still[0] + 1 : 0;
+            longestStill[0] = Math.max(longestStill[0], still[0]);
+            moved[0] += step;
             last[0] = c.position();
             if (d > HeadlessChicken.RADIUS) broke[0] = "it ran " + d + " blocks from its spot";
             else if (c.isInWater()) broke[0] = "it ran into the pond at " + c.blockPosition();
             else if (c.getY() < floorY - 0.5) broke[0] = "it went down the pit at " + c.blockPosition();
         });
         h.runAfterDelay(6000, () -> {
-            h.assertTrue(broke[0] == null, broke[0] == null ? "" : broke[0]);
-            h.assertTrue(HeadlessChicken.running(c), "the chicken stopped running");
+            String state = courseState(c, seed, home) + " longest still=" + longestStill[0] + " ticks";
+            h.assertTrue(broke[0] == null, broke[0] == null ? "" : broke[0] + state);
+            h.assertTrue(HeadlessChicken.running(c), "the chicken stopped running" + state);
             // it really runs: well round its circle, and a long way over five minutes
-            h.assertTrue(far[0] > 3, "it never got more than " + far[0] + " from its spot");
-            h.assertTrue(moved[0] > 200, "it ran only " + moved[0] + " blocks in five minutes");
+            h.assertTrue(far[0] > 3, "it never got more than " + far[0] + " from its spot" + state);
+            h.assertTrue(moved[0] > 200, "it ran only " + moved[0] + " blocks in five minutes" + state);
             Hosts.data(c).freshness = 100;
+            done(h, p);
+        });
+    }
+
+    /** The feet are inside the planning margin but the first path node is outside it. No shove or momentum to help. */
+    @GameTest(template = "platform32", timeoutTicks = 180)
+    public static void aStoppedChickenAtTheLapMarginCanRestart(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(2, 6, 2));
+        Chicken c = chicken(h, CENTRE, p);
+        long seed = 54017L;
+        c.getRandom().setSeed(seed);
+        Vec3 home = Vec3.atBottomCenterOf(HeadlessChicken.anchor(c));
+        Vec3 edge = home.add(9.6, 0, 5.05);
+        c.teleportTo(edge.x, edge.y, edge.z);
+        c.setDeltaMovement(Vec3.ZERO);
+        h.assertTrue(flat(c.position(), home) < 11 && flat(Vec3.atBottomCenterOf(c.blockPosition()), home) > 11,
+                "setup did not straddle the lap margin" + courseState(c, seed, home));
+        double[] closest = {flat(c.position(), home)}, farthest = {closest[0]};
+        h.onEachTick(() -> {
+            double d = flat(c.position(), home);
+            closest[0] = Math.min(closest[0], d);
+            farthest[0] = Math.max(farthest[0], d);
+        });
+        h.runAfterDelay(140, () -> {
+            String state = courseState(c, seed, home);
+            h.assertTrue(HeadlessChicken.running(c) && closest[0] < 9, "stalled at the lap margin" + state);
+            h.assertTrue(farthest[0] <= HeadlessChicken.RADIUS, "ran outside the circle while recovering" + state);
             done(h, p);
         });
     }

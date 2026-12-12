@@ -234,8 +234,11 @@ public final class RecordsClerk {
             ItemStack moving = from.items().extractItem(slot, fits, false);
             ItemStack left = ItemHandlerHelper.insertItem(to.items(), moving, false);
             // whatever would not go in after all goes back where it came from
-            if (!left.isEmpty()) ItemHandlerHelper.insertItem(from.items(), left, false);
             int moved = moving.getCount() - left.getCount();
+            if (!left.isEmpty()) {
+                ItemStack residue = ItemHandlerHelper.insertItem(from.items(), left, false);
+                if (!residue.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, from.pos(), residue);
+            }
             if (moved <= 0) return 0;
             filed(level, head, from.pos(), to.pos(), want, moved);
             return moved;
@@ -255,7 +258,7 @@ public final class RecordsClerk {
                 if (ItemStack.isSameItem(in, want)) holds = true;
             }
             if (holds && ItemHandlerHelper.insertItem(s.items(), want.copy(), true).getCount() < want.getCount()) return s;
-            if (!any && empty == null) empty = s;
+            if (!any && empty == null && ItemHandlerHelper.insertItem(s.items(), want.copy(), true).getCount() < want.getCount()) empty = s;
         }
         return empty;
     }

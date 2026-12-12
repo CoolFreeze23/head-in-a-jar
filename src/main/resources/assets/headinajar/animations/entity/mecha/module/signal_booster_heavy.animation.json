@@ -7,28 +7,11 @@
       "bones": {
         "whip": {
           "rotation": {
-            "0.0": {
-              "vector": [
-                0,
-                0,
-                0
-              ]
-            },
-            "0.2": {
-              "vector": [
-                0,
-                0,
-                170
-              ],
-              "easing": "easeOutCubic"
-            },
-            "1.0": {
-              "vector": [
-                0,
-                0,
-                170
-              ]
-            }
+            "vector": [
+              0,
+              0,
+              170
+            ]
           }
         },
         "dish": {

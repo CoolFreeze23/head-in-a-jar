@@ -1,17 +1,17 @@
 {
-  "name": "Quando Dá Errado",
+  "name": "Emergências",
   "icon": "headinajar:glass_patch",
   "category": "headinajar:separation",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "DE: DOLORES$(br)PARA: Todos os Funcionários$(br)ASSUNTO: Sem Soro$(br2)Sem soro, a cabeça pousada perde 1 de vidro a cada 30 s; sem vidro, é morte de verdade. Pote cheio: 3 h 20 min, e mais 5 min de avisos.",
-      "title": "MEMORANDO"
+      "text": "$(l)Aviso de DOLORES$()$(br)Na bandeja, o pote básico cheio dura 3 h e 20 min. Sem soro, perde 1 ponto de vidro a cada 30 s. Ao zerar, você morre.$(br2)Use $(l:headinajar:life_support/saline)Soro Craniano$(/l) na cabeça ou leve-a na bolsa."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Não é morte:$() perder a conexão, ou o corpo morrer (o cadáver guarda suas coisas).$(br2)$(l)Morte de verdade:$() a cabeça pousada quebrar ou secar enquanto você anda, ou morrer sendo o pote. Módulos caem; você renasce com cabeça."
+      "text": "$(l)Perdeu o sinal?$()$(br)Você acorda no pote. Se o corpo morreu, o $(l:headinajar:getting_home/corpses)cadáver$(/l) guarda os itens.$(br2)$(l)Perdeu a cabeça?$()$(br)Se o pote quebrar ou você morrer nele, os módulos caem. Você renasce inteiro.",
+      "title": "O que sobra"
     }
   ]
 }

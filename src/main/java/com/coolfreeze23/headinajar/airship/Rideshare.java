@@ -77,16 +77,16 @@ public final class Rideshare {
     /** Into the front seat. A Propeller jar boarding in the air stops flying (or its flight would drain it as it sits). */
     public static boolean board(ServerPlayer jar, LivingEntity ride) {
         if (jar.getVehicle() == ride) return true;
-        if (jar.getAbilities().flying) {
-            jar.getAbilities().flying = false;
-            jar.onUpdateAbilities();
-        }
         // forced past the sneak check only (the seat is free, and the game's mount event still has its say)
         if (!jar.startRiding(ride, true)) return false;
         if (ride.getFirstPassenger() != jar) {
             // someone got there first in the same tick: jars ride at the front, or not at all
             jar.stopRiding();
             return false;
+        }
+        if (jar.getAbilities().flying) {
+            jar.getAbilities().flying = false;
+            jar.onUpdateAbilities();
         }
         Memos.send(jar, Memos.Memo.RIDESHARE);
         return true;

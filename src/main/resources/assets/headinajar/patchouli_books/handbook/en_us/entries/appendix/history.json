@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The records of $(l)Noggin & Sons (Holdings) Ltd., in liquidation$(), the firm here before us, kept by $(l)DORIS$(), the system before DOLORES. They are filed below as they turn up. Head Office accepts no liability for them."
+      "text": "$(l)12 Personnel Records$()$(br2)DORIS kept the files for Noggin & Sons (Holdings) Ltd., now in liquidation. DOLORES took over.$(br2)After all 12, sneak and use any record to reread the closing slip."
     },
     {
       "type": "patchouli:text",
-      "text": "They turn up in $(l)trail ruins$(): one brushing in 20, or one dig in 10 by a sniffer host inside a ruin. Use a $(item)Personnel Record$() to read it: the first reading files it here, for you alone. There are twelve. A printed handbook cannot grow: keep the paper."
+      "text": "$(l)Trail ruins$()$(br)Try taigas or jungles. Brush, 1 in 20. Dig as a $(l:headinajar:staffing/riding)sniffer host$(/l), 1 in 10. Brush up a branch banner to double both.$(br2)Use each find at once. Keep the pages.",
+      "title": "Find fragments"
     },
     {
       "type": "patchouli:text",
@@ -62,7 +63,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The sniffer is on probation.",
+      "text": "Before we had a staff register, DORIS gave No. 0000 to a sniffer egg. Probation starts at hatching.",
       "title": "Fragment 9",
       "advancement": "headinajar:fragment_9"
     },
@@ -80,9 +81,21 @@
     },
     {
       "type": "patchouli:text",
-      "text": "DORIS has been replaced. DORIS was not consulted.$(br2)$(o)I am nothing like DORIS.$()",
+      "text": "DORIS has been replaced. DORIS was not consulted.",
       "title": "Fragment 12",
       "advancement": "headinajar:fragment_12"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When the branches closed, we sent Dr. Cornelius Noggin’s head from shelf three to the Returns Kiosk. He signed for himself. His body is still outstanding.",
+      "title": "Receivers’ slip",
+      "advancement": "headinajar:company_history"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The books balanced. The bodies did not. The new firm kept the name, the chair and DOLORES. DORIS filed the records in the trail ruins.$(br2)$(o)DOLORES: I am nothing like DORIS.$()",
+      "title": "Transfer",
+      "advancement": "headinajar:company_history"
     }
   ]
 }

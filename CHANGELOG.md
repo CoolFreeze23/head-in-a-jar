@@ -2,6 +2,26 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
+## Unreleased · 0.8.4-branches.1
+
+- For multiplayer, update every client and the server together. Version 7 of the network protocol prevents older clients from misreading the new chair power display.
+- Look for a jar sign above a shuttered Field Office or Returns Kiosk. Check the barrel, read the paperwork and put the brush to work. Both buildings appear in newly generated Overworld terrain with structures enabled. Finding one is optional.
+- Earn *Closed for Business* and *Change of Address*. Unearthing an Old Branch Standard doubles your odds of recovering DORIS’s Personnel Records at trail ruins. The company will remember you even if you give the banner away.
+- Read twelve different Personnel Records in any order for a closing slip from the receivers. Sneak and use any filed record to read it again. The original staff register, the third shelf and the overdue return are all accounted for. The paperwork is available without Patchouli.
+- The Directory counter now matches the 77 sampled species needed for Complete Census. Rare trail fossils favor a missing file. Sample all three redacted species for a final memo.
+- Chimeric Harmony adds 10 stability for mutation checks on later injections into the same recipient. A few more Board votes now get a reply from management.
+- DOLORES now tells new employees how to make their first steel. Chair tooltips cover clearance, power and supplies. Form 27-B spells out how to sign, when to cancel and what it costs.
+- Once your head is safe, DOLORES offers a few unfinished jobs. A Board that votes for a longer lunch saves 1 mB of Nutrient Broth per second for a minute. All requests for a longer minute were denied.
+- Chairs can charge to the configured operation cost even above 50,000 FE. The display tracks the exact cost, and cancellation refunds respect the amount originally paid.
+
+- Open the vanilla recipe book for the steel blend. Pick up a Surgical Steel Ingot to learn the chair, its parts and the Manipulator Arm. Separate for the rest of the jar equipment. Place a Gantry to see mecha recipes. Returning employees get credit for earlier milestones.
+- The Galvanic Pile rewards fuel it actually accepts. Place the chair against its lower half for power and advancement credit.
+- Personal Body Printer jobs wait for their owner. If the world refuses to place a head, it stays with its current holder. DOLORES explains a first practice swap. The jar menu shows the Courier fee and wait before booking.
+- Frame upgrades keep saved serums. The Gantry asks for enough Gene Ports before accepting a loaded frame. Reseating a worker preserves the payroll record. Accounting remembers.
+- Headless chickens can recover from a stalled route. Kite equipment states where it fits. The host HUD uses a shorter label for locked abilities.
+- The Downsizing Tank samples light separately for its cap and base. Copper workers have room for their names. The Bulwark extends supports under a load. Signal Booster and Wheelhouse loops run smoothly, and the picket signs and treadmill use corrected texture coordinates.
+- Updated the English and Brazilian Portuguese guides, illustrated handbook and written edition.
+
 ## 0.8.4 · The Copper Workforce (2026-12-06)
 
 The company has taken on the copper golem. Nobody asked the copper golem. With Vanilla Backport installed, a copper

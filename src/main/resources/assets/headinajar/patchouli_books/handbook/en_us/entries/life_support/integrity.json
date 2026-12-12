@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Integrity is the glass: 10 points. As the jar, damage takes glass first, then health. A placed head is only glass: at 0 it breaks. Players cannot harm it; fire and lava crack a point a second.$(br)No saline: a point lost per 30 s."
+      "text": "$(l)Watch the glass.$()$(br)A basic jar has 10 points. Hits spend glass before health.$(br2)A placed head breaks at 0. Players cannot hurt it. Fire or lava takes 1 point each second.$(br2)Out of saline? Lose 1 point every 30 s."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:glass_patch",
-      "text": "Mends 5 points: use it on your placed head, or the feed slot."
+      "text": "Mend 5 glass points. Use a patch on your placed head or in the feed slot."
     }
   ]
 }

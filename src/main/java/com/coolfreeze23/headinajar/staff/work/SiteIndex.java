@@ -29,6 +29,27 @@ public final class SiteIndex extends SavedData {
     }
 
     private final Map<Long, Site> sites = new LinkedHashMap<>();
+    // A radius of at most 16 reaches this chunk and its eight neighbours. Index that footprint
+    // once per change so an idle worker needs only one lookup, including a cheap miss.
+    private final Map<UUID, Map<Long, Map<Long, Site>>> nearby = new java.util.HashMap<>();
+
+    private void index(Site site, boolean insert) {
+        if (site == null || site.owner == null) return;
+        var chunks = nearby.computeIfAbsent(site.owner, k -> new java.util.HashMap<>());
+        long key = site.pos.asLong();
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                long chunk = net.minecraft.world.level.ChunkPos.asLong((site.pos.getX() >> 4) + x, (site.pos.getZ() >> 4) + z);
+                if (insert) chunks.computeIfAbsent(chunk, k -> new LinkedHashMap<>()).put(key, site);
+                else if (chunks.containsKey(chunk)) {
+                    var bucket = chunks.get(chunk);
+                    bucket.remove(key);
+                    if (bucket.isEmpty()) chunks.remove(chunk);
+                }
+            }
+        }
+        if (chunks.isEmpty()) nearby.remove(site.owner);
+    }
 
     public static SiteIndex get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(SiteIndex::new, SiteIndex::load, null), NAME);
@@ -47,12 +68,18 @@ public final class SiteIndex extends SavedData {
         Site was = sites.get(pos.asLong());
         Site now = new Site(pos.immutable(), owner, ownerName == null ? "" : ownerName);
         if (now.equals(was)) return;
+        if (was != null && !java.util.Objects.equals(was.owner, owner)) index(was, false);
         sites.put(pos.asLong(), now);
+        index(now, true);
         setDirty();
     }
 
     public void remove(BlockPos pos) {
-        if (sites.remove(pos.asLong()) != null) setDirty();
+        Site old = sites.remove(pos.asLong());
+        if (old != null) {
+            index(old, false);
+            setDirty();
+        }
     }
 
     /**
@@ -75,8 +102,12 @@ public final class SiteIndex extends SavedData {
 
     /** The clocks of {@code owner} whose site box holds {@code at}, nearest first. */
     public List<Site> around(BlockPos at, UUID owner) {
+        var chunks = nearby.get(owner);
+        if (chunks == null) return List.of();
+        var candidates = chunks.get(net.minecraft.world.level.ChunkPos.asLong(at));
+        if (candidates == null) return List.of();
         List<Site> out = new ArrayList<>();
-        for (Site s : sites.values()) if (owner.equals(s.owner) && Workforce.inBox(s.pos, at)) out.add(s);
+        for (Site s : candidates.values()) if (Workforce.inBox(s.pos, at)) out.add(s);
         if (out.size() > 1) out.sort(Comparator.comparingDouble(s -> s.pos.distSqr(at)));
         return out;
     }
@@ -102,6 +133,7 @@ public final class SiteIndex extends SavedData {
             BlockPos pos = BlockPos.of(c.getLong("Pos"));
             index.sites.put(pos.asLong(), new Site(pos, c.hasUUID("Owner") ? c.getUUID("Owner") : null, c.getString("OwnerName")));
         }
+        for (Site site : index.sites.values()) index.index(site, true);
         return index;
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "Mecha Division",
-  "description": "The Gantry, the frames, the modules and the gauges.",
+  "description": "Build your first frame at the Gantry. Check power and heat before you take it for a walk.",
   "icon": "headinajar:assembly_gantry",
   "sortnum": 8
 }

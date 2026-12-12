@@ -1,5 +1,5 @@
 {
-  "name": "Non-Human Resources",
+  "name": "Hiring staff",
   "icon": "headinajar:staff_lanyard",
   "category": "headinajar:staffing",
   "sortnum": 12,
@@ -7,23 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:staff_lanyard",
-      "text": "Use a Staff Lanyard on a living creature to hire it. It stops, looks at you and stands $(l)awaiting assignment$() until a Time Clock of yours within 16 blocks takes it."
+      "text": "Use a Staff Lanyard on a living mob. It waits for your $(l:headinajar:staffing/time_clock)Time Clock$(/l) within 16 blocks.$(br2)Hostile? Get it to half health first."
     },
     {
       "type": "patchouli:text",
-      "text": "Its own mind is off: it never despawns, attacks nobody and works for you with its temperament kept as a quirk.$(br2)Hostiles first need wearing down to half their health. Babies, bosses, hosts, creepers, fish, bats, vexes and shulkers are not hired."
+      "text": "No babies, bosses, hosts, creepers, fish, bats, vexes or shulkers.$(br2)Staff keep their quirks. They stop thinking for themselves, attacking on their own and despawning.",
+      "title": "No vacancies"
     },
     {
       "type": "patchouli:text",
-      "text": "Someone else's pet or staff, and a village's iron golem, are not yours to poach. A golem you built is.$(br2)A player employs 24 at most; a clock takes 8."
+      "text": "$(l)8$() per clock$(br)$(l)24$() per player$(br2)Leave other people's pets and staff alone. The village owns its iron golem. You can hire one you built.$(br2)Next, issue a $(l:headinajar:staffing/job_cards)Job Card$(/l).",
+      "title": "Head count"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Let go$(): $(k:key.sneak) and use a Clipboard on it, twice within 3 seconds. The lanyard comes back with a Form 45-S (and the Hard Hat). It serves 10 seconds' notice, head down, then it is a creature again."
+      "text": "Hold $(k:key.sneak) and use a Clipboard on the worker twice within 3 s.$(br2)You get back the lanyard, any Hard Hat and Form 45-S. Security shows them out.$(br2)After 10 s, hostiles are hostile again.",
+      "title": "Giving notice"
     },
     {
       "type": "patchouli:text",
-      "text": "A Security colleague sees it out. A hostile is hostile again once the notice is up.$(br2)Turret Pedestals, iron golems and wolves spare staff, unless staff start it.$(br2)$(o)Wear your badge at all times. It is how we know you are staff.$()"
+      "text": "Staff bow their heads for the notice period. Then they revert.$(br2)Turret Pedestals, iron golems and wolves spare staff unless staff start it.$(br2)$(o)Wear your badge.$()",
+      "title": "Wear your badge"
     }
   ]
 }

@@ -44,6 +44,31 @@ public final class FormActions {
         return HeadRegistry.get(player);
     }
 
+    /** Apply a confirmed loss once, or return a jar the world refused to place when its Cradle broke. */
+    public static void reconcileHead(ServerPlayer player) {
+        HeadRegistry registry = registry(player);
+        UUID id = player.getUUID();
+        Boolean heat = registry.takeHeadLoss(id);
+        JarState state = state(player);
+        if (state.form() != Form.LINKED || state.carryingHead()) return;
+        if (heat != null) {
+            REAL_DEATH.add(id);
+            try {
+                player.hurt(JarPeril.source(player, heat ? JarPeril.HEAD_BURNED : JarPeril.HEAD_LOST, null, null), Float.MAX_VALUE);
+            } finally {
+                REAL_DEATH.remove(id);
+            }
+            return;
+        }
+        HeadRegistry.Head head = registry.head(id);
+        if (head != null && head.where() == HeadRegistry.Where.CARRIED) {
+            state.setCarryingHead(true);
+            registry.setHead(id, new HeadRegistry.Head(HeadRegistry.Where.CARRIED, HeadRegistry.Spot.of(player), null));
+            Network.sync(player);
+            com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 20, "head.cradle_returned");
+        }
+    }
+
     // --- the Separation Chair -------------------------------------------------------------------
 
     /**
@@ -54,9 +79,13 @@ public final class FormActions {
                                    LifeSupportCradleBlockEntity cradle) {
         JarState state = state(player);
         if (state.form().isDecapitated()) return false;
+        boolean docked = cradle != null && cradle.free();
+        boolean compact = !state.reduced() && jar.getItem() instanceof LifeSupportJarItem j && j.compact();
+        // Keep the patient whole until the world accepts the head. A refused spawn must leave even the helmet alone.
+        if (!docked && placeHead(player, outlet, player.getYRot(), goggles.copyWithCount(1), compact) == null) return false;
         state.setForm(Form.LINKED);
         state.setSlots(jar.getItem() instanceof LifeSupportJarItem j ? j.slots() : 3);
-        state.setCompact(jar.getItem() instanceof LifeSupportJarItem j && j.compact());
+        state.setCompact(compact);
         // 0.8.4: a downsized head is cut into a Reduced Jar whatever jar was loaded, and stays downsized
         if (state.reduced()) {
             state.setSlots(Downsizing.SLOTS);
@@ -73,26 +102,26 @@ public final class FormActions {
             give(player, helmet.copy());
             player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         }
-        if (cradle != null && cradle.free()) {
-            dock(player, cradle);
-        } else {
-            placeHead(player, player.serverLevel(), outlet, player.getYRot());
-        }
+        if (docked) dock(player, cradle);
         player.refreshDimensions();
         Network.sync(player);
         return true;
     }
 
     /** Puts the player's head down in the world as a Head Jar. */
-    private static HeadJarEntity placeHead(ServerPlayer player, ServerLevel level, Vec3 at, float yaw) {
+    private static HeadJarEntity placeHead(ServerPlayer player, Vec3 at, float yaw, ItemStack goggles, boolean compact) {
+        ServerLevel level = player.serverLevel();
         HeadJarEntity head = new HeadJarEntity(ModRegistry.HEAD_JAR.get(), level);
         head.moveTo(at.x, at.y, at.z, yaw, 0);
         head.setOwner(player.getUUID(), player.getGameProfile().getName());
-        head.setGoggles(state(player).goggles());
-        head.setCompact(state(player).compact());
+        head.setGoggles(goggles);
+        head.setCompact(compact);
         head.setReduced(state(player).reduced());
-        level.addFreshEntity(head);
-        registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.ENTITY, new HeadRegistry.Spot(level.dimension(), at), head.getUUID()));
+        if (!level.addFreshEntity(head)) {
+            Refusals.deny(player, "head.no_room");
+            return null;
+        }
+        registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.ENTITY, HeadRegistry.Spot.of(head), head.getUUID()));
         return head;
     }
 
@@ -125,7 +154,8 @@ public final class FormActions {
         // 0.8.3: aboard a happy ghast, the body left behind keeps its seat (it does not drop out of the sky)
         var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
 
-        HeadlessBody body = leaveBody(player, false);
+        HeadlessBody body = leaveBody(player);
+        if (body == null) return false;
         // what the body was going through stays with the body: a burning body burns on, the jar wakes up cool
         body.setRemainingFireTicks(player.getRemainingFireTicks());
         body.fallDistance = player.fallDistance;
@@ -140,8 +170,8 @@ public final class FormActions {
         return true;
     }
 
-    /** Spawns the player's body where they stand, wearing their armour (or holding everything, as a corpse). */
-    private static HeadlessBody leaveBody(ServerPlayer player, boolean corpse) {
+    /** Keep ownership on the player until the level accepts the new body. */
+    private static HeadlessBody leaveBody(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         HeadlessBody body = new HeadlessBody(ModRegistry.HEADLESS_BODY.get(), level);
         body.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
@@ -150,12 +180,12 @@ public final class FormActions {
         body.setCollar(!state(player).collar().isEmpty());
         for (EquipmentSlot slot : BODY_ARMOR) {
             body.setItemSlot(slot, player.getItemBySlot(slot).copy());
-            player.setItemSlot(slot, ItemStack.EMPTY);
         }
-        if (corpse) body.becomeCorpse(player);
+        if (!level.addFreshEntity(body)) return null;
+        for (EquipmentSlot slot : BODY_ARMOR) player.setItemSlot(slot, ItemStack.EMPTY);
         moveGenes(player, body);
-        level.addFreshEntity(body);
-        if (!corpse) moveNausea(player, body);
+        if (body.hasData(ModRegistry.GENES)) Network.syncGenes(body);
+        moveNausea(player, body);
         return body;
     }
 
@@ -274,13 +304,16 @@ public final class FormActions {
         }
         int quality = NeuroLink.quality(player, state, body.spot());
         if (quality <= NeuroLink.QUALITY_TO_LINK) return Refusals.deny(player, "swap.weak_signal", quality, Component.translatable("block.headinajar.relay_mast"));
-        Telekinesis.release(player, state);
         LifeSupportCradleBlockEntity cradle = LifeSupportCradleBlockEntity.under(player);
         // 0.8.3: aboard a happy ghast, the set-down head keeps the jar's seat (it rides as luggage; nobody steers)
         var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
         HeadJarEntity left = null;
         if (cradle != null && cradle.free()) dock(player, cradle);
-        else left = placeHead(player, player.serverLevel(), player.position(), player.getYRot());
+        else {
+            left = placeHead(player, player.position(), player.getYRot(), state.goggles(), state.compact());
+            if (left == null) return false;
+        }
+        Telekinesis.release(player, state);
 
         Vec3 to = body.spot().pos();
         net.minecraft.server.level.ServerLevel fromLevel = player.serverLevel();
@@ -291,6 +324,9 @@ public final class FormActions {
             player.stopRiding();
             com.coolfreeze23.headinajar.airship.Airship.keepSeat(left, ghast);
         }
+        // Older worlds could deliver a printed body while the owner was offline. Adopt the record before
+        // changing form, even if its chunk has not ticked yet and the attachment still identifies the old body.
+        state.setBody(body.entity());
         state.setForm(Form.LINKED);
         player.refreshDimensions();
         Network.sync(player);
@@ -452,11 +488,11 @@ public final class FormActions {
         var footprint = FormEvents.jarSize(state).makeBoundingBox(at);
         var dock = com.coolfreeze23.headinajar.block.ChargingDockBlock.under(player.level(), footprint);
         if (dock != null) at = com.coolfreeze23.headinajar.block.ChargingDockBlock.top(dock.getBlockPos());
-        state.setCarryingHead(false);
         // set down facing whoever set it down; on a dock, side-on to its column (as the jar wakes there)
         float yaw = player.getYRot() + 180;
         if (dock != null) yaw = com.coolfreeze23.headinajar.block.ChargingDockBlock.sideOn(dock.getBlockState(), yaw);
-        placeHead(player, player.serverLevel(), at, yaw);
+        if (placeHead(player, at, yaw, state.goggles(), state.compact()) == null) return false;
+        state.setCarryingHead(false);
         Network.sync(player);
         return true;
     }
@@ -475,12 +511,9 @@ public final class FormActions {
         return true;
     }
 
-    /** Where each linked body last stood on firm ground. Not saved. */
-    private static final java.util.Map<UUID, HeadRegistry.Spot> GROUND = new java.util.HashMap<>();
-
     /** Called every tick for a LINKED player. */
     public static void noteGround(ServerPlayer player) {
-        if (player.onGround() && player.getY() > player.level().getMinBuildHeight()) GROUND.put(player.getUUID(), HeadRegistry.Spot.of(player));
+        if (player.onGround() && player.getY() > player.level().getMinBuildHeight()) state(player).lastGround = HeadRegistry.Spot.of(player);
     }
 
     public static boolean hasSatchel(Player player) {
@@ -505,14 +538,15 @@ public final class FormActions {
         if (state.form() != Form.LINKED) return false;
         HeadRegistry.Head head = registry(player).head(player.getUUID());
         if (fellOut) {
-            HeadRegistry.Spot ground = GROUND.get(player.getUUID());
+            HeadRegistry.Spot ground = state.lastGround;
             if (ground == null || !ground.dimension().equals(player.level().dimension())) ground = head != null && head.where() != HeadRegistry.Where.CARRIED ? head.spot() : null;
             ServerLevel groundLevel = ground == null ? null : player.server.getLevel(ground.dimension());
             if (groundLevel != null) player.teleportTo(groundLevel, ground.pos().x, ground.pos().y, ground.pos().z, player.getYRot(), player.getXRot());
             player.setDeltaMovement(Vec3.ZERO);
         }
         String rule = Config.get(Config.LINK_LOSS_INVENTORY, "corpse");
-        HeadlessBody corpse = leaveBody(player, false);
+        HeadlessBody corpse = leaveBody(player);
+        if (corpse == null) return false; // normal death retains control of the intact inventory
         switch (rule) {
             case "keep" -> {
             }
@@ -650,7 +684,8 @@ public final class FormActions {
         JarState state = state(player);
         if (state.form().isDecapitated()) return false;
         ServerLevel level = player.serverLevel();
-        HeadlessBody body = leaveBody(player, false);
+        HeadlessBody body = leaveBody(player);
+        if (body == null) return false;
         state.setForm(Form.JAR);
         state.setSlots(slots);
         state.setCharge(state.chargeCapacity());

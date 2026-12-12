@@ -71,7 +71,7 @@ public final class Inbox {
         BlockPos pos = d == null ? null : at(level, d.clock);
         if (pos == null || !pos.equals(dest.pos())) return;
         Workforce.say(mob, "copper.inbox");
-        EVENTS.add("delivered " + pos.toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("delivered " + pos.toShortString());
     }
 
     /**
@@ -79,23 +79,28 @@ public final class Inbox {
      * Use on a copper chest the board has as a Drop-Off makes it the Inbox (and takes it off the board, since the Inbox
      * belongs to the site). Returns null for anything else, which the Clipboard marks as before.
      */
-    public static Boolean mark(ServerPlayer player, ServerLevel level, ItemStack board, Order o, BlockPos pos) {
+    public static Boolean mark(ServerPlayer player, ServerLevel level, ItemStack board, Order o, BlockPos pos,
+                               java.util.function.BooleanSupplier claimAllows) {
         if (o.clock().isEmpty()) return null;
         GlobalPos site = o.clock().get();
         BlockPos inbox = at(level, site);
+        Order.Stop stop = o.stopAt(pos);
+        if (!pos.equals(inbox) && (!player.isSecondaryUseActive() || stop == null || !stop.dropOff()
+                || !Copper.isCopperChest(level.getBlockState(pos)))) return null;
+        if (!com.coolfreeze23.headinajar.item.ClipboardItem.mayChangeSite(player, level, site, pos) || !claimAllows.getAsBoolean()) {
+            return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "clipboard.not_yours");
+        }
         if (pos.equals(inbox)) {
             set(level, site, null);
-            EVENTS.add("closed " + pos.toShortString());
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("closed " + pos.toShortString());
             return said(player, level, pos, "message.headinajar.copper.inbox_closed");
         }
-        Order.Stop stop = o.stopAt(pos);
-        if (!player.isSecondaryUseActive() || stop == null || !stop.dropOff() || !Copper.isCopperChest(level.getBlockState(pos))) return null;
         List<Order.Stop> l = new ArrayList<>(o.stops());
         l.remove(stop);
         board.set(WorkRegistry.ORDER.get(), o.withStops(l));
         com.coolfreeze23.headinajar.staff.work.CardFilters.tidy(board);
         set(level, site, pos);
-        EVENTS.add("marked " + pos.toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("marked " + pos.toShortString());
         return said(player, level, pos, inbox != null ? "message.headinajar.copper.inbox_moved" : "message.headinajar.copper.inbox");
     }
 

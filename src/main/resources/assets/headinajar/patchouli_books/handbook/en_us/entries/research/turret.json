@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Fit a Jarred Head: it fights hostiles within 16 blocks as the mob did. Skeletons need arrows in a chest beside or below; a creeper head blows up once. Any other head is a $(l:headinajar:staffing/lookouts)Lookout$(/l). 1 FE/t watching, 10 firing."
+      "text": "Fit a jarred head. It fights or keeps $(l:headinajar:staffing/lookouts)watch$(/l) within 16 blocks.$(br2)$(l)Skeleton$() Stock arrows in a chest beside or below.$(br)$(l)Creeper$() Single use.$(br2)1 FE/t watching$(br)10 FE/t with a target"
     }
   ]
 }

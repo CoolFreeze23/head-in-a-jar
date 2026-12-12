@@ -7,19 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_printer",
-      "text": "Um corpo novo, com câmera, em 60 s, por 16 carnes podres, 8 blocos de osso, 4 blocos de redstone, 8 bolas de slime, 2.000 mB de soro e 200 kFE guardados antes."
+      "text": "$(l)Abasteça já.$() Seus itens ficam no cadáver.$(br)Imprima um corpo com Câmera de Colar ou um hospedeiro. Sem chefões, golens, espíritos ou cabeças avulsas."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Carregue antes de precisar:$() aí você já será um pote, e suas coisas estarão no cadáver. Soro por balde ou frasco. Só com a pilha, 200 kFE levam mais de 8 min.$(br)Depois, como pote, aperte Imprimir. Para entrar, use o corpo novo ou Troque."
+      "text": "$(l)Abasteça$()$(li)16 carnes podres$(li)8 blocos de osso$(li)4 blocos de redstone$(li)8 bolas de slime$(li)2.000 mB de soro em frasco ou balde$(br2)Guarde $(l)200 kFE$() antes. Uma só Pilha Galvânica leva mais de 8 min.",
+      "title": "Um corpo inteiro"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Impressão sob encomenda:$() uma Fração de DNA de qualidade 40 ou mais no espaço $(l)Molde$() imprime um hospedeiro sem cabeça da espécie, em 60 s, com o frescor da qualidade da fração. Qualquer um aperta Imprimir; quem aperta é o empregador. A fração se gasta. Impresso não larga nada ao morrer."
+      "text": "Deixe o $(l)Molde$() vazio e a porta livre (1 bloco por 2).$(br2)Como pote, aperte $(l)Imprimir$(). Espere 60 s.$(br2)Use o corpo ou aperte $(k:key.headinajar.swap) para entrar. Pode estar úmido.",
+      "title": "Seu corpo"
     },
     {
       "type": "patchouli:text",
-      "text": "A porta tem um bloco de largura e dois de altura. $(l)Miúdo$() (galinha, coelho, sapo, peixe): um quarto do material. $(l)Pequeno$() (porco, ovelha, lobo, raposa, gato): metade. $(l)Médio$() (vaca, aldeão, zumbi, creeper, lavagante, lhama, lula): o inteiro. Marinhos pedem água na soleira. Nada de chefões, golens, espíritos ou só cabeça."
+      "text": "No $(l)Molde$(), ponha $(l)Fração de DNA$() de qualidade 40+. Todos podem $(l)Imprimir$().$(br)Em 60 s ela vira um hospedeiro sem cabeça da espécie. Qualidade vira frescor. Quem apertou é o patrão. Ao morrer, não deixa itens.",
+      "title": "Sob encomenda"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Miúdo$() usa 1/4$(br)Galinha, coelho, sapo, peixe.$(br)$(l)Pequeno$() usa 1/2$(br)Porco, ovelha, lobo, raposa, gato.$(br)$(l)Médio$() usa tudo$(br)Vaca, aldeão, zumbi, creeper, lavagante, lhama, lula.$(br2)Água na porta para marinhos.",
+      "title": "Porte e custo"
     }
   ]
 }

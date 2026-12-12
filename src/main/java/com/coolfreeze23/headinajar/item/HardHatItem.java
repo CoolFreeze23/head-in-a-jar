@@ -78,6 +78,7 @@ public class HardHatItem extends ArmorItem {
             return;
         }
         // 0.8.4: a copper golem's antenna: one thing on it at a time, and Facilities' hole (the Poppy Commendation)
+        if (!Workforce.mayExchange(mob, player)) return;
         if (com.coolfreeze23.headinajar.copper.Commendation.hat(player, mob, stack)) return;
         issue(player, mob, stack);
     }
@@ -85,7 +86,7 @@ public class HardHatItem extends ArmorItem {
     /** Puts a Hard Hat from {@code stack} on a worker; false (refused, with its line) when it already wears one. */
     public static boolean issue(ServerPlayer player, Mob mob, ItemStack stack) {
         WorkerData d = Workforce.data(mob);
-        if (d == null) return false;
+        if (d == null || !Workforce.mayExchange(mob, player)) return false;
         if (wears(mob)) {
             Refusals.deny(player, StaffShake.at(mob), "hard_hat.already", Workforce.name(mob));
             return false;

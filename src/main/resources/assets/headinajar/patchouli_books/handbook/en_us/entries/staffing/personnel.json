@@ -6,28 +6,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The first time the company touches a creature (a sample, a cut, a head set down or fitted) it gets a staff number and a Personnel File. Old heads and hosts are filed as they turn up."
+      "text": "A sample, a cut, setting down a head or fitting one opens a file and assigns a staff number.$(br2)Older heads and hosts get theirs as they turn up."
     },
     {
       "type": "patchouli:text",
-      "text": "Jade shows anyone the number, department and employer; the name only to the employer and those they trust.$(br2)We do not lose staff. We occasionally misplace them."
+      "text": "$(l)Jade$() shows everyone the number, department and employer. Only the employer and trusted players see the name.$(br2)$(o)We never lose staff. We occasionally misplace them.$()",
+      "title": "Who sees what"
     },
     {
       "type": "patchouli:text",
-      "text": "$(k:key.sneak) and use a placed head with an empty hand: its file card opens, with its wage, jar, genes and last eight lines of history.$(br2)The employer, or anyone they trust, may rename it there."
+      "text": "Hold $(k:key.sneak) and use an empty hand on a placed head.$(br2)Check $(l:headinajar:staffing/pay)wage$(/l), jar, genes and the last 8 events. The employer and trusted players can rename it here.",
+      "title": "Open a file"
     },
     {
       "type": "patchouli:text",
-      "text": "Names take 16 characters; a blank keeps the old one. A staff name is not a name tag: the saw does not mind it.$(br2)Departments go by species: cows are Livestock, creepers Demolitions. Shells are Temp Agency."
+      "text": "$(l)Name$() Up to 16 characters. Blank keeps the old name. A staff name is no name tag. The $(l:headinajar:staffing/saw)saw$(/l) ignores it.$(br2)$(l)By species$()$(br)Cow → Livestock$(br)Creeper → Demolitions$(br)Shell → Temp Agency",
+      "title": "Name and dept."
     },
     {
       "type": "patchouli:text",
-      "text": "A head at a Cerebral Array sits on the Board while it is there.$(br2)A wild creature has a file but no employer. Nobody is told when it goes."
+      "text": "A head on the $(l:headinajar:research/array)Cerebral Array$(/l) sits on the Board for as long as it stays there.$(br2)Wild mobs have files too. No employer, no notice when they go.",
+      "title": "Board members"
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:condolence_card",
-      "text": "When a host that worked for someone dies, its employer gets an $(l)Exit Interview$() in chat, and this drops where it fell.$(br2)$(o)Your own file is also on file.$()"
+      "text": "A host with an employer dies. The employer gets an Exit Interview in chat. This card drops where it fell.$(br2)$(o)Your own file is on file.$()"
     }
   ]
 }

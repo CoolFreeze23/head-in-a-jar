@@ -6,11 +6,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Módulos e movimento geram calor; chuva e água dissipam mais rápido, o Nether mais devagar. Acima de 85%% de calor, tudo rende 70%%; em 100%%, o mecha solta vapor por 5 s. Com carga acima de 60%% fica lento; de 100%%, não pula; de 125%%, não anda."
+      "text": "Movimento e módulos geram $(l)calor$(). Água e chuva ajudam a esfriar. No Nether demora mais.$(br2)A $(l)85%%$() a maioria dos braços rende 70%%. A $(l)100%%$() sai vapor por 5 s. Espere. Ele queima a até 3 blocos."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Avisos$()$(br)$(l)LIBERANDO VAPOR$(): nada funciona, o vapor queima. Espere.$(br)$(l)SEM ENERGIA$(): 30%% de velocidade, sem braços. Pare no Pórtico.$(br)$(l)SOBRECARGA$(): esvazie o compartimento.$(br)$(l)SEM PERNAS$(): instale pernas.",
+      "text": "Tire peso no Pórtico.$(br2)$(l)Acima de 60%%$()$(br)O mecha fica lento.$(br2)$(l)Acima de 100%%$()$(br)Não pula. A Pipa não voa.$(br2)$(l)Acima de 125%%$()$(br)Não sai do lugar. Agora é um imóvel.",
+      "title": "Limites de carga"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Avisos do piloto$()$(br2)$(l)LIBERANDO VAPOR$()$(br)Espere esfriar.$(br)$(l)SEM ENERGIA$()$(br)30%% de velocidade, sem braços. Pare no Pórtico.$(br)$(l)SOBRECARGA$()$(br)Esvazie a carga.$(br)$(l)SEM PERNAS$()$(br)Instale pernas que andem.",
       "title": "Formulário 3-P"
     }
   ]

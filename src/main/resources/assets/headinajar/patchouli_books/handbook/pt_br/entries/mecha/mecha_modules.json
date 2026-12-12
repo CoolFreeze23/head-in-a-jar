@@ -6,11 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Pernas$() que andam: Pernas Hidráulicas, Pernas Aracnídeas, Pernas de Pau, Saia Flutuante, Esteiras de Lava. Calcanhares de Mola, Servos de Corrida, Barbatanas Aquáticas e Grampos de Ancoragem não andam: só a Pipa os usa."
+      "text": "$(l)Para andar$()$(li)Pernas Hidráulicas ajustam a Passada.$(li)Pernas Aracnídeas sobem paredes.$(li)Pernas de Pau sobem 2 blocos.$(li)Saia Flutuante paira sobre água e lava.$(li)Esteiras de Lava tiram você da lava."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Núcleo$(): Pilha Galvânica Compacta, Banco de Capacitores; Núcleo de Combustão, Núcleo Biorreator e Garrafa de Fusão queimam o que há no compartimento.$(br)Por ora só consomem energia: Amplificador de Sinal, Bioscanner."
+      "text": "$(l)Só na Pipa$()$(br)Calcanhares de Mola, Servos de Corrida, Barbatanas Aquáticas e Grampos de Ancoragem não andam.$(br2)A Pilha Galvânica Compacta gera 10 FE/t. O Banco de Capacitores guarda mais 500 kFE.",
+      "title": "Pipa e núcleos"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dê combustível pela carga ao Núcleo de Combustão, Núcleo Biorreator ou Garrafa de Fusão.$(br2)Com energia, o $(l)Amplificador de Sinal$() estende o elo. O $(l)Bioscanner$() mostra vida e tipo sanguíneo do alvo.",
+      "title": "Energia e dados"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Soros salvos",
+      "text": "Desmontar guarda os soros na estrutura. A melhoria os mantém.$(br2)Para remontar, use uma Porta Genética por soro. Se faltar uma, reinstale a Porta de Biointegração."
     }
   ]
 }

@@ -48,7 +48,7 @@ public final class GeneEvents {
     }
 
     private static boolean carries(LivingEntity e) {
-        return e.hasData(ModRegistry.GENES) && !e.getData(ModRegistry.GENES).isEmpty();
+        return e.hasData(ModRegistry.GENES) && e.getData(ModRegistry.GENES).effective();
     }
 
     /** Carriers tick their genes; a body whose genes just went (washed, moved to the body, injected away) ticks once more to switch them off. */
@@ -90,18 +90,6 @@ public final class GeneEvents {
             }
             if (source.is(DamageTypeTags.IS_PROJECTILE)) event.setAmount(event.getAmount() * (1 - 0.3f * GeneEffects.s(victim, Gene.TURTLE_SHELL)));
             if (GeneEffects.has(victim, Gene.GLASS_JAW)) event.setAmount(event.getAmount() * 1.1f);
-            // Regrowth: once every 10 minutes a lethal hit leaves you at 30% instead
-            if (GeneEffects.has(victim, Gene.REGROWTH) && event.getAmount() >= victim.getHealth()) {
-                long now = victim.level().getGameTime();
-                var data = victim.getPersistentData();
-                if (data.getLong(REGROWTH_READY) <= now) {
-                    data.putLong(REGROWTH_READY, now + REGROWTH_COOLDOWN);
-                    event.setAmount(0);
-                    victim.setHealth(victim.getMaxHealth() * 0.3f);
-                    victim.level().playSound(null, victim.blockPosition(), com.coolfreeze23.headinajar.fx.HouseSounds.GENE_REGROWTH.get(), victim.getSoundSource(), 0.6f, 1.4f);
-                    return;
-                }
-            }
             if (GeneEffects.has(victim, Gene.SLIME_BODY) && source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()) {
                 attacker.knockback(1.2, victim.getX() - attacker.getX(), victim.getZ() - attacker.getZ());
             }
@@ -119,6 +107,21 @@ public final class GeneEvents {
                 event.setAmount(event.getAmount() + Math.min(3, allies));
             }
         }
+    }
+
+    // In 1.21.1 Post runs after the actual health debit (including absorption) but before hurt
+    // checks for death or a totem. Never consume Regrowth on a hit the victim survived.
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void regrow(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide || victim.getHealth() > 0 || event.getNewDamage() <= 0 || victim.isRemoved()
+                || !carries(victim) || !GeneEffects.has(victim, Gene.REGROWTH)) return;
+        long now = victim.level().getGameTime();
+        var data = victim.getPersistentData();
+        if (data.getLong(REGROWTH_READY) > now) return;
+        data.putLong(REGROWTH_READY, now + REGROWTH_COOLDOWN);
+        victim.setHealth(victim.getMaxHealth() * 0.3f);
+        victim.level().playSound(null, victim.blockPosition(), com.coolfreeze23.headinajar.fx.HouseSounds.GENE_REGROWTH.get(), victim.getSoundSource(), 0.6f, 1.4f);
     }
 
     @SubscribeEvent

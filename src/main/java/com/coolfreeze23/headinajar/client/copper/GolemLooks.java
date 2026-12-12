@@ -275,10 +275,17 @@ public final class GolemLooks {
                 && (!l.getMainHandItem().isEmpty() || !l.getOffhandItem().isEmpty());
     }
 
+    private static final double BULB_Y = 22 / 16.0;
+
+    /** Top of the four-pixel antenna bulb, measured from the golem's feet in blocks. */
+    public static double antennaTop(LivingEntity golem) {
+        return (BULB_Y + 2 / 16.0) * golem.getScale();
+    }
+
     /** The bulb's middle in the world (the head's yaw and nod left out: the sparks are a crackle, not a pin). */
     static Vec3 bulb(Entity e) {
         double scale = e instanceof LivingEntity l ? l.getScale() : 1;
-        return e.position().add(0, 22 / 16.0 * scale, 0);
+        return e.position().add(0, BULB_Y * scale, 0);
     }
 
     /** A vanilla sound by id when this game has it (the supplier's golem sounds), else {@code or}. */

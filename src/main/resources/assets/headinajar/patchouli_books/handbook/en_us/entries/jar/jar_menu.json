@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:life_support_jar",
-      "text": "As the jar, press $(k:key.headinajar.jar_menu). Modules go in the top row, one of each. The feed slot takes redstone, saline and Glass Patches."
+      "text": "As the jar, press $(k:key.headinajar.jar_menu).$(br2)$(l)Top row$()$(br)Fit one module of each kind.$(br2)$(l)Feed slot$()$(br)Add redstone, saline or Glass Patches."
     }
   ]
 }

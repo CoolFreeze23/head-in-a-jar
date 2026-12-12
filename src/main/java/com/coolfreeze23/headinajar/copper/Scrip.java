@@ -91,13 +91,13 @@ public final class Scrip {
         int run = run(level, f, day);
         if (golem(type)) {
             Workforce.sayNow(mob, Component.translatable("staff.headinajar.say.copper.scrip_golem"));
-            EVENTS.add("golem " + f.number);
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("golem " + f.number);
         } else if (run >= STORE_RUN) {
             Workforce.sayNow(mob, HeadSpeak.framed(HeadSpeak.noise(type), Component.translatable("staff.headinajar.say.copper.scrip_store")));
-            EVENTS.add("store " + f.number);
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("store " + f.number);
         } else {
             Workforce.sayNow(mob, Component.translatable("staff.headinajar.say.copper.scrip"));
-            EVENTS.add("paid " + f.number);
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("paid " + f.number);
         }
         paid(level, Workforce.employer(mob), day);
         return true;
@@ -120,7 +120,7 @@ public final class Scrip {
         if (golem(type)) HeadSpeak.say(head, null, Component.translatable("staff.headinajar.say.copper.scrip_golem"), null);
         else if (run >= STORE_RUN) HeadSpeak.say(head, null, HeadSpeak.noise(type), Component.translatable("staff.headinajar.say.copper.scrip_store"));
         else HeadSpeak.say(head, null, Component.translatable("staff.headinajar.say.copper.scrip"), null);
-        EVENTS.add((golem(type) ? "golem head " : run >= STORE_RUN ? "store head " : "paid head ") + f.number);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add((golem(type) ? "golem head " : run >= STORE_RUN ? "store head " : "paid head ") + f.number);
         paid(server, f.employer, day);
         return true;
     }
@@ -183,10 +183,10 @@ public final class Scrip {
         if (SiteState.rep.test(mob)) {
             Refusals.deny(player, StaffShake.at(mob), "copper.scrip_union");
             Advance.grant(player, "funny_money");
-            EVENTS.add("union");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("union");
         } else {
             Refusals.deny(player, StaffShake.at(mob), "copper.scrip_by_hand");
-            EVENTS.add("by hand");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("by hand");
         }
     }
 
@@ -201,6 +201,6 @@ public final class Scrip {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)) return;
         Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(head), "copper.scrip_by_hand");
-        EVENTS.add("by hand head");
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("by hand head");
     }
 }

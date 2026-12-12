@@ -291,7 +291,7 @@ public final class ContractSorting {
         if (no != null) level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), no, SoundSource.NEUTRAL, 1, 1);
         else level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), com.coolfreeze23.headinajar.registry.ModSounds.JAR_TINK.get(), SoundSource.NEUTRAL, 0.6f, 0.8f);
         t.nowhere.put(load.getItem(), level.getGameTime() + NOWHERE_TICKS);
-        EVENTS.add("nowhere " + load.getItem());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("nowhere " + load.getItem());
         t.leg = Leg.RETURN;
         t.aim(t.from);
         t.retryAt = level.getGameTime() + SHRUG_TICKS;
@@ -321,7 +321,7 @@ public final class ContractSorting {
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, load.copy(), false);
         mob.swing(InteractionHand.MAIN_HAND);
         Mailroom.lean(level, mob, t.to, false);
-        if (rest.getCount() < load.getCount()) EVENTS.add("put " + (load.getCount() - rest.getCount()) + " " + load.getItem() + " " + t.to.toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE && rest.getCount() < load.getCount()) EVENTS.add("put " + (load.getCount() - rest.getCount()) + " " + load.getItem() + " " + t.to.toShortString());
         if (rest.isEmpty()) {
             d.carried.remove(0);
             if (!d.carrying()) {

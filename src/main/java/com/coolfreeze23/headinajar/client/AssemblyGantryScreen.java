@@ -82,7 +82,10 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
         for (int i = 0; i < AssemblyGantryBlockEntity.MODULE_SLOTS; i++) {
             Slot slot = menu.getSlot(AssemblyGantryBlockEntity.FIRST_MODULE + i);
             int sx = leftPos + slot.x, sy = topPos + slot.y;
-            if (frame == null || i >= frame.totalSlots()) {
+            if (slot.hasItem() && frame != null
+                    && (!(slot.getItem().getItem() instanceof MechaModuleItem part) || part.type().slot != frame.slotAt(i))) {
+                g.renderOutline(sx - 1, sy - 1, 18, 18, 0xFFFF5030);
+            } else if (frame == null || i >= frame.totalSlots()) {
                 g.fill(sx, sy, sx + 16, sy + 16, 0xC0555555);
             } else {
                 int tint = switch (frame.slotAt(i)) {

@@ -46,6 +46,7 @@ public final class GeneSet {
     /** Patina: ticks gone unhurt while carrying it (a level a day, {@code copper.CopperGenes}); any damage sets it to 0. */
     public int patina;
     private Map<Gene, Float> cache;
+    private List<Gene> activeGenes;
 
     /** Whether a Fleece carrier's fleece has grown (the gene itself is asked separately). */
     public boolean fleeced() {
@@ -56,6 +57,23 @@ public final class GeneSet {
         return serums.isEmpty() && mutations.isEmpty();
     }
 
+    /** Timed grafts participate in gameplay, but never consume ports or persist as serum. */
+    public boolean effective() {
+        return graft != null || !isEmpty();
+    }
+
+    List<Gene> activeGenes() {
+        if (activeGenes == null) {
+            // strengths is an EnumMap, so the ability key order remains declaration order.
+            List<Gene> out = new ArrayList<>();
+            strengths().forEach((gene, strength) -> {
+                if (gene.active && strength >= 0.5f) out.add(gene);
+            });
+            activeGenes = List.copyOf(out);
+        }
+        return activeGenes;
+    }
+
     public void clear() {
         serums.clear();
         mutations.clear();
@@ -63,10 +81,12 @@ public final class GeneSet {
         fleeceColour = 0;
         patina = 0;
         cache = null;
+        activeGenes = null;
     }
 
     public void changed() {
         cache = null;
+        activeGenes = null;
     }
 
     public void copyFrom(GeneSet other) {
@@ -78,6 +98,7 @@ public final class GeneSet {
         fleeceColour = other.fleeceColour;
         patina = other.patina;
         cache = null;
+        activeGenes = null;
     }
 
     /** Each gene's working strength (0-1+), after stacking. */

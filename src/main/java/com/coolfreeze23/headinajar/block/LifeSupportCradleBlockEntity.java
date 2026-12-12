@@ -38,6 +38,30 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     private int ghastStage, stageTicks;
     private boolean stageFed;
     private ItemStack patient = ItemStack.EMPTY;
+    private CompoundTag unresolvedPatient;
+    private boolean delivering;
+
+    /** Entity-join callbacks can re-enter treatment and even remove the cradle. */
+    public boolean deliverPatient(ServerLevel server, net.minecraft.world.entity.Entity result) {
+        if (delivering || isRemoved() || !inTherapy()) return false;
+        delivering = true;
+        try {
+            if (!server.addFreshEntity(result)) return false;
+            therapy(0, 0, false);
+            return true;
+        } finally {
+            delivering = false;
+            if (isRemoved() && inTherapy()) com.coolfreeze23.headinajar.airship.Therapy.interrupted(server, this);
+        }
+    }
+
+    public boolean delivering() {
+        return delivering;
+    }
+
+    public CompoundTag unresolvedPatient() {
+        return unresolvedPatient;
+    }
     private UUID admitter;
     private String admitterName = "";
     /**
@@ -314,6 +338,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         stageFed = fed;
         if (stage == 0) {
             patient = ItemStack.EMPTY;
+            unresolvedPatient = null;
             admitter = null;
             admitterName = "";
             headKind = HEAD_NONE;
@@ -492,8 +517,15 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             head.setCompact(com.coolfreeze23.headinajar.form.FormActions.state(online).compact());
             head.setReduced(com.coolfreeze23.headinajar.form.FormActions.state(online).reduced());
         }
-        server.addFreshEntity(head);
-        HeadRegistry.get(server.getServer()).setHead(owner, new HeadRegistry.Head(HeadRegistry.Where.ENTITY, new HeadRegistry.Spot(server.dimension(), at), head.getUUID()));
+        HeadRegistry registry = HeadRegistry.get(server.getServer());
+        if (server.addFreshEntity(head)) {
+            registry.setHead(owner, new HeadRegistry.Head(HeadRegistry.Where.ENTITY, HeadRegistry.Spot.of(head), head.getUUID()));
+        } else {
+            // The block is already being removed. Keep custody with the owner, including across an offline break.
+            registry.setHead(owner, new HeadRegistry.Head(HeadRegistry.Where.CARRIED, record.spot(), null));
+            var player = server.getServer().getPlayerList().getPlayer(owner);
+            if (player != null) com.coolfreeze23.headinajar.form.FormActions.reconcileHead(player);
+        }
         owner = null;
     }
 
@@ -518,6 +550,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             t.putInt("Ticks", stageTicks);
             if (stageFed) t.putBoolean("Fed", true);
             if (!patient.isEmpty()) t.put("Patient", patient.save(registries));
+            else if (unresolvedPatient != null) t.put("Patient", unresolvedPatient.copy());
             if (admitter != null) t.putUUID("By", admitter);
             t.putString("ByName", admitterName);
             tag.put("Therapy", t);
@@ -543,6 +576,12 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         stageTicks = t.getInt("Ticks");
         stageFed = t.getBoolean("Fed");
         patient = t.contains("Patient") ? ItemStack.parseOptional(registries, t.getCompound("Patient")) : ItemStack.EMPTY;
+        unresolvedPatient = patient.isEmpty() && t.contains("Patient") ? t.getCompound("Patient").copy() : null;
+        if (ghastStage > 0 && !t.contains("Patient")) {
+            // Older ghast-only records may have just the stage. Never replace an explicit undecodable stack.
+            patient = com.coolfreeze23.headinajar.airship.Airship.driedGhast()
+                    .map(b -> new ItemStack(b.asItem())).orElse(ItemStack.EMPTY);
+        }
         admitter = t.hasUUID("By") ? t.getUUID("By") : null;
         admitterName = t.getString("ByName");
     }

@@ -439,7 +439,10 @@ public final class Strikes {
         long day = Staff.day(level);
         List<Mob> back = new ArrayList<>();
         for (UUID id : List.copyOf(r.ring)) {
-            if (!(level.getEntity(id) instanceof Mob mob) || !mob.isAlive()) continue;
+            if (!(level.getEntity(id) instanceof Mob mob) || !mob.isAlive()) {
+                if (!agreed && c.has(id)) com.coolfreeze23.headinajar.staff.work.WorkerIndex.get(level.getServer()).collapsed(id);
+                continue;
+            }
             back.add(mob);
             StaffFile f = Staff.of(mob);
             if (f != null && f.staff()) {
@@ -470,6 +473,75 @@ public final class Strikes {
 
     /** Per striker: whether it has reached its slot (not saved: after a load it walks there again from where it stands). */
     private static final Map<Mob, Boolean> STATE = new WeakHashMap<>();
+
+    private static boolean present(TimeClockBlockEntity c) {
+        if (!(c.getLevel() instanceof ServerLevel level)) return false;
+        for (UUID id : c.strike.ring) {
+            if (!(level.getEntity(id) instanceof Mob mob) || !mob.isAlive()) return false;
+            WorkerData d = Workforce.data(mob);
+            StaffFile f = Staff.of(mob);
+            if (d == null || f == null || !f.staff() || d.state == WorkerData.State.NOTICE || !c.site().equals(d.clock)) return false;
+        }
+        return true;
+    }
+
+    /** Keep an unloaded rep in office. Only a confirmed departure makes the post vacant. */
+    public static void reconcile(TimeClockBlockEntity c) {
+        Record r = c.strike;
+        if (!r.active() || !(c.getLevel() instanceof ServerLevel level)) return;
+        boolean changed = false;
+        for (UUID id : List.copyOf(r.ring)) {
+            if (c.has(id)) continue;
+            r.ring.remove(id);
+            r.walking.remove(id);
+            r.owed.remove(id);
+            r.joined.remove(id);
+            r.scabs.remove(id);
+            r.slots = null;
+            changed = true;
+            if (level.getEntity(id) instanceof Mob mob) {
+                STATE.remove(mob);
+                SET_OFF.remove(mob);
+                WorkerLooks.changed(mob);
+            }
+        }
+        if (r.ring.isEmpty()) {
+            collapse(c, level);
+            return;
+        }
+        if (r.rep == null || !r.ring.contains(r.rep)) {
+            r.rep = null;
+            elect(c);
+            changed = true;
+        }
+        if (changed) c.setChanged();
+    }
+
+    private static void elect(TimeClockBlockEntity c) {
+        Mob next = null;
+        for (Mob mob : members(c)) {
+            if (!c.strike.ring.contains(mob.getUUID()) || !counts(mob)) continue;
+            if (next == null || senior(mob, next)) next = mob;
+        }
+        if (next != null) {
+            c.strike.rep = next.getUUID();
+            WorkerLooks.changed(next);
+            c.setChanged();
+        }
+    }
+
+    public static void converted(TimeClockBlockEntity c, UUID from, UUID to) {
+        Record r = c.strike;
+        int i = r.ring.indexOf(from);
+        if (i < 0) return;
+        r.ring.set(i, to);
+        if (from.equals(r.rep)) r.rep = to;
+        if (r.owed.containsKey(from)) r.owed.put(to, r.owed.remove(from));
+        if (r.walking.remove(from)) r.walking.add(to);
+        if (r.scabs.remove(from)) r.scabs.add(to);
+        if (r.joined.remove(from)) r.joined.add(to);
+    }
+
     /** Per striker on its way: the game time it set off (one that has not got there in {@link #WALK_TICKS} stands where it is). */
     private static final Map<Mob, Long> SET_OFF = new WeakHashMap<>();
     public static final int WALK_TICKS = 600;
@@ -546,6 +618,7 @@ public final class Strikes {
         com.coolfreeze23.headinajar.copper.Scab.tick(c, level, now);
         Record r = c.strike;
         if (!r.active()) return;
+        if (r.rep == null && now % 20 == 0) elect(c);
         if (Math.floorMod(now + c.getBlockPos().asLong(), (long) CHANT_TICKS) == 0) {
             // chants wait while a chair operates within 32 (house rule 1)
             if (Operations.near(level, c.getBlockPos(), CHAIR_QUIET)) note(c, "chant held");
@@ -596,15 +669,12 @@ public final class Strikes {
         return roll % 3;
     }
 
-    /** One stand-in per species, never added to the world: a seated head's own voice. */
-    private static final Map<EntityType<?>, Mob> STAND_INS = new HashMap<>();
-
     private static SoundEvent voice(ServerLevel level, Mob mob) {
         Mob speaker = mob;
         if (Secondees.seated(mob)) {
             EntityType<?> head = Secondees.headType(mob);
             if (head != null && head != mob.getType()) {
-                speaker = STAND_INS.computeIfAbsent(head, t -> t.create(level) instanceof Mob m ? m : null);
+                speaker = VoiceStandIns.get(level, head);
                 if (speaker == null) return null;
             }
         }
@@ -636,18 +706,60 @@ public final class Strikes {
         return new ArrayList<>(out.values());
     }
 
-    /** How much of a wage the drawer holds. */
-    private static int inDrawer(TimeClockBlockEntity c, StaffTable.Wage w) {
-        int n = 0;
-        for (int i = 0; i < TimeClockBlockEntity.DRAWER; i++) {
-            ItemStack s = c.drawer().getStackInSlot(i);
-            if (w.matches(s)) n += s.getCount();
+    /**
+     * A stack can satisfy several tags, but an item may pay only once. Reserve a single
+     * item by finding a free place, moving a prior reservation to another compatible
+     * slot when needed. No drawer mutation occurs until the entire bill is covered.
+     */
+    static final class Payment {
+        final ItemStack[] stacks;
+        final int[][] held;
+        final int[] used;
+        final List<Owed> bill;
+
+        Payment(TimeClockBlockEntity c, List<Owed> bill) {
+            this.bill = bill;
+            stacks = new ItemStack[c.drawer().getSlots()];
+            for (int slot = 0; slot < stacks.length; slot++) stacks[slot] = c.drawer().getStackInSlot(slot);
+            used = new int[stacks.length];
+            held = new int[bill.size()][stacks.length];
         }
-        return n;
+
+        int reserve(int row) {
+            int n = 0;
+            while (n < bill.get(row).count() && place(row, new boolean[stacks.length])) n++;
+            return n;
+        }
+
+        private boolean place(int row, boolean[] seen) {
+            for (int slot = 0; slot < stacks.length; slot++) {
+                if (seen[slot] || stacks[slot].isEmpty() || !bill.get(row).wage().matches(stacks[slot])) continue;
+                seen[slot] = true;
+                if (used[slot] < stacks[slot].getCount()) {
+                    used[slot]++;
+                    held[row][slot]++;
+                    return true;
+                }
+                for (int other = 0; other < held.length; other++) {
+                    if (other == row || held[other][slot] == 0 || !place(other, seen)) continue;
+                    held[other][slot]--;
+                    held[row][slot]++;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        void pay(TimeClockBlockEntity c) {
+            for (int slot = 0; slot < used.length; slot++) {
+                if (used[slot] > 0) c.drawer().extractItem(slot, used[slot], false);
+            }
+        }
     }
 
     /** The Rep's demands as the action bar says them: at most three wages, else two and "more (on the roster)". */
     public static Component demands(TimeClockBlockEntity c) {
+        if (!present(c)) return Component.translatable("refusal.headinajar.strike.short_attendance");
         List<Owed> bill = bill(c);
         String m = "message.headinajar.strike.";
         return switch (bill.size()) {
@@ -663,6 +775,7 @@ public final class Strikes {
     static List<Component> roster(TimeClockBlockEntity c) {
         List<Component> out = new ArrayList<>();
         if (c == null || !c.strike.active()) return out;
+        if (!present(c)) out.add(Component.translatable("refusal.headinajar.strike.short_attendance"));
         for (Mob mob : members(c)) {
             int dawns = c.strike.owed(mob.getUUID());
             StaffTable.Wage w = Grades.wage(mob);
@@ -737,6 +850,12 @@ public final class Strikes {
      */
     public static void cake(ServerPlayer player, ItemStack cake, TimeClockBlockEntity c, Mob rep) {
         if (!(c.getLevel() instanceof ServerLevel level)) return;
+        reconcile(c);
+        if (!c.strike.active() || !rep.getUUID().equals(c.strike.rep)) return;
+        if (!present(c)) {
+            Refusals.deny(player, StaffShake.at(rep), "strike.short_attendance");
+            return;
+        }
         cake.consume(1, player);
         level.playSound(null, rep.getX(), rep.getEyeY(), rep.getZ(), SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 1, 1);
         level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.CAKE)),
@@ -747,10 +866,13 @@ public final class Strikes {
             return;
         }
         List<Owed> bill = bill(c);
+        bill.sort(java.util.Comparator.comparing(o -> o.wage().item() == null));
+        Payment payment = new Payment(c, bill);
         List<Owed> short_ = new ArrayList<>();
         int had = 0;
-        for (Owed o : bill) {
-            int have = inDrawer(c, o.wage());
+        for (int row = 0; row < bill.size(); row++) {
+            Owed o = bill.get(row);
+            int have = payment.reserve(row);
             had += Math.min(have, o.count());
             if (have < o.count()) short_.add(new Owed(o.wage(), o.count() - have));
         }
@@ -762,7 +884,7 @@ public final class Strikes {
             note(c, "cake short");
             return;
         }
-        for (Owed o : bill) c.takeWage(new StaffTable.Wage(o.wage().item(), o.wage().tag(), o.count()));
+        payment.pay(c);
         // 0.8.4: a golem that joined from the picket line makes it a closed shop
         com.coolfreeze23.headinajar.copper.Scab.settled(player, c);
         end(c, level, AGREED_MORALE, true);

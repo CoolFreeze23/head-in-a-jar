@@ -55,6 +55,24 @@ public final class Jobs {
      */
     public static final java.util.Map<Mob, long[]> BENCH = new java.util.WeakHashMap<>();
 
+    /** Resolve saved display ownership once, before hauling can change the first stack. */
+    public static void restoreCarry(Mob mob, WorkerData d) {
+        if (!d.restoreCarry) return;
+        d.restoreCarry = false;
+        boolean legacy = !d.has(WorkerData.FLAG_CARRY_CHECKED);
+        d.set(WorkerData.FLAG_CARRY_CHECKED);
+        if (!handCarrier(mob) || !(legacy || d.has(WorkerData.FLAG_CARRY_PROP))) return;
+        d.flags &= ~WorkerData.FLAG_CARRY_PROP;
+        ItemStack held = mob.getMainHandItem();
+        if (held.isEmpty() || d.carried.isEmpty() || !ItemStack.matches(held, d.carried.getFirst())) return;
+        if (d.state == WorkerData.State.DETAIL) {
+            mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        } else {
+            SHOWN.put(mob, held);
+            d.set(WorkerData.FLAG_CARRY_PROP);
+        }
+    }
+
     private Jobs() {
     }
 
@@ -120,9 +138,11 @@ public final class Jobs {
      * change): a fox or an allay holds a copy of the first carried stack in its mouth or hand, an enderman holds a
      * barrel while it carries anything (the crate is the look layer's for everyone else). Anything the creature held
      * before it was put to work is set down at its feet when the carry first takes its place. The rules' death
-     * handling empties a hand that matches the carry, so it is dropped once.
+     * handling empties only the hand it populated, so the load is dropped once.
      */
     public static void showCarry(Mob mob, WorkerData d) {
+        restoreCarry(mob, d);
+        if (d.state == WorkerData.State.DETAIL) return;
         ItemStack first = ItemStack.EMPTY;
         for (ItemStack s : d.carried) {
             if (!s.isEmpty()) {
@@ -138,17 +158,17 @@ public final class Jobs {
             net.minecraft.world.entity.EquipmentSlot hand = net.minecraft.world.entity.EquipmentSlot.MAINHAND;
             ItemStack held = mob.getItemBySlot(hand);
             ItemStack shown = SHOWN.get(mob);
-            // after a reload the hand still holds the copy: it is ours again
-            if (shown == null && !held.isEmpty() && !first.isEmpty() && ItemStack.isSameItemSameComponents(held, first)) shown = held;
             boolean ours = shown != null && held == shown;
             if (first.isEmpty()) {
                 if (ours) mob.setItemSlot(hand, ItemStack.EMPTY);
                 SHOWN.remove(mob);
+                d.flags &= ~WorkerData.FLAG_CARRY_PROP;
             } else if (!ours || held.getCount() != first.getCount() || !ItemStack.isSameItemSameComponents(held, first)) {
                 if (!ours && !held.isEmpty()) mob.spawnAtLocation(held.copy());
                 ItemStack copy = first.copy();
                 mob.setItemSlot(hand, copy);
                 SHOWN.put(mob, copy);
+                d.set(WorkerData.FLAG_CARRY_PROP);
             }
         }
         WorkerLooks.changed(mob);
@@ -159,15 +179,16 @@ public final class Jobs {
      * down (Let go): call it while {@code d.carried} still holds the load, so the copy is never left behind.
      */
     public static void hideCarry(Mob mob, WorkerData d) {
+        restoreCarry(mob, d);
         if (mob instanceof net.minecraft.world.entity.monster.EnderMan enderman) {
             if (net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState().equals(enderman.getCarriedBlock())) enderman.setCarriedBlock(null);
         } else if (handCarrier(mob)) {
             ItemStack held = mob.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             boolean ours = held == SHOWN.get(mob);
-            for (ItemStack s : d.carried) if (!held.isEmpty() && ItemStack.isSameItemSameComponents(held, s)) ours = true;
             if (ours && !held.isEmpty()) mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         }
         SHOWN.remove(mob);
+        d.flags &= ~WorkerData.FLAG_CARRY_PROP;
         READ.remove(mob);
     }
 

@@ -36,11 +36,9 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -91,19 +89,13 @@ public final class RedundancyPackage {
 
     // --- the body dies ------------------------------------------------------------------------------------------------
 
-    /** First of anything that hears of a death: a seated head leaves before the body's own file is dealt with. */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void died(LivingDeathEvent event) {
-        if (event.getEntity() instanceof Mob host && !host.level().isClientSide) fire(host, event.getSource());
-    }
-
     /** Rot is about to kill this host: the package fires now (natural wastage). */
     static void wastage(Mob host) {
         fire(host, null);
     }
 
     /** The body is dying ({@code source} null: it rotted away): the head goes, under its canopy or lost. */
-    static void fire(Mob host, DamageSource source) {
+    public static void fire(Mob host, DamageSource source) {
         SecondeeData d = Secondees.data(host);
         if (d == null || !d.seated() || !(host.level() instanceof ServerLevel level)) return;
         int glass = glassAtDeath(host, d);
@@ -133,8 +125,8 @@ public final class RedundancyPackage {
             float r = yaw * Mth.DEG_TO_RAD;
             v = new Vec3(Mth.sin(r) * BACK, UP, -Mth.cos(r) * BACK);
         }
-        RedundancyPackageEntity.launch(level, at, v, yaw, head, employer);
-        EVENTS.add("fired " + body + " " + (source == null ? "wastage" : source.getMsgId()));
+        if (RedundancyPackageEntity.launch(level, at, v, yaw, head, employer) == null) return;
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("fired " + body + " " + (source == null ? "wastage" : source.getMsgId()));
         ServerPlayer boss = employer == null ? null : level.getServer().getPlayerList().getPlayer(employer);
         if (boss != null) {
             BlockPos p = host.blockPosition();
@@ -215,17 +207,19 @@ public final class RedundancyPackage {
         if (!free(level, pos)) return false;
         BlockState state = ModRegistry.JARRED_HEAD_BLOCK.get().defaultBlockState().setValue(JarredHeadBlock.FACING, Direction.fromYRot(pkg.getYRot()));
         var snapshot = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, pos);
-        level.setBlockAndUpdate(pos, state);
+        CustomData data = head.get(DataComponents.CUSTOM_DATA);
+        if (data == null || !level.setBlockAndUpdate(pos, state)) return false;
         if (net.neoforged.neoforge.event.EventHooks.onBlockPlace(pkg, snapshot, Direction.UP)) {
             snapshot.restore(3);
             return false;
         }
-        if (level.getBlockEntity(pos) instanceof JarredHeadBlockEntity block) {
-            CustomData data = head.get(DataComponents.CUSTOM_DATA);
-            if (data != null) block.load(data.copyTag());
-            block.firstLook();
-            StaffBlocks.show(block, block.staff());
+        if (!(level.getBlockEntity(pos) instanceof JarredHeadBlockEntity block)) {
+            if (level.getBlockState(pos).is(state.getBlock())) snapshot.restore(3);
+            return false;
         }
+        block.load(data.copyTag());
+        block.firstLook();
+        StaffBlocks.show(block, block.staff());
         level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1, 1);
         return true;
     }
@@ -236,7 +230,7 @@ public final class RedundancyPackage {
 
     /** The package came down (placed, or the item left in water or on a refusing cell). */
     public static void landed(RedundancyPackageEntity pkg, boolean water) {
-        EVENTS.add((water ? "landed in water " : "landed ") + pkg.blockPosition().toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add((water ? "landed in water " : "landed ") + pkg.blockPosition().toShortString());
     }
 
     /**
@@ -244,7 +238,7 @@ public final class RedundancyPackage {
      * Condolence Card where it happened. {@code body}: the body it was lost with, or null (the package's own loss).
      */
     public static void lose(ServerLevel level, Vec3 at, ItemStack head, String why, Mob body) {
-        EVENTS.add("lost " + why);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("lost " + why);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1, 0.9f);
         StaffFile f = Staff.of(head);
         if (f == null || f.left != null || f.employer == null) return;

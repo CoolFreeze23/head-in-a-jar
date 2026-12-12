@@ -69,8 +69,21 @@ public final class StatueFiles {
 
     /** Every loaded statue whose block is in this box, nearest the box's centre first. */
     public static List<BlockEntity> inBox(ServerLevel level, AABB box) {
+        return inBox(level, box, false);
+    }
+
+    @Nullable
+    static BlockEntity nearest(ServerLevel level, AABB box) {
+        List<BlockEntity> one = inBox(level, box, true);
+        return one.isEmpty() ? null : one.getFirst();
+    }
+
+    private static List<BlockEntity> inBox(ServerLevel level, AABB box, boolean nearestOnly) {
         List<BlockEntity> out = new ArrayList<>();
         if (!Copper.present()) return out;
+        var center = box.getCenter();
+        Comparator<BlockEntity> order = Comparator.comparingDouble((BlockEntity be) -> be.getBlockPos().getCenter().distanceToSqr(center))
+                .thenComparingLong(be -> be.getBlockPos().asLong());
         int x0 = SectionPos.blockToSectionCoord(box.minX), x1 = SectionPos.blockToSectionCoord(box.maxX - 1e-6);
         int z0 = SectionPos.blockToSectionCoord(box.minZ), z1 = SectionPos.blockToSectionCoord(box.maxZ - 1e-6);
         for (int cx = x0; cx <= x1; cx++) {
@@ -79,12 +92,14 @@ public final class StatueFiles {
                 LevelChunk chunk = level.getChunk(cx, cz);
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     BlockPos p = be.getBlockPos();
-                    if (!be.isRemoved() && box.contains(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) && Copper.isStatue(be.getBlockState())) out.add(be);
+                    if (!be.isRemoved() && box.contains(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) && Copper.isStatue(be.getBlockState())) {
+                        if (!nearestOnly || out.isEmpty()) out.add(be);
+                        else if (order.compare(be, out.getFirst()) < 0) out.set(0, be);
+                    }
                 }
             }
         }
-        var c = box.getCenter();
-        out.sort(Comparator.comparingDouble((BlockEntity be) -> be.getBlockPos().getCenter().distanceToSqr(c)).thenComparingLong(be -> be.getBlockPos().asLong()));
+        if (!nearestOnly) out.sort(order);
         return out;
     }
 

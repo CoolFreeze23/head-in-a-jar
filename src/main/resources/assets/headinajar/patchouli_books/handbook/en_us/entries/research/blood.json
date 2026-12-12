@@ -1,12 +1,12 @@
 {
-  "name": "Blood Tools",
+  "name": "Sampling tools",
   "icon": "headinajar:blood_sample",
   "category": "headinajar:research",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Syringe (30-60), Precision Syringe (60-90): blood.$(br)Marrow Drill: skeletons, the Wither.$(br)Oil Tap: iron golems.$(br)Ecto Trap: vexes, allays, breezes, snow golems.$(br)Leviathan Needle: bosses, Elder Guardian, Warden."
+      "text": "$(l)Syringe$() 30–60$(br)$(l)Precision$() 60–90$(br)$(l)Marrow Drill$() Skeletons, Wither$(br)$(l)Oil Tap$() Iron golems$(br)$(l)Ecto Trap$() Vex, allay, breeze, snow golem$(br)$(l)Leviathan Needle$() Bosses, elder guardian, warden"
     }
   ]
 }

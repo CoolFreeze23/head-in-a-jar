@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar.host;
 import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.mind.MobMotor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -40,6 +41,8 @@ public final class HeadlessChicken {
     /** Fewest ticks between two paths (more after a failed look), and the pace (times its walking speed). */
     static final int REPLAN = 10, REPLAN_FAILED = 20;
     static final double SPEED = 1.4;
+    /** Longer than a normal rest and a failed replan. Vertical hops alone do not count as progress. */
+    static final int STALL_TICKS = 60;
     /** A hop every 10 to 16 ticks; a pause of {@link #PAUSE} ticks every {@link #PAUSE_EVERY}. */
     static final int HOP_MIN = 10, HOP_MAX = 16, PAUSE = 20, PAUSE_EVERY = 120;
     /** Ticks after a ride ends before it starts running. */
@@ -57,8 +60,10 @@ public final class HeadlessChicken {
 
     /** What a running chicken remembers between ticks (not saved: a reload starts a fresh lap round its spot). */
     private static final class Run {
-        Vec3 centre;
+        Vec3 centre, progressFrom;
+        long progressAt;
         int points;
+        int floorY;
         double angle;
         long nextHop, startedAt, nextPlan;
         /** Whether the path it walks is a leg back toward the spot (not a lap of its circle). */
@@ -114,7 +119,9 @@ public final class HeadlessChicken {
         Run run = RUNS.get(mob);
         if (run == null) {
             run = new Run();
-            run.startedAt = time;
+            run.startedAt = run.progressAt = time;
+            run.progressFrom = mob.position();
+            run.floorY = mob.getBlockY();
             run.angle = mob.getRandom().nextDouble() * Math.PI * 2;
             run.nextHop = time + HOP_MIN;
             RUNS.put(mob, run);
@@ -133,18 +140,50 @@ public final class HeadlessChicken {
                 mob.getJumpControl().jump();
                 run.nextHop = time + HOP_MIN + mob.getRandom().nextInt(HOP_MAX - HOP_MIN + 1);
             }
-            // a path can only be planned from the ground (vanilla's rule), and a chicken spends its hops fluttering down
-            if (time >= run.nextPlan && MobMotor.idle(mob) && mob.onGround()) {
-                run.nextPlan = time + (next(mob, run, anchor) ? REPLAN : REPLAN_FAILED);
+            if (flat(mob.position(), run.progressFrom) >= 0.25) {
+                run.progressFrom = mob.position();
+                run.progressAt = time;
+            }
+            // Planning needs solid ground. A stale path can still report itself busy after repeated braking.
+            if (time >= run.nextPlan && mob.onGround()) {
+                boolean stalled = time - run.progressAt >= STALL_TICKS;
+                if (stalled) {
+                    MobMotor.halt(mob);
+                    run.centre = null;
+                    run.progressAt = time;
+                    run.progressFrom = mob.position();
+                }
+                if (MobMotor.idle(mob)) {
+                    boolean walking = (stalled && stepAside(mob, anchor)) || next(mob, run, anchor);
+                    run.nextPlan = time + (walking ? REPLAN : REPLAN_FAILED);
+                }
             }
         }
+        if (mob.onGround()) run.floorY = mob.getBlockY();
+        brakeAtLedge(mob, run);
         if ((time + mob.getId()) % 20 == 0) watch(level, mob, run);
+    }
+
+    /** Try at most four adjacent squares once per stall. Keep the ledge brake and never route round a hazard here. */
+    private static boolean stepAside(Mob mob, BlockPos anchor) {
+        BlockPos feet = mob.blockPosition();
+        Vec3 home = Vec3.atBottomCenterOf(anchor);
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos step = feet.relative(direction);
+            if (!mob.level().isLoaded(step) || flat(Vec3.atBottomCenterOf(step), home) > RADIUS - MARGIN
+                    || WalkNodeEvaluator.getPathTypeStatic(mob, step) != PathType.WALKABLE) continue;
+            if (MobMotor.walkTo(mob, step, SPEED, n -> n.type == PathType.WALKABLE && n.y == feet.getY()
+                    && Math.abs(n.x - feet.getX()) + Math.abs(n.z - feet.getZ()) <= 1)) return true;
+        }
+        return false;
     }
 
     /** Picks and walks to the next point of the lap, or back toward the spot if it is outside the circle; whether it walks. */
     private static boolean next(Mob mob, Run run, BlockPos anchor) {
         Vec3 home = Vec3.atBottomCenterOf(anchor);
-        if (flat(mob.position(), home) > RADIUS - MARGIN) {
+        // The lap filter includes the starting node. Its centre can be outside the margin even while the
+        // chicken's feet are just inside it. Without a return leg that start rejects every lap forever.
+        if (flat(mob.position(), home) > RADIUS - MARGIN || flat(Vec3.atBottomCenterOf(mob.blockPosition()), home) > RADIUS - MARGIN) {
             // shoved or knocked out (or at the edge): back toward the spot, 8 blocks at a time when it is too far for one
             // path. A leg that would end in a pond or a pit is shortened, then turned aside: the same wet leg tried again
             // and again kept a chicken standing outside its circle for good.
@@ -203,6 +242,30 @@ public final class HeadlessChicken {
             if (WalkNodeEvaluator.getPathTypeStatic(mob, pos) == PathType.WALKABLE) return pos;
         }
         return null;
+    }
+
+    // Navigation checks nodes, but a flapping chicken can coast past a turn after navigation
+    // stops. Check the leading edge against the last floor, even during a hop or a rest.
+    private static void brakeAtLedge(Mob mob, Run run) {
+        Vec3 motion = mob.getDeltaMovement();
+        float yaw = mob.getYRot() * Mth.DEG_TO_RAD;
+        double thrust = mob.zza * (mob.onGround() ? mob.getSpeed() : 0.02);
+        double dx = motion.x - Mth.sin(yaw) * thrust;
+        double dz = motion.z + Mth.cos(yaw) * thrust;
+        double length = Math.sqrt(dx * dx + dz * dz);
+        if (length < 0.003) return;
+        double ahead = 1.0 + mob.getBbWidth() * 0.5 / length;
+        int x = Mth.floor(mob.getX() + dx * ahead);
+        int z = Mth.floor(mob.getZ() + dz * ahead);
+        if (x == mob.getBlockX() && z == mob.getBlockZ()) return;
+        BlockPos at = new BlockPos(x, run.floorY, z);
+        if (mob.level().isLoaded(at) && (WalkNodeEvaluator.getPathTypeStatic(mob, at) == PathType.WALKABLE
+                || WalkNodeEvaluator.getPathTypeStatic(mob, at.below()) == PathType.WALKABLE
+                || WalkNodeEvaluator.getPathTypeStatic(mob, at.above()) == PathType.WALKABLE)) return;
+
+        MobMotor.halt(mob);
+        mob.setDeltaMovement(0, motion.y, 0);
+        run.centre = null;
     }
 
     private static double flat(Vec3 a, Vec3 b) {

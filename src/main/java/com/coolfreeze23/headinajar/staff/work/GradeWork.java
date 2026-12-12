@@ -28,6 +28,7 @@ import java.util.WeakHashMap;
  * Cost: the aura reads each site's Team Leads from its roster at most once every {@link #LEADS_TICKS} ticks (a map
  * lookup a roster member), and then at most {@link #MOST_LEADS} distances a think; nothing scans for entities.
  */
+@net.neoforged.fml.common.EventBusSubscriber(modid = com.coolfreeze23.headinajar.HeadInAJar.MOD_ID)
 public final class GradeWork {
     /** Ticks of work between two reminders while a review is due. */
     public static final int NAG_TICKS = 6000;
@@ -36,7 +37,7 @@ public final class GradeWork {
     /** At most this many Team Leads are measured for one worker's aura. */
     static final int MOST_LEADS = 8;
 
-    private record Leads(long at, List<Mob> mobs) {
+    private record Leads(long at, List<UUID> mobs) {
     }
 
     /** Each site's Team Leads, by clock (dimension and position). */
@@ -62,8 +63,8 @@ public final class GradeWork {
         if (d == null || d.clock == null || !d.clock.dimension().equals(level.dimension())) return false;
         int measured = 0;
         double r2 = Grades.AURA_RANGE * Grades.AURA_RANGE;
-        for (Mob lead : leads(level, d.clock)) {
-            if (lead == mob) continue;
+        for (UUID id : leads(level, d.clock)) {
+            if (id.equals(mob.getUUID()) || !(level.getEntity(id) instanceof Mob lead)) continue;
             if (measured++ >= MOST_LEADS) break;
             if (lead.isAlive() && lead.level() == level && lead.distanceToSqr(mob) <= r2) return true;
         }
@@ -71,15 +72,20 @@ public final class GradeWork {
     }
 
     /** The Team Leads on a site's roster, as last read (again after {@link #LEADS_TICKS}); none if the clock is not loaded. */
-    static List<Mob> leads(ServerLevel level, GlobalPos site) {
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) LEADS.keySet().removeIf(k -> k.dimension().equals(level.dimension()));
+    }
+
+    static List<UUID> leads(ServerLevel level, GlobalPos site) {
         long now = level.getGameTime();
         Leads l = LEADS.get(site);
         if (l != null && now - l.at >= 0 && now - l.at < LEADS_TICKS) return l.mobs;
-        List<Mob> out = new ArrayList<>();
+        List<UUID> out = new ArrayList<>();
         if (level.isLoaded(site.pos()) && level.getBlockEntity(site.pos()) instanceof TimeClockBlockEntity clock) {
             for (UUID id : clock.roster()) {
                 Entity e = level.getEntity(id);
-                if (e instanceof Mob m && Grades.of(Staff.of(m)) == Grades.TEAM_LEAD) out.add(m);
+                if (e instanceof Mob m && Grades.of(Staff.of(m)) == Grades.TEAM_LEAD) out.add(id);
             }
         }
         if (LEADS.size() > 1024) LEADS.clear();

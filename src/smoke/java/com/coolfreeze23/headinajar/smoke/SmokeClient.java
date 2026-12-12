@@ -454,6 +454,19 @@ public class SmokeClient {
             // watch X Y Z YAW PITCH | watch follow DX DY DZ YAW PITCH | watch off: film from outside while the keys drive (Watch.java)
             case "watch" -> report.add(Watch.run(mc, parts[1].trim().split(" +")));
             case "fpscap" -> report.add(Bench.fpsCap(mc, line.trim().split(" +")));
+            case "branch" -> {
+                // A naturally generated office or kiosk, without /place or a preselected structure seed.
+                var server = mc.getSingleplayerServer();
+                var uuid = mc.player.getUUID();
+                server.execute(() -> {
+                    try {
+                        report.add(BranchVisit.visit(server.getPlayerList().getPlayer(uuid), parts[1]));
+                    } catch (Exception error) {
+                        report.add("EXCEPTION branch " + parts[1] + " " + error);
+                    }
+                });
+                wait = 10;
+            }
             case "cmdout" -> {
                 // cmdout COMMAND: run a server command (permission 4) and report what it printed
                 var server = mc.getSingleplayerServer();

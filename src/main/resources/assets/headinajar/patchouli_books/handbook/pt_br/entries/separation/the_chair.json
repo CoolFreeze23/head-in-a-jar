@@ -7,27 +7,47 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "A bandeja sai pela esquerda. Deixe esse lado, a frente e o alto livres."
+      "text": "Encoste na base da Pilha ou use $(l:headinajar:facilities/sharing_power)outra fonte$(/l). Deixe a esquerda livre."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Pote de Suporte Vital$(li)Óculos Retransmissores$(li)Câmera de Colar$(li)4 frascos de Soro Craniano$(li)40 kFE: pilha ou Garrafa encostada$(br2)Coloque no painel (agache e use para abrir sem sentar).",
+      "text": "Imagine que está sentado. Deixe espaço livre.$(br)$(li)Acima da cadeira.$(li)À esquerda e um bloco acima.$(li)À frente e os dois blocos acima.$(li)À frente e à esquerda, um e dois blocos acima.",
+      "title": "Espaço da bandeja"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Com a Pilha só para a cadeira, 10 carnes podres dão $(l)40 kFE$() em 100 s.$(br2)No painel$(li)Pote de Suporte Vital$(li)Óculos Retransmissores$(li)Câmera de Colar$(li)4 frascos de Soro Craniano",
+      "title": "Antes de sentar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "De pé? Agache e use de mãos vazias.$(br2)Use para sentar. Segure o botão por 2 s para assinar. Aponte para ver o que falta.$(br2)Agache antes de 5 s para cancelar. Custa 10 kFE, sem perder peças.",
       "title": "Formulário 27-B"
     },
     {
       "type": "patchouli:text",
-      "text": "Use para sentar; segure Assinar por 2 s. A operação leva 12 s. Nos primeiros 5 dá para levantar: peças ficam, 10 kFE se vão.$(br)A cabeça vai à bandeja (ou a um Berço vazio a até 3 blocos). Use-a com a Bolsa de Cabeça no inventário para levá-la."
+      "text": "Após 12 s, você sai no corpo. A cabeça fica na bandeja à esquerda ou num Berço vazio a até 3 blocos.$(br2)Com a Bolsa de Cabeça no inventário, use o pote para pegá-lo. Guarde o recibo.",
+      "title": "Retire a cabeça"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Treine a troca",
+      "text": "Perto da cadeira, use $(k:key.headinajar.swap) para ir ao pote. Acima de 20%% de sinal, repita para voltar.$(br2)Bolsa para viajar. Berço para voltar em segurança. Leve o $(l:headinajar:getting_home/suture)Kit de Sutura$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "headinajar:life_support_jar",
+      "text": "Seu pote começa com soro, carga e vidro no máximo."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:relay_goggles",
-      "text": "Alcance 48 blocos; Mk II 160, Mk III 640. Para trocar, use na cabeça (no chão ou no Berço).",
-      "title": "Óculos Retransm. Mk I"
+      "text": "Alcance em blocos$(br)I 48, II 160, III 640. Troque na cabeça no chão ou no Berço."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:collar_cam",
-      "text": "Parafusada no pescoço: o corpo enxerga por ela."
+      "text": "O corpo enxerga por ela. Instalação no pescoço obrigatória."
     }
   ]
 }

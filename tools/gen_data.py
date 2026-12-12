@@ -7,6 +7,10 @@ MC = 'minecraft:'
 
 
 def write(path, data):
+    # Some early generators still describe their original handbooks. The bilingual
+    # Patchouli assets are now source files, also used by print_handbook.py.
+    if path.startswith('assets/headinajar/patchouli_books/handbook/'):
+        return
     p = os.path.join(RES, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
@@ -184,6 +188,8 @@ import gen_p49_downsizing; gen_p49_downsizing.run(EN, PT, write, shaped)  # 0.8.
 import gen_p50_bigheads; gen_p50_bigheads.run(EN, PT, write, shaped)  # 0.8.4: big heads at their true size: the Overflow Bell, Intake Reduction
 import gen_p51_gallery; gen_p51_gallery.run(EN, PT, write, shaped)  # 0.8.4: the Board's Gallery (the Cerebral Array at true size)
 import gen_p27_clarity; gen_p27_clarity.run(EN, PT, write, shaped)  # HUD, tooltips, memos, career advancements, the handbook
+import gen_branches; gen_branches.run(EN, PT, write)  # field offices and returns kiosks
+import gen_career_paths; gen_career_paths.run(EN, PT, write)  # post-operation choices and lunch
 assert set(EN) == set(PT), set(EN) ^ set(PT)
 write('assets/headinajar/lang/en_us.json', EN)
 write('assets/headinajar/lang/pt_br.json', PT)

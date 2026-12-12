@@ -340,14 +340,28 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         return entityData.get(ACT);
     }
 
-    /** The entity arm {@code side}'s Tractor Beam holds (0 left, 1 right), or -1. */
+    private int shoulderLeft = -1, shoulderRight = -1;
+
+    /** The entity a Tractor Beam holds (0/1 forearms, 2/3 shoulders), or -1. */
     public int beamHeld(int side) {
+        if (side == 2) return shoulderLeft;
+        if (side == 3) return shoulderRight;
+        if (side < 0 || side > 3) return -1;
         long v = entityData.get(BEAMS);
         return (int) ((side == 0 ? v : v >>> 32) & 0xFFFFFFFFL) - 1;
     }
 
     public void setBeamHeld(int side, int id) {
-        if (side > 1) return;
+        if (side < 0 || side > 3) return;
+        if (side >= 2) {
+            if (beamHeld(side) == id) return;
+            if (side == 2) shoulderLeft = id;
+            else shoulderRight = id;
+            if (level() instanceof net.minecraft.server.level.ServerLevel server) {
+                com.coolfreeze23.headinajar.network.ShoulderBeams.changed(server, this);
+            }
+            return;
+        }
         long v = entityData.get(BEAMS), part = (id + 1L) & 0xFFFFFFFFL;
         v = side == 0 ? (v & 0xFFFFFFFF00000000L) | part : (v & 0xFFFFFFFFL) | part << 32;
         if (v != entityData.get(BEAMS)) entityData.set(BEAMS, v);

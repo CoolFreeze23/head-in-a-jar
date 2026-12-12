@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Seringa (30-60) e de Precisão (60-90): sangue.$(br)Broca de Medula: esqueletos, Wither.$(br)Torneira de Óleo: golens de ferro.$(br)Armadilha de Ecto: vex, allay, breeze, golem de neve.$(br)Agulha Leviatã: chefões, Warden, Guardião-ancião."
+      "text": "$(l)Seringa$() 30–60$(br)$(l)Precisão$() 60–90$(br)$(l)Broca de Medula$() Esqueletos, Wither$(br)$(l)Torneira de Óleo$() Golem de ferro$(br)$(l)Armadilha de Ecto$() Vex, allay, breeze, golem de neve$(br)$(l)Agulha Leviatã$() Chefões, guardião-ancião, warden"
     }
   ]
 }

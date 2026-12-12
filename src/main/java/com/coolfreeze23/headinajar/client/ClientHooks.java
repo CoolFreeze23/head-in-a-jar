@@ -12,7 +12,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * press the ability key as it lines up. Each hit is +3% starting sync, each miss 2 s of Nausea.
  */
 public final class ClientHooks {
-    private static final int ROUND_TICKS = 30;
+    private static final int ROUND_TICKS = com.coolfreeze23.headinajar.network.NeuralHandshake.ROUND_TICKS;
+    private static int challenge;
     private static int handshakeEntity = -1;
     private static int round;
     private static int tick;
@@ -27,11 +28,22 @@ public final class ClientHooks {
     }
 
     public static void startHandshake(int entityId) {
+        startHandshake(entityId, 0);
+    }
+
+    private static void input(int action) {
+        PacketDistributor.sendToServer(new com.coolfreeze23.headinajar.network.NeuralHandshake(handshakeEntity, challenge, action));
+    }
+
+    public static void startHandshake(int entityId, int nonce) {
+        challenge = nonce;
+        handshakeEntity = entityId;
         if (!Config.CLIENT_SPEC.isLoaded() || !Config.HANDSHAKE.get()) {
-            PacketDistributor.sendToServer(new Network.Handshake(entityId, -1));
+            if (challenge != 0) input(-1);
+            else PacketDistributor.sendToServer(new Network.Handshake(entityId, -1));
+            handshakeEntity = -1;
             return;
         }
-        handshakeEntity = entityId;
         com.coolfreeze23.headinajar.client.body.HandshakeNotes.start();
         round = 0;
         tick = 0;
@@ -54,6 +66,7 @@ public final class ClientHooks {
     public static void press() {
         if (!handshakeActive() || !seenRiding || pressedThisRound) return;
         pressedThisRound = true;
+        if (challenge != 0) input(round);
         boolean hit = Math.abs(ring(0) - 20f) <= 6f;
         if (hit) hits++;
         flash = hit ? 6 : -6;
@@ -67,7 +80,10 @@ public final class ClientHooks {
         // (the handshake can arrive a tick before this client sees itself riding: it waits for that before it starts)
         var player = net.minecraft.client.Minecraft.getInstance().player;
         boolean riding = player != null && player.getVehicle() != null && player.getVehicle().getId() == handshakeEntity;
-        if (riding) seenRiding = true;
+        if (riding && !seenRiding) {
+            seenRiding = true;
+            if (challenge != 0) input(com.coolfreeze23.headinajar.network.NeuralHandshake.READY);
+        }
         if (player == null || com.coolfreeze23.headinajar.host.HandshakeRule.over(riding, seenRiding, waited)) {
             handshakeEntity = -1;
             return;
@@ -83,7 +99,8 @@ public final class ClientHooks {
             pressedThisRound = false;
             if (++round >= 3) {
                 com.coolfreeze23.headinajar.client.body.HandshakeNotes.done(hits);
-                PacketDistributor.sendToServer(new Network.Handshake(handshakeEntity, hits));
+                if (challenge != 0) input(com.coolfreeze23.headinajar.network.NeuralHandshake.DONE);
+                else PacketDistributor.sendToServer(new Network.Handshake(handshakeEntity, hits));
                 handshakeEntity = -1;
             }
         }

@@ -7,11 +7,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:hard_hat",
-      "text": "Use it on a worker to put it on. Undead staff in one may work the Day shift and do not burn. Falling blocks do staff no harm. It never wears out."
+      "text": "Use it on a worker. Falling blocks do no harm. Undead staff stay safe in sunlight and can take the $(l:headinajar:staffing/time_clock)Day shift$(/l).$(br2)Never wears out."
     },
     {
       "type": "patchouli:text",
-      "text": "Only a Hard Hat counts: Policy 4.1, hard hats, not helmets.$(br2)You may wear one too: a leather helmet's armour, and half the harm from falling blocks. It fits a Hat Mount.$(br2)$(o)Health and Safety thanks you.$()"
+      "text": "Only a Hard Hat counts for staff.$(br2)$(l)On you$() Leather helmet armour and half the damage from falling blocks. Fits a Hat Mount.$(br2)$(o)Health and Safety thanks you.$()",
+      "title": "Policy 4.1"
     }
   ]
 }

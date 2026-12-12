@@ -179,7 +179,7 @@ public final class Tears {
         Donation d = donation(input.items());
         if (d == null) return;
         write(result, d);
-        CRAFTED.add(d.donor().id() + "|" + d.given() + "|" + d.pure() + "|" + d.sad());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) CRAFTED.add(d.donor().id() + "|" + d.given() + "|" + d.pure() + "|" + d.sad());
     }
 
     /** A player crafted a dried ghast all of whose tears a Disengaged head cried: DOLORES has noticed. */
@@ -259,7 +259,7 @@ public final class Tears {
         head.setStaff(f);
         if (joy) {
             com.coolfreeze23.headinajar.block.HeadSpeak.say(head, null, Lines.of("desk.headinajar.ghast.joy.noise"), Lines.of("desk.headinajar.ghast.joy.hr"));
-            JOYS.add(head.getBlockPos().toShortString() + "|" + f.number);
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) JOYS.add(head.getBlockPos().toShortString() + "|" + f.number);
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, head.getBlockPos().getX() + 0.5, head.getBlockPos().getY() + 1.0,
                     head.getBlockPos().getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0);
         }

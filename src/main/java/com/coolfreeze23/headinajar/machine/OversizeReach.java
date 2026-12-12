@@ -7,6 +7,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -36,13 +39,20 @@ public final class OversizeReach {
 
     private OversizeReach() {}
 
+    // Keep the palette test conservative: state, neighbours and player can all affect the actual outline.
+    private static boolean candidate(BlockState state) {
+        return HeadInAJar.MOD_ID.equals(state.getBlock().builtInRegistryHolder().key().location().getNamespace());
+    }
+
     /**
      * The outline's box in the world, for one of the mod's blocks whose outline passes vanilla's one block from its
      * centre; null for any other block (vanilla's check stands).
      */
     public static AABB box(BlockGetter level, BlockPos pos, Player player) {
+        if (level instanceof Level world && (!world.isInWorldBounds(pos)
+                || world.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null)) return null;
         BlockState state = level.getBlockState(pos);
-        if (!HeadInAJar.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) return null;
+        if (!candidate(state)) return null;
         VoxelShape shape = state.getShape(level, pos, player == null ? CollisionContext.empty() : CollisionContext.of(player));
         if (shape.isEmpty()) return null;
         AABB b = shape.bounds();
@@ -60,10 +70,11 @@ public final class OversizeReach {
 
     /** True when the player's reach (plus {@code buffer}, as vanilla gives it) gets to the outline's box of such a block. */
     public static boolean reaches(Player player, BlockPos pos, double buffer) {
-        AABB box = box(player.level(), pos, player);
-        if (box == null) return false;
         double d = player.blockInteractionRange() + buffer;
-        return box.distanceToSqr(player.getEyePosition()) < d * d;
+        Vec3 eye = player.getEyePosition();
+        if (new AABB(pos).inflate(NEIGHBOURS).distanceToSqr(eye) >= d * d) return false;
+        AABB box = box(player.level(), pos, player);
+        return box != null && box.distanceToSqr(eye) < d * d;
     }
 
     /** No outline of the mod's reaches further than this many cells out of its own (the Array's box, the Mount's cubicle). */
@@ -83,21 +94,38 @@ public final class OversizeReach {
         double best = from.distanceToSqr(to);
         BlockHitResult won = hit;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = x0; x <= x1; x++) {
-            for (int y = y0; y <= y1; y++) {
-                for (int z = z0; z <= z1; z++) {
-                    BlockState state = level.getBlockState(p.set(x, y, z));
-                    if (state.isAir() || !HeadInAJar.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) continue;
-                    VoxelShape shape = context.getBlockShape(state, level, p);
-                    if (shape.isEmpty()) continue;
-                    AABB b = shape.bounds();
-                    if (b.minX >= 0 && b.minY >= 0 && b.minZ >= 0 && b.maxX <= 1 && b.maxY <= 1 && b.maxZ <= 1) continue;   // in its cell: vanilla finds it
-                    BlockHitResult mine = shape.clip(from, context.getTo(), p.immutable());
-                    if (mine == null) continue;
-                    double d = mine.getLocation().distanceToSqr(from);
-                    if (d < best) {
-                        best = d;
-                        won = mine;
+        Level world = level instanceof Level l ? l : null;
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
+            for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+                LevelChunk chunk = world == null ? null : world.getChunkSource().getChunkNow(cx, cz);
+                if (world != null && chunk == null) continue;
+                for (int cy = y0 >> 4; cy <= y1 >> 4; cy++) {
+                    LevelChunkSection section = null;
+                    if (chunk != null) {
+                        int index = chunk.getSectionIndexFromSectionY(cy);
+                        if (index < 0 || index >= chunk.getSectionsCount()) continue;
+                        section = chunk.getSection(index);
+                        if (section.hasOnlyAir() || !section.maybeHas(OversizeReach::candidate)) continue;
+                    }
+                    for (int x = Math.max(x0, cx << 4); x <= Math.min(x1, (cx << 4) + 15); x++) {
+                        for (int y = Math.max(y0, cy << 4); y <= Math.min(y1, (cy << 4) + 15); y++) {
+                            for (int z = Math.max(z0, cz << 4); z <= Math.min(z1, (cz << 4) + 15); z++) {
+                                p.set(x, y, z);
+                                BlockState state = section == null ? level.getBlockState(p) : section.getBlockState(x & 15, y & 15, z & 15);
+                                if (state.isAir() || !candidate(state)) continue;
+                                VoxelShape shape = context.getBlockShape(state, level, p);
+                                if (shape.isEmpty()) continue;
+                                AABB b = shape.bounds();
+                                if (b.minX >= 0 && b.minY >= 0 && b.minZ >= 0 && b.maxX <= 1 && b.maxY <= 1 && b.maxZ <= 1) continue;   // in its cell: vanilla finds it
+                                BlockHitResult mine = shape.clip(from, context.getTo(), p.immutable());
+                                if (mine == null) continue;
+                                double d = mine.getLocation().distanceToSqr(from);
+                                if (d < best) {
+                                    best = d;
+                                    won = mine;
+                                }
+                            }
+                        }
                     }
                 }
             }

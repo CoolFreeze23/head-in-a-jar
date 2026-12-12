@@ -250,16 +250,16 @@ public class WearGameTests {
             if (!reg.id().getNamespace().equals(HeadInAJar.MOD_ID)) continue;
             var c = new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(reg);
             ours.add(c);
-            // the last release sent the same payloads at version 5
-            old.add(new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(c.id(), c.version().equals(com.coolfreeze23.headinajar.network.Network.VERSION) ? "5" : c.version(), c.flow(), c.optional()));
+            // 0.8.4 used version 6, with chair energy in kFE
+            old.add(new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(c.id(), c.version().equals(com.coolfreeze23.headinajar.network.Network.VERSION) ? "6" : c.version(), c.flow(), c.optional()));
         }
-        h.assertTrue(ours.stream().anyMatch(c -> c.version().equals("6")), "no payload at version 6");
+        h.assertTrue(ours.stream().anyMatch(c -> c.version().equals("7")), "no payload at version 7");
         var same = net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(ours, ours);
         h.assertTrue(same.success(), "the same version was refused: " + same.failureReasons());
         for (boolean oldServer : new boolean[]{false, true}) {
             var r = oldServer ? net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(old, ours)
                     : net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(ours, old);
-            h.assertFalse(r.success(), "a 0.5.0 " + (oldServer ? "server" : "client") + " was let in");
+            h.assertFalse(r.success(), "a 0.8.4 " + (oldServer ? "server" : "client") + " was let in");
             net.minecraft.network.chat.Component why = r.failureReasons().values().iterator().next();
             h.assertTrue(namesVersions(why), "the reason does not name the versions: " + why);
         }
@@ -269,7 +269,7 @@ public class WearGameTests {
     /** NeoForge's version-mismatch reason with both versions, anywhere in the (possibly untranslated) message. */
     private static boolean namesVersions(Object part) {
         if (part instanceof net.minecraft.network.chat.Component c && c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) {
-            if (t.getKey().endsWith("version.mismatch") && java.util.Arrays.asList(t.getArgs()).containsAll(java.util.List.of("5", "6"))) return true;
+            if (t.getKey().endsWith("version.mismatch") && java.util.Arrays.asList(t.getArgs()).containsAll(java.util.List.of("6", "7"))) return true;
             for (Object arg : t.getArgs()) if (namesVersions(arg)) return true;
         }
         return false;

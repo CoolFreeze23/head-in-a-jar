@@ -1,5 +1,5 @@
 {
-  "name": "O Apito do Supervisor",
+  "name": "Apito",
   "icon": "headinajar:supervisors_whistle",
   "category": "headinajar:staffing",
   "sortnum": 16,
@@ -7,15 +7,17 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:supervisors_whistle",
-      "text": "Use na sua equipe para pô-los no seu $(l)destacamento$() (seis no máximo). Use no ar: Seguir ou Parar. $(k:key.sneak) e use: são dispensados e voltam para casa."
+      "text": "Use em até 6 $(l:headinajar:staffing/workforce)funcionários$(/l).$(br2)Use no ar para alternar entre Seguir e Parar.$(br2)Segure $(k:key.sneak) e use para dispensar."
     },
     {
       "type": "patchouli:text",
-      "text": "Ataque com ele na mão: quem luta vai no que você aponta. Gatos, lobos, papagaios e raposas são mascotes: fazem companhia.$(br2)O destacamento nunca segue você por um portal."
+      "text": "Ataque com o apito na mão. Quem luta vai atrás do alvo.$(br2)Gatos, lobos, papagaios e raposas fazem companhia.$(br2)A equipe não segue você por portais.",
+      "title": "Aponte e mande"
     },
     {
       "type": "patchouli:text",
-      "text": "Deixados longe, ou cinco minutos sem você, voltam ao relógio no transporte da firma. Nada é carregado para buscá-los.$(br2)O pote precisa de uma Grade de Alto-Falante para apitar.$(br2)$(o)Passeio da firma ainda é dia útil.$()"
+      "text": "Longe demais ou 5 min sem você? A firma leva a equipe ao $(l:headinajar:staffing/time_clock)relógio$(/l) sem carregar chunks.$(br2)Potes precisam de Grade de Alto-Falante para apitar.$(br2)$(o)Passeio da firma ainda é dia útil.$()",
+      "title": "Transporte"
     }
   ]
 }

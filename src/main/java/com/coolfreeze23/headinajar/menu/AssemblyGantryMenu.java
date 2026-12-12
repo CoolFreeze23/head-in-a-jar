@@ -38,7 +38,7 @@ public class AssemblyGantryMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        return player instanceof ServerPlayer server && player.level().getBlockEntity(pos()) instanceof AssemblyGantryBlockEntity gantry
+        return player instanceof ServerPlayer server && machine(player) instanceof AssemblyGantryBlockEntity gantry
                 && gantry.button(server, id);
     }
 }

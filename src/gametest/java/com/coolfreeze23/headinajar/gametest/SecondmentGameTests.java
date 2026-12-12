@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.gametest;
 
 import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.entity.ShellEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.FormActions;
@@ -10,11 +11,13 @@ import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.registry.SecondRegistry;
+import com.coolfreeze23.headinajar.registry.WorkRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffFile;
 import com.coolfreeze23.headinajar.staff.second.SecondeeData;
 import com.coolfreeze23.headinajar.staff.second.Secondees;
 import com.coolfreeze23.headinajar.staff.second.Secondment;
+import com.coolfreeze23.headinajar.staff.work.Shifts;
 import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerIndex;
@@ -426,6 +429,39 @@ public class SecondmentGameTests {
     }
 
     // --- the head's skills, the body's habits, the payroll --------------------------------------------------------
+
+    @GameTest(template = "platform")
+    public static void reseatingKeepsMissedWages(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        Mob cow = secondee(h, p, FLOOR.east(2));
+        h.setBlock(FLOOR, WorkRegistry.TIME_CLOCK.get());
+        var clock = (TimeClockBlockEntity) h.getBlockEntity(FLOOR);
+        clock.setOwner(p);
+        StaffFile file = Staff.of(cow);
+        int number = file.number;
+        long day = Staff.day(h.getLevel());
+        file.paidThrough = day - 1;
+        file.lastDawn = day - 1;
+        cow.setData(ModRegistry.STAFF, file);
+        Shifts.dawn(clock, cow);
+        h.assertTrue(Shifts.unpaid(cow, h.getLevel()), "the empty drawer paid a wage");
+
+        p.setShiftKeyDown(true);
+        use(p, ItemStack.EMPTY, cow);
+        p.setShiftKeyDown(false);
+        h.assertFalse(Secondees.seated(cow), "the head stayed seated");
+        ItemStack back = ItemStack.EMPTY;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            if (p.getInventory().getItem(i).is(ModRegistry.JARRED_HEAD.get())) back = p.getInventory().removeItemNoUpdate(i);
+        }
+        h.assertTrue(!back.isEmpty() && Staff.of(back).paidThrough == day - 1, "unseating changed the pay record");
+        use(p, back, cow);
+        StaffFile after = Staff.of(cow);
+        h.assertTrue(Secondees.seated(cow) && after.number == number, "expected the same employee back");
+        h.assertTrue(after.paidThrough == day - 1 && after.lastDawn == day && after.career.unpaidRun == 1
+                && Shifts.unpaid(cow, h.getLevel()), "reseating granted a wage or erased the missed dawn");
+        done(h, p);
+    }
 
     @GameTest(template = "platform")
     public static void aSecondeeIsOnThePayrollWithTheBodysHabits(GameTestHelper h) {

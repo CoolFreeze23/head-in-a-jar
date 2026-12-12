@@ -134,7 +134,10 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
         Direction front = getBlockState().getValue(MachineBlock.FACING);
         Vec3 at = Vec3.atBottomCenterOf(worldPosition.relative(front));
         entity.moveTo(at.x, at.y, at.z, front.toYRot(), 0);
-        server.addFreshEntity(entity);
+        // A restored locker snapshot may predate an already completed checkout. A matching
+        // live body on the doorstep is the result of that checkout, never a reason to spawn a copy.
+        Entity live = existing(server, entity);
+        if (live == null ? !server.addFreshEntity(entity) : !alreadyOut(server, entity, live)) return false;
         stored = null;
         storedOwner = null;
         return true;
@@ -149,20 +152,58 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
         return com.coolfreeze23.headinajar.form.HeadRegistry.get(sp.server).trusts(storedOwner, sp);
     }
 
+    private static Entity existing(ServerLevel server, Entity candidate) {
+        for (ServerLevel other : server.getServer().getAllLevels()) {
+            Entity live = other.getEntity(candidate.getUUID());
+            if (live != null) return live;
+        }
+        return null;
+    }
+
+    private boolean alreadyOut(ServerLevel server, Entity candidate, Entity live) {
+        Vec3 at = Vec3.atBottomCenterOf(worldPosition.relative(getBlockState().getValue(MachineBlock.FACING)));
+        return live.level() == server && live.isAlive() && live.getType() == candidate.getType()
+                && live.position().distanceToSqr(at) < 1 && Hosts.isHost(live);
+    }
+
+    /** Do not destroy the ticket if the installed providers cannot decode this host. */
+    boolean readable(ServerLevel server) {
+        if (stored == null) return true;
+        Entity host = EntityType.loadEntityRecursive(stored.copy(), server, e -> e);
+        if (host == null) return false;
+        Entity live = existing(server, host);
+        return live == null || alreadyOut(server, host, live);
+    }
+
     /** A break refused by {@link #mayBreak}: one line through the refusal rule, at the locker (its ticket rattle). */
     public void refuseBreak(ServerPlayer player) {
-        Refusals.deny(player, Refuser.at(this), "locker.not_yours_break", Component.literal(storedName));
+        Refusals.deny(player, Refuser.at(this), mayBreak(player) ? "locker.unknown" : "locker.not_yours_break", Component.literal(storedName));
     }
 
     /** The locker is being broken (or blown up): what it holds walks out rather than vanishing with it. */
     public void releaseOnBreak() {
         if (stored == null || !(level instanceof ServerLevel server)) return;
         if (!release(server)) {
-            com.coolfreeze23.headinajar.HeadInAJar.LOGGER.warn("Body Locker at {} broken holding {}, which can no longer be loaded; it is lost", worldPosition, storedName);
+            CompoundTag record = new CompoundTag();
+            saveStored(record);
+            MachineRecovery.keep(server, worldPosition, "Locker", record);
             stored = null;
             storedOwner = null;
+            return;
         }
         server.playSound(null, worldPosition, com.coolfreeze23.headinajar.machine.MachineSounds.LOCKER_UNLATCH.get(), SoundSource.BLOCKS, 1, 0.95f + server.random.nextFloat() * 0.1f);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (stored == null && level instanceof ServerLevel server) {
+            CompoundTag record = MachineRecovery.reclaim(server, worldPosition, "Locker");
+            if (record != null) {
+                loadStored(record);
+                setChanged();
+            }
+        }
     }
 
     /** The server's tick: what the kiosk shows (the lamp: waiting while it holds a body, ready when empty). */
@@ -258,22 +299,30 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.put("Energy", energy.serializeNBT(registries));
+        saveStored(tag);
+    }
+
+    private void saveStored(CompoundTag tag) {
         if (stored != null) {
             tag.put("Stored", stored);
             com.coolfreeze23.headinajar.supplier.Records.put(tag, "Stored", storedStamp);
         }
         tag.putString("StoredName", storedName);
         if (storedOwner != null) tag.putUUID("StoredOwner", storedOwner);
-        tag.put("Energy", energy.serializeNBT(registries));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
+        loadStored(tag);
+    }
+
+    private void loadStored(CompoundTag tag) {
         stored = tag.contains("Stored") ? tag.getCompound("Stored") : null;
         storedStamp = com.coolfreeze23.headinajar.supplier.Records.stampOf(tag, "Stored");
         storedName = tag.getString("StoredName");
         storedOwner = tag.hasUUID("StoredOwner") ? tag.getUUID("StoredOwner") : null;
-        if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
     }
 }

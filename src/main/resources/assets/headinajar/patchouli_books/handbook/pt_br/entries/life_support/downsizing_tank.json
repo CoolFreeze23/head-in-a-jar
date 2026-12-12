@@ -1,5 +1,5 @@
 {
-  "name": "O Tanque de Enxugamento",
+  "name": "Enxugamento",
   "icon": "headinajar:downsizing_tank",
   "category": "headinajar:life_support",
   "sortnum": 4,
@@ -7,11 +7,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:downsizing_tank",
-      "text": "Uma cabeça no pote, uma Esponja seca e Soro Craniano; cerca de um minuto a 20 FE/t. Saem a cabeça num Pote Reduzido e uma Esponja Molhada."
+      "text": "Ponha uma Esponja seca e um frasco de Soro Craniano. Dê 20 FE/t por 1 min."
     },
     {
       "type": "patchouli:text",
-      "text": "Sua própria cabeça: sendo o pote, use o Tanque (agachado, abre a tela). Ponha antes a esponja e o soro. Favor não se mexer: saiu do tanque, parou, e a esponja fica com o que tirou.$(br2)Cabeça enxugada tem dois encaixes de módulo (o terceiro volta ao almoxarifado), 600 mB de soro e vidro fino. A gerência não é enxugada. A Reidratação no Berço de Suporte Vital desfaz."
+      "text": "$(l)Criatura$()$(br)Ponha a cabeça num pote básico ou Compacto no Tanque.$(br2)$(l)Você$()$(br)Como pote, agache e use o Tanque para abastecer. Levante e use de novo. Se sair, o ciclo para e a esponja fica com o que tirou.",
+      "title": "De quem é?"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Saem Esponja Molhada e $(l)Pote Reduzido$().$(li)2 encaixes$(li)600 mB de soro$(li)6 de vidro$(br)Módulo 3 na bandeja de sobras.$(br)Reverta no Berço de Suporte Vital com Reidratação. A gerência é isenta.",
+      "title": "O resultado"
     }
   ]
 }

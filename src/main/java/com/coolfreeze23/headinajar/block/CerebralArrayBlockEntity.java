@@ -48,6 +48,9 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     /** The last vote's line key, for tests (server). */
     private String lastVote;
     public static final int HEAD_SLOTS = 9, SLOT_CORE = 9, TANK = 8000, MEETING = 5, VOTE_TICKS = 6000;
+    public static final int LUNCH_TICKS = 60 * 20;
+    /** Inclusive world tick. The vote falls after that tick's draw, so exactly 60 future draws qualify. */
+    private long lunchThrough = -1;
     private static final String[] MOTIONS = {"broth", "lunch", "windows", "chair", "union", "dental", "merger", "picnic", "heritage", "gardens",
             "airship", "window_seat", "canteen", "rust_proofing", "chairman"};
     /** The motions any board may table; the next two (0.8.1) only while a sniffer sits on it. */
@@ -200,6 +203,11 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         return output;
     }
 
+    /** One mB off this Board's bill after the farmer and cow, never the last mB. No quorum, no discount. */
+    public int brothAfterLunch(long tick, int bill) {
+        return bill > 1 && tick <= lunchThrough && heads() >= MEETING ? bill - 1 : bill;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, CerebralArrayBlockEntity a) {
         int heads = a.heads();
         if (heads > 0 && Math.floorMod(level.getGameTime() + pos.asLong(), 20L) == 0) a.wet = com.coolfreeze23.headinajar.airship.Airship.weatherAt(level, pos.above());
@@ -215,6 +223,7 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
             } else {
                 a.brothCarry = 0;
             }
+            need = a.brothAfterLunch(level.getGameTime(), need);
             FluidStack got = need > 0 ? a.broth.drain(need, IFluidHandler.FluidAction.EXECUTE) : FluidStack.EMPTY;
             a.getPersistentData().putBoolean("Fed", need > 0 ? got.getAmount() >= need : a.broth.getFluidAmount() > 0);
         }
@@ -383,7 +392,19 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         lastVote = key;
         String motionKey = "array.headinajar.motion." + MOTIONS[voteMotion];
         Component motion = voteMotion >= OPEN_MOTIONS ? com.coolfreeze23.headinajar.supplier.Lines.of(motionKey) : Component.translatable(motionKey);
-        Component line = cast ? com.coolfreeze23.headinajar.supplier.Lines.of(key, motion, ayes, nays) : Component.translatable(key, motion, ayes, nays);
+        var line = cast ? com.coolfreeze23.headinajar.supplier.Lines.of(key, motion, ayes, nays) : Component.translatable(key, motion, ayes, nays);
+        if (carried && "lunch".equals(MOTIONS[voteMotion]) && ayes + nays >= MEETING
+                && getPersistentData().getBoolean("Fed") && level.getGameTime() > lunchThrough) {
+            lunchThrough = level.getGameTime() + LUNCH_TICKS;
+            setChanged();
+            line.append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of("array.headinajar.lunch", MEETING, LUNCH_TICKS / 20));
+        }
+        if (carried) {
+            String decision = MOTIONS[voteMotion];
+            if (decision.equals("dental") || decision.equals("gardens") || decision.equals("heritage")) {
+                line.append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of("array.headinajar.minutes." + decision));
+            }
+        }
         for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(32))) p.displayClientMessage(line, false);
         // 0.8.4: "a statue of the chairman", carried: the nearest copper golem statue turns to face the Board
         if (carried && "chairman".equals(MOTIONS[voteMotion]) && level instanceof net.minecraft.server.level.ServerLevel server) {
@@ -496,11 +517,13 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Broth", broth.writeToNBT(registries, new CompoundTag()));
+        if (lunchThrough >= 0) tag.putLong("LunchThrough", lunchThrough);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         broth.readFromNBT(registries, tag.getCompound("Broth"));
+        lunchThrough = tag.contains("LunchThrough") ? tag.getLong("LunchThrough") : -1;
     }
 }

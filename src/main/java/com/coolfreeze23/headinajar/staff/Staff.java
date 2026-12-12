@@ -122,7 +122,7 @@ public final class Staff {
         f.species = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
         f.nameIndex = level.random.nextInt(NAMES);
         f.joined = day(level);
-        HISTORY.add(f.number + ":" + f.species);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) HISTORY.add(f.number + ":" + f.species);
         return f;
     }
 

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:life_support_jar",
-      "text": "Como pote, aperte $(k:key.headinajar.jar_menu). Módulos na fileira de cima, um de cada. O espaço de recarga aceita redstone, soro e Remendos de Vidro."
+      "text": "Como pote, aperte $(k:key.headinajar.jar_menu).$(br2)$(l)Fileira superior$()$(br)Um módulo por tipo.$(br2)$(l)Recarga$()$(br)Ponha redstone, soro ou Remendos de Vidro."
     }
   ]
 }

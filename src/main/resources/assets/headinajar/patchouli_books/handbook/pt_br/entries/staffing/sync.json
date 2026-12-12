@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A sincronia sobe 5%% por minuto montado; na 1ª subida, +3%% por anel acertado. O corpo se move do seu jeito desde o primeiro segundo: quem voa voa, a aranha escala, a galinha plana. Com 25%% valem os outros traços."
+      "text": "Monte para ganhar 5%% por minuto. Na primeira vez, cada anel acertado dá 3%%.$(br2)Voo, escalada e planar já funcionam.$(br2)$(l)25%%$() Traços do corpo$(br)$(l)50%%$() $(l:headinajar:staffing/upkeep)Renda Neural$(/l) e $(l:headinajar:staffing/abilities)Habilidade$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "Com 50%% $(k:key.headinajar.ability) usa a habilidade, com 75%% $(k:key.headinajar.secondary) a segunda (blaze, enderman, devastador e os cinco de Todo Corpo Faz Algo). Com 100%%: 10%% a mais.$(br2)Cabeça destacada ganha $(l)sincronia de equipe$() no trabalho; ela vale para a renda."
+      "text": "$(l)50%%$() $(k:key.headinajar.ability)$(br)$(l)75%%$() $(k:key.headinajar.secondary)$(br)Blaze, enderman, devastador e $(l:headinajar:staffing/every_body)mais cinco$(/l).$(br2)$(l)100%%$() +10%% de vida, dano e velocidade.$(br2)No $(l:headinajar:staffing/secondment)trabalho$(/l), a sincronia da dupla vale para a renda.",
+      "title": "Desbloqueios"
     }
   ]
 }

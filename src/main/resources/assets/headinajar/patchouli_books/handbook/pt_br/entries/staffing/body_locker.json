@@ -1,5 +1,5 @@
 {
-  "name": "O Armário",
+  "name": "Armário de Corpos",
   "icon": "headinajar:body_locker",
   "category": "headinajar:staffing",
   "sortnum": 6,
@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_locker",
-      "text": "Use para guardar o hospedeiro mais próximo a até 3 blocos, congelado: nada apodrece lá dentro. Use de novo para soltá-lo na frente. Aceita robôs e o seu próprio mecha."
+      "text": "$(l)Guardar$() Use o armário. Congela o hospedeiro mais próximo a até 3 blocos.$(br2)$(l)Soltar$() Use de novo. Deixe a frente livre. Aceita $(l:headinajar:staffing/robots)robôs$(/l) e seu mecha."
     }
   ]
 }

@@ -14,6 +14,7 @@ import com.coolfreeze23.headinajar.staff.work.SiteIndex;
 import com.coolfreeze23.headinajar.staff.work.WorkSounds;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerIndex;
+import com.coolfreeze23.headinajar.staff.work.Shuttle;
 import com.coolfreeze23.headinajar.staff.work.WorkerLooks;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.BlockPos;
@@ -91,6 +92,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
     private String ownerName = "";
     private final List<UUID> roster = new ArrayList<>();
     private final List<CompoundTag> arrivals = new ArrayList<>();
+    private long nextArrivalAttempt;
     /** The data version each arrival's record was written at, in step with {@link #arrivals} (0: unknown). */
     private final List<Integer> arrivalStamps = new ArrayList<>();
     /** The last day a dawn was run here (-1 none). */
@@ -205,6 +207,14 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         super.onLoad();
         if (level instanceof ServerLevel server) {
             registerSite();
+            if (!roster.isEmpty()) {
+                WorkerIndex index = WorkerIndex.get(server.getServer());
+                for (UUID old : List.copyOf(roster)) {
+                    UUID now = index.takeConversion(old);
+                    if (now != null) converted(old, now);
+                }
+                com.coolfreeze23.headinajar.staff.Strikes.reconcile(this);
+            }
             if (lastDawn < 0) lastDawn = Staff.day(server);
         }
     }
@@ -236,6 +246,19 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         return true;
     }
 
+    /** Conversion is an identity update, not a new hire (a strike blocks new hires). */
+    public void converted(UUID from, UUID to) {
+        int slot = roster.indexOf(from);
+        if (slot < 0 || from.equals(to)) return;
+        roster.set(slot, to);
+        if (punched.containsKey(from)) punched.put(to, punched.remove(from));
+        forget(from);
+        queue.removeIf(q -> q.id.equals(from));
+        if (punching != null && punching.id.equals(from)) punching = null;
+        com.coolfreeze23.headinajar.staff.Strikes.converted(this, from, to);
+        setChanged();
+    }
+
     public void leave(UUID worker) {
         takers.remove(worker);
         punched.remove(worker);
@@ -243,7 +266,10 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         nextLook.remove(worker);
         queue.removeIf(q -> q.id.equals(worker));
         if (punching != null && punching.id.equals(worker)) punching = null;
-        if (roster.remove(worker)) setChanged();
+        if (roster.remove(worker)) {
+            com.coolfreeze23.headinajar.staff.Strikes.reconcile(this);
+            setChanged();
+        }
     }
 
     // --- the rack ---------------------------------------------------------------------------------------------------
@@ -520,8 +546,9 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
 
     /** Sets down the arrivals beside the clock: never one whose UUID is already in the world. */
     protected void setDownArrivals(ServerLevel level) {
-        if (arrivals.isEmpty()) return;
+        if (arrivals.isEmpty() || level.getGameTime() < nextArrivalAttempt) return;
         setDown(level, Vec3.atBottomCenterOf(front()), WorkerData.State.TO_CLOCK);
+        nextArrivalAttempt = arrivals.isEmpty() ? 0 : level.getGameTime() + 20;
     }
 
     private void setDown(ServerLevel level, Vec3 at, WorkerData.State state) {
@@ -533,25 +560,26 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         for (int i = 0; i < now.size(); i++) {
             CompoundTag tag = now.get(i);
             int stamp = i < stamps.size() ? stamps.get(i) : 0;
-            if (tag.hasUUID("UUID") && level.getEntity(tag.getUUID("UUID")) != null) continue;
-            Entity e = EntityType.loadEntityRecursive(tag, level, x -> {
-                x.moveTo(at.x, at.y, at.z, x.getYRot(), x.getXRot());
-                return x;
-            });
-            if (e == null || !level.addFreshEntity(e)) {
-                // not set down: kept for the next tick, unless it is already back
-                if (e != null && level.getEntity(e.getUUID()) == null) {
-                    arrivals.add(tag);
-                    arrivalStamps.add(stamp);
+            if (Shuttle.present(level.getServer(), tag)) continue;
+            Entity e = EntityType.loadEntityRecursive(tag.copy(), level, x -> x);
+            if (!(e instanceof Mob mob) || !Shuttle.positionArrival(level, mob, BlockPos.containing(at)) || !level.addFreshEntity(e)) {
+                if (!Shuttle.present(level.getServer(), tag)) {
+                    if (state == WorkerData.State.OFF_SITE || isRemoved()) {
+                        Shuttle.data(level.getServer()).hold(site(), tag, stamp);
+                    } else {
+                        arrivals.add(tag);
+                        arrivalStamps.add(stamp);
+                    }
                 }
                 continue;
             }
             WorkerData d = Workforce.data(e);
             if (d != null) {
-                d.state = state;
+                // A spawn callback may have removed the destination while this batch was in flight.
+                d.state = isRemoved() ? WorkerData.State.OFF_SITE : state;
                 d.detail = null;
                 d.dropTask();
-                if (state == WorkerData.State.OFF_SITE) d.clock = null;
+                if (d.state == WorkerData.State.OFF_SITE) d.clock = null;
             }
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 0.6f, 1.2f);
         }
@@ -563,6 +591,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         if (!(level instanceof ServerLevel server)) return;
         long now = server.getGameTime();
         setDownArrivals(server);
+        if (isRemoved()) return;
         long day = Staff.day(server);
         if (day > lastDawn) {
             lastDawn = day;
@@ -571,9 +600,10 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
                 // 0.8.3: snow golems on a Farming card make the day's snowballs before anyone is paid
                 com.coolfreeze23.headinajar.airship.AirFreight.golemsDawn(this, server);
                 // 0.8.4: the week is read off the Mascot before anyone is paid
-                com.coolfreeze23.headinajar.copper.Mascot.dawn(this, server);
+                var statue = com.coolfreeze23.headinajar.copper.Mascot.find(server, worldPosition);
+                com.coolfreeze23.headinajar.copper.Mascot.dawn(this, server, statue);
                 for (UUID id : List.copyOf(roster)) {
-                    if (server.getEntity(id) instanceof Mob mob && Workforce.isWorker(mob)) Shifts.dawn(this, mob);
+                    if (server.getEntity(id) instanceof Mob mob && Workforce.isWorker(mob)) Shifts.dawn(this, mob, statue);
                 }
                 // 0.8.4: the retirees' pensions, a nugget each (Pension)
                 com.coolfreeze23.headinajar.copper.Pensions.dawn(this, server);
@@ -623,17 +653,14 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
                 if (stale) forget(id);
                 return stale;
             }
-            boolean onFile = false;
-            for (var map : index.all().values()) {
-                if (map.containsKey(id)) {
-                    onFile = true;
-                    break;
-                }
-            }
+            boolean onFile = index.contains(id);
             if (!onFile) forget(id);
             return !onFile;
         });
-        if (changed) setChanged();
+        if (changed) {
+            com.coolfreeze23.headinajar.staff.Strikes.reconcile(this);
+            setChanged();
+        }
     }
 
     private void forget(UUID id) {
@@ -641,6 +668,13 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         punched.remove(id);
         overSince.remove(id);
         nextLook.remove(id);
+    }
+
+    void clearSiteSettings(ServerLevel server) {
+        if (com.coolfreeze23.headinajar.copper.Inbox.at(server, site()) != null) {
+            com.coolfreeze23.headinajar.copper.Inbox.set(server, site(), null);
+        }
+        com.coolfreeze23.headinajar.copper.Wellness.Data.get(server).clearSite(worldPosition);
     }
 
     public void clientTick() {
@@ -667,6 +701,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
      * from the register.
      */
     public void broken(ServerLevel server) {
+        clearSiteSettings(server);
         Vec3 at = Vec3.atCenterOf(worldPosition);
         for (ItemStackHandler h : new ItemStackHandler[]{rack, drawer}) {
             for (int i = 0; i < h.getSlots(); i++) {
@@ -687,6 +722,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         queue.clear();
         punching = null;
         SiteIndex.get(server).remove(worldPosition);
+        com.coolfreeze23.headinajar.staff.work.GradeWork.forget(site());
     }
 
     // --- the screen -------------------------------------------------------------------------------------------------

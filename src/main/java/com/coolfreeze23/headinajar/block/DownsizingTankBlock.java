@@ -37,14 +37,15 @@ public class DownsizingTankBlock extends KitMachineBlock<DownsizingTank> {
                 Block.box(0, 0, 0, 16, 16, 16), Block.box(0, 0, 0, 16, 16, 16));
     }
 
-    /**
-     * The top cell draws nothing of its own (the vat's whole body is the lower cell's model, reaching up 32 px): a new
-     * kind there would renumber every top cell's block states, and a newer game could no longer join an older server.
-     * It still collides, takes clicks and carries the rest-baked bones' upper half.
-     */
+    /** Retain the old tank state ID. Its upper half is baked in the top cell for correct light sampling. */
     @Override
     public MachineTopBlock.Kind topKind() {
         return MachineTopBlock.Kind.NONE;
+    }
+
+    @Override
+    public boolean lampAbove() {
+        return true;
     }
 
     @Override

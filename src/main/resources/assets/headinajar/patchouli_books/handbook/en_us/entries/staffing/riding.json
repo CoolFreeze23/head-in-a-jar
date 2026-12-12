@@ -1,12 +1,12 @@
 {
-  "name": "Riding a Host",
+  "name": "Ride a host",
   "icon": "minecraft:saddle",
   "category": "headinajar:staffing",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "As a jar, use a host to ride it. Linked and carrying your head, use it too: your body stays standing and the jar climbs on. The host goes where you look; fliers rise while you hold $(k:key.jump). $(k:key.attack) attacks as the host does; $(k:key.sneak) dismounts."
+      "text": "As a jar, use the $(l:headinajar:staffing/saw)host$(/l). Linked? Carry your head in a satchel first. Your body stays behind.$(br2)Look to steer.$(br)$(k:key.jump) Fly up$(br)$(k:key.attack) Host attack$(br)$(k:key.sneak) Get off$(br2)Ride to build $(l:headinajar:staffing/sync)sync$(/l)."
     }
   ]
 }

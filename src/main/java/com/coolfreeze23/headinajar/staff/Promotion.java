@@ -378,6 +378,11 @@ public final class Promotion {
             return false;
         }
         // a seconded Team Lead promoted from the Roster: the collar's unclip, no jar or saw
+        WorkerData employment = Workforce.data(mob);
+        if (employment == null || employment.state == WorkerData.State.NOTICE || !player.getUUID().equals(employment.employer)) {
+            cancel(c, "candidate");
+            return false;
+        }
         if (c.roster) return RosterPromotion.commit(c, mob, player);
         ItemStack jar = player.getOffhandItem();
         InteractionHand sawHand = player.getMainHandItem().getItem() instanceof SurgicalSawItem ? InteractionHand.MAIN_HAND : null;

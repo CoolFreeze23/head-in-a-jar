@@ -6,42 +6,47 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Uma cabeça pousada é um $(l)troféu$() até alguém contratá-la: pagando o salário na mão (trigo para a vaca, duas carnes podres para o zumbi) ou dando $(l:headinajar:staffing/desk)almoço$(/l). Quem faz isso é o empregador."
+      "text": "A cabeça pousada começa como troféu. Dê $(l:headinajar:staffing/desk)almoço$(/l) ou pague à mão para contratar. Você vira o patrão.$(br2)$(l)Vaca$() Trigo$(br)$(l)Zumbi$() 2 carnes podres$(br2)Veja o salário na $(l:headinajar:staffing/personnel)ficha$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "Funcionários usam crachá na cor do time do empregador; sem time, verde-azulado da firma.$(br2)A cada amanhecer, a cabeça na folha tira um salário de um baú, barril ou outro recipiente encostado."
+      "text": "Toda manhã a cabeça contratada retira um salário de um baú, barril ou outro recipiente encostado.$(br2)O crachá tem a cor da sua equipe. Sem equipe? Verde-azulado da firma.",
+      "title": "Folha de pagamento"
     },
     {
       "type": "patchouli:text",
-      "text": "Cabeça descarregada por uma semana tira um salário, não sete. Troféu nunca mexe no baú ao lado.$(br2)Pagar na mão duas vezes no dia não adianta: já recebeu hoje."
+      "text": "Troféu não mexe no baú. Uma semana sem carregar a área? A cabeça só retira um salário na volta.$(br2)Pagar duas vezes à mão não adianta.$(br2)$(l)Moral começa em 50.$()$(br)Pago +10$(br)Manhã sem paga −15",
+      "title": "Uma vez ao dia"
     },
     {
       "type": "patchouli:text",
-      "text": "Começa em 50; +10 pago, -15 sem paga.$(br)$(l)Engajado$(), 75-100: queixo erguido$(br)$(l)Satisfeito$(), 40-74$(br)$(l)Desmotivado$(), 15-39: murcha, olha de lado$(br)$(l)Queixa Formal$(): abaixo de 15 em dois amanheceres. Vira para a parede e para; bolo ou 40 de moral encerra.",
-      "title": "Formulário 40-M"
+      "text": "$(l)75–100$() Engajado, queixo erguido$(br)$(l)40–74$() Satisfeito$(br)$(l)15–39$() Desmotivado, olha de lado e murcha.$(br2)Abaixo de 15 por duas manhãs? Queixa. Para e encara a parede. Dê bolo ou volte a 40.",
+      "title": "40-M · Moral"
     },
     {
       "type": "patchouli:text",
-      "text": "Cabeças em estações: Satisfeito.$(br)O aldeão do Suporte de Funcionário, pela paga: hoje e ontem, Engajado; só hoje, Satisfeito; sem paga 1-2 dias, Desmotivado; 3 ou mais, Queixa Formal.",
-      "title": "Formulário 40-M (2)"
+      "text": "Estações mostram Satisfeito. O $(l:headinajar:research/staff)aldeão no suporte$(/l) depende da paga.$(br2)Hoje e ontem → Engajado$(br)Hoje → Satisfeito$(br)1–2 dias sem paga → Desmotivado$(br)3+ sem paga → Queixa",
+      "title": "Nas estações"
     },
     {
       "type": "patchouli:text",
-      "text": "Cabeça de aldeão nunca recebe na mão: esmeralda na mão abre as trocas, como sempre. O almoço a contrata, e também slimes, ghasts, girinos e os outros sem salário."
+      "text": "Não pague aldeão à mão. A esmeralda abre as trocas. Contrate com $(l:headinajar:staffing/desk)almoço$(/l).$(br2)Também vale para slimes, ghasts, girinos e outros sem salário.$(br2)$(o)Pizza não é aumento.$()",
+      "title": "Casos especiais"
     },
     {
       "type": "patchouli:text",
-      "text": "Ao amanhecer, no almoço: comeu, +5 (até 60); com fome, -5 (até 30).$(br)Colega do departamento a até 8: +2. Rival a até 4: -5. Algo que detesta: -5.$(br)A qualquer hora: bolo, +40, um por dia; amostra, -10.",
-      "title": "Formulário 40-M (3)"
+      "text": "$(l)Ao amanhecer$()$(br)Alimentado +5 até 60$(br)Com fome −5 até 30$(br)Colega do setor a até 8 blocos +2$(br)Rival a até 4 −5$(br)Desagrado −5$(br2)$(l)A qualquer hora$()$(br)Bolo +40 uma vez por dia$(br)$(l:headinajar:research/library)Amostra$(/l) −10",
+      "title": "Variação diária"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Detesta$(): panda, trovão; abelha, enderman, chuva; urso-polar, calor; zumbi, afogado, aldeão zumbi, esqueleto, espectro, céu aberto; blaze, chuva, água; marchador, fora do Nether; golem de neve, calor, chuva; hoglin, fungo distorcido."
+      "text": "$(l)Trovão$() Panda$(br)$(l)Chuva$() Abelha, enderman, blaze, golem de neve$(br)$(l)Calor$() Urso-polar, golem de neve$(br)$(l)Céu aberto$() Zumbi, afogado, aldeão zumbi, esqueleto, phantom$(br)$(l)Água$() Blaze$(br)$(l)Lavagante$() Fora do Nether",
+      "title": "Desagrados"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Rivais$(): aldeão e aldeão zumbi, saqueador ou vindicador; esqueleto e lobo; piglin e esqueleto-wither; creeper e gato ou jaguatirica; aranha e tatu.$(br2)$(o)Festa da pizza não é aumento.$()"
+      "text": "$(l)Hoglin$() Fungo distorcido$(br)$(l)Rivais$()$(br)Aldeão e aldeão zumbi, saqueador ou vindicador$(br)Esqueleto e lobo$(br)Piglin e esqueleto wither$(br)Creeper e gato ou jaguatirica$(br)Aranha e tatu",
+      "title": "Separe"
     }
   ]
 }

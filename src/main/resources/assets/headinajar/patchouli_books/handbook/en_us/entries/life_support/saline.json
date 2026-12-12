@@ -7,15 +7,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:saline_bottle",
-      "text": "Made by hand, two bottles of 250 mB each. The chair wants four."
+      "text": "Craft twice for the chair. Each batch gives 2 bottles of 250 mB. You need 4."
     },
     {
       "type": "patchouli:text",
-      "text": "A jar holds 1,000 mB. Your head uses 1 mB per 12 s while you are the jar or it is set down: 3 h 20 min a full jar. In the Head Satchel or a Cradle, none.$(br2)Top up: use a bottle on your placed head, or the jar menu's feed slot."
+      "text": "Use a bottle on your placed head or in the jar menu's feed slot.$(br2)A full basic jar lasts $(l)3 h 20 min$() on 1,000 mB. It uses 1 mB per 12 s as a jar or when placed. In the Head Satchel or Cradle it uses none.",
+      "title": "Top up"
     },
     {
       "type": "patchouli:text",
-      "text": "The $(item)Saline Mixer$(): 1,000 mB of water, a sugar, a kelp, a redstone and 2,000 FE make 1,000 mB in 10 s. Water by bucket or pipe.$(br2)It fills glass bottles in its slot. An empty bucket takes a bucketful, for Cradle and Printer."
+      "text": "$(l)Load the mixer$()$(li)1,000 mB of water by bucket or pipe$(li)1 sugar, 1 kelp and 1 redstone dust$(li)2,000 FE$(br2)In 10 s you get 1,000 mB. Put glass bottles in its slot or use an empty bucket for the Cradle or Printer.",
+      "title": "Saline Mixer"
     }
   ]
 }

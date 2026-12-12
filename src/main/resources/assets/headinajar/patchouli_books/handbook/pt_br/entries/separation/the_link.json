@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Conectado, você anda no corpo e enxerga pela câmera. A barra mostra LINK %%, atraso, qual ponta você é e a distância.$(br2)O sinal é pleno até metade do alcance dos óculos, 0 no limite. Com a cabeça na bolsa: 100%%."
+      "text": "$(l)Enquanto no corpo$()$(br)A barra mostra sinal, atraso e distância. A seta aponta para a cabeça.$(br2)O sinal é total até a metade do alcance dos óculos. No limite, ele zera. Na bolsa, fica em 100%%."
     },
     {
       "type": "patchouli:text",
-      "text": "Água, rocha funda, trovoada, portais e Escuridão enfraquecem. Abaixo de 20%%, cliques se perdem; 5 s em 0%% e você acorda na cabeça.$(br)A tecla de troca, $(k:key.headinajar.swap), leva do corpo à cabeça sempre, mas de volta só acima de 20%%."
+      "text": "Água, rocha profunda, trovões, portais e Escuridão reduzem o sinal. Abaixo de 20%%, cliques falham. Com 5 s a zero, você volta ao pote.$(br2)Troque com $(k:key.headinajar.swap). Volte acima de 20%%.",
+      "title": "Sinal fraco"
     }
   ]
 }

@@ -59,7 +59,7 @@ public class BodyPrinterMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        return id == 0 && player instanceof ServerPlayer server && player.level().getBlockEntity(pos()) instanceof BodyPrinterBlockEntity printer
+        return id == 0 && player instanceof ServerPlayer server && machine(player) instanceof BodyPrinterBlockEntity printer
                 && printer.start(server);
     }
 }

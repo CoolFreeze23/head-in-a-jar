@@ -141,7 +141,7 @@ public class FormRepairGameTests {
     }
 
     @GameTest(template = "platform")
-    public static void somethingLeftFloatingComesDown(GameTestHelper h) {
+    public static void gravityIsRestoredOnlyOnRequest(GameTestHelper h) {
         ServerPlayer p = player(h, FLOOR);
         FormActions.detach(p, 3);
         fit(p, ModuleType.TELEKINESIS);
@@ -152,12 +152,15 @@ public class FormRepairGameTests {
         h.assertTrue(state(p).heldEntity() == cow.getId(), "the cow was not grabbed");
         key(p, Network.Action.ABILITY);
         h.assertTrue(state(p).heldEntity() < 0, "still holding");
-        h.assertFalse(cow.isNoGravity(), "a cow left floating was let go floating again");
-        // a player left floating by the old hold lands when they log in
+        h.assertTrue(cow.isNoGravity(), "a lift removed a pre-existing gravity flag");
+        // No marker distinguishes an old stranded target from intentional mod-managed flight.
         ServerPlayer floated = player(h, FLOOR.west(2));
         floated.setNoGravity(true);
         NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedInEvent(floated));
-        h.assertFalse(floated.isNoGravity(), "a floating player stayed floating after logging in");
+        h.assertTrue(floated.isNoGravity(), "login cleared another mod's gravity flag");
+        var server = p.getServer();
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "headoffice restoregravity " + cow.getUUID());
+        h.assertFalse(cow.isNoGravity(), "operator could not restore a legacy target's gravity");
         // a machine or a chest stays put, and says so
         h.setBlock(FLOOR.east(3).south(2), Blocks.CHEST);
         place(h, p, FLOOR.east(3), 0, 0);

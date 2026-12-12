@@ -6,23 +6,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Movimento$()$(li)Molas Saltadoras: 60%%, 100 FE por pulo$(li)Pernas de Aranha: 80%%, sobem degraus$(li)Ventosas: escalam paredes$(li)Hélice: voa, 25 FE/t$(li)Jato d'Água: permite nadar, 50 FE/t"
+      "text": "$(l)Velocidade$()$(li)Molas Saltadoras a 60%%, 100 FE/pulo.$(li)Pernas de Aranha sobem blocos a 80%% da velocidade.$(li)Ventosas escalam paredes.$(li)Voe com Hélice, 25 FE/t.$(li)Nade com Jato d'Água, 50 FE/t."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Rodinhas$(): $(k:key.headinajar.drive) baixa; metade da velocidade, 10 FE/t andando.$(br2)Sem Rodinhas, a mesma tecla tomba o pote para rolar, bem devagar, de graça."
+      "text": "Aperte $(k:key.headinajar.drive) para baixar as $(l)Rodinhas$(). Ande à metade da velocidade por 10 FE/t em movimento.$(br2)Sem Rodinhas, a mesma tecla tomba o pote para rolar. Devagar e de graça. Sem reembolso.",
+      "title": "Ao volante"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Alcance$()$(li)Broca: o braço minera 6x mais rápido$(li)Ímã: puxa itens a 6 blocos$(li)Módulo de Telecinese: $(k:key.headinajar.ability) agarra (500 FE) e segura (50 FE/t); atacar arremessa (2.000 FE). Não precisa de braço."
+      "text": "$(l)Broca$()$(br)O braço minera 6x mais rápido.$(br)$(l)Ímã$() atrai itens a até 6 blocos.$(br2)$(l)Telecinese$()$(br)Dispensa braço. Use $(k:key.headinajar.ability) para agarrar por 500 FE. Segure por 50 FE/t. Ataque para lançar por 2.000 FE.",
+      "title": "Alcance"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Defesa$()$(li)Blindagem: +6 armadura$(li)Escudo Térmico: sem dano de fogo, 100 FE/t$(li)Tampa de Choque: dá choque, 500 FE$(li)Giroscópio Autonivelante: sem repulsão$(li)Laser Lacrimal: $(k:key.headinajar.secondary), 4 de dano, 1.500 FE"
+      "text": "$(l)Blindagem$() dá 6 de armadura.$(br)$(l)Escudo Térmico$()$(br)Evite dano de fogo por 100 FE/t.$(br2)$(l)Tampa de Choque$()$(br)Choque no agressor por 500 FE.$(br2)$(l)Giroscópio Autonivelante$() evita a repulsão.",
+      "title": "Defesa"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Manutenção$()$(li)Antena Central: +50%% de alcance$(li)Reciclador de Soro: metade$(li)Farol de Chamado do Corpo: ele vem a você, 10 FE/t$(li)Monitor de Sinais Vitais: vida do corpo$(br2)O resto: veja as dicas."
+      "text": "$(l)Laser Lacrimal$()$(br)Aperte $(k:key.headinajar.secondary) para causar 4 de dano por 1.500 FE.$(br2)$(l)Farol de Chamado do Corpo$()$(br)O corpo vem a pé por 10 FE/t.$(br2)$(l)Monitor de Sinais Vitais$() exibe a vida do corpo.",
+      "title": "Em serviço"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Antena Central$()$(br)Com carga, ganhe 50%% de alcance no elo.$(br2)$(l)Reciclador de Soro$()$(br)Gaste metade do soro.$(br2)Para os demais módulos, leia as dicas dos itens.",
+      "title": "Manutenção"
     }
   ]
 }

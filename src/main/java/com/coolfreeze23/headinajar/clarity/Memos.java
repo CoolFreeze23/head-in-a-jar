@@ -6,6 +6,8 @@ import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.module.ModuleType;
+import com.coolfreeze23.headinajar.staff.work.Workforce;
+import com.coolfreeze23.headinajar.supplier.Lines;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.ClickEvent;
@@ -121,7 +123,11 @@ public final class Memos {
         /** The first Wellness Point marked (4.8). */
         WELLNESS("staffing/workforce"),
         // 0.8.4, Downsizing: the first time a player is admitted to the Downsizing Tank
-        DOWNSIZING("life_support/downsizing_tank");
+        DOWNSIZING("life_support/downsizing_tank"),
+        /** A choice across departments, with no single handbook destination. */
+        NEXT_JOBS(""),
+        /** The three old cases are separate from the 77-species census. */
+        SEALED_FILES("research/fossil_record");
 
         public final String entry;
 
@@ -190,6 +196,33 @@ public final class Memos {
     }
 
 
+    private static boolean earned(ServerPlayer player, String id) {
+        var holder = player.server.getAdvancements().get(HeadInAJar.id(id));
+        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
+    }
+
+    /** One optional invitation, naming only projects that still have a first step for this player. */
+    static void offerJobs(ServerPlayer player) {
+        List<Component> jobs = new ArrayList<>();
+        if (Workforce.enabled() && !earned(player, "non_human_resources") && !sent(player, Memo.FIRST_HIRE)) {
+            jobs.add(Lines.of("memo.headinajar.job.hire", Component.translatable("item.headinajar.staff_lanyard")));
+        }
+        if (!earned(player, "apology_to_the_cow") && !earned(player, "out_for_blood") && !earned(player, "spliced")) {
+            jobs.add(Lines.of("memo.headinajar.job.sample", Component.translatable("item.headinajar.syringe"),
+                    Component.translatable("block.headinajar.centrifuge")));
+        }
+        if (!earned(player, "gantry") && !earned(player, "assembled")) {
+            jobs.add(Lines.of("memo.headinajar.job.gantry", Component.translatable("block.headinajar.assembly_gantry")));
+        }
+        if (jobs.isEmpty()) return;
+        MutableComponent choices = Component.empty();
+        for (int i = 0; i < jobs.size(); i++) {
+            if (i > 0) choices.append(" ");
+            choices.append(jobs.get(i));
+        }
+        send(player, Memo.NEXT_JOBS, choices);
+    }
+
     /** The saved int that holds a memo's bit. */
     public static String field(Memo memo) {
         return memo.ordinal() < 32 ? SENT : SENT_MORE;
@@ -236,7 +269,7 @@ public final class Memos {
     public static MutableComponent line(Memo memo, Object... args) {
         MutableComponent text = Component.translatable("memo.headinajar.from").withStyle(ChatFormatting.GOLD)
                 .append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of(memo.key(), args).withStyle(ChatFormatting.WHITE));
-        if (Handbook.patchouli()) {
+        if (!memo.entry.isEmpty() && Handbook.patchouli()) {
             String target = HeadInAJar.MOD_ID + ":" + memo.entry;
             text.append(" ").append(Component.translatable("memo.headinajar.link").withStyle(s -> s.withColor(ChatFormatting.AQUA)
                     .withUnderlined(true)

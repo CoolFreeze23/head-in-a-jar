@@ -7,26 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:surgical_saw",
-      "text": "Use it on a creature at half its health or less: the body stays up as a $(l)host$(). With a jar in your off hand, you keep the $(l)head$()."
+      "text": "Use the saw on a mob at half health or less. You need hands.$(br2)$(l)Off hand$()$(br)No jar → $(l:headinajar:staffing/riding)host body$(/l)$(br)Empty jar → $(l:headinajar:staffing/desk)head$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Who Gives What$()$(br)Any jar takes a head, and the body falls.$(br)$(l)Head only$(), in a jar, which takes all of it: slime, magma cube, shulker, vex, bee, silverfish, endermite, tadpole.",
-      "title": "Form 4-S"
+      "text": "Use a Life Support Jar that fits the head. The body falls.$(br2)These go in whole and need a jar every time.$(br2)Slime, magma cube, shulker, vex, bee, silverfish, endermite, tadpole.",
+      "title": "4-S · Pick one"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Big heads$(): a Reinforced Life Support Jar or bigger for a warden, elder guardian, hoglin, zoglin, sniffer or medium slime; an Executive one for a ghast, ravager or big slime.",
-      "title": "Form 4-S (2)"
+      "text": "$(l)Reinforced or up$()$(br)Warden, elder guardian, hoglin, zoglin, sniffer.$(br2)$(l)Executive$()$(br)Ghast or ravager.$(br2)$(l)Slime or magma cube$()$(br)Size 2 needs Reinforced. Size 4+ needs Executive.",
+      "title": "Large heads"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Neither$(): the Dragon, the Wither, other bosses, babies, named creatures, other people's pets, hosts, armour stands.$(br)A refused cut costs nothing: no jar, no wear.",
-      "title": "Form 4-S (3)"
+      "text": "No players, bosses (including the Dragon and Wither), babies, name-tagged mobs, other people's pets, hosts or armour stands.$(br2)No cut, no wear. You keep your jar.",
+      "title": "Refused cuts"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Snow golem$(): the first cut takes its pumpkin off. Saw again for the head.$(br2)$(l)Babies$(): come back when it is grown. A server may allow them."
+      "text": "$(l)Snow golem$()$(br)First use removes the pumpkin. Use it again for the head.$(br2)$(l)Babies$()$(br)Come back when they're grown, unless the server allows it.$(br2)A $(l:headinajar:staffing/personnel)staff name$(/l) is not a name tag.",
+      "title": "Exceptions"
     }
   ]
 }

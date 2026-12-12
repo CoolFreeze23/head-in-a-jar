@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)Básico: 3 espaços, 100 kFE, 1.000 mB, 10 de vidro$(li)Compacto: igual, do tamanho da cabeça$(li)Reforçado: 5, 250 kFE, 1.500 mB, 20 vidro$(li)Executivo: 7, 500 kFE, 2.000 mB, 30 vidro$(br)A cadeira aceita todos."
+      "text": "$(l)A cadeira aceita$()$(li)Básico, 3 encaixes. 100 kFE, 1.000 mB, 10 de vidro.$(li)Compacto, igual, do tamanho da cabeça.$(li)Reforçado, 5. 250 kFE, 1.500 mB, 20 de vidro.$(li)Executivo, 7. 500 kFE, 2.000 mB, 30 de vidro."
     }
   ]
 }

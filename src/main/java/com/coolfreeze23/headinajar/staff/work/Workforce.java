@@ -108,6 +108,31 @@ public final class Workforce {
                 || com.coolfreeze23.headinajar.form.HeadRegistry.get(player).trusts(employer, player));
     }
 
+    /** Shared gear and proceeds may only change hands during active employment. */
+    public static boolean mayExchange(Mob worker, ServerPlayer player) {
+        WorkerData d = data(worker);
+        return d != null && d.state != WorkerData.State.NOTICE && worker.isAlive()
+                && player.isAlive() && !player.isSpectator() && mayOrder(worker, player);
+    }
+
+    /** A personal order can wait for its old clock, but can never run at a different one. */
+    static void reconcileCard(Mob mob, WorkerData d) {
+        if (d.card.isEmpty() || d.clock == null || !(mob.level() instanceof ServerLevel level)) return;
+        Order.Card card = Order.card(d.card);
+        if (card == null || card.order().clock().isEmpty() || card.order().clock().get().equals(d.clock)) return;
+        var former = Sites.clock(level, card.order().clock().get());
+        ItemStack order = d.card;
+        if (former == null || !d.employer.equals(former.owner()) || !former.returnCard(order)) {
+            mob.spawnAtLocation(order);
+        }
+        d.card = ItemStack.EMPTY;
+        if (d.state == WorkerData.State.ON_JOB) {
+            com.coolfreeze23.headinajar.staff.work.jobs.Jobs.end(mob, d);
+            d.dropTask();
+            d.state = WorkerData.State.TO_CLOCK;
+        }
+    }
+
     public static boolean enabled() {
         return Config.get(Config.STAFF_ENABLED, true);
     }
@@ -148,6 +173,18 @@ public final class Workforce {
     }
 
     private static void step(Mob mob, WorkerData d) {
+        if (d.checkCollapse && mob.level() instanceof ServerLevel level) {
+            d.checkCollapse = false;
+            if (WorkerIndex.get(level.getServer()).takeCollapse(mob.getUUID())) {
+                StaffFile f = Staff.of(mob);
+                if (f != null && f.staff()) {
+                    f.morale = com.coolfreeze23.headinajar.staff.Strikes.COLLAPSED_MORALE;
+                    if (f.morale >= com.coolfreeze23.headinajar.staff.Band.DISENGAGED_AT) f.lowDawns = 0;
+                    mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+                    if (d.state != WorkerData.State.DETAIL) Picket.backToWork(mob, d);
+                }
+            }
+        }
         if (d.state == WorkerData.State.NOTICE) {
             LetGo.tick(mob, d);
             return;
@@ -316,6 +353,10 @@ public final class Workforce {
     public static WorkerData hire(ServerPlayer player, Mob mob) {
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
+        // Hiring can beat the 100-tick nursery poll. Finish the graduate record before generic grading.
+        if (!mob.isBaby() && mob.getPersistentData().contains(com.coolfreeze23.headinajar.airship.Graduates.TAG)) {
+            com.coolfreeze23.headinajar.airship.Graduates.grewUp(level, mob);
+        }
         StaffFile f = Staff.register(mob, player, "hired", true);
         boolean fresh = false;
         if (f != null) {
@@ -390,16 +431,15 @@ public final class Workforce {
         calm(level, mob);
         keepRange(mob);
         StaffFile f = Staff.of(mob);
-        // on the payroll from today, as a hire is (a head already on it keeps its morale and pay record)
+        // Only a new employee gets the first day covered. Reseating keeps the head's actual wage record.
         if (f != null) {
-            long day = Staff.day(level);
             f.left = null;
             if (!f.staff()) {
                 f.morale = StaffBlocks.START;
                 f.lowDawns = 0;
+                f.paidThrough = Math.max(f.paidThrough, d.hiredDay);
+                f.lastDawn = Math.max(f.lastDawn, d.hiredDay);
             }
-            f.paidThrough = Math.max(f.paidThrough, day);
-            f.lastDawn = Math.max(f.lastDawn, day);
             mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
         }
         WorkerIndex.get(level.getServer()).seen(employer, mob.getUUID(), f == null ? 0 : f.number,
@@ -425,13 +465,7 @@ public final class Workforce {
         }
         Sites.leave(level, d.clock, mob.getUUID());
         WorkerIndex.get(level.getServer()).remove(d.employer, mob.getUUID());
-        if (d.detail != null) {
-            ServerPlayer lead = level.getServer().getPlayerList().getPlayer(d.detail);
-            if (lead != null) {
-                java.util.List<UUID> roll = new java.util.ArrayList<>(Detail.members(lead));
-                if (roll.remove(mob.getUUID())) Detail.save(lead, roll, Detail.mode(lead));
-            }
-        }
+        Detail.depart(mob, d);
         d.dropTask();
         release(mob);
     }
@@ -455,6 +489,7 @@ public final class Workforce {
         WorkerData d = data(mob);
         if (d == null) return;
         d.clock = clock;
+        reconcileCard(mob, d);
         d.dropTask();
         d.state = WorkerData.State.TO_CLOCK;
         d.status = "staff.headinajar.status.waiting";
@@ -555,13 +590,7 @@ public final class Workforce {
         level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), WorkSounds.LANYARD_OFF.get(), SoundSource.NEUTRAL, 1, 1);
         com.coolfreeze23.headinajar.Advance.grant(by, "restructuring");
         // off its detail at once (its player's roll loses it)
-        if (d.detail != null) {
-            ServerPlayer lead = level.getServer().getPlayerList().getPlayer(d.detail);
-            if (lead != null) {
-                java.util.List<UUID> roll = new java.util.ArrayList<>(Detail.members(lead));
-                if (roll.remove(mob.getUUID())) Detail.save(lead, roll, Detail.mode(lead));
-            }
-        }
+        Detail.depart(mob, d);
         Quirks.offDuty(mob);
         d.state = WorkerData.State.NOTICE;
         d.noticeUntil = level.getGameTime() + NOTICE_TICKS;

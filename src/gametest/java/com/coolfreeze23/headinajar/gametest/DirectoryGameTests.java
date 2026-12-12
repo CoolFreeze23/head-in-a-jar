@@ -256,6 +256,15 @@ public class DirectoryGameTests {
             Directory.file(server, key, EntityType.GIANT, Stamp.SAMPLED, "p");
             h.assertTrue(SawTableGameTests.earned(h, p, "off_the_books") && SawTableGameTests.earned(h, q, "off_the_books"), "filing a giant did not earn Off the Books for both");
 
+            Directory.file(server, key, EntityType.ILLUSIONER, Stamp.SAMPLED, "q");
+            Directory.file(server, key, EntityType.ZOMBIE_HORSE, Stamp.JARRED, "p");
+            h.assertTrue(Memos.told(p, Memos.Memo.SEALED_FILES) == 0, "a jar was accepted in place of a sealed sample");
+            Directory.file(server, key, EntityType.ZOMBIE_HORSE, Stamp.SAMPLED, "p");
+            Directory.login(q);
+            for (ServerPlayer m : List.of(p, q)) {
+                h.assertTrue(Memos.told(m, Memos.Memo.SEALED_FILES) == 1, "sealed file resolution missing or repeated");
+            }
+            h.assertTrue(Memos.told(r, Memos.Memo.SEALED_FILES) == 0, "the resolution went to another team");
             // nothing reached the player outside the team
             h.assertTrue(Memos.told(r, Memos.Memo.DIRECTORY_TEN) == 0 && !SawTableGameTests.earned(h, r, "headhunter")
                     && !SawTableGameTests.earned(h, r, "complete_census") && !SawTableGameTests.earned(h, r, "off_the_books"), "a player outside the team was rewarded");

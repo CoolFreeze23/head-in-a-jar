@@ -6,12 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Bem-vindo à $(l)Sede$(). A Noggin & Sons tira sua cabeça, a mantém viva num pote e deixa seu corpo seguir sem ela.$(br2)Perdeu este manual? Um livro e uma $(item)Mistura de Aço Cirúrgico$() fazem outro."
+      "text": "Boas-vindas à Noggin & Sons. Após a operação, você anda com o corpo e a cabeça fica num pote.$(br2)Consulte a $(l:headinajar:orientation/shopping_list)Lista de Compras$(/l). É mais fácil fabricar tudo enquanto ainda tem mãos."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Funda Aço Cirúrgico.$(li)Monte uma Pilha Galvânica e alimente-a.$(li)Faça 4 Soros.$(li)Monte e carregue a Cadeira de Separação.$(li)Sente, assine, pegue a cabeça.$(br)A Lista de Compras diz o que trazer.",
-      "title": "Seu Primeiro Dia"
+      "text": "1. Funda 24 lingotes de aço.$(br)2. Abasteça a $(l:headinajar:facilities/galvanic_pile)Pilha Galvânica$(/l).$(br)3. Faça 4 frascos de $(l:headinajar:life_support/saline)Soro Craniano$(/l).$(br)4. Prepare $(l:headinajar:separation/the_chair)a cadeira$(/l) e assine.$(br2)Outra cópia? Junte livro e Mistura de Aço Cirúrgico.",
+      "title": "Primeiro dia"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Veja as receitas",
+      "text": "Abra o livro de receitas na bancada. Pegue um lingote de aço cirúrgico para liberar cadeira e peças.$(br2)Separe-se para itens do pote. Coloque um Pórtico para peças de mecha."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Filiais fechadas",
+      "text": "Procure a placa de pote em filiais e quiosques. Abra o barril. Pincele o cascalho suspeito para achar o estandarte e uma pista da DORIS.$(br2)A integração é opcional. O telhado também."
     }
   ]
 }

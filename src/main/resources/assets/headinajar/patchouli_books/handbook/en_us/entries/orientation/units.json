@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)FE$(): energy.$(br)$(l)kFE$(): 1,000 FE.$(br)$(l)FE/t$(): FE per tick; 20 ticks make a second.$(br)$(l)mB$(): a thousandth of a bucket. A bottle of saline is 250 mB.$(br2)All times are real time.$(br2)$(o)DOLORES notes: one head per employee.$()"
+      "text": "$(l)Power$()$(br)1 kFE = 1,000 FE.$(br)FE/t means energy per tick. At 20 ticks a second, 20 FE/t gives 400 FE a second.$(br2)$(l)Saline$()$(br)1 bottle = 250 mB.$(br)4 bottles = 1 bucket = 1,000 mB."
     }
   ]
 }

@@ -58,13 +58,14 @@ public final class SecondedGolems {
         UUID employer = d.employer;
         ItemStack head = Secondment.takeHead(host, d, "retired_in_place");
         Vec3 top = Vec3.atBottomCenterOf(statue).add(0, 1.1, 0);
-        RedundancyPackageEntity.launch(level, top, new Vec3(0, 0.3, 0), host.getYRot(), head, employer);
+        boolean launched = RedundancyPackageEntity.launch(level, top, new Vec3(0, 0.3, 0), host.getYRot(), head, employer) != null;
         d.collar = false;
         net.minecraft.world.entity.item.ItemEntity collar = new net.minecraft.world.entity.item.ItemEntity(level, top.x, top.y, top.z,
                 new ItemStack(SecondRegistry.SECONDMENT_COLLAR.get()));
-        level.addFreshEntity(collar);
+        if (!level.addFreshEntity(collar)) com.coolfreeze23.headinajar.item.RecoveryDrops.defer(level, statue.above(), collar.getItem());
+        if (!launched) return;
         ServerPlayer boss = employer == null ? null : level.getServer().getPlayerList().getPlayer(employer);
         if (boss != null) boss.sendSystemMessage(Component.translatable("chat.headinajar.copper.retired_in_place", name, statue.getX(), statue.getY(), statue.getZ()));
-        EVENTS.add("retired " + statue.toShortString());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("retired " + statue.toShortString());
     }
 }

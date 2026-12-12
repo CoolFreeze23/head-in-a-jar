@@ -432,6 +432,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         client = player.getUUID();
         clientName = player.getGameProfile().getName();
         progress = 0;
+        toldWaiting = false;
         setChanged();
         // undead at an open doorstep in daylight: printed anyway, with a word to whoever collects it
         if (v != null && PrintCatalogue.burnsAt(printType, level, worldPosition.relative(front()))) {
@@ -457,7 +458,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
             printer.setChanged();
             return;
         }
-        // a species print whose species left the world with its mod: the job is called off and the template handed back
+        // If the species provider is gone, cancel and return every solid ingredient exactly once.
         if (!printer.printSpecies.isEmpty() && printer.printType == null) {
             printer.cancelJob();
             return;
@@ -476,20 +477,24 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     private void cancelJob() {
-        if (!printTemplate.isEmpty() && items.getStackInSlot(TEMPLATE).isEmpty()) items.setStackInSlot(TEMPLATE, printTemplate);
-        progress = -1;
+        if (!(level instanceof ServerLevel server) || !printing()) return;
+        var refund = consumed();
+        progress = lastProgress = -1;
         client = null;
         clearJob();
         setChanged();
+        for (int i = 0; i < refund.size(); i++) {
+            ItemStack left = items.insertItem(i < NEED.length ? i : TEMPLATE, refund.get(i), false);
+            if (!left.isEmpty()) MachineRecovery.drop(server, worldPosition, left);
+        }
     }
 
     /** The owner told that their finished body waits, this time they had one on (not saved: told again after a reload). */
     private boolean toldWaiting;
 
     /**
-     * The print is done. A body comes out for a head in a jar (or one away from the game, who takes it on when back as a
-     * jar); for an owner who has their head on again, or is out in another body, it stays in the vat, and they are told
-     * so once, until they are a jar again. A printed host comes out for anyone, once its doorstep has room for it.
+     * Hold a personal print until its owner is online and can adopt it. Logging out while wearing another body must
+     * never release the waiting one. A printed host comes out for anyone once its doorstep has room for it.
      */
     private void deliver(ServerLevel level) {
         ServerPlayer owner = client == null ? null : level.getServer().getPlayerList().getPlayer(client);
@@ -497,19 +502,22 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
             deliverSpecies(level, owner);
             return;
         }
-        if (owner != null && !FormActions.state(owner).form().isJarred()) {
+        if (owner == null) return;
+        if (!FormActions.state(owner).form().isJarred()) {
             if (!toldWaiting) com.coolfreeze23.headinajar.feedback.Warnings.warn(owner, 20, "printer.body_waits", Component.translatable("block.headinajar.body_printer"));
             toldWaiting = true;
             return;
         }
-        toldWaiting = false;
-        print(level);
+        print(level, owner);
     }
 
-    /** Holds a finished species print in the vat, saying why once: {@code reason} is a warning id. */
+    /** A finished job draws no further power while waiting for the doorstep or a refused spawn. */
     private void hold(ServerPlayer owner, String reason) {
-        if (!toldWaiting && owner != null) com.coolfreeze23.headinajar.feedback.Warnings.warn(owner, 20, reason, printType.getDescription());
-        toldWaiting = true;
+        if (!toldWaiting && owner != null) {
+            var type = printType == null ? ModRegistry.HEADLESS_BODY.get() : printType;
+            com.coolfreeze23.headinajar.feedback.Warnings.warn(owner, 20, reason, type.getDescription());
+            toldWaiting = true;
+        }
     }
 
     /**
@@ -537,7 +545,6 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
             hold(owner, "printer.doorstep");
             return;
         }
-        toldWaiting = false;
         net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(door), MobSpawnType.MOB_SUMMONED, null);
         // a jockey's mount (or rider) came with it: it goes back where it came from
         Entity vehicle = mob.getVehicle();
@@ -564,7 +571,10 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         data.sync = 0;
         data.printed = true;
         mob.setPersistenceRequired();
-        level.addFreshEntity(mob);
+        if (!level.noCollision(mob) || !level.addFreshEntity(mob)) {
+            hold(owner, "printer.doorstep");
+            return;
+        }
         var file = com.coolfreeze23.headinajar.staff.Staff.register(mob, owner, "printed", true);
         if (owner == null && file != null && client != null) {
             // pressed by someone who has since left: still their employee
@@ -587,7 +597,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         setChanged();
     }
 
-    private void print(ServerLevel level) {
+    private void print(ServerLevel level, ServerPlayer owner) {
         Direction front = front();
         Vec3 at = Vec3.atBottomCenterOf(worldPosition.relative(front));
         HeadlessBody body = new HeadlessBody(ModRegistry.HEADLESS_BODY.get(), level);
@@ -595,15 +605,14 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         body.setYBodyRot(front.toYRot());
         body.setOwner(client, clientName);
         body.setCollar(true);
-        level.addFreshEntity(body);
-        HeadRegistry.get(level.getServer()).setBody(client, new HeadRegistry.Body(body.getUUID(), HeadRegistry.Spot.of(body), false));
-        ServerPlayer owner = level.getServer().getPlayerList().getPlayer(client);
-        if (owner != null) {
-            var state = FormActions.state(owner);
-            // whatever carries the head now (a host, a mecha, a socket), the new body is the one to go back to
-            if (state.form().isJarred()) state.setBody(body.getUUID());
-            owner.displayClientMessage(Component.translatable("message.headinajar.printed"), false);
+        if (!level.noCollision(body) || !level.addFreshEntity(body)) {
+            hold(owner, "printer.doorstep");
+            return;
         }
+        HeadRegistry.get(level.getServer()).setBody(client, new HeadRegistry.Body(body.getUUID(), HeadRegistry.Spot.of(body), false));
+        // Whatever carries the head now (a host, a mecha, a socket), the new body is the one to go back to.
+        FormActions.state(owner).setBody(body.getUUID());
+        owner.displayClientMessage(Component.translatable("message.headinajar.printed"), false);
         level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), SoundSource.BLOCKS, 1, 1);
         level.sendParticles(ParticleTypes.POOF, at.x, at.y + 1, at.z, 20, 0.3, 0.6, 0.3, 0.02);
         progress = -1;

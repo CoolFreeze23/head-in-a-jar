@@ -3,7 +3,6 @@ package com.coolfreeze23.headinajar.clarity;
 import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.GalvanicPileBlockEntity;
-import com.coolfreeze23.headinajar.machine.MachineTopBlock;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,28 +34,21 @@ public final class TakeASeat {
         }
     }
 
-    /** A pile was fed or placed by this player: earned if it is fed now and a chair touches either of its cells. */
+    /** The press has two cells, but PowerBlockEntities.share sends FE only from its base. */
     public static void pileChanged(ServerPlayer player, BlockGetter level, BlockPos pile) {
         if (!fed(level, pile)) return;
-        for (BlockPos cell : new BlockPos[]{pile, pile.above()}) {
-            for (Direction d : Direction.values()) {
-                if (level.getBlockState(cell.relative(d)).is(ModRegistry.SEPARATION_CHAIR.get())) {
-                    Advance.grant(player, EVENT);
-                    return;
-                }
+        for (Direction d : Direction.values()) {
+            if (level.getBlockState(pile.relative(d)).is(ModRegistry.SEPARATION_CHAIR.get())) {
+                Advance.grant(player, EVENT);
+                return;
             }
         }
     }
 
-    /** Whether a chair at this spot touches a fed pile (by the pile's own cell or its top cell). */
+    /** Match the same six neighbours when the chair is placed last. */
     public static boolean touchesFedPile(BlockGetter level, BlockPos chair) {
         for (Direction d : Direction.values()) {
-            BlockPos at = chair.relative(d);
-            if (level.getBlockState(at).getBlock() instanceof MachineTopBlock) {
-                at = MachineTopBlock.machine(level, at);
-                if (at == null) continue;
-            }
-            if (fed(level, at)) return true;
+            if (fed(level, chair.relative(d))) return true;
         }
         return false;
     }

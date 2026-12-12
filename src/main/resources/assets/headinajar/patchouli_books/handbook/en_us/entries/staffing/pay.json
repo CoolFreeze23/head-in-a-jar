@@ -6,42 +6,47 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A placed head is a $(l)trophy$() until someone hires it: by paying its wage by hand (wheat for a cow, two rotten flesh for a zombie) or by giving it $(l:headinajar:staffing/desk)lunch$(/l). Whoever does is its employer."
+      "text": "A placed head starts as a trophy. Hire it with $(l:headinajar:staffing/desk)lunch$(/l) or pay by hand. You become the boss.$(br2)$(l)Cow$() Wheat$(br)$(l)Zombie$() 2 rotten flesh$(br2)Check its $(l:headinajar:staffing/personnel)file$(/l) for the wage."
     },
     {
       "type": "patchouli:text",
-      "text": "Staff wear a badge in the employer's team colour, company teal without one.$(br2)At each dawn a head on the payroll takes one wage from a chest, barrel or other container touching it."
+      "text": "At dawn each hired head collects one wage from a chest, barrel or other container touching it.$(br2)The badge shows your team colour. No team? Company teal.",
+      "title": "Payroll"
     },
     {
       "type": "patchouli:text",
-      "text": "A head left unloaded for a week takes one wage, not seven. A trophy never touches the chest beside it.$(br2)Paying by hand twice in a day does nothing: it was paid today."
+      "text": "A trophy never touches the chest. A head unloaded for a week takes one wage on return.$(br2)Paying twice by hand does nothing.$(br2)$(l)Morale starts at 50.$()$(br)Paid +10$(br)Missed dawn −15",
+      "title": "One per dawn"
     },
     {
       "type": "patchouli:text",
-      "text": "Starts at 50: +10 a wage paid, -15 a dawn unpaid.$(br)$(l)Engaged$(), 75-100: chin up$(br)$(l)Content$(), 40-74$(br)$(l)Disengaged$(), 15-39: sags, looks away$(br)$(l)Grievance$(): under 15 two dawns running. Faces the wall and stops work; a cake or back to 40 ends it.",
-      "title": "Form 40-M: Morale"
+      "text": "$(l)75–100$() Engaged, chin up$(br)$(l)40–74$() Content$(br)$(l)15–39$() Disengaged, slumps and looks away.$(br2)Below 15 two dawns running? Grievance. It faces the wall and stops. Give cake or reach 40 to end it.",
+      "title": "40-M · Morale"
     },
     {
       "type": "patchouli:text",
-      "text": "Heads at stations show Content.$(br)An Employee Mount's villager, by its pay: today and yesterday, Engaged; today, Content; unpaid 1-2 days, Disengaged; 3 or more, Grievance.",
-      "title": "Form 40-M (2)"
+      "text": "Stations show Content. $(l:headinajar:research/staff)Mounted villagers$(/l) go by pay.$(br2)Today and yesterday → Engaged$(br)Today → Content$(br)1–2 days unpaid → Disengaged$(br)3+ unpaid → Grievance",
+      "title": "Station staff"
     },
     {
       "type": "patchouli:text",
-      "text": "A villager head is never paid by hand: an emerald in hand opens its trades, as it always has. Lunch hires it, and slimes, ghasts, tadpoles and the others that draw no wage."
+      "text": "Don't pay a villager by hand. Holding an emerald opens trades. Hire it with $(l:headinajar:staffing/desk)lunch$(/l).$(br2)Lunch also hires slimes, ghasts, tadpoles and others with no wage.$(br2)$(o)Pizza is not a pay rise.$()",
+      "title": "Special cases"
     },
     {
       "type": "patchouli:text",
-      "text": "At dawn, on lunch: fed, +5 (up to 60); hungry, -5 (down to 30).$(br)Colleague of its department within 8: +2. Rival within 4: -5. A dislike: -5.$(br)Any time: cake, +40, once a day; sampled, -10.",
-      "title": "Form 40-M (3)"
+      "text": "$(l)At dawn$()$(br)Fed +5 up to 60$(br)Hungry −5 down to 30$(br)Same department within 8 blocks +2$(br)Rival within 4 −5$(br)Dislike −5$(br2)$(l)Any time$()$(br)Cake +40 once daily$(br)$(l:headinajar:research/library)Sample$(/l) −10",
+      "title": "Daily changes"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Dislikes$(): panda, thunder; bee, enderman, rain; polar bear, heat; zombie, drowned, zombie villager, skeleton, phantom, open sky; blaze, rain, water; strider, outside the Nether; snow golem, warmth, rain; hoglin, warped fungus."
+      "text": "$(l)Thunder$() Panda$(br)$(l)Rain$() Bee, enderman, blaze, snow golem$(br)$(l)Heat$() Polar bear, snow golem$(br)$(l)Open sky$() Zombie, drowned, zombie villager, skeleton, phantom$(br)$(l)Water$() Blaze$(br)$(l)Strider$() Outside Nether",
+      "title": "Dislikes"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Rivals$(): villager and zombie villager, pillager or vindicator; skeleton and wolf; piglin and wither skeleton; creeper and cat or ocelot; spider and armadillo.$(br2)$(o)A pizza party is not a pay rise.$()"
+      "text": "$(l)Hoglin$() Warped fungus$(br)$(l)Rivals$()$(br)Villager vs zombie villager, pillager or vindicator$(br)Skeleton vs wolf$(br)Piglin vs wither skeleton$(br)Creeper vs cat or ocelot$(br)Spider vs armadillo",
+      "title": "Keep apart"
     }
   ]
 }

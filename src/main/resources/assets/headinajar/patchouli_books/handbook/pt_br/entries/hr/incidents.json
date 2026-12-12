@@ -6,18 +6,18 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Incidente 0311: Mecha destruído$()$(br2)Abaixo de 10%% de vida, o Paraquedas Dourado lançou o piloto. Destruído de uma vez, o mecha também o lança, com um tranco no vidro; metade dos módulos sobra. Próximo: um Remendo de Vidro.",
-      "title": "Ocorrência"
+      "text": "Com menos de 10%% de vida no mecha, o Paraquedas Dourado ejeta o piloto.$(br2)Perda total ejeta, fere o vidro e salva uns 50%% dos módulos.$(br2)$(l)Agora$() Use um Remendo de Vidro.",
+      "title": "0311 · Perda total"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incidente 0451: Cabeça no fogo$()$(br2)O vidro perdeu um ponto por segundo até quebrar: morte de verdade. Da próxima vez: busque na hora com a Bolsa de Cabeça, ou instale um Escudo Térmico.",
-      "title": "Ocorrência"
+      "text": "$(l)Cabeça no fogo$()$(br)O vidro perdeu um ponto por segundo até quebrar. Morte de verdade.$(br2)$(l)Na próxima$()$(br)Busque na hora com a Bolsa de Cabeça ou instale um $(l:headinajar:jar/modules)Escudo Térmico$(/l).",
+      "title": "0451 · Incêndio"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incidente 0517: Corpo morto$()$(br2)Um corpo deixado em pé foi morto e virou cadáver. Próximo: o Entregador, depois um Kit de Sutura. O Monitor de Sinais Vitais mostra sua vida.$(br2)$(o)Pêsames do RH.$()",
-      "title": "Ocorrência"
+      "text": "$(l)Corpo morto$()$(br)Sem supervisão, o corpo morreu e virou $(l:headinajar:getting_home/corpses)cadáver$(/l).$(br2)$(l)Agora$()$(br)Chame o $(l:headinajar:getting_home/courier)Entregador$(/l). Use o $(l:headinajar:getting_home/suture)Kit de Sutura$(/l). O Monitor de Sinais Vitais exibe a vida do corpo.$(br2)$(o)Pêsames do RH.$()",
+      "title": "0517 · Corpo"
     }
   ]
 }

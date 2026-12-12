@@ -46,7 +46,7 @@ public final class LockerGuard {
         if (!(event.getPlayer() instanceof ServerPlayer player) || event.getLevel().isClientSide()) return;
         BlockPos pos = locker(event.getLevel(), event.getPos());
         if (pos == null) return;
-        if (!(event.getLevel().getBlockEntity(pos) instanceof BodyLockerBlockEntity locker) || locker.mayBreak(player)) return;
+        if (!(event.getLevel().getBlockEntity(pos) instanceof BodyLockerBlockEntity locker) || locker.mayBreak(player) && locker.readable(player.serverLevel())) return;
         event.setCanceled(true);
         Hold before = HOLDS.put(player.getUUID(), new Hold(pos.immutable(), player.serverLevel().getGameTime(), true));
         if (before == null || !before.held() || !before.locker().equals(pos)) locker.refuseBreak(player);

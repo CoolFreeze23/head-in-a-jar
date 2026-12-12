@@ -153,7 +153,7 @@ public final class HopperNet {
      * against gravity, then Slow Falling's gentle sink, stopped by a block overhead and ended by the ground or water.
      */
     public static float deployRate(Player player, net.minecraft.world.phys.Vec3 v) {
-        int touch = ticksToLand(player, v);
+        int touch = ticksToLand(player, v, SNAP + OPEN_BEFORE);
         int room = touch - OPEN_BEFORE;
         if (room >= SNAP) return 1;
         if (room * FASTEST < SNAP) return 0;
@@ -162,10 +162,14 @@ public final class HopperNet {
 
     /** Ticks until a jar thrown with this velocity from here touches ground or water (at most 600). */
     public static int ticksToLand(Player player, net.minecraft.world.phys.Vec3 v) {
+        return ticksToLand(player, v, 600);
+    }
+
+    private static int ticksToLand(Player player, net.minecraft.world.phys.Vec3 v, int horizon) {
         var level = player.level();
         var box = player.getBoundingBox();
         double vx = v.x, vy = v.y, vz = v.z;
-        for (int t = 1; t < 600; t++) {
+        for (int t = 1; t < horizon; t++) {
             var moved = box.move(vx, vy, vz);
             // blocks only (the machine it left is no floor), and none it starts inside
             if (!level.noBlockCollision(player, moved) && level.noBlockCollision(player, box)) {
@@ -184,7 +188,7 @@ public final class HopperNet {
             vx *= 0.91;
             vz *= 0.91;
         }
-        return 600;
+        return horizon;
     }
 
     public static boolean open(Player player) {

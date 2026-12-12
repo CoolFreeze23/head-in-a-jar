@@ -120,11 +120,12 @@ MODULES['signal_booster'] = dict(
            C('whip_tip', [2.5, -11, -2], [3.5, -10, -1], 'lamp_r', 'blink')],
     locators=[('fx_signal', [0, -6, -7], 'dish')],
     clips={'sustain': {'length': 20, 'loop': 'loop', 'bones': {
-        'whip': {'rotation': [k(0, [0, 0, 0]), k(4, [0, 0, 170], 'easeOutCubic'), k(20, [0, 0, 170])]},
+        # Sustain loops on world time. Keep the antenna deployed between dish sweeps.
+        'whip': {'rotation': [k(0, [0, 0, 170])]},
         'dish': {'rotation': [k(0, [0, -25, 0]), k(10, [0, 25, 0], 'easeInOutSine'), k(20, [0, -25, 0], 'easeInOutSine')]},
         'blink': {'scale': [k(0, [1, 1, 1]), k(10, [0, 0, 0]), k(14, [1, 1, 1])]}}},
            'idle': {'length': 1, 'loop': 'hold', 'bones': {'whip': {'rotation': [k(0, [0, 0, 0])]}}}},
-    motion='a small tilted dish (bright rim, dark bowl, brass feed on a short arm) on a dark box with a whip antenna folded down its side; boosting, the whip swings up over the shoulder, its red tip blinks and the dish sweeps 25 degrees each way')
+    motion='a small tilted dish (bright rim, dark bowl, brass feed on a short arm) on a dark box with a whip antenna folded down its side; boosting, the whip stays raised over the shoulder, its red tip blinks and the dish sweeps 25 degrees each way')
 
 MODULES['solar_skin'] = dict(
     slot='TORSO', verb='sustain',

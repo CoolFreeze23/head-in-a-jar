@@ -1,25 +1,27 @@
 {
-  "name": "Cargos e Avaliações",
+  "name": "Avaliações",
   "icon": "headinajar:performance_review",
   "category": "headinajar:staffing",
   "sortnum": 19,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A equipe sobe por tarefas: $(l)Estagiário$(), $(l)Associado$() com 50, $(l)Associado Sênior$() com 300, $(l)Líder de Equipe$() com 1.000. O cargo só vale depois da $(l)Avaliação de Desempenho$()."
+      "text": "Estagiário no início. Tarefas$(br2)$(l)50$() Associado$(br)$(l)300$() Associado Sênior$(br)$(l)1.000$() Líder de Equipe$(br2)Avalie para efetivar. Estagiário não faz greve."
     },
     {
       "type": "patchouli:text",
-      "text": "Com as tarefas feitas, o Quadro mostra \"Avaliação pendente\". Aperte $(l)Avaliar$() na linha com Papel no inventário: uma folha vira a ficha, e o cargo vai ao mais alto que as tarefas pagam.$(br2)+5 de moral, uma vez por dia."
+      "text": "Leve uma folha. No $(l:headinajar:staffing/time_clock)Quadro$(/l), procure $(l)Avaliação pendente$(). Aperte $(l)Avaliar$() nessa linha.$(br2)A folha vira ficha e vale o maior cargo já merecido. +5 de moral uma vez por dia.",
+      "title": "Hora de avaliar"
     },
     {
       "type": "patchouli:text",
-      "text": "Associado: 10%% mais rápido, 3 filtros por parada$(br)Sênior: 20%% mais rápido, 6 filtros, leva metade a mais$(br)Líder: 30%% mais rápido, 9 filtros, leva metade a mais, dois salários por dia, gravata; a equipe a 8 blocos rende 10%% mais",
-      "title": "Formulário 50-G"
+      "text": "$(l)Ritmo e filtros por parada$()$(br)Associado +10%% / 3$(br)Sênior +20%% / 6$(br)Líder +30%% / 9$(br2)Sênior e líder levam 50%% a mais. Líder ganha gravata e dois salários ao amanhecer. Até 8 blocos, equipe +10%%.",
+      "title": "50-G · Vantagens"
     },
     {
       "type": "patchouli:text",
-      "text": "A ficha: tarefas desde a última avaliação, dias sem salário, queixas, pontos fortes, a desenvolver e a nota. Uma Queixa desde a última avaliação dá Plano de Desempenho, faça o que fizer.$(br2)Estagiário não faz greve.$(br2)$(o)A desenvolver: mãos.$()"
+      "text": "Tarefas, dias sem paga, queixas, pontos fortes e nota.$(br2)Uma queixa desde a última avaliação dá Plano de Desempenho.$(br2)$(o)A melhorar, mãos.$()$(br)$(l:headinajar:staffing/promotion)Promover o líder$(/l)",
+      "title": "A ficha"
     }
   ]
 }

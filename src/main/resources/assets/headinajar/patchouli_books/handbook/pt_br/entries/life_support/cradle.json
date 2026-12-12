@@ -7,11 +7,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:life_support_cradle",
-      "text": "No Berço a cabeça não gasta soro e o alcance não aumenta. Encha com frasco ou balde."
+      "text": "Encha com frasco ou balde. A cabeça não gasta soro. O alcance não muda."
     },
     {
       "type": "patchouli:text",
-      "text": "Com sua cabeça, a cada segundo ele repõe o soro, passa até 10 kFE de carga e gasta 100 FE; a cada 10 s conserta um ponto de vidro.$(br2)Para acomodar: com a cabeça na bolsa, use o Berço; de novo para tirar. Sendo o pote: use e Troque."
+      "text": "$(l)No corpo$()$(br)Com a cabeça na Bolsa de Cabeça, use o Berço. Use de novo para retirar.$(br)$(l)Como pote$()$(br)Use e Troque.$(br)A cada segundo ele repõe soro e passa até 10 kFE por 100 FE. Repara 1 de vidro a cada 10 s.",
+      "title": "Acomodar a cabeça"
     }
   ]
 }

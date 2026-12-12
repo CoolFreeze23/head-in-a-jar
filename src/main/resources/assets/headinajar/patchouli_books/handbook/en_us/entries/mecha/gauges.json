@@ -6,11 +6,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Modules and moving make heat; rain and water shed it faster, the Nether slower. Above 85%% heat, everything works at 70%%; at 100%% the mecha vents for 5 s. Past 60%% load it slows; past 100%%, no jumping; past 125%%, no moving."
+      "text": "Motion and modules raise $(l)heat$(). Rain and water help it cool. The Nether slows cooling.$(br2)At $(l)85%%$() most arms run at 70%%. At $(l)100%%$() the mecha vents. Wait 5 s. Steam scalds within 3 blocks."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Pilot Warnings$()$(br)$(l)VENTING$(): nothing works, the steam scalds. Wait.$(br)$(l)NO POWER$(): 30%% speed, no arms. Park on the Gantry.$(br)$(l)OVERLOADED$(): unload the hold.$(br)$(l)NO LEGS$(): fit walking legs.",
+      "text": "Lighten the load at the Gantry.$(br2)$(l)Over 60%%$()$(br)You slow down.$(br2)$(l)Over 100%%$()$(br)No jumping. A Kite cannot fly.$(br2)$(l)Over 125%%$()$(br)No movement. You now own a building.",
+      "title": "Load limits"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Pilot warnings$()$(br2)$(l)VENTING$()$(br)Wait for shutdown to end.$(br)$(l)NO POWER$()$(br)30%% speed, no arms. Park on the Gantry.$(br)$(l)OVERLOADED$()$(br)Empty the hold.$(br)$(l)NO LEGS$()$(br)Fit walking legs.",
       "title": "Form 3-P"
     }
   ]

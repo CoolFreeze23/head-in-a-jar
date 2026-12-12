@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.block;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -128,7 +129,8 @@ public class GalvanicPileBlock extends BaseEntityBlock implements com.coolfreeze
                 level.playSound(null, pos, com.coolfreeze23.headinajar.machine.MachineSounds.PILE_PLOP.get(), SoundSource.BLOCKS, 1,
                         com.coolfreeze23.headinajar.machine.MachineSounds.pitch("pile.plop", 1, level.random));
                 pile.kit().event(com.coolfreeze23.headinajar.machine.MachineKit.EV_PLOP, 0);
-                // a chair beside it is now a powered chair ("Take a Seat")
+                // Refusals consume the interaction too. Only fuel that went into the slot counts.
+                Advance.grant(player, "pile_fed");
                 com.coolfreeze23.headinajar.clarity.TakeASeat.pileChanged((ServerPlayer) player, level, pos);
             }
         }

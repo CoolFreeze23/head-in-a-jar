@@ -1,23 +1,28 @@
 {
-  "name": "Form 7-A: The Flight Plan",
+  "name": "Flight plan",
   "icon": "minecraft:map",
   "category": "headinajar:staffing",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)The Flight Plan$()$(br)$(l)Fittings:$() one harness, any colour. No harness, no seat.$(br)$(l)Seats:$() four. The first steers. A jar may take it; a jar has no hands to wave a licence about, so none is asked for.$(br)$(l)Emergency Descent Policy:$() there is none. To go down, look down. To get off, $(k:key.sneak); you are set down on the roof.",
-      "title": "Form 7-A"
+      "text": "Fit a harness of any colour to an adult happy ghast. No harness, no seat.$(br2)$(l)4 seats$() The first steers. A jar can pilot.$(br2)$(o)Jars have no hands to show a licence. We don't ask.$()",
+      "title": "7-A · Boarding"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Altitude:$() the clouds (192 up) are a meeting room. A happy ghast heals faster there, and in rain or snow.$(br)$(l)Snowballs:$() a pilot holding one is followed by every happy ghast within 16 blocks. Please do not wave it about in the car park.",
-      "title": "Form 7-A (2)"
+      "text": "Look to steer.$(br)$(k:key.jump) Climb$(br)Look down to descend.$(br)$(k:key.sneak) Step onto the roof$(br2)$(l)Emergency descent policy$()$(br2)$(o)There isn't one.$()",
+      "title": "Flight controls"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0721: Jar left on a ghast$()$(br2)A jar was left on the roof of a ghast overnight. The ghast did not move. Neither did the jar. Both report this as a good night. No action required.$(br2)$(o)Happiness is a job title.$()",
-      "title": "Incident Report"
+      "text": "$(l)Recovery$() At cloud height (Y 192+) and in rain or snow, happy ghasts heal faster.$(br2)$(l)Follow$() A pilot holding a snowball attracts all happy ghasts within 16 blocks.$(br2)$(o)Avoid the car park.$()",
+      "title": "Snowballs"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Jar left on roof$()$(br2)A jar spent the night on a ghast. The ghast did not move. Neither did the jar.$(br2)Both slept well. Case closed.$(br2)$(o)Happiness is a job title.$()",
+      "title": "Incident 0721"
     }
   ],
   "flag": "mod:vanillabackport"

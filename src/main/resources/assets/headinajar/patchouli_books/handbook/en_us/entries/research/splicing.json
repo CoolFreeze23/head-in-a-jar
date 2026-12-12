@@ -6,11 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Up to three Draft genes, Bio-Gel and a glass bottle: 60 s. Stability starts at 100; genes and clashing pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, torchflower seed or pitcher pod 8 (a pod is heirloom stock), amethyst 10, echo shard 20, nether star 40. Below 60 a serum may mutate."
+      "text": "Pick 1–3 $(l:headinajar:research/carriers)Draft genes$(/l). Load Bio-Gel and a glass bottle. Press $(l)Splice$(). Allow 60 s and about 20,000 FE.$(br2)Genes cost stability. Start at 100. $(l:headinajar:research/pairs)Pairs$(/l) add 10 or cost 15. Below 60, mutations are possible."
     },
     {
       "type": "patchouli:text",
-      "text": "Use a serum by hand on a host or a Chimera. Your body takes two serums of load 3 or less; a host, one up to 6; each Gene Port, one up to 8. Bodies and hosts may reject the wrong blood; mecha never. Active genes: $(k:key.headinajar.ability) and $(k:key.headinajar.secondary). $(item)Gene Wash$() clears you."
+      "text": "$(l)Stability bonus$()$(br2)+5 Slime ball$(br)+8 Torchflower seeds or pitcher pod$(br)+10 Amethyst shard$(br)+20 Echo shard$(br)+40 Nether star$(br2)A pitcher pod doubles the odds of a rare mutation.",
+      "title": "Catalysts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Rig$() Body, 2 serums up to 3 each.$(br)$(l)By hand$() Host, 1 up to 6. Mecha, 1 per Gene Port up to 8.$(br2)Wrong blood risks rejection. Mecha are immune.$(br)Active keys$(br)$(k:key.headinajar.ability) $(k:key.headinajar.secondary)$(br)Clear with Gene Wash.",
+      "title": "Load per serum"
     }
   ]
 }

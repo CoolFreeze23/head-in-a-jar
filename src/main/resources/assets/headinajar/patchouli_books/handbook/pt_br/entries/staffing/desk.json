@@ -1,51 +1,52 @@
 {
-  "name": "No Batente",
+  "name": "Cabeças no batente",
   "icon": "headinajar:jarred_head",
   "category": "headinajar:staffing",
   "sortnum": 10,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Toda cabeça pousada tem um $(l)cargo$(): a vaca é a Supervisora da Cantina.$(br2)Use uma com a mão vazia: a campainha toca, ela acena e diz algo. O RH traduz.$(br2)Alimentada, trabalha."
+      "text": "Use a mão vazia na cabeça pousada. A campainha toca, ela acena e fala. O RH traduz.$(br2)Dê almoço antes de pedir serviço.$(br2)$(o)A vaca é a Supervisora da Cantina.$()"
     },
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:nutrient_broth_bucket",
-      "text": "$(l)Almoço$(): use o balde no pedestal. A tigela leva 1.000 mB, três dias de almoço. Uma cabeça de vaca a até 8 faz render 10%% mais. O primeiro almoço contrata um troféu; depois, cano também serve."
+      "text": "Use o balde no pedestal. 1.000 mB duram 3 dias. Cabeça de vaca a até 8 blocos rende +10%%.$(br2)O primeiro almoço $(l:headinajar:staffing/pay)contrata$(/l). Depois vale cano."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Serviços$()$(br)Itens se usam na cabeça, alimentada.$(br)$(l)Aldeão$(): com esmeralda na mão, lê a melhor oferta.$(br)$(l)Vaca$(): o caldo perto dela rende mais.$(br)$(l)Ovelha$(): tesoura, lã por dia; tinta, cor nova.",
-      "title": "Formulário 41-D"
+      "text": "Use itens na $(l)cabeça alimentada$().$(br2)$(l)Aldeão$() Toque com esmeralda para ouvir a melhor oferta.$(br)$(l)Vaca$() Caldo por perto dura mais.$(br)$(l)Ovelha$() Tesoura dá lã diária. Corante muda a cor.",
+      "title": "41-D · Serviços"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Mooshroom$(): tigela, ensopado por dia; a marrom que comeu flor dá o suspeito.$(br)$(l)Galinha$(): bate as horas; uma pena ao amanhecer.$(br)$(l)Blaze$(): fornos encostados, 25%% mais rápidos.$(br)$(l)Invocador$(): ovelha azul a 8 vira vermelha.",
-      "title": "Formulário 41-D (2)"
+      "text": "$(l)Mooshroom$() Tigela dá ensopado diário. Na marrom, flor dá ensopado suspeito.$(br)$(l)Galinha$() Bate as horas. Pena de manhã.$(br)$(l)Blaze$() Fornos em contato, +25%%.$(br)$(l)Invocador$() Ovelha azul a até 8 vira vermelha.",
+      "title": "Produção"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Gato$(): creepers a 6, espectros a 16; presente de manhã se o empregador dormiu.$(br)$(l)Ghast$(): lágrima de manhã, choro à noite.$(br)$(l)Sapo$(): coaxa antes da chuva.$(br)$(l)Lula$(): frasco, tinta por dia.",
-      "title": "Formulário 41-D (3)"
+      "text": "$(l)Gato$() Creepers ficam a 6 blocos, phantoms a 16. Presente de manhã se o dono dormiu.$(br)$(l)Ghast$() Lágrima de manhã, choro à noite.$(br)$(l)Sapo$() Coaxa 1 min antes da chuva.$(br)$(l)Lula$() Frasco dá tinta diária.",
+      "title": "Turno da noite"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Piglin$(): lingote de ouro, uma troca. Fora de bloco do Nether, fora do Nether, vira zumbi em 15 s.$(br)$(l)Sereno$(): use um item nele; a cada 30 s traz um igual, de até 16, a um baú encostado.",
-      "title": "Formulário 41-D (4)"
+      "text": "$(l)Piglin$() Uma barra de ouro por troca. Fora do Nether, use um bloco do Nether ou ele vira zumbi em 15 s.$(br2)$(l)Allay$() Mostre um item. A cada 30 s busca um igual a até 16 blocos e guarda no baú encostado.",
+      "title": "Logística"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Cabra$(): tocada, chifra o vidro: um chifre, duas vezes na vida.$(br)$(l)Farejador$(): sobre terra, grama, musgo ou lama, uma semente por dia.$(br)$(l)Golem de Ferro$(): anima aldeões a até 16; papoula no primeiro toque do dia.",
-      "title": "Formulário 41-D (5)"
+      "text": "$(l)Cabra$() Toque para ganhar um chifre. Só dois na vida.$(br)$(l)Farejador$() Semente de manhã sobre terra, grama, musgo ou lama.$(br)$(l)Golem de ferro$() Papoula no 1º toque do dia. Anima aldeões a até 16 blocos.",
+      "title": "Jardinagem"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Zumbi$(): bate na porta quando alguém chega.$(br)$(l)Sentinela$(): registra todo som a até 16; tocada, lê os cinco últimos. Mais de 20 por minuto: -5 de moral. Em Queixa Formal, um grito: Escuridão, 10 s, a até 16.",
-      "title": "Formulário 41-D (6)"
+      "text": "$(l)Zumbi$() Bate na porta quando alguém chega.$(br)$(l)Warden$() Registra sons a até 16 blocos. Toque para ouvir os 5 últimos. Mais de 20 por min custa 5 de moral. Em queixa, grita uma vez. Escuridão por 10 s a até 16 blocos.",
+      "title": "Segurança"
     },
     {
       "type": "patchouli:text",
-      "text": "A $(l)moral$() dita o ritmo: Engajado, um quinto mais rápido; Desmotivado, pela metade, e reclama a cada dois minutos. Ghast desmotivado chora duas lágrimas.$(br2)$(o)Cabeça tirada do pedestal se despede. Deixa o grampeador.$()"
+      "text": "Confira o $(l:headinajar:staffing/pay)moral$(/l).$(br2)$(l)Engajado$() +20%%.$(br)$(l)Desmotivado$() Metade do ritmo. Reclama a cada 2 min. Ghasts choram em dobro.$(br2)$(o)Ao sair do pedestal, a cabeça se despede. Deixa o grampeador.$()",
+      "title": "Ritmo de trabalho"
     }
   ]
 }

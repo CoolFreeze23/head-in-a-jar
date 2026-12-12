@@ -1,16 +1,17 @@
 {
-  "name": "Como Ler",
+  "name": "Teclas e Ajuda",
   "icon": "minecraft:spyglass",
   "category": "headinajar:orientation",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "As teclas aparecem como você as configurou: o menu do pote é $(k:key.headinajar.jar_menu).$(br2)JEI: receitas. Jade: corpos, hospedeiros e mechas. Pilha ou bloco de energia usado de mão vazia mostra a carga.$(br)Conquistas: suas tarefas."
+      "text": "Veja as tarefas em Head in a Jar nos progressos.$(br2)$(l)Suas teclas$()$(br)Menu do pote  $(k:key.headinajar.jar_menu)$(br)Trocar  $(k:key.headinajar.swap)$(br2)Tecla vermelha? Troque em Controles."
     },
     {
       "type": "patchouli:text",
-      "text": "Dois controles numa tecla? Outro mod pode usá-la também: a tecla aparece em vermelho na tela de controles, nas Opções. Troque um dos dois ali. A tecla de habilidade e a de correr podem ser a mesma de propósito; o jogo avisa na primeira vez."
+      "text": "Habilidade e Correr podem usar a mesma tecla. Leia a dica.$(br2)$(l)Ajuda opcional$()$(br)O JEI mostra receitas. O Jade lê corpos, hospedeiros e mechas.$(br2)Use a Pilha de mão vazia para ver a carga.",
+      "title": "Ferramentas"
     }
   ]
 }

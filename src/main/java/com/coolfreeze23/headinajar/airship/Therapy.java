@@ -22,7 +22,6 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -67,12 +66,7 @@ public final class Therapy {
             Refusals.deny(player, at, "cradle.ghast_head", Component.literal(cradle.ownerName()));
             return;
         }
-        boolean power = cradle.energy().getEnergyStored() > 0, wet = cradle.saline().getFluidAmount() >= STAGE_SALINE;
-        if (!power || !wet) {
-            String why = !power && !wet ? "cradle.starved" : !power ? "cradle.unpowered" : "cradle.ghast_dry";
-            Refusals.deny(player, at, why, Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
-            return;
-        }
+        if (!ready(player, cradle)) return;
         cradle.admit(stack, player.getUUID(), player.getGameProfile().getName());
         stack.consume(1, player);
         ServerLevel level = player.serverLevel();
@@ -131,11 +125,12 @@ public final class Therapy {
 
     /** Power and this stage's saline, or the refusal that says which is missing. */
     private static boolean ready(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
-        boolean power = cradle.energy().getEnergyStored() > 0, wet = cradle.saline().getFluidAmount() >= STAGE_SALINE;
+        boolean power = cradle.energy().getEnergyStored() >= FE_PER_SECOND;
+        boolean wet = cradle.stageFed() || cradle.saline().getFluidAmount() >= STAGE_SALINE;
         if (power && wet) return true;
-        String why = !power && !wet ? "cradle.starved" : !power ? "cradle.unpowered" : "cradle.ghast_dry";
-        Refusals.deny(player, Refuser.at(cradle), why, Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
-        return false;
+        if (!power && wet) return Refusals.deny(player, Refuser.at(cradle), "cradle.therapy_power", FE_PER_SECOND);
+        return Refusals.deny(player, Refuser.at(cradle), power ? "cradle.ghast_dry" : "cradle.starved",
+                Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
     }
 
     /** A head is in: the bottle's glug and the line. */
@@ -149,28 +144,30 @@ public final class Therapy {
     /** Every second while something is in therapy: this stage's saline, then the power, then the time. */
     public static void tick(ServerLevel level, LifeSupportCradleBlockEntity cradle) {
         int stage = cradle.therapyStage(), ticks = cradle.stageTicks();
-        boolean fed = cradle.stageFed();
-        if (!fed) {
-            if (cradle.saline().getFluidAmount() < STAGE_SALINE) return;
-            cradle.saline().drain(STAGE_SALINE, IFluidHandler.FluidAction.EXECUTE);
-            fed = true;
-        }
-        if (cradle.energy().getEnergyStored() < FE_PER_SECOND) {
-            cradle.therapy(stage, ticks, fed);
-            return;
-        }
-        cradle.energy().set(cradle.energy().getEnergyStored() - FE_PER_SECOND);
-        ticks += 20;
-        if (ticks < STAGE_TICKS) {
-            cradle.therapy(stage, ticks, fed);
-            return;
-        }
-        if (stage < STAGES) {
-            cradle.therapy(stage + 1, 0, false);
-            level.playSound(null, cradle.getBlockPos(), sound("block.dried_ghast.transition", SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT), SoundSource.BLOCKS, 1, 1);
-            BlockPos p = cradle.getBlockPos();
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 0.7, p.getZ() + 0.5, 12, 0.25, 0.1, 0.25, 0.05);
-            return;
+        if (stage == 0 || cradle.delivering() || unavailable(cradle)) return;
+        // A completed last stage survives an entity-join veto, including across a save.
+        if (stage < STAGES || ticks < STAGE_TICKS) {
+            if (cradle.energy().getEnergyStored() < FE_PER_SECOND) return;
+            boolean fed = cradle.stageFed();
+            if (!fed) {
+                if (cradle.saline().getFluidAmount() < STAGE_SALINE) return;
+                cradle.saline().drain(STAGE_SALINE, IFluidHandler.FluidAction.EXECUTE);
+                fed = true;
+            }
+            cradle.energy().set(cradle.energy().getEnergyStored() - FE_PER_SECOND);
+            ticks += 20;
+            if (ticks < STAGE_TICKS) {
+                cradle.therapy(stage, ticks, fed);
+                return;
+            }
+            if (stage < STAGES) {
+                cradle.therapy(stage + 1, 0, false);
+                level.playSound(null, cradle.getBlockPos(), sound("block.dried_ghast.transition", SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT), SoundSource.BLOCKS, 1, 1);
+                BlockPos p = cradle.getBlockPos();
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 0.7, p.getZ() + 0.5, 12, 0.25, 0.1, 0.25, 0.05);
+                return;
+            }
+            cradle.therapy(STAGES, STAGE_TICKS, true);
         }
         if (cradle.headKind() != LifeSupportCradleBlockEntity.HEAD_NONE) rehydrated(level, cradle);
         else hatch(level, cradle);
@@ -188,27 +185,28 @@ public final class Therapy {
         int kind = cradle.headKind();
         ItemStack patient = cradle.patient().copy();
         java.util.UUID by = cradle.admitter();
-        cradle.therapy(0, 0, false);
+        if (!cradle.inTherapy() || cradle.delivering() || kind == LifeSupportCradleBlockEntity.HEAD_NONE || unavailable(cradle)) return ItemStack.EMPTY;
         Vec3 at = seat(cradle);
-        level.playSound(null, cradle.getBlockPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1, 1.2f);
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, at.x, at.y + 0.5, at.z, 16, 0.25, 0.2, 0.25, 0);
         ServerPlayer told;
         ItemStack out = ItemStack.EMPTY;
         if (kind == LifeSupportCradleBlockEntity.HEAD_OWN) {
+            cradle.therapy(0, 0, false);
             told = cradle.owner() == null ? null : level.getServer().getPlayerList().getPlayer(cradle.owner());
             if (told != null) com.coolfreeze23.headinajar.form.Downsizing.rehydrate(told);
             cradle.setReduced(false);
-            REHYDRATED.add("own");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) REHYDRATED.add("own");
         } else {
             out = com.coolfreeze23.headinajar.form.Downsizing.rehydrate(patient, level);
             net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y, at.z, out.copy());
             item.setDeltaMovement(0, 0.15, 0);
             item.setDefaultPickUpDelay();
-            level.addFreshEntity(item);
+            if (!cradle.deliverPatient(level, item)) return ItemStack.EMPTY;
             told = by == null ? null : level.getServer().getPlayerList().getPlayer(by);
-            REHYDRATED.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) REHYDRATED.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
                     java.util.Objects.requireNonNullElse(com.coolfreeze23.headinajar.item.JarredHeadItem.type(out), net.minecraft.world.entity.EntityType.PIG)).getPath());
         }
+        level.playSound(null, cradle.getBlockPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1, 1.2f);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, at.x, at.y + 0.5, at.z, 16, 0.25, 0.2, 0.25, 0);
         if (told != null && told.distanceToSqr(at) < 64 * 64) told.displayClientMessage(Lines.of("message.headinajar.therapy.rehydrated"), true);
         return out;
     }
@@ -223,7 +221,7 @@ public final class Therapy {
         ItemStack patient = cradle.patient().copy();
         java.util.UUID by = cradle.admitter();
         String byName = cradle.admitterName();
-        cradle.therapy(0, 0, false);
+        if (cradle.ghastStage() == 0 || cradle.delivering() || unavailable(cradle)) return null;
         Entity e = Airship.happyGhastType().map(t -> t.create(level)).orElse(null);
         if (!(e instanceof Mob baby)) return null;
         if (baby instanceof AgeableMob young) young.setBaby(true);
@@ -235,25 +233,29 @@ public final class Therapy {
         baby.setYHeadRot(yaw);
         baby.setYBodyRot(yaw);
         baby.setDeltaMovement(0, 0.25, 0);
-        level.addFreshEntity(baby);
+        if (!cradle.deliverPatient(level, baby)) return null;
         level.playSound(null, baby, sound("entity.ghastling.spawn", SoundEvents.BUBBLE_COLUMN_BUBBLE_POP), SoundSource.BLOCKS, 1, 1);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, at.x, at.y + 0.3, at.z, 16, 0.3, 0.2, 0.3, 0);
         var f = Graduates.born(level, baby, Tears.donation(patient), by == null ? new java.util.UUID(0, 0) : by, byName, "cradle");
         Fx.send(level, Fx.of(Fx.GHAST_HATCH, at, null, -1, baby.getId(), 0));
-        HATCHED.add(f == null ? "?" : com.coolfreeze23.headinajar.staff.Staff.number(f.number));
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) HATCHED.add(f == null ? "?" : com.coolfreeze23.headinajar.staff.Staff.number(f.number));
         ServerPlayer boss = by == null ? null : level.getServer().getPlayerList().getPlayer(by);
         if (boss != null && boss.distanceToSqr(at) < 64 * 64) boss.displayClientMessage(Lines.of("message.headinajar.therapy.hatched"), true);
         return baby;
     }
 
     /** A player uses a Cradle with a dried ghast in it: how far along it is, or what it lacks. */
+    private static boolean unavailable(LifeSupportCradleBlockEntity cradle) {
+        return cradle.headKind() != LifeSupportCradleBlockEntity.HEAD_OWN && (cradle.patient().isEmpty()
+                || cradle.ghastStage() > 0 && Airship.happyGhastType().isEmpty());
+    }
+
     public static void status(ServerPlayer player, LifeSupportCradleBlockEntity cradle) {
-        boolean power = cradle.energy().getEnergyStored() > 0, dry = !cradle.stageFed() && cradle.saline().getFluidAmount() < STAGE_SALINE;
-        if (!power || dry) {
-            String why = !power && dry ? "cradle.starved" : !power ? "cradle.unpowered" : "cradle.ghast_dry";
-            Refusals.deny(player, Refuser.at(cradle), why, Component.translatable("block.headinajar.galvanic_pile"), Component.translatable("item.headinajar.saline_bottle"));
+        if (unavailable(cradle) || cradle.therapyStage() == STAGES && cradle.stageTicks() >= STAGE_TICKS) {
+            player.displayClientMessage(Lines.of("message.headinajar.therapy.waiting"), true);
             return;
         }
+        if (!ready(player, cradle)) return;
         player.displayClientMessage(Lines.of("message.headinajar.therapy.stage", cradle.therapyStage(), STAGES), true);
     }
 
@@ -263,14 +265,22 @@ public final class Therapy {
      * eject, still downsized (nothing to drop here).
      */
     public static void interrupted(ServerLevel level, LifeSupportCradleBlockEntity cradle) {
-        if (!cradle.inTherapy()) return;
+        if (!cradle.inTherapy() || cradle.delivering()) return;
         if (cradle.headKind() == LifeSupportCradleBlockEntity.HEAD_OWN) {
             cradle.therapy(0, 0, false);
             return;
         }
-        ItemStack patient = cradle.headKind() == LifeSupportCradleBlockEntity.HEAD_CREATURE ? cradle.patient().copy() : cradle.patient().isEmpty() ? Airship.driedGhast().map(b -> new ItemStack(b.asItem())).orElse(ItemStack.EMPTY) : cradle.patient().copy();
+        BlockPos pos = cradle.getBlockPos();
+        ItemStack patient = cradle.patient().copy();
+        if (cradle.unresolvedPatient() != null) {
+            com.coolfreeze23.headinajar.item.RecoveryDrops.defer(level, pos, cradle.unresolvedPatient());
+        }
         cradle.therapy(0, 0, false);
-        if (!patient.isEmpty()) Block.popResource(level, cradle.getBlockPos(), patient);
+        if (!patient.isEmpty() && level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOBLOCKDROPS)) {
+            var drop = new net.minecraft.world.entity.item.ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, patient);
+            drop.setDefaultPickUpDelay();
+            if (!level.addFreshEntity(drop)) com.coolfreeze23.headinajar.item.RecoveryDrops.defer(level, pos, patient);
+        }
         Vec3 at = Vec3.atCenterOf(cradle.getBlockPos());
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(at) <= HEARD * HEARD) p.displayClientMessage(Lines.of("message.headinajar.therapy.interrupted"), true);

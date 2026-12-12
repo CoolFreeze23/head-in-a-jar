@@ -107,7 +107,7 @@ public final class FormEvents {
         if ((state.form() == Form.HOSTED || state.form() == Form.PILOT) && !(player.getVehicle() != null && player.getVehicle().isAlive() && com.coolfreeze23.headinajar.host.Hosts.isHost(player.getVehicle()))) {
             FormActions.leaveHost(server);
         }
-        if (state.takeDirty(player.tickCount % 10 == 0)) Network.sync(server);
+        Network.flush(server, state);
     }
 
     private static void serverTick(ServerPlayer player, JarState state) {
@@ -424,9 +424,11 @@ public final class FormEvents {
 
     @SubscribeEvent
     public static void mount(EntityMountEvent event) {
+        if (event.isDismounting() && event.getEntityMounting() instanceof ServerPlayer player)
+            com.coolfreeze23.headinajar.network.NeuralHandshake.cancel(player);
         // the restraints hold once the cut has started
         if (event.isDismounting() && event.getEntityBeingMounted() instanceof SeatEntity seat && seat.chair() != null
-                && seat.chair().running() && seat.chair().opTick() >= SeparationChairBlockEntity.CUT_TICK && seat.isAlive()
+                && seat.chair().running() && seat.chair().committed() && seat.isAlive()
                 && event.getEntityMounting().isAlive()) {
             event.setCanceled(true);
         }
@@ -435,6 +437,8 @@ public final class FormEvents {
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         TOUCHED.remove(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer owner) com.coolfreeze23.headinajar.network.NeuralHandshake.cancel(owner);
+        state(event.getEntity()).lastGround = null;
         if (event.getEntity() instanceof ServerPlayer player && player.getVehicle() instanceof SeatEntity seat && seat.chair() != null) {
             seat.chair().finishNow(player);
         }
@@ -451,7 +455,7 @@ public final class FormEvents {
 
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        Telekinesis.landStranded(event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer player) FormActions.reconcileHead(player);
         resync(event.getEntity());
     }
 
@@ -467,8 +471,10 @@ public final class FormEvents {
 
     private static void resync(Player player) {
         if (player instanceof ServerPlayer server) {
+            state(server).lastGround = null;
+            com.coolfreeze23.headinajar.network.NeuralHandshake.cancel(server);
             server.refreshDimensions();
-            Network.sync(server);
+            Network.resync(server);
         }
     }
 

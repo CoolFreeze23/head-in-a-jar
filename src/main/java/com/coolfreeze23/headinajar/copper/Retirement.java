@@ -117,6 +117,7 @@ public final class Retirement {
         if (!d.card.isEmpty() && !Sites.returnCard(level, d.clock, d.card)) Block.popResource(level, pos, d.card.copy());
         d.card = ItemStack.EMPTY;
         d.dropTask();
+        com.coolfreeze23.headinajar.staff.work.Detail.depart(golem, d);
         Sites.leave(level, d.clock, golem.getUUID());
         WorkerIndex.get(level.getServer()).remove(d.employer, golem.getUUID());
         f.left = new StaffFile.Left(day, REASON);

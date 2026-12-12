@@ -26,14 +26,14 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.let_go"), b -> confirmLetGo())
-                .bounds(leftPos + 8, topPos + BUTTON_Y, 64, 14)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.headinajar.let_go.tooltip")))
-                .build());
         addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.courier"),
                         b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, JarMenu.BUTTON_COURIER))
-                .bounds(leftPos + 76, topPos + BUTTON_Y, 64, 14)
+                .bounds(leftPos + 8, topPos + BUTTON_Y, 74, 14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.headinajar.courier.tooltip")))
+                .build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.let_go"), b -> confirmLetGo())
+                .bounds(leftPos + 86, topPos + BUTTON_Y, 54, 14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.headinajar.let_go.tooltip")))
                 .build());
     }
 
@@ -76,6 +76,12 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
         graphics.drawString(font, Component.translatable("gui.headinajar.modules"), JarMenu.MODULE_X, 18, 0x404040, false);
         JarState state = menu.state();
         graphics.drawString(font, Component.translatable("gui.headinajar.charge", Math.round(100f * state.charge() / state.chargeCapacity())), BAR_X, CHARGE_Y, 0x404040, false);
+        // The booking takes at most the remaining charge. Show the actual price even below 20 kFE.
+        int fee = com.coolfreeze23.headinajar.form.Courier.fee(state);
+        int seconds = com.coolfreeze23.headinajar.form.Courier.DELIVERY_TICKS / 20;
+        Component cost = Component.literal(seconds + "s " + (fee >= 1000 && fee % 1000 == 0 ? fee / 1000 + "k" : fee) + "FE");
+        int right = BAR_X + BAR_W;
+        graphics.drawString(font, cost, right - font.width(cost), CHARGE_Y, 0x274750, false);
         // (the inventory's own label would sit under the buttons; the inventory needs no caption)
     }
 

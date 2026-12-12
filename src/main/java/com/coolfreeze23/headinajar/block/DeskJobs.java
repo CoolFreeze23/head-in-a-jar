@@ -179,7 +179,7 @@ public final class DeskJobs {
 
     private static void line(JarredHeadBlockEntity head, ServerPlayer to, String key, Object... args) {
         HeadSpeak.desk(head, to, key, args);
-        SAID.add(head.getBlockPos().toShortString() + "|" + key);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(head.getBlockPos().toShortString() + "|" + key);
     }
 
     /** A desk line ({@code desk.headinajar.<key>}) over the head and to {@code to}, kept for tests (0.8.3's desk jobs). */
@@ -190,7 +190,7 @@ public final class DeskJobs {
     /** A desk moment said in the head's own voice: {@code desk.headinajar.<key>.noise} and {@code .hr}. */
     private static void voice(JarredHeadBlockEntity head, ServerPlayer to, String key) {
         HeadSpeak.say(head, to, Component.translatable("desk.headinajar." + key + ".noise"), Component.translatable("desk.headinajar." + key + ".hr"));
-        SAID.add(head.getBlockPos().toShortString() + "|" + key);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(head.getBlockPos().toShortString() + "|" + key);
     }
 
     // --- the tick ------------------------------------------------------------------------------------------------------
@@ -300,7 +300,7 @@ public final class DeskJobs {
         Component[] c = HeadSpeak.complaint(head.entityType(), head.jar(), level.random,
                 com.coolfreeze23.headinajar.copper.CopperPaperwork.automationInSight(level, head.getBlockPos()));
         head.say(c[0], c[1]);
-        SAID.add(head.getBlockPos().toShortString() + "|complaint");
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(head.getBlockPos().toShortString() + "|complaint");
         level.playSound(null, head.getBlockPos(), com.coolfreeze23.headinajar.registry.ModSounds.STAFF_COMPLAIN.get(), SoundSource.BLOCKS, 0.6f, pitch(head));
         if (!head.toldDisengaged && f.employer != null) {
             ServerPlayer employer = level.getServer().getPlayerList().getPlayer(f.employer);
@@ -341,14 +341,14 @@ public final class DeskJobs {
             head.roomy = true;
             head.setChanged();
             HeadSpeak.say(head, player, HeadSpeak.noise(type), Component.translatable(HeadSpeak.ROOMY));
-            SAID.add(pos.toShortString() + "|roomy");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(pos.toShortString() + "|roomy");
             return true;
         }
         if (!head.snug && !report && HeadSpeak.snug(type, head.record(), head.jar())) {
             head.snug = true;
             head.setChanged();
             HeadSpeak.say(head, player, HeadSpeak.noise(type), Component.translatable(HeadSpeak.SNUG));
-            SAID.add(pos.toShortString() + "|snug");
+            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(pos.toShortString() + "|snug");
             return true;
         }
         // the jobs that answer a ring
@@ -381,7 +381,7 @@ public final class DeskJobs {
         head.setChanged();
         Component[] l = HeadSpeak.bell(head, n, player);
         HeadSpeak.say(head, player, l[0], l[1]);
-        SAID.add(pos.toShortString() + "|bell." + n);
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) SAID.add(pos.toShortString() + "|bell." + n);
         return true;
     }
 

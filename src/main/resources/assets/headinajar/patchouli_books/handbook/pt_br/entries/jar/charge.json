@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "O pote guarda 100 kFE, cheio ao sair da cadeira. Sendo o pote, gasta 2 FE/t: uns 40 min. No corpo, nada.$(br)Em 0, módulos com energia param; Blindagem, Broca, Ímã, Giroscópio Autonivelante e Lente Noturna seguem."
+      "text": "O $(l)pote básico$() sai da cadeira com 100 kFE. Como pote, gasta 2 FE/t por uns 42 min. No corpo, nada.$(br2)A zero, módulos ativos param. Restam Blindagem, Broca, Ímã, Giroscópio Autonivelante e Lente Noturna."
     },
     {
       "type": "patchouli:text",
-      "text": "Para recarregar:$(li)espaço de recarga: redstone, 5 kFE o pó, 45 o bloco$(li)Base de Recarga: fique em cima, 500 FE/t$(li)Base sob a cabeça pousada$(li)Berço com sua cabeça: até 10 kFE por segundo"
+      "text": "$(l)Espaço de recarga$()$(br)Redstone dá 5 kFE por pó ou 45 kFE por bloco.$(br2)$(l)Base de Recarga$()$(br)Suba nela ou pouse a cabeça ali para até 500 FE/t.$(br2)$(l)Berço$()$(br)Acomode a cabeça. Até 10 kFE/s.",
+      "title": "Recarga"
     }
   ]
 }

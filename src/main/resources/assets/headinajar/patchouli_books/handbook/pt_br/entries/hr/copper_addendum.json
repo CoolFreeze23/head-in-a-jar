@@ -1,23 +1,38 @@
 {
-  "name": "Aditivo de Cobre",
+  "name": "Pessoal de cobre",
   "icon": "minecraft:copper_ingot",
   "category": "headinajar:hr",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Pessoal de Cobre$()$(br)$(l)Contratação:$() um Crachá de Funcionário num golem de cobre que você construiu. O baú de cobre dele é a Mesa de Origem.$(br)$(l)Salário:$() uma pepita de cobre por dia. Favor não contar aos outros quanto ele custa.$(br)$(l)Funções:$() Triagem Terceirizada, triagem e transporte. Lavoura não: não tem polegar para a enxada. Segurança não: ele foge.",
-      "title": "Formulário 52-C"
+      "text": "Use o $(l:headinajar:staffing/workforce)Crachá$(/l) no golem de cobre que você fez. O baú de cobre vira a $(l)Mesa de Origem$().$(br2)Pague uma pepita de cobre por dia.$(br2)$(o)Não conte aos outros quanto ele custa.$()",
+      "title": "52-C · Contratar"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Cera:$() favo de mel protege o golem da ferrugem. É o pacote de benefícios inteiro. Um machado tira a cera, ou um estágio de verde.$(br)$(l)Aposentadoria:$() um golem sem cera que fica todo verde vira estátua onde estiver. Recebe pensão, uma pepita de cobre por alvorada da Gaveta de Pagamento. Aposentado sem pagamento pode parar a obra.",
-      "title": "Formulário 52-C (2)"
+      "text": "Dê o $(l:headinajar:staffing/job_cards)cartão de Triagem Terceirizada$(/l). Da mesa, procura um baú com itens iguais e depois um vazio.$(br2)Faz Triagem e Transporte.$(br2)$(o)Lavoura exige polegar. Na Segurança, ele foge.$()",
+      "title": "Triagem"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Recontratação:$() raspe uma estátua aposentada com o machado até o cobre limpo, e mais uma vez para acordá-la.$(br)$(l)Bem-estar:$() marque um para-raios com a Prancheta. Na tempestade, os golens que estão ficando verdes ficam perto dele. Um raio tira um estágio. Fique perto do para-raios. Não fique perto demais.$(br2)$(o)A automação não precisa de dentista.$()",
-      "title": "Formulário 52-C (3)"
+      "text": "$(l)Favo de mel$() Cera e +10 de moral. É o pacote de benefícios inteiro.$(br2)$(l)Machado$() Tira a cera por −10 de moral. Sem cera, raspa um estágio de oxidação por −5.",
+      "title": "Contra ferrugem"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Todo verde e sem cera? Aposenta-se como estátua onde está.$(br2)No seu local, cada estátua tira uma pepita de cobre da $(l:headinajar:staffing/time_clock)Gaveta$(/l) por manhã. Pensão atrasada pode causar $(l:headinajar:staffing/strikes)greve$(/l).",
+      "title": "Aposentadoria"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)1$() Raspe a estátua com um machado até chegar ao cobre limpo.$(br2)$(l)2$() Use mais uma vez para acordá-la.$(br2)Acaba a pensão. Mantém $(l:headinajar:staffing/personnel)ficha$(/l), tarefas e cargo. Volta com 30 de moral.",
+      "title": "Recontratação"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a Prancheta num para-raios do local. Na tempestade os golens esverdeados se juntam lá. Um raio tira um estágio.$(br2)$(o)Fique por perto. Nem tanto.$()$(br2)$(o)Automação dispensa dentista.$()",
+      "title": "Bem-estar"
     }
   ],
   "flag": "mod:vanillabackport"

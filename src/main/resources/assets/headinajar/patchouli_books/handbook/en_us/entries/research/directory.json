@@ -6,11 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Open a $(item)DNA Sequencer$() and press the $(l)Directory$() tab: the 82 vanilla creatures by department, each with its spawn egg. A cell is stamped when your team $(l)samples$() the species, $(l)jars$() its head, or $(l)rides$() it as a host. Teammates share one Directory; alone, it is yours."
+      "text": "Open the DNA Sequencer. Pick $(l)Directory$().$(br2)The 82 vanilla species are grouped by department. Mods get extra rows.$(br2)Your team shares one file. On your own, it's all yours."
     },
     {
       "type": "patchouli:text",
-      "text": "Point at a cell for its blood, tool, genes and your reads, its title and the jar it needs; a blank cell gives a hint. Three are $(l)[REDACTED]$() until filed. 10 species stamped: a memo. 25 jarred: $(l)Headhunter$(). All 77 species on the books sampled: $(l)Complete Census$().$(br2)$(o)Every position will be filled.$()"
+      "text": "$(l)Sample$(), $(l:headinajar:staffing/saw)jar$(/l) or $(l:headinajar:staffing/riding)ride$(/l) a species to stamp it.$(br2)Hover for blood type, tool, genes, reads, title and jar size.$(br2)Blanks give hints. Three are [REDACTED] until filed. Try $(l:headinajar:research/fossil_record)fossils$(/l).",
+      "title": "Earn a stamp"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)10 species stamped$()$(br)A memo.$(br2)$(l)25 species jarred$()$(br)Headhunter.$(br2)$(l)77 species sampled$()$(br)Complete Census counts only the original roster.$(br2)$(o)Every position will be filled.$()",
+      "title": "Milestones"
     }
   ]
 }

@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Integridade é o vidro: 10 pontos. Sendo o pote, o dano tira vidro antes da vida. A cabeça pousada é só vidro: em 0, quebra. Jogadores não a ferem; fogo e lava tiram um ponto por segundo.$(br)Sem soro, perde um ponto a cada 30 s."
+      "text": "$(l)Vigie o vidro.$()$(br)O pote básico tem 10 pontos. O dano tira vidro antes da vida.$(br)A cabeça pousada quebra no zero. Jogadores não a ferem. Fogo ou lava tira 1 ponto por segundo.$(br)Sem soro, perde 1 ponto a cada 30 s."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:glass_patch",
-      "text": "Conserta 5 pontos: use na cabeça pousada, ou no espaço de recarga."
+      "text": "Recupere 5 pontos de vidro. Use na cabeça pousada ou no espaço de recarga."
     }
   ]
 }

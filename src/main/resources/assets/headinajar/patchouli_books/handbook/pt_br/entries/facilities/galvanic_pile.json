@@ -7,11 +7,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:galvanic_pile",
-      "text": "O primeiro gerador: 20 FE/t, guarda 50 kFE."
+      "text": "Encoste a base na máquina. Gera 20 FE/t e guarda 50 kFE."
     },
     {
       "type": "patchouli:text",
-      "text": "Use combustível nela, ou por funil: carne podre dá 4.000 FE, olho de aranha 6.000, carne ou peixe cru 3.000. Comida cozida não queima.$(br2)Abastece toda máquina encostada: 10 carnes podres dão os 40 kFE da cadeira em 100 s."
+      "text": "Abasteça com corpo ou use um funil.$(br)$(l)FE por item$()$(li)Carne podre 4.000$(li)Olho de aranha 6.000$(li)Carne ou peixe cru 3.000$(br2)Sem cozidos. Para a cadeira, 10 carnes podres dão 40 kFE em 100 s.",
+      "title": "Alimente a Pilha"
     }
   ]
 }

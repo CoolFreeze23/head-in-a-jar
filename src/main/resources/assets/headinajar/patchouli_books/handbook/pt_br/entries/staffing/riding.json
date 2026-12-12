@@ -1,12 +1,12 @@
 {
-  "name": "Montando",
+  "name": "Montar no corpo",
   "icon": "minecraft:saddle",
   "category": "headinajar:staffing",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Como pote, use um hospedeiro para subir. Conectado, carregando a cabeça na bolsa, também: o corpo fica de pé e o pote sobe. Ele vai aonde você olha; os que voam sobem com $(k:key.jump). $(k:key.attack) usa o ataque dele; $(k:key.sneak) desce."
+      "text": "Como pote, use o $(l:headinajar:staffing/saw)hospedeiro$(/l). Com a cabeça na bolsa, o corpo fica.$(br2)Olhe para guiar.$(br)$(k:key.jump) Subir$(br)$(k:key.attack) Atacar$(br)$(k:key.sneak) Descer$(br2)Monte para ganhar $(l:headinajar:staffing/sync)sincronia$(/l)."
     }
   ]
 }

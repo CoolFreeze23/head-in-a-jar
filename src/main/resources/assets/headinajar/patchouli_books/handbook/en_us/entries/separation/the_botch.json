@@ -1,18 +1,17 @@
 {
-  "name": "The Botch",
+  "name": "Blade Wear",
   "icon": "headinajar:replacement_blade",
   "category": "headinajar:separation",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0017: Oopsie$()$(br2)Each operation adds 5%% blade wear. Over 80%%, a cut may botch: 10%% at 85, 40%% at 100.$(br)A botch flips your view for 30 s and bends the Collar Cam: -10%% range, for good.",
-      "title": "Incident Report"
+      "text": "Each cut adds 5%% wear, or 3%% with a hired Mason nearby.$(br2)$(l)Risk of a bad cut$()$(br)Up to 80%% = zero$(br)85%% = 10%%$(br)100%% = 40%%$(br2)A bad cut leaves the Collar Cam with 10%% less range for good."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:replacement_blade",
-      "text": "Resets an idle chair's wear to 0.$(br2)$(o)DOLORES notes: so shiny.$()"
+      "text": "A bad cut flips your view for 30 s. Use a new blade on the idle chair to reset wear."
     }
   ]
 }

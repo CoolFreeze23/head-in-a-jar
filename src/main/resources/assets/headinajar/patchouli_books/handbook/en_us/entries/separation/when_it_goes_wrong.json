@@ -1,17 +1,17 @@
 {
-  "name": "When It Goes Wrong",
+  "name": "Emergencies",
   "icon": "headinajar:glass_patch",
   "category": "headinajar:separation",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "FROM: DOLORES$(br)TO: All Staff$(br)RE: Drying Out$(br2)Out of saline, a placed head loses 1 glass per 30 s; at 0 glass it is a real death. A full jar lasts 3 h 20 min, then 5 min of warnings.",
-      "title": "MEMO"
+      "text": "$(l)Memo from DOLORES$()$(br)A full basic jar lasts 3 h 20 min on the tray. Once dry, it loses 1 glass point every 30 s. At zero, you die.$(br2)Use $(l:headinajar:life_support/saline)Cranial Saline$(/l) on your head or carry it in the satchel."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Not a death:$() losing the link, or your body dying (a corpse keeps your things).$(br2)$(l)Real death:$() your placed head breaking or drying while you walk, or dying as the jar. Modules drop; you respawn with a head."
+      "text": "$(l)Lost the link?$()$(br)You wake in the jar. If the body died, the $(l:headinajar:getting_home/corpses)corpse$(/l) keeps your things.$(br2)$(l)Lost the head?$()$(br)A broken placed head or death as a jar drops your modules. You respawn whole.",
+      "title": "What survives"
     }
   ]
 }

@@ -12,13 +12,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Fireball;
@@ -34,7 +34,6 @@ import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -161,24 +160,30 @@ public final class WorkRules {
      * copy of the carry is emptied, so nothing drops twice. It leaves its clock's roster and Head Office's index, and
      * colleagues within 16 lose 5 morale. The Exit Interview and the Condolence Card are {@code StaffEvents.died}'s.
      */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void died(LivingDeathEvent event) {
-        if (event.isCanceled() || !(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level)) return;
+    public static void confirmedDeath(LivingEntity dead, DamageSource cause) {
+        if (dead instanceof net.minecraft.server.level.ServerPlayer player) {
+            Detail.supervisorDied(player);
+            return;
+        }
+        if (!(dead instanceof Mob mob) || !(mob.level() instanceof ServerLevel level)) return;
+        com.coolfreeze23.headinajar.staff.second.RedundancyPackage.fire(mob, cause);
+        collect(mob, level);
+        com.coolfreeze23.headinajar.staff.StaffEvents.died(mob, cause);
+    }
+
+    private static void collect(Mob mob, ServerLevel level) {
         WorkerData d = Workforce.data(mob);
         if (d == null || LEAVINGS.containsKey(mob)) return;
-        if (mob instanceof EnderMan enderman) enderman.setCarriedBlock(null);
+        Detail.depart(mob, d);
+        com.coolfreeze23.headinajar.staff.work.jobs.Jobs.hideCarry(mob, d);
         List<ItemStack> out = new ArrayList<>();
-        out.add(new ItemStack(WorkRegistry.STAFF_LANYARD.get()));
+        if (d.state != WorkerData.State.NOTICE) out.add(new ItemStack(WorkRegistry.STAFF_LANYARD.get()));
         for (ItemStack s : d.carried) if (!s.isEmpty()) out.add(s);
         d.carried.clear();
         for (ItemStack s : new ItemStack[]{d.tool, d.pocket, d.card}) if (!s.isEmpty()) out.add(s);
         d.tool = ItemStack.EMPTY;
         d.pocket = ItemStack.EMPTY;
         d.card = ItemStack.EMPTY;
-        for (EquipmentSlot hand : new EquipmentSlot[]{EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND}) {
-            ItemStack held = mob.getItemBySlot(hand);
-            if (!held.isEmpty() && out.stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s, held))) mob.setItemSlot(hand, ItemStack.EMPTY);
-        }
         if (HardHatItem.wears(mob)) mob.setGuaranteedDrop(EquipmentSlot.HEAD);
         LEAVINGS.put(mob, out);
         Sites.leave(level, d.clock, mob.getUUID());
@@ -194,6 +199,12 @@ public final class WorkRules {
     }
 
     /** The dead worker's leavings join its drops (or, when another rule cancels the drops, fall where it died). */
+    /** A nonstandard kill may bypass the ordinary LivingDropsEvent altogether. */
+    public static void finishDeath(LivingEntity dead) {
+        List<ItemStack> out = LEAVINGS.remove(dead);
+        if (out != null) for (ItemStack s : out) dead.spawnAtLocation(s);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void drops(LivingDropsEvent event) {
         List<ItemStack> out = LEAVINGS.remove(event.getEntity());
@@ -236,7 +247,13 @@ public final class WorkRules {
     public static void converted(LivingConversionEvent.Post event) {
         if (!(event.getEntity() instanceof Mob old) || !(event.getOutcome() instanceof Mob now) || !(old.level() instanceof ServerLevel level)) return;
         WorkerData d = Workforce.data(old);
-        if (d == null || old.isDeadOrDying()) return;
+        if (d == null) return;
+        if (old.isDeadOrDying()) {
+            // Successful villager zombification bypasses LivingDropsEvent.
+            finishDeath(old);
+            return;
+        }
+        Uniforms.converted(old, now);
         d.dropTask();
         now.setData(WorkRegistry.WORKER, d);
         // a detail member keeps its place on its player's roll under its new UUID (Detail)
@@ -251,16 +268,14 @@ public final class WorkRules {
         Workforce.calm(level, now);
         Workforce.keepRange(now);
         WorkerIndex index = WorkerIndex.get(level.getServer());
+        var clock = Sites.clock(level, d.clock);
+        if (d.clock != null) index.converted(old.getUUID(), now.getUUID());
         index.remove(d.employer, old.getUUID());
         index.seen(d.employer, now.getUUID(), f == null ? 0 : f.number,
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(now.getType()).toString(), WorkerIndex.at(now));
-        var clock = Sites.clock(level, d.clock);
-        if (clock != null && clock.has(old.getUUID())) {
-            WorkerData.State was = d.state;
-            clock.leave(old.getUUID());
-            clock.join(now);
-            // a detail member stays on the detail (the clock only takes it back onto its roster)
-            if (was == WorkerData.State.DETAIL) d.state = was;
+        if (clock != null) {
+            index.takeConversion(old.getUUID());
+            clock.converted(old.getUUID(), now.getUUID());
         }
         Workforce.sayNow(now, Component.translatable("staff.headinajar.say.change_noted", Workforce.name(now)));
         WorkerLooks.changed(now);

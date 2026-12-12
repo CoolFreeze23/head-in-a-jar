@@ -35,6 +35,13 @@ public class AssemblyGantryBlock extends MachineBlock<AssemblyGantryBlockEntity>
     }
 
     @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof AssemblyGantryBlockEntity gantry) gantry.returnBuild(server);
+        super.onRemove(state, level, pos, newState, moved);
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(MachineLamp.LAMP);

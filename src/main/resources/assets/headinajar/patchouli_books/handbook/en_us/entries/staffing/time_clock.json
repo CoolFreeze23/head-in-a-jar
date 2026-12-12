@@ -7,24 +7,27 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:time_clock",
-      "text": "A Time Clock makes a $(l)site$(): 16 blocks out on the level, 8 up and 8 down. Clocks need 8 blocks between them. Use it for the Roster, the Job Rack, the Pay Drawer and the Shifts."
+      "text": "Leave 8 blocks between clocks.$(br2)Each site extends 16 blocks out and 8 up or down. Use your clock to open the Roster."
     },
     {
       "type": "patchouli:text",
-      "text": "At each shift staff walk up, punch in one at a time, take a card and go. Off shift they stand in a line by the clock, facing it. The late get the bell."
+      "text": "Set Shifts and put $(l:headinajar:staffing/job_cards)cards$(/l) in the Job Rack.$(br2)Workers punch in one at a time, take a card and go. Off duty they line up facing the clock.$(br2)$(o)Late arrivals get the bell.$()",
+      "title": "Clocking in"
     },
     {
       "type": "patchouli:text",
-      "text": "Day: 1,000 to 11,000$(br)Night: 13,000 to 23,000$(br)Redstone: while the clock is powered$(br2)Times are the Overworld's everywhere. Undead start on Night; Day needs a Hard Hat.",
-      "title": "Form 11-T: Shifts"
+      "text": "$(l)Overworld time$()$(br)Day 1,000–11,000$(br)Night 13,000–23,000$(br)Redstone while powered$(br2)Undead start on Night. Give them a $(l:headinajar:staffing/hard_hat)Hard Hat$(/l) for Day. Within 2 blocks of their clock, the awning protects them.",
+      "title": "11-T · Shifts"
     },
     {
       "type": "patchouli:text",
-      "text": "At dawn each worker takes its wage from the Pay Drawer, as a plinth head does from its chest. A hopper may fill the drawer; nothing takes from it but staff.$(br2)Untrusted players are refused at the clock."
+      "text": "Stock the $(l)Pay Drawer$() before dawn. Staff take their $(l:headinajar:staffing/pay)wages$(/l) then.$(br2)Hoppers can fill the drawer. Only staff can withdraw. The clock refuses untrusted players.",
+      "title": "Pay Drawer"
     },
     {
       "type": "patchouli:text",
-      "text": "Undead within 2 blocks of their own clock do not burn: the clock has an awning.$(br2)A broken clock drops its drawer and rack; its staff wait for another clock within 16 blocks.$(br2)$(o)Punch in. Punch out. Punch nothing else.$()"
+      "text": "Breaking the clock drops the drawer and rack. Staff wait for a replacement within 16 blocks.$(br2)$(o)Punch in. Punch out. Punch nothing else.$()",
+      "title": "Broken clock"
     }
   ]
 }

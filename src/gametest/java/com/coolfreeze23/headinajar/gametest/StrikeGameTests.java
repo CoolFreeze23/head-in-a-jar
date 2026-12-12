@@ -87,6 +87,25 @@ import java.util.function.Consumer;
 @PrefixGameTestTemplate(false)
 public class StrikeGameTests {
     private static final BlockPos CLOCK = new BlockPos(16, 6, 16);
+
+    @GameTest(template = "platform32", timeoutTicks = 180)
+    public static void repDepartureAndUnresolvedMember(GameTestHelper h) {
+        ServerPlayer p = boss(h, new BlockPos(2, 6, 2));
+        onStrike(h, p, (c, cows) -> {
+            var old = c.strike.rep();
+            Mob lost = cows.stream().filter(m -> m.getUUID().equals(old)).findFirst().orElseThrow();
+            lost.hurt(h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+            h.assertFalse(c.strike.ring().contains(old), "dead worker kept its place");
+            Mob rep = cows.stream().filter(m -> m.getUUID().equals(c.strike.rep())).findFirst().orElseThrow();
+            h.assertFalse(rep == lost, "the office was not filled");
+            Mob away = cows.stream().filter(m -> m != rep && m != lost).findFirst().orElseThrow();
+            away.discard();
+            ItemStack cake = new ItemStack(Items.CAKE);
+            Strikes.cake(p, cake, c, rep);
+            h.assertTrue(c.strike.active() && !cake.isEmpty(), "settled without a recorded member or took the cake");
+            done(h, p);
+        });
+    }
     private static final long DAY = 20;
 
     private static ServerPlayer boss(GameTestHelper h, BlockPos at) {

@@ -76,13 +76,20 @@ public final class ArmBeams {
     }
 
     private static Arm[] arms(MechaEntity m) {
-        return ARMS.computeIfAbsent(m, k -> new Arm[]{new Arm(), new Arm()});
+        return ARMS.computeIfAbsent(m, k -> {
+            Arm[] sockets = new Arm[k.frame().slots(MechaModule.Slot.ARM)];
+            java.util.Arrays.setAll(sockets, i -> new Arm());
+            return sockets;
+        });
     }
 
     /** Whether arm {@code side}'s tool is working now, by what every client has. */
     static boolean working(MechaEntity m, int side, MechaModule module) {
         if (module == null || !(m.getFirstPassenger() instanceof Player) || (m.armsShown() & (1 << side)) == 0) return false;
         if (m.vent() > 0 || m.isDeadOrDying()) return false;
+        // The same buttons drive both pairs, but planted forearms cannot work in Siege.
+        if (side < 2 && com.coolfreeze23.headinajar.mecha.Siege.rooted(m)
+                || com.coolfreeze23.headinajar.mecha.Bulwark.handsBusy(m, m.level().getGameTime())) return false;
         return switch (module) {
             case PLASMA_LANCE -> m.battery() >= 600;
             case FLAMETHROWER -> m.battery() >= 60;
@@ -148,7 +155,13 @@ public final class ArmBeams {
 
     // --- every tick: what works, its sounds and particles ---------------------------------------------------------
 
-    public static void tick() {
+    static List<MechaEntity> nearby(Minecraft mc) {
+        if (mc.level == null) return List.of();
+        Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
+        return mc.level.getEntitiesOfClass(MechaEntity.class, new AABB(cam, cam).inflate(RANGE));
+    }
+
+    public static void tick(List<MechaEntity> nearby) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) {
             ARMS.clear();
@@ -159,11 +172,10 @@ public final class ArmBeams {
         double now = mc.level.getGameTime();
         HOPS.removeIf(h -> now - h.start > ARC_LIFE + 1);
         HELD.clear();
-        Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
-        for (MechaEntity m : mc.level.getEntitiesOfClass(MechaEntity.class, new AABB(cam, cam).inflate(RANGE))) {
+        for (MechaEntity m : nearby) {
             if (m.frame().slots(MechaModule.Slot.ARM) == 0) continue;
             Arm[] arms = null;
-            for (int side = 0; side < Math.min(2, m.frame().slots(MechaModule.Slot.ARM)); side++) {
+            for (int side = 0; side < m.frame().slots(MechaModule.Slot.ARM); side++) {
                 MechaModule module = m.arm(side);
                 if (ArmAim.muzzle(module) == null && (arms = ARMS.get(m)) == null) continue;
                 if (arms == null) arms = arms(m);

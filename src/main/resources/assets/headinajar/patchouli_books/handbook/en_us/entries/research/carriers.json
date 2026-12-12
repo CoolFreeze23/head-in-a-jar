@@ -1,72 +1,87 @@
 {
-  "name": "Genes",
+  "name": "Gene donors",
   "icon": "headinajar:dna_fraction",
   "category": "headinajar:research",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "An auto-read (10 s) adds 15%% of the fraction's quality, shared among its creature's genes. Call the twelve bases yourself and it adds up to 25%%. At 30%% a gene is a $(l)Draft$(): half strength. 60%%: three quarters. 100%%: full."
+      "text": "$(l)Auto-read$() 10 s.$(br)Share 15%% of fraction quality among the donor's genes.$(br)$(l)Manual$() Call 12 bases for up to 25%%.$(br2)30%% $(l:headinajar:research/splicing)Draft$(/l), ½ power$(br)60%% ¾ power$(br)100%% full power"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Spider Climb$(): Spider, Cave Spider$(br)$(item)Ender Blink$(): Enderman$(br)$(item)Rabbit Spring$(): Rabbit$(br)$(item)Strider Soles$(): Strider$(br)$(item)Phantom Membrane$(): Phantom, Bat"
+      "title": "Spider–Bat",
+      "text": "$(item)Spider Climb$() · Spider, Cave Spider$(br)$(item)Ender Blink$() · Enderman$(br)$(item)Rabbit Spring$() · Rabbit$(br)$(item)Strider Soles$() · Strider$(br)$(item)Phantom Membrane$() · Phantom, Bat"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Dolphin Grace$(): Dolphin$(br)$(item)Equine Gait$(): Horse, Camel, Donkey, Mule$(br)$(item)Breeze Updraft$(): Breeze$(br)$(item)Gills$(): Squid, Cod, Salmon, Drowned, Tropical Fish$(br)$(item)Golem Frame$(): Iron Golem"
+      "title": "Dolphin–Golem",
+      "text": "$(item)Dolphin Grace$() · Dolphin$(br)$(item)Equine Gait$() · Horse, Camel, Donkey, Mule$(br)$(item)Breeze Updraft$() · Breeze$(br)$(item)Gills$() · Squid, Cod, Salmon, Drowned, Tropical Fish$(br)$(item)Golem Frame$() · Iron Golem"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Turtle Shell$(): Turtle$(br)$(item)Blaze Core$(): Blaze, Magma Cube$(br)$(item)Slime Body$(): Slime$(br)$(item)Wither Ward$(): Wither Skeleton$(br)$(item)Cat Eyes$(): Cat, Ocelot"
+      "title": "Turtle–Cat",
+      "text": "$(item)Turtle Shell$() · Turtle$(br2)$(item)Blaze Core$() · Blaze, Magma Cube$(br2)$(item)Slime Body$() · Slime$(br2)$(item)Wither Ward$() · Wither Skeleton$(br2)$(item)Cat Eyes$() · Cat, Ocelot"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Glow Cells$(): Glow Squid$(br)$(item)Echolocation$(): Bat$(br)$(item)Venom Sac$(): Cave Spider$(br)$(item)Pack Instinct$(): Wolf$(br)$(item)Hoglin Tusks$(): Hoglin"
+      "title": "Squid–Hoglin",
+      "text": "$(item)Glow Cells$() · Glow Squid$(br2)$(item)Echolocation$() · Bat$(br2)$(item)Venom Sac$() · Cave Spider$(br2)$(item)Pack Instinct$() · Wolf$(br2)$(item)Hoglin Tusks$() · Hoglin"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Guardian Eye$(): Guardian, Elder Guardian$(br)$(item)Creeper Gland$(): Creeper$(br)$(item)Axolotl Regrowth$(): Axolotl$(br)$(item)Feather Bones$(): Chicken$(br)$(item)Hero's Blood$(): Villager"
+      "title": "Guardian–Villager",
+      "text": "$(item)Guardian Eye$() · Guardian, Elder Guardian$(br)$(item)Creeper Gland$() · Creeper$(br)$(item)Axolotl Regrowth$() · Axolotl$(br)$(item)Feather Bones$() · Chicken$(br)$(item)Hero's Blood$() · Villager"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Draconic Wings$(): Ender Dragon$(br)$(item)Sonic Boom$(): Warden$(br)$(item)Decay Aura$(): Wither$(br)$(item)Ruminant Gut$(): Cow$(br)$(item)Stew Glands$(): Mooshroom"
+      "title": "Dragon–Mooshroom",
+      "text": "$(item)Draconic Wings$() · Ender Dragon$(br2)$(item)Sonic Boom$() · Warden$(br2)$(item)Decay Aura$() · Wither$(br2)$(item)Ruminant Gut$() · Cow$(br2)$(item)Stew Glands$() · Mooshroom"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Swine Appetite$(): Pig$(br)$(item)Fleece$(): Sheep$(br)$(item)Mountain Hooves$(): Goat$(br)$(item)Phase$(): Vex$(br)$(item)Bamboo Diet$(): Panda"
+      "title": "Pig–Panda",
+      "text": "$(item)Swine Appetite$() · Pig$(br2)$(item)Fleece$() · Sheep$(br2)$(item)Mountain Hooves$() · Goat$(br2)$(item)Phase$() · Vex$(br2)$(item)Bamboo Diet$() · Panda"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Snow Pounce$(): Fox$(br)$(item)Pollinator$(): Bee$(br)$(item)Arctic Coat$(): Polar Bear$(br)$(item)Roll Up$(): Armadillo$(br)$(item)Keen Nose$(): Sniffer"
+      "title": "Fox–Sniffer",
+      "text": "$(item)Snow Pounce$() · Fox$(br2)$(item)Pollinator$() · Bee$(br2)$(item)Arctic Coat$() · Polar Bear$(br2)$(item)Roll Up$() · Armadillo$(br2)$(item)Keen Nose$() · Sniffer"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Mimicry$(): Parrot$(br)$(item)Tongue$(): Frog$(br)$(item)Tadpole Tail$(): Tadpole$(br)$(item)Puffer$(): Pufferfish$(br)$(item)Spit Gland$(): Llama, Trader Llama"
+      "title": "Parrot–Llama",
+      "text": "$(item)Mimicry$() · Parrot$(br2)$(item)Tongue$() · Frog$(br2)$(item)Tadpole Tail$() · Tadpole$(br2)$(item)Puffer$() · Pufferfish$(br2)$(item)Spit Gland$() · Llama, Trader Llama"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Dusk Draught$(): Wandering Trader$(br)$(item)Undeath$(): Zombie$(br)$(item)Sun-Baked$(): Husk$(br)$(item)Rehabilitated$(): Zombie Villager$(br)$(item)Gilded Rot$(): Zombified Piglin"
+      "title": "Trader–Piglin",
+      "text": "$(item)Dusk Draught$() · Wandering Trader$(br2)$(item)Undeath$() · Zombie$(br2)$(item)Sun-Baked$() · Husk$(br2)$(item)Rehabilitated$() · Zombie Villager$(br2)$(item)Gilded Rot$() · Zombified Piglin"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Rampage$(): Zoglin$(br)$(item)Bowstring Arms$(): Skeleton$(br)$(item)Rime Arrows$(): Stray$(br)$(item)Spore Arrows$(): Bogged$(br)$(item)Undertow Stride$(): Skeleton Horse"
+      "title": "Zoglin–Horse",
+      "text": "$(item)Rampage$() · Zoglin$(br2)$(item)Bowstring Arms$() · Skeleton$(br2)$(item)Rime Arrows$() · Stray$(br2)$(item)Spore Arrows$() · Bogged$(br2)$(item)Undertow Stride$() · Skeleton Horse"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Snow Trail$(): Snow Golem$(br)$(item)Gold Standard$(): Piglin$(br)$(item)Brute Strength$(): Piglin Brute$(br)$(item)Breaking and Entering$(): Vindicator$(br)$(item)Steady Aim$(): Pillager"
+      "title": "Golem–Pillager",
+      "text": "$(item)Snow Trail$() · Snow Golem$(br)$(item)Gold Standard$() · Piglin$(br)$(item)Brute Strength$() · Piglin Brute$(br)$(item)Breaking and Entering$() · Vindicator$(br)$(item)Steady Aim$() · Pillager"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Fang Line$(): Evoker$(br)$(item)Potion Tolerance$(): Witch$(br)$(item)Bulldoze$(): Ravager$(br)$(item)Weeping Glands$(): Ghast$(br)$(item)Pearl Digestion$(): Endermite"
+      "title": "Evoker–Ghast",
+      "text": "$(item)Fang Line$() · Evoker$(br2)$(item)Potion Tolerance$() · Witch$(br2)$(item)Bulldoze$() · Ravager$(br2)$(item)Weeping Glands$() · Ghast$(br2)$(item)Pearl Digestion$() · Endermite"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Levitation Bolt$(): Shulker$(br)$(item)Stone Lungs$(): Silverfish$(br)$(item)Fetch$(): Allay$(br)$(item)Big Boned$(): Giant$(br)$(item)Mirror Image$(): Illusioner"
+      "title": "Shulker–Illusioner",
+      "text": "$(item)Levitation Bolt$() · Shulker$(br2)$(item)Stone Lungs$() · Silverfish$(br2)$(item)Fetch$() · Allay$(br2)$(item)Big Boned$() · Giant$(br2)$(item)Mirror Image$() · Illusioner"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Cloud Nine$(): Happy Ghast$(br)$(item)Filing Instinct$(): Copper Golem$(br)$(item)Patina$(): Copper Golem"
+      "title": "Vanilla Backport",
+      "text": "$(item)Cloud Nine$() · Happy Ghast$(br2)$(item)Filing Instinct$() · Copper Golem$(br2)$(item)Patina$() · Copper Golem$(br2)These donors require Vanilla Backport."
     }
   ]
 }

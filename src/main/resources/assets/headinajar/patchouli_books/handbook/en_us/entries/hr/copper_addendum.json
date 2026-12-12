@@ -1,23 +1,38 @@
 {
-  "name": "Copper Addendum",
+  "name": "Copper staff",
   "icon": "minecraft:copper_ingot",
   "category": "headinajar:hr",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Copper Staff$()$(br)$(l)Hiring:$() a Staff Lanyard on a copper golem you built. Its copper chest is its Home Desk.$(br)$(l)Wages:$() one copper nugget a day. Please do not tell the others what it costs.$(br)$(l)Duties:$() Contract Sorting, sorting and hauling. Not farming; it has no thumbs for a hoe. Not Security; it runs away.",
-      "title": "Form 52-C"
+      "text": "Use a $(l:headinajar:staffing/workforce)Staff Lanyard$(/l) on a copper golem you built. Its copper chest becomes its $(l)Home Desk$().$(br2)Pay one copper nugget a day.$(br2)$(o)Please don't tell the others what it costs.$()",
+      "title": "52-C · Hiring"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Wax:$() honeycomb rust-proofs a golem. It is the whole benefits package. An axe takes the wax off, or a stage of green.$(br)$(l)Retirement:$() an unwaxed golem that goes fully green becomes a statue where it stands. It is paid a pension, one copper nugget a dawn from the Pay Drawer. Unpaid pensioners can bring the site out.",
-      "title": "Form 52-C (2)"
+      "text": "Issue a $(l:headinajar:staffing/job_cards)Contract Sorting card$(/l). From its desk it tries a matching chest, then an empty one.$(br2)Also does Sorting and Hauling.$(br2)$(o)No farming. No thumbs. No Security. It runs away.$()",
+      "title": "Sorting mail"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Recall:$() scrape a retired statue back to bare copper with an axe, then once more to wake it.$(br)$(l)Wellness:$() mark a lightning rod with the Clipboard. In a storm, golems that are going green stand by it. A bolt takes a stage off. Please stand by the rod. Please do not stand too close to the rod.$(br2)$(o)Automation does not need dental.$()",
-      "title": "Form 52-C (3)"
+      "text": "$(l)Honeycomb$() Wax and +10 morale. That's the whole benefits package.$(br2)$(l)Axe$() Removes wax for −10 morale. On bare metal it scrapes one stage of oxidation for −5.",
+      "title": "Rust protection"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fully green and unwaxed? It retires as a statue on the spot.$(br2)At your site, each statue takes one copper nugget per dawn from the $(l:headinajar:staffing/time_clock)Pay Drawer$(/l). Unpaid pensions can trigger a $(l:headinajar:staffing/strikes)strike$(/l).",
+      "title": "Retirement"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)1$() Scrape the statue with an axe down to clean copper.$(br2)$(l)2$() Use the axe once more to wake it.$(br2)The pension stops. It keeps its $(l:headinajar:staffing/personnel)file$(/l), tasks and grade, and returns at 30 morale.",
+      "title": "Recall"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the Clipboard on a lightning rod on site. In storms, greening golems gather there. A bolt can undo one stage.$(br2)$(o)Stand by the rod. Not too close.$()$(br2)$(o)Automation needs no dental.$()",
+      "title": "Wellness"
     }
   ],
   "flag": "mod:vanillabackport"

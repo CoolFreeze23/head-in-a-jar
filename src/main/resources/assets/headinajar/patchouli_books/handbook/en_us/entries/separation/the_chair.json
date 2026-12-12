@@ -7,26 +7,47 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "The tray slides out to its left. Keep that side, the front and the top clear."
+      "text": "Touch the Pile’s base or use $(l:headinajar:facilities/sharing_power)other power$(/l). Leave room on your left."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)a Life Support Jar$(li)Relay Goggles$(li)a Collar Cam$(li)4 Cranial Saline$(li)40 kFE, from a pile or Leyden Jar touching it$(br2)Load them in its panel; sneak and use the chair to open it without sitting.",
+      "text": "Stand where the patient sits. Leave these blocks clear.$(br2)$(li)Above the chair.$(li)Left of the seat and one above that.$(li)In front and two above it.$(li)Front left, one and two blocks up.",
+      "title": "Room for the tray"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Store $(l)40 kFE$(). With only the chair attached, 10 rotten flesh take about 100 s.$(br2)Load the console.$(li)Life Support Jar$(li)Relay Goggles$(li)Collar Cam$(li)4 Cranial Saline bottles",
+      "title": "Before you sit"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak and Use empty-handed to load it standing.$(br2)Use to sit. Hold the sign button for 2 s. Stuck? Hover over it.$(br2)Sneak before 5 s to cancel. Lose 10 kFE, keep the parts.",
       "title": "Form 27-B"
     },
     {
       "type": "patchouli:text",
-      "text": "Use it to sit; hold Sign for 2 s. It takes 12 s; in the first 5 you may get up, keeping the parts, losing 10 kFE.$(br2)Your head goes on the tray (or an empty Cradle within 3 blocks). To carry it, use it with a Head Satchel in your inventory."
+      "text": "After 12 s you get up in your body. Your head goes on the tray to your left or into an empty Cradle within 3 blocks.$(br2)With a Head Satchel in your inventory, Use the jar to pick it up. Keep the receipt.",
+      "title": "Collect your head"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A practice swap",
+      "text": "Stay by the chair. Press $(k:key.headinajar.swap) to reach the jar. Above 20%% signal, press it again to return.$(br2)Carry for range. Dock at home for safety. Pack a $(l:headinajar:getting_home/suture)Suture Kit$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "headinajar:life_support_jar",
+      "text": "Your head starts with full saline, charge and glass."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:relay_goggles",
-      "text": "Range 48 blocks; Mk II 160, Mk III 640. Use new ones on your placed or docked head."
+      "text": "Range in blocks$(br)Mk I 48, II 160, III 640. Use upgrades on a placed or docked head."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:collar_cam",
-      "text": "Bolted to your neck: your body sees through it."
+      "text": "Your body sees through this camera. Neck installation is mandatory."
     }
   ]
 }

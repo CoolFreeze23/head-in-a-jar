@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Cabeça pousada doa sangue uma vez por dia, sem se ferir: ferramenta de sempre, qualidade 70 a 95; 50 a 75 se for troféu ou estiver com fome. Funcionário perde 10 de moral. Só o empregador, e quem ele confia, coleta."
+      "text": "Patrão ou autorizado? Use a $(l:headinajar:research/blood)ferramenta certa$(/l) na cabeça pousada 1 vez por amanhecer. Não fere. Equipe perde 10 de moral.$(br2)$(l)Qualidade$()$(br)Alimentada 70–95$(br)Troféu ou com fome 50–75"
     },
     {
       "type": "patchouli:text",
-      "text": "Um $(l)Pote de Sanguessugas$() encostado no pedestal coleta uma vez por dia. Estação doa pela cabeça dela; a Matriz Cerebral, pela primeira que não doou hoje.$(br2)$(o)O melhor doador é uma cabeça que não pode fugir.$()"
+      "text": "Encoste um Pote de Sanguessugas no pedestal ou estação. Coleta diária.$(br2)Na $(l:headinajar:research/array)Matriz$(/l), doa a primeira cabeça ainda sem coleta no dia.$(br2)$(o)O doador ideal não pode fugir.$()",
+      "title": "Coleta automática"
     }
   ]
 }

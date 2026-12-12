@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Type $(l)/headoffice status$(). It prints your form, your link, where your head is (in you, set down, docked or in the satchel) and where your body is (standing or a corpse), each with dimension and coordinates, and your charge."
+      "text": "Type /headoffice status to see your form, link and charge.$(br2)Check dimensions and coordinates for each part.$(li)Head in you, placed, docked or in the satchel.$(li)Body standing or a corpse."
     }
   ]
 }

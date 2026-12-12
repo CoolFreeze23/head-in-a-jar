@@ -106,7 +106,7 @@ public final class WorkerNet {
             else if (msg.kind() == ORDER) com.coolfreeze23.headinajar.menu.ClipboardMenu.name(player, msg.text());
         });
         registrar.playToServer(Point.TYPE, Point.CODEC, (msg, ctx) -> {
-            if (ctx.player() instanceof ServerPlayer player) Detail.point(player, msg.entity());
+            if (ctx.player() instanceof ServerPlayer player) Detail.requestPoint(player, msg.entity());
         });
         ClockNet.register(registrar);
         // 0.8.3: what a hauling happy ghast's cargo net shows (the company ghast's looks)

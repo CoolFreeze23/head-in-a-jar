@@ -6,15 +6,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Power flows from a Galvanic Pile, Leyden Jar or Tesla Node into every machine touching any face, shared evenly. Machines do not pass it on: put the source against the machine. FE cables from other mods work too."
+      "text": "Place each machine against any face of a Galvanic Pile, Leyden Jar or Tesla Node. They share power evenly.$(br2)Machines cannot pass power on. For longer runs use FE cables from other mods or two Tesla Nodes."
     },
     {
       "type": "patchouli:text",
-      "text": "A $(item)Leyden Jar$() stores 250 kFE. It fills from a source beside it and feeds its other neighbours, 2,000 FE/t; two do not feed each other.$(br2)A $(item)Tesla Node$() sends up to 2,000 FE/t to a node within 16 blocks, losing 5%%."
+      "text": "$(l)Leyden Jar$()$(br)Touch a source to store 250 kFE. Feed neighbours at 2,000 FE/t. Two jars never feed each other.$(br2)$(l)Tesla Node$()$(br)Send up to 2,000 FE/t to a node within 16 blocks. Loss is 5%%.",
+      "title": "Store or send"
     },
     {
       "type": "patchouli:text",
-      "text": "To link two nodes, hold a $(item)Surgical Wrench$(): use the sending node, then the receiving one. Sneak and use the sender to unlink.$(br2)The source goes against the sender; the receiver feeds what touches it."
+      "text": "1. Place the sender against the source.$(br)2. Place the receiver against the machine.$(br)3. Use a $(l)Surgical Wrench$() on the sender, then the receiver.$(br2)To unlink, sneak and use the wrench on the sender.",
+      "title": "Link two nodes"
     }
   ]
 }

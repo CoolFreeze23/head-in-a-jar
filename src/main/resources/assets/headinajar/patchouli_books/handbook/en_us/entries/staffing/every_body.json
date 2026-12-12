@@ -1,27 +1,28 @@
 {
-  "name": "Every Body Does Something",
+  "name": "More host tricks",
   "icon": "minecraft:wheat",
   "category": "headinajar:staffing",
   "sortnum": 11,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Every vanilla body does something at 50%% sync:$(br)Moo: cow$(br)Rooting: pig$(br)Shed: sheep$(br)Spit: llama$(br)Sound the Bell: villager$(br)Barter: piglin (a gold ingot)",
-      "title": "Form 9-T: Tricks"
+      "text": "Every vanilla host gets a trick at 50%% $(l:headinajar:staffing/sync)sync$(/l).$(br2)$(l)Moo$() Cow$(br)$(l)Root$() Pig$(br)$(l)Shed$() Sheep$(br)$(l)Spit$() Llama$(br)$(l)Ring bell$() Villager$(br)$(l)Barter$() Piglin, one gold ingot",
+      "title": "9-T · Tricks"
     },
     {
       "type": "patchouli:text",
-      "text": "Warm Up: strider, on lava$(br)Withdraw: turtle$(br)Long Jump: frog$(br)Hiss: cat$(br2)At 75%%:$(br)Dash: camel$(br)Rear: horse, donkey, mule",
-      "title": "Form 9-T (2)"
+      "text": "$(l)Warm up$() Strider on lava$(br)$(l)Withdraw$() Turtle$(br)$(l)Long jump$() Frog$(br)$(l)Hiss$() Cat$(br2)Try $(l:headinajar:staffing/abilities)other abilities$(/l).$(br2)A chicken cut without a jar runs in circles. It stays within 12 blocks of the cut.",
+      "title": "More tricks"
     },
     {
       "type": "patchouli:text",
-      "text": "Mend: iron golem (an iron ingot)$(br)Howl: wolf$(br)Treasure Sense: dolphin$(br2)Gold and iron come from your pockets.",
-      "title": "Form 9-T (3)"
+      "text": "At 75%%, $(k:key.headinajar.secondary).$(br2)$(l)Dash$() Camel$(br)$(l)Rear$() Horse, donkey, mule$(br)$(l)Mend$() Iron golem, one iron ingot$(br)$(l)Howl$() Wolf$(br)$(l)Treasure sense$() Dolphin$(br2)Gold and iron come out of your pocket.",
+      "title": "Secondary"
     },
     {
       "type": "patchouli:text",
-      "text": "Traits at 25%%: a sheep takes half fall damage; iron golems leave a villager alone, piglins a piglin. A strider walks on lava and a cat keeps phantoms off, as they always have.$(br2)A chicken sawn without a jar runs in circles where it was cut, never more than 12 blocks out."
+      "text": "$(l)25%% sync$()$(br)Sheep take half fall damage. Iron golems leave villagers alone. Piglins spare other piglins.$(br2)Striders walk on lava and cats keep phantoms away as usual.",
+      "title": "Body traits"
     }
   ]
 }

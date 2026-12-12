@@ -6,11 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Legs$() that walk: Hydraulic Legs (set the Stride), Arachnid Legs (climb walls), Stilts (2-block steps), Hover Skirt (over water and lava), Lava Treads. Spring Heels, Sprint Servos, Aqua Fins and Anchor Clamps do not walk: only the Kite can use them."
+      "text": "$(l)Choose walking legs$()$(li)Hydraulic Legs let you set Stride.$(li)Arachnid Legs climb walls.$(li)Stilts step up 2 blocks.$(li)Hover Skirt floats over water and lava.$(li)Lava Treads lift you out of lava."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Core$(): Galvanic Stack, Capacitor Bank; the Combustion Kernel, Bio-Reactor Core and Fusion Bottle burn fuel from the Cargo Hold.$(br2)Signal Booster and Bio-Scanner: fitted, they only draw power for now."
+      "text": "$(l)Kite only$()$(br)Spring Heels, Sprint Servos, Aqua Fins and Anchor Clamps cannot walk.$(br2)$(l)Power$()$(br)A Galvanic Stack generates 10 FE/t. A Capacitor Bank adds 500 kFE of storage.",
+      "title": "Kite & cores"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuel the Combustion Kernel, Bio-Reactor Core or Fusion Bottle from the Cargo Hold.$(br2)With power, the $(l)Signal Booster$() relays your link. Aim at a creature. The $(l)Bio-Scanner$() shows health and blood type.",
+      "title": "Power & data"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Saved serums",
+      "text": "Taking a mecha apart stores serums in the frame. Upgrading the frame keeps them.$(br2)Fit a Gene Port per serum to rebuild. Short a port? Refit the Bio-Integration Port."
     }
   ]
 }

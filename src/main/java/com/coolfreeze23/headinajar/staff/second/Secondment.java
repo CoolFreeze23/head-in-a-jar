@@ -294,7 +294,7 @@ public final class Secondment {
             d.teamSyncFor = f.number;
         }
         Workforce.enlist(level, host, d.employer, type);
-        if (hadBody) Workforce.sayNow(host, Component.translatable("message.headinajar.secondment.new_team"));
+        if (hadBody) Workforce.sayNow(host, Component.translatable("staff.headinajar.say.secondment.new_team"));
         com.coolfreeze23.headinajar.body.BodyServer.seat(host, type);
         player.displayClientMessage(Component.translatable("message.headinajar.secondment.locked"), true);
         player.swing(InteractionHand.MAIN_HAND, true);

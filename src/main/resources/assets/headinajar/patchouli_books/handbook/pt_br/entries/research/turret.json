@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Encaixe uma Cabeça no Pote: ela luta contra hostis a até 16 blocos como a criatura. Esqueletos pedem flechas num baú ao lado ou embaixo; cabeça de creeper explode uma vez. As outras viram $(l:headinajar:staffing/lookouts)Vigias$(/l). 1 FE/t vigiando, 10 atirando."
+      "text": "Encaixe a cabeça no pote. Vigia 16 blocos. Ataca como em vida ou vira $(l:headinajar:staffing/lookouts)Vigia$(/l).$(br2)$(l)Esqueleto$() Ponha flechas num baú ao lado ou embaixo.$(br)$(l)Creeper$() Uso único.$(br2)1 FE/t de vigia$(br)10 FE/t com alvo"
     }
   ]
 }

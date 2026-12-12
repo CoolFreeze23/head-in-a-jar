@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Digite $(l)/headoffice status$(). Ele mostra sua forma, a conexão, onde está a cabeça (em você, no chão, no Berço ou na bolsa) e onde está o corpo (em pé ou cadáver), cada um com dimensão e coordenadas, e sua carga."
+      "text": "Digite /headoffice status para ver forma, elo e carga.$(br2)Confira a dimensão e as coordenadas de cada parte.$(li)Cabeça em você, no chão, no Berço ou na bolsa.$(li)Corpo em pé ou cadáver."
     }
   ]
 }

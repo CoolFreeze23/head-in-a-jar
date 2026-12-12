@@ -6,12 +6,10 @@ import com.coolfreeze23.headinajar.registry.WorkRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -56,23 +54,13 @@ public final class DetailEvents {
             return;
         }
         event.setCanceled(true);
-        if (player instanceof ServerPlayer sp) Detail.point(sp, HostEvents.whole(event.getTarget()).getId());
+        if (player instanceof ServerPlayer sp) Detail.requestPoint(sp, HostEvents.whole(event.getTarget()).getId());
     }
 
     /** Fighters answer whatever hurts their player. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void hurt(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) Detail.hurt(p, event.getSource());
-    }
-
-    @SubscribeEvent
-    public static void died(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) {
-            Detail.supervisorDied(p);
-        } else if (event.getEntity() instanceof Mob mob) {
-            WorkerData d = Workforce.data(mob);
-            if (d != null && d.state == WorkerData.State.DETAIL) Detail.memberDied(mob, d);
-        }
     }
 
     @SubscribeEvent

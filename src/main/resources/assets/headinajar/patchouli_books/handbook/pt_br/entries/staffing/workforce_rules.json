@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A equipe pensa duas vezes por segundo, cada um na sua vez, e nunca carrega chunk: local descarregado para como fornalha. Caminhos ficam no local.$(br2)Operadores têm $(l)/headoffice staff list, recall$() e $(l)pause$()."
+      "text": "A equipe pensa duas vezes por segundo, por turnos. Fica no local e não carrega chunks. Fora de alcance, o local para como uma fornalha.$(br2)$(l)Operadores$()$(br)/headoffice staff$(br)list, recall ou pause"
     }
   ]
 }

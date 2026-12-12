@@ -1,72 +1,87 @@
 {
-  "name": "Genes",
+  "name": "Doadores de genes",
   "icon": "headinajar:dna_fraction",
   "category": "headinajar:research",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Uma leitura automática (10 s) soma 15%% da qualidade da fração, dividida entre os genes da criatura; chamando você as doze bases, até 25%%. Com 30%% o gene é um $(l)Rascunho$(): metade da força. 60%%: três quartos. 100%%: inteira."
+      "text": "$(l)Automático$() 10 s.$(br)Divida 15%% da qualidade da fração entre os genes.$(br)$(l)Manual$() Leia 12 bases para somar até 25%%.$(br2)30%% $(l:headinajar:research/splicing)Rascunho$(/l), ½ força$(br)60%% ¾ da força$(br)100%% força total"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Escalada de Aranha$(): Aranha, Aranha-das-cavernas$(br)$(item)Piscar do Ender$(): Enderman$(br)$(item)Salto de Coelho$(): Coelho$(br)$(item)Solas de Lavagante$(): Lavagante$(br)$(item)Membrana de Phantom$(): Phantom, Morcego"
+      "title": "Aranha–Morcego",
+      "text": "$(item)Escalada de Aranha$() · Aranha, Aranha-das-cavernas$(br)$(item)Piscar do Ender$() · Enderman$(br)$(item)Salto de Coelho$() · Coelho$(br)$(item)Solas de Lavagante$() · Lavagante$(br)$(item)Membrana de Phantom$() · Phantom, Morcego"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Graça do Golfinho$(): Golfinho$(br)$(item)Passo Equino$(): Cavalo, Camelo, Burro, Mula$(br)$(item)Corrente de Breeze$(): Breeze$(br)$(item)Guelras$(): Lula, Bacalhau, Salmão, Afogado, Peixe-tropical$(br)$(item)Estrutura de Golem$(): Golem de ferro"
+      "title": "Golfinho–Golem",
+      "text": "$(item)Graça do Golfinho$() · Golfinho$(br)$(item)Passo Equino$() · Cavalo, Camelo, Burro, Mula$(br)$(item)Corrente de Breeze$() · Breeze$(br)$(item)Guelras$() · Lula, Bacalhau, Salmão, Afogado, Peixe-tropical$(br)$(item)Estrutura de Golem$() · Golem de ferro"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Casco de Tartaruga$(): Tartaruga$(br)$(item)Núcleo de Blaze$(): Blaze, Cubo de magma$(br)$(item)Corpo de Slime$(): Slime$(br)$(item)Guarda Wither$(): Esqueleto Wither$(br)$(item)Olhos de Gato$(): Gato, Jaguatirica"
+      "title": "Tartaruga–Gato",
+      "text": "$(item)Casco de Tartaruga$() · Tartaruga$(br)$(item)Núcleo de Blaze$() · Blaze, Cubo de magma$(br)$(item)Corpo de Slime$() · Slime$(br)$(item)Guarda Wither$() · Esqueleto Wither$(br)$(item)Olhos de Gato$() · Gato, Jaguatirica"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Células Brilhantes$(): Lula-brilhante$(br)$(item)Ecolocalização$(): Morcego$(br)$(item)Bolsa de Veneno$(): Aranha-das-cavernas$(br)$(item)Instinto de Matilha$(): Lobo$(br)$(item)Presas de Hoglin$(): Hoglin"
+      "title": "Lula–Hoglin",
+      "text": "$(item)Células Brilhantes$() · Lula-brilhante$(br)$(item)Ecolocalização$() · Morcego$(br)$(item)Bolsa de Veneno$() · Aranha-das-cavernas$(br)$(item)Instinto de Matilha$() · Lobo$(br)$(item)Presas de Hoglin$() · Hoglin"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Olho de Guardião$(): Guardião, Guardião-ancião$(br)$(item)Glândula de Creeper$(): Creeper$(br)$(item)Regeneração de Axolote$(): Axolote$(br)$(item)Ossos de Pena$(): Galinha$(br)$(item)Sangue de Herói$(): Aldeão"
+      "title": "Guardião–Aldeão",
+      "text": "$(item)Olho de Guardião$() · Guardião, Guardião-ancião$(br)$(item)Glândula de Creeper$() · Creeper$(br)$(item)Regeneração de Axolote$() · Axolote$(br)$(item)Ossos de Pena$() · Galinha$(br)$(item)Sangue de Herói$() · Aldeão"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Asas Dracônicas$(): Dragão do Ender$(br)$(item)Estrondo Sônico$(): Warden$(br)$(item)Aura da Decadência$(): Wither$(br)$(item)Pança Ruminante$(): Vaca$(br)$(item)Glândulas de Ensopado$(): Mooshroom"
+      "title": "Dragão–Mooshroom",
+      "text": "$(item)Asas Dracônicas$() · Dragão do Ender$(br)$(item)Estrondo Sônico$() · Warden$(br)$(item)Aura da Decadência$() · Wither$(br)$(item)Pança Ruminante$() · Vaca$(br)$(item)Glândulas de Ensopado$() · Mooshroom"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Apetite Suíno$(): Porco$(br)$(item)Lã$(): Ovelha$(br)$(item)Cascos de Montanha$(): Cabra$(br)$(item)Atravessar$(): Obsessor$(br)$(item)Dieta de Bambu$(): Panda"
+      "title": "Porco–Panda",
+      "text": "$(item)Apetite Suíno$() · Porco$(br2)$(item)Lã$() · Ovelha$(br2)$(item)Cascos de Montanha$() · Cabra$(br2)$(item)Atravessar$() · Obsessor$(br2)$(item)Dieta de Bambu$() · Panda"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Bote na Neve$(): Raposa$(br)$(item)Polinizador$(): Abelha$(br)$(item)Pelagem Ártica$(): Urso-Polar$(br)$(item)Retranca$(): Tatu$(br)$(item)Faro Fino$(): Farejador"
+      "title": "Raposa–Farejador",
+      "text": "$(item)Bote na Neve$() · Raposa$(br2)$(item)Polinizador$() · Abelha$(br2)$(item)Pelagem Ártica$() · Urso-Polar$(br2)$(item)Retranca$() · Tatu$(br2)$(item)Faro Fino$() · Farejador"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Imitação$(): Papagaio$(br)$(item)Língua$(): Sapo$(br)$(item)Cauda de Girino$(): Girino$(br)$(item)Baiacu$(): Baiacu$(br)$(item)Glândula de Cuspe$(): Lhama, Lhama de Mercador"
+      "title": "Papagaio–Lhama",
+      "text": "$(item)Imitação$() · Papagaio$(br2)$(item)Língua$() · Sapo$(br2)$(item)Cauda de Girino$() · Girino$(br2)$(item)Baiacu$() · Baiacu$(br2)$(item)Glândula de Cuspe$() · Lhama, Lhama de Mercador"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Trago do Anoitecer$(): Mercador Ambulante$(br)$(item)Morto-Vivo$(): Zumbi$(br)$(item)Curtido ao Sol$(): Cascoso$(br)$(item)Reabilitado$(): Aldeão Zumbi$(br)$(item)Podridão Dourada$(): Piglin-Zumbificado"
+      "title": "Mercador–Piglin",
+      "text": "$(item)Trago do Anoitecer$() · Mercador Ambulante$(br)$(item)Morto-Vivo$() · Zumbi$(br)$(item)Curtido ao Sol$() · Cascoso$(br)$(item)Reabilitado$() · Aldeão Zumbi$(br)$(item)Podridão Dourada$() · Piglin-Zumbificado"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Fúria$(): Zoglin$(br)$(item)Braço de Arqueiro$(): Esqueleto$(br)$(item)Flechas de Geada$(): Errante$(br)$(item)Flechas de Esporos$(): Pantanoso$(br)$(item)Passo de Ressaca$(): Cavalo-Esqueleto"
+      "title": "Zoglin–Cavalo",
+      "text": "$(item)Fúria$() · Zoglin$(br2)$(item)Braço de Arqueiro$() · Esqueleto$(br2)$(item)Flechas de Geada$() · Errante$(br2)$(item)Flechas de Esporos$() · Pantanoso$(br2)$(item)Passo de Ressaca$() · Cavalo-Esqueleto"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Rastro de Neve$(): Golem de Neve$(br)$(item)Padrão-Ouro$(): Piglin$(br)$(item)Força Bruta$(): Piglin Bárbaro$(br)$(item)Arrombamento$(): Vindicador$(br)$(item)Mira Firme$(): Saqueador"
+      "title": "Golem–Saqueador",
+      "text": "$(item)Rastro de Neve$() · Golem de Neve$(br)$(item)Padrão-Ouro$() · Piglin$(br)$(item)Força Bruta$() · Piglin Bárbaro$(br)$(item)Arrombamento$() · Vindicador$(br)$(item)Mira Firme$() · Saqueador"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Fileira de Presas$(): Invocador$(br)$(item)Tolerância a Poções$(): Bruxa$(br)$(item)Trator$(): Devastador$(br)$(item)Glândulas Chorosas$(): Ghast$(br)$(item)Digestão de Pérolas$(): Endermite"
+      "title": "Invocador–Ghast",
+      "text": "$(item)Fileira de Presas$() · Invocador$(br)$(item)Tolerância a Poções$() · Bruxa$(br)$(item)Trator$() · Devastador$(br)$(item)Glândulas Chorosas$() · Ghast$(br)$(item)Digestão de Pérolas$() · Endermite"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Disparo Levitante$(): Shulker$(br)$(item)Pulmões de Pedra$(): Traça$(br)$(item)Leva e Traz$(): Sereno$(br)$(item)Ossatura Larga$(): Gigante$(br)$(item)Imagem e Semelhança$(): Ilusionista"
+      "title": "Shulker–Ilusionista",
+      "text": "$(item)Disparo Levitante$() · Shulker$(br)$(item)Pulmões de Pedra$() · Traça$(br)$(item)Leva e Traz$() · Sereno$(br)$(item)Ossatura Larga$() · Gigante$(br)$(item)Imagem e Semelhança$() · Ilusionista"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Nas Nuvens$(): Ghast Feliz$(br)$(item)Arquivo Vivo$(): Golem de cobre$(br)$(item)Pátina$(): Golem de cobre"
+      "title": "Vanilla Backport",
+      "text": "$(item)Nas Nuvens$() · Ghast Feliz$(br2)$(item)Arquivo Vivo$() · Golem de cobre$(br2)$(item)Pátina$() · Golem de cobre$(br2)Esses doadores exigem o mod Vanilla Backport."
     }
   ]
 }

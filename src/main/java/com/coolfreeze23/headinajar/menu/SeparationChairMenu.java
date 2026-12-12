@@ -82,7 +82,7 @@ public class SeparationChairMenu extends AbstractContainerMenu {
     }
 
     public int energy() {
-        return data.get(0) * 10;
+        return data.get(0);
     }
 
     public int opTick() {

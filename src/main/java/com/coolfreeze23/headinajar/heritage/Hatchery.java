@@ -178,7 +178,7 @@ public final class Hatchery {
         f.note("hatched", day, "");
         baby.setData(ModRegistry.STAFF, f);
         Marks.of(level).nursery(baby.getUUID(), true);
-        HATCHED.add(Staff.number(f.number) + ":" + m.excavated());
+        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) HATCHED.add(Staff.number(f.number) + ":" + m.excavated());
         ServerPlayer placer = level.getServer().getPlayerList().getPlayer(m.placer());
         if (placer != null) {
             if (m.excavated()) com.coolfreeze23.headinajar.Advance.grant(placer, "before_records_began");

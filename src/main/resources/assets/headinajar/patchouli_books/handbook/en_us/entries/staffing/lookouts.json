@@ -6,11 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Any head takes a $(l)Turret Pedestal$(). The thirteen that fight still fight. Any other is a $(l)Lookout$(): a hostile within 16, in sight, and it raises its species' alarm every 5 s and makes the hostile glow. 1 FE/t, 2 alarmed."
+      "text": "Fit a head on a $(l:headinajar:research/turret)Turret Pedestal$(/l). The 13 fighting kinds fight. Others watch.$(br2)Hostile in sight within 16 blocks? It glows. The head sounds its own alarm every 5 s.$(br2)1 FE/t idle, 2 alarmed."
     },
     {
       "type": "patchouli:text",
-      "text": "A $(l)comparator$() on the pedestal reads 15 while it is alarmed, or while a fighting head has a target, and 2 s after.$(br2)Wire it to a redstone lamp: the cow lights the hall.$(br2)$(o)Cow heads do not bite. That is not the point.$()"
+      "text": "A comparator reads $(l)15$() during an alarm or while a turret has a target, plus 2 s. Wire a lamp. The cow lights the hall.$(br2)Sniffers also smell invisible hostiles through walls within 12 blocks.",
+      "title": "Alarm circuit"
     }
   ]
 }

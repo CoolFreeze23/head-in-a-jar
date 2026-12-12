@@ -1,0 +1,31 @@
+{
+  "parent": "headinajar:branch",
+  "criteria": {
+    "gravel": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "branch_brushed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gravel"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:brush"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "hidden": false,
+    "announce_to_chat": false,
+    "title": {
+      "translate": "advancements.headinajar.forwarding_address.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.forwarding_address.description"
+    }
+  }
+}

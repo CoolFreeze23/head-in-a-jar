@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A linked body that dies becomes a corpse with your armour and inventory, and you wake up in your head. Nothing hurts a corpse. Only you, and those you trust (/headoffice trust add), may use it to open it."
+      "text": "$(l)Use the corpse$() to open it. Your team and trusted players can too.$(br)/headoffice trust add$(br2)Linked body died? You wake in your head. Armour and items stay on the corpse. It takes no damage."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Incident 0119: No Suture Kit$()$(br2)As the jar, use the corpse. A Suture Kit on you or among its things is used at once. With no kit, the corpse opens its inventory so you can craft one. No body at all: the Body Printer.",
+      "text": "$(l)0119. No Suture Kit$()$(br)As a jar, use your corpse. A kit on you or in it gets used at once.$(br2)No kit? The inventory opens. Take the parts and craft one.$(br2)No body? Use the Body Printer.",
       "title": "Incident Report"
     }
   ]

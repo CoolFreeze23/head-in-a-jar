@@ -7,15 +7,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:saline_bottle",
-      "text": "Feito à mão: dois frascos de 250 mB cada. A cadeira pede quatro."
+      "text": "Faça duas vezes para a cadeira. Cada vez rende 2 frascos de 250 mB. Use 4."
     },
     {
       "type": "patchouli:text",
-      "text": "Um pote guarda 1.000 mB. A cabeça gasta 1 mB a cada 12 s quando você é o pote ou ela está pousada: 3 h 20 min o pote cheio. Levada na bolsa ou no Berço, nada.$(br2)Reponha: frasco na cabeça pousada, ou no espaço de recarga."
+      "text": "Use um frasco na cabeça pousada ou no espaço de recarga do menu do pote.$(br2)Pote básico cheio, 1.000 mB, $(l)3 h 20 min$(). Como pote ou no chão, gasta 1 mB a cada 12 s. Na bolsa ou no Berço, nada.",
+      "title": "Repor o soro"
     },
     {
       "type": "patchouli:text",
-      "text": "O $(item)Misturador de Soro$(): 1.000 mB de água, um açúcar, uma alga, uma redstone e 2.000 FE dão 1.000 mB em 10 s. Água por balde ou cano.$(br2)Enche garrafas no espaço. Um balde vazio tira um balde cheio, para Berço e Impressora."
+      "text": "$(l)Abasteça$()$(li)1.000 mB de água por balde ou cano$(li)1 açúcar, 1 alga e 1 pó de redstone$(li)2.000 FE$(br2)Em 10 s rende 1.000 mB. Ponha frascos de vidro no espaço ou use um balde vazio para o Berço ou a Impressora.",
+      "title": "Misturador de Soro"
     }
   ]
 }

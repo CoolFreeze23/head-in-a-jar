@@ -91,7 +91,8 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
         g.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         // energy bar under the slots
         int energy = menu.energy();
-        int filled = Math.round(42f * Math.min(1, energy / (float) SeparationChairBlockEntity.CAPACITY));
+        int capacity = Math.max(SeparationChairBlockEntity.CAPACITY, SeparationChairBlockEntity.energyCost());
+        int filled = Math.round(42f * Math.min(1, energy / (float) capacity));
         g.fill(leftPos + 26, topPos + 70, leftPos + 68, topPos + 75, 0xFF26323A);
         g.fill(leftPos + 26, topPos + 70, leftPos + 26 + filled, topPos + 75, energy >= SeparationChairBlockEntity.energyCost() ? 0xFF3FD8F0 : 0xFFE0A030);
         // the Sign button: paper with a fill that grows while held
@@ -102,11 +103,18 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
         if (hold.held() > 0) g.fill(x + 1, y + 1, x + 1 + (SIGN_W - 2) * hold.held() / SignHold.HOLD_TICKS, y + SIGN_H - 1, 0xFF8FD08F);
     }
 
+    private static Component energyLabel(int fe) {
+        return fe >= 1000 && fe % 1000 == 0
+                ? Component.translatable("gui.headinajar.chair.energy", fe / 1000)
+                : Component.translatable("gui.headinajar.chair.energy_fe", fe);
+    }
+
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
-        g.drawString(font, Component.translatable("gui.headinajar.chair.energy", menu.energy() / 1000), 26, 77, 0x404040, false);
+        Component stored = energyLabel(menu.energy());
+        g.drawString(font, stored, Math.min(26, 68 - font.width(stored)), 77, 0x404040, false);
 
         int y = 16;
         if (menu.opTick() >= 0) {
@@ -116,8 +124,10 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
             List<String> missing = missing();
             for (String key : new String[]{"power", "jar", "goggles", "collar", "saline"}) {
                 boolean ok = !missing.contains(key);
-                g.drawString(font, Component.literal(ok ? "+ " : "- ").append(Component.translatable("gui.headinajar.chair.need." + key)),
-                        74, y, ok ? 0x2A7A2A : 0x9A2020, false);
+                Component label = key.equals("power")
+                        ? Component.translatable("gui.headinajar.chair.need.power", energyLabel(SeparationChairBlockEntity.energyCost()))
+                        : Component.translatable("gui.headinajar.chair.need." + key);
+                g.drawString(font, Component.literal(ok ? "+ " : "- ").append(label), 74, y, ok ? 0x2A7A2A : 0x9A2020, false);
                 y += 9;
             }
         }
@@ -136,7 +146,11 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
             List<Component> lines = new java.util.ArrayList<>(List.of(
                     Component.translatable("gui.headinajar.chair.form").withStyle(ChatFormatting.GOLD),
                     Component.translatable("gui.headinajar.chair.form.body", minecraft.player.getName()).withStyle(ChatFormatting.GRAY),
-                    Component.translatable("gui.headinajar.chair.form.hold").withStyle(ChatFormatting.DARK_GRAY)));
+                    Component.translatable("gui.headinajar.chair.form.hold", SignHold.HOLD_TICKS / 20).withStyle(ChatFormatting.GRAY),
+                    Component.translatable("gui.headinajar.chair.form.cancel", Component.keybind("key.sneak"),
+                            SeparationChairBlockEntity.CUT_TICK / 20).withStyle(ChatFormatting.GRAY),
+                    Component.translatable("gui.headinajar.chair.form.fee",
+                            energyLabel(SeparationChairBlockEntity.cancellationCost())).withStyle(ChatFormatting.GRAY)));
             // a Sign that can't be signed says why before it is pressed
             if (!canSign() && menu.opTick() < 0) lines.add(1, whyNot().copy().withStyle(ChatFormatting.RED));
             g.renderComponentTooltip(font, lines, mouseX, mouseY);

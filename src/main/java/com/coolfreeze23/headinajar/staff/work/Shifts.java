@@ -597,6 +597,10 @@ public final class Shifts {
      * with" (and the Nitwit) +2; villager staff restock their trades.
      */
     public static void dawn(TimeClockBlockEntity c, Mob mob) {
+        if (mob.level() instanceof ServerLevel level) dawn(c, mob, com.coolfreeze23.headinajar.copper.Mascot.find(level, c.getBlockPos()));
+    }
+
+    public static void dawn(TimeClockBlockEntity c, Mob mob, net.minecraft.world.level.block.entity.BlockEntity statue) {
         if (!(mob.level() instanceof ServerLevel level)) return;
         WorkerData d = Workforce.data(mob);
         StaffFile f = Staff.of(mob);
@@ -641,7 +645,7 @@ public final class Shifts {
         Uniforms.dawn(mob, f);
         com.coolfreeze23.headinajar.copper.Commendation.dawn(mob, f);
         // 0.8.4: the Mascot's week (Crunch, Wellness) and the Employee of the Month
-        com.coolfreeze23.headinajar.copper.Mascot.morale(c, mob, f);
+        com.coolfreeze23.headinajar.copper.Mascot.morale(c, mob, f, statue);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
         mob.setData(ModRegistry.STAFF, f);
         // 0.7.2: under 15 two dawns running files Form 66-G

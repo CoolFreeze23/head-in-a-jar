@@ -1,5 +1,5 @@
 {
-  "name": "Clipboards and Job Cards",
+  "name": "Job Cards",
   "icon": "headinajar:clipboard",
   "category": "headinajar:staffing",
   "sortnum": 14,
@@ -7,24 +7,32 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:clipboard",
-      "text": "Use a Clipboard on your clock to bind it. Use a container in the site: a $(l)Pick-Up$(). $(k:key.sneak) and use one: a $(l)Drop-Off$(). Use two other blocks: the corners of an area."
+      "text": "Bind a Clipboard to your $(l:headinajar:staffing/time_clock)Time Clock$(/l).$(br)$(l)Pick-Up$() Use it on a container on site.$(br)$(l)Drop-Off$() Hold $(k:key.sneak) and use it on a container."
     },
     {
       "type": "patchouli:text",
-      "text": "Use it in the air: choose the job, a filter for each Drop-Off, a name, and $(l)Print$(): one paper becomes a Job Card. Put cards in the Job Rack, or give one to a worker by hand."
+      "text": "For a field or pen, mark two opposite corners, up to 16 × 16.$(br2)Use the Clipboard in the air. Pick a job, name it and set Drop-Off filters. Press $(l)Print$() with one paper.",
+      "title": "Print a card"
     },
     {
       "type": "patchouli:text",
-      "text": "Idle staff take the first card they can do with the fewest workers on it: one card, eight workers; eight cards, one each.$(br2)Fields and pens are at most 16 by 16."
+      "text": "Hand the card to a worker or put it in the Job Rack.$(br2)Idle staff take the first suitable card with the fewest workers. One card can keep eight busy. Eight cards can give each a job.",
+      "title": "Assign work"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Hauling$(): Pick-Up to Drop-Off$(br)$(l)Sorting$(): one Pick-Up, by filter$(br)$(l)Farming$(): ripe crops, replanted; sheep and cows in a pen$(br)$(l)Security$(): patrols, sees hostiles off the site",
-      "title": "Form 4-J: Jobs"
+      "text": "$(l)Hauling$() Pick-Up to Drop-Off.$(br)$(l)Sorting$() One Pick-Up, sorted by filter.$(br)$(l)Farming$() Harvest and replant. Tend sheep and cows in pens.$(br)$(l)Security$() Patrol and drive hostiles off site.",
+      "title": "4-J · Jobs"
     },
     {
       "type": "patchouli:text",
-      "text": "Each kind has its aptitudes: zombies cannot read the labels, cats have one job, fliers fly. Disengaged staff misfile one item in twenty. Nobody tramples, breaks a block or leaves the site.$(br2)$(o)A Job Card is a promise. Staff keep promises. Mostly.$()"
+      "text": "$(l)Survey$() A sniffer digs a 16 × 16 plot or smaller.$(br2)$(l)Contract Sorting$() Copper golems use their desk (Vanilla Backport).$(br2)For zombies, mark a Drop-Off with a pottery sherd.",
+      "title": "Specialists"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Check $(l:headinajar:staffing/pay)morale$(/l). Disengaged staff misfile 1 in 20 items. Cats do one job. Fliers fly.$(br2)Nobody tramples crops, breaks blocks or leaves the site.$(br2)$(o)Staff keep promises. Mostly.$()",
+      "title": "Wrong chest?"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Coloque um chassi e use como pote para entrar. Robôs não apodrecem, já vêm sincronizados e gastam a carga do pote, 3 FE/t.$(li)$(l)Brutamontes$(): forte; arremessa$(li)$(l)Rover$(): rápido, corre; leva 9 itens$(li)$(l)Andador Aranha$(): escala, solta teias"
+      "text": "Como pote, use o chassi no chão. Robôs vêm em sincronia, não apodrecem e usam 3 FE/t do pote.$(br2)$(l)Brutamontes$() Força e arremesso$(br)$(l)Rover$() Corre, 9 espaços$(br)$(l)Andador Aranha$() Escala e tece teias"
     }
   ]
 }

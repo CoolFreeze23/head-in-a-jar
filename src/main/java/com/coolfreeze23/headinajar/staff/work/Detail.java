@@ -86,6 +86,17 @@ public final class Detail {
     }
 
     private static final Map<Mob, Member> MEMBERS = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Long> LAST_POINT = new WeakHashMap<>();
+
+    /** Both the vanilla attack and the extended-range packet can arrive for one click. */
+    static void requestPoint(ServerPlayer p, int id) {
+        if (!p.isAlive() || p.isSpectator() || !com.coolfreeze23.headinajar.item.WhistleItem.holding(p)
+                || !com.coolfreeze23.headinajar.item.WhistleItem.mayBlow(p)) return;
+        long tick = p.serverLevel().getGameTime();
+        if (LAST_POINT.getOrDefault(p, Long.MIN_VALUE) == tick) return;
+        LAST_POINT.put(p, tick);
+        point(p, id);
+    }
 
     private Detail() {
     }
@@ -256,6 +267,7 @@ public final class Detail {
             TimeClockBlockEntity clock = Sites.clock(level, d.clock);
             if (clock != null) clock.take(mob.getUUID(), -1);
         }
+        com.coolfreeze23.headinajar.staff.work.jobs.Jobs.hideCarry(mob, d);
         d.dropTask();
         d.state = WorkerData.State.DETAIL;
         d.detail = p.getUUID();
@@ -323,7 +335,7 @@ public final class Detail {
         }
         Entity e = entityId >= 0 ? p.level().getEntity(entityId) : null;
         if (e != null) e = com.coolfreeze23.headinajar.host.HostEvents.whole(e);
-        if (!(e instanceof LivingEntity t) || !t.isAlive() || t.distanceToSqr(p) > (REACH + 2) * (REACH + 2)) {
+        if (!(e instanceof LivingEntity t) || !t.isAlive() || t.distanceToSqr(p) > (REACH + 2) * (REACH + 2) || !p.hasLineOfSight(t)) {
             Refusals.deny(p, "whistle.nothing");
             return;
         }
@@ -408,8 +420,8 @@ public final class Detail {
         Memos.send(p, Memos.Memo.DETAIL_HOME);
     }
 
-    /** A member died: it leaves the detail (an offline player's roll is put right when they log in). */
-    static void memberDied(Mob mob, WorkerData d) {
+    /** All confirmed departures update the roll, even for an offline supervisor. */
+    public static void depart(Mob mob, WorkerData d) {
         if (d.detail == null || !(mob.level() instanceof ServerLevel level)) return;
         ServerPlayer p = level.getServer().getPlayerList().getPlayer(d.detail);
         if (p != null) {
@@ -419,6 +431,8 @@ public final class Detail {
             Shuttle.data(level.getServer()).leaver(d.detail, mob.getUUID());
         }
         MEMBERS.remove(mob);
+        Pets.forget(mob);
+        d.detail = null;
     }
 
     /** The player logged in: members that converted while they were away keep their place, the dead come off. */

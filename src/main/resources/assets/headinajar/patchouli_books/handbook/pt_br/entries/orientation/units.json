@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)FE$(): energia.$(br)$(l)kFE$(): 1.000 FE.$(br)$(l)FE/t$(): FE por tique (20 por segundo).$(br)$(l)mB$(): milésimo de balde; um frasco de soro tem 250 mB.$(br2)Os tempos são reais.$(br2)$(o)DOLORES observa: uma cabeça por pessoa.$()"
+      "text": "$(l)Energia$()$(br)1 kFE = 1.000 FE.$(br)FE/t mede energia por tick. A 20 ticks por segundo, 20 FE/t rendem 400 FE por segundo.$(br2)$(l)Soro$()$(br)1 frasco = 250 mB.$(br)4 frascos = 1 balde = 1.000 mB."
     }
   ]
 }

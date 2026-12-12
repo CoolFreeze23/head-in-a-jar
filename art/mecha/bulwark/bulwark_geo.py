@@ -81,13 +81,14 @@ MATERIALS = {
     'golem':  ('c9c2b5', 255),
     'player': ('4a6fa5', 255),
     'cow':    ('6b4a3a', 255),
+    'lift':   ('787e88', 255),   # telescoping load deck, separate UV row to preserve the painted frame
 }
 ORDER = ['enamel', 'brass', 'steel', 'dsteel', 'rubber', 'yellow', 'lens', 'lamp_a', 'lamp_p',
-         'stand', 'standj', 'standm', 'golem', 'player', 'cow']
+         'stand', 'standj', 'standm', 'golem', 'player', 'cow', 'lift']
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Bones (39 exported): (name, pivot, parent, rest rotation)
+# Bones (44 exported): (name, pivot, parent, rest rotation)
 # ---------------------------------------------------------------------------------------------------------------------
 def bones():
     b = [
@@ -124,6 +125,11 @@ def bones():
             ('socket_shin_' + side, [s * 14, 2, 0], 'shin_' + side, [0, -s * 90, 0]),
             ('foot_' + side, [s * HIP_X, HIP_Y - THIGH - SHIN, 0], 'shin_' + side, [REST_FOOT, 0, 0]),
         ]
+    # The halves rest stacked in the hull. Root space keeps their top level as the torso rolls under a load.
+    b.append(('load_deck', [0, 28, 0], 'root', None))
+    for side, sign in (('l', -1), ('r', 1)):
+        b.append(('lift_shoe_' + side, [sign * 4, 28, 0], 'load_deck', None))
+        b.append(('lift_leaf_' + side, [sign * 4, 31, 0], 'load_deck', None))
     b += [('standin_jar', [0, SEAT_Y, 0], 'jar_anchor', None)]
     return b
 
@@ -232,6 +238,9 @@ def cubes():
         cube('ankle', (-14.5, -5.5), (-7.5, -4.5), (-4.5, 4.5), 'dsteel', 'foot')
         cube('boot', (-15.5, -4.5), (-9, -6), (-10, 7), 'rubber', 'foot')
         cube('toe_cap', (-15, -5), (-9, -7), (-11, -10), 'brass', 'foot')
+        # The shoe sits in the fist. The narrower leaf slides inboard and meets its opposite at x=0.
+        cube('lift_shoe', (-8, 0), (25, 28), (-10, 10), 'lift', 'lift_shoe')
+        cube('lift_leaf', (-8, 0), (29, 31), (-9.5, 9.5), 'lift', 'lift_leaf')
     return c
 
 

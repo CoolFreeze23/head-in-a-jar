@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Staff think twice a second, each in turn, and never load a chunk: an unloaded site stops like a furnace. Paths stay inside the site.$(br2)Operators have $(l)/headoffice staff list, recall$() and $(l)pause$()."
+      "text": "Staff think twice a second, in turns. They stay on site and never load chunks. An unloaded site pauses like a furnace.$(br2)$(l)Operators$()$(br)/headoffice staff$(br)list, recall or pause"
     }
   ]
 }

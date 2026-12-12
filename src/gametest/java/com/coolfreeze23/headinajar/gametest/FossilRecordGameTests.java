@@ -201,6 +201,16 @@ public class FossilRecordGameTests {
         h.assertValueEqual(FossilRecord.possible(Excavation.Site.OCEAN_COLD, mayhem), FossilRecord.OCEAN_COLD, "cold ocean ruins");
         h.assertTrue(FossilRecord.possible(Excavation.Site.DESERT_WELL, mayhem).containsAll(List.of("minecraft:husk", "minecraft:camel",
                 "minecraft:rabbit", FossilRecord.GIANT)), "the desert's table");
+        for (String known : List.of(FossilRecord.ILLUSIONER, FossilRecord.ZOMBIE_HORSE)) {
+            RandomSource roll = RandomSource.create(662);
+            boolean fresh = false;
+            for (int i = 0; i < 1000; i++) {
+                String choice = FossilRecord.species(Excavation.Site.TRAIL_RUINS, Set.of(known), false, roll);
+                h.assertFalse(known.equals(choice), "a duplicate rare was preferred to the final file");
+                if (FossilRecord.rareOnes(Excavation.Site.TRAIL_RUINS, false).contains(choice)) fresh = true;
+            }
+            h.assertTrue(fresh, "the second rare file could not be found");
+        }
         // trail ruins: a land creature the team has not sampled, while one is left
         Set<String> sampled = new HashSet<>(FossilRecord.TRAIL_LAND);
         sampled.remove("minecraft:cow");

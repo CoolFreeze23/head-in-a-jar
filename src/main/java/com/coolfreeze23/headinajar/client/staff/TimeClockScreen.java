@@ -533,7 +533,8 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
             wrapped(g, Component.translatable(KEY + "no_rows"), y, 5);
             return;
         }
-        g.drawString(font, cut(Component.translatable(KEY + "owed"), X1 - X0), X0, y, TEXT, false);
+        boolean estimate = roster.rows().stream().anyMatch(row -> row.entity() < 0);
+        g.drawString(font, cut(Component.translatable(KEY + (estimate ? "owed_estimate" : "owed")), X1 - X0), X0, y, TEXT, false);
         List<ClockNet.Owed> owed = roster.owed();
         if (owed.isEmpty()) {
             wrapped(g, Component.translatable(KEY + "nothing_owed"), y + 12, 4);

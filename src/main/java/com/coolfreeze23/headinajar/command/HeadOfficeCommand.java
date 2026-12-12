@@ -45,6 +45,15 @@ public final class HeadOfficeCommand {
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2))
                                 .executes(c -> status(c, EntityArgument.getPlayer(c, "player")))))
                 .then(StaffCommands.node())
+                // Pre-0.8 lifts left no ownership marker. Only an operator can identify a stranded target.
+                .then(Commands.literal("restoregravity").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("target", EntityArgument.entity()).executes(c -> {
+                            var target = EntityArgument.getEntity(c, "target");
+                            if (!target.isNoGravity()) return 0;
+                            target.setNoGravity(false);
+                            c.getSource().sendSuccess(() -> Component.translatable("commands.data.entity.modified", target.getDisplayName()), true);
+                            return 1;
+                        })))
                 .then(Commands.literal("separate").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");

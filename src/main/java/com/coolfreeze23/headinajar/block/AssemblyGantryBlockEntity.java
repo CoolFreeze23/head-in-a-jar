@@ -112,6 +112,8 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
     private CompoundTag pendingSave;
     /** The data version {@link #pendingSave} was written at (0: before stamps). */
     private int pendingStamp;
+    private long nextAttempt;
+    private boolean launching;
     private UUID jobMecha, jobPlayer;
     private long chargedAt = Long.MIN_VALUE / 2;
     // --- client only ---------------------------------------------------------------------------------------------
@@ -264,20 +266,60 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         gantry.tickServer((ServerLevel) level);
     }
 
-    private void tickServer(ServerLevel level) {
-        long now = level.getGameTime();
-        if (pendingSave != null && pending == null) {
-            // a build saved between the press and the frame standing up: it stands now
-            Entity e = net.minecraft.world.entity.EntityType.create(pendingSave, level).orElse(null);
-            pending = e instanceof MechaEntity m ? m : null;
-            pendingSave = null;
-            if (pending != null) {
-                job = JOB_BUILD;
-                jobFrame = pending.frame();
-                jobStart = now - GantryPlan.LEAD;
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (pending == null && pendingSave == null && level instanceof ServerLevel server) {
+            CompoundTag record = MachineRecovery.reclaim(server, worldPosition, "Gantry");
+            if (record != null) {
+                pendingSave = record.getCompound("PendingBuild");
+                pendingStamp = com.coolfreeze23.headinajar.supplier.Records.stampOf(record, "PendingBuild");
+                setChanged();
             }
         }
+    }
+
+    private void restoreBuild(ServerLevel server) {
+        if (pending != null || pendingSave == null) return;
+        Entity e = net.minecraft.world.entity.EntityType.loadEntityRecursive(pendingSave.copy(), server, candidate -> candidate);
+        if (e instanceof MechaEntity m) {
+            pending = m;
+            pendingSave = null;
+            job = JOB_BUILD;
+            jobFrame = m.frame();
+            jobStart = server.getGameTime() - GantryPlan.LEAD;
+        }
+    }
+
+    /** Covers removal both before the first tick after a load and during the arm's lead-in. */
+    void returnBuild(ServerLevel server) {
+        if (launching) return; // a join callback removed the gantry; the launch result decides ownership
+        restoreBuild(server);
+        if (pendingSave != null) {
+            CompoundTag record = new CompoundTag();
+            record.put("PendingBuild", pendingSave);
+            com.coolfreeze23.headinajar.supplier.Records.put(record, "PendingBuild", pendingStamp);
+            MachineRecovery.keep(server, worldPosition, "Gantry", record);
+            pendingSave = null;
+        } else if (pending != null) {
+            MechaEntity frame = pending;
+            pending = null;
+            for (ServerLevel other : server.getServer().getAllLevels()) {
+                if (other.getEntity(frame.getUUID()) != null) return;
+            }
+            MachineRecovery.drop(server, worldPosition, frameStack(frame));
+            for (ItemStack part : frame.modules()) MachineRecovery.drop(server, worldPosition, part);
+        }
+    }
+
+    private void tickServer(ServerLevel level) {
+        long now = level.getGameTime();
+        if (pendingSave != null && now >= nextAttempt) {
+            restoreBuild(level);
+            if (pendingSave != null) nextAttempt = Long.MAX_VALUE; // provider unavailable, retry on reload
+        }
         if (job != JOB_NONE) tickJob(level, now);
+        if (isRemoved()) return;
         // a mecha on the pad, piloted or parked, charges from the Gantry's buffer; what it gains the Gantry loses
         List<MechaEntity> on = level.getEntitiesOfClass(MechaEntity.class, pad(), MechaEntity::isAlive);
         MechaEntity mecha = on.isEmpty() ? null : on.get(0);
@@ -295,7 +337,6 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         // charging is shown for at least a moment (the reel, the lead, the clip), not flickered on and off
         charging = mecha != null && now - chargedAt < MachineKit.HOLD;
         kit.tick(lamp(mecha), job != JOB_NONE || charging, false, 0);
-        kit.sync();
     }
 
     /**
@@ -312,6 +353,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
     }
 
     private MachineLamp lamp(MechaEntity mecha) {
+        if (pendingSave != null) return MachineLamp.WAIT;
         if (job != JOB_NONE || charging) return MachineLamp.WORK;
         int stored = energy.getEnergyStored();
         if (mecha != null) {
@@ -325,7 +367,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
     private void tickJob(ServerLevel level, long now) {
         long tau = now - jobStart;
         if (job == JOB_BUILD && pending != null) {
-            if (tau < GantryPlan.LEAD) return;
+            if (tau < GantryPlan.LEAD || now < nextAttempt || launching) return;
             // the frame stands on the deck facing the front; its own build plays from here
             Vec3 deck = deck();
             pending.moveTo(deck.x, deck.y, deck.z, frontYaw(), 0);
@@ -333,8 +375,29 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
             pending.setYHeadRot(frontYaw());
             // its build clock first, so the packet that shows it to the players carries it: started after, it reached
             // them a tick later and the frame stood finished on the deck for a frame before its build folded it
+            // A refused spawn must not consume a paid build, even if the listener discarded its candidate.
+            CompoundTag beforeJoin = new CompoundTag();
+            if (!pending.saveAsPassenger(beforeJoin)) {
+                nextAttempt = now + 20;
+                return;
+            }
             pending.startBuild();
-            level.addFreshEntity(pending);
+            launching = true;
+            boolean accepted;
+            try {
+                accepted = level.addFreshEntity(pending);
+            } finally {
+                launching = false;
+            }
+            if (!accepted) {
+                pendingSave = beforeJoin;
+                pendingStamp = com.coolfreeze23.headinajar.supplier.Records.now();
+                pending = null;
+                nextAttempt = now + 20;
+                if (isRemoved()) returnBuild(level);
+                else setChanged();
+                return;
+            }
             jobMecha = pending.getUUID();
             pending = null;
             setChanged();
@@ -380,7 +443,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
                 && !(jobMecha != null && server.getEntity(jobMecha) instanceof MechaEntity m && m.isAlive() && !m.isVehicle() && pad().contains(m.position()))) {
             end();
         }
-        return job != JOB_NONE || pending != null;
+        return job != JOB_NONE || pending != null || pendingSave != null;
     }
 
     /** Whether a mecha with someone aboard stands on the pad (it can't be worked on until they get out). */
@@ -401,6 +464,14 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
             case AssemblyGantryMenu.ASSEMBLE -> {
                 if (frame == null) return say(player, "no_frame");
                 if (onPad() != null || padOccupied()) return say(player, "pad_busy");
+                // Changing frames can invalidate occupied sockets, including slots past the new layout.
+                for (int i = 0; i < MODULE_SLOTS; i++) {
+                    ItemStack stack = items.getStackInSlot(FIRST_MODULE + i);
+                    if (!stack.isEmpty() && !items.isItemValid(FIRST_MODULE + i, stack)) {
+                        selected = i;
+                        return say(player, "wrong_slot", i + 1);
+                    }
+                }
                 if (!com.coolfreeze23.headinajar.mecha.MechaLogic.walks(frame, this::fitted)) {
                     Object[] legs = com.coolfreeze23.headinajar.mecha.MechaLogic.WALKING_LEGS.stream()
                             .map(leg -> Component.translatable(ModRegistry.mechaModule(leg).getDescriptionId())).toArray();
@@ -419,10 +490,17 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
                 if (!level.noBlockCollision(mecha, frameBox.intersect(column))) return say(player, "pad_blocked");
                 // ...but not where its head would be in a wall: it would suffocate standing parked on the pad
                 if (mecha.isInWall()) return say(player, "pad_walled");
+                // Let the actual build count its ports before committing any items or energy.
                 List<ItemStack> modules = new ArrayList<>();
-                for (int i = 0; i < frame.totalSlots(); i++) modules.add(items.extractItem(FIRST_MODULE + i, 1, false));
+                for (int i = 0; i < frame.totalSlots(); i++) modules.add(items.extractItem(FIRST_MODULE + i, 1, true));
                 mecha.setModules(modules);
-                MechaFrameItem.genes(items.getStackInSlot(SLOT_FRAME)).ifPresent(g -> mecha.getData(ModRegistry.GENES).copyFrom(g));
+                var saved = MechaFrameItem.genes(items.getStackInSlot(SLOT_FRAME)).orElse(null);
+                if (saved != null) {
+                    int ports = mecha.genePorts();
+                    if (saved.serums.size() > ports) return say(player, "saved_serums", saved.serums.size(), ports);
+                    mecha.getData(ModRegistry.GENES).copyFrom(saved);
+                }
+                for (int i = 0; i < frame.totalSlots(); i++) items.extractItem(FIRST_MODULE + i, 1, false);
                 mecha.setOwner(player.getUUID());
                 // the new battery holds what the Gantry has left after the assembly (as much as it takes), and the Gantry
                 // keeps the rest; the pad goes on charging it from there
@@ -510,15 +588,19 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         return true;
     }
 
+    private static ItemStack frameStack(MechaEntity mecha) {
+        ItemStack stack = new ItemStack(ModRegistry.frameItem(mecha.frame()));
+        MechaFrameItem.setGenes(stack, mecha.getData(ModRegistry.GENES));
+        return stack;
+    }
+
     /** The end of a take-apart: the frame and its modules into the slots, its charge back into the buffer, its cargo on the ground. */
     private void takeApart(MechaEntity mecha, ServerPlayer player) {
         if (!slotsFree()) {
             if (player != null) say(player, "slots_busy");
             return;
         }
-        ItemStack frameStack = new ItemStack(ModRegistry.frameItem(mecha.frame()));
-        MechaFrameItem.setGenes(frameStack, mecha.getData(ModRegistry.GENES));
-        items.setStackInSlot(SLOT_FRAME, frameStack);
+        items.setStackInSlot(SLOT_FRAME, frameStack(mecha));
         for (int i = 0; i < mecha.modules().size(); i++) items.setStackInSlot(FIRST_MODULE + i, mecha.modules().get(i).copy());
         // the battery's charge comes back into the Gantry, as much as it has room for
         energy.set(energy.getEnergyStored() + mecha.battery());
@@ -667,6 +749,8 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         ItemStackHandler old = new ItemStackHandler();
         old.deserializeNBT(registries, saved);
         for (int i = 0; i < items.getSlots(); i++) items.setStackInSlot(i, i < old.getSlots() ? old.getStackInSlot(i) : ItemStack.EMPTY);
+        pending = null;
+        nextAttempt = 0;
         pendingSave = tag.contains("PendingBuild") ? tag.getCompound("PendingBuild") : null;
         pendingStamp = com.coolfreeze23.headinajar.supplier.Records.stampOf(tag, "PendingBuild");
     }

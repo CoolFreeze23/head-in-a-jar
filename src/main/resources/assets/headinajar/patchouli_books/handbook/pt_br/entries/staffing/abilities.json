@@ -1,23 +1,23 @@
 {
-  "name": "Quem Faz o Quê",
+  "name": "Habilidades",
   "icon": "minecraft:ender_pearl",
   "category": "headinajar:staffing",
   "sortnum": 4,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Habilidades$()$(br)O que $(k:key.headinajar.ability) faz em cada hospedeiro, com 50%% de sincronia:$(br)Corrida: cavalo, burro, mula, jaguatirica$(br)Investida: camelo, golfinho, cabra, devastador$(br)Bote: lobo, raposa, phantom",
-      "title": "Formulário 9-H"
+      "text": "Com $(l:headinajar:staffing/sync)50%% de sincronia$(/l), aperte $(k:key.headinajar.ability).$(br2)$(l)Corrida$() Cavalo, burro, mula, jaguatirica.$(br)$(l)Investida$() Camelo, golfinho, cabra, devastador.$(br)$(l)Bote$() Lobo, raposa, phantom.",
+      "title": "9-H · Habilidade"
     },
     {
       "type": "patchouli:text",
-      "text": "Teia: aranhas$(br)Flechas: esqueleto, errante$(br)Fogo: blaze, ghast$(br)Teleporte: enderman$(br)Explosão: creeper (metade do vidro)$(br)Chamar os seus: zumbi, zumbi-do-deserto, afogado$(br)Arremesso: golem de ferro",
-      "title": "Formulário 9-H (2)"
+      "text": "$(l)Teia$() Aranhas$(br)$(l)Flechas$() Esqueleto, errante$(br)$(l)Fogo$() Blaze, ghast$(br)$(l)Teleporte$() Enderman$(br)$(l)Explosão$() Creeper, custa metade do vidro$(br)$(l)Chamar$() Zumbi, cascoso, afogado$(br)$(l)Arremesso$() Golem de ferro",
+      "title": "Combate"
     },
     {
       "type": "patchouli:text",
-      "text": "Rugido: urso-polar$(br)Tinta: lulas$(br)Sonar: morcego$(br)Vento: breeze$(br)Ovo: galinha$(br)Poção: bruxa$(br)Estrondo: warden$(br2)O resto: Todo Corpo Faz Algo.",
-      "title": "Formulário 9-H (3)"
+      "text": "$(l)Rugido$() Urso-polar$(br)$(l)Tinta$() Lulas$(br)$(l)Sonar$() Morcego$(br)$(l)Vento$() Breeze$(br)$(l)Ovo$() Galinha$(br)$(l)Poção$() Bruxa$(br)$(l)Estrondo$() Warden$(br2)Veja $(l:headinajar:staffing/every_body)outros truques$(/l).",
+      "title": "Outras habilidades"
     }
   ]
 }

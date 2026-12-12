@@ -484,13 +484,9 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             var s = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(id);
             if (s != null) return s;
         }
-        STAND_INS.computeIfAbsent(type, t -> t.create(level) instanceof net.minecraft.world.entity.Mob mob ? mob : null);
-        net.minecraft.world.entity.Mob mob = STAND_INS.get(type);
+        net.minecraft.world.entity.Mob mob = com.coolfreeze23.headinajar.staff.VoiceStandIns.get(level, type);
         return mob == null ? null : ((com.coolfreeze23.headinajar.mixin.MobAmbientInvoker) mob).headinajar$ambient();
     }
-
-    /** One stand-in per species, never added to a world, to ask for its ambient sound. */
-    private static final java.util.Map<EntityType<?>, net.minecraft.world.entity.Mob> STAND_INS = new java.util.HashMap<>();
 
     /** Server (tests): whether the Lookout is alarmed now. */
     public boolean alarmed() {

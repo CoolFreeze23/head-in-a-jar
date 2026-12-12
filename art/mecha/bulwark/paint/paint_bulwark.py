@@ -512,12 +512,35 @@ def paint_legs():
         F(n, 'down').fill('b1')
 
 
+def paint_deck():
+    # Dark anti-slip treads with bright leading edges. The hazard bands live on the thicker outer shoes.
+    for side in ('l', 'r'):
+        shoe, leaf = 'lift_shoe_' + side, 'lift_leaf_' + side
+        small(shoe, 's', 2, bolt=False)
+        small(leaf, 's', 2, bolt=False)
+        for direction in ('north', 'south'):
+            stripes_face(F(shoe, direction), bottom=1)
+            face = F(leaf, direction)
+            for c in range(face.W):
+                face.put(c, 0, 's4' if c not in (0, 7) else 's3')
+                face.put(c, 1, 's1' if c not in (1, 6) else 'b3')
+        for part in (leaf, shoe):
+            face = F(part, 'up')
+            for c, r in face.each():
+                edge = r in (0, face.H - 1) or c in (0, face.W - 1)
+                key = 's3' if edge else ('r2' if (c + r) % 4 < 2 else 'r1')
+                if c in (1, 6) and r in (1, face.H - 2):
+                    key = 'b4'
+                face.put(c, r, key)
+
+
 def paint_all():
     paint_body()
     paint_frame()
     paint_back_and_lamps()
     paint_arms()
     paint_legs()
+    paint_deck()
 
 
 def main():

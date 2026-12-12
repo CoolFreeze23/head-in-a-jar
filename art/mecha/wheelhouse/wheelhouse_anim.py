@@ -410,8 +410,9 @@ def rush():
                                  for (t, v, e, a, i) in bones['body']['rotation']]
     bones['buffer'] = {'position': [k(t, P(y=-1, z=-6 + (0.25 if t % 2 else 0))) for t in range(n + 1)]}
     bones.update(flag([k(t, R(x=FLAG_UP, y=(4 if t % 4 == 1 else -4 if t % 4 == 3 else 0))) for t in range(n + 1)]))
-    bones.update(exhausts([k(t, R(x=-90 if t % 4 == 0 else -84)) for t in range(0, n + 1, 2)],
-                          [k(t, R(x=-84 if t % 4 == 0 else -90)) for t in range(0, n + 1, 2)]))
+    # Two complete opposing pulses per ten-tick cycle. Finish at the same angle and speed as the next start.
+    flap = lambda side: [k(t, R(x=round(-87 + side * 3 * math.cos(4 * math.pi * t / n), 3))) for t in range(n + 1)]
+    bones.update(exhausts(flap(-1), flap(1)))
     return {'length': n, 'loop': 'loop', 'bones': bones,
             'effects': [(t, 'particle', 'flame', 'fx_exhaust_l' if t % 2 == 0 else 'fx_exhaust_r') for t in range(n)]}
 

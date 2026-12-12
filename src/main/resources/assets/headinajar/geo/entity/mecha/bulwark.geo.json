@@ -1910,6 +1910,123 @@
               -1
             ]
           }
+        },
+        {
+          "name": "load_deck",
+          "parent": "root",
+          "pivot": [
+            0,
+            28,
+            0
+          ]
+        },
+        {
+          "name": "lift_shoe_l",
+          "parent": "load_deck",
+          "pivot": [
+            4,
+            28,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                25,
+                -10
+              ],
+              "size": [
+                8,
+                3,
+                20
+              ],
+              "uv": [
+                0,
+                233
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lift_leaf_l",
+          "parent": "load_deck",
+          "pivot": [
+            4,
+            31,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                29,
+                -9.5
+              ],
+              "size": [
+                8,
+                2,
+                19
+              ],
+              "uv": [
+                112,
+                233
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lift_shoe_r",
+          "parent": "load_deck",
+          "pivot": [
+            -4,
+            28,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                25,
+                -10
+              ],
+              "size": [
+                8,
+                3,
+                20
+              ],
+              "uv": [
+                56,
+                233
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lift_leaf_r",
+          "parent": "load_deck",
+          "pivot": [
+            -4,
+            31,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                29,
+                -9.5
+              ],
+              "size": [
+                8,
+                2,
+                19
+              ],
+              "uv": [
+                166,
+                233
+              ]
+            }
+          ]
         }
       ]
     }

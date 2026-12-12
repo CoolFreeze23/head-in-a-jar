@@ -75,7 +75,7 @@ public class LabMenu extends MachineMenu {
     @Override
     public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
         if (kind == Kind.CEREBRAL_ARRAY && player instanceof ServerPlayer server
-                && player.level().getBlockEntity(pos()) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a) {
+                && machine(player) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a) {
             String why = galleryRefusal(a, slotId, button, type, player);
             if (why != null) com.coolfreeze23.headinajar.feedback.Refusals.deny(server, com.coolfreeze23.headinajar.feedback.Refuser.at(a), why);
         }
@@ -100,6 +100,6 @@ public class LabMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        return player instanceof ServerPlayer server && player.level().getBlockEntity(pos()) instanceof LabMachine lab && lab.button(server, id);
+        return player instanceof ServerPlayer server && machine(player) instanceof LabMachine lab && lab.button(server, id);
     }
 }

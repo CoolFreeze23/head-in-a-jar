@@ -835,6 +835,75 @@
     },
     {
       "when": {
+        "facing": "north",
+        "machine": "none"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "off"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "ready"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_ready"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "wait"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_wait"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "work"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_work"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "low"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_low"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "machine": "none",
+        "lamp": "fault"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_fault"
+      }
+    },
+    {
+      "when": {
         "facing": "east",
         "machine": "galvanic_pile"
       },
@@ -1753,6 +1822,82 @@
     },
     {
       "when": {
+        "facing": "east",
+        "machine": "none"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "off"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "ready"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_ready",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "wait"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_wait",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "work"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_work",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "low"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_low",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "machine": "none",
+        "lamp": "fault"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_fault",
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
         "machine": "galvanic_pile"
       },
@@ -2671,6 +2816,82 @@
     },
     {
       "when": {
+        "facing": "south",
+        "machine": "none"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "off"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "ready"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_ready",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "wait"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_wait",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "work"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_work",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "low"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_low",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "machine": "none",
+        "lamp": "fault"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_fault",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
         "machine": "galvanic_pile"
       },
@@ -3584,6 +3805,82 @@
       },
       "apply": {
         "model": "headinajar:block/leech_jar_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "off"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "ready"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_ready",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "wait"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_wait",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "work"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_work",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "low"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_low",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "machine": "none",
+        "lamp": "fault"
+      },
+      "apply": {
+        "model": "headinajar:block/downsizing_tank_top_lamp_fault",
         "y": 270
       }
     }

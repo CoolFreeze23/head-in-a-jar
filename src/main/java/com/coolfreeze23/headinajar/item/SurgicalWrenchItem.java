@@ -75,10 +75,11 @@ public class SurgicalWrenchItem extends Item {
         forget(stack);
         if (!dim.isEmpty() && !dim.equals(level.dimension().location().toString())) return deny(player, here, "wrench.other_dimension");
         if (from.equals(pos)) return deny(player, here, "wrench.same_node");
-        if (!(level.getBlockEntity(from) instanceof PowerBlockEntities.TeslaNode sender)) return deny(player, here, "wrench.sender_gone");
         if (from.distSqr(pos) > PowerBlockEntities.TeslaNode.RANGE * PowerBlockEntities.TeslaNode.RANGE) {
             return deny(player, here, "wrench.too_far", PowerBlockEntities.TeslaNode.RANGE);
         }
+        PowerBlockEntities.TeslaNode sender = PowerBlockEntities.TeslaNode.partner(level, pos, from);
+        if (sender == null) return deny(player, here, "wrench.sender_gone");
         sender.link(pos);
         player.displayClientMessage(Component.translatable("message.headinajar.tesla_linked"), true);
         com.coolfreeze23.headinajar.body.BodyServer.tool(player, null, com.coolfreeze23.headinajar.fx.Fx.TOOL_WRENCH);

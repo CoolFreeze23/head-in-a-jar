@@ -101,6 +101,7 @@ neoForge {
             type = "gameTestServer"
             sourceSet = sourceSets.gametest
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'headinajar.testTrace', 'true'
         }
         smokeClient {
             client()

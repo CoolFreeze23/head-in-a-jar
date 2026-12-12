@@ -152,7 +152,7 @@ public final class Shuttle {
                 c.arrive(w.tag, w.stamp);
                 it.remove();
                 data.setDirty();
-            } else if (setDown(level, gone(w.tag), w.clock.pos(), null) != Placed.NOT_YET) {
+            } else if (setDown(level, gone(w.tag.copy()), w.clock.pos(), null) != Placed.NOT_YET) {
                 // the clock is gone: it waits where the clock stood for a new one
                 it.remove();
                 data.setDirty();
@@ -209,7 +209,7 @@ public final class Shuttle {
      */
     static Placed setDown(ServerLevel level, CompoundTag tag, BlockPos near, ServerPlayer player) {
         if (tag.hasUUID("UUID") && Detail.find(level.getServer(), tag.getUUID("UUID")) != null) return Placed.ALREADY;
-        Entity e = EntityType.loadEntityRecursive(tag, level, x -> x);
+        Entity e = EntityType.loadEntityRecursive(tag.copy(), level, x -> x);
         if (!(e instanceof Mob mob)) return Placed.NOT_YET;
         BlockPos spot = safe(level, mob, near);
         if (spot == null) return Placed.NOT_YET;
@@ -233,16 +233,42 @@ public final class Shuttle {
             int dx = random.nextIntBetweenInclusive(-3, 3), dz = random.nextIntBetweenInclusive(-3, 3);
             if (Math.abs(dx) < 2 && Math.abs(dz) < 2) continue;
             BlockPos at = near.offset(dx, random.nextIntBetweenInclusive(-1, 1), dz);
-            if (!level.isLoaded(at.offset(-1, -1, -1)) || !level.isLoaded(at.offset(1, 1, 1))) continue;
-            mob.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
-            if (WalkNodeEvaluator.getPathTypeStatic(mob, at) != PathType.WALKABLE) continue;
-            if (!level.noCollision(mob, mob.getBoundingBox())) continue;
-            return at;
+            if (fits(level, mob, at)) return at;
         }
         return null;
     }
 
     /** Whether a worker is in the shuttle now (on its way home, waiting for its clock, or catching up). */
+    public static boolean present(MinecraftServer server, CompoundTag tag) {
+        return tag.hasUUID("UUID") && Detail.find(server, tag.getUUID("UUID")) != null;
+    }
+
+    /** Prefer the dial. Never summon a passenger into solid blocks or load a chunk to find room. */
+    public static boolean positionArrival(ServerLevel level, Mob mob, BlockPos dial) {
+        for (BlockPos at : BlockPos.withinManhattan(dial, 2, 1, 2)) {
+            if (fits(level, mob, at)) return true;
+        }
+        return false;
+    }
+
+    private static boolean fits(ServerLevel level, Mob mob, BlockPos at) {
+        mob.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, mob.getYRot(), mob.getXRot());
+        var box = mob.getBoundingBox();
+        if (box.minY < level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()
+                || !level.getWorldBorder().isWithinBounds(box)
+                || !level.hasChunksAt(BlockPos.containing(box.minX - 1, box.minY - 1, box.minZ - 1),
+                BlockPos.containing(box.maxX + 1, box.maxY + 1, box.maxZ + 1))
+                || !level.noCollision(mob, box)) return false;
+        var fluid = level.getFluidState(at);
+        return switch (Movers.family(mob)) {
+            case Movers.WATER, Movers.SQUID -> fluid.is(net.minecraft.tags.FluidTags.WATER);
+            case Movers.FLY, Movers.FLY_FREE -> fluid.isEmpty();
+            case Movers.LAVA -> fluid.is(net.minecraft.tags.FluidTags.LAVA)
+                    || WalkNodeEvaluator.getPathTypeStatic(mob, at) == PathType.WALKABLE;
+            default -> fluid.isEmpty() && WalkNodeEvaluator.getPathTypeStatic(mob, at) == PathType.WALKABLE;
+        };
+    }
+
     public static boolean aboard(MinecraftServer server, UUID worker) {
         Data data = data(server);
         for (Waiting w : data.waiting) if (w.tag.hasUUID("UUID") && w.tag.getUUID("UUID").equals(worker)) return true;
@@ -263,6 +289,8 @@ public final class Shuttle {
     /** The world's shuttle records (saved data {@code headinajar_shuttle}). */
     public static final class Data extends SavedData {
         final List<Waiting> waiting = new ArrayList<>();
+        // A broken row must round-trip without aborting another worker's journey.
+        private final Map<String, ListTag> unresolved = new HashMap<>();
         final List<Catching> catching = new ArrayList<>();
         /** Members that died while their supervisor was offline: player -> workers, taken off the roll at login. */
         private final Map<UUID, Set<UUID>> leavers = new HashMap<>();
@@ -362,31 +390,47 @@ public final class Shuttle {
                 r.add(t);
             }));
             tag.put("Renames", r);
+            unresolved.forEach((key, rows) -> tag.getList(key, Tag.TAG_COMPOUND).addAll(rows.copy()));
             return tag;
         }
 
         static Data load(CompoundTag tag, HolderLookup.Provider registries) {
             Data d = new Data();
-            for (Tag t : tag.getList("Waiting", Tag.TAG_COMPOUND)) {
-                CompoundTag c = (CompoundTag) t;
-                d.waiting.add(new Waiting(c.contains("Clock") ? pos(c.get("Clock")) : null, c.getCompound("Entity"),
-                        com.coolfreeze23.headinajar.supplier.Records.stampOf(c, "Entity")));
-            }
-            for (Tag t : tag.getList("Catching", Tag.TAG_COMPOUND)) {
-                CompoundTag c = (CompoundTag) t;
+            d.read(tag, "Waiting", c -> {
+                GlobalPos clock = pos(c.get("Clock"));
+                if (clock == null) throw new IllegalArgumentException("Missing arrival clock");
+                d.waiting.add(new Waiting(clock, passenger(c), com.coolfreeze23.headinajar.supplier.Records.stampOf(c, "Entity")));
+            });
+            d.read(tag, "Catching", c -> {
+                if (c.getString("Dim").isBlank()) throw new IllegalArgumentException("Missing dimension");
                 ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(c.getString("Dim")));
-                d.catching.add(new Catching(c.getUUID("Player"), dim, BlockPos.of(c.getLong("From")), c.getLong("Due"), c.contains("Clock") ? pos(c.get("Clock")) : null,
-                        c.getCompound("Entity"), com.coolfreeze23.headinajar.supplier.Records.stampOf(c, "Entity")));
-            }
-            for (Tag t : tag.getList("Leavers", Tag.TAG_COMPOUND)) {
-                CompoundTag c = (CompoundTag) t;
-                d.leaver(c.getUUID("Player"), c.getUUID("Worker"));
-            }
-            for (Tag t : tag.getList("Renames", Tag.TAG_COMPOUND)) {
-                CompoundTag c = (CompoundTag) t;
-                d.renames.computeIfAbsent(c.getUUID("Player"), k -> new HashMap<>()).put(c.getUUID("From"), c.getUUID("To"));
-            }
+                GlobalPos clock = pos(c.get("Clock"));
+                if (clock == null && c.contains("Clock")) throw new IllegalArgumentException("Invalid return clock");
+                d.catching.add(new Catching(c.getUUID("Player"), dim, BlockPos.of(c.getLong("From")), c.getLong("Due"), clock,
+                        passenger(c), com.coolfreeze23.headinajar.supplier.Records.stampOf(c, "Entity")));
+            });
+            d.read(tag, "Leavers", c -> d.leavers.computeIfAbsent(c.getUUID("Player"), k -> new HashSet<>()).add(c.getUUID("Worker")));
+            d.read(tag, "Renames", c -> d.renames.computeIfAbsent(c.getUUID("Player"), k -> new HashMap<>()).put(c.getUUID("From"), c.getUUID("To")));
             return d;
+        }
+
+        private static CompoundTag passenger(CompoundTag row) {
+            CompoundTag entity = row.getCompound("Entity");
+            if (entity.getString("id").isBlank() || !entity.hasUUID("UUID")) throw new IllegalArgumentException("Invalid employee");
+            return entity;
+        }
+
+        private void read(CompoundTag tag, String key, java.util.function.Consumer<CompoundTag> consume) {
+            for (Tag t : tag.getList(key, Tag.TAG_COMPOUND)) {
+                CompoundTag row = (CompoundTag) t;
+                try {
+                    consume.accept(row);
+                } catch (RuntimeException invalid) {
+                    unresolved.computeIfAbsent(key, k -> new ListTag()).add(row.copy());
+                }
+            }
+            if (unresolved.containsKey(key)) com.coolfreeze23.headinajar.HeadInAJar.LOGGER.warn("Keeping {} invalid shuttle records in {} for recovery",
+                    unresolved.get(key).size(), key);
         }
     }
 }

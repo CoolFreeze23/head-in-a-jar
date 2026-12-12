@@ -58,7 +58,9 @@ public class HeadlessBody extends LivingEntity {
     private final SimpleContainer belongings = new SimpleContainer(CORPSE_SLOTS) {
         @Override
         public boolean stillValid(Player player) {
-            return HeadlessBody.this.isAlive() && player.distanceToSqr(HeadlessBody.this) < 64;
+            if (player.level() != HeadlessBody.this.level() || !HeadlessBody.this.isAlive()
+                    || !isCorpse() || player.distanceToSqr(HeadlessBody.this) >= 64) return false;
+            return player.level().isClientSide || ownerId() != null && HeadRegistry.get(player).trusts(ownerId(), player);
         }
 
         private int viewers;

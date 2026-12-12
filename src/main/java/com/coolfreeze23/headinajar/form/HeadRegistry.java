@@ -49,6 +49,9 @@ public final class HeadRegistry extends SavedData {
         }
 
         static Spot load(CompoundTag tag) {
+            if (tag.getString("dim").isBlank()) throw new IllegalArgumentException("Empty dimension");
+            if (!Double.isFinite(tag.getDouble("x")) || !Double.isFinite(tag.getDouble("y")) || !Double.isFinite(tag.getDouble("z")))
+                throw new IllegalArgumentException("Non-finite position");
             return new Spot(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(tag.getString("dim"))),
                     new Vec3(tag.getDouble("x"), tag.getDouble("y"), tag.getDouble("z")));
         }
@@ -67,7 +70,11 @@ public final class HeadRegistry extends SavedData {
     }
 
     private static final String NAME = "headinajar_heads";
+    private final ListTag unreadableHeads = new ListTag(), unreadableBodies = new ListTag(), unreadableTrust = new ListTag();
     private final Map<UUID, Head> heads = new HashMap<>();
+    // A destroyed, registered jar whose owner was offline. The flag distinguishes burning from other causes.
+    private final Map<UUID, Boolean> lostHeads = new HashMap<>();
+    private final ListTag unreadableLosses = new ListTag();
     private final Map<UUID, Body> bodies = new HashMap<>();
     private final Map<UUID, Set<UUID>> trust = new HashMap<>();
 
@@ -86,7 +93,24 @@ public final class HeadRegistry extends SavedData {
     public void setHead(UUID player, Head head) {
         if (head == null) heads.remove(player);
         else heads.put(player, head);
+        lostHeads.remove(player);
         setDirty();
+    }
+
+    /** Only destruction of the exact registered entity counts. A stale jar or a missing chunk proves nothing. */
+    public boolean headDestroyed(UUID player, UUID entity, boolean heat) {
+        Head head = heads.get(player);
+        if (head == null || head.where() != Where.ENTITY || !entity.equals(head.entity())) return false;
+        heads.remove(player);
+        lostHeads.put(player, heat);
+        setDirty();
+        return true;
+    }
+
+    Boolean takeHeadLoss(UUID player) {
+        Boolean heat = lostHeads.remove(player);
+        if (heat != null) setDirty();
+        return heat;
     }
 
     public Body body(UUID player) {
@@ -119,6 +143,7 @@ public final class HeadRegistry extends SavedData {
     /** Clears everything about a player who is whole again (or died for real). */
     public void clear(UUID player) {
         heads.remove(player);
+        lostHeads.remove(player);
         bodies.remove(player);
         setDirty();
     }
@@ -147,7 +172,7 @@ public final class HeadRegistry extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        ListTag headList = new ListTag();
+        ListTag headList = unreadableHeads.copy();
         heads.forEach((id, head) -> {
             CompoundTag t = head.spot().save();
             t.putUUID("player", id);
@@ -156,7 +181,15 @@ public final class HeadRegistry extends SavedData {
             headList.add(t);
         });
         tag.put("heads", headList);
-        ListTag bodyList = new ListTag();
+        ListTag losses = unreadableLosses.copy();
+        lostHeads.forEach((id, heat) -> {
+            CompoundTag t = new CompoundTag();
+            t.putUUID("player", id);
+            t.putBoolean("heat", heat);
+            losses.add(t);
+        });
+        tag.put("lostHeads", losses);
+        ListTag bodyList = unreadableBodies.copy();
         bodies.forEach((id, body) -> {
             CompoundTag t = body.spot().save();
             t.putUUID("player", id);
@@ -165,7 +198,7 @@ public final class HeadRegistry extends SavedData {
             bodyList.add(t);
         });
         tag.put("bodies", bodyList);
-        ListTag trustList = new ListTag();
+        ListTag trustList = unreadableTrust.copy();
         trust.forEach((id, set) -> {
             CompoundTag t = new CompoundTag();
             t.putUUID("player", id);
@@ -180,21 +213,24 @@ public final class HeadRegistry extends SavedData {
 
     private static HeadRegistry load(CompoundTag tag, HolderLookup.Provider registries) {
         HeadRegistry r = new HeadRegistry();
-        for (Tag t : tag.getList("heads", Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) t;
-            r.heads.put(c.getUUID("player"), new Head(Where.valueOf(c.getString("where").toUpperCase(Locale.ROOT)), Spot.load(c),
-                    c.hasUUID("entity") ? c.getUUID("entity") : null));
-        }
-        for (Tag t : tag.getList("bodies", Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) t;
-            r.bodies.put(c.getUUID("player"), new Body(c.getUUID("entity"), Spot.load(c), c.getBoolean("corpse")));
-        }
-        for (Tag t : tag.getList("trust", Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) t;
+        RegistryRows.read(tag, NAME, "heads", r.unreadableHeads, c -> {
+            Where where = Where.valueOf(c.getString("where").toUpperCase(Locale.ROOT));
+            UUID entity = where == Where.ENTITY || c.contains("entity") ? c.getUUID("entity") : null;
+            r.heads.put(c.getUUID("player"), new Head(where, Spot.load(c), entity));
+        });
+        RegistryRows.read(tag, NAME, "lostHeads", r.unreadableLosses, c -> {
+            UUID id = c.getUUID("player");
+            if (!c.contains("heat", Tag.TAG_BYTE)) throw new IllegalArgumentException("Missing heat flag");
+            if (!r.heads.containsKey(id)) r.lostHeads.put(id, c.getBoolean("heat"));
+        });
+        RegistryRows.read(tag, NAME, "bodies", r.unreadableBodies, c ->
+                r.bodies.put(c.getUUID("player"), new Body(c.getUUID("entity"), Spot.load(c), c.getBoolean("corpse"))));
+        RegistryRows.read(tag, NAME, "trust", r.unreadableTrust, c -> {
             Set<UUID> set = new HashSet<>();
-            for (Tag u : c.getList("trusted", Tag.TAG_INT_ARRAY)) set.add(NbtUtils.loadUUID(u));
+            if (!(c.get("trusted") instanceof ListTag trusted)) throw new IllegalArgumentException("Invalid trust list");
+            for (Tag u : trusted) set.add(NbtUtils.loadUUID(u));
             r.trust.put(c.getUUID("player"), set);
-        }
+        });
         return r;
     }
 }

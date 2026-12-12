@@ -19,7 +19,6 @@ import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -50,8 +49,9 @@ public final class Entourage {
 
     /** Happy ghasts on this holder's leads, near it. */
     public static List<Mob> on(Entity holder, double reach) {
-        return new ArrayList<>(holder.level().getEntitiesOfClass(Mob.class, holder.getBoundingBox().inflate(reach),
-                m -> Airship.isAdultHappyGhast(m) && m.isAlive() && m.getLeashHolder() == holder));
+        if (Airship.happyGhastType().isEmpty()) return List.of();
+        return holder.level().getEntitiesOfClass(Mob.class, holder.getBoundingBox().inflate(reach),
+                m -> Airship.isAdultHappyGhast(m) && m.isAlive() && m.getLeashHolder() == holder);
     }
 
     /**
@@ -76,8 +76,10 @@ public final class Entourage {
             ((Leashable) ghast).setLeashedTo(mecha, true);
             tied++;
         }
-        int now = on(mecha, REACH).size();
-        TIED.computeIfAbsent(mecha.getUUID(), k -> new HashSet<>()).addAll(on(mecha, REACH).stream().map(Entity::getUUID).toList());
+        List<Mob> after = on(mecha, REACH);
+        int now = after.size();
+        Set<UUID> tiedIds = TIED.computeIfAbsent(mecha.getUUID(), k -> new HashSet<>());
+        for (Mob ghast : after) tiedIds.add(ghast.getUUID());
         mecha.level().playSound(null, mecha.getX(), mecha.getY() + mecha.getBbHeight() * 0.8, mecha.getZ(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.NEUTRAL, 1, 1);
         player.displayClientMessage(Component.translatable("message.headinajar.entourage.tied", now, MAX), true);
         return InteractionResult.SUCCESS;

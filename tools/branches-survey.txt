@@ -1,0 +1,41 @@
+@world survival
+@seed 314159
+@gamemode survival
+@difficulty peaceful
+@observe 20
+@clean
+wait 48
+shot first_shift
+inspect me
+time set 3000
+weather clear
+gamerule doDaylightCycle false
+gamemode spectator
+hud off
+fpscap 30
+wait 18
+branch field_office aerial
+wait 128
+shot office_overhead
+branch field_office quarter
+wait 48
+shot office_quarter
+branch field_office front
+wait 45
+shot office_front
+branch field_office inside
+wait 36
+shot office_inside
+branch returns_kiosk aerial
+wait 120
+shot kiosk_overhead
+branch returns_kiosk quarter
+wait 48
+shot kiosk_quarter
+branch returns_kiosk front
+wait 45
+shot kiosk_front
+branch returns_kiosk inside
+wait 35
+shot kiosk_inside
+wait 6

@@ -7,11 +7,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:hard_hat",
-      "text": "Use num funcionário para colocar. Mortos-vivos com ele podem fazer o turno do Dia e não queimam. Blocos caindo não ferem a equipe. Nunca se desgasta."
+      "text": "Use no funcionário. Blocos em queda não o ferem. Mortos-vivos podem trabalhar no $(l:headinajar:staffing/time_clock)turno diurno$(/l) sem queimar.$(br2)Nunca se desgasta."
     },
     {
       "type": "patchouli:text",
-      "text": "Só Capacete de Obra conta: Norma 4.1, capacete de obra, não elmo.$(br2)Você também pode usar: a armadura de um capacete de couro, e metade do dano de blocos caindo. Cabe no Suporte de Chapéu.$(br2)$(o)A Saúde e Segurança agradece.$()"
+      "text": "Só vale o Capacete de Obra.$(br2)$(l)Em você$() Defende como um elmo de couro e reduz à metade o dano de blocos em queda. Cabe no Suporte de Chapéu.$(br2)$(o)A Segurança agradece.$()",
+      "title": "Norma 4.1"
     }
   ]
 }

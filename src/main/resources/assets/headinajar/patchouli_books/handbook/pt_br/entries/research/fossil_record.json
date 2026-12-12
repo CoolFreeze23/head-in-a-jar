@@ -6,27 +6,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Pincele um bloco suspeito de poço ou pirâmide do deserto, de ruínas da trilha ou oceânicas: uma vez em 15 uma $(item)Amostra Fossilizada$() salta ao lado do achado. Bloco posto à mão, ou aberto antes desta edição, não dá nenhuma."
+      "text": "Pincele areia ou cascalho suspeito em ruínas, poços ou pirâmides.$(br2)$(l)1 em 15$() solta uma Amostra Fossilizada junto do achado.$(br2)Não vale bloco posto à mão nem sorteio pré-0.8.2."
     },
     {
       "type": "patchouli:text",
-      "text": "A $(item)Centrífuga$() a gira em 12 s por 3.000 FE: uma Fração de DNA de qualidade 30 a 50, e o frasco de volta. O que era combina com onde foi achada."
+      "text": "Ponha a amostra na $(l:headinajar:research/chain)Centrífuga$(/l).$(br2)$(l)Custo$() 3.000 FE$(br)$(l)Tempo$() 12 s$(br)$(l)Saída$() Fração de DNA de qualidade 30–50 e a garrafa vazia.$(br2)$(l:headinajar:research/carriers)Leia a fração$(/l) para registrar os genes.",
+      "title": "Gire a amostra"
     },
     {
       "type": "patchouli:text",
-      "text": "Deserto: cascoso, camelo ou coelho.$(br)Ruína oceânica morna: farejador, tartaruga ou golfinho.$(br)Fria: afogado, bacalhau ou lula.$(br)Ruínas da trilha: um bicho de terra que a equipe ainda não colheu."
+      "text": "$(l)Deserto$()$(br)Cascoso, camelo, coelho.$(br)$(l)Oceano morno$()$(br)Farejador, tartaruga ou golfinho.$(br)$(l)Oceano frio$()$(br)Afogado, bacalhau, lula.$(br)$(l)Ruínas da trilha$()$(br)Bicho terrestre novo para a equipe.",
+      "title": "Onde escavar"
     },
     {
       "type": "patchouli:text",
-      "text": "Um fóssil em 20 é criatura de que a Sede não tem registro: um $(l)gigante$() do deserto; das ruínas da trilha um $(l)ilusionista$(), ou um $(l)cavalo-zumbi$() onde nenhum anda no mundo. Leia, e a célula [SIGILOSO] é cadastrada."
+      "text": "$(l)1 em 20$() pode abrir uma ficha secreta.$(br)$(l)Deserto$() Gigante.$(br)$(l)Trilha$() Ilusionista ou cavalo-zumbi, se ele não existir no mundo.$(br2)Leia e revele a ficha no $(l:headinajar:research/directory)Cadastro$(/l). A Impressora recusa fósseis.",
+      "title": "Sigilo interno"
     },
     {
       "type": "patchouli:text",
-      "text": "Fóssil é para ler: a Impressora não imprime extintos.$(br2)$(item)Ossatura Larga$() (do gigante, carga 4): +4 de vida e 30%% a mais de resistência a empurrão; 10%% mais lento, e você se abaixa."
+      "text": "$(l)Gigante · Peso 4$()$(br)Use um hospedeiro ou a $(l:headinajar:research/splicing)Porta Genética$(/l).$(br2)+4 de vida$(br)+30%% de resistência a empurrão$(br)−10%% de velocidade$(br2)Abaixe a cabeça. A Sede mediu as portas.",
+      "title": "Ossatura Larga"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Imagem e Semelhança$() (do ilusionista, carga 4, ativo): duas imagens suas por 5 s, que os hostis atacam; recarga de 12 s; depois, visão dupla. Carga 4: hospedeiro ou Porta Genética.$(br2)$(o)O empregador não respondeu às nossas cartas.$()"
+      "text": "$(l)Imagem e Semelhança$()$(br)Peso 4. Hospedeiro ou Porta Genética.$(br2)Ative e crie 2 cópias. Inimigos as perseguem por 5 s.$(br)Recarga de 12 s. Depois, visão dupla.$(br2)$(o)A firma não nos respondeu.$()",
+      "title": "Ilusionista"
     }
   ]
 }

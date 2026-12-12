@@ -6,27 +6,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Brush a suspicious block from a desert well or pyramid, trail ruins or ocean ruins: one time in 15 a $(item)Fossilised Sample$() pops out beside the find. A block placed by hand, or opened before this edition, gives none."
+      "text": "Brush suspicious blocks in desert wells, pyramids, trail ruins or ocean ruins.$(br2)$(l)1 in 15$() drops a Fossilised Sample alongside the find.$(br2)No hand-placed blocks or finds rolled before 0.8.2."
     },
     {
       "type": "patchouli:text",
-      "text": "A $(item)Centrifuge$() spins it in 12 s for 3,000 FE: a DNA Fraction of quality 30 to 50, and the vial back. What it was fits where it was found."
+      "text": "Put the sample in a $(l:headinajar:research/chain)Centrifuge$(/l).$(br2)$(l)Cost$() 3,000 FE$(br)$(l)Time$() 12 s$(br)$(l)Yield$() DNA Fraction of quality 30–50 plus the empty bottle.$(br2)$(l:headinajar:research/carriers)Read the fraction$(/l) to file its genes.",
+      "title": "Spin the sample"
     },
     {
       "type": "patchouli:text",
-      "text": "Deserts: a husk, a camel or a rabbit.$(br)Warm ocean ruins: a sniffer, a turtle or a dolphin.$(br)Cold ones: a drowned, a cod or a squid.$(br)Trail ruins: a land creature your team has not sampled yet."
+      "text": "$(l)Desert$()$(br)Husk, camel, rabbit.$(br2)$(l)Warm ocean ruins$()$(br)Sniffer, turtle, dolphin.$(br2)$(l)Cold ocean ruins$()$(br)Drowned, cod, squid.$(br2)$(l)Trail ruins$()$(br)A land creature new to your team.",
+      "title": "Where to dig"
     },
     {
       "type": "patchouli:text",
-      "text": "One fossil in 20 is a creature Head Office has no record of: a $(l)giant$() from a desert; from trail ruins an $(l)illusioner$(), or a $(l)zombie horse$() where none walk the world. Read it, and its [REDACTED] cell is filed."
+      "text": "$(l)1 in 20$() can open a secret file.$(br)$(l)Desert$() Giant.$(br)$(l)Trail ruins$() Illusioner or, if absent in your world, zombie horse.$(br2)Read it to reveal a hidden $(l:headinajar:research/directory)Directory$(/l) cell. The Body Printer rejects fossils.",
+      "title": "Sealed files"
     },
     {
       "type": "patchouli:text",
-      "text": "Fossils are for reading: the Body Printer will not print the extinct.$(br2)$(item)Big Boned$() (the giant's, load 4): +4 health and 30%% more knockback resistance; 10%% slower, and you duck."
+      "text": "$(l)Giant · Load 4$()$(br)Use a host or a $(l:headinajar:research/splicing)Gene Port$(/l).$(br2)+4 health$(br)+30%% knockback resistance$(br)−10%% speed$(br2)Duck. Head Office has measured the doors.",
+      "title": "Big Boned"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)Mirror Image$() (the illusioner's, load 4, active): two images of you for 5 s, which hostiles go for; 12 s cooldown; you see double after. Load 4 fits a host or a Gene Port.$(br2)$(o)Its employer has not responded to our letters.$()"
+      "text": "$(l)Illusioner · Load 4$()$(br)Host or Gene Port.$(br2)Activate to create 2 decoys. Hostiles chase them for 5 s.$(br)Cooldown 12 s. Expect double vision.$(br2)$(o)Its employer has not replied to our letters.$()",
+      "title": "Mirror Image"
     }
   ]
 }

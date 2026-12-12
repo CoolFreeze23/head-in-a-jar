@@ -187,7 +187,7 @@ public final class DirectoryView {
             return;
         }
         int on = 0;
-        for (String id : Directory.ON_THE_BOOKS) if (Directory.Client.any(id)) on++;
+        for (String id : Directory.ON_THE_BOOKS) if (Directory.Client.has(Directory.Stamp.SAMPLED, id)) on++;
         Component count = Component.translatable("gui.headinajar.directory.count", on, Directory.ON_THE_BOOKS.size());
         Component name = Component.translatable("gui.headinajar.sequencer.tab.directory");
         int countX = x + 169 - font.width(count);

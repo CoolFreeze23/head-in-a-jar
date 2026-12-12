@@ -1,0 +1,66 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cyan_banner",
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "translate": "branch.headinajar.standard",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_lore",
+              "mode": "append",
+              "lore": [
+                {
+                  "translate": "branch.headinajar.standard.1",
+                  "italic": false,
+                  "color": "gray"
+                },
+                {
+                  "translate": "branch.headinajar.standard.2",
+                  "italic": false,
+                  "color": "aqua"
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_banner_pattern",
+              "append": false,
+              "patterns": [
+                {
+                  "pattern": "minecraft:stripe_center",
+                  "color": "light_blue"
+                },
+                {
+                  "pattern": "minecraft:circle",
+                  "color": "yellow"
+                },
+                {
+                  "pattern": "minecraft:stripe_bottom",
+                  "color": "black"
+                },
+                {
+                  "pattern": "minecraft:stripe_top",
+                  "color": "orange"
+                },
+                {
+                  "pattern": "minecraft:border",
+                  "color": "cyan"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
