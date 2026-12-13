@@ -84,7 +84,22 @@ def tagless(text):
     return re.sub(r'(?<!%)%(?!%|\d+\$s)', '%%', text).strip()
 
 
+# Keep recipe alternatives visible in the short grid legend as well as in vanilla's recipe book.
+TAGS = {
+    'minecraft:coals': ('Coal or charcoal', 'Carvão mineral ou vegetal'),
+    'headinajar:jar_seals': ('Slimeball or honeycomb', 'Slime ou favo de mel'),
+    'headinajar:saline_plants': ('Kelp or seagrass', 'Alga ou erva marinha'),
+    'headinajar:pile_cores': ('Any Pile fuel', 'Combustível da pilha'),
+}
+
+
+def ingredient_id(ing):
+    return '#' + ing['tag'] if 'tag' in ing else ing['item']
+
+
 def item_name(name, table, language):
+    if name.startswith('#'):
+        return TAGS[name[1:]][language]
     namespace, item = name.split(':')
     if namespace == 'minecraft':
         return MATERIALS[item][language]
@@ -105,7 +120,7 @@ def ingredients(recipe):
         if ing.get('components', {}).get('minecraft:potion_contents', {}).get('potion') == 'minecraft:water':
             result['minecraft:water_bottle'] += 1
         else:
-            result[ing['item']] += 1
+            result[ingredient_id(ing)] += 1
     return result
 
 
@@ -115,7 +130,7 @@ def ingredient_list(recipe, table, language):
     lines = []
     if 'pattern' in recipe:
         labels = {item: chr(65 + i) for i, item in enumerate(counts)}
-        slots = {key: labels[ing['item']] for key, ing in recipe['key'].items()}
+        slots = {key: labels[ingredient_id(ing)] for key, ing in recipe['key'].items()}
         slots[' '] = '-'
         lines.append(' / '.join(''.join(slots[ch] for ch in row) for row in recipe['pattern']))
         for key, count in counts.items():

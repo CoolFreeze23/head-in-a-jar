@@ -21,6 +21,10 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -128,6 +132,66 @@ public class RecipeDiscoveryGameTests {
 
     private static void knows(GameTestHelper h, ServerPlayer p, String... ids) {
         for (String id : ids) h.assertTrue(p.getRecipeBook().contains(HeadInAJar.id(id)), "Missing recipe " + id);
+    }
+
+    private static void recipe(GameTestHelper h, String expected, int width, ItemStack... grid) {
+        var level = h.getLevel();
+        var input = CraftingInput.of(width, grid.length / width, java.util.List.of(grid));
+        var match = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        h.assertTrue(match.isPresent() && match.get().id().equals(HeadInAJar.id(expected)),
+                "Expected " + expected + ", got " + match.map(r -> r.id().toString()).orElse("nothing"));
+        var result = match.orElseThrow().value().assemble(input, level.registryAccess());
+        h.assertValueEqual(result.getCount(), expected.equals("saline_bottle") ? 2 : 1, "wrong output count");
+    }
+
+    @GameTest(template = "platform")
+    public static void inlandSuppliesWorkAtTheBench(GameTestHelper h) {
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var steel = new ItemStack(ModRegistry.SURGICAL_STEEL_INGOT.get());
+        var copper = new ItemStack(Items.COPPER_INGOT);
+        var wire = new ItemStack(ModRegistry.NEURO_COPPER_WIRE.get());
+        var dust = new ItemStack(Items.REDSTONE);
+        var glass = new ItemStack(Items.GLASS);
+        var water = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+        for (Item carbon : java.util.List.of(Items.COAL, Items.CHARCOAL)) {
+            recipe(h, "surgical_steel_blend", 2, iron, new ItemStack(carbon), new ItemStack(Items.BONE_MEAL), ItemStack.EMPTY);
+        }
+        for (Item weed : java.util.List.of(Items.SEAGRASS, Items.KELP)) {
+            recipe(h, "saline_bottle", 2, new ItemStack(weed), water, dust, new ItemStack(Items.SUGAR));
+        }
+        for (Item binder : java.util.List.of(Items.HONEYCOMB, Items.SLIME_BALL)) {
+            recipe(h, "life_support_jar", 3, ItemStack.EMPTY, copper, ItemStack.EMPTY, glass, new ItemStack(binder),
+                    glass, steel, dust, steel);
+            recipe(h, "suture_kit", 2, new ItemStack(Items.STRING), new ItemStack(binder),
+                    new ItemStack(Items.IRON_NUGGET), new ItemStack(ModRegistry.SALINE_BOTTLE.get()));
+        }
+        for (Item meat : java.util.List.of(Items.ROTTEN_FLESH, Items.SPIDER_EYE, Items.BEEF, Items.COD)) {
+            recipe(h, "galvanic_pile", 3, copper, wire, copper, copper, new ItemStack(meat), copper, copper, wire, copper);
+            h.assertTrue(GalvanicPileBlockEntity.fuelValue(new ItemStack(meat)) > 0, "a core the Pile cannot burn");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void preparationAndCareerBadgesMatchThisWorld(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            p.getInventory().setItem(1, new ItemStack(Items.AMETHYST_SHARD));
+            p.inventoryMenu.broadcastChanges();
+            h.assertFalse(earned(p, "stockroom"), "credited optics without a seal");
+            p.getInventory().setItem(1, new ItemStack(Items.HONEYCOMB));
+            p.inventoryMenu.broadcastChanges();
+            h.assertTrue(earned(p, "stockroom"), "forgot an earlier shard or rejected a wax seal");
+            collect(p, "suture_kit");
+            h.assertTrue(earned(p, "contingency"), "a prepared player got no credit");
+            boolean installed = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(
+                    net.minecraft.resources.ResourceLocation.parse("brazil_legends:headless_mule"));
+            h.assertValueEqual(p.server.getAdvancements().get(HeadInAJar.id("mula")) != null, installed,
+                    "mule challenge shown without its host, or hidden when installed");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
     }
 
     @GameTest(template = "platform")

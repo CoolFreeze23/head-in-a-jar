@@ -67,11 +67,14 @@ def salvage(write):
         if office:
             # A broken window, medical supplies and somebody's last attempt to charge the Pile.
             supplies += [pool(bundle('glass', 2, 3), bundle('glass_bottle', 1, 2), bundle('leather', 1, 2)),
-                         pool(bundle('rotten_flesh', 2, 3))]
+                         pool(bundle('rotten_flesh', 2, 3)), pool(item('charcoal'))]
         else:
             # Packing offcuts and saline ingredients from the returns desk.
             supplies += [pool(bundle('string', 1, 2), bundle('white_wool', 1, 2), bundle('leather', 1, 2)),
                          pool(bundle('kelp', 1, 2), bundle('sugar', 1, 2))]
+        # The office repaired lenses. The kiosk took jars back and stripped out their seals.
+        supplies.append(pool(item('amethyst_shard' if office else 'slime_ball',
+                                  {'function': 'minecraft:set_count', 'count': 4 if office else 2})))
         write(BASE + 'loot_table/chests/' + site + '.json', {'type': 'minecraft:chest', 'pools': supplies})
     # The old standard remains the sole archaeological drop here. Calls file records without creating tradable pages.
     badge = [('stripe_center', 'light_blue'), ('circle', 'yellow'), ('stripe_bottom', 'black'),
@@ -86,7 +89,7 @@ def salvage(write):
 TEXT = {
     'branch.headinajar.field_office': ('Noggin & Sons · Missed call #62', 'Noggin & Sons · Ligação perdida nº 62'),
     'branch.headinajar.field_office.1': ('The third shelf rang twice. Nobody picked up.', 'A terceira prateleira tocou duas vezes. Ninguém atendeu.'),
-    'branch.headinajar.field_office.2': ('Brush the suspicious gravel by the counter.', 'Pincele o cascalho suspeito perto do balcão.'),
+    'branch.headinajar.field_office.2': ('Fuel the stove with charcoal. Brush the gravel by the counter.', 'Use carvão vegetal no forno. Pincele o cascalho junto ao balcão.'),
     'branch.headinajar.returns_kiosk': ('Noggin & Sons · Return receipt #62', 'Noggin & Sons · Devolução nº 62'),
     'branch.headinajar.returns_kiosk.1': ('One head returned. Owner still outstanding.', 'Uma cabeça devolvida. Titular ainda em falta.'),
     'branch.headinajar.returns_kiosk.2': ('Brush the suspicious gravel in the kiosk.', 'Pincele o cascalho suspeito no quiosque.'),

@@ -31,8 +31,8 @@ public final class AdvancementGuide {
 
         tab(manager, "root",
                 "steel powered chair signed separated botched",
-                "- departments",
-                "saline packing_list",
+                "stockroom departments",
+                "saline packing_list contingency",
                 "branch forwarding_address prior_art company_history");
         tab(manager, "jar_life",
                 "first_module armed charged shell",

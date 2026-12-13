@@ -2,6 +2,8 @@
 
 # Release notes
 
+**[Return Policy · 0.8.4-branches.4 prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.4)** brings more ways to gather supplies, recover your body and complete the company archive. [See the advancement guide](advancements.md).
+
 Read the illustrated notes by version or search the [complete changelog](../../../CHANGELOG.md).
 
 - **[0.8.4 · The Copper Workforce](release-0.8.4.md)**

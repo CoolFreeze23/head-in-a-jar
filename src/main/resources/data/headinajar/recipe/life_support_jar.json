@@ -14,7 +14,7 @@
       "item": "minecraft:glass"
     },
     "S": {
-      "item": "minecraft:slime_ball"
+      "tag": "headinajar:jar_seals"
     },
     "T": {
       "item": "headinajar:surgical_steel_ingot"

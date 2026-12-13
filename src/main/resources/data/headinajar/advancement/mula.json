@@ -22,5 +22,12 @@
       }
     }
   },
-  "parent": "headinajar:synced"
+  "parent": "headinajar:synced",
+  "neoforge:conditions": [
+    {
+      "type": "headinajar:registered",
+      "registry": "entity_type",
+      "id": "brazil_legends:headless_mule"
+    }
+  ]
 }

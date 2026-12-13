@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)12 Fichas Funcionais$()$(br2)DORIS cuidava do arquivo da Noggin & Sons (Holdings) Ltda., em liquidação. DOLORES assumiu.$(br2)Após as 12, use qualquer ficha agachado para reler o recibo."
+      "text": "DOLORES assumiu. DORIS guardou as fichas.$(br2)Leia as 12 para ganhar uma via assinada. Perdeu? Aperte o botão da filial com a mão principal vazia e um livro comum na outra."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Ruínas da trilha$()$(br)Taigas ou selvas. Pincel, 1 em 20. Cavar como $(l:headinajar:staffing/riding)farejador$(/l), 1 em 10. Desenterre o estandarte da filial para dobrar as chances.$(br2)Leia cada ficha logo e guarde o papel.",
+      "text": "$(l)Ruínas da trilha$()$(br)Leia as fichas. Até 20 escovações ou 10 buscas como $(l:headinajar:staffing/riding)farejador$(/l) por ficha. Escove o estandarte da filial para reduzir à metade.$(br2)Ao fim, use a ficha agachado.",
       "title": "Onde encontrar"
     },
     {

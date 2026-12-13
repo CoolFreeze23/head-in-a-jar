@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)12 Personnel Records$()$(br2)DORIS kept the files for Noggin & Sons (Holdings) Ltd., now in liquidation. DOLORES took over.$(br2)After all 12, sneak and use any record to reread the closing slip."
+      "text": "DOLORES took over. DORIS kept the files.$(br2)Read all 12 for a signed copy. Lost it? Press a branch button with your main hand empty and a plain book in your other hand."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Trail ruins$()$(br)Try taigas or jungles. Brush, 1 in 20. Dig as a $(l:headinajar:staffing/riding)sniffer host$(/l), 1 in 10. Brush up a branch banner to double both.$(br2)Use each find at once. Keep the pages.",
+      "text": "$(l)Trail ruins$()$(br)Read each find. A record turns up within 20 brushings or 10 digs as a $(l:headinajar:staffing/riding)sniffer host$(/l). Brush up a branch banner to halve both limits.$(br2)Sneak-use a filed page for the ending.",
       "title": "Find fragments"
     },
     {

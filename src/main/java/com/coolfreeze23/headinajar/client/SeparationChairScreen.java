@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar.client;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
 import com.coolfreeze23.headinajar.menu.SeparationChairMenu;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -151,6 +152,11 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
                             SeparationChairBlockEntity.CUT_TICK / 20).withStyle(ChatFormatting.GRAY),
                     Component.translatable("gui.headinajar.chair.form.fee",
                             energyLabel(SeparationChairBlockEntity.cancellationCost())).withStyle(ChatFormatting.GRAY)));
+            if (menu.opTick() < 0 && menu.viewerSeated(minecraft.player)) {
+                boolean packed = minecraft.player.getInventory().hasAnyMatching(s -> s.is(ModRegistry.SUTURE_KIT.get()));
+                lines.add(1, Component.translatable("gui.headinajar.chair.form." + (packed ? "insured" : "insurance"))
+                        .withStyle(packed ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+            }
             // a Sign that can't be signed says why before it is pressed
             if (!canSign() && menu.opTick() < 0) lines.add(1, whyNot().copy().withStyle(ChatFormatting.RED));
             g.renderComponentTooltip(font, lines, mouseX, mouseY);

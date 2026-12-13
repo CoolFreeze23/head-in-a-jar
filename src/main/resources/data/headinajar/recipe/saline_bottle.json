@@ -15,7 +15,7 @@
       "item": "minecraft:sugar"
     },
     {
-      "item": "minecraft:kelp"
+      "tag": "headinajar:saline_plants"
     },
     {
       "item": "minecraft:redstone"

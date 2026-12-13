@@ -329,6 +329,33 @@ public class AirshipFlightGameTests {
         done(h, p);
     }
 
+    @GameTest(template = "platform32")
+    public static void vetoedDeliveryDoesNotDropTheBodyFromTheAirship(GameTestHelper h) {
+        Mob ghast = ghast(h, CENTRE.above(), false);
+        harness(h, ghast);
+        ServerPlayer p = jar(h, player(h, "Seat", CENTRE.east(3)));
+        var body = (HeadlessBody) h.getLevel().getEntity(FormActions.state(p).body());
+        body.moveTo(body.getX() + 10, body.getY(), body.getZ());
+        var pickup = HeadRegistry.Spot.of(body);
+        HeadRegistry.get(p).moveBody(p.getUUID(), body.getUUID(), pickup);
+        use(p, ghast);
+        h.assertTrue(p.getVehicle() == ghast, "Could not board");
+        h.assertValueEqual(Courier.book(p), "courier.headinajar.booked", "Could not book");
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityMountEvent> veto = event -> {
+            if (event.isMounting() && event.getEntityMounting() == body) event.setCanceled(true);
+        };
+        NeoForge.EVENT_BUS.addListener(veto);
+        try {
+            h.assertFalse(Courier.deliver(p), "A refused mount counted as a delivery");
+        } finally {
+            NeoForge.EVENT_BUS.unregister(veto);
+        }
+        h.assertTrue(body.isAlive() && !body.isPassenger() && body.position().equals(pickup.pos()), "The refused body fell out of the airship");
+        h.assertValueEqual(HeadRegistry.get(p).body(p.getUUID()).spot(), pickup, "The pickup record moved");
+        h.assertTrue(Courier.deliver(p) && body.getVehicle() == ghast, "The next seat did not work");
+        done(h, p);
+    }
+
     /** A linked body riding a happy ghast that swaps into its head leaves the body in its seat, not in the sky. */
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void whatIsLeftAboardKeepsItsSeat(GameTestHelper h) {

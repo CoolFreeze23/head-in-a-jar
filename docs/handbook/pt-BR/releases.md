@@ -2,6 +2,8 @@
 
 # Notas de versão
 
+A **[prévia Return Policy · 0.8.4-branches.4](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.4)** traz mais opções para juntar materiais, recuperar o corpo e completar o arquivo. [Veja o guia de progressos](advancements.md).
+
 Escolha uma versão para ver as notas ilustradas. As versões anteriores à 0.7.2 estão no [histórico completo em inglês](../../../CHANGELOG.md).
 
 - **[0.8.4 · A Força de Trabalho de Cobre](release-0.8.4.md)**

@@ -4,7 +4,7 @@
 
 Track your signal, top up saline, recover a lost body or put your head back on.
 
-[Link quality](#link-quality) · [Swap](#swap) · [Your body, while you are out](#your-body-while-you-are-out) · [Carrying your head](#carrying-your-head) · [Your set-down head](#your-set-down-head) · [Saline](#saline) · [Jar Integrity](#jar-integrity) · [Charge](#charge) · [The jar's gauges](#the-jars-gauges) · [Reading a jar](#reading-a-jar) · [The Jar menu](#the-jar-menu) · [Getting about as a jar](#getting-about-as-a-jar) · [The Courier](#the-courier) · [Body death and corpses](#body-death-and-corpses) · [Putting your head back on](#putting-your-head-back-on) · [Let go](#let-go) · [The Body Printer](#the-body-printer)
+[Link quality](#link-quality) · [Swap](#swap) · [Your body, while you are out](#your-body-while-you-are-out) · [Carrying your head](#carrying-your-head) · [Your set-down head](#your-set-down-head) · [Saline](#saline) · [Jar Integrity](#jar-integrity) · [Charge](#charge) · [The jar's gauges](#the-jars-gauges) · [Reading a jar](#reading-a-jar) · [The Jar menu](#the-jar-menu) · [Getting about as a jar](#getting-about-as-a-jar) · [The Courier](#the-courier) · [Body death and corpses](#body-death-and-corpses) · [Putting your head back on](#putting-your-head-back-on) · [Emergency reattachment](#emergency-reattachment) · [Let go](#let-go) · [The Body Printer](#the-body-printer)
 
 ![A headless body seen from behind, its head set down a few blocks off; at the top the link bar reads LINK 100%, HEAD 9 m, with the PLACED box beside it, and a memo from DOLORES in chat](../../images/linked.png)
 
@@ -222,7 +222,7 @@ Class**.
 ## The Courier
 
 As a jar or in a socket, check the **Jar menu** or run `/headoffice courier quote` for the fee and arrival time.
-Press **Courier** or run `/headoffice courier` to bring your body or corpse to you. Within 8 blocks, walk over instead.
+Press **Courier** or run `/headoffice courier` to bring your body or corpse to you. If you’re less than 8 blocks away in the same dimension, walk over instead.
 
 **Even 0 FE gets a rescue.** Noggin & Sons takes a fifth of a basic jar’s capacity (20,000 FE by default) or
 your remaining charge, whichever is less. The countdown runs while you’re online. Repeating the command checks
@@ -240,9 +240,9 @@ A mast route needs at least 20 signal quality before weather and terrain. A dire
 If the body dies or the trip crosses dimensions after booking, the Courier updates the time once for each change.
 Crossing dimensions also ends the mast discount. No second fee.
 
-Leave room beside you on solid ground. On a happy ghast, the body takes a free seat or waits for you to land.
-If the delivery fails, the body is replaced or you stop being a jar, the fee comes back.
-Press **Swap** to get back into a living body. A corpse takes a **Suture Kit**. Shipping does not include assembly.
+Leave room beside you on solid ground. The Courier avoids fire, lava, magma blocks and lit campfires. On a happy ghast, the body takes a free seat or waits for you to land. If delivery fails, the body is replaced or you stop being a jar, the fee comes back.
+
+Press **Swap** to return to a living body with a good link. For a corpse, dismount and [reattach your head](#putting-your-head-back-on). Shipping does not include assembly.
 
 ## Body death and corpses
 
@@ -257,26 +257,29 @@ collar. If it was waiting idle, its owner is told in chat: "Your body has died. 
 its chest under its folded hands; while someone has its things open, the hands move aside. Your own corpse sends up a small orange flare
 every two seconds, which only you can see, and as a jar the link bar's arrow points to it.
 
-When your **linked** body dies, it is not your death. It becomes a corpse holding your inventory and armour, and you
-wake up in your head at full health, told once: "Your body has died. You wake up in your head. A Suture Kit on the
-corpse brings it back." (no card from HR this time) `linkLossInventory` in the server config can keep your things with you, or drop them.
+If your **linked** body dies, you wake in your jar at full health. By default, your inventory and armour stay with the corpse. The server setting `linkLossInventory` can keep your inventory with you or drop it instead. If the body falls into the void, look for the corpse where it last stood.
 
-A corpse can't be hurt. You, in a body, can **Use** it to open its belongings, as can anyone you trust (and your
-team). Anyone else: "They can let you in with /headoffice trust." As a jar at your corpse, **Use** it: a Suture Kit
-anywhere on you or in the corpse is used and your head goes back on; with no kit, the belongings open so you can take
-the parts for one (a Suture Kit is shapeless and fits your inventory's own crafting grid). A body that falls into the void leaves its corpse where it last stood.
+A corpse can’t take damage. As a body, press **Use** to inspect its belongings. Your team and players you [trust](commands.md) can also open them. Only you can reattach your head.
 
 ## Putting your head back on
 
-**Suture Kit**:
+**A Suture Kit saves the jar.** Combine one string, one iron nugget, a bottle of Cranial Saline and either a slimeball or honeycomb in your inventory’s crafting grid. A spare kit in your inventory before signing Form 27-B covers you even if it ends up inside the corpse.
 
-- **Carrying your head**: hold **Use** for 3 seconds. The needle hand works small circles, a stitch at a time; the
-  desk dings when you are done.
-- **As a jar**: **Use** the kit on your own body or corpse.
+| Where you are | What to do |
+| --- | --- |
+| Carrying your head | Hold **Use** with the kit for three seconds. Listen for the desk bell. |
+| In a jar beside your living body | Use the kit on the body to reattach. **Swap** alone leaves you linked. |
+| In a jar beside your own corpse | Dismount first. Press **Use** on the corpse without sneaking. A kit in your inventory or the corpse’s belongings is used automatically, even without a Manipulator Arm. |
 
-You are whole again, back where your body was. Your modules and an empty jar of the same kind come back; the goggles
-and Collar Cam come back a little worn (upgrades and entanglement kept). You feel queasy for 30 seconds. From a corpse
-you get all your things back and start on 3 hearts.
+You return to your body with your modules and an empty jar of the same kind. The goggles and Collar Cam come back a little worn, with upgrades and entanglement intact. Expect 30 seconds of nausea. Reattaching to a corpse restores its belongings and leaves you with **three hearts**. Check the ground for anything that didn’t fit.
+
+### Emergency reattachment
+
+**This destroys your jar, including an upgraded one.** You keep the modules and recover your body and belongings as above. If you want to keep the jar, take the supplies and craft a kit instead.
+
+1. As a jar, get off any mount and stand beside **your own corpse**. Press **Use** normally. With no kit in either inventory, the belongings open and the 15-second window starts.
+2. Close the inventory and empty **both** hands. Hold **Sneak** and press **Use** on the same corpse within 15 seconds of opening it.
+3. If the offer expired, press **Use** normally to start again. If a kit is available when you confirm, it takes priority and saves your jar.
 
 ## Let go
 

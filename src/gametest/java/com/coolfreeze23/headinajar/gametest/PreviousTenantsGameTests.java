@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.gametest;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.feedback.Refusals;
@@ -17,10 +18,12 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -31,6 +34,7 @@ import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.StructureManager;
@@ -138,6 +142,46 @@ public class PreviousTenantsGameTests {
         p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 
+    /** The guarantee belongs to the excavator. Finds from either method start a new count. */
+    @GameTest(template = "platform")
+    public static void anUnfinishedFileCannotMissForever(GameTestHelper h) {
+        ServerPlayer p = player(h, AT.east(4)), q = player(h, AT.east(5));
+        BlockPos spot = h.absolutePos(AT);
+        Vec3 drop = Vec3.atCenterOf(spot.above());
+        Runnable restore = ruinAt(h.getLevel(), spot, new BoundingBox(spot));
+        Odds.force(PreviousTenants.KIND, spot, false);
+        Odds.force(PreviousTenants.DIG_KIND, spot, false);
+        try {
+            for (int i = 0; i < 18; i++) {
+                Digs.gravel(h, AT, "trail_ruins_common");
+                h.assertTrue(Digs.brushOut(h, AT, p), "unfinished brush " + i);
+            }
+            PreviousTenants.dug(h.getLevel(), spot, drop, q);
+            h.assertTrue(records(h, spot.above(), 1).isEmpty(), "an unrelated dig inherited earlier searches");
+            PreviousTenants.dug(h.getLevel(), spot, drop, p);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 1, "a dig did not count as two brushings");
+            Advance.grant(p, "branch_brushed");
+            for (int i = 0; i < 4; i++) PreviousTenants.dug(h.getLevel(), spot, drop, p);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 1, "the guarantee did not reset");
+            PreviousTenants.dug(h.getLevel(), spot, drop, p);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 2, "no record on the fifth forwarded dig");
+            for (int i = 0; i < 4; i++) PreviousTenants.dug(h.getLevel(), spot, drop, q);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 2, "a colleague inherited the forwarding address");
+            Odds.force(PreviousTenants.DIG_KIND, spot, true);
+            PreviousTenants.dug(h.getLevel(), spot, drop, q);
+            Odds.force(PreviousTenants.DIG_KIND, spot, false);
+            for (int i = 0; i < 9; i++) PreviousTenants.dug(h.getLevel(), spot, drop, q);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 3, "an early find did not restart the count");
+            PreviousTenants.dug(h.getLevel(), spot, drop, q);
+            h.assertValueEqual(records(h, spot.above(), 1).size(), 4, "no record on the tenth ordinary dig");
+        } finally {
+            Odds.clear(PreviousTenants.KIND, spot);
+            Odds.clear(PreviousTenants.DIG_KIND, spot);
+            restore.run();
+        }
+        SawTableGameTests.done(h, p, q);
+    }
+
     // --- reading -----------------------------------------------------------------------------------------------------
 
     /** Read once: filed for that reader alone, its page unlocked, Prior Art, DOLORES; read again: paper. Kept through a save. */
@@ -178,9 +222,41 @@ public class PreviousTenantsGameTests {
         for (int n = 1; n < PreviousTenants.FRAGMENTS; n++) h.assertTrue(PreviousTenants.read(p, n), "fragment " + n + " was not new");
         h.assertFalse(SawTableGameTests.earned(h, p, PreviousTenants.COMPANY_HISTORY), "Company History at eleven");
         h.assertTrue(Memos.told(p, Memos.Memo.DORIS_FILE) == 0, "DOLORES on DORIS's file at eleven");
+        int originalBooks = p.getInventory().countItem(Items.WRITTEN_BOOK);
         h.assertTrue(PreviousTenants.read(p, PreviousTenants.FRAGMENTS), "the twelfth was not new");
+        h.assertValueEqual(p.getInventory().countItem(Items.WRITTEN_BOOK), originalBooks + 1, "no signed copy");
+        var copy = p.getInventory().items.stream().filter(s -> s.is(Items.WRITTEN_BOOK))
+                .map(s -> s.get(DataComponents.WRITTEN_BOOK_CONTENT))
+                .filter(b -> b != null && "DORIS".equals(b.author())).findFirst().orElseThrow();
+        h.assertValueEqual(copy.pages().size(), 14, "missing pages in the complete file");
+        for (int i = 0; i < 14; i++) {
+            String key = i == 13 ? "doris.headinajar.transfer" : i == 12 ? "doris.headinajar.return" : PreviousTenants.text(i + 1);
+            var page = copy.pages().get(i).raw();
+            h.assertTrue(page.getSiblings().stream().anyMatch(c -> c.getContents() instanceof TranslatableContents tr
+                    && tr.getKey().equals(key)), "missing translated page " + key);
+        }
+        PreviousTenants.read(p, 1);
+        p.setShiftKeyDown(true);
+        PreviousTenants.read(p, 5);
+        p.setShiftKeyDown(false);
+        h.assertValueEqual(p.getInventory().countItem(Items.WRITTEN_BOOK), originalBooks + 1, "a replay printed a second copy");
         h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.COMPANY_HISTORY), "no Company History at twelve");
         h.assertTrue(Memos.told(p, Memos.Memo.DORIS_FILE) == 1, "DOLORES said nothing at twelve");
+        SawTableGameTests.done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void theSignedCopySurvivesAFullInventory(GameTestHelper h) {
+        ServerPlayer p = player(h, AT);
+        for (int n = 1; n < PreviousTenants.FRAGMENTS; n++) mark(p, n);
+        for (int i = 0; i < p.getInventory().items.size(); i++) p.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        PreviousTenants.read(p, 12);
+        h.assertValueEqual(p.getInventory().countItem(Items.DIRT), 36 * 64, "the copy replaced a player's supplies");
+        var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(2), e -> {
+            var book = e.getItem().get(DataComponents.WRITTEN_BOOK_CONTENT);
+            return book != null && "DORIS".equals(book.author());
+        });
+        h.assertValueEqual(dropped.size(), 1, "the original failed to drop");
         SawTableGameTests.done(h, p);
     }
 

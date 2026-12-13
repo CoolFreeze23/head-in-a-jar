@@ -597,6 +597,15 @@ public final class FormActions {
      * Goggles and collar come off a little worn.
      */
     public static boolean suture(ServerPlayer player, HeadlessBody body) {
+        return suture(player, body, false);
+    }
+
+    /** Only available after inspecting one's own corpse without a kit and confirming with empty hands. */
+    public static boolean emergencySuture(ServerPlayer player, HeadlessBody body) {
+        return body != null && body.confirmRecovery(player) && suture(player, body, true);
+    }
+
+    private static boolean suture(ServerPlayer player, HeadlessBody body, boolean sacrificeJar) {
         JarState state = state(player);
         if (state.form() == Form.LINKED && state.carryingHead()) {
             // the body is the player already
@@ -620,7 +629,7 @@ public final class FormActions {
         } else {
             return false;
         }
-        returnJar(player, state);
+        returnJar(player, state, sacrificeJar);
         give(player, wear(state.goggles()));
         give(player, wear(state.collar()));
         state.setGoggles(ItemStack.EMPTY);
@@ -659,7 +668,7 @@ public final class FormActions {
             player.setItemSlot(slot, worn.copy());
             body.setItemSlot(slot, ItemStack.EMPTY);
         }
-        returnJar(player, state);
+        returnJar(player, state, false);
         state.setForm(Form.BODY);
         state.setBody(null);
         registry(player).clear(player.getUUID());
@@ -723,15 +732,15 @@ public final class FormActions {
         return state.tipped() ? "message.headinajar.tipped" : "message.headinajar.upright";
     }
 
-    /** Gives back the fitted modules and an empty jar of the same tier. */
-    private static void returnJar(ServerPlayer player, JarState state) {
+    /** All modules come back. Emergency reattachment alone costs the empty jar. */
+    private static void returnJar(ServerPlayer player, JarState state, boolean sacrificeJar) {
         for (int i = 0; i < JarState.MAX_SLOTS; i++) {
             ItemStack module = state.module(i);
             if (!module.isEmpty()) give(player, module.copy());
             state.setModule(i, ItemStack.EMPTY);
         }
         // a downsized head's jar is the Reduced Jar (the head stays small on its body, until it is rehydrated)
-        give(player, new ItemStack(state.slots() > 5 ? ModRegistry.EXECUTIVE_JAR.get() : state.slots() > 3 ? ModRegistry.REINFORCED_JAR.get()
+        if (!sacrificeJar) give(player, new ItemStack(state.slots() > 5 ? ModRegistry.EXECUTIVE_JAR.get() : state.slots() > 3 ? ModRegistry.REINFORCED_JAR.get()
                 : state.reduced() ? ModRegistry.REDUCED_JAR.get() : state.compact() ? ModRegistry.COMPACT_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get()));
         state.setCompact(false);
     }

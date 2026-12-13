@@ -61,8 +61,13 @@ public final class Tooltips {
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.space"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.load"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.pack"));
+        } else if (stack.is(ModRegistry.LENS.get())) {
+            add(tip, Component.translatable("tooltip.headinajar.clarity.optics"));
+        } else if (stack.is(ModRegistry.LIFE_SUPPORT_JAR.get())) {
+            add(tip, Component.translatable("tooltip.headinajar.clarity.seals"));
         } else if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
             add(tip, Component.translatable("tooltip.headinajar.remote.pile"));
+            add(tip, Component.translatable("tooltip.headinajar.clarity.pile"));
         } else if (stack.is(ModRegistry.CRADLE_ITEM.get())) {
             add(tip, Component.translatable("tooltip.headinajar.remote.cradle"));
             add(tip, Component.translatable("tooltip.headinajar.remote.trip", Expedition.DISTANCE));

@@ -8,11 +8,12 @@ Abra **Progressos** (**L** por padrão) e procure **Dia de Integração** pelo �
 
 **Sua primeira meta é o Formulário 27-B.** A lista completa de materiais está em [Sua primeira semana](first-week.md).
 
-1. Misture um lingote de ferro, farinha de osso e carvão. Funda a mistura e pegue o lingote. Na **bancada**, mostre todas as receitas e procure **27-B**.
+1. Misture um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote. Na **bancada**, mostre todas as receitas e procure **27-B**.
 2. Pegue o pote, os óculos Mk I e a Câmera de Colar. **Bagagem de Mão** registra cada peça, mesmo em visitas diferentes. Reserve **quatro frascos de soro** à parte.
 3. Alimente a Pilha Galvânica com dez unidades de carne podre. Na configuração padrão, dá para uma operação. Encoste a cadeira na base da Pilha e deixe livres a frente, a esquerda e a parte de cima.
+4. Para ganhar **Política de Devolução**, leve um Kit de Sutura no inventário. Ele é opcional e preserva o pote se o corpo morrer.
 
-As seis abas reúnem **92 conquistas**, ou **116 com o Vanilla Backport**. A marca **VB** indica as 24 que aparecem com o conteúdo correspondente instalado. **Mula-sem-cabeça** consta na lista básica, mas exige o **Brazil Legends** para ser conquistada. As 19 conquistas secretas já estão no total e ficam recolhidas nas respectivas abas abaixo.
+O mod básico tem **93 conquistas** nas seis abas. O **Vanilla Backport** acrescenta 24 com a marca **VB**, chegando a **117**. O **Brazil Legends** acrescenta **Mula-sem-cabeça** quando a criatura está presente. Com as duas integrações, são **118** no total, incluindo 19 secretas recolhidas sob as respectivas abas.
 
 A coluna **Origem** mostra de qual ícone sai a linha na tela. Você pode ganhar uma conquista antes da anterior. Por exemplo, basta pegar uma Seringa para abrir a aba Pesquisa antes da cirurgia.
 
@@ -23,10 +24,12 @@ Sente-se e carregue a bandeja quando a [cadeira](chair.md) estiver pronta. Visit
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
 | **Dia de Integração** | — | Entre no mundo. No primeiro instante, você já está na folha de pagamento. |
+| **Material de Escritório** | Dia de Integração | Pegue um item de óptica (fragmento de ametista ou Lente) e um de vedação (bola de slime, favo de mel, Pote de Suporte Vital ou Kit de Sutura). Vale em qualquer ordem. |
 | **Nervos de Aço** | Dia de Integração | Pegue um Lingote de Aço Cirúrgico para liberar as receitas da cadeira. |
-| **Bagagem de Mão** | Mantenha-se Hidratado | Pegue um Pote de Suporte Vital, Óculos Retransmissores Mk I e uma Câmera de Colar. Cada peça conta em separado, mesmo em visitas diferentes. Os quatro soros ficam por conta da cadeira. |
-| **Mantenha-se Hidratado** | Dia de Integração | Pegue um frasco de Soro Craniano. Para obter quatro, faça a receita duas vezes com um frasco de água, açúcar, alga e redstone. |
-| **Economia de Carne** | Nervos de Aço | Coloque carne à mão numa Pilha Galvânica. Confira se a pilha aceitou a carga. |
+| **Mantenha-se Hidratado** | Dia de Integração | Pegue um frasco de Soro Craniano. Junte um frasco de água, açúcar, redstone e alga ou erva marinha. Faça a receita duas vezes para obter quatro frascos. |
+| **Bagagem de Mão** | Mantenha-se Hidratado | Pegue um Pote de Suporte Vital, Óculos Retransmissores Mk I e uma Câmera de Colar. Cada peça conta em separado. Reserve os quatro soros para a cadeira. |
+| **Política de Devolução** | Bagagem de Mão | Pegue um Kit de Sutura. Junte soro extra, linha, uma pepita de ferro e uma bola de slime ou favo de mel. Leve o kit para a cirurgia. |
+| **Economia de Carne** | Nervos de Aço | Abasteça a Pilha Galvânica à mão com carne podre, olho de aranha, carne crua ou peixe cru. |
 | **Sente-se** | Economia de Carne | Encoste a Cadeira de Separação na base de uma Pilha com combustível ou carga. Também vale abastecer a Pilha já encostada na cadeira. |
 | **Assinado em Três Vias** | Sente-se | Sente-se na cadeira carregada, com a bandeja completa. Segure **Assinar** por dois segundos no Formulário 27-B. |
 | **Cabeça Fresca** | Assinado em Três Vias | Conclua a operação. Procure o pote à esquerda ou no Berço próximo. A aba **Vida no Pote** abre junto. |
@@ -35,7 +38,11 @@ Sente-se e carregue a bandeja quando a [cadeira](chair.md) estiver pronta. Visit
 | **Encerramos as atividades** | Dia de Integração | Numa [filial fechada](book.md#filiais-fechadas), seja o primeiro a abrir o barril, escove o cascalho ou aperte o botão da frente. O botão funciona para cada visitante. |
 | **Mudança de endereço** | Encerramos as atividades | Escove você mesmo o cascalho suspeito da filial até sair o estandarte. Sua chance de achar fichas nas ruínas da trilha dobra. |
 | **Arte Rupestre** | Mudança de endereço | Encontre uma Ficha Funcional nas ruínas da trilha, leia uma emprestada ou ouça uma ficha inédita por telefone. O escritório oferece duas ligações e o quiosque, uma. |
-| **Arquivo Morto** | Arte Rupestre | Arquive as 12 [fichas](book.md#arquivos-e-capítulos-extras) diferentes da DORIS. Agache e use uma página arquivada para rever o desfecho. |
+| **Arquivo Morto** | Arte Rupestre | Arquive as 12 [fichas](book.md#arquivos-e-capítulos-extras) diferentes da DORIS para receber a **Via dos liquidantes**, com 14 páginas. Agache e use uma ficha arquivada para rever o desfecho. |
+
+**Faltam fichas no arquivo?** Nas ruínas da trilha, você acha uma em até 20 escovações bem-sucedidas ou dez escavações com um farejador hospedeiro. Com **Mudança de endereço**, o limite cai para dez escovações ou cinco escavações. Cada escavação vale duas escovações. Pode alternar os métodos.
+
+**Precisa de outra via?** Depois de arquivar as 12 fichas, segure um livro comum na mão secundária, deixe a mão principal vazia e aperte o botão da frente na [Filial ou no quiosque](book.md#filiais-fechadas).
 
 ## Vida no Pote
 
@@ -46,24 +53,24 @@ Com o pote no chão, aperte **Trocar**. Abra o **Menu do pote** e instale um Bra
 | **Vida no Pote** | — | Conclua a operação. Esta aba abre junto com **Cabeça Fresca**, sem um segundo aviso. |
 | **Montagem Necessária** | Vida no Pote | Passe para o pote e instale um [módulo](modules.md) na fileira de cima do Menu do pote. |
 | **Mãos à Obra** | Montagem Necessária | Instale um Braço Manipulador. Ele precisa de carga para funcionar. |
-| **De Cabeça Erguida** | Despesas de Viagem | Instale uma Haste de Periscópio na Câmera de Colar. |
+| **De Cabeça Erguida** | Despesas de Viagem | Use uma Haste de Periscópio com a Câmera de Colar instalada. Para melhorar uma câmera avulsa, segure-a na mão secundária. |
 | **Na Tomada** | Mãos à Obra | Gaste um pouco de carga. Reponha com redstone no menu ou use uma Base de Recarga ou um Berço com energia. |
 | **Gestão Prática** | Vida no Pote | Com a Bolsa de Cabeça no inventário, aperte **Usar** no seu pote para carregá-lo. |
 | **Despesas de Viagem** | Gestão Prática | Deixe a cabeça no Berço. Ao minerar, mantenha você e o minério a pelo menos 32 blocos do Berço na horizontal. Traga um item extraído até três blocos do [mesmo Berço](power.md#despesas-de-viagem) e receba 25 XP. |
-| **Já Tentou Desligar e Ligar de Novo?** | De Volta aos Ombros | Perca a conexão neural enquanto controla o corpo. |
+| **Já Tentou Desligar e Ligar de Novo?** | De Volta aos Ombros | Perca a conexão ao controlar o corpo. Após cinco segundos sem sinal, você volta ao pote. O Entregador pode buscar o corpo. |
 | **Cavaleiro Sem Cabeça** | Despesas de Viagem | Monte num cavalo, burro, mula, lhama ou camelo enquanto estiver conectado. |
 | **Cabeça nas Nuvens** | Cavaleiro Sem Cabeça | Voe conectado pelas nuvens com o sinal acima de 50%. Deixe a cabeça fora das nuvens, pelo menos 48 blocos abaixo de você. |
-| **Carona Corporativa** (VB) | Cabeça nas Nuvens | Voe 500 blocos como pote no banco da frente de um ghast feliz. |
+| **Carona Corporativa** (VB) | Cabeça nas Nuvens | Como pote, voe 500 blocos no banco da frente de um ghast feliz adulto com arreio. Escolha um que esteja fora da folha de pagamento. |
 | **Aquisição Hostil** | Vida no Pote | Como pote, suba numa [criatura sem cabeça](hosts.md). Cascos e mechas têm conquistas próprias. |
 | **Sincronia Total** | Aquisição Hostil | Chegue a 100% de sincronia com o hospedeiro. Em condições normais, você ganha 1% a cada 12 segundos de montaria. |
-| **Focinho na Massa** | Sincronia Total | Desenterre uma semente montado num farejador hospedeiro. |
-| **Mula-sem-cabeça** | Sincronia Total | Monte na Mula-sem-cabeça do **Brazil Legends**. Ela já vem pronta para o serviço. |
-| **Destacamento** | Sincronia Total | Use uma [Coleira de Destacamento](secondment.md) para encaixar uma cabeça de criatura num hospedeiro. |
-| **Espírito de Equipe** | Destacamento | Leve um funcionário destacado a 100% de sincronia de equipe. |
-| **Temporada de Trufas** | Destacamento | Destaque uma cabeça de farejador para um porco e espere que encontre algo. |
-| **Pacote de Demissão** | Destacamento | Veja uma cabeça destacada pousar em segurança sob o paraquedas. |
+| **Focinho na Massa** | Sincronia Total | Chegue a 50% de sincronia com um farejador hospedeiro. Em terra firme, mire num solo novo e use **Cavar** para desenterrar uma semente. |
+| **Mula-sem-cabeça** (Brazil Legends) | Sincronia Total | Monte na Mula-sem-cabeça. Ela já vem pronta para o serviço. |
+| **Destacamento** | Sincronia Total | Com o corpo, instale uma [Coleira de Destacamento](secondment.md) numa criatura sem cabeça. Use uma Cabeça no Pote na coleira para encaixar o funcionário. |
+| **Espírito de Equipe** | Destacamento | Dê um Cartão de Tarefa ao funcionário destacado e mantenha o reservatório abastecido de caldo. Trabalhe por turnos até a sincronia da equipe chegar a 100%. |
+| **Temporada de Trufas** | Destacamento | Ponha uma cabeça de farejador num porco. Dê um cartão de Garimpo com solo novo e uma Entrega. Aguarde o primeiro achado. |
+| **Pacote de Demissão** | Destacamento | Quando o corpo destacado morre, a coleira ejeta a cabeça. Deixe espaço para o paraquedas pousar em segurança em terra firme. |
 | **Agência de Temporários** | Na Tomada | Como pote, entre num Brutamontes, Rover ou Andador Aranha. Dá para fazer esses [cascos](shells.md) sem Pórtico. |
-| **De Volta aos Ombros** | Vida no Pote | Use um Kit de Sutura no próprio corpo. Se estiver longe, chame o [Entregador](life-support.md#o-entregador). |
+| **De Volta aos Ombros** | Vida no Pote | Recoloque a cabeça com um Kit de Sutura. O [Entregador](life-support.md#o-entregador) pode trazer o corpo. Sem kit, a [sutura de emergência](life-support.md#sutura-de-emergência) no próprio cadáver custa o pote. |
 
 <details>
 <summary>Ver 6 conquistas secretas</summary>
@@ -89,26 +96,26 @@ Coloque seu Relógio de Ponto a até 16 blocos de um porco adulto. Contrate-o co
 | **Recursos Não Humanos** | Recursos Humanos | Contrate o primeiro funcionário com o Crachá de Funcionário. Um porco adulto é um bom candidato. |
 | **Batendo o Ponto** | Recursos Não Humanos | Deixe a frente do Relógio de Ponto livre e espere um funcionário bater o ponto no início do turno. |
 | **Por Escrito** | Batendo o Ponto | Use a [Prancheta](workforce.md#a-prancheta-e-os-cartões-de-tarefa) no Relógio de Ponto. Use-a em um baú para Coleta e agache-se ao usar em outro para Entrega. Use a Prancheta no ar, escolha Transporte e imprima com papel. Entregue o Cartão de Tarefa a um funcionário. |
-| **Trabalho de Campo** | Por Escrito | Faça um farejador da equipe levar um achado a uma Entrega. |
-| **Hieróglifos** | Por Escrito | Faça um zumbi guardar um item numa Entrega com pictograma. |
-| **Olheiro** | Por Escrito | Contrate uma criatura indicada pelo Caça-Talentos. |
-| **Reestruturação** | Feedback Construtivo | Dispense um funcionário. |
+| **Trabalho de Campo** | Por Escrito | Dê ao farejador da equipe um cartão de Garimpo com solo novo e um baú de Entrega. Aguarde a primeira entrega. |
+| **Hieróglifos** | Por Escrito | Marque a Entrega com um pictograma. Dê um cartão de Triagem ao zumbi e deixe um item correspondente na Coleta. |
+| **Olheiro** | Por Escrito | Alimente a cabeça de um farejador. Em até cinco minutos, use o Crachá para contratar a criatura que ela indicar. |
+| **Reestruturação** | Feedback Construtivo | Agache e use a Prancheta no funcionário duas vezes em três segundos para dispensá-lo. |
 | **Passeio da Firma** | Batendo o Ponto | Leve uma equipe de seis funcionários para além de 16 blocos dos locais de trabalho. |
-| **Feedback Construtivo** | Batendo o Ponto | Imprima uma Avaliação de Desempenho. |
-| **Gerência Intermediária** | Feedback Construtivo | Leve um funcionário ao cargo de Líder de Equipe. |
-| **Promovido ao Conselho** | Gerência Intermediária | Promova um Líder de Equipe ao Conselho **e** ganhe **Reunião do Conselho** na [Sede da Empresa](#sede-da-empresa). Vale em qualquer ordem. |
-| **Ação Sindical** | Batendo o Ponto | Veja seus funcionários entrarem em greve. |
-| **Negociação Coletiva** | Ação Sindical | Encerre uma greve por acordo. |
-| **Bem-Estar Corporativo** | Recursos Humanos | Alimente uma máquina com a Esteira de Bem-Estar Corporativo. A conquista vai para o dono ou para quem estiver mais perto. |
-| **Departamento de Cardio** | Bem-Estar Corporativo | Fique a até 16 blocos de Esteiras que somem pelo menos 100 FE/t. |
-| **A Automação Vem Aí** (VB) | Recursos Não Humanos | Contrate um golem de cobre. |
-| **Pacote de Benefícios** (VB) | Batendo o Ponto | Proteja um golem de cobre da equipe contra a ferrugem. O pacote é só isso. |
-| **Força Maior** (VB) | Pacote de Benefícios | Veja um raio rejuvenescer um golem de cobre da equipe num Ponto de Bem-Estar. |
-| **Tempo de Casa** (VB) | Batendo o Ponto | Acompanhe a aposentadoria de um golem de cobre da equipe. |
-| **Fit Cultural** (VB) | Batendo o Ponto | Faça o Relógio de Ponto ler a semana pela postura do Mascote. |
-| **Todo Mundo Sindicalizado** (VB) | Negociação Coletiva | Contrate o golem de cobre indicado pelos grevistas e depois resolva a greve. |
-| **Programa de Trainee** (VB) | Recursos Não Humanos | Contrate um ghast feliz adulto que acompanhou alguém da equipe quando ainda era ghastling. |
-| **Correio Aéreo** (VB) | Recursos Não Humanos | Faça um ghast feliz completar 50 viagens. |
+| **Feedback Construtivo** | Batendo o Ponto | Leve papel. No Quadro de Pessoal do Relógio de Ponto, aperte Avaliar na linha do funcionário para imprimir. |
+| **Gerência Intermediária** | Feedback Construtivo | Depois de 1.000 tarefas, avalie o funcionário no Relógio de Ponto. Leve papel. O novo cargo é Líder de Equipe. |
+| **Promovido ao Conselho** | Gerência Intermediária | Use a Serra Cirúrgica no Líder de Equipe vivo, com um pote vazio do tamanho certo na outra mão. Ganhe também **Reunião do Conselho** na [Sede da Empresa](#sede-da-empresa). Vale em qualquer ordem. |
+| **Ação Sindical** | Batendo o Ponto | Depois da primeira semana, dois funcionários aptos sem salário por dois amanheceres podem iniciar uma greve. Estagiários, lobos e aldeões simplórios não aderem. |
+| **Negociação Coletiva** | Ação Sindical | Use a mão vazia no Representante Sindical. Ponha os atrasados na Gaveta de Pagamento. Dê um bolo ao representante. |
+| **Bem-Estar Corporativo** | Recursos Humanos | Suba na Esteira com um hospedeiro. Agache para descer. Alimente uma máquina encostada na ponta mais próxima. A conquista vai para o dono ou para quem estiver mais perto. |
+| **Departamento de Cardio** | Bem-Estar Corporativo | Junte cinco Esteiras, cada uma com um cavalo hospedeiro. Fique a até 16 blocos enquanto elas geram 100 FE/t. |
+| **A Automação Vem Aí** (VB) | Recursos Não Humanos | Use um Crachá de Funcionário num golem de cobre. Ponha pepitas de cobre na Gaveta de Pagamento para o salário. |
+| **Pacote de Benefícios** (VB) | Batendo o Ponto | Use favo de mel num golem de cobre contratado para evitar ferrugem. Os benefícios agora incluem cera. |
+| **Força Maior** (VB) | Pacote de Benefícios | Marque um para-raios no local com a Prancheta. Um raio pode rejuvenescer um golem oxidado da equipe. |
+| **Tempo de Casa** (VB) | Batendo o Ponto | Deixe um golem de cobre da equipe sem cera até ficar todo verde e se aposentar. A pensão começa ao amanhecer. |
+| **Fit Cultural** (VB) | Batendo o Ponto | Ponha uma estátua de golem de cobre a até quatro blocos do Relógio de Ponto. Escolha a pose sentada, correndo ou de estrela e esteja online ao amanhecer. De pé, a semana é normal. |
+| **Todo Mundo Sindicalizado** (VB) | Negociação Coletiva | Contrate o golem de cobre apontado pelos grevistas. Acerte os atrasados e leve um bolo ao Representante Sindical. |
+| **Programa de Trainee** (VB) | Recursos Não Humanos | Deixe um ghastling da empresa acompanhar um funcionário com cartão. Contrate-o até um dia depois de virar adulto. |
+| **Correio Aéreo** (VB) | Recursos Não Humanos | Dê um cartão de Transporte a um ghast feliz contratado. Libere o caminho para ele completar 50 viagens. |
 
 <details>
 <summary>Ver 5 conquistas secretas</summary>
@@ -133,17 +140,17 @@ Use uma Seringa numa vaca e processe a amostra numa Centrífuga com energia. O [
 | **Coleta de Amostras** | Pesquisa | Pegue uma Amostra de Sangue. Uma Centrífuga com energia separa o DNA do plasma. |
 | **Letras Miúdas** | Coleta de Amostras | Pegue uma Fração de DNA. Para a próxima etapa, leia frações da mesma espécie no Sequenciador até um gene atingir 30%. |
 | **Emenda Perfeita** | Letras Miúdas | Fique a até 16 blocos do Emendador de Genes enquanto ele termina um soro da sua biblioteca. Leve Biogel e um frasco de vidro. |
-| **Mutação Garantida** | Emenda Perfeita | Sofra uma mutação causada por um soro. |
-| **Sinergia!** | Emenda Perfeita | Injete um soro com os dois genes de um par de sinergia. |
-| **Genes Lendários** | Emenda Perfeita | Leia um gene Lendário até atingir 100% na sua biblioteca. |
-| **Sob Encomenda** | Emenda Perfeita | Imprima um hospedeiro a partir de uma Fração de DNA. |
-| **Quimera** | Emenda Perfeita | Injete um soro que deixe um mecha com pelo menos cinco genes. Vale qualquer estrutura. |
-| **Sede de Sangue** | Coleta de Amostras | Colete 10 Amostras de Sangue. |
-| **Banco de Sangue** | Sede de Sangue | Colha uma amostra da mesma cabeça no pedestal em sete dias diferentes. |
-| **Censo Completo** | Sede de Sangue | Colha amostras de todas as 77 espécies registradas. Os recém-chegados têm lista própria. |
+| **Mutação Garantida** | Emenda Perfeita | Sofra uma mutação provocada por um soro. Confira a dica primeiro. Abaixo de 60 de estabilidade, há risco de mutação na aplicação. |
+| **Sinergia!** | Emenda Perfeita | Injete um soro com um par sinérgico. Experimente **Escalada de Aranha** e **Bolsa de Veneno**, obtidas de aranhas das cavernas. |
+| **Genes Lendários** | Emenda Perfeita | Processe bafo de dragão na Centrífuga. Leia frações de dragão no Sequenciador de DNA até o gene Lendário Asas Dracônicas chegar a 100%. |
+| **Sob Encomenda** | Emenda Perfeita | Na Impressora de Corpos, use uma Fração de DNA de vaca com qualidade 40 ou mais como Molde. Imprima. |
+| **Quimera** | Emenda Perfeita | Injete soros até o mecha ter pelo menos cinco genes diferentes. Vale qualquer estrutura. A Quimera já vem com três Portas Genéticas. |
+| **Sede de Sangue** | Coleta de Amostras | Colha 10 amostras pessoalmente. Procure várias vacas ou volte à mesma cabeça em dias diferentes. |
+| **Banco de Sangue** | Sede de Sangue | Use uma Seringa na mesma cabeça sobre o pedestal em sete dias diferentes. Uma amostra por dia. |
+| **Censo Completo** | Sede de Sangue | Confira no Cadastro de Pessoal quais amostras faltam. Colha as 77 espécies registradas. Os Recém-Chegados têm lista própria. |
 | **Número de Matrícula** | Pesquisa | Consiga a primeira matrícula de uma criatura. Colha uma amostra de um animal sem registro ou contrate-o com o Crachá. |
-| **Datado a Carbono** | Pesquisa | Processe uma Amostra Fossilizada na Centrífuga. Os membros da equipe que estiverem online também ganham a conquista. |
-| **Antes dos Registros** | Número de Matrícula | Choque um ovo de farejador escavado num local de trabalho seu. |
+| **Datado a Carbono** | Pesquisa | Escove cascalho suspeito nas ruínas da trilha em busca de uma Amostra Fossilizada. Processe-a na Centrífuga. Os membros da equipe que estiverem online também ganham a conquista. |
+| **Antes dos Registros** | Número de Matrícula | Escove a areia de uma ruína de oceano quente. Choque o ovo de farejador escavado na área do seu Relógio de Ponto. |
 
 <details>
 <summary>Ver 4 conquistas secretas</summary>
@@ -165,12 +172,12 @@ Pegue uma estrutura para liberar ferramentas e um núcleo de energia para libera
 | --- | --- | --- |
 | **Divisão de Mechas** | — | Coloque ou abra um Pórtico de Montagem. |
 | **Subindo na Carreira** | Divisão de Mechas | Monte um mecha no Pórtico. Comece com a Estrutura do Saltador e as Pernas Hidráulicas. |
-| **Sala da Diretoria** | Subindo na Carreira | Como pote, entre no cockpit de um mecha. |
+| **Sala da Diretoria** | Subindo na Carreira | Como pote, use seu mecha para entrar no cockpit. Segure Agachar e Menu do pote juntos para sair. |
 | **Pesada É a Cabeça** | Subindo na Carreira | Pilote um Colosso ou um Executivo. |
-| **Presidente do Conselho** | Pesada É a Cabeça | Monte um Executivo. |
+| **Presidente do Conselho** | Pesada É a Cabeça | Melhore a Estrutura do Colosso para a do Executivo. Monte o Executivo no Pórtico. |
 | **Paraquedas Dourado** | Subindo na Carreira | Deixe o Paraquedas Dourado ejetar você quando a vida do mecha cair abaixo de 10% ou ele for destruído. |
-| **Milhas Acumuladas** | Subindo na Carreira | Acumule 30 segundos no ar com a mesma Pipa. O tempo dos voos se soma mesmo depois do pouso. |
-| **Porta-Ghasts** (VB) | Milhas Acumuladas | Pouse uma Pipa num ghast feliz e decole dele de novo. |
+| **Milhas Acumuladas** | Subindo na Carreira | Segure **Pular** numa Pipa carregada. Acumule 30 segundos no ar com a mesma Pipa. O tempo dos voos se soma mesmo depois do pouso. |
+| **Porta-Ghasts** (VB) | Milhas Acumuladas | Pouse uma Pipa sobre um ghast feliz pairando no ar. Segure Pular para decolar das costas dele. |
 
 <details>
 <summary>Ver uma conquista secreta</summary>
@@ -188,20 +195,20 @@ Ponha uma [cabeça no pote](heads.md) sobre um bloco e leve o almoço. Para reun
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
 | **Sede da Empresa** | — | Pegue uma Serra Cirúrgica ou uma Cabeça no Pote. |
-| **Caça-Talentos** | Sede da Empresa | Ponha no pote as cabeças de 25 espécies diferentes do registro. As fichas sigilosas ficam de fora. |
-| **Funcionário do Mês** | Sede da Empresa | Encaixe um aldeão no pote num Suporte de Funcionário. |
-| **Faixa Salarial** | Funcionário do Mês | Pague em mãos o salário de uma cabeça no pote já instalada. Vale qualquer espécie, exceto aldeão. |
-| **Porta-Retrato de Família** | Faixa Salarial | Ponha um vaso decorado perto da cabeça com um fragmento da espécie dela. Use Uivo para um lobo. |
-| **Dedo Verde** | Faixa Salarial | Anime uma cabeça com uma flor-tocha num vaso. |
-| **Que Comam Bolo** | Faixa Salarial | Resolva uma Queixa Formal com um bolo. |
-| **Reunião do Conselho** | Funcionário do Mês | Fique a até 16 blocos de uma Matriz Cerebral alimentada com pelo menos cinco cabeças. |
-| **Cérebros da Empresa** | Reunião do Conselho | Fique a até 16 blocos de uma Matriz Cerebral alimentada que produza 500 FE/t. |
+| **Caça-Talentos** | Sede da Empresa | Use a Serra Cirúrgica com um pote vazio na outra mão. Colete cabeças de 25 espécies diferentes do registro. As fichas sigilosas ficam de fora. |
+| **Funcionário do Mês** | Sede da Empresa | Coloque um Suporte de Funcionário numa máquina. Use um aldeão no pote no suporte para preencher a vaga. |
+| **Faixa Salarial** | Funcionário do Mês | Pague em mãos uma cabeça no pote já instalada. Tente trigo para uma vaca ou cenoura para um porco. Aldeões só negociam. |
+| **Porta-Retrato de Família** | Faixa Salarial | Ponha um vaso decorado a até quatro blocos da cabeça de um funcionário. Combine o fragmento com a espécie, como Uivo para um lobo. |
+| **Dedo Verde** | Faixa Salarial | Plante uma flor-tocha num vaso a até quatro blocos de uma cabeça da equipe. Confira o moral ao amanhecer. |
+| **Que Comam Bolo** | Faixa Salarial | Dê um bolo ao funcionário com uma Queixa Formal em aberto para melhorar o moral e encerrar o caso. Guarde a nota. |
+| **Reunião do Conselho** | Funcionário do Mês | Instale cinco cabeças no pote na Matriz Cerebral. Abasteça com Caldo Nutritivo e fique a até 16 blocos. |
+| **Cérebros da Empresa** | Reunião do Conselho | Fique a até 16 blocos de uma Matriz Cerebral com caldo gerando ao menos 500 FE/t. Cinco cabeças de esqueleto wither no pote bastam. |
 | **O Almoço Está Servido** | Sede da Empresa | Use um Balde de Caldo Nutritivo numa cabeça no pote sobre o pedestal. |
-| **Vizinhança Solidária** | O Almoço Está Servido | Faça um Vigia dar o alarme. |
-| **Faro para Encrenca** | Vizinhança Solidária | Faça um farejador dar o alarme por uma criatura hostil que ele não consegue ver. |
-| **Pode Perguntar** | Sede da Empresa | Aperte **Habilidade** para emitir um pulso de redstone por uma face do Soquete Neural. |
-| **Rastro de Papel** (VB) | Vizinhança Solidária | Faça um Arquivista guardar a primeira pilha para você. |
-| **Licença Prolongada** (VB) | Vizinhança Solidária | Ponha nove cabeças de licença em três prateleiras ligadas lado a lado. |
+| **Vizinhança Solidária** | O Almoço Está Servido | Instale uma cabeça de vaca num Pedestal de Torreta com energia. Aguarde o alarme ao avistar uma criatura hostil. |
+| **Faro para Encrenca** | Vizinhança Solidária | Ponha a cabeça de farejador no Pedestal de Torreta com energia. Ela detecta hostis atrás de paredes a até 12 blocos. |
+| **Pode Perguntar** | Sede da Empresa | Entre num Soquete Neural como pote. Use a rolagem para escolher uma face e aperte **Habilidade** para emitir um pulso de redstone. |
+| **Rastro de Papel** (VB) | Vizinhança Solidária | Alimente a cabeça do seu golem de cobre. Encoste no pedestal um baú de cobre com itens e um baú comum vazio. Espere o Arquivista transferir a primeira pilha. |
+| **Licença Prolongada** (VB) | Vizinhança Solidária | Coloque três prateleiras lado a lado. Preencha os nove espaços com cabeças no pote. Licenças aprovadas. |
 
 <details>
 <summary>Ver 3 conquistas secretas</summary>

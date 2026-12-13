@@ -29,22 +29,24 @@ Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mai
 | Chip Sináptico e cada nível de óculos | Melhorias do vínculo e depois o Nó Quântico |
 | Pórtico de outra pessoa | As mesmas estruturas e peças básicas do seu próprio Pórtico |
 
+**Faltou material?** Procure a placa de pote âmbar nos campos e bosques. Uma [Filial](book.md#filiais-fechadas) nova tem fornalha e bancada. No barril sempre há **quatro fragmentos de ametista** para as lentes e **um carvão vegetal** para fundir a mistura. O Quiosque de Devoluções tem **duas bolas de slime**, uma para o pote e outra para o Kit de Sutura. Favo de mel serve para qualquer uma das vedações.
+
 **Uma operação com Bolsa de Cabeça e Pilha Galvânica.** Dá para juntar tudo na Superfície. A conta inclui os materiais dos três pistões, do repetidor, da tesoura, da vidraça e dos frascos.
 
 | Material | Quantidade |
 | --- | --- |
-| Aço cirúrgico | 24 lingotes de ferro, 24 farinhas de osso e 24 carvões |
+| Aço cirúrgico | 24 lingotes de ferro, 24 farinhas de osso e 24 unidades de carvão mineral ou vegetal |
 | Componentes | Mais 5 lingotes de ferro, 14 de cobre, 21 pós de redstone e 4 fragmentos de ametista |
 | Vidro e tecido | 19 blocos de vidro, 8 couros, 2 linhas e 3 lãs brancas |
-| Soro e vedação | Água, 2 açúcares, 2 algas e 1 bola de slime |
+| Soro e vedação | Água, 2 açúcares, 2 algas ou ervas marinhas e 1 bola de slime ou favo de mel |
 | Energia | 11 carnes podres. Use uma para fazer a Pilha e guarde dez para a cadeira. |
 | Básicos | Madeira, pedregulho, pedra e combustível extra para a fornalha |
 
 **Faça três pistões**, uma alavanca, uma tesoura e um repetidor. Transforme seis blocos de vidro em vidraças e três em frascos. Guarde os outros dez blocos inteiros. Deixe o quartzo do Nether, ouro, lápis-lazúli, diamantes, pérolas do Ender, fragmentos de netherita, obsidiana e vidro fosco para mais tarde.
 
-1. **Mistura de Aço Cirúrgico**: lingote de ferro, farinha de osso e carvão, sem formato. Funda na fornalha (10 segundos)
-   ou no alto-forno (5 segundos) para obter um **Lingote de Aço Cirúrgico**. Nove lingotes fazem um **Bloco de Aço
-   Cirúrgico**, e vice-versa.
+**Seguro opcional para a cirurgia.** Pegue um Kit de Sutura para ganhar a conquista **Política de Devolução** antes de assinar. Encha o terceiro frasco com água e faça mais uma receita de soro com **1 açúcar, 1 pó de redstone e 1 alga ou erva marinha** extras. Combine um dos dois frascos de soro com **1 linha, 1 pepita de ferro e mais 1 bola de slime ou favo de mel**. Sobram os quatro frascos da cadeira e um de reserva. Leve o kit no inventário.
+
+1. Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal em qualquer ordem para fazer a **Mistura de Aço Cirúrgico**. Funda na fornalha por 10 segundos ou no alto-forno por 5 segundos para obter um **Lingote de Aço Cirúrgico**. Nove lingotes fazem um **Bloco de Aço Cirúrgico**, e vice-versa.
 2. As peças. Em toda receita desta página, "lingote" sozinho quer dizer Lingote de Aço Cirúrgico, e "vazio" um espaço em
    branco.
 
@@ -57,23 +59,19 @@ Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mai
 
 ## Dia 2: energia e soro
 
-- **Pilha Galvânica**: seis lingotes de cobre, dois fios e uma carne podre (anel de cobre, fio acima e abaixo da carne).
-  Ela tem dois blocos de altura, então deixe livre o bloco acima dela. Aperte **Usar** com carne nela para alimentá-la:
-  carne podre dá 4.000 FE, um olho de aranha 6.000, qualquer carne ou peixe cru 3.000. Ela queima 20 FE por tique e
-  divide a energia igualmente entre todas as máquinas encostadas na metade de baixo dela, revezando quem vai primeiro.
-  **Usar** com a mão vazia mostra o estoque. Funis podem alimentá-la.
-- **Soro Craniano**: uma garrafa de água, açúcar, alga e redstone, sem formato, fazem **dois** frascos. Você precisa de
-  **quatro** para a operação. Alguns de reserva são prudentes.
+- **Monte a [Pilha Galvânica](power.md#pilha-galvânica).** No centro, use carne podre, olho de aranha, carne crua ou peixe cru. Ponha um fio acima e outro abaixo e preencha as duas colunas laterais com lingotes de cobre. Deixe livre o bloco acima da Pilha.
+- **Abasteça a Pilha.** A receita consome o ingrediente do centro. Use mais combustível na Pilha para gerar energia. Na configuração padrão, uma operação custa dez carnes podres, sete olhos de aranha ou 14 unidades de carne crua ou peixe cru. Confira a carga com a mão vazia.
+- **Prepare o Soro Craniano.** Junte um frasco de água, açúcar, redstone e alga ou erva marinha em qualquer ordem. Cada receita rende dois frascos. Faça duas vezes para a cadeira ou três se for levar um Kit de Sutura.
 
 ## Dia 3: o kit
 
 | Item | Receita | Para que serve |
 |---|---|---|
-| **Pote de Suporte Vital** | lingote de cobre em cima; vidro, bola de slime, vidro; lingote, redstone, lingote | Seu novo lar. 3 espaços de módulo |
+| **Pote de Suporte Vital** | No centro da fileira de cima, um lingote de cobre. No meio, vidro dos dois lados de uma bola de slime ou favo de mel. Embaixo, redstone entre dois lingotes. | Seu novo lar. 3 espaços de módulo |
 | **Óculos Retransmissores Mk I** | couro, lingote de cobre, couro; lente, fio, lente | Usados pela sua cabeça. 48 blocos de conexão |
 | **Câmera de Colar** | uma lente em cima; fio, servo, fio; três lingotes | Parafusada no seu pescoço. Seu corpo enxerga por ela |
 | **Bolsa de Cabeça** | linha, couro, linha; couro, vazio, couro; três couros | Carregue a própria cabeça com conexão perfeita |
-| **Kit de Sutura** | linha, bola de slime, pepita de ferro, frasco de soro, sem formato | Põe sua cabeça de volta. Leve um de reserva |
+| **Kit de Sutura** | Linha, pepita de ferro, um frasco de Soro Craniano e uma bola de slime ou favo de mel, em qualquer ordem | [Recoloque a cabeça](life-support.md#recolocando-a-cabeça) e guarde seu pote. Cabe na grade do inventário. |
 
 ## Dia 4: a operação
 
@@ -107,17 +105,16 @@ aponta para a sua cabeça.
   e 20 minutos para um pote básico cheio. Do seu corpo, aperte **Usar** com Soro Craniano nela. Na forma de pote, o
   **Menu do pote** tem um espaço de recarga para Frascos de Soro, Remendos de Vidro e redstone (5.000 FE por pó, 45.000
   por bloco). Uma **Base de Recarga** carrega um pote que esteja em cima dela.
-- **Seu corpo pode morrer sem você.** Ele vira um cadáver que guarda suas coisas, e você acorda no seu pote.
+- **Seu corpo pode morrer sem você.** Se estiver ocioso, vira um cadáver com a sua armadura. Se você o controlava, acorda no pote. Por padrão, o inventário fica no cadáver.
 
 ## Dia 6: quando dá errado
 
-Ande longe demais e a conexão cai: você acorda na sua cabeça. Para voltar:
+Perdeu o sinal? Ao acordar no pote, procure o corpo. Use **Rodinhas** para rolar devagar ou instale o módulo **Rodinhas** para andar à metade da velocidade. O [Entregador](life-support.md#o-entregador) mostra o prazo e a taxa no **Menu do pote**. Tem resgate até com 0 FE.
 
-- **Rodinhas** tomba de lado um pote sem módulos, para ele rolar, bem devagar. Com o módulo **Rodinhas**, ele anda à
-  metade da velocidade.
-- **Entregador** — Confira o prazo e a taxa no **Menu do pote**. O Entregador aceita até um pote sem carga. Uma rota de mastros com energia pode poupar 15 segundos.
-- **Kit de Sutura** no seu corpo, como pote, costura a cabeça de volta de vez.
-- **Desistir**, no **Menu do pote**, é o último recurso: uma morte de verdade, e você renasce inteiro.
+- **Corpo vivo.** Aperte **Trocar** quando tiver sinal ou use um Kit de Sutura no corpo para recolocar a cabeça.
+- **Cadáver.** Desmonte e, como pote, aperte **Usar** normalmente no próprio cadáver. Se houver um kit em qualquer um dos dois inventários, ele será usado automaticamente. Você recebe o pote vazio de volta.
+- **Sem kit.** Os pertences se abrem. Pegue os materiais e monte o kit ou [sacrifique o pote](life-support.md#sutura-de-emergência). Para confirmar o sacrifício, feche o inventário, esvazie as duas mãos e use **Agachar + Usar** no mesmo cadáver em até 15 segundos após a abertura. Os módulos ficam com você.
+- **Desistir** no Menu do pote causa uma morte de verdade. Você renasce inteiro. O RH registra isso em outro formulário.
 
 ## Dia 7: e agora
 

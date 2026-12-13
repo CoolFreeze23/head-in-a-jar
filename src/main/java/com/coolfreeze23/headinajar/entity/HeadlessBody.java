@@ -52,6 +52,11 @@ public class HeadlessBody extends LivingEntity {
     private static final EntityDataAccessor<Boolean> OPEN = SynchedEntityData.defineId(HeadlessBody.class, EntityDataSerializers.BOOLEAN);
     public static final int CORPSE_SLOTS = 54;
 
+    // Nothing saved. A reconnect, another corpse or a different player requires a fresh warning.
+    private record Offer(UUID corpse, long expires) {}
+    private static final java.util.Map<ServerPlayer, Offer> RECOVERY = new java.util.WeakHashMap<>();
+    private static final int OFFER_TICKS = 15 * 20;
+
     private final NonNullList<ItemStack> armor = NonNullList.withSize(4, ItemStack.EMPTY);
     private final NonNullList<ItemStack> hands = NonNullList.withSize(2, ItemStack.EMPTY);
     /** The corpse's things. A view of them closes once the corpse is gone or left behind. */
@@ -270,7 +275,7 @@ public class HeadlessBody extends LivingEntity {
                 }
                 return InteractionResult.FAIL;
             }
-            if (isCorpse()) return selfService(server);
+            if (isCorpse()) return selfService(server, hand);
             boolean done = hasCollar() ? FormActions.jarToLinked(server) : FormActions.reattach(server, this);
             return done ? InteractionResult.CONSUME : InteractionResult.FAIL;
         }
@@ -285,15 +290,33 @@ public class HeadlessBody extends LivingEntity {
         return InteractionResult.FAIL;
     }
 
-    private void openBelongings(Player player) {
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.sixRows(id, inv, belongings), getDisplayName()));
+    private boolean openBelongings(Player player) {
+        return player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.sixRows(id, inv, belongings), getDisplayName())).isPresent();
+    }
+
+    private boolean currentCorpse(ServerPlayer player) {
+        if (!isCorpse() || !isAlive() || !player.isAlive() || player.isSpectator() || player.isPassenger()
+                || !player.getUUID().equals(ownerId()) || !belongings.stillValid(player)
+                || FormActions.state(player).form() != Form.JAR) return false;
+        var body = HeadRegistry.get(player).body(player.getUUID());
+        return body != null && body.corpse() && getUUID().equals(body.entity());
+    }
+
+    /** Consume a previous warning once. The owner's kit and the corpse's kit always take priority. */
+    public boolean confirmRecovery(ServerPlayer player) {
+        Offer offer = RECOVERY.remove(player);
+        return offer != null && getUUID().equals(offer.corpse()) && level().getGameTime() < offer.expires()
+                && player.containerMenu == player.inventoryMenu && player.isShiftKeyDown()
+                && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()
+                && currentCorpse(player) && !player.getInventory().hasAnyMatching(s -> s.is(ModRegistry.SUTURE_KIT.get()))
+                && !belongings.hasAnyMatching(s -> s.is(ModRegistry.SUTURE_KIT.get()));
     }
 
     /**
      * A jar at its own corpse, hands or no hands: a Suture Kit on the jar or among the corpse's things is used, and the
      * head goes back on. With no kit anywhere, the corpse's things open, so the parts for one can be taken out.
      */
-    private InteractionResult selfService(ServerPlayer player) {
+    private InteractionResult selfService(ServerPlayer player, InteractionHand hand) {
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             if (inv.getItem(i).is(ModRegistry.SUTURE_KIT.get())) {
@@ -311,7 +334,15 @@ public class HeadlessBody extends LivingEntity {
                 return InteractionResult.FAIL;
             }
         }
-        openBelongings(player);
+        // Ordinary use opens the inventory. Only a separate sneak-use after closing it can sacrifice the jar.
+        if (hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown() && FormActions.emergencySuture(player, this)) {
+            return InteractionResult.CONSUME;
+        }
+        RECOVERY.remove(player);
+        if (openBelongings(player) && hand == InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && currentCorpse(player)) {
+            RECOVERY.put(player, new Offer(getUUID(), level().getGameTime() + OFFER_TICKS));
+            player.displayClientMessage(Component.translatable("message.headinajar.suture.emergency"), false);
+        }
         Refusals.deny(player, "suture.no_kit", Component.translatable("item.headinajar.suture_kit"));
         return InteractionResult.CONSUME;
     }

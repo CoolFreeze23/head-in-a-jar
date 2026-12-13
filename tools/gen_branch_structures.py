@@ -252,10 +252,10 @@ def field_office():
     # Closed payroll desk, a form left out, a stool pushed aside and a cold stove.
     b.put(2, 1, 4, 'cartography_table')
     b.stair(3, 1, 5, 'west')
-    b.put(7, 1, 4, 'spruce_planks')
+    b.put(7, 1, 4, 'crafting_table')
     b.slab(8, 1, 4, top=True)
     b.put(9, 1, 4, 'spruce_planks')
-    b.put(7, 2, 4, 'white_carpet')
+    b.put(7, 2, 4, 'air')
     b.put(9, 2, 4, 'potted_dead_bush')
     b.stair(8, 1, 3, 'north')
     b.put(10, 1, 8, 'furnace', facing='north', lit=False)

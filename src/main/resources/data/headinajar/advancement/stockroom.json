@@ -1,0 +1,48 @@
+{
+  "criteria": {
+    "optics": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:amethyst_shard",
+              "headinajar:lens"
+            ]
+          }
+        ]
+      }
+    },
+    "seal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:slime_ball",
+              "minecraft:honeycomb",
+              "headinajar:life_support_jar",
+              "headinajar:suture_kit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancements.headinajar.stockroom.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.stockroom.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "headinajar:root"
+}

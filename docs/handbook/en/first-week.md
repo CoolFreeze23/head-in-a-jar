@@ -29,21 +29,24 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 | Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
 | Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
 
+**A shortcut for missing parts.** Look for an amber jar sign in the woods or grasslands. A new [Field Office](book.md#closed-branches) has a furnace and crafting table. Its barrel always has **four amethyst shards** for the lenses and **one charcoal** to smelt the blend. A Returns Kiosk has **two slimeballs**, enough to seal both the jar and the Suture Kit. You can also use honeycomb for either seal.
+
 **One operation, including a Head Satchel and a Galvanic Pile.** You can gather everything in the Overworld. These counts include the materials for three pistons, the repeater, shears, glass pane and bottles.
 
 | Gather | Amount |
 | --- | --- |
-| Surgical steel | 24 iron ingots, 24 bone meal and 24 coal |
+| Surgical steel | 24 iron ingots, 24 bone meal and 24 coal or charcoal |
 | Hardware | 5 more iron ingots, 14 copper ingots, 21 redstone dust and 4 amethyst shards |
 | Glass and fabric | 19 glass blocks, 8 leather, 2 string and 3 white wool |
-| Saline and seals | Water, 2 sugar, 2 kelp and 1 slimeball |
+| Saline and seals | Water, 2 sugar, 2 kelp or seagrass and 1 slimeball or honeycomb |
 | Power | 11 rotten flesh. Use one to build the Pile and save ten for the chair. |
 | Basics | Wood, cobblestone, stone and extra smelting fuel |
 
 **Build three pistons**, one lever, a pair of shears and a repeater. Turn six glass blocks into panes and three into bottles. Keep the other ten blocks whole. Save Nether quartz, gold, lapis, diamonds, ender pearls, netherite scrap, obsidian and tinted glass for later upgrades.
 
-1. **Surgical Steel Blend**: iron ingot, bone meal and coal, shapeless. Smelt it (10 seconds) or blast it (5 seconds)
-   into a **Surgical Steel Ingot**. Nine ingots make a **Block of Surgical Steel**, and back.
+**Optional insurance.** Pick up a Suture Kit to earn **Return Policy** before you sign. Fill the third bottle with water and combine it with **1 extra sugar, 1 redstone dust and 1 kelp or seagrass** for a third batch of saline. Add **1 extra string, 1 iron nugget and 1 spare slimeball or honeycomb** to one of those two bottles. You’ll have four bottles for the chair and one spare. Keep the kit in your inventory.
+
+1. Mix an iron ingot, bone meal and coal or charcoal in any arrangement to make **Surgical Steel Blend**. Smelt it for 10 seconds or blast it for 5 seconds to get a **Surgical Steel Ingot**. Nine ingots make a **Block of Surgical Steel**, and back.
 2. The parts. In every recipe on this page, "ingot" on its own means a Surgical Steel Ingot, and "gap" an empty
    square.
 
@@ -56,23 +59,19 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 
 ## Day 2: power and saline
 
-- **Galvanic Pile**: six copper ingots, two wires and one rotten flesh (copper ring, wire above and below the flesh).
-  It stands two blocks tall, so leave the block above it free. **Use** meat on it to feed it: rotten flesh gives
-  4,000 FE, a spider eye 6,000, any raw meat or fish 3,000. It burns at 20 FE a tick and shares its power evenly among
-  every machine touching its lower half, taking turns over who goes first. **Use** it with an empty hand to see its
-  stock. Hoppers can feed it.
-- **Cranial Saline**: a water bottle, sugar, kelp and redstone, shapeless, make **two** bottles. You need **four** for
-  the operation. A few spares are wise.
+- **Build the [Galvanic Pile](power.md#galvanic-pile).** Put one rotten flesh, spider eye, raw meat or raw fish in the center. Put wire above and below it and fill both side columns with copper ingots. Leave a block clear above the Pile.
+- **Feed the Pile.** The center ingredient is spent in crafting. Use more fuel on the Pile to generate charge. At default settings, ten rotten flesh, seven spider eyes or fourteen raw meat or fish power one operation. Check the charge with an empty hand.
+- **Mix Cranial Saline.** Combine a water bottle, sugar, redstone and kelp or seagrass in any order. Each batch makes two bottles. Make two batches for the chair or three if you’re packing a Suture Kit.
 
 ## Day 3: the kit
 
 | Item | Recipe | What it is for |
 |---|---|---|
-| **Life Support Jar** | copper ingot on top; glass, slime ball, glass; ingot, redstone, ingot | Your new home. 3 module slots |
+| **Life Support Jar** | Top center, a copper ingot. Middle row, glass on either side of a slimeball or honeycomb. Bottom row, redstone between two ingots. | Your new home. 3 module slots |
 | **Relay Goggles Mk I** | leather, copper ingot, leather; lens, wire, lens | Worn by your head. 48 blocks of link |
 | **Collar Cam** | a lens on top; wire, servo, wire; three ingots | Bolted to your neck. Your body sees through it |
 | **Head Satchel** | string, leather, string; leather, gap, leather; three leather | Carry your own head with a perfect link |
-| **Suture Kit** | string, slime ball, iron nugget, saline bottle, shapeless | Puts your head back on. Bring a spare |
+| **Suture Kit** | String, iron nugget, one bottle of Cranial Saline and a slimeball or honeycomb, in any order | [Reattach](life-support.md#putting-your-head-back-on) and keep your jar. Fits the inventory crafting grid. |
 
 ## Day 4: the operation
 
@@ -101,16 +100,16 @@ points to your head.
 - **Feed the head.** A set-down head slowly drinks saline: 1 mB every 12 seconds, about 3 hours 20 minutes for a full
   basic jar. From your body, **Use** Cranial Saline on it. In jar form, the **Jar menu** has a feed slot for Saline Bottles, Glass Patches and redstone (5,000 FE a
   dust, 45,000 a block). A **Charging Dock** charges a jar standing on it.
-- **Your body can die without you.** It becomes a corpse that keeps your things, and you wake up in your jar.
+- **Your body can die without you.** An idle body becomes a corpse wearing your armour. If you were controlling it, you wake up in the jar. By default the corpse keeps your inventory.
 
 ## Day 6: when it goes wrong
 
-Walk too far and the link breaks: you wake up in your head. To get back:
+Lost the signal? When you wake in your jar, look for your body. Use **Drive** to roll slowly, or fit **Wheels** for half walking speed. The [Courier](life-support.md#the-courier) shows the fee and time in the **Jar menu**. Even 0 FE gets you a rescue.
 
-- **Drive** tips a bare jar on its side to roll, very slowly. With the **Wheels** module it drives at half speed.
-- **Courier** — Check the fee and arrival time in the **Jar menu**. The Courier accepts an empty jar. A powered relay route can save 15 seconds.
-- **Suture Kit** at your body, as a jar, sews the head back on for good.
-- **Let go**, in the **Jar menu**, is the last resort: a real death, and you respawn whole.
+- **Living body.** Press **Swap** when you have a signal, or use a Suture Kit on your body to reattach.
+- **Corpse.** Dismount and press **Use** normally on your own corpse as a jar. A kit in either inventory is used automatically. You get your empty jar back.
+- **No kit.** The belongings open. Take the parts and craft a kit, or [sacrifice your jar](life-support.md#emergency-reattachment). To confirm the sacrifice, close the inventory, empty both hands and **Sneak + Use** the same corpse within 15 seconds of opening it. You keep the modules.
+- **Let go** in the Jar menu causes a real death. You respawn whole. HR classifies this as a separate procedure.
 
 ## Day 7: what's next
 

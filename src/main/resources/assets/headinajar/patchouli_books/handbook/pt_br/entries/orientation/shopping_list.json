@@ -16,13 +16,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Busque ametista num geodo, slimes num pântano e algas no mar.$(br2)$(l)Na bancada$()$(br)Junte 1 lingote de ferro, 1 farinha de osso e 1 carvão. Faça 24 Misturas de Aço Cirúrgico.",
+      "text": "Filial dá 4 fragmentos de ametista e quiosque 2 bolas de slime. Favo de mel veda potes e kits. Erva marinha substitui alga.$(br2)Junte ferro, farinha de osso e carvão 24 vezes.",
       "title": "Primeiras peças"
     },
     {
       "type": "patchouli:smelting",
       "recipe": "headinajar:surgical_steel_ingot_from_smelting",
-      "text": "Funda as 24 misturas. Traga mais combustível. O carvão da mistura já tem outro cargo."
+      "text": "Funda as 24 misturas. Para o Kit de Sutura, junte um soro extra, linha, pepita de ferro e bola de slime ou favo de mel."
     }
   ]
 }

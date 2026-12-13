@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:suture_kit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:suture_kit"
+    },
+    "title": {
+      "translate": "advancements.headinajar.contingency.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.contingency.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "headinajar:packing_list"
+}

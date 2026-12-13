@@ -16,13 +16,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Look for amethyst in a geode, slimes in a swamp and kelp in the ocean.$(br2)$(l)At the bench$()$(br)Craft 1 iron ingot, 1 bone meal and 1 coal together. Repeat for 24 Surgical Steel Blends.",
+      "text": "An office has 4 shards, a kiosk 2 slimeballs. Honeycomb also seals jars and kits. Shear seagrass to replace kelp.$(br2)Mix iron, bone meal and coal or charcoal 24 times.",
       "title": "First supplies"
     },
     {
       "type": "patchouli:smelting",
       "recipe": "headinajar:surgical_steel_ingot_from_smelting",
-      "text": "Smelt all 24 blends. Bring extra fuel. The coal in the blend is on the payroll already."
+      "text": "Smelt the 24 blends. Pack a Suture Kit too. Mix one spare saline, one string, one iron nugget and a slimeball or honeycomb."
     }
   ]
 }

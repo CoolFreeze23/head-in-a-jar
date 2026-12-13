@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)0119. No Suture Kit$()$(br)As a jar, use your corpse. A kit on you or in it gets used at once.$(br2)No kit? The inventory opens. Take the parts and craft one.$(br2)No body? Use the Body Printer.",
+      "text": "Use your corpse. A Suture Kit on you or in it works at once.$(br2)No kit? Close the inventory. To sacrifice the jar, empty both hands and sneak-use your corpse within 15 s. Keep the modules.",
       "title": "Incident Report"
     }
   ]

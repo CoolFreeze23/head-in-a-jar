@@ -14,7 +14,7 @@
       "item": "headinajar:neuro_copper_wire"
     },
     "R": {
-      "item": "minecraft:rotten_flesh"
+      "tag": "headinajar:pile_cores"
     }
   },
   "result": {

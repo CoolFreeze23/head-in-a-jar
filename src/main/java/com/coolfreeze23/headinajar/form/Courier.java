@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.form;
 
+import com.coolfreeze23.headinajar.airship.Airship;
 import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.network.Network;
@@ -12,7 +13,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
@@ -286,7 +292,7 @@ public final class Courier {
         }
         // 0.8.3, In-Flight Delivery: aboard a happy ghast with every seat taken, the Courier waits for you to land (the
         // fee stays held, never charged twice); the body's chunk is kept loaded meanwhile
-        var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
+        var ghast = Airship.ghastUnder(player);
         if (ghast != null && ghast.getPassengers().size() >= 4) {
             player.getPersistentData().remove(BLOCKED);
             player.getPersistentData().putInt(KEY, 1);
@@ -304,13 +310,10 @@ public final class Courier {
         if (body.isPassenger()) body.stopRiding();
         if (body.isPassenger()) return retry(player, record);
 
-        HeadlessBody arrived = transfer(body, here, to, player.getYRot() + (ghast == null ? 180 : 0));
+        HeadlessBody arrived = transfer(body, here, to, player.getYRot() + (ghast == null ? 180 : 0), ghast);
         if (arrived == null) return retry(player, record);
         registry.setBody(player.getUUID(), new HeadRegistry.Body(arrived.getUUID(), HeadRegistry.Spot.of(arrived), arrived.isCorpse()));
         FormActions.state(player).setBody(arrived.getUUID());
-        if (ghast != null && !com.coolfreeze23.headinajar.airship.Airship.keepSeat(arrived, ghast)) {
-            return retry(player, registry.body(player.getUUID()));
-        }
         clear(player.getPersistentData());
         if (ghast != null) return seat(player, record, arrived, ghast);
         here.sendParticles(ParticleTypes.CLOUD, to.x, player.getY() + 1, to.z, 20, 0.4, 0.8, 0.4, 0.02);
@@ -348,13 +351,17 @@ public final class Courier {
         for (int i = 0; i < 8; i++) {
             Vec3 spot = player.position().add(forward.yRot((float) (i * Math.PI / 4)));
             var box = body.getBoundingBox().move(spot.subtract(body.position()));
-            if (here.getWorldBorder().isWithinBounds(box) && here.noCollision(body, box)
-                    && (!player.onGround() || !here.noBlockCollision(body, box.move(0, -0.25, 0)))) return spot;
+            if (!here.getWorldBorder().isWithinBounds(box) || !here.noCollision(body, box)
+                    || player.onGround() && here.noBlockCollision(body, box.move(0, -0.25, 0))) continue;
+            // A clear collision box can still be on fire or full of lava. Check the floor too.
+            if (here.getBlockStates(box.deflate(1.0E-6).expandTowards(0, -0.25, 0)).noneMatch(state ->
+                    state.getFluidState().is(FluidTags.LAVA) || state.is(BlockTags.FIRE)
+                            || state.is(Blocks.MAGMA_BLOCK) || CampfireBlock.isLitCampfire(state))) return spot;
         }
         return null;
     }
 
-    private static HeadlessBody transfer(HeadlessBody body, ServerLevel here, Vec3 to, float yaw) {
+    private static HeadlessBody transfer(HeadlessBody body, ServerLevel here, Vec3 to, float yaw, LivingEntity ghast) {
         HeadlessBody arrived = body;
         if (body.level() != here) {
             // Vanilla teleport removes the source before checking the destination join.
@@ -364,11 +371,16 @@ public final class Courier {
             arrived.restoreFrom(body);
             arrived.moveTo(to.x, to.y, to.z, yaw, 0);
             if (!here.addFreshEntity(arrived)) return null;
-        } else {
-            body.moveTo(to.x, to.y, to.z, yaw, 0);
         }
         if (!arrived.isAlive() || here.getEntity(body.getUUID()) != arrived) return null;
-        if (body != arrived) body.setRemoved(net.minecraft.world.entity.Entity.RemovalReason.CHANGED_DIMENSION);
+        // A mount event can reject an apparently free seat. Keep the original at pickup until boarding
+        // succeeds. A rejected cross-world copy shares its UUID, so discarding it would forget the original.
+        if (ghast != null && !Airship.keepSeat(arrived, ghast)) {
+            if (arrived != body) arrived.setRemoved(net.minecraft.world.entity.Entity.RemovalReason.CHANGED_DIMENSION);
+            return null;
+        }
+        if (body == arrived) body.moveTo(to.x, to.y, to.z, yaw, 0);
+        else body.setRemoved(net.minecraft.world.entity.Entity.RemovalReason.CHANGED_DIMENSION);
         arrived.setYHeadRot(yaw);
         arrived.setDeltaMovement(Vec3.ZERO);
         arrived.fallDistance = 0;
@@ -376,7 +388,7 @@ public final class Courier {
     }
 
     private static boolean seat(ServerPlayer player, HeadRegistry.Body record, HeadlessBody arrived,
-                                net.minecraft.world.entity.LivingEntity ghast) {
+                                LivingEntity ghast) {
         ServerLevel here = player.serverLevel();
         int seat = ghast.getPassengers().indexOf(arrived) + 1;
         Vec3 at = arrived.position().add(0, 1, 0);

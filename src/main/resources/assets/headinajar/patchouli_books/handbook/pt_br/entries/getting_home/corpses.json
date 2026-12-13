@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)0119. Sem kit$()$(br)Como pote, use o cadáver. Se houver Kit de Sutura com você ou nele, o uso é imediato.$(br)Sem kit? O inventário abre. Pegue as peças e faça um.$(br2)Sem corpo? Use a Impressora de Corpos.",
+      "text": "Use seu cadáver. O Kit de Sutura com você ou nele é usado na hora.$(br2)Sem kit? Feche a tela. Para sacrificar o pote, esvazie as mãos e use o cadáver agachado em até 15 s. Ficam os módulos.",
       "title": "Ocorrência"
     }
   ]

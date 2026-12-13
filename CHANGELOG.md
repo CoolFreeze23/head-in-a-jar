@@ -2,6 +2,17 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
+## 0.8.4-branches.4 · Return Policy
+
+- **Office Supplies** and **Return Policy** join Orientation Day. Collect optics and a seal in either order, then pack a Suture Kit before the operation. Form 27-B tells you whether you have one. Signing still works without it.
+- **Master cartographers** can offer a map to a nearby closed branch for eight emeralds and a compass. Follow the cyan banner. Existing trade offers stay as they were.
+- **New Field Offices** have a crafting desk and a furnace. The office barrel has charcoal for the supplied steel blend and four amethyst shards for lenses. A Returns Kiosk stocks two slimeballs. Previously opened barrels stay empty.
+- **More ways to prepare.** Use charcoal in steel blend, honeycomb instead of slime for jars and kits, or seagrass instead of kelp for hand-mixed saline. The Galvanic Pile can be built around any of its usual fuels. Fourteen raw fish supply enough energy for one operation on default settings.
+- **Stranded at your own corpse?** Use it to check for a kit. If you have none, close the inventory, empty both hands and sneak-use your corpse within 15 seconds. You sacrifice the jar to reattach. You keep your modules. A kit always takes priority and saves the jar.
+- **Safer deliveries.** The Courier avoids hazardous landing spots. A refused airship seat leaves the body at pickup.
+- **Personnel Records** turn up within 20 trail-ruin brushings or 10 sniffer digs while the file is incomplete. Brush up the old branch standard to halve both limits. File all twelve for a signed, readable **Receivers’ Copy**. To replace it, press a branch button with an empty main hand and a plain book in the other.
+- **93 base advancements**, 24 more with Vanilla Backport and one more when the Headless Mule is registered. A missing creature no longer leaves an impossible goal. Updated English and Brazilian Portuguese hints cover job assignments, research, hosts, machines and recovery.
+
 ## 0.8.4-branches.3 · Fieldwork
 
 - **Open Advancements** with L by default. Start with Orientation Day and hover over the icons. Carry-On Allowance tracks the jar, Mk I goggles and Collar Cam across separate pickups. You also need four saline bottles for the chair.

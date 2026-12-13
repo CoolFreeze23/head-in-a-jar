@@ -26,7 +26,7 @@ def write(path, data):
 def shaped(name, pattern, key, count=1):
     write(f'data/headinajar/recipe/{name}.json', {
         'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': pattern,
-        'key': {k: {'item': v if ':' in v else MC + v} for k, v in key.items()},
+        'key': {k: v if isinstance(v, dict) else {'item': v if ':' in v else MC + v} for k, v in key.items()},
         'result': {'id': 'headinajar:' + name, 'count': count}})
 
 

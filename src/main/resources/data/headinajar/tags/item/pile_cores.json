@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:rotten_flesh",
+    "minecraft:spider_eye",
+    "#c:foods/raw_meat",
+    "#c:foods/raw_fish"
+  ]
+}

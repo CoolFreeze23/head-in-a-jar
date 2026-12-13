@@ -14,7 +14,16 @@ def add(EN, PT, write, shaped):
 
     S = 'headinajar:surgical_steel_ingot'
     W = 'headinajar:neuro_copper_wire'
-    shapeless('surgical_steel_blend', ['iron_ingot', 'bone_meal', 'coal'])
+    # Alternatives stay in the same recipe book entry. The Pile's core accepts the fuels it burns.
+    def ingredient(tag, *items):
+        write('data/headinajar/tags/item/' + tag + '.json', {'replace': False, 'values': list(items)})
+        return {'tag': 'headinajar:' + tag}
+
+    seal = ingredient('jar_seals', 'minecraft:slime_ball', 'minecraft:honeycomb')
+    greenery = ingredient('saline_plants', 'minecraft:kelp', 'minecraft:seagrass')
+    core = ingredient('pile_cores', 'minecraft:rotten_flesh', 'minecraft:spider_eye',
+                      '#c:foods/raw_meat', '#c:foods/raw_fish')
+    shapeless('surgical_steel_blend', ['iron_ingot', 'bone_meal', {'tag': 'minecraft:coals'}])
     for kind, time in (('blasting', 100), ('smelting', 200)):
         write(f'data/headinajar/recipe/surgical_steel_ingot_from_{kind}.json', {
             'type': f'minecraft:{kind}', 'category': 'misc', 'ingredient': {'item': 'headinajar:surgical_steel_blend'},
@@ -32,17 +41,17 @@ def add(EN, PT, write, shaped):
     shaped('separation_chair', ['WEW', 'SWS', 'CVL'], dict(W='white_wool', E='headinajar:excision_head', S=S,
                                                            C='headinajar:booth_console', V='headinajar:servo', L='lever'))
     shaped('life_support_cradle', ['G G', 'W W', 'SSS'], dict(G='glass', W=W, S=S))
-    shaped('galvanic_pile', ['CWC', 'CRC', 'CWC'], dict(C='copper_ingot', W=W, R='rotten_flesh'))
+    shaped('galvanic_pile', ['CWC', 'CRC', 'CWC'], dict(C='copper_ingot', W=W, R=core))
     shaped('charging_dock', ['CWC', 'SRS'], dict(C='copper_ingot', W=W, S=S, R='redstone_block'))
     shapeless('replacement_blade', [S, S, 'diamond'])
     shapeless('saline_bottle', [{'type': 'neoforge:components', 'items': 'minecraft:potion',
                                  'components': {'minecraft:potion_contents': {'potion': 'minecraft:water'}}},
-                                'sugar', 'kelp', 'redstone'], 2)
+                                'sugar', greenery, 'redstone'], 2)
     shaped('relay_goggles', ['LCL', 'GWG'], dict(L='leather', C='copper_ingot', G='headinajar:lens', W=W))
     shaped('collar_cam', [' G ', 'WVW', 'SSS'], dict(G='headinajar:lens', W=W, V='headinajar:servo', S=S))
     shaped('head_satchel', ['TLT', 'L L', 'LLL'], dict(T='string', L='leather'))
-    shapeless('suture_kit', ['string', 'slime_ball', 'iron_nugget', 'headinajar:saline_bottle'])
-    shaped('life_support_jar', [' C ', 'GSG', 'TRT'], dict(C='copper_ingot', G='glass', S='slime_ball', T=S, R='redstone'))
+    shapeless('suture_kit', ['string', seal, 'iron_nugget', 'headinajar:saline_bottle'])
+    shaped('life_support_jar', [' C ', 'GSG', 'TRT'], dict(C='copper_ingot', G='glass', S=seal, T=S, R='redstone'))
 
     blocks = ['surgical_steel_block', 'separation_chair', 'life_support_cradle', 'galvanic_pile', 'charging_dock']
     for b in blocks:

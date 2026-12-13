@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.gametest;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.heritage.BranchMap;
 import com.coolfreeze23.headinajar.heritage.FragmentItem;
 import com.coolfreeze23.headinajar.heritage.PreviousTenants;
 import com.coolfreeze23.headinajar.registry.ArchiveRegistry;
@@ -58,6 +59,40 @@ public class BranchVisitGameTests {
     private static final Branch KIOSK = new Branch("returns_kiosk", new BlockPos(21, 4, 12),
             new BlockPos(5, 1, 3), new BlockPos(1, 1, 2), Direction.WEST);
 
+    @GameTest(template = "platform")
+    public static void onlyMasterCartographersSellBranchMaps(GameTestHelper h) {
+        int maps = 0;
+        for (var trades : net.minecraft.world.entity.npc.VillagerTrades.TRADES.entrySet()) {
+            for (var tier : trades.getValue().int2ObjectEntrySet()) {
+                for (var listing : tier.getValue()) {
+                    if (!(listing instanceof BranchMap)) continue;
+                    h.assertTrue(trades.getKey() == net.minecraft.world.entity.npc.VillagerProfession.CARTOGRAPHER
+                            && tier.getIntKey() == 5, "branch map displaced a lower trade");
+                    ++maps;
+                }
+            }
+        }
+        h.assertValueEqual(maps, 1, "missing or duplicate branch map listing");
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void mapPinsSurviveMapEdges(GameTestHelper h) {
+        // This office starts on the northern edge of the map on seed 314159.
+        for (BlockPos start : List.of(new BlockPos(-176, 68, 448), new BlockPos(-64, 0, -64),
+                new BlockPos(448, 0, 448), new BlockPos(-576, 0, -576), new BlockPos(432, 0, 432))) {
+            BlockPos pin = BranchMap.marker(start);
+            h.assertTrue(new net.minecraft.world.level.ChunkPos(pin).equals(new net.minecraft.world.level.ChunkPos(start)),
+                    "pin moved away from its branch");
+            var map = net.minecraft.world.level.saveddata.maps.MapItemSavedData.createFresh(
+                    pin.getX(), pin.getZ(), (byte) 2, true, true, h.getLevel().dimension());
+            map.addDecoration(net.minecraft.world.level.saveddata.maps.MapDecorationTypes.CYAN_BANNER,
+                    h.getLevel(), "+", pin.getX(), pin.getZ(), 180, null);
+            h.assertTrue(map.getDecorations().iterator().hasNext(), "missing branch marker at " + start);
+        }
+        h.succeed();
+    }
+
     private static void place(GameTestHelper h, Branch site) {
         var level = h.getLevel();
         var template = level.getStructureManager().get(HeadInAJar.id(site.name)).orElseThrow();
@@ -104,8 +139,13 @@ public class BranchVisitGameTests {
         int steel = barrel.countItem(Items.BONE_MEAL) + barrel.countItem(Items.COAL) + barrel.countItem(Items.RAW_IRON);
         int wiring = barrel.countItem(Items.COPPER_INGOT) + barrel.countItem(Items.REDSTONE);
         h.assertTrue(steel >= 1 && steel <= 4 && wiring >= 1 && wiring <= 4, "missing or excessive repair supplies");
+        h.assertValueEqual(barrel.countItem(Items.AMETHYST_SHARD), site == OFFICE ? 4 : 0, "office optics");
+        h.assertValueEqual(barrel.countItem(Items.SLIME_BALL), site == KIOSK ? 2 : 0, "kiosk seals");
         int packaging = barrel.countItem(Items.LEATHER);
         if (site == OFFICE) {
+            h.assertValueEqual(barrel.countItem(Items.CHARCOAL), 1, "no starter fuel for the office furnace");
+            h.assertTrue(h.getBlockState(site.origin.offset(10, 1, 8)).is(Blocks.FURNACE), "missing office stove");
+            h.assertTrue(h.getBlockState(site.origin.offset(7, 1, 4)).is(Blocks.CRAFTING_TABLE), "missing desk");
             packaging += barrel.countItem(Items.GLASS) + barrel.countItem(Items.GLASS_BOTTLE);
             h.assertTrue(barrel.countItem(Items.ROTTEN_FLESH) >= 2 && barrel.countItem(Items.ROTTEN_FLESH) <= 3, "office fuel");
         } else {
@@ -380,12 +420,26 @@ public class BranchVisitGameTests {
         BlockPos button = KIOSK.origin.offset(2, 2, 1);
         Runnable undo = markStart(h, KIOSK);
         try {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+            int books = player.getInventory().countItem(Items.WRITTEN_BOOK);
             for (int n = 1; n <= 12; n++) if (n != 7) PreviousTenants.read(player, n);
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BOOK, 2));
             ring(h, player, button);
             h.assertTrue(earned(h, player, "company_history") && PreviousTenants.has(player, 7), "the last number failed to file");
             h.assertValueEqual(messages(player, "doris.headinajar.receivers"), 1, "missing closing slip");
+            h.assertValueEqual(player.getOffhandItem().getCount(), 2, "the original cost a book");
+            h.assertValueEqual(player.getInventory().countItem(Items.WRITTEN_BOOK), books + 1, "no original for a last call");
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             ring(h, player, button);
             h.assertValueEqual(messages(player, "doris.headinajar.receivers"), 0, "an ordinary replay repeated the closing slip");
+            h.assertValueEqual(player.getInventory().countItem(Items.WRITTEN_BOOK), books + 1, "a replay printed another copy");
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BOOK, 2));
+            ring(h, player, button);
+            h.assertValueEqual(player.getOffhandItem().getCount(), 2, "rebound a book with an occupied main hand");
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            ring(h, player, button);
+            h.assertValueEqual(player.getOffhandItem().getCount(), 1, "a replacement must cost one book");
+            h.assertValueEqual(player.getInventory().countItem(Items.WRITTEN_BOOK), books + 2, "missing replacement");
         } finally {
             undo.run();
             player.server.getPlayerList().remove(player);

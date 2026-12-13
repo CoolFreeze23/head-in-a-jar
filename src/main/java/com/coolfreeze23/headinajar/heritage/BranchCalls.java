@@ -31,7 +31,7 @@ import java.util.Arrays;
 /** The old service buttons play back a few of DORIS's calls. Paper originals still come from trail ruins. */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class BranchCalls {
-    private static final TagKey<Structure> BRANCHES = TagKey.create(Registries.STRUCTURE, HeadInAJar.id("branches"));
+    static final TagKey<Structure> BRANCHES = TagKey.create(Registries.STRUCTURE, HeadInAJar.id("branches"));
 
     private BranchCalls() {}
 
@@ -76,9 +76,13 @@ public final class BranchCalls {
     public static void closed(PlayerContainerEvent.Close event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.isSpectator() || p instanceof FakePlayer
                 || !(event.getContainer() instanceof ChestMenu menu) || !(menu.getContainer() instanceof BarrelBlockEntity box)
-                || box.getLevel() != p.serverLevel() || PreviousTenants.count(p) == PreviousTenants.FRAGMENTS) return;
+                || box.getLevel() != p.serverLevel()) return;
         Desk desk = desk(p.serverLevel(), box.getBlockPos(), true);
         if (desk == null) return;
+        if (PreviousTenants.count(p) == PreviousTenants.FRAGMENTS) {
+            ReceiversCopy.hint(p);
+            return;
+        }
         int filed = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getIntArray(desk.saved).length;
         if (filed < desk.preferred.length) {
             String hint = desk == Desk.KIOSK ? "kiosk" : filed == 0 ? "office" : "again";
@@ -101,8 +105,10 @@ public final class BranchCalls {
         // The allowance belongs to the listener, across all branches of this type, even after death or relog.
         var kept = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         int[] heard = kept.getIntArray(desk.saved);
-        if (heard.length >= desk.preferred.length || PreviousTenants.count(p) == PreviousTenants.FRAGMENTS) {
-            if (heard.length == 0) p.displayClientMessage(Lines.of("branch.headinajar.call.complete"), true);
+        boolean complete = PreviousTenants.count(p) == PreviousTenants.FRAGMENTS;
+        if (complete && ReceiversCopy.rebind(p)) return;
+        if (heard.length >= desk.preferred.length || complete) {
+            if (complete) ReceiversCopy.hint(p);
             for (int n : heard) if (PreviousTenants.has(p, n)) p.sendSystemMessage(PreviousTenants.line(n));
             return;
         }

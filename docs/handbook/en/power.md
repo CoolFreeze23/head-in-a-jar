@@ -48,19 +48,22 @@ they held is kept.
 
 *The Galvanic Pile at work after meat goes in: **Use** rotten flesh on it.*
 
-**Galvanic Pile**: six copper ingots, two Neuro-Copper Wires and one rotten flesh (copper ring, wire above and below
-the flesh). A Volta press over a glass pan of meat.
+**Build the Pile.** Put six copper ingots in the two outside columns of a crafting table. In the middle column, place a Neuro-Copper Wire above and below any one fuel from the table. The recipe consumes that piece.
 
-- **Use** meat on it to feed it (a jar can't): rotten flesh gives 4,000 FE, a spider eye 6,000, any raw meat or fish
-  3,000. It says how much went in and how much it has left to burn. Its slot takes one stack of one kind of meat.
-  Hoppers can feed it.
+**Power the chair.** As a body, use the Pile with more fuel in hand. Its slot takes one stack of a single kind. A hopper works too. These amounts assume the default 40,000 FE operation and no other machines drawing power.
+
+| Fuel for the center or the burner | FE per item | Items to burn for one operation |
+| --- | ---: | ---: |
+| Rotten flesh | 4,000 | 10 |
+| Spider eye | 6,000 | 7 |
+| Raw meat or raw fish | 3,000 | 14 |
+
 - It burns 20 FE a tick into its own 50,000 FE store, and shares it evenly, up to 1,000 FE a tick each, among the
   machines touching its lower half. **Use** it with an empty hand to see its charge and fuel.
 - At work the handle turns the press screw a quarter at a time, a spark jumps the terminals, the meat smokes a little
   and now and then twitches. The press sinks as each piece burns. A new piece winds the handle back; the last one
   leaves the press with a sigh.
-- Refusals: "The pile is full of Rotten Flesh. Let it burn some first." and, for food it doesn't burn, "The Pile burns
-  Rotten Flesh and Spider Eye, not Cooked Beef." (raw meat and fish burn too).
+- If the Pile refuses fuel, check for a full slot or a different item already in it. Cooked food won’t burn. The company has standards.
 
 ### Check fuel with a comparator
 
@@ -181,9 +184,9 @@ with a turbine on top.
 - Refusals: "Not enough Cranial Saline in the Saline Mixer to fill a Bucket." and, for the wrong liquid, "The Saline
   Mixer doesn't take Lava. Check what it runs on."
 
-**Cranial Saline**: a bottle is a water bottle, sugar, kelp and redstone, shapeless (makes 2); a **Bucket of Cranial Saline**
- comes from an empty bucket on the Saline Mixer. 250 mB a bottle, 1,000 a bucket. A bottle tops up a jar;
-buckets and bottles fill the Cradle and the Body Printer. Poured out, it is a teal liquid you can swim in.
+**Crafting by hand** gives two bottles of Cranial Saline from a water bottle, sugar, redstone and either kelp or seagrass. The Mixer accepts kelp or dried kelp in its plant slot. Save seagrass for the crafting grid.
+
+Use an empty bucket on the Mixer for a **Bucket of Cranial Saline**. A bottle holds 250 mB and a bucket holds 1,000 mB. Bottles top up a jar. Both containers fill the Cradle and the Body Printer. Poured out, saline is a teal liquid you can swim in.
 
 ## Life Support Cradle
 
@@ -259,7 +262,7 @@ the board in your game's language, and read out above your hotbar.
 
 | Material | Recipe |
 |---|---|
-| **Surgical Steel Blend** | iron ingot, bone meal, coal, shapeless |
+| **Surgical Steel Blend** | Iron ingot, bone meal and coal or charcoal, in any order |
 | **Surgical Steel Ingot** | smelt (10 s) or blast (5 s) the blend; nine from a block |
 | **Block of Surgical Steel** | nine ingots |
 | **Neuro-Copper Wire** | copper ingot, redstone, copper ingot in a row (makes 4) |

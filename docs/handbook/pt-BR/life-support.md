@@ -4,7 +4,7 @@
 
 Confira o sinal, reponha o soro, recupere o corpo perdido ou recoloque a cabeça.
 
-[Qualidade da conexão](#qualidade-da-conexão) · [Troca](#troca) · [Seu corpo, enquanto você está fora](#seu-corpo-enquanto-você-está-fora) · [Carregando a cabeça](#carregando-a-cabeça) · [Sua cabeça pousada](#sua-cabeça-pousada) · [Soro](#soro) · [Integridade do Pote](#integridade-do-pote) · [Carga](#carga) · [Os medidores do pote](#os-medidores-do-pote) · [Lendo um pote](#lendo-um-pote) · [O Menu do pote](#o-menu-do-pote) · [Andando por aí como pote](#andando-por-aí-como-pote) · [O Entregador](#o-entregador) · [Morte do corpo e cadáveres](#morte-do-corpo-e-cadáveres) · [Recolocando a cabeça](#recolocando-a-cabeça) · [Desistir](#desistir) · [A Impressora de Corpos](#a-impressora-de-corpos)
+[Qualidade da conexão](#qualidade-da-conexão) · [Troca](#troca) · [Seu corpo, enquanto você está fora](#seu-corpo-enquanto-você-está-fora) · [Carregando a cabeça](#carregando-a-cabeça) · [Sua cabeça pousada](#sua-cabeça-pousada) · [Soro](#soro) · [Integridade do Pote](#integridade-do-pote) · [Carga](#carga) · [Os medidores do pote](#os-medidores-do-pote) · [Lendo um pote](#lendo-um-pote) · [O Menu do pote](#o-menu-do-pote) · [Andando por aí como pote](#andando-por-aí-como-pote) · [O Entregador](#o-entregador) · [Morte do corpo e cadáveres](#morte-do-corpo-e-cadáveres) · [Recolocando a cabeça](#recolocando-a-cabeça) · [Sutura de emergência](#sutura-de-emergência) · [Desistir](#desistir) · [A Impressora de Corpos](#a-impressora-de-corpos)
 
 ![Um corpo sem cabeça visto de costas, com a cabeça pousada a alguns blocos dali; no alto, a barra de conexão mostra LINK 100%, HEAD 9 m, com a caixa PLACED ao lado, e um memorando de DOLORES no chat](../../images/linked.png)
 
@@ -256,9 +256,9 @@ A rota pelos mastros exige qualidade de sinal de pelo menos 20 antes dos efeitos
 A conexão direta sozinha não dá desconto. Se o corpo morrer ou a entrega passar a cruzar dimensões, o Entregador
 atualiza o prazo uma vez por mudança. A travessia também cancela o desconto dos mastros. A taxa continua a mesma.
 
-Deixe espaço ao seu lado em chão firme. Num ghast feliz, o corpo ocupa um assento livre ou aguarda o pouso.
-Se a entrega falhar, o corpo for substituído ou você deixar de ser pote, a taxa volta para você.
-Aperte **Trocar** para entrar num corpo vivo. Para o cadáver, use o **Kit de Sutura**. O frete não inclui montagem.
+Deixe espaço ao seu lado em chão firme. O Entregador evita fogo, lava, blocos de magma e fogueiras acesas. Num ghast feliz, o corpo ocupa um assento livre ou aguarda o pouso. Se a entrega falhar, o corpo for substituído ou você deixar de ser pote, a taxa volta para você.
+
+Com um bom sinal, aperte **Trocar** para voltar a um corpo vivo. Se for um cadáver, desmonte e [recoloque a cabeça](#recolocando-a-cabeça). O frete não inclui montagem.
 
 ## Morte do corpo e cadáveres
 
@@ -274,29 +274,29 @@ sobre o peito, sob as mãos cruzadas; enquanto alguém está com os pertences ab
 cadáver solta um pequeno sinalizador laranja a cada dois segundos, que só você vê, e, como pote, a seta da barra de
 conexão aponta para ele.
 
-Quando o seu corpo **conectado** morre, não é a sua morte. Ele vira um cadáver com seu inventário e sua armadura, e você
-acorda na sua cabeça com a vida cheia, avisado uma vez: "Seu corpo morreu. Você acorda na sua cabeça. Um Kit de Sutura
-no cadáver o traz de volta." (desta vez, sem cartão do RH) `linkLossInventory` na config do servidor pode manter suas
-coisas com você, ou derrubá-las.
+Se o corpo **conectado** morrer, você acorda no pote com a vida cheia. Por padrão, o inventário e a armadura ficam no cadáver. A opção `linkLossInventory` do servidor permite manter os itens do inventário com você ou derrubá-los. Se o corpo cair no vazio, procure o cadáver onde ele pisou pela última vez.
 
-Um cadáver não pode ser ferido. Você, num corpo, pode **Usar** o cadáver para abrir os pertences dele, assim como
-qualquer pessoa em quem você confia (e o seu time). Qualquer outra pessoa: "A pessoa libera com /headoffice trust."
-Como pote, junto ao seu cadáver, **Use** o cadáver: um Kit de Sutura em qualquer lugar com você ou no cadáver é usado e
-sua cabeça volta ao lugar; sem kit, os pertences abrem para você pegar as peças de um (o Kit de Sutura é uma receita sem
-forma fixa e cabe na grade de criação do próprio inventário). Um corpo que cai no vazio deixa o cadáver onde esteve por
-último.
+O cadáver não sofre dano. Quando estiver num corpo, aperte **Usar** para ver os pertences. Sua equipe e as pessoas [de confiança](commands.md) também podem abri-los. Só você pode recolocar a própria cabeça.
 
 ## Recolocando a cabeça
 
-**Kit de Sutura**:
+**O Kit de Sutura preserva o pote.** Junte uma linha, uma pepita de ferro, um frasco de Soro Craniano e uma bola de slime ou favo de mel na grade do inventário. Leve um kit antes de assinar o Formulário 27-B. Ele funciona mesmo que acabe no cadáver.
 
-- **Carregando a cabeça**: segure **Usar** por 3 segundos. A mão da agulha faz pequenos círculos, um ponto de cada vez;
-  a campainha de mesa toca quando você termina.
-- **Como pote**: **Use** o kit no seu próprio corpo ou cadáver.
+| Sua situação | O que fazer |
+| --- | --- |
+| Carregando a própria cabeça | Segure **Usar** com o kit por três segundos. Aguarde o toque da campainha. |
+| No pote, junto ao corpo vivo | Use o kit no corpo para recolocar a cabeça. Só apertar **Trocar** mantém a conexão. |
+| No pote, junto ao próprio cadáver | Desmonte primeiro. Aperte **Usar** no cadáver sem agachar. Um kit no seu inventário ou nos pertences do cadáver é usado automaticamente, mesmo sem Braço Manipulador. |
 
-Você fica inteiro de novo, de volta onde estava o seu corpo. Seus módulos e um pote vazio do mesmo tipo voltam; os
-óculos e a Câmera de Colar voltam um pouco gastos (melhorias e emaranhamento mantidos). Você fica enjoado por 30
-segundos. De um cadáver, você recupera todas as suas coisas e começa com 3 corações.
+Você volta ao corpo com os módulos e um pote vazio do mesmo tipo. Os óculos e a Câmera de Colar voltam um pouco gastos, com as melhorias e o emaranhamento intactos. O enjoo dura 30 segundos. Se usar um cadáver, você recupera os pertences e volta com **três corações**. Procure no chão o que não coube no inventário.
+
+### Sutura de emergência
+
+**Você perde o pote, mesmo que seja de um modelo avançado.** Os módulos ficam com você, e a recuperação do corpo e dos pertences é a mesma descrita acima. Para conservar o pote, retire os materiais e faça um kit.
+
+1. Como pote, desmonte e fique junto ao **próprio cadáver**. Aperte **Usar** sem agachar. Se não houver kit em nenhum dos dois inventários, os pertences se abrem e começa o prazo de 15 segundos.
+2. Feche o inventário e esvazie **as duas mãos**. Segure **Agachar** e aperte **Usar** no mesmo cadáver em até 15 segundos após a abertura.
+3. Se o prazo acabar, aperte **Usar** sem agachar para recomeçar. Se houver um kit ao confirmar, ele terá prioridade e seu pote será preservado.
 
 ## Desistir
 

@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -45,6 +46,7 @@ public final class PreviousTenants {
     public static final String KIND = "fragment", DIG_KIND = "fragment_dig";
     /** Kept with the player's data that survives death: a bit for each fragment read (bit 0 is Fragment 1). */
     public static final String READ = "headinajar_fragments";
+    private static final String SEARCH = "headinajar_archive_search";
     /**
      * A trail ruin is buried (its start 15 blocks under the surface), and vanilla's bounds for a buried structure are its
      * pieces' box grown by 12 every way ({@code Structure.adjustBoundingBox}), which reaches the grass over it: a dig
@@ -76,6 +78,26 @@ public final class PreviousTenants {
         return forwarded(player) ? DIG_ODDS / 2 : DIG_ODDS;
     }
 
+    /**
+     * Give each unfinished archive a limit on fruitless searches. One brush earns 1/20 of a
+     * guaranteed find and a dig earns 2/20. The address doubles both. Switching methods or
+     * logging out keeps prior work. Any natural find starts the count again.
+     */
+    private static boolean find(@Nullable Player finder, RandomSource random, String kind, BlockPos pos, int odds) {
+        boolean hit = Odds.roll(random, kind, pos, odds);
+        if (!(finder instanceof ServerPlayer player) || player instanceof FakePlayer || count(player) == FRAGMENTS) return hit;
+        CompoundTag data = kept(player);
+        int progress = data.getInt(SEARCH) + BRUSH_ODDS / odds;
+        if (hit || progress >= BRUSH_ODDS) {
+            data.remove(SEARCH);
+            hit = true;
+        } else {
+            data.putInt(SEARCH, progress);
+        }
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+        return hit;
+    }
+
     /** A suspicious block brushed out (see {@link Excavation#completed}). */
     static void brushed(Excavation.Find f) {
         if (BRANCH.equals(f.table()) && !f.find().isEmpty() && f.player() instanceof ServerPlayer player) {
@@ -86,7 +108,7 @@ public final class PreviousTenants {
             }
             return;
         }
-        if (f.site() != Excavation.Site.TRAIL_RUINS || !Odds.roll(f.level().random, KIND, f.pos(), brushOdds(f.player()))) return;
+        if (f.site() != Excavation.Site.TRAIL_RUINS || !find(f.player(), f.level().random, KIND, f.pos(), brushOdds(f.player()))) return;
         f.drop(FragmentItem.numbered(pick(f.player(), f.level().random)));
         found(f.player());
     }
@@ -96,7 +118,7 @@ public final class PreviousTenants {
      * normally one time in 10, a fragment comes up with whatever vanilla found.
      */
     public static void dug(ServerLevel level, BlockPos spot, Vec3 at, @Nullable ServerPlayer pilot) {
-        if (!inTrailRuins(level, spot) || !Odds.roll(level.random, DIG_KIND, spot, digOdds(pilot))) return;
+        if (!inTrailRuins(level, spot) || !find(pilot, level.random, DIG_KIND, spot, digOdds(pilot))) return;
         ItemEntity item = new ItemEntity(level, at.x, at.y, at.z, FragmentItem.numbered(pick(pilot, level.random)));
         item.setDefaultPickUpDelay();
         level.addFreshEntity(item);
@@ -169,6 +191,7 @@ public final class PreviousTenants {
      * whether it was new to them.
      */
     public static boolean read(ServerPlayer reader, int n) {
+        if (n < 1 || n > FRAGMENTS) return false;
         boolean filed = has(reader, n);
         boolean replay = filed && reader.isShiftKeyDown() && count(reader) == FRAGMENTS;
         if (replay) closingSlip(reader);
@@ -187,8 +210,10 @@ public final class PreviousTenants {
         int read = count(reader);
         reader.displayClientMessage(Lines.of("message.headinajar.fragment.filed", n, read, FRAGMENTS), true);
         if (read == 1) Memos.send(reader, Memos.Memo.DORIS_FIRST);
-        if (read >= FRAGMENTS) {
+        if (read == FRAGMENTS) {
+            kept.remove(SEARCH);
             Advance.grant(reader, COMPANY_HISTORY);
+            ReceiversCopy.award(reader);
             closingSlip(reader);
             Memos.send(reader, Memos.Memo.DORIS_FILE);
         }

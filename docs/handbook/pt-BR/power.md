@@ -50,20 +50,23 @@ viradas para o norte. Tudo o que elas guardavam é mantido.
 
 *A Pilha Galvânica trabalhando depois que a carne entra: **Usar** carne podre nela.*
 
-**Pilha Galvânica**: seis lingotes de cobre, dois Fios de Neurocobre e uma carne podre (anel de cobre, fio acima e
-abaixo da carne). Uma prensa de Volta sobre uma cuba de vidro com carne.
+**Monte a Pilha.** Preencha as duas colunas laterais da bancada com seis lingotes de cobre. No centro, ponha um dos combustíveis da tabela, com um Fio de Neurocobre acima e outro abaixo. A receita consome essa unidade.
 
-- **Usar** carne nela a alimenta (um pote não consegue): carne podre dá 4.000 FE, um olho de aranha 6.000, qualquer
-  carne ou peixe cru 3.000. Ela diz quanto entrou e quanto ainda falta queimar. O espaço aceita uma pilha de um tipo
-  só de carne. Funis podem alimentá-la.
+**Alimente a cadeira.** Com o corpo, use a Pilha com mais combustível na mão. O espaço aceita uma pilha de um único tipo. Também dá para abastecer com funil. As quantidades abaixo consideram uma operação de 40.000 FE na configuração padrão, sem outras máquinas puxando energia.
+
+| Combustível para o centro ou para queimar | FE por unidade | Unidades para queimar por operação |
+| --- | ---: | ---: |
+| Carne podre | 4.000 | 10 |
+| Olho de aranha | 6.000 | 7 |
+| Carne crua ou peixe cru | 3.000 | 14 |
+
 - Ela queima 20 FE por tick para o próprio estoque de 50.000 FE e divide a energia igualmente, até 1.000 FE por tick
   para cada uma, entre as máquinas encostadas na sua metade de baixo. **Usar** com a mão vazia mostra a carga e o
   combustível.
 - Trabalhando, a manivela gira o parafuso da prensa um quarto de volta por vez, uma faísca salta entre os terminais, a
   carne solta um pouco de fumaça e de vez em quando se contrai. A prensa desce conforme cada pedaço queima. Um pedaço
   novo faz a manivela voltar; o último deixa a prensa com um suspiro.
-- Recusas: "A pilha está cheia de Carne Podre. Deixe queimar um pouco." e, para comida que ela não queima, "A Pilha
-  queima Carne Podre e Olho de Aranha, não Bife." (carne e peixe crus também queimam).
+- Se a Pilha recusar combustível, veja se o espaço está cheio ou se já tem outro item. Comida cozida não queima. A empresa tem critérios.
 
 ### Confira o combustível com um comparador
 
@@ -190,10 +193,9 @@ refrigerante de lanchonete.
 - Recusas: "Falta Soro Craniano no Misturador para encher um Balde." e, para o líquido errado, "Misturador de Soro não
   aceita Lava. Veja do que precisa."
 
-**Soro Craniano**: um frasco sai de um frasco de água, açúcar, alga e redstone, sem formato (rende 2); um **Balde de Soro
-Craniano** sai de um balde vazio usado no Misturador de Soro. 250 mB por frasco, 1.000 por balde. Um frasco completa um
-pote; baldes e frascos enchem o Berço e a Impressora de Corpos. Despejado, é um líquido verde-azulado em que dá para
-nadar.
+**Na grade de criação**, junte um frasco de água, açúcar, redstone e alga ou erva marinha. A receita rende dois frascos de Soro Craniano. O Misturador aceita alga ou alga seca no espaço de plantas. Reserve a erva marinha para a grade.
+
+Use um balde vazio no Misturador para obter um **Balde de Soro Craniano**. Um frasco contém 250 mB e um balde contém 1.000 mB. Use frascos para completar o pote. Os dois recipientes abastecem o Berço e a Impressora de Corpos. Se despejar o soro, dá para nadar no líquido verde-azulado.
 
 ## Berço de Suporte Vital
 
@@ -272,7 +274,7 @@ sua barra de itens.
 
 | Material | Receita |
 |---|---|
-| **Mistura de Aço Cirúrgico** | lingote de ferro, farinha de osso, carvão, sem formato |
+| **Mistura de Aço Cirúrgico** | Lingote de ferro, farinha de osso e carvão mineral ou vegetal, em qualquer ordem |
 | **Lingote de Aço Cirúrgico** | funda a mistura na fornalha (10 s) ou no alto-forno (5 s); nove a partir de um bloco |
 | **Bloco de Aço Cirúrgico** | nove lingotes |
 | **Fio de Neurocobre** | lingote de cobre, redstone, lingote de cobre em linha (rende 4) |

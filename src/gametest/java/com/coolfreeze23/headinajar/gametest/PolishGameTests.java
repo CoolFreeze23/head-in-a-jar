@@ -37,7 +37,7 @@ import java.util.Set;
 public class PolishGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     private static final List<String> ADVANCEMENTS = List.of("root", "signed", "separated", "link_lost", "botched", "headless_horseman", "periscope", "hosted",
-            "synced", "mula", "out_for_blood", "spliced", "mutated", "synergy", "chimera", "legendary", "assembled", "parachute", "frequent_flyer", "heavy_head",
+            "synced", "stockroom", "contingency", "out_for_blood", "spliced", "mutated", "synergy", "chimera", "legendary", "assembled", "parachute", "frequent_flyer", "heavy_head",
             "chairman", "staffed", "board_meeting", "brain_trust", "socket_pulse");
 
     private static ServerPlayer player(GameTestHelper h, BlockPos at) {
