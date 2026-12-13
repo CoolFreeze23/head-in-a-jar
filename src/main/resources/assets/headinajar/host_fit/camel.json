@@ -41,6 +41,14 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "geo": "stables_cuff",
+      "texture": "stables_cuff",
+      "bones": [
+        "camel_cap"
+      ],
+      "seat": true
     }
   ]
 }

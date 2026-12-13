@@ -1,0 +1,86 @@
+# Operator check. Supplies and the chair are staged, inputs run through the client.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 4
+fpscap 20 vsync 0
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+wait 16
+tp @s 0.5 -60 0.5 0 25
+clear @s
+give @s headinajar:galvanic_pile
+wait 20
+frames signing 1800
+shot start
+press e
+wait 10
+mouse rel 16 150
+wait 24
+shot pile
+wait 30
+press escape
+give @s headinajar:surgical_steel_ingot
+wait 38
+press t
+wait 8
+shot steel
+wait 46
+press escape
+setblock 0 -60 3 headinajar:dna_sequencer
+look 0 25
+wait 10
+key use
+wait 15
+mouse 0 0
+wait 6
+shot sequencer
+wait 32
+press escape
+lang pt_br
+wait 95
+look 0 25
+wait 5
+key use
+wait 15
+mouse 0 0
+wait 6
+shot sequencer_pt
+wait 32
+press escape
+press t
+wait 6
+shot steel_pt
+wait 40
+press escape
+press e
+wait 10
+mouse rel 16 150
+wait 18
+shot pile_pt
+wait 38
+press escape
+lang en_us
+wait 95
+setblock 0 -60 3 headinajar:separation_chair
+chair 0 -60 3
+wait 15
+look 0 25
+wait 5
+key use
+wait 25
+mouse rel 121 78
+wait 28
+shot terms
+wait 18
+click left down
+wait 18
+shot progress
+click left up
+wait 12
+shot cancelled
+wait 16
+click left hold 50
+wait 15
+shot signed
+wait 38

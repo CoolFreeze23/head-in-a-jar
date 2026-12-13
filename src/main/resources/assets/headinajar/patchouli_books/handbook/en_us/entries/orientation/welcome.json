@@ -6,22 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Welcome to Noggin & Sons. After your first operation, you walk around in your body while your head stays in a jar.$(br2)Read the $(l:headinajar:orientation/shopping_list)Shopping List$(/l) first. It is easier to craft while you still have hands."
+      "text": "Mix 1 iron ingot, bone meal and coal or charcoal. Smelt the blend. Pick up the steel ingot.$(br2)At a crafting table, show all recipes. Search $(l)27-B$() for the chair.$(br2)For later, see the $(l:headinajar:orientation/shopping_list)Shopping List$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "1. Smelt 24 steel ingots.$(br)2. Fuel a $(l:headinajar:facilities/galvanic_pile)Galvanic Pile$(/l).$(br)3. Make 4 bottles of $(l:headinajar:life_support/saline)Cranial Saline$(/l).$(br)4. Load $(l:headinajar:separation/the_chair)the chair$(/l) and sign.$(br2)Lost this book? Craft a book with Surgical Steel Blend.",
+      "text": "Feed the $(l:headinajar:facilities/galvanic_pile)Galvanic Pile$(/l) 10 rotten flesh. Make 4 bottles of $(l:headinajar:life_support/saline)Cranial Saline$(/l). Load $(l:headinajar:separation/the_chair)the chair$(/l) with those, a jar, goggles and a Collar Cam.$(br2)Sign. Your head gets a jar. Your body keeps its job.",
       "title": "Your first day"
     },
     {
       "type": "patchouli:text",
       "title": "Find a recipe",
-      "text": "Pick up steel. At a crafting table, show all recipes and search 27-B for the chair.$(br2)Check Orientation Day in Advancements. Each tool reveals new recipes."
+      "text": "At the table, search one part at a time.$(li)Neuro-Copper Wire$(li)Lens$(li)Servo$(li)Excision Head$(li)Booth Console$(br2)Use the plain Lens. One amethyst shard between two glass blocks."
     },
     {
       "type": "patchouli:text",
       "title": "Closed branches",
-      "text": "Look for jar signs. Check the barrel. Brush suspicious gravel for a banner.$(br2)Press the front button twice at an office, once at a kiosk. Up to 3 files. DORIS still takes calls."
+      "text": "Look for amber jar signs in fields or woods. Check the barrel. Brush the gravel for a banner.$(br2)Press the front button for a record. Offices have a second call. Kiosks get one."
     }
   ]
 }

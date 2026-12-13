@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity;
 
 /**
  * 0.8.4, Jade's fitting line on a host (client only: the fit is chosen from this client's fit files, nothing is sent).
- * A small body says which head size its fitting is for ("Small Animals Harness (downsized head)", "Full-Size Yoke
+ * A body with two fittings says which head size its fitting is for ("Small Animals Harness (downsized head)", "Small Animals Harness
  * (full-size head)"); any other fitted body says its fitting, "with Reducer Bushing" when a downsized head sits in it. A
  * fitting's name is its first piece's ({@code hostfit.headinajar.<piece>}), else the company's plain one.
  */
@@ -21,7 +21,7 @@ final class JadeFitting {
         if (fit == null) return null;
         boolean small = HostFit.hasReduced(host.getType()), reduced = Downsizing.headReduced(host);
         if (small && reduced) return Component.translatable("jade.headinajar.fitting.downsized", name(fit));
-        if (small) return Component.translatable("jade.headinajar.fitting.full_size", Component.translatable("hostfit.headinajar.full_size_yoke"));
+        if (small) return Component.translatable("jade.headinajar.fitting.full_size", name(fit));
         if (HostFit.bushed(host)) return Component.translatable("jade.headinajar.fitting.bushing", name(fit));
         return Component.translatable("jade.headinajar.fitting", name(fit));
     }

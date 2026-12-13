@@ -1,0 +1,87 @@
+# Operator-only demonstration. All supplies, first separation and camera cuts are staged.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 4
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule sendCommandFeedback false
+time set 2500
+weather clear
+fpscap 20 vsync 0
+tp @s 0.5 -60 0.5 0 15
+fill -6 -61 -5 6 -61 7 minecraft:spruce_planks
+setblock -2 -60 2 minecraft:crafting_table
+setblock -3 -60 2 minecraft:furnace
+setblock -4 -60 2 minecraft:barrel
+clear @s
+give @s headinajar:galvanic_pile
+give @s minecraft:sugar
+give @s minecraft:kelp
+give @s minecraft:redstone
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:healing"}]
+wait 25
+frames review 1600
+shot start
+wait 18
+press e
+wait 8
+mouse rel 16 150
+wait 12
+shot pile
+wait 56
+salinecheck wrong
+mouse rel 88 150
+wait 12
+shot healing
+wait 42
+press escape
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:water"}]
+wait 12
+press e
+wait 10
+mouse rel 106 150
+wait 26
+salinecheck fill
+wait 8
+salinecheck after
+mouse rel 154 28
+wait 10
+shot saline
+wait 60
+press escape
+clear @s
+tp @s 0.5 -60 1 0 0
+wait 6
+separate
+wait 12
+item replace entity @s inventory.0 with headinajar:head_satchel
+tp @s 0.5 -60 0.5 0 24.7
+wait 6
+lookpos 0.5 -59.6 2.5
+wait 35
+shot placed
+inspect aim
+key use
+wait 12
+shot packed
+inspect me
+wait 45
+key swap
+wait 27
+view 1
+look 90 21
+wait 20
+shot beside
+inspect me
+wait 45
+look -90 20
+wait 25
+shot reverse
+wait 28
+key swap
+wait 38
+shot return
+inspect me
+wait 20
+view 0

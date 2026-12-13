@@ -67,7 +67,6 @@ public final class Tooltips {
             add(tip, Component.translatable("tooltip.headinajar.clarity.seals"));
         } else if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
             add(tip, Component.translatable("tooltip.headinajar.remote.pile"));
-            add(tip, Component.translatable("tooltip.headinajar.clarity.pile"));
         } else if (stack.is(ModRegistry.CRADLE_ITEM.get())) {
             add(tip, Component.translatable("tooltip.headinajar.remote.cradle"));
             add(tip, Component.translatable("tooltip.headinajar.remote.trip", Expedition.DISTANCE));

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "entity": "minecraft:skeleton",
+  "hide": [],
+  "seat": {
+    "bone": {
+      "field": "body",
+      "path": ""
+    },
+    "at": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "rot": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collar": "none",
+  "pieces": [
+    {
+      "geo": "personnel_gorget_small",
+      "texture": "personnel_gorget_rusted_small",
+      "seat": true
+    }
+  ],
+  "size": "reduced"
+}

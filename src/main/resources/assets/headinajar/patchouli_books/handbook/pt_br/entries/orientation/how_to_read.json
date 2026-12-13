@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Veja as tarefas em Head in a Jar nos progressos.$(br2)$(l)Suas teclas$()$(br)Menu do pote  $(k:key.headinajar.jar_menu)$(br)Trocar  $(k:key.headinajar.swap)$(br2)Tecla vermelha? Troque em Controles."
+      "text": "Veja Dia de Integração nos Progressos. Outro manual? Livro e Mistura de Aço Cirúrgico crua.$(br)Menu do pote  $(k:key.headinajar.jar_menu)$(br)Trocar  $(k:key.headinajar.swap)$(br2)Tecla vermelha? Troque em Controles."
     },
     {
       "type": "patchouli:text",

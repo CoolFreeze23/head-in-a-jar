@@ -6,12 +6,15 @@ Open **Advancements** (**L** by default) and find **Orientation Day** by the Sur
 
 [Orientation Day](#orientation-day) · [Life in a Jar](#life-in-a-jar) · [Human Resources](#human-resources) · [Research Division](#research-division) · [Mecha Division](#mecha-division) · [Head Office](#head-office)
 
-**Your first aim is Form 27-B.** For the full shopping list, see [Your first week](first-week.md).
+**Start with one ingot.** Combine an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot. Follow the icons even if you lost the handbook. To replace it, craft a book with a fresh, unsmelted blend.
 
-1. Mix an iron ingot, bone meal and coal or charcoal. Smelt the blend and collect the ingot. At a **crafting table**, show all recipes and search for **27-B**.
-2. Collect the jar, Mk I goggles and Collar Cam. **Carry-On Allowance** remembers each piece across visits. Pack **four saline bottles** separately.
-3. Feed ten rotten flesh to a Galvanic Pile for one operation at default settings. Put the chair against its base. Leave the front, left and top clear.
-4. For **Return Policy**, keep a Suture Kit in your inventory. It’s optional, and it saves the jar if your body dies.
+1. At a **crafting table**, show all recipes and search **27-B** for the chair. Search for **Excision Head**, **Booth Console** and **Servo** separately. See [Your first week](first-week.md#shopping-list-for-one-operation) for the totals.
+2. Collect the Life Support Jar, Relay Goggles Mk I and Collar Cam. **Carry-On Allowance** remembers each piece across visits. Pack **four saline bottles** separately.
+3. Allow one extra piece of fuel to craft the Galvanic Pile. Split off ten rotten flesh (40,000 FE) or fourteen raw fish (42,000 FE) and feed them to the Pile. It takes as much as fits.
+4. Face the Pile and place the chair on the ground directly in front of its base. Keep the patient’s left, the front and the space above the chair clear. Watch the chair’s power bar for **40,000 FE** by default.
+5. For **Return Policy**, keep a Suture Kit in your inventory. It’s optional, and it saves the jar if your body dies.
+
+**Optional shortcut.** Find an amber jar sign in fields or woods. Check the barrel for four amethyst shards at a Field Office or two slimeballs at a Returns Kiosk.
 
 The six tabs contain **93 advancements** in the base mod. **Vanilla Backport** adds 24 marked **VB**, bringing the total to **117**. **Brazil Legends** adds **Mula-sem-cabeça** when its Headless Mule is present. With both integrations, the total is **118**, including 19 secrets tucked under their tabs.
 
@@ -37,7 +40,7 @@ Sit down and load the tray when the [chair](chair.md) is ready. The branch and a
 | **Open Positions** | Steel Yourself | Pick up a Staff Lanyard, Syringe or Surgical Saw, or place or open an Assembly Gantry. Any one counts. |
 | **Closed for Business** | Orientation Day | At a [closed branch](book.md#closed-branches), be first to open its supply barrel, brush its gravel or press the front button. The button works for every visitor. |
 | **Change of Address** | Closed for Business | Brush the branch’s suspicious gravel yourself until the banner comes out. Your odds of finding records in trail ruins double. |
-| **Prior Art** | Change of Address | Find a Personnel Record in trail ruins, read a shared one or hear a new record over a branch call. Offices offer two calls, kiosks one. |
+| **Prior Art** | Change of Address | Press the front button at either [branch](book.md#closed-branches). One new call from DORIS, the former filing clerk, is enough. Press again at an office for another record. Finding a record in trail ruins or reading a shared one also counts. |
 | **Company History** | Prior Art | File all 12 different [records](book.md#archives-and-extra-entries) from DORIS. You receive the 14-page **Receivers’ Copy**. Sneak and use a filed paper to revisit the ending. |
 
 **Finding the missing files.** While your archive has gaps, trail ruins yield a record within 20 successful brushings or 10 digs with a sniffer host. With **Change of Address**, the limits drop to 10 brushings or five digs. Each dig counts as two brushings. You can mix methods.
@@ -46,7 +49,7 @@ Sit down and load the tray when the [chair](chair.md) is ready. The branch and a
 
 ## Life in a Jar
 
-With your jar set down, press **Swap**. Open the **Jar menu** and fit a Manipulator Arm to earn two module awards at once. See [life support](life-support.md).
+Press **Swap** (**Home** by default) to enter your jar, even while carrying it. A signal above 20% lets you return to your body. Open the **Jar menu** and fit a Manipulator Arm to earn two module awards at once. See [life support](life-support.md).
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
@@ -55,7 +58,7 @@ With your jar set down, press **Swap**. Open the **Jar menu** and fit a Manipula
 | **Hands-Free No More** | Some Assembly Required | Fit a Manipulator Arm. It needs charge to work. |
 | **Head and Shoulders Above** | Travel Expenses | Use a Periscope Stalk while wearing a Collar Cam, or hold a spare Cam in your off hand to upgrade that one. |
 | **Plugged In** | Hands-Free No More | Spend some charge first. Refill with redstone in the menu, a powered Charging Dock or a powered Cradle. |
-| **Hands-On Management** | Life in a Jar | Keep a Head Satchel in your inventory and use your own jar to carry it. |
+| **Hands-On Management** | Life in a Jar | Keep a Head Satchel in your inventory and use your own jar to carry it. To set it down, select the satchel and press **Sneak + Use**. |
 | **Travel Expenses** | Hands-On Management | Leave your head in a Cradle. Mine ore while both you and the ore are at least 32 blocks away horizontally. Return with a drop to within three blocks of the [same Cradle](power.md#travel-expenses) for 25 XP. |
 | **Have You Tried Turning It Off and On Again** | Back on Your Shoulders | Lose the link while controlling your body. Five seconds at zero signal returns you to the jar. The Courier can bring the body back. |
 | **Headless Horseman** | Travel Expenses | Ride a horse, donkey, mule, llama or camel while linked. |

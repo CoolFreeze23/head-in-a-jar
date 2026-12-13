@@ -75,6 +75,8 @@ public class SmokeClient {
     private int joinTicks;
     private long seed = 12345L;
     private GameType gameMode;
+    private long firstInputNanos;
+    private long lastInputNanos;
     private Difficulty difficulty;
     private Path dir;
     private int linesRun;
@@ -200,6 +202,41 @@ public class SmokeClient {
                 String line = null;
                 while (!script.isEmpty() && (line == null || line.isBlank() || line.startsWith("#") || line.startsWith("@"))) {
                     line = script.poll();
+                }
+                if (line != null && line.startsWith("gamepad ")) {
+                    // This is a local test world. Only the operator's setup script may issue server commands.
+                    long now = System.nanoTime();
+                    if (firstInputNanos == 0) {
+                        firstInputNanos = lastInputNanos = now;
+                        report.add("Start " + mc.player.blockPosition() + " commands=" +
+                                mc.getSingleplayerServer().getWorldData().isAllowCommands());
+                    }
+                    Path input = dir.resolve("action");
+                    if (Files.isRegularFile(input)) {
+                        var commands = Files.readAllLines(input);
+                        Files.delete(input);
+                        if (commands.equals(List.of("stop"))) {
+                            finish(mc);
+                            return;
+                        }
+                        for (String command : commands) {
+                            if (command.matches("(press|click|hotbar|jump|sprint|sneak|turn|wait|mouse|at|scroll|type|look)( .+)?|shot input[0-9]+")) {
+                                script.addLast(command);
+                                if (command.startsWith("shot input")) {
+                                    report.add("Batch " + command.substring(5) + " ms=" + frames.elapsedMillis());
+                                }
+                            }
+                        }
+                        lastInputNanos = now;
+                    }
+                    if (now - firstInputNanos >= Long.parseLong(line.substring(8)) * 1_000_000_000L
+                            || now - lastInputNanos >= 360_000_000_000L) {
+                        report.add("Controller timed out");
+                        finish(mc);
+                        return;
+                    }
+                    script.addLast(line);
+                    return;
                 }
                 if (line == null || line.isBlank() || line.startsWith("#") || line.startsWith("@")) {
                     finish(mc);
@@ -454,6 +491,25 @@ public class SmokeClient {
             // watch X Y Z YAW PITCH | watch follow DX DY DZ YAW PITCH | watch off: film from outside while the keys drive (Watch.java)
             case "watch" -> report.add(Watch.run(mc, parts[1].trim().split(" +")));
             case "fpscap" -> report.add(Bench.fpsCap(mc, line.trim().split(" +")));
+            case "salinecheck" -> {
+                var menu = (net.minecraft.world.inventory.RecipeBookMenu<?, ?>) mc.player.containerMenu;
+                var recipe = mc.level.getRecipeManager().byKey(HeadInAJar.id("saline_bottle")).orElseThrow();
+                var list = new net.minecraft.client.gui.screens.recipebook.RecipeCollection(
+                        mc.level.registryAccess(), List.of(recipe));
+                var contents = new net.minecraft.world.entity.player.StackedContents();
+                mc.player.getInventory().fillStackedContents(contents);
+                menu.fillCraftSlotsStackedContents(contents);
+                list.canCraft(contents, menu.getGridWidth(), menu.getGridHeight(), mc.player.getRecipeBook());
+                var result = menu.getSlot(0).getItem();
+                report.add("salinecheck " + parts[1] + " grid=" + menu.getGridWidth()
+                        + " known=" + mc.player.getRecipeBook().contains(recipe)
+                        + " craftable=" + list.isCraftable(recipe) + " output=" + result);
+                if (parts[1].equals("fill")) mc.gameMode.handlePlaceRecipe(menu.containerId, recipe, false);
+            }
+            case "branchsurvey" -> {
+                var server = mc.getSingleplayerServer();
+                server.submit(() -> BranchSurvey.run(server.overworld(), report)).join();
+            }
             case "branch" -> {
                 // A naturally generated office or kiosk, without /place or a preselected structure seed.
                 var server = mc.getSingleplayerServer();
@@ -1774,7 +1830,11 @@ public class SmokeClient {
         boolean survival = worldMode.equals("survival");
         GameType type = gameMode != null ? gameMode : survival ? GameType.SURVIVAL : GameType.CREATIVE;
         Difficulty diff = difficulty != null ? difficulty : survival ? Difficulty.EASY : Difficulty.PEACEFUL;
-        var settings = new LevelSettings(name, type, false, diff, true, new GameRules(), WorldDataConfiguration.DEFAULT);
+        boolean blind = script.stream().anyMatch(line -> line.startsWith("gamepad "));
+        GameRules rules = new GameRules();
+        // Keep the opening spawn point identical across paired trials. Restore the default radius in setup.
+        if (blind && survival) rules.getRule(GameRules.RULE_SPAWN_RADIUS).set(0, null);
+        var settings = new LevelSettings(name, type, false, diff, !blind, rules, WorldDataConfiguration.DEFAULT);
         var options = new WorldOptions(seed, survival, false);
         var preset = survival ? WorldPresets.NORMAL : WorldPresets.FLAT;
         Function<net.minecraft.core.RegistryAccess, net.minecraft.world.level.levelgen.WorldDimensions> dimensions =

@@ -10,7 +10,7 @@ own script (special_*_geo.py) has its model's numbers and the read. All of them 
 - dolphin: the Marine Wing hull where the head was, on `body`.
 - phantom: the Night Shift harness on the back (`body`).
 - bat: the Night Shift carrier where the head was (on `head`, so it hangs as the head hangs), the jar on a mast.
-- creeper: the blast collar on the shoulders (`body`).
+- creeper: the blast collar on the shoulders (`body`), with shorter rails for the Reduced Jar at the same height.
 - blaze: the heat ring on the model's root, over the turning rods.
 - breeze: the tether cage on the head's place (`body/head`), sat down into the top of the wind.
 - frog, turtle: saddles on the back (`root/body`, `body`), wider than the creature.
@@ -31,7 +31,7 @@ import fit_kit  # noqa: E402
 FITTINGS = ('special_annexe', 'special_mantle', 'special_hull', 'special_harness', 'special_cradle',
             'special_blast_collar', 'special_heat_ring', 'special_cage', 'special_frog_saddle', 'special_turtle_saddle',
             'special_insulator', 'special_annexe_cave', 'special_annexe_small',
-            'special_frog_saddle_small', 'special_turtle_saddle_small')
+            'special_frog_saddle_small', 'special_turtle_saddle_small', 'special_blast_collar_small')
 
 _REST = [0, 0, 0, 0, 0, 0]
 
@@ -114,7 +114,7 @@ FITS = dict([
     _spider('cave_spider', 'special_annexe_cave', 0.7),
     _squid('squid'),
     _squid('glow_squid'),
-    _entry('dolphin', seat=dict(path='body', at=(0, 14, -7), upright=0.3),
+    _entry('dolphin', seat=dict(path='body', at=(0, 14, -7)),
            pieces=[_piece('special_hull', 'body', (0, 14, -7))]),
     _phantom(),
     # the jar's base on the carrier's tray, 4 px over the head's pivot
@@ -130,9 +130,15 @@ FITS = dict([
            pieces=[_piece('special_frog_saddle', 'root/body', (0, 19, 0.5))]),
     _entry('turtle', seat=dict(path='body', at=(0, 14, 3)),
            pieces=[_piece('special_turtle_saddle', 'body', (0, 14, 3))]),
-    _entry('strider', seat=dict(path='body', at=(0, -7, 0), upright=0.5),
+    _entry('strider', seat=dict(path='body', at=(0, -7, 0)),
            pieces=[_piece('special_insulator', 'body', (0, -7, 0))]),
 ])
+
+
+# The blast collar's shoulders and catches move together in the seat's frame.
+_name, _made = _entry('creeper', access='root', size='reduced', seat=dict(path='body', at=(0, 5, 0)),
+                      pieces=[dict(geo='special_blast_collar_small', seat=True)])
+FITS[_name + '.reduced'] = _made
 
 
 def _small(species, geo, seat, carriers, **kw):

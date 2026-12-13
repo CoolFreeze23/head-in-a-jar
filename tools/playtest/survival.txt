@@ -1,0 +1,12 @@
+@world survival
+@seed 2026121301
+@gamemode survival
+@difficulty normal
+@observe 1
+fpscap 20 vsync 0
+gamerule spawnRadius 10
+time set 100
+wait 5
+frames survival 48000
+shot start
+gamepad 1800

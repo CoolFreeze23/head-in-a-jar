@@ -1,7 +1,7 @@
 """The Personnel Gorget: the company's fitting for its walking staff (Personnel Department). Geometry, UV layout,
 placeholder sheet, for three bodies.
 
-    python art/entity/host_fit/personnel/personnel_gorget_geo.py   # writes the three .bbmodel files, placeholders, UV maps
+    python art/entity/host_fit/personnel/personnel_gorget_geo.py   # writes the .bbmodel files, placeholders, UV maps
 
 A head in a jar weighs more than the head did, so Personnel spreads it over the shoulders: a socket plate under the
 jar's bayonet ring, and below it a stack of overlapping lames (an armourer's gorget) that steps down the chest and the
@@ -13,16 +13,11 @@ from the side the lames are corbels under the plate's overhang. Three cuts of on
 - `personnel_gorget_robe`: the robed body (VillagerModel: body 8 x 12 x 6, the jacket inflated 0.5, so 9 x 7 at the
   shoulders). Villager and witch: the lames are a pixel deeper, so they clear the robe.
 - `personnel_gorget_tall`: the tall staff (EndermanModel: body 8 x 4, arms 2 wide out to x 6, shoulders 38 px over the
-  feet). The plate is the same, but under it the lames close to a 4 px neck on a shoulder yoke, so the jar stands on
-  a neck as long as the rest of it instead of a plate wider than the body. The seat is 5 px over the shoulders.
+  feet). Slender forks rise from the shoulders to two separate shoes. The seat stays five pixels above the shoulders.
+  The Reduced Jar takes the same collar with steeper forks and inboard catches.
 
-Frame: our px, y up, the creature's front toward -Z, origin at the seat (the jar's base centre). The plate's top is
-the seat; the bayonet ring (16 px, 2 px tall, from half a pixel below the seat) stands on it, a pixel of plate showing
-round it (the compact jar's 13 px ring shows two and a half). The plate is 18 px, never 16, so its sides never lie in
-the ring's planes; the lames never lie in the arms' outer planes (x 4, 6, 8) or the body's (z 2, 3.5).
-
-Where each seat is (fit_personnel.py): the standard and robed cuts' seat is 1 px over the shoulder tops (on a villager
-over the jacket's top, which is half a pixel over the body's); the tall cut's 5 px.
+Frame: pixels, Y up, front -Z, origin at the jar base. The two broad cuts take the brass bayonet ring in full size,
+an eleven-pixel cup in reduced size. The tall cut has four small catches of its own. Stand-ins are excluded from the export.
 """
 import os
 import sys
@@ -40,9 +35,55 @@ LAME = 2   # each lame's height
 CUTS = {
     'personnel_gorget': dict(lames=((7, 6), (5, 4), (3, 3)), body=(4, 2, 1), arms=(4, 8)),
     'personnel_gorget_robe': dict(lames=((7, 7), (5, 5), (3, 4)), body=(4, 3, 1.5), arms=(4, 8)),
-    'personnel_gorget_tall': dict(lames=((6, 6), (3, 3)), neck=(2, 2, 1), yoke=(5, 4), bib=(3, 3), body=(4, 2, 7),
-                                  arms=(4, 6)),
+    'personnel_gorget_small': dict(body=(4, 2, 1), arms=(4, 8), small=True, bib_depth=3),
+    'personnel_gorget_robe_small': dict(body=(4, 3, 1.5), arms=(4, 8), small=True, bib_depth=4),
+    'personnel_gorget_tall': dict(body=(4, 2, 5), arms=(4, 6)),
+    'personnel_gorget_tall_small': dict(body=(4, 2, 5), arms=(4, 6), small=True),
 }
+
+
+def small_gorget(m, depth):
+    """Two short overlapping lames, a clasp over their seam and a close cup for the nine-pixel foot.
+    Keep the front lip below the status light. The raised back takes the Secondment Collar's canister.
+    """
+    def cube(name, low, high, material='plate'):
+        m.box(name, low, high, material, 'gorget')
+
+    cube('plate', [-4.5, -1, -4.5], [4.5, 0, 4.5])
+    cube('rim_front', [-5.5, -1, -5.5], [5.5, 1, -4.5])
+    cube('rim_back', [-5.5, -1, 4.5], [5.5, 2, 5.5])
+    for side, k in (('l', 1), ('r', -1)):
+        cube('rim_' + side, [k * 4.5, -1, -4.5], [k * 5.5, 1, 4.5])
+    cube('lame1', [-5, -3, -depth - .5], [5, -1, depth + .5], 'lame')
+    cube('lame2', [-3.5, -5, -depth], [3.5, -3, depth], 'lame')
+    cube('bib', [-1.5, -4.75, -depth - 1], [1.5, -1.75, -depth])
+
+
+def tall_gorget(m, small=False):
+    """Enderman. Five pixels from the shoulder to the glass. Two thin forks rise around a dark central spine.
+    A split yoke leaves daylight either side of the stem. The violet inserts run into the jaw of each fork.
+    Its own steel shoes replace the brass ring, which is wider than both shoulders together.
+    """
+    def cube(n, a, b, mat='lame', **kw):
+        m.box(n, a, b, mat, 'gorget', **kw)
+
+    cube('spine', [-1.5, -5, -1.5], [1.5, -1, 1.5])
+    cube('collar', [-4.5, -6, -2.5], [4.5, -5, 2.5])
+    cube('seal', [-2, -8, -3.5], [2, -5, -2.5], 'plate')
+    cube('nape', [-1, -11, 2], [1, -6, 3], 'plate')
+    shoe, depth, jaw = (4, 4, 4.5) if small else (6, 5, 7.25)
+    pivot, height, angle = (2.75, 5, 23) if small else (3, 6, 31)
+    for x in (-shoe, 2):
+        cube('rail' + str(x), [x, -1, -2], [x + shoe - 2, 0, 2])
+    cube('cradle', [-2, -1, -depth], [2, 0, depth], 'plate')
+    for side, k in (('l', 1), ('r', -1)):
+        # Seat both ends of the diagonal inside the collar and the shoe.
+        cube('fork_' + side, [k * (pivot - .5), -5.5, -1], [k * (pivot + .5), height - 5.5, 1],
+             origin=[k * pivot, -5, 0], rotation=[0, 0, -k * angle])
+        cube('socket_' + side, [k * 3.75, -6.5, -1.5], [k * 5.75, -3.5, 1.5], 'plate')
+        cube('shoe_' + side, [k * shoe, -2, -3], [k * (shoe + 2), 0, 3], 'plate')
+        for z in (-3, 2):
+            cube('claw_' + side + str(z), [k * jaw, 0, z], [k * (jaw + 1), 3, z + 1], 'plate')
 
 
 def build(name):
@@ -50,21 +91,17 @@ def build(name):
     m = bbkit.Model(name, MATS, budget=1, tex_w=128, glass=('glass_s',))
     m.separate_roots = True
     m.bone('gorget', [0, 0, 0])
-    # the socket plate: 18 x 18, its top the seat
-    m.box('plate', [-9, -1, -9], [9, 0, 9], 'plate', 'gorget')
-    y = -1
-    for i, (hw, hd) in enumerate(cut['lames']):
-        m.box('lame%d' % (i + 1), [-hw, y - LAME, -hd], [hw, y, hd], 'lame', 'gorget')
-        y -= LAME
-    if 'neck' in cut:
-        hw, hd, tall = cut['neck']
-        m.box('neck', [-hw, y - tall, -hd], [hw, y, hd], 'lame', 'gorget')
-        y -= tall
-        hw, hd = cut['yoke']
-        m.box('yoke', [-hw, y - 1, -hd], [hw, y, hd], 'plate', 'gorget')
-        y -= 1
-        hw, hd = cut['bib']
-        m.box('bib', [-hw, y - LAME, -hd], [hw, y, hd], 'lame', 'gorget')
+    small = cut.get('small', False)
+    if 'bib_depth' in cut:
+        small_gorget(m, cut['bib_depth'])
+    elif 'lames' not in cut:
+        tall_gorget(m, small)
+    else:
+        m.box('plate', [-9, -1, -9], [9, 0, 9], 'plate', 'gorget')
+        y = -1
+        for i, (hw, hd) in enumerate(cut['lames']):
+            m.box('lame%d' % (i + 1), [-hw, y - LAME, -hd], [hw, y, hd], 'lame', 'gorget')
+            y -= LAME
     # stand-ins for the review renders: the shoulders and the jar
     bw, bd, drop = cut['body']
     a0, a1 = cut['arms']
@@ -73,6 +110,11 @@ def build(name):
     m.box('sb_arm_r', [-a1, -drop - 12, -2], [-a0, -drop, 2], 'stand', 'standin_body')
     m.box('sb_arm_l', [a0, -drop - 12, -2], [a1, -drop, 2], 'stand', 'standin_body')
     m.group('standin_jar', None)
+    if small:
+        m.box('sj_base', [-4.5, 0, -4.5], [4.5, 1, 4.5], 'stand', 'standin_jar')
+        m.box('sj_glass', [-4, 1, -4], [4, 8, 4], 'glass_s', 'standin_jar')
+        m.box('sj_lid', [-4.5, 8, -4.5], [4.5, 9, 4.5], 'stand', 'standin_jar')
+        return m
     m.box('sj_ring', [-8, -0.5, -8], [8, 1.5, 8], 'standi', 'standin_jar')
     m.box('sj_base', [-7, 0, -7], [7, 1, 7], 'stand', 'standin_jar')
     m.box('sj_glass', [-6, 1, -6], [6, 13, 6], 'glass_s', 'standin_jar')

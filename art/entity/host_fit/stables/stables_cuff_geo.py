@@ -36,20 +36,25 @@ MATS = {'woven': ('b59a5a', 255), 'band': ('96362f', 255), 'brass': ('d99a35', 2
 
 
 def build():
-    m = bbkit.Model('stables_cuff', MATS, budget=2, tex_w=128, glass=('glass_s',))
+    m = bbkit.Model('stables_cuff', MATS, budget=4, tex_w=128, glass=('glass_s',))
     m.separate_roots = True
     # the llama: origin at the jar's base, (0, -14, -3) in the head's space; y up
     m.bone('llama', [0, 0, 0])
     m.box('llama_cuff', [-4.5, -16, -3.5], [4.5, -2, 3.5], 'woven', 'llama', part='llama_cuff')
     m.box('llama_band', [-5, -9, -4], [5, -7, 4], 'band', 'llama')
-    m.box('llama_collar', [-5, -2, -4], [5, 0, 4], 'brass', 'llama')
+    # Each cap stays against the jar as the neck pitches. A recessed pin bridges the seam.
+    m.bone('llama_cap', [0, 0, 0])
+    m.box('llama_collar', [-5, -2, -4], [5, 0, 4], 'brass', 'llama_cap')
+    m.box('llama_pin', [-2, -4, -2], [2, -2, 2], 'brass', 'llama_cap')
     # the camel: origin at the jar's base, (0, -19.5, -11.5) in the head's space
     m.bone('camel', [0, 0, 0])
     m.box('camel_low', [-4, -21, -4], [4, -12, 14], 'woven', 'camel', part='camel_cuff')
     m.box('camel_column', [-4, -12, -4], [4, -2, 4], 'woven', 'camel', part='camel_cuff')
     m.box('camel_band', [-5, -8, -5], [5, -6, 5], 'band', 'camel')
     m.box('camel_band_low', [-5, -22, 5], [5, -11, 7], 'band', 'camel')
-    m.box('camel_collar', [-5, -2, -5], [5, 0, 5], 'brass', 'camel')
+    m.bone('camel_cap', [0, 0, 0])
+    m.box('camel_collar', [-5, -2, -5], [5, 0, 5], 'brass', 'camel_cap')
+    m.box('camel_pin', [-2, -4, -2], [2, -2, 2], 'brass', 'camel_cap')
     # stand-in: the wide jar on the collar
     m.group('standin_jar', None)
     m.box('sj_base', [-7, 0, -7], [7, 1, 7], 'stand', 'standin_jar')

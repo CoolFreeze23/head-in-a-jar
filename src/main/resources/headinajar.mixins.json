@@ -36,6 +36,7 @@
     "BrushableFindMixin",
     "BargeMixin",
     "DriedGhastCraftMixin",
+    "SalinePlacementMixin",
     "OversizeUseMixin",
     "OversizePickMixin"
   ],
@@ -43,6 +44,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "SalineRecipeBookMixin",
     "ModelPartMixin",
     "HumanoidModelCarryMixin",
     "GameRendererCarryMixin",

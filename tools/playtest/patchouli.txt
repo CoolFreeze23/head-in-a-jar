@@ -1,0 +1,79 @@
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 5
+fpscap 20 vsync 0
+wait 30
+give @s headinajar:surgical_steel_ingot
+wait 15
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/welcome 0
+wait 16
+mouse 0 0
+wait 4
+shot en_us_welcome_0
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/welcome 2
+wait 16
+mouse 0 0
+wait 4
+shot en_us_welcome_2
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/shopping_list 0
+wait 16
+mouse 0 0
+wait 4
+shot en_us_shopping_list_0
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/shopping_list 2
+wait 16
+mouse 0 0
+wait 4
+shot en_us_shopping_list_2
+press escape
+wait 5
+lang pt_br full
+wait 155
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/welcome 0
+wait 16
+mouse 0 0
+wait 4
+shot pt_br_welcome_0
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/welcome 2
+wait 16
+mouse 0 0
+wait 4
+shot pt_br_welcome_2
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/shopping_list 0
+wait 16
+mouse 0 0
+wait 4
+shot pt_br_shopping_list_0
+press escape
+wait 5
+/open-patchouli-book @s headinajar:handbook headinajar:orientation/shopping_list 2
+wait 16
+mouse 0 0
+wait 4
+shot pt_br_shopping_list_2
+press escape
+wait 5
+# Let the normal one-minute memo queue expire, then check the linked chair hint.
+wait 760
+press t
+wait 10
+shot pt_br_first_steel
+press escape
+# Only the chat translation is needed on the return trip.
+lang en_us
+wait 15
+press t
+wait 10
+shot en_us_first_steel
+press escape

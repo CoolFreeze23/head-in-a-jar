@@ -6,8 +6,12 @@ import net.minecraft.client.Screenshot;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -41,6 +45,9 @@ final class Frames {
     private long firstNanos;
     private long tick;
     private int stalled;
+    private int saved;
+    private long savedBytes;
+    private boolean checkpointWarned;
     private final List<String> csv = new ArrayList<>();
 
     Frames(List<String> report) {
@@ -61,6 +68,9 @@ final class Frames {
         this.frame = 0;
         this.stalled = 0;
         this.csv.clear();
+        this.saved = 0;
+        this.savedBytes = 0;
+        this.checkpointWarned = false;
         this.csv.add("frame,tick,partial,ms,stalled");
     }
 
@@ -97,6 +107,38 @@ final class Frames {
         csv.add(String.format(Locale.ROOT, "%d,%d,%.3f,%.1f,%s", frame, tick, event.getPartialTick().getGameTimeDeltaPartialTick(false),
                 (now - firstNanos) / 1e6, waited ? "1" : "0"));
         frame++;
+        // Keep the monotonic clock through an interrupted run. Image writers can finish
+        // out of order under pressure, so file modification dates aren't frame times.
+        if (frame % 20 == 0) checkpoint();
+    }
+
+    private void checkpoint() {
+        // Retry from the last complete batch, even if a failed write left part of a row.
+        // Bound catch-up work on the render thread after prolonged file contention.
+        int end = Math.min(csv.size(), saved + 1024);
+        long next;
+        try (FileChannel out = FileChannel.open(folder.resolve("frames.partial.csv"),
+                StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+            out.truncate(savedBytes).position(savedBytes);
+            String newline = System.lineSeparator();
+            ByteBuffer rows = StandardCharsets.UTF_8.encode(String.join(newline, csv.subList(saved, end)) + newline);
+            while (rows.hasRemaining()) {
+                if (out.write(rows) == 0) throw new IOException("Checkpoint write made no progress");
+            }
+            next = out.position();
+        } catch (IOException e) {
+            if (!checkpointWarned) {
+                report.add("frames " + name + " checkpoint failed, will retry: " + e);
+                checkpointWarned = true;
+            }
+            return;
+        }
+        savedBytes = next;
+        saved = end;
+    }
+
+    long elapsedMillis() {
+        return name == null || frame == 0 ? 0 : (System.nanoTime() - firstNanos) / 1_000_000L;
     }
 
     void stop() {

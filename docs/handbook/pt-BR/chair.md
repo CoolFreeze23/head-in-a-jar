@@ -17,8 +17,7 @@ profissional quanto a isso.
   frascos de **Soro Craniano**. Funis e canos podem abastecê-la. Os espaços vazios mostram o que vai neles. Um
   paciente cuja cabeça foi enxugada é cortado para um Pote Reduzido, seja qual for o pote carregado, e o pote carregado
   é gasto do mesmo jeito (veja [O Pote Reduzido](downsizing.md#o-pote-reduzido)).
-- **Energia**: 40.000 FE armazenados antes de começar. Ela guarda 50.000 e recebe até 2.000 FE por tique. Uma Pilha
-  Galvânica encostada nela é o fornecimento de costume.
+- **Alimente a cadeira** com uma [Pilha Galvânica](power.md#pilha-galvânica). De frente para a Pilha, coloque a cadeira no chão, bem em frente à base da Pilha. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia. A cadeira precisa de **40.000 FE** por padrão, guarda 50.000 e recebe até 2.000 FE por tique.
 - **Espaço** (esquerda e direita do ponto de vista do paciente sentado): o bloco à esquerda do assento e o bloco acima
   dele (a bandeja: com eles bloqueados, nem dá para colocar um pote), o bloco da frente e os dois acima dele, o bloco
   da frente à esquerda a um e a dois de altura, e o espaço acima da cadeira.
@@ -100,12 +99,13 @@ o paciente a ouve abafada pela anestesia. Cada recusa dela é falada no máximo 
 
 *Um memorando chegando: a primeira vez que você é um pote sem Braço Manipulador.*
 
-Na primeira vez que algo importante acontece com você, a DOLORES manda um recado: uma linha no chat, "[Memorando]
-DOLORES: ...", com um bipe. São sete, e cada um vem uma vez por jogador, para sempre:
+A DOLORES manda uma mensagem no chat com um bipe. Veja dez dos 63 memorandos. A maioria chega uma vez por jogador. Se outro funcionário sumir, ela pode avisar de novo.
 
 | Quando | O que ela diz |
 |---|---|
-| Seu primeiro dia | Junte um lingote de ferro, farinha de osso e carvão. Funda a mistura e pegue o aço para aprender a receita da cadeira. |
+| Seu primeiro dia | Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o aço. Veja **Dia de Integração** em Progressos. |
+| Perdeu o manual ao morrer antes de obter aço | Para repor o [manual](book.md), junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Você ainda pode seguir Dia de Integração. |
+| Primeiro lingote de aço | Abra o livro de receitas na bancada, mostre todas as receitas e procure **27-B** para ver a cadeira. |
 | Em segurança após a primeira operação | DOLORES sugere projetos pendentes. Contrate um porco adulto, centrifugue uma amostra de vaca ou coloque um Pórtico. As opções são independentes. |
 | Conectado, com a cabeça deixada para trás (na bandeja, no chão ou acoplada) | Teste **Trocar** perto da cadeira e tenha um Kit de Sutura à mão. A Bolsa de Cabeça poupa soro na estrada. Um Berço ligado cuida da cabeça em casa. |
 | Conectado, com a cabeça deixada abaixo de um quarto do soro | Quando acabar, o vidro racha, e aí a morte é de verdade: use Soro Craniano nela, ou carregue-a. |
@@ -114,9 +114,7 @@ DOLORES: ...", com um bipe. São sete, e cada um vem uma vez por jogador, para s
 | Sua primeira montaria num hospedeiro | A sincronia sobe uns 5% por minuto; a primeira habilidade abre em 50% (**Habilidade**), a segunda em 75%. **Agachar** faz você descer. |
 | Seu primeiro mecha montado | Está na plataforma: **Trocar** para o pote e **Usar** no mecha para entrar; segure **Agachar** e **Menu do pote** para sair. |
 
-Cada memorando cita suas teclas do jeito que você as configurou. Com o Patchouli instalado, um link "[Manual]" no fim
-abre o manual na página que explica mais. Memorandos são uma cortesia, não uma exigência: `memos = false` na
-configuração do cliente os desliga (um memorando perdido assim não é enviado de novo depois).
+Os nomes das teclas seguem a sua configuração. Com o Patchouli instalado, clique em **[Manual]** quando o link aparecer para abrir a página correspondente. O memorando que sugere projetos de vários departamentos vem sem link. Para desligar os memorandos, use `memos = false` na configuração do cliente. Os avisos únicos que você perder não serão reenviados.
 
 ---
 

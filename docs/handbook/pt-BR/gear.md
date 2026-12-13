@@ -12,7 +12,7 @@ Compare a capacidade dos potes, o alcance dos óculos e as melhorias da Câmera 
 
 | Pote | Receita | Limites |
 | --- | --- | --- |
-| **Pote de Suporte Vital** | lingote de cobre; vidro, bola de slime, vidro; lingote, redstone, lingote | **Espaços** 3<br>**Carga** 100 kFE<br>**Soro** 1.000 mB<br>**Vidro** 10 |
+| **Pote de Suporte Vital** | Lingote de cobre no centro da fileira de cima. No meio, vidro dos dois lados de uma bola de slime ou favo de mel. Embaixo, redstone entre dois lingotes. | **Espaços** 3<br>**Carga** 100 kFE<br>**Soro** 1.000 mB<br>**Vidro** 10 |
 | **Pote Compacto** | um Pote de Suporte Vital sozinho na grade (e de volta) | **Espaços** 3<br>**Carga** 100 kFE<br>**Soro** 1.000 mB<br>**Vidro** 10 |
 | **Pote de Suporte Vital Reforçado** | fragmento de netherita; vidro fumê, Pote de Suporte Vital, vidro fumê; obsidiana. À prova de fogo | **Espaços** 5<br>**Carga** 250 kFE<br>**Soro** 1.500 mB<br>**Vidro** 20 |
 | **Pote de Suporte Vital Executivo** | casco de shulker, Chip Sináptico, casco de shulker; bloco de ouro, Pote Reforçado, bloco de ouro. À prova de fogo | **Espaços** 7<br>**Carga** 500 kFE<br>**Soro** 2.000 mB<br>**Vidro** 30 |
@@ -81,7 +81,7 @@ apagam. A Carcaça Blindada protege você. Dois segundos entre arremessos.
 ## Bolsa de Cabeça, Kit de Sutura, Remendo de Vidro
 
 - **Bolsa de Cabeça**: duas linhas e seis couros. Carrega sua cabeça (veja Carregando a cabeça).
-- **Kit de Sutura**: linha, bola de slime, pepita de ferro e um Frasco de Soro, sem forma fixa. Empilha até 16.
+- **Faça um Kit de Sutura** com linha, pepita de ferro, um Frasco de Soro e uma bola de slime ou favo de mel em qualquer ordem. Empilha até 16.
   Recoloca sua cabeça.
 - **Remendo de Vidro**: um painel de vidro e uma bola de slime, sem forma fixa. Empilha até 16. Conserta 5 pontos de
   vidro. **Use** no ar enquanto carrega a cabeça ou como pote com um Braço, **Use** na sua cabeça pousada, ou ponha no

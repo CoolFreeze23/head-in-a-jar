@@ -62,6 +62,16 @@ public final class LabScreens {
         private static final int[] COLOURS = {0xFF55C060, 0xFF3F9BE4, 0xFFE0B030, 0xFFE05050};
         private final List<Integer> calls = new ArrayList<>();
         private int seenSeed = -1;
+        // Leave the slot and arrow clear on the left and the panel border clear on the right.
+        private static final int INFO_X = 80;
+        private static final int INFO_WIDTH = 88;
+
+        private void prompt(GuiGraphics g, String key, int y, int color) {
+            for (var line : font.split(Component.translatable(key), INFO_WIDTH)) {
+                g.drawString(font, line, INFO_X, y, color, false);
+                y += font.lineHeight;
+            }
+        }
 
         public SequencerScreen(LabMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title);
@@ -126,13 +136,13 @@ public final class LabScreens {
             var stack = menu.slots.get(0).getItem();
             EntityType<?> species = GeneticsItems.species(stack);
             if (species == null) {
-                g.drawString(font, Component.translatable("gui.headinajar.sequencer.insert"), 80, 20, 0x404040, false);
+                prompt(g, "gui.headinajar.sequencer.insert", 20, 0x404040);
                 return;
             }
             // the strand: called bases solid, the next one blinking, the rest dim
             int[] bases = LabMachines.Sequencer.bases(seed);
             for (int i = 0; i < bases.length; i++) {
-                int x = 80 + i * 7, y = 20;
+                int x = INFO_X + i * 7, y = 20;
                 boolean done = i < calls.size(), next = i == calls.size();
                 int colour = done ? (calls.get(i) == bases[i] ? COLOURS[bases[i]] : 0xFF202020) : next && (System.currentTimeMillis() / 300) % 2 == 0 ? 0xFFFFFFFF : COLOURS[bases[i]] & 0x80FFFFFF;
                 g.drawString(font, String.valueOf(LETTERS.charAt(bases[i])), x, y, colour, false);
@@ -140,9 +150,15 @@ public final class LabScreens {
             List<Gene> genes = com.coolfreeze23.headinajar.genetics.Samples.genes(stack);
             Map<Gene, Float> lib = GeneArchive.clientLibrary;
             int y = 32;
-            if (genes.isEmpty()) g.drawString(font, Component.translatable("gui.headinajar.sequencer.nothing"), 80, y, 0x804040, false);
+            if (genes.isEmpty()) prompt(g, "gui.headinajar.sequencer.nothing", y, 0x804040);
             for (Gene gene : genes) {
-                g.drawString(font, geneName(gene) + " " + Math.round(lib.getOrDefault(gene, 0f)) + "%", 80, y, 0x204060, false);
+                String label = geneName(gene) + " " + Math.round(lib.getOrDefault(gene, 0f)) + "%";
+                float scale = Math.min(1f, (float) INFO_WIDTH / font.width(label));
+                g.pose().pushPose();
+                g.pose().translate(INFO_X, y, 0);
+                g.pose().scale(scale, scale, 1);
+                g.drawString(font, label, 0, 0, 0x204060, false);
+                g.pose().popPose();
                 y += 9;
                 if (y > 48) break;
             }

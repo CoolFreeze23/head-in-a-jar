@@ -53,7 +53,7 @@ Head Office recognises six forms of employee, plus one carrying arrangement. Fin
 | Pick up items | Yes |
 | Open blocks | All |
 | Portals | Yes |
-| **Swap** | Become a jar where you stand |
+| **Swap** | Press **Home** by default to enter the jar without setting it down. On foot, you wake beside your body if there’s room. |
 | Dying | Your body becomes a corpse, you become a jar on the spot |
 
 ## Jar (and Compact Jar)

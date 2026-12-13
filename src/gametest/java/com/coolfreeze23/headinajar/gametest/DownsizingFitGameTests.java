@@ -139,8 +139,16 @@ public class DownsizingFitGameTests {
             h.fail("listing the host fits: " + e);
         }
         long reduced = names.stream().filter(n -> n.contains(".reduced")).count();
-        // the nine vanilla small bodies, the copper golem, and both nautiluses with their shell and mouth
-        h.assertTrue(reduced == 14, "small fittings in the mod: " + reduced + " (" + names + ")");
+        // Nine small bodies, twelve close-fitting collars, the copper golem and both nautiluses with shell and mouth.
+        for (String species : List.of("enderman", "creeper", "zombie", "husk", "drowned", "skeleton", "stray",
+                "parched", "piglin", "creaking", "villager", "witch")) {
+            JsonObject full = fit(h, species);
+            JsonObject small = fit(h, species + ".reduced");
+            assertSmallFit(h, species + ".reduced", "minecraft:" + species);
+            h.assertTrue(small.get("seat").equals(full.get("seat")), species + " changed shoulder position");
+            h.assertTrue(!small.get("pieces").equals(full.get("pieces")), species + " still wears full-size clips");
+        }
+        h.assertTrue(reduced == 26, "small fittings in the mod: " + reduced + " (" + names + ")");
         h.assertTrue(names.size() > 50, "host fits read: " + names.size());
         h.succeed();
     }

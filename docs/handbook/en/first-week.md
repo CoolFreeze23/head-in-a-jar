@@ -6,32 +6,20 @@ Gather supplies, power the chair and get from your first ingot to your first mec
 
 [Day 1: Surgical Steel and parts](#day-1-surgical-steel-and-parts) · [Day 2: power and saline](#day-2-power-and-saline) · [Day 3: the kit](#day-3-the-kit) · [Day 4: the operation](#day-4-the-operation) · [Day 5: living with it](#day-5-living-with-it) · [Day 6: when it goes wrong](#day-6-when-it-goes-wrong) · [Day 7: what's next](#day-7-whats-next)
 
-A walkthrough from a fresh world to your first jarred week. Every new employee is handed the **Employee Handbook**
-on their first day. Check the hotbar first, then the inventory. A lost copy is a book and a
-**Surgical Steel Blend**, shapeless. The advancement tab **Orientation Day** is open from your first moment, and each
-step there says what to do next (see [Advancements](advancements.md)); DOLORES pages you in chat the first time
-something new happens (see [Memos from DOLORES](chair.md#memos-from-dolores)).
-
 ## Day 1: Surgical Steel and parts
 
-Open the **recipe book** at a crafting table to find the blend. Pick up one Surgical Steel Ingot to unlock the chair and its parts. At a crafting table, show all recipes and search for **27-B** to find the Separation Chair directly. Your inventory grid is too small for this recipe.
+1. **Make one blend.** Combine **1 iron ingot, 1 bone meal and 1 coal or charcoal** in any order in your inventory grid. You get a **Surgical Steel Blend**.
+2. **Collect your steel.** Smelt the blend in a furnace for 10 seconds or a blast furnace for 5 seconds. Take the **Surgical Steel Ingot** to unlock the chair and its parts.
+3. **Find the chair.** Open the recipe book at a **crafting table**. Show **all recipes**, including ones with missing ingredients. Search **27-B** for the Separation Chair. The chair needs a 3×3 grid.
+4. **Look up the parts.** Clear the search between names. Start with **Neuro-Copper Wire**, **Lens** and **Servo**. Pick the plain Lens with an amethyst shard between two glass blocks. Then find **Excision Head** and **Booth Console**.
 
-You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust. Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Open or place an Assembly Gantry for frames and basic parts. Pick up a frame for tools and a power core for electronics.
-
-**Follow your own route.** Open Advancements (default **L**) and hover over the icons. The packing list tracks the jar, goggles and Collar Cam across separate pickups. Keep four saline bottles for the operation. An earned icon stays earned if you use the supplies.
-
-| Pick up or use | What appears next |
-| --- | --- |
-| Life Support Jar | Cradle, Relay Mast and saline machines |
-| Staff Lanyard or Time Clock | Human Resources and staff equipment |
-| Syringe, then Centrifuge | Research Division, sample tools, then lab machines |
-| Surgical Saw or Jarred Head | Head Office and stations for jarred heads |
-| Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
-| Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
+**Need directions?** Open [Advancements](advancements.md) (**L** by default) and hover over **Orientation Day**. Check your hotbar and inventory for the [Employee Handbook](book.md). A book plus one **unsmelted** blend makes a replacement. [DOLORES](chair.md#memos-from-dolores) also sends tips in chat.
 
 **A shortcut for missing parts.** Look for an amber jar sign in the woods or grasslands. A new [Field Office](book.md#closed-branches) has a furnace and crafting table. Its barrel always has **four amethyst shards** for the lenses and **one charcoal** to smelt the blend. A Returns Kiosk has **two slimeballs**, enough to seal both the jar and the Suture Kit. You can also use honeycomb for either seal.
 
-**One operation, including a Head Satchel and a Galvanic Pile.** You can gather everything in the Overworld. These counts include the materials for three pistons, the repeater, shears, glass pane and bottles.
+### Shopping list for one operation
+
+These totals include your **first ingot**, a Head Satchel, a Galvanic Pile and the materials for three pistons, a repeater, shears, a glass pane and bottles. Everything comes from the Overworld.
 
 | Gather | Amount |
 | --- | --- |
@@ -39,16 +27,14 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 | Hardware | 5 more iron ingots, 14 copper ingots, 21 redstone dust and 4 amethyst shards |
 | Glass and fabric | 19 glass blocks, 8 leather, 2 string and 3 white wool |
 | Saline and seals | Water, 2 sugar, 2 kelp or seagrass and 1 slimeball or honeycomb |
-| Power | 11 rotten flesh. Use one to build the Pile and save ten for the chair. |
+| Power | 11 rotten flesh or 15 raw fish. Use one to build the Pile and save the rest for the chair. |
 | Basics | Wood, cobblestone, stone and extra smelting fuel |
 
 **Build three pistons**, one lever, a pair of shears and a repeater. Turn six glass blocks into panes and three into bottles. Keep the other ten blocks whole. Save Nether quartz, gold, lapis, diamonds, ender pearls, netherite scrap, obsidian and tinted glass for later upgrades.
 
 **Optional insurance.** Pick up a Suture Kit to earn **Return Policy** before you sign. Fill the third bottle with water and combine it with **1 extra sugar, 1 redstone dust and 1 kelp or seagrass** for a third batch of saline. Add **1 extra string, 1 iron nugget and 1 spare slimeball or honeycomb** to one of those two bottles. You’ll have four bottles for the chair and one spare. Keep the kit in your inventory.
 
-1. Mix an iron ingot, bone meal and coal or charcoal in any arrangement to make **Surgical Steel Blend**. Smelt it for 10 seconds or blast it for 5 seconds to get a **Surgical Steel Ingot**. Nine ingots make a **Block of Surgical Steel**, and back.
-2. The parts. In every recipe on this page, "ingot" on its own means a Surgical Steel Ingot, and "gap" an empty
-   square.
+**Make the parts.** Smelt **24 blends in total**. Turn nine of the ingots into a **Block of Surgical Steel** for the Excision Head. You can craft the block back into ingots. In the recipes below, “ingot” alone means a Surgical Steel Ingot and “gap” means an empty square.
 
 | Part | Recipe |
 |---|---|
@@ -60,10 +46,14 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 ## Day 2: power and saline
 
 - **Build the [Galvanic Pile](power.md#galvanic-pile).** Put one rotten flesh, spider eye, raw meat or raw fish in the center. Put wire above and below it and fill both side columns with copper ingots. Leave a block clear above the Pile.
-- **Feed the Pile.** The center ingredient is spent in crafting. Use more fuel on the Pile to generate charge. At default settings, ten rotten flesh, seven spider eyes or fourteen raw meat or fish power one operation. Check the charge with an empty hand.
+- **Feed the Pile.** Crafting uses up the center ingredient. The Pile takes as much of the stack in your hand as fits, so split off your fuel before using it. Ten rotten flesh supply **40,000 FE**, enough for one operation by default. Seven spider eyes, fourteen raw fish or fourteen pieces of raw meat supply **42,000 FE**. An empty hand checks the Pile’s own store. Once the chair is connected, watch the chair’s power bar.
 - **Mix Cranial Saline.** Combine a water bottle, sugar, redstone and kelp or seagrass in any order. Each batch makes two bottles. Make two batches for the chair or three if you’re packing a Suture Kit.
 
 ## Day 3: the kit
+
+**Carry-On Allowance** tracks the jar, goggles and Collar Cam across separate pickups. An earned icon stays earned if you use the supplies. Reserve the four saline bottles separately.
+
+You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust.
 
 | Item | Recipe | What it is for |
 |---|---|---|
@@ -78,12 +68,10 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 1. Make the **Excision Head** (a Block of Surgical Steel on top; servo, lens, shears; a redstone block below) and the
    **Booth Console** (wire, glass pane, wire; ingot, repeater, ingot; wire below), then the **Separation Chair**
    (white wool, Excision Head, white wool; ingot, white wool, ingot; Booth Console, servo, lever).
-2. Place the chair against the lower half of your Galvanic Pile. It needs **40,000 FE**: ten rotten flesh, about 100 seconds of
-   burning.
+2. Face the Galvanic Pile. Place the chair on the ground directly in front of its base. The chair faces you.
 3. Keep the room clear (left as the patient sits): the block to the left of the seat and the one above it (the jar tray), the block in front and
    the two above it, the front-left block one and two up, and the space above the chair.
-4. **Use** the chair to sit down; its console opens. Load the jar, the goggles, the Collar Cam and four bottles of
-   saline. Hold the **Sign** button for two seconds.
+4. **Use** the chair to sit down. Load the jar, goggles, Collar Cam and four bottles of saline. Watch the chair’s power bar. The Pile can read zero while it transfers power. At **40,000 FE** (about 100 seconds on ten rotten flesh), hold **Sign** for two seconds.
 5. To cancel, press **Sneak** before five seconds. You keep the parts and lose a quarter of the power (10,000 FE by default). After five seconds, DOLORES finishes.
 
 You stand up in your own headless body, seeing through the Collar Cam. Your head is in its jar on the chair's tray,
@@ -95,8 +83,9 @@ points to your head.
 
 - **Pick your head up.** With the Head Satchel on you, **Use** your jar. An empty hand hugs it in front of you; hold
   anything and it goes on your back. A carried head always has a perfect link and drinks no saline.
+- **Want to set it down?** Select the Head Satchel in your hotbar and press **Sneak + Use**.
 - **Or dock it** in a Life Support Cradle, filled with saline and powered. A docked head is safe and kept topped up.
-- **Swap** between body and head whenever you like. Back into the body needs a link above 20%.
+- Press **Swap** (**Home** by default) to enter the jar, even while carrying it. Press it again with a signal above 20% to return to your body.
 - **Feed the head.** A set-down head slowly drinks saline: 1 mB every 12 seconds, about 3 hours 20 minutes for a full
   basic jar. From your body, **Use** Cranial Saline on it. In jar form, the **Jar menu** has a feed slot for Saline Bottles, Glass Patches and redstone (5,000 FE a
   dust, 45,000 a block). A **Charging Dock** charges a jar standing on it.
@@ -104,14 +93,25 @@ points to your head.
 
 ## Day 6: when it goes wrong
 
-Lost the signal? When you wake in your jar, look for your body. Use **Drive** to roll slowly, or fit **Wheels** for half walking speed. The [Courier](life-support.md#the-courier) shows the fee and time in the **Jar menu**. Even 0 FE gets you a rescue.
+Lost the signal? When you wake in your jar, look for your body. Press **Drive** (**V** by default) to tip the jar and roll slowly. The optional **Wheels** module lets you move at half walking speed. The [Courier](life-support.md#the-courier) shows the fee and time in the **Jar menu**. Even 0 FE gets you a rescue.
 
-- **Living body.** Press **Swap** when you have a signal, or use a Suture Kit on your body to reattach.
+- **Living body.** Press **Swap** when your signal is above 20%, or use a Suture Kit on your body to reattach.
 - **Corpse.** Dismount and press **Use** normally on your own corpse as a jar. A kit in either inventory is used automatically. You get your empty jar back.
 - **No kit.** The belongings open. Take the parts and craft a kit, or [sacrifice your jar](life-support.md#emergency-reattachment). To confirm the sacrifice, close the inventory, empty both hands and **Sneak + Use** the same corpse within 15 seconds of opening it. You keep the modules.
 - **Let go** in the Jar menu causes a real death. You respawn whole. HR classifies this as a separate procedure.
 
 ## Day 7: what's next
+
+Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Open or place an Assembly Gantry for frames and basic parts. Pick up a frame for tools and a power core for electronics.
+
+| Pick up or use | What appears next |
+| --- | --- |
+| Life Support Jar | Cradle, Relay Mast and saline machines |
+| Staff Lanyard or Time Clock | Human Resources and staff equipment |
+| Syringe, then Centrifuge | Research Division, sample tools, then lab machines |
+| Surgical Saw or Jarred Head | Head Office and stations for jarred heads |
+| Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
+| Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
 
 - **Borrow a body.** Make a **Surgical Saw**, wear a creature down to half its health or less and saw its head
   off. As a jar, **Use** the standing body to climb on. See [Hostile Takeover](hosts.md).

@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Abasteça com corpo ou use um funil.$(br)$(l)FE por item$()$(li)Carne podre 4.000$(li)Olho de aranha 6.000$(li)Carne ou peixe cru 3.000$(br2)Sem cozidos. Para a cadeira, 10 carnes podres dão 40 kFE em 100 s.",
+      "text": "Use a mão ou funil. Entra tudo que couber da pilha na mão. Divida antes.$(br)$(l)FE por item$()$(li)Carne podre 4.000$(li)Olho de aranha 6.000$(li)Carne ou peixe cru 3.000$(br)10 carnes podres dão 40 kFE em 100 s.",
       "title": "Alimente a Pilha"
     }
   ]

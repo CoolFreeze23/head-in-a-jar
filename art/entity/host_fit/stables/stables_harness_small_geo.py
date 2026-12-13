@@ -31,6 +31,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import saddlery  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'ghast_looks', 'kit'))
 import bbkit  # noqa: E402
 
@@ -61,6 +63,7 @@ def harness(m, sp, d):
     fz = d['front'] - d['seat']
     m.box(p + 'breast', [-w, -BACK - 3, fz - 1], [w, -BACK - 1, fz], 'leather', sp)
     if d['girth'] is not None:
+        saddlery.chest(m, sp, d, -BACK, small=True)
         g0 = d['girth'] - d['seat']
         for side, sx in (('l', 1), ('r', -1)):
             x0, x1 = sorted((sx * w, sx * (w + 1)))
@@ -82,7 +85,7 @@ def socket(m):
 
 
 def build():
-    m = bbkit.Model('stables_harness_small', MATS, budget=len(SPECIES) + 1, tex_w=64, glass=('glass_s',))
+    m = bbkit.Model('stables_harness_small', MATS, budget=len(SPECIES) + 1, tex_w=128, glass=('glass_s',))
     m.separate_roots = True
     for sp, d in SPECIES.items():
         harness(m, sp, d)

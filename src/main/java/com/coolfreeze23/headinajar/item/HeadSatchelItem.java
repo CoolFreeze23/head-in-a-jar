@@ -25,6 +25,13 @@ public class HeadSatchelItem extends Item {
         super(properties);
     }
 
+    /** Show the reverse action right when the jar leaves the world. Respect remapped controls. */
+    public static void packed(ServerPlayer player) {
+        player.displayClientMessage(Component.translatable("message.headinajar.satchel_pickup",
+                Component.translatable("item.headinajar.head_satchel"), Component.keybind("key.sneak"),
+                Component.keybind("key.use")), true);
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);

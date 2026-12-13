@@ -118,10 +118,12 @@ pequeno só dele, cortado na medida do pé do Pote Reduzido, e você fica onde e
   alto que o buraco.
 - Uma cabeça em tamanho real num corpo pequeno continua na sua canga de tamanho real. Ninguém é encolhido para caber
   na mobília.
+- O pessoal que anda de pé recebe um gorjal mais estreito. O enderman mantém as hastes violetas e o creeper,
+  as quatro presilhas de cobre. A empresa se recusou a reduzir o número de presilhas.
 - Todo outro corpo encaixado mantém o seu encaixe, e a cabeça enxugada fica numa **Bucha de Redução**: uma bucha de
   latão que reduz o soquete ao tamanho dela. Um corpo sem encaixe próprio também ganha a bucha.
-- O Jade diz qual: "Encaixe: Arreio de Pequenos Animais, Modelo Reduzido (cabeça enxugada)", "Encaixe: Canga para
-  Tamanho Real (cabeça em tamanho real)", "Encaixe: Canga do Depósito Equino, com Bucha de Redução".
+- O Jade diz qual: "Encaixe: Arreio de Pequenos Animais, Modelo Reduzido (cabeça enxugada)", "Encaixe: Colar
+  Antiexplosão Acolchoado (cabeça em tamanho real)", "Encaixe: Canga do Depósito Equino, com Bucha de Redução".
 
 <img src="../../images/before_after_cat.gif" width="420" alt="Um gato malhado carrega um Pote de Suporte Vital de tamanho normal numa canga alta de latão; de um quadro para o outro vira um Pote Reduzido pequeno numa bandeja baixa de latão nas costas do gato">
 <img src="../../images/bat_after_turn.gif" width="400" alt="Um morcego com uma cabeça enxugada faz uma curva voando, o pote pequeno nivelado no receptor da Cúpula Sonar e as duas cornetas de latão em cima">

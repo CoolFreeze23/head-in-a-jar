@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Fuel by hand in a body or by hopper.$(br)$(l)FE per item$()$(li)Rotten flesh 4,000$(li)Spider eye 6,000$(li)Raw meat or fish 3,000$(br2)No cooked food. For the chair, 10 rotten flesh give 40 kFE in 100 s.",
+      "text": "Use fuel or a hopper. It takes all that fits from your hand. Split the stack first.$(br)$(l)FE per item$()$(li)Rotten flesh 4,000$(li)Spider eye 6,000$(li)Raw meat or fish 3,000$(br)10 rotten flesh give 40 kFE in 100 s.",
       "title": "Feed the Pile"
     }
   ]

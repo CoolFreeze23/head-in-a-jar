@@ -2,11 +2,11 @@
 
 # Manual do jogador
 
-**Primeiro dia?** [Veja a lista de compras](first-week.md#dia-1-aço-cirúrgico-e-peças). Já está no pote? [Recupere o corpo](life-support.md#recolocando-a-cabeça).
+**Primeiro dia?** [Faça seu primeiro lingote de aço](first-week.md#dia-1-aço-cirúrgico-e-peças). Já está no pote? [Recupere o corpo](life-support.md#recolocando-a-cabeça).
 
 ## Seu primeiro dia
 
-- **[Instalar o mod](../../../README.pt-BR.md#instalação)** — Escolha a prévia ou a versão estável, baixe o GeckoLib e confira a versão do servidor.
+- **[Instalar o mod](../../../README.pt-BR.md#instalação)** — Importe o perfil da versão 0.8.5 ou instale o JAR e o GeckoLib. Use as mesmas versões do servidor.
 - **[Começar em um mundo novo](first-week.md)** — Junte os materiais, ligue a cadeira e vá do primeiro lingote ao primeiro mecha.
 - **[Encontrar uma filial fechada](book.md#filiais-fechadas)** — Reconheça a placa de pote, use o pincel e siga a pista da DORIS.
 - **[Preparar a operação](chair.md)** — Confira o espaço em volta da cadeira, preencha os quatro espaços e descubra por que a DOLORES não deixa você assinar.

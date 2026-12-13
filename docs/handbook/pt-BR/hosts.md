@@ -6,7 +6,7 @@ Suba num hospedeiro, aumente a sincronia para liberar habilidades e saia antes q
 
 [A Serra Cirúrgica](#a-serra-cirúrgica) · [Subindo e descendo](#subindo-e-descendo) · [Encaixes de hospedeiro](#encaixes-de-hospedeiro) · [Pescoços de Vigia e Suportes de Concha](#pescoços-de-vigia-e-suportes-de-concha) · [Conduzindo](#conduzindo) · [O Aperto de Mão Neural](#o-aperto-de-mão-neural) · [Sincronia](#sincronia) · [Frescor e apodrecimento](#frescor-e-apodrecimento) · [O HUD do hospedeiro](#o-hud-do-hospedeiro) · [Habilidades](#habilidades) · [A galinha sem cabeça](#a-galinha-sem-cabeça) · [A Esteira de Bem-Estar Corporativo](#a-esteira-de-bem-estar-corporativo) · [A Mula-sem-cabeça](#a-mula-sem-cabeça)
 
-![Três hospedeiros, cada um levando um pote no seu próprio encaixe: uma vaca com um suporte de latão preso em volta do corpo, um enderman com o pote numa bandeja escura sobre os ombros e um morcego pendurado sob a bandeja de latão do pote](../../images/hosts.png)
+![Potes presos ao suporte de latão com correias de uma vaca, às hastes violetas de um enderman e às presilhas de cobre de um creeper](../../images/hosts.png)
 
 Uma criatura sem cabeça continua andando, desde que alguém conduza. A Noggin & Sons chama isso de **hospedeiro**.
 O alguém é você.
@@ -120,10 +120,10 @@ o pote. Os animais não foram consultados.
 |---|---|---|
 | Estábulo & Currais | cavalo, burro, mula | **Canga do Depósito Equino**: o pescoço fica, o crânio não. O pote vai no alto do pescoço numa canga de couro rebitada |
 | | lhama, camelo, camelo-múmia | **Colar da Caravana**: um pescoço tecido de reposição, com o pote em cima |
-| | vaca, ovelha, porco, cabra, urso-polar | **Suporte de Laticínios e Suínos**: um suporte onde ficava a cabeça e uma cinta em volta do peito para segurá-lo ali |
+| | vaca, ovelha, porco, cabra, urso-polar | Correias laterais de couro prendem o **Suporte de Laticínios e Suínos** à cinta em volta do peito |
 | | gato, jaguatirica, raposa, lobo, galinha | **Arreio de Pequenos Animais**: o pote em tamanho real numa canga da empresa, nivelado quando o animal se senta |
 | Pessoal | zumbi, zumbi-do-deserto, afogado, esqueleto, errante, ressecado, piglin, rangedor | **Gorjal de Pessoal**: uma placa nos ombros com o pote encaixado. Enferrujado para os mortos, polido para os vivos, dourado para os piglins, de madeira para o rangedor |
-| | enderman | **Gorjal de Pessoal, Pescoço Longo** |
+| | enderman | O **Gorjal de Pessoal, Pescoço Longo** se bifurca nos ombros. Duas faixas violetas sobem até o pote |
 | | aldeão, bruxa | **Gorjal de Pessoal, de Túnica** |
 | Manutenção | golem de ferro | **Colar de Caldeira da Manutenção**: o pote descido até um colar de caldeira rebitado nos ombros |
 | | golem de cobre | **Suporte de Cobre da Manutenção**: uma plataforma com faixas de perigo sobre os ombros |
@@ -134,7 +134,7 @@ o pote. Os animais não foram consultados.
 | | aranha das cavernas | **Correame do Anexo Aracnídeo, Modelo Caverna** |
 | | lula, lula brilhante | **Vedação de Manto da Ala Marinha**: uma tampa de borracha vedada sobre o manto e presa com braçadeiras. Água entra, água sai |
 | | golfinho | **Colar de Casco da Ala Marinha**: um nariz de aço rebitado onde ficava a cabeça, uma sela de latão e um medidor de profundidade |
-| | creeper | **Colar Antiexplosão Acolchoado**: couro acolchoado em volta do pé do pote, sob uma faixa de aviso. Se ele explodir, o pote sobe, não sai voando |
+| | creeper | Quatro presilhas de cobre mantêm o **Colar Antiexplosão Acolchoado** bem justo na base do pote. A grade tem cara de creeper. Quando ele explode, o pote sobe |
 | | blaze | **Anel com Escudo Térmico**: de ladrilhos, apoiado nas varas, com um dissipador pendurado na fumaça |
 | | breeze | **Gaiola Amarrada**: de latão, encaixada no alto do vento, com um cabo descendo até um peso |
 | | sapo | **Sela de Sapo**: uma bandeja de latão que esconde o sapo inteiro, menos as pernas |
@@ -146,7 +146,7 @@ o pote. Os animais não foram consultados.
 | Divisão Marítima | náutilo, náutilo zumbi | o **Suporte de Concha** ou o **Suporte de Boca** (veja a mesma seção) |
 
 O camelo-múmia, o ressecado, o rangedor, o golem de cobre, o ghast feliz e os náutilos precisam do Vanilla Backport.
-Uma cabeça enxugada ganha um encaixe pequeno num corpo pequeno e uma Bucha de Redução num grande (veja [Cabeças
+Uma cabeça enxugada recebe um encaixe próprio quando disponível. Nos demais casos, recebe uma Bucha de Redução (veja [Cabeças
 enxugadas em hospedeiros](downsizing.md#cabeças-enxugadas-em-hospedeiros)).
 
 - **Onde você fica.** Só o desenho acompanha o corpo: onde você vai montado, de onde vê e onde pode ser atingido é o

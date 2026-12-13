@@ -5,6 +5,11 @@
     1.4941,
     0
   ],
+  "neck_reduced": [
+    0,
+    1.4941,
+    0
+  ],
   "blood": "arcane",
   "decay_per_minute": 2.0,
   "attributes": {},

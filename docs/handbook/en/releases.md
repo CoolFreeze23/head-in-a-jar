@@ -2,7 +2,16 @@
 
 # Release notes
 
-**[Return Policy · 0.8.4-branches.4 prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.4)** brings more ways to gather supplies, recover your body and complete the company archive. [See the advancement guide](advancements.md).
+## [0.8.5 · Orientation Day](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
+
+**Current stable release.** [Download the mod](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) · [Import the profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Installation guide](../../../README.md#install)
+
+- Follow [Orientation Day](advancements.md) in Advancements. Pick up your first Surgical Steel ingot to unlock the [Separation Chair](chair.md). Search **27-B** at a crafting table with all recipes visible.
+- Explore new terrain for [closed branches](book.md#closed-branches). Field Offices stock amethyst, Returns Kiosks stock slimeballs and DORIS has a few calls on file.
+- The Galvanic Pile tooltip explains how to split the stack before feeding it. The saline recipe uses water bottles, and the consent form stays clear of the signing bar while you hold the button.
+- [Mob hosts](hosts.md) get revised jar fittings. Switching to a carried jar checks for a safe landing beside your body.
+
+## Earlier releases
 
 Read the illustrated notes by version or search the [complete changelog](../../../CHANGELOG.md).
 

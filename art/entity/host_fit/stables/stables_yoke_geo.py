@@ -14,13 +14,12 @@ the same mesh, smaller in their renderers):
   bridle pieces are its children, so they can be hidden while the neck stays.
 - The neck's top centre is (0, -6, 1.5) in that part; its top face is 4 x 7 px.
 
-Two bones, each a separate piece in the game:
+Three bones, each a separate piece in the game:
 - `yoke`, in the neck's own frame (origin at the neck's top centre, y up along the neck, front -Z): a leather cap
   6 x 6 x 9 over the top 5 px of the neck (1 px proud of the cut, so the cap's crown is its own face), and two
   straps 1 x 5 x 2 down the neck's sides under it.
-- `socket`, level at rest (origin at the jar's base centre): a brass plate 10 x 1 x 10 and a 5 x 4 x 6 riser under it
-  that runs down into the cap. The cap's crown leans with the neck, so its back edge stands 2.25 px over its centre:
-  the plate's underside clears it, and the riser fills the wedge between plate and cap.
+- `socket`, on the neck, holds a brass riser and a pair of steel cheeks with brass pivot pins.
+- `crown`, on the seat, keeps the 10 x 1 x 10 plate level with the jar as the neck leans.
 The jar stands on the plate (the seat, 1 px above the riser's top), held by its bayonet ring. Nothing enters the jar,
 and the jar is not scaled.
 
@@ -31,6 +30,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import saddlery  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'ghast_looks', 'kit'))
 import bbkit  # noqa: E402
 
@@ -42,7 +43,7 @@ PLATE, RISER = 5, (2.5, 3)
 
 
 def build():
-    m = bbkit.Model('stables_yoke', MATS, budget=2, tex_w=64, glass=('glass_s',))
+    m = bbkit.Model('stables_yoke', MATS, budget=3, tex_w=64, glass=('glass_s',))
     m.separate_roots = True
     m.bone('yoke', [0, 0, 0])
     w, d, l = CAP
@@ -51,7 +52,11 @@ def build():
         x0, x1 = sorted((sx * 2, sx * 3))
         m.box('strap_' + side, [x0, -d - 5, -1], [x1, -d, 1], 'leather', 'yoke', part='yoke')
     m.bone('socket', [0, 0, 0])
-    m.box('plate', [-PLATE, -1, -PLATE], [PLATE, 0, PLATE], 'brass', 'socket')
+    # The pivot follows the neck. Its cap follows the jar's stabilised frame.
+    saddlery.buckle(m, 'socket', 2.5, -3.5, 0)
+    m.bone('crown', [0, 0, 0])
+    m.box('kit_iron_pivot', [-2, -2, -2], [2, -1, 2], 'steel', 'crown')
+    m.box('plate', [-PLATE, -1, -PLATE], [PLATE, 0, PLATE], 'brass', 'crown')
     m.box('riser', [-RISER[0], -5, -RISER[1]], [RISER[0], -1, RISER[1]], 'brass', 'socket')
     # stand-ins for the review renders: the neck (in the yoke's frame) and the wide jar (in the socket's)
     m.group('standin_neck', None)

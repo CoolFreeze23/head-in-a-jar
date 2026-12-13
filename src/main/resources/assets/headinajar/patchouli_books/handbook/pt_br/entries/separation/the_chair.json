@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "Encoste na base da Pilha ou use $(l:headinajar:facilities/sharing_power)outra fonte$(/l). Deixe a esquerda livre."
+      "text": "De frente para a Pilha, ponha no chão junto à base ou use $(l:headinajar:facilities/sharing_power)outra fonte$(/l)."
     },
     {
       "type": "patchouli:text",
@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Após 12 s, você sai no corpo. A cabeça fica na bandeja à esquerda ou num Berço vazio a até 3 blocos.$(br2)Com a Bolsa de Cabeça no inventário, use o pote para pegá-lo. Guarde o recibo.",
+      "text": "Após 12 s, olhe na bandeja à esquerda ou num Berço vazio a até 3 blocos.$(br2)Com a Bolsa de Cabeça no inventário, use o pote para pegá-lo. Selecione a bolsa e use-a agachado para pôr o pote no chão.",
       "title": "Retire a cabeça"
     },
     {

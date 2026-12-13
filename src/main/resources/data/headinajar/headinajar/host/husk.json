@@ -5,6 +5,11 @@
     1.6602,
     0
   ],
+  "neck_reduced": [
+    0,
+    1.6602,
+    0
+  ],
   "blood": "grave",
   "decay_per_minute": 2.0,
   "attributes": {},

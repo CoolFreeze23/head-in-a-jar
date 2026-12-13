@@ -52,13 +52,15 @@ viradas para o norte. Tudo o que elas guardavam é mantido.
 
 **Monte a Pilha.** Preencha as duas colunas laterais da bancada com seis lingotes de cobre. No centro, ponha um dos combustíveis da tabela, com um Fio de Neurocobre acima e outro abaixo. A receita consome essa unidade.
 
-**Alimente a cadeira.** Com o corpo, use a Pilha com mais combustível na mão. O espaço aceita uma pilha de um único tipo. Também dá para abastecer com funil. As quantidades abaixo consideram uma operação de 40.000 FE na configuração padrão, sem outras máquinas puxando energia.
+**Alimente a cadeira.** No corpo, separe a quantidade de combustível desejada e use-a na Pilha. Ela recebe da sua mão tudo que couber no espaço de combustível, que aceita um tipo de item por vez. Também dá para abastecer com funil. As quantidades abaixo consideram uma operação de 40.000 FE na configuração padrão, sem outras máquinas puxando energia.
 
-| Combustível para o centro ou para queimar | FE por unidade | Unidades para queimar por operação |
-| --- | ---: | ---: |
-| Carne podre | 4.000 | 10 |
-| Olho de aranha | 6.000 | 7 |
-| Carne crua ou peixe cru | 3.000 | 14 |
+| Combustível | FE por unidade | Unidades para queimar | Total de FE |
+| --- | ---: | ---: | ---: |
+| Carne podre | 4.000 | 10 | 40.000 |
+| Olho de aranha | 6.000 | 7 | 42.000 |
+| Carne crua ou peixe cru | 3.000 | 14 | 42.000 |
+
+De frente para a Pilha, coloque a [cadeira](chair.md#do-que-ela-precisa) no chão, bem em frente à base da Pilha. Deixe espaço à esquerda de quem se senta para a bandeja. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia.
 
 - Ela queima 20 FE por tick para o próprio estoque de 50.000 FE e divide a energia igualmente, até 1.000 FE por tick
   para cada uma, entre as máquinas encostadas na sua metade de baixo. **Usar** com a mão vazia mostra a carga e o

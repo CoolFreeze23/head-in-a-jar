@@ -5,6 +5,11 @@
     1.5625,
     0
   ],
+  "neck_reduced": [
+    0,
+    1.5625,
+    0
+  ],
   "blood": "marrow",
   "decay_per_minute": 2.0,
   "attributes": {

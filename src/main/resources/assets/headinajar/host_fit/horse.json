@@ -99,6 +99,14 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "geo": "stables_yoke",
+      "texture": "stables_yoke",
+      "bones": [
+        "crown"
+      ],
+      "seat": true
     }
   ],
   "head": false

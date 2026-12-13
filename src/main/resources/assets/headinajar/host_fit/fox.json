@@ -41,6 +41,14 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "geo": "stables_harness",
+      "texture": "stables_harness",
+      "bones": [
+        "turntable"
+      ],
+      "seat": true
     }
   ]
 }

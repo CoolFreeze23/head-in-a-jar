@@ -43,17 +43,14 @@ public final class CollarRing {
         return LayerDefinition.create(mesh, 64, 32).bakeRoot().getChild("ring");
     }
 
-    /**
-     * Draws the ring under a hosted jar. The pose is the jar's (base at the origin, facing the host's way); {@code seatedAt}
-     * is when this client saw it seat, or null.
-     */
-    public static void render(PoseStack pose, MultiBufferSource buffers, int light, Entity host, boolean small, float pt) {
+    /** Draws the square ring with the jar's turn plus the quarter-turn seating motion, in model radians. */
+    public static void render(PoseStack pose, MultiBufferSource buffers, int light, boolean small, float twist) {
         if (wide == null) {
             wide = ring(16);
             compact = ring(13);
         }
         ModelPart ring = small ? compact : wide;
-        ring.yRot = twist(host, pt);
+        ring.yRot = twist;
         pose.pushPose();
         pose.scale(-1, -1, 1);
         pose.translate(0, -1.501f, 0);

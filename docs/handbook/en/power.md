@@ -50,13 +50,15 @@ they held is kept.
 
 **Build the Pile.** Put six copper ingots in the two outside columns of a crafting table. In the middle column, place a Neuro-Copper Wire above and below any one fuel from the table. The recipe consumes that piece.
 
-**Power the chair.** As a body, use the Pile with more fuel in hand. Its slot takes one stack of a single kind. A hopper works too. These amounts assume the default 40,000 FE operation and no other machines drawing power.
+**Power the chair.** As a body, use the Pile with more fuel in hand. The Pile queues as much of the held stack as fits. Split it first if you want to save some. Its slot holds one stack of a single kind. A hopper works too. These amounts assume the default 40,000 FE operation and no other machines drawing power.
 
-| Fuel for the center or the burner | FE per item | Items to burn for one operation |
-| --- | ---: | ---: |
-| Rotten flesh | 4,000 | 10 |
-| Spider eye | 6,000 | 7 |
-| Raw meat or raw fish | 3,000 | 14 |
+| Fuel | FE per item | Items to burn | Total FE |
+| --- | ---: | ---: | ---: |
+| Rotten flesh | 4,000 | 10 | 40,000 |
+| Spider eye | 6,000 | 7 | 42,000 |
+| Raw meat or raw fish | 3,000 | 14 | 42,000 |
+
+Face the Pile and place the [chair](chair.md#what-it-needs) on the ground directly in front of its base. Leave room on the patient’s left for the tray. Watch the chair’s power bar. The Pile can read zero while transferring energy.
 
 - It burns 20 FE a tick into its own 50,000 FE store, and shares it evenly, up to 1,000 FE a tick each, among the
   machines touching its lower half. **Use** it with an empty hand to see its charge and fuel.

@@ -4,13 +4,14 @@ speck of rust or sculk comes from a hash of the texel's place on the model.
     python art/entity/host_fit/personnel/paint_personnel.py            # writes every sheet
     python art/entity/host_fit/personnel/paint_personnel.py --check    # repaints in memory and compares with the files
 
+The rusted, gilt, wood and polished finishes also come in a _small cut with a clasp on the bib.
 Writes, under textures/entity/host_fit/ (one texel to a pixel of the model):
 - personnel_gorget_rusted.png (the gorget, for the dead): grey iron gone to rust, blooms on the plate, streaks run
   down the lames from rusted rivets.
 - personnel_gorget_gilt.png (the gorget, for the piglin): brass, lit rims, bright rivets, a little tarnish.
 - personnel_gorget_wood.png (the gorget, for the creaking): planks with their grain, two iron bands nailed across.
 - personnel_gorget_polished.png (the robed gorget, for villagers and witches): bright steel, a brass rim, brass rivets.
-- personnel_gorget_tall.png (the tall gorget, for endermen): blued steel with a violet enamel inlay.
+- personnel_gorget_tall.png and personnel_gorget_tall_small.png (the tall gorget, for endermen): blued steel with a violet enamel inlay.
 - personnel_boiler_collar.png: riveted steel drum, a lit rim, a dark floor plate, a brass pressure gauge.
 - personnel_copper_bracket.png: a steel deck with a hazard edge and copper rivets, the carrier frame, the battery box.
 - personnel_ravager_cage.png: steel posts and hoop, a tread-plate floor with a hazard-striped edge, bolted bands.
@@ -76,23 +77,30 @@ def end_rivets(f, lit, dark):
 
 
 # --- the gorgets -------------------------------------------------------------------------------------------------
-GORGET_PARTS = ('plate', 'lame1', 'lame2', 'lame3', 'neck', 'yoke', 'bib')
-
-
 def gorget(geo, out, field, lit, dark, deep, rivet_lit, rivet_dark, extra=None):
     S = sheet(geo)
-    for n in GORGET_PARTS:
-        if n not in S.cubes:
-            continue
+    for n in S.names(''):
         for f in S.faces(n):
             slab(f, field, lit, dark, deep)
             if n in ('plate', 'yoke') and f.side == 'up':
                 corners(f, rivet_lit, rivet_dark)
-            if n.startswith('lame') or n == 'bib':
-                if f.side in ('north', 'south'):
+            if n.startswith('lame') and f.side in ('north', 'south'):
+                if n == 'lame1' or not geo.endswith('_small'):
                     end_rivets(f, rivet_lit, rivet_dark)
             if extra:
                 extra(S, n, f)
+            if n.startswith('rim_') and f.side in P.SIDES and f.W >= 9:
+                # Narrow folded tabs over the ends of each band.
+                for c in (1, f.W - 2):
+                    f.col(c, rivet_dark)
+                    f.put(c, 0, rivet_lit)
+            if n == 'bib' and f.side == 'north':
+                # A square buckle with an open centre.
+                f.fill(rivet_dark)
+                f.row(0, rivet_lit)
+                f.col(0, rivet_lit)
+                f.put(1, 1, deep)
+                f.put(2, 1, rivet_lit)
     miss = S.missing()
     assert not miss, (out, miss)
     OUT[out] = S.img
@@ -136,22 +144,49 @@ def grain(S, n, f):
 
 def brass_rim(S, n, f):
     """The polished gorget: the plate's edge a brass band."""
-    if n == 'plate' and f.side in P.SIDES:
+    if (n == 'plate' or n.startswith('rim_')) and f.side in P.SIDES:
         f.fill('b3')
         f.row(0, 'b4')
 
 
-def inlay(S, n, f):
-    """The tall gorget: a violet enamel line round the plate's top and along each lame's middle."""
-    if n == 'plate' and f.side == 'up':
-        for c in range(2, f.W - 2):
-            f.put(c, 2, 'v2')
-            f.put(c, f.H - 3, 'v2')
-        for r in range(2, f.H - 2):
-            f.put(2, r, 'v2')
-            f.put(f.W - 3, r, 'v2')
-    elif n.startswith('lame') and f.side in P.SIDES and f.H >= 2:
-        f.row(f.H - 1, 'v1')
+def tall_gorget(name='personnel_gorget_tall'):
+    """Obsidian shoes and two fine violet lines. Leave the black between them unpainted by highlights."""
+    S = sheet(name)
+    for n in S.names(''):
+        for f in S.faces(n):
+            f.fill('r1')
+            if f.side == 'up':
+                f.fill('s2')
+            elif f.side == 'down':
+                f.fill('r0')
+            elif n.startswith('claw'):
+                f.fill('v1')
+                f.row(0, 'v3')
+                f.row(f.H - 1, 'v0')
+            elif n.startswith('fork'):
+                f.fill('s2')
+                f.col(0, 'v2')
+                f.row(f.H - 1, 'v0')
+            elif n.startswith('socket'):
+                if f.W == 3:
+                    f.rows(['s1 s3 s1', 'v1 v4 v1', 'r0 v1 r0'])
+                else:
+                    f.row(0, 's3')
+            elif n.startswith('shoe'):
+                f.row(0, 's2')
+                if f.W == 6:
+                    f.row(1, 'v2', 1, 5)
+            elif n == 'seal' and f.side == 'north':
+                f.rows(['s2 v1 v1 s2', 'v2 v4 v3 v2', 'r0 v1 v1 r0'])
+            elif n == 'collar' and f.W == 9:
+                f.row(0, 'v1')
+            elif n == 'nape' and f.side == 'south':
+                f.col(0, 'v1')
+                f.put(0, 3, 'v3')
+            elif n.startswith('rail') or n == 'cradle':
+                f.fill('s1')
+    assert not S.missing(), S.missing()
+    OUT[name + '.png'] = S.img
 
 
 # --- the golems ---------------------------------------------------------------------------------------------------
@@ -377,11 +412,17 @@ def saddle_plate():
 
 
 def paint_all():
-    gorget('personnel_gorget', 'personnel_gorget_rusted.png', 's2', 's3', 's1', 's0', 'b2', 'b0', rust)
-    gorget('personnel_gorget', 'personnel_gorget_gilt.png', 'b3', 'b4', 'b1', 'b0', 'b5', 'b1', tarnish)
-    gorget('personnel_gorget', 'personnel_gorget_wood.png', 'q2', 'q3', 'q1', 'q0', 's4', 's0', grain)
-    gorget('personnel_gorget_robe', 'personnel_gorget_polished.png', 's3', 's5', 's2', 's1', 'b4', 'b1', brass_rim)
-    gorget('personnel_gorget_tall', 'personnel_gorget_tall.png', 's1', 's3', 's0', 's0', 'v4', 'v0', inlay)
+    for cut in ('', '_small'):
+        def finish(material, *palette, robe=False):
+            geo = 'personnel_gorget_robe' if robe else 'personnel_gorget'
+            gorget(geo + cut, 'personnel_gorget_' + material + cut + '.png', *palette)
+
+        finish('rusted', 's2', 's3', 's1', 's0', 'b2', 'b0', rust)
+        finish('gilt', 'b3', 'b4', 'b1', 'b0', 'b5', 'b1', tarnish)
+        finish('wood', 'q2', 'q3', 'q1', 'q0', 's4', 's0', grain)
+        finish('polished', 's3', 's5', 's2', 's1', 'b4', 'b1', brass_rim, robe=True)
+    tall_gorget()
+    tall_gorget('personnel_gorget_tall_small')
     boiler_collar()
     copper_bracket()
     copper_bracket_small()

@@ -14,7 +14,7 @@ paint_personnel.py.
   shoulders, the Saddle Plate on the sniffer's back.
 
 The heads go as before (each model's head part, and everything on it: hats, noses, ears, horns, tendrils, overlays).
-Every jar keeps the bayonet ring; each fitting is built round it.
+Reduced gorgets hold the nine-pixel jar foot directly. Their seats stay at the full cut's height.
 """
 import os
 import sys
@@ -69,7 +69,7 @@ FITS = dict([
     fit_kit.entry('witch', bones=BONES, render_scale=0.9375,
                   **_seated('personnel_gorget_robe', 'personnel_gorget_polished', 'body', (0, -1.5, 0))),
     # the tall cut: the shoulders at y -14, the seat 5 px over them on the neck
-    fit_kit.entry('enderman', bones=BONES,
+    fit_kit.entry('enderman', bones=BONES, collar='none',
                   **_seated('personnel_gorget_tall', 'personnel_gorget_tall', 'body', (0, -19, 0))),
     # the creaking: the standard cut in wood on its upper body, over its head's old block (x -7..-1, top y -6) and
     # clear of its left shoulder's spike (x 5..8, up to y -9) beside the ring
@@ -91,6 +91,23 @@ FITS = dict([
                   **_seated('personnel_saddle_plate', 'personnel_saddle_plate', 'root/bone/body', (0, -11.5, -11))),
 ])
 
+def _reduced_gorget(make):
+    """Inherit the full cut's body chain, seat and neck. The whole gorget sits in the jar's rigid frame
+    so husks and robed staff have the same clearance around the foot as the standard body.
+    """
+    def reduced():
+        fit = make()
+        piece, = fit['pieces']
+        cup = dict(geo=piece['geo'] + '_small', texture=piece['texture'] + '_small', seat=True)
+        return dict(fit, size='reduced', collar='none', pieces=[cup])
+
+    return reduced
+
+
+for _species in ('zombie', 'husk', 'drowned', 'skeleton', 'stray', 'parched', 'piglin', 'creaking', 'villager', 'witch'):
+    _entity, _make = FITS[_species]
+    FITS[_species + '.reduced'] = (_entity, _reduced_gorget(_make))
+
 # a downsized head on the copper golem: the first cut's bracket brought back round the Reduced Jar, its plate where the
 # first cut's was and the jar a pixel over it in a steel cup (drawn in the seat's own frame); no seat scale
 _name, _made = fit_kit.entry('copper_golem', access='root', bones=BONES, size='reduced', collar='none',
@@ -99,6 +116,13 @@ _name, _made = fit_kit.entry('copper_golem', access='root', bones=BONES, size='r
                                      dict(geo='personnel_copper_bracket_small', bones=['socket'], seat=True)])
 FITS[_name + '.reduced'] = _made
 
+# The narrow shoes ride at the same height as the wide ones.
+_name, _made = fit_kit.entry('enderman', bones=BONES, size='reduced', collar='none',
+                             seat=dict(path='body', at=(0, -19, 0)),
+                             pieces=[dict(geo='personnel_gorget_tall_small', seat=True)])
+FITS[_name + '.reduced'] = _made
+
 FITTINGS = ('personnel_gorget', 'personnel_gorget_robe', 'personnel_gorget_tall', 'personnel_boiler_collar',
             'personnel_copper_bracket', 'personnel_ravager_cage', 'personnel_sculk_collar', 'personnel_saddle_plate',
-            'personnel_copper_bracket_small')
+            'personnel_copper_bracket_small', 'personnel_gorget_tall_small',
+            'personnel_gorget_small', 'personnel_gorget_robe_small')

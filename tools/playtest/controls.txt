@@ -1,0 +1,75 @@
+@world survival
+@seed 51432024
+@gamemode survival
+@difficulty normal
+@observe 1
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+fpscap 20 vsync 0
+wait 10
+shot treetop
+branchsurvey
+wait 6
+hotbar 9
+click right
+wait 7
+shot cover
+at 272 166
+wait 4
+at 201 54
+wait 4
+shot opening
+at 272 166
+wait 4
+shot dayone
+at 272 166
+wait 4
+shot recipes
+at 272 166
+wait 4
+shot offices
+press escape
+wait 10
+give @s minecraft:sugar
+give @s minecraft:kelp
+give @s minecraft:redstone
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:healing"}]
+wait 10
+press e
+wait 10
+salinecheck wrong
+press escape
+give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:water"}]
+wait 10
+press e
+wait 10
+salinecheck fill
+wait 10
+salinecheck after
+shot saline
+press escape
+wait 4
+lang pt_br
+wait 65
+hotbar 9
+click right
+wait 6
+at 272 166
+wait 3
+at 201 54
+wait 5
+shot pt_opening
+press escape
+lang en_us
+wait 60
+kill @s
+wait 50
+shot death
+at 240 149
+wait 55
+shot respawn
+wait 860
+press t
+wait 5
+shot recovery
+press escape

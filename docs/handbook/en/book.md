@@ -4,7 +4,24 @@
 
 Find your first copy, craft another and check which extras Patchouli adds.
 
-[Where’s my copy?](#wheres-my-copy) · [Which edition do I have?](#which-edition-do-i-have) · [Which form do I need?](#which-form-do-i-need) · [Archives and extra entries](#archives-and-extra-entries)
+[Where’s my copy?](#wheres-my-copy) · [Which edition do I have?](#which-edition-do-i-have) · [Closed branches](#closed-branches) · [Which form do I need?](#which-form-do-i-need) · [Archives and extra entries](#archives-and-extra-entries)
+
+## Where’s my copy?
+
+You get the **Employee Handbook** the first time you join. Check the last open slot on your hotbar, then your inventory. If both were full, check the ground at your feet.
+
+**First day?** Open **Orientation → Welcome**. Combine one iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot. At a crafting table, show all recipes and search **27-B**. See [Your first week](first-week.md#shopping-list-for-one-operation) for the full list once you’ve found the recipe.
+
+**To make a replacement**, combine a book and a **Surgical Steel Blend** in any crafting grid. Use the blend before smelting it. Existing printed copies keep their original page order. You can also follow [Orientation Day](advancements.md) in Advancements without a handbook.
+
+## Which edition do I have?
+
+| Edition | How to navigate |
+| --- | --- |
+| Without Patchouli | Open page two and click a chapter name. Recipes are written out. |
+| With Patchouli | Choose an icon to browse items and illustrated recipes. Click **[Handbook]** when it appears in a DOLORES memo to jump to its entry, or run `/headinajar_handbook <entry>`. |
+
+Both editions follow your game language and key bindings. There are ten chapters and an appendix. The company is still looking for space for an index of the index.
 
 ## Closed branches
 
@@ -13,26 +30,11 @@ On new Overworld terrain, look for an amber jar with a green copper lid. Both th
 **Need directions?** A master cartographer can offer a Closed Branch Map for eight emeralds and a compass. Follow the cyan banner. It may point to an office or a kiosk, including a site another player has visited. Already rolled trades stay the same. No nearby branch means no offer.
 
 1. **Open the barrel.** Look beside the office chimney or around the side of the kiosk. Read the paper’s tooltip. Take the worn brush and the Surgical Steel Blend. Both sites have a few steel ingredients and wiring supplies. Offices always include **four amethyst shards** for lenses, along with workshop scraps and Galvanic Pile fuel. Kiosks always include **two slimeballs** for a jar and a spare Suture Kit, plus packing materials and a saline ingredient.
-2. **Answer the missed calls.** Press the stone button beside the office service window. Wait for it to pop back out, then press again. Press the front button at a Returns Kiosk once. Each call reads and files a different missing Personnel Record, up to **two from offices and one from kiosks per player**. Either order works. Further presses replay those calls. The third shelf is empty. The line is still open.
+2. **Answer the missed calls.** Press the stone button beside the office service window or the front button at a Returns Kiosk. One new call from DORIS, the former filing clerk, files a Personnel Record and earns **Prior Art**. At an office, wait for the button to pop back out and press again for another record. Each player can file **two records from offices and one from kiosks**, in either order. Further presses replay those calls. The third shelf is empty. The line is still open.
 3. **Brush the suspicious gravel.** Hold Use on the flecked gravel until the banner comes out. A shovel destroys the evidence. A shovel is also why the previous manager left.
 4. **Follow the files.** The person who brushed up the banner earns **Change of Address** once. The bonus stays if you hang the banner or give it away. Find the paper originals and finish the set in [trail ruins](#archives-and-extra-entries).
 
 **Someone got here first?** The buttons still work at a generated branch even after the barrel is empty and the gravel is gone. Each listener has a separate file. Moving a button home or visiting another office won’t give you extra records. Calls work in branches from earlier versions, too. An opened barrel won’t refill.
-
-## Where’s my copy?
-
-You get the **Employee Handbook** the first time you join. Check the last open slot on your hotbar, then your inventory. If both were full, check the ground at your feet.
-
-**To make a replacement**, combine a book and a **Surgical Steel Blend** in any crafting grid. Use the blend before smelting it. Existing printed copies keep their original page order.
-
-## Which edition do I have?
-
-| Edition | How to navigate |
-| --- | --- |
-| Without Patchouli | Open page two and click a chapter name. Recipes are written out. |
-| With Patchouli | Choose an icon to browse items and illustrated recipes. Click **[Handbook]** in a DOLORES memo to jump to its entry, or run `/headinajar_handbook <entry>`. |
-
-Both editions follow your game language and key bindings. There are ten chapters and an appendix. The company is still looking for space for an index of the index.
 
 ## Which form do I need?
 

@@ -6,22 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Boas-vindas à Noggin & Sons. Após a operação, você anda com o corpo e a cabeça fica num pote.$(br2)Consulte a $(l:headinajar:orientation/shopping_list)Lista de Compras$(/l). É mais fácil fabricar tudo enquanto ainda tem mãos."
+      "text": "Junte 1 lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o aço.$(br2)Na bancada, mostre todas as receitas. Busque $(l)27-B$() para achar a cadeira.$(br)Para depois, a $(l:headinajar:orientation/shopping_list)Lista de Compras$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "1. Funda 24 lingotes de aço.$(br)2. Abasteça a $(l:headinajar:facilities/galvanic_pile)Pilha Galvânica$(/l).$(br)3. Faça 4 frascos de $(l:headinajar:life_support/saline)Soro Craniano$(/l).$(br)4. Prepare $(l:headinajar:separation/the_chair)a cadeira$(/l) e assine.$(br2)Outra cópia? Junte livro e Mistura de Aço Cirúrgico.",
+      "text": "Abasteça a $(l:headinajar:facilities/galvanic_pile)Pilha Galvânica$(/l) com 10 carnes podres. Faça 4 frascos de $(l:headinajar:life_support/saline)Soro Craniano$(/l). Ponha soro, pote, óculos e Câmera de Colar $(l:headinajar:separation/the_chair)na cadeira$(/l).$(br2)Assine. A cabeça ganha um pote. O corpo mantém o emprego.",
       "title": "Primeiro dia"
     },
     {
       "type": "patchouli:text",
       "title": "Veja as receitas",
-      "text": "Pegue aço. Na bancada, mostre todas as receitas e procure 27-B para ver a cadeira.$(br2)Veja Dia de Integração nos Progressos. As ferramentas liberam receitas."
+      "text": "Busque uma peça por vez na bancada.$(li)Fio de Neurocobre$(li)Lente$(li)Servo$(li)Cabeçote de Excisão$(li)Console da Cabine$(br2)Use a Lente comum. Um fragmento de ametista entre dois blocos de vidro."
     },
     {
       "type": "patchouli:text",
       "title": "Filiais fechadas",
-      "text": "Procure a placa de pote. Abra o barril. Pincele o cascalho suspeito para achar o estandarte.$(br2)Aperte o botão da frente 2 vezes na Filial e 1 no quiosque. Até 3 fichas. DORIS ainda atende."
+      "text": "Procure o pote âmbar em campos ou matas. Abra o barril. Escove o cascalho para achar o estandarte.$(br2)Aperte o botão da frente para ouvir uma ficha. A filial tem outra ligação. O quiosque só tem uma."
     }
   ]
 }

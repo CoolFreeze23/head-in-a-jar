@@ -5,6 +5,11 @@
     1.1875,
     0
   ],
+  "neck_reduced": [
+    0,
+    1.1875,
+    0
+  ],
   "blood": "ichor",
   "decay_per_minute": 2.0,
   "attributes": {},

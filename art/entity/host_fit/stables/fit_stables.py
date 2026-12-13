@@ -9,7 +9,7 @@ each model's script has its numbers and read).
 - Dairy & Pork Division (goat, cow, sheep, pig, polar bear): a brass shelf and bib bolted where the head was, a girth
   band behind the front legs (stables_bracket). The seat rides the body.
 - Small Animals Unit (cat, ocelot, fox, wolf, chicken): the full-size jar on a carrying yoke strapped to the back,
-  a socket on a post over a cross-arm with a horn under each side of the jar, on a trestle over a leather pad, girth
+  a socket on a post over a cross-arm with supports under each side of the jar, on a trestle over a leather pad, girth
   and breast straps (stables_harness). The seat rides the body (a wolf's shoulders), the jar kept level in the
   socket as the animal sits.
 - A downsized head on the same five (`<species>.reduced`): the first cut's harness brought back round the Reduced
@@ -50,7 +50,8 @@ def _equine(species, scale, upright, texture='stables_yoke'):
         seat=dict(path='head_parts', at=seat, upright=upright),
         pieces=[dict(geo='stables_yoke', texture=texture, bones=['yoke'], path='head_parts', at=[0, top[1], top[2]],
                      rot=(30, 0, 0)),
-                dict(geo='stables_yoke', texture=texture, bones=['socket'], path='head_parts', at=seat)])
+                dict(geo='stables_yoke', texture=texture, bones=['socket'], path='head_parts', at=seat),
+                dict(geo='stables_yoke', texture=texture, bones=['crown'], seat=True)])
 
 
 # --- Caravan Department ----------------------------------------------------------------------------------------------
@@ -63,14 +64,16 @@ CAMEL_BONES = {'camel_husk': fit_kit.BONES['camel']}
 def _llama():
     seat = at('llama', 'head', LLAMA_SEAT)
     return fit_kit.entry('llama', seat=dict(path='head', at=seat, upright=0.7),
-                         pieces=[dict(geo='stables_cuff', bones=['llama'], path='head', at=seat)])
+                         pieces=[dict(geo='stables_cuff', bones=['llama'], path='head', at=seat),
+                                 dict(geo='stables_cuff', bones=['llama_cap'], seat=True)])
 
 
 def _camel(species, texture):
     bones = CAMEL_BONES if species != 'camel' else None
     seat = at(species, 'body/head', CAMEL_SEAT, bones)
     return fit_kit.entry(species, access='root', bones=bones, seat=dict(path='body/head', at=seat, upright=0.7),
-                         pieces=[dict(geo='stables_cuff', texture=texture, bones=['camel'], path='body/head', at=seat)])
+                         pieces=[dict(geo='stables_cuff', texture=texture, bones=['camel'], path='body/head', at=seat),
+                                 dict(geo='stables_cuff', texture=texture, bones=['camel_cap'], seat=True)])
 
 
 # --- Dairy & Pork Division --------------------------------------------------------------------------------------------
@@ -86,7 +89,7 @@ BRACKET = {
 
 def _bracket(species):
     bone, seat, scale = BRACKET[species]
-    return fit_kit.entry(species, render_scale=scale, seat=dict(path='body', at=list(seat), upright=0.8),
+    return fit_kit.entry(species, render_scale=scale, seat=dict(path='body', at=list(seat), upright=0 if bone == 'bear' else 0.8),
                          pieces=[dict(geo='stables_bracket', bones=[bone], path='body', at=list(seat))])
 
 
@@ -108,9 +111,11 @@ CHICKEN = dict(access=('fields', {'head': 'head', 'body': 'body', 'beak': 'beak'
 def _harness(species):
     bone, path, seat, scale = HARNESS[species]
     kw = CHICKEN if species == 'chicken' else {}
+    bearing = 'button' if species == 'chicken' else 'turntable'
     # a full-size jar, kept level in the yoke's socket (upright 1) as the back tips: walking, crouching, sitting
     return fit_kit.entry(species, render_scale=scale, seat=dict(path=path, at=list(seat), upright=1),
-                         pieces=[dict(geo='stables_harness', bones=[bone], path=path, at=list(seat))], **kw)
+                         pieces=[dict(geo='stables_harness', bones=[bone], path=path, at=list(seat)),
+                                 dict(geo='stables_harness', bones=[bearing], seat=True)], **kw)
 
 
 # a downsized head: the Reduced Jar in its cup, 3 px (model) over the back (the first cut's seats, 1 px higher for the
@@ -119,7 +124,7 @@ HARNESS_SMALL = {
     # species: (bone in the model, part, seat in model px, render scale, upright)
     'cat': ('cat', 'body', (0, 11, -3), 0.8, 0.85),
     'ocelot': ('cat', 'body', (0, 11, -3), 1.0, 0.85),
-    'fox': ('fox', 'body', (0, 10.5, 1.5), 1.0, 0.9),
+    'fox': ('fox', 'body', (0, 10.5, 1.5), 1.0, 0.75),
     'wolf': ('wolf', 'upper_body', (0, 7, -3), 1.0, 0.85),
     'chicken': ('chicken', 'body', (0, 10, -0.5), 1.0, 0),
 }

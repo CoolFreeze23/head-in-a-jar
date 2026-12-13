@@ -2,10 +2,13 @@ package com.coolfreeze23.headinajar.client.second;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.client.HostHeads;
+import com.coolfreeze23.headinajar.client.JarRenderer;
 import com.coolfreeze23.headinajar.client.JarredHeadRenderer;
 import com.coolfreeze23.headinajar.client.StaffBadge;
 import com.coolfreeze23.headinajar.client.body.CollarRing;
 import com.coolfreeze23.headinajar.client.copper.GolemLooks;
+import com.coolfreeze23.headinajar.client.hostfit.HostFit;
+import com.coolfreeze23.headinajar.client.hostfit.HostFitLayer;
 import com.coolfreeze23.headinajar.client.staff.HardHatModel;
 import com.coolfreeze23.headinajar.client.staff.WorkerLines;
 import com.coolfreeze23.headinajar.copper.Copper;
@@ -129,47 +132,55 @@ public final class SecondeeLayer {
         float bodyYaw = Mth.rotLerp(pt, host.yBodyRotO, host.yBodyRot);
         Player rider = Hosts.pilot(host);
         boolean seated = s.seated && rider == null;
-        boolean compact = rider != null ? rider.getData(ModRegistry.JAR_STATE).compact() : seated && s.compact;
+        JarRenderer.Shape shape = rider != null ? JarRenderer.shape(rider.getData(ModRegistry.JAR_STATE))
+                : seated ? JarRenderer.shape(s.jar) : JarRenderer.WIDE;
+        boolean reduced = shape.reduced();
+        boolean compact = shape == JarRenderer.COMPACT;
         Vec3 at = Hosts.neck(host).yRot(-bodyYaw * Mth.DEG_TO_RAD);
         pose.pushPose();
         // 0.8.4: a fitted host's collar is its fitting's seat, on the body part it follows, as drawn just now
-        boolean fitted = com.coolfreeze23.headinajar.client.hostfit.HostFit.atSeat(pose, host);
+        boolean fitted = HostFit.atSeat(pose, host);
         if (!fitted) {
             pose.translate(at.x, at.y, at.z);
             pose.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
         }
-        float twist = CollarRing.twist(host, pt);
-        // 0.8.4: a downsized head sits in a Reducer Bushing, not the ring (the fitting's layer draws it on a fitted host)
-        boolean reduced = seated && com.coolfreeze23.headinajar.form.Downsizing.reduced(s.jar);
-        if (reduced) compact = true;
-        if (reduced) {
-            if (!fitted) com.coolfreeze23.headinajar.client.hostfit.HostFitLayer.bushing(pose, buffers, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-        } else if (rider == null && !(fitted && com.coolfreeze23.headinajar.client.hostfit.HostFit.ringless(host))) CollarRing.render(pose, buffers, light, host, compact, pt);
-        CollarCanister.render(pose, buffers, light, compact, s.canister, twist);
+        LivingEntity pilot = rider != null ? rider : host;
+        float seatYaw = fitted ? HostFit.seatYaw(host, bodyYaw) : bodyYaw;
+        float yaw = Mth.wrapDegrees(Mth.rotLerp(pt, pilot.yHeadRotO, pilot.yHeadRot) - seatYaw);
+        float jarTurn = shape.jarTurn(yaw);
+        // The bayonet follows the square foot. A small cup, bushing or built-in bracket stays fixed to the host.
+        boolean ring = !reduced && !(fitted && HostFit.ringless(host));
+        float twist = ring ? CollarRing.twist(host, pt) + jarTurn : 0;
+        if (rider == null) {
+            if (ring) CollarRing.render(pose, buffers, light, compact, twist);
+            else if (reduced && !fitted && !HostFit.hasReduced(host.getType()))
+                HostFitLayer.bushing(pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        }
+        CollarCanister.render(pose, buffers, light, host, shape, ring, s.canister, twist);
         if (seated) {
+            boolean smallCollar = reduced || (compact && ring);
             // the badge turns with the ring (the ring's twist is about its own flipped axes: the other way round here)
             WorkerLines.Look look = WorkerLines.look(host);
             if (look != null && look.colour >= 0) {
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotation(-twist));
-                StaffBadge.Anchor badge = compact ? BADGE_COMPACT : BADGE_WIDE;
+                StaffBadge.Anchor badge = smallCollar ? BADGE_COMPACT : BADGE_WIDE;
                 int grade = WorkerNet.grade(look.bits);
                 StaffBadge.draw(pose, buffers, light, look.colour, grade, badge);
                 if (grade == Grades.TEAM_LEAD) StaffBadge.tie(pose, buffers, light, badge);
                 pose.popPose();
             }
             // 0.7.2 strikes: the Rep's rosette, the chant's bob (it moves the jar and hat drawn next) and the sign taped to the jar
-            com.coolfreeze23.headinajar.client.StrikeClient.collar(host, s, pose, buffers, light, compact, twist, pt);
-            jar(host, s, pt, pose, buffers, light, fitted ? com.coolfreeze23.headinajar.client.hostfit.HostFit.seatYaw(host, bodyYaw) : bodyYaw);
+            com.coolfreeze23.headinajar.client.StrikeClient.collar(host, s, pose, buffers, light, compact || reduced,
+                    smallCollar, twist, jarTurn, pt);
+            jar(host, s, pt, pose, buffers, light, yaw);
             hat(host, pose, buffers, light, reduced);
         }
         pose.popPose();
     }
 
     /** The jar and the head in it, looking where the host looks; dry, sunk and hanging. */
-    private static void jar(LivingEntity host, SecondeeClient.Seen s, float pt, PoseStack pose, MultiBufferSource buffers, int light, float bodyYaw) {
-        float headYaw = Mth.rotLerp(pt, host.yHeadRotO, host.yHeadRot);
-        float yaw = Mth.wrapDegrees(headYaw - bodyYaw);
+    private static void jar(LivingEntity host, SecondeeClient.Seen s, float pt, PoseStack pose, MultiBufferSource buffers, int light, float yaw) {
         float pitch = Mth.lerp(pt, host.xRotO, host.getXRot());
         JarredHeadRenderer.Extra extra = JarredHeadRenderer.Extra.NONE;
         if (s.dry) {

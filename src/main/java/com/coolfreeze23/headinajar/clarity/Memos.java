@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DOLORES's pager: seven memos, each sent once to each player the first time the moment it is about happens (the
+ * DOLORES's pager: memos, each sent once to each player the first time the moment it is about happens (the
  * moments a new employee is most likely to be lost in, or about to lose something). A memo is one chat line with a link
  * to the handbook entry that says more; the reader's client plays one beep for it, and can switch memos off
  * ({@code memos} in the client config). Which memos a player has had is kept in the part of their data that survives
@@ -129,7 +129,8 @@ public final class Memos {
         NEXT_JOBS(""),
         /** The three old cases are separate from the 77-species census. */
         SEALED_FILES("research/fossil_record"),
-        FIRST_STEEL("orientation/shopping_list");
+        FIRST_STEEL("orientation/shopping_list"),
+        LOST_HANDBOOK("orientation/welcome");
 
         public final String entry;
 
@@ -166,6 +167,8 @@ public final class Memos {
     static boolean resolved(ServerPlayer player, Memo memo) {
         JarState state = player.getData(ModRegistry.JAR_STATE);
         return switch (memo) {
+            case LOST_HANDBOOK -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
+                    || !Handbook.newEmployee(player) || earned(player, "steel") || Handbook.carries(player);
             case FIRST_STEEL -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
                     || earned(player, "chair") || earned(player, "signed") || earned(player, "separated");
             case NO_HANDS -> state.fitted(ModuleType.MANIPULATOR_ARM);
@@ -173,6 +176,13 @@ public final class Memos {
             case HEAD_LEFT, HEAD_DRYING -> state.form() == Form.BODY || state.carryingHead();
             default -> false;
         };
+    }
+
+    /** A lost book is still an ordinary drop. Give directions once, never a duplicate. */
+    public static void afterDeath(ServerPlayer player) {
+        if (!sent(player, Memo.LOST_HANDBOOK) && !resolved(player, Memo.LOST_HANDBOOK)) {
+            send(player, Memo.LOST_HANDBOOK);
+        }
     }
 
     static void check(ServerPlayer player, JarState state, boolean justAssembled) {
@@ -282,7 +292,7 @@ public final class Memos {
 
     /** The memo as its reader sees it: who it is from, the text, and the handbook entry that says more. */
     public static MutableComponent line(Memo memo, Object... args) {
-        if (memo == Memo.WELCOME) args = new Object[]{Component.keybind("key.advancements")};
+        if (memo == Memo.WELCOME || memo == Memo.LOST_HANDBOOK) args = new Object[]{Component.keybind("key.advancements")};
         MutableComponent text = Component.translatable("memo.headinajar.from").withStyle(ChatFormatting.GOLD)
                 .append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of(memo.key(), args).withStyle(ChatFormatting.WHITE));
         if (!memo.entry.isEmpty() && Handbook.patchouli()) {

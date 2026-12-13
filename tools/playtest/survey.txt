@@ -1,0 +1,7 @@
+@world survival
+@seed 10000
+@gamemode spectator
+@difficulty peaceful
+fpscap 20 vsync 0
+branchsurvey
+wait 10

@@ -6,12 +6,15 @@ Abra **Progressos** (**L** por padrão) e procure **Dia de Integração** pelo �
 
 [Dia de Integração](#dia-de-integração) · [Vida no Pote](#vida-no-pote) · [Recursos Humanos](#recursos-humanos) · [Pesquisa](#pesquisa) · [Divisão de Mechas](#divisão-de-mechas) · [Sede da Empresa](#sede-da-empresa)
 
-**Sua primeira meta é o Formulário 27-B.** A lista completa de materiais está em [Sua primeira semana](first-week.md).
+**Comece com um lingote.** Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote de aço. Mesmo sem o manual, você pode seguir os ícones. Para repor o manual, junte um livro e outra mistura antes de fundi-la.
 
-1. Misture um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote. Na **bancada**, mostre todas as receitas e procure **27-B**.
-2. Pegue o pote, os óculos Mk I e a Câmera de Colar. **Bagagem de Mão** registra cada peça, mesmo em visitas diferentes. Reserve **quatro frascos de soro** à parte.
-3. Alimente a Pilha Galvânica com dez unidades de carne podre. Na configuração padrão, dá para uma operação. Encoste a cadeira na base da Pilha e deixe livres a frente, a esquerda e a parte de cima.
-4. Para ganhar **Política de Devolução**, leve um Kit de Sutura no inventário. Ele é opcional e preserva o pote se o corpo morrer.
+1. Na **bancada**, mostre todas as receitas e procure **27-B** para ver a cadeira. Procure **Cabeçote de Excisão**, **Console da Cabine** e **Servo**, um por vez. Veja a [lista de compras](first-week.md#lista-de-compras-para-uma-operação) para conferir as quantidades.
+2. Pegue o Pote de Suporte Vital, os Óculos Retransmissores Mk I e a Câmera de Colar. **Bagagem de Mão** registra cada peça, mesmo em visitas diferentes. Reserve **quatro frascos de soro** à parte.
+3. Reserve uma unidade extra de combustível para fazer a Pilha Galvânica. Separe dez carnes podres (40.000 FE) ou catorze peixes crus (42.000 FE) e abasteça a Pilha. Ela aceita tudo que couber.
+4. De frente para a Pilha, coloque a cadeira no chão, bem em frente à base da Pilha. Deixe livres a esquerda de quem se senta, a frente e o espaço acima da cadeira. Na configuração padrão, acompanhe a barra de energia da cadeira até chegar a **40.000 FE**.
+5. Para ganhar **Política de Devolução**, leve um Kit de Sutura no inventário. Ele é opcional e preserva o pote se o corpo morrer.
+
+**Atalho opcional.** Procure a placa de pote âmbar em campos ou matas. Abra o barril para achar quatro fragmentos de ametista na Filial ou duas bolas de slime no Quiosque de Devoluções.
 
 O mod básico tem **93 conquistas** nas seis abas. O **Vanilla Backport** acrescenta 24 com a marca **VB**, chegando a **117**. O **Brazil Legends** acrescenta **Mula-sem-cabeça** quando a criatura está presente. Com as duas integrações, são **118** no total, incluindo 19 secretas recolhidas sob as respectivas abas.
 
@@ -37,7 +40,7 @@ Sente-se e carregue a bandeja quando a [cadeira](chair.md) estiver pronta. Visit
 | **Vagas Abertas** | Nervos de Aço | Pegue um Crachá de Funcionário, uma Seringa ou uma Serra Cirúrgica, ou coloque ou abra um Pórtico de Montagem. Basta uma dessas ações. |
 | **Encerramos as atividades** | Dia de Integração | Numa [filial fechada](book.md#filiais-fechadas), seja o primeiro a abrir o barril, escove o cascalho ou aperte o botão da frente. O botão funciona para cada visitante. |
 | **Mudança de endereço** | Encerramos as atividades | Escove você mesmo o cascalho suspeito da filial até sair o estandarte. Sua chance de achar fichas nas ruínas da trilha dobra. |
-| **Arte Rupestre** | Mudança de endereço | Encontre uma Ficha Funcional nas ruínas da trilha, leia uma emprestada ou ouça uma ficha inédita por telefone. O escritório oferece duas ligações e o quiosque, uma. |
+| **Arte Rupestre** | Mudança de endereço | Aperte o botão da frente na [Filial ou no quiosque](book.md#filiais-fechadas). Basta uma ligação inédita da DORIS, antiga responsável pelo arquivo. Na Filial, aperte de novo para ouvir outra ficha. Também vale achar uma ficha nas ruínas da trilha ou ler uma emprestada. |
 | **Arquivo Morto** | Arte Rupestre | Arquive as 12 [fichas](book.md#arquivos-e-capítulos-extras) diferentes da DORIS para receber a **Via dos liquidantes**, com 14 páginas. Agache e use uma ficha arquivada para rever o desfecho. |
 
 **Faltam fichas no arquivo?** Nas ruínas da trilha, você acha uma em até 20 escovações bem-sucedidas ou dez escavações com um farejador hospedeiro. Com **Mudança de endereço**, o limite cai para dez escovações ou cinco escavações. Cada escavação vale duas escovações. Pode alternar os métodos.
@@ -46,7 +49,7 @@ Sente-se e carregue a bandeja quando a [cadeira](chair.md) estiver pronta. Visit
 
 ## Vida no Pote
 
-Com o pote no chão, aperte **Trocar**. Abra o **Menu do pote** e instale um Braço Manipulador para ganhar duas conquistas de módulo de uma vez. Veja [suporte vital](life-support.md).
+Aperte **Trocar** (**Home** por padrão) para ir ao pote, mesmo enquanto carrega a cabeça. Com o sinal acima de 20%, você pode voltar ao corpo. Abra o **Menu do pote** e instale um Braço Manipulador para ganhar duas conquistas de módulo de uma vez. Veja [suporte vital](life-support.md).
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
@@ -55,7 +58,7 @@ Com o pote no chão, aperte **Trocar**. Abra o **Menu do pote** e instale um Bra
 | **Mãos à Obra** | Montagem Necessária | Instale um Braço Manipulador. Ele precisa de carga para funcionar. |
 | **De Cabeça Erguida** | Despesas de Viagem | Use uma Haste de Periscópio com a Câmera de Colar instalada. Para melhorar uma câmera avulsa, segure-a na mão secundária. |
 | **Na Tomada** | Mãos à Obra | Gaste um pouco de carga. Reponha com redstone no menu ou use uma Base de Recarga ou um Berço com energia. |
-| **Gestão Prática** | Vida no Pote | Com a Bolsa de Cabeça no inventário, aperte **Usar** no seu pote para carregá-lo. |
+| **Gestão Prática** | Vida no Pote | Com a Bolsa de Cabeça no inventário, aperte **Usar** no seu pote para carregá-lo. Para pôr o pote no chão, selecione a bolsa e aperte **Agachar + Usar**. |
 | **Despesas de Viagem** | Gestão Prática | Deixe a cabeça no Berço. Ao minerar, mantenha você e o minério a pelo menos 32 blocos do Berço na horizontal. Traga um item extraído até três blocos do [mesmo Berço](power.md#despesas-de-viagem) e receba 25 XP. |
 | **Já Tentou Desligar e Ligar de Novo?** | De Volta aos Ombros | Perca a conexão ao controlar o corpo. Após cinco segundos sem sinal, você volta ao pote. O Entregador pode buscar o corpo. |
 | **Cavaleiro Sem Cabeça** | Despesas de Viagem | Monte num cavalo, burro, mula, lhama ou camelo enquanto estiver conectado. |

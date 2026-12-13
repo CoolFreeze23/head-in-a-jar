@@ -5,6 +5,11 @@
     2.6875,
     0
   ],
+  "neck_reduced": [
+    0,
+    2.6875,
+    0
+  ],
   "blood": "ender",
   "decay_per_minute": 2.0,
   "attributes": {},

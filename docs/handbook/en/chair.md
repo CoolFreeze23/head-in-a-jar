@@ -17,8 +17,7 @@ professional about it.
   **Cranial Saline**. Hoppers and pipes can load it. Empty slots show what goes in them. A patient whose head was
   downsized is cut into a Reduced Jar whatever jar was loaded, and the loaded jar is spent all the same (see
   [The Reduced Jar](downsizing.md#the-reduced-jar)).
-- **Power**: 40,000 FE stored before it will start. It holds 50,000 and takes up to 2,000 FE a tick. A Galvanic Pile
-  touching it is the usual supply.
+- **Power** the chair with a [Galvanic Pile](power.md#galvanic-pile). Face the Pile and place the chair on the ground directly in front of its base. Watch the chair’s power bar. The Pile can read zero as it transfers energy. The chair needs **40,000 FE** by default, holds 50,000 and takes up to 2,000 FE a tick.
 - **Room** (left and right as the patient sits): the block to the left of the seat and the block above that (the tray: a jar can't even be loaded with them
   blocked), the block in front and the two above it, the front-left block one and two up, and the space above the chair.
 
@@ -96,12 +95,13 @@ slider; the patient hears her muffled through the anaesthetic. Her refusals are 
 
 *A memo arriving: the first time you are a jar without a Manipulator Arm.*
 
-The first time something important happens to you, DOLORES pages you: one line in chat, "[Memo] DOLORES: ...", with
-a beep. There are seven, and each comes once per player, ever:
+DOLORES sends a line in chat with a beep. Here are ten of her 63 memos. Most arrive once per player. She can page you again if another employee goes missing.
 
 | When | What she tells you |
 |---|---|
-| Your first day | Combine an iron ingot, bone meal and coal. Smelt the blend and collect the steel to learn the chair recipe. |
+| Your first day | Mix an iron ingot, bone meal and coal or charcoal. Smelt the blend and collect the steel. Look for **Orientation Day** in Advancements. |
+| You lose the handbook on death before collecting steel | A book plus an unsmelted Surgical Steel Blend makes another [handbook](book.md). You can still follow Orientation Day. |
+| First steel ingot | Open the recipe book at a crafting table, show all recipes and search **27-B** for the chair. |
 | Once you are safe after the first operation | DOLORES offers unfinished projects. Hire an adult pig, spin a cow sample or place a Gantry. These are independent choices. |
 | Linked, your head left behind (on the tray, set down or docked) | Try **Swap** near the chair and keep a Suture Kit handy. A Head Satchel saves saline on the road. A powered Cradle looks after your head at home. |
 | Linked, your set-down head under a quarter of its saline | When it runs out the glass cracks, then it is a real death: use Cranial Saline on it, or carry it. |
@@ -110,9 +110,7 @@ a beep. There are seven, and each comes once per player, ever:
 | Your first ride on a mob host | Sync grows about 5% a minute; the first ability opens at 50% (**Ability**), the second at 75%. **Sneak** gets you down. |
 | Your first mecha assembled | It is on the pad: **Swap** to your jar and **Use** the mecha to climb in; hold **Sneak** and **Jar menu** to get out. |
 
-Each memo names your keys as you have bound them. With Patchouli installed, a "[Handbook]" link at the end opens the
-handbook at the page that says more. Memos are a courtesy, not a requirement: `memos = false` in the client config
-turns them off (a memo missed that way is not sent again later).
+Key names follow your bindings. With Patchouli installed, click **[Handbook]** when it appears to open the related entry. The memo offering projects across departments has no link. Set `memos = false` in the client config to turn memos off. Missed one-time memos won’t be sent again.
 
 ---
 

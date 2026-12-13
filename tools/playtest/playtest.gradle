@@ -1,0 +1,9 @@
+allprojects { afterEvaluate { project ->
+    def run = project.neoForge.runs.smokeClient
+    run.systemProperty 'headinajar.smoke.out', System.getenv('FIT_CAPTURE')
+    run.systemProperty 'headinajar.smoke.script', System.getenv('FIT_FILE')
+    run.jvmArgument '-XX:ActiveProcessorCount=4'
+    // Full Patchouli locale reloads briefly retain both sets of client assets.
+    def books = System.getenv('FIT_FILE')?.endsWith('scenario.txt') && System.getenv('SMOKE_MODS') == 'noemf,novb'
+    run.jvmArgument(books ? '-Xmx2816m' : '-Xmx1650m')
+} }

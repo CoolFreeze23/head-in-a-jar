@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "One operation plus a Head Satchel. Skip the Nether.$(br2)$(l)From the mine$()$(li)29 iron ingots$(li)14 copper ingots$(li)24 coal$(li)21 redstone dust$(li)4 amethyst shards",
+      "text": "Make 1 ingot first. Find 27-B. Totals include that ingot and a Head Satchel.$(br2)$(l)From the mine$()$(li)29 iron ingots$(li)14 copper ingots$(li)24 coal or charcoal$(li)21 redstone dust$(li)4 amethyst shards",
       "title": "Form 1-A"
     },
     {
@@ -16,13 +16,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "An office has 4 shards, a kiosk 2 slimeballs. Honeycomb also seals jars and kits. Shear seagrass to replace kelp.$(br2)Mix iron, bone meal and coal or charcoal 24 times.",
+      "text": "An office has 4 amethyst shards, a kiosk 2 slimeballs. Honeycomb also seals jars and kits. Shear seagrass to replace kelp.$(br2)You can do it all in the Overworld.",
       "title": "First supplies"
     },
     {
       "type": "patchouli:smelting",
       "recipe": "headinajar:surgical_steel_ingot_from_smelting",
-      "text": "Smelt the 24 blends. Pack a Suture Kit too. Mix one spare saline, one string, one iron nugget and a slimeball or honeycomb."
+      "text": "Smelt 24 blends in total. For a Suture Kit, mix spare saline, string, an iron nugget and a slimeball or honeycomb."
     }
   ]
 }

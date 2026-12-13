@@ -143,7 +143,7 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        if (overSign(mouseX, mouseY)) {
+        if (!hold.holding() && overSign(mouseX, mouseY)) {
             List<Component> lines = new java.util.ArrayList<>(List.of(
                     Component.translatable("gui.headinajar.chair.form").withStyle(ChatFormatting.GOLD),
                     Component.translatable("gui.headinajar.chair.form.body", minecraft.player.getName()).withStyle(ChatFormatting.GRAY),

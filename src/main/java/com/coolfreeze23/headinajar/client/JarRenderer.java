@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.client.body.CollarRing;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -48,6 +49,16 @@ public final class JarRenderer {
         /** Which jar: {@link #KIND_WIDE}, {@link #KIND_COMPACT} or {@link #KIND_REDUCED}. */
         public boolean reduced() {
             return kind == KIND_REDUCED;
+        }
+
+        private float inside(float yaw) {
+            return Mth.clamp(yaw, -turn, turn);
+        }
+
+        /** The turn left over for the jar and its bayonet, in radians about the flipped model's Y axis. */
+        public float jarTurn(float relativeYaw) {
+            float yaw = Mth.wrapDegrees(relativeYaw);
+            return (yaw - inside(yaw)) * Mth.DEG_TO_RAD;
         }
     }
 
@@ -174,7 +185,7 @@ public final class JarRenderer {
         bells = null;
         lidParts = null;
         wheelParts = null;
-        com.coolfreeze23.headinajar.client.body.CollarRing.reset();
+        CollarRing.reset();
         com.coolfreeze23.headinajar.client.body.JarLife.reset();
     }
 
@@ -232,7 +243,8 @@ public final class JarRenderer {
                 com.coolfreeze23.headinajar.client.hostfit.HostFitLayer.bushing(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(player, 0));
         } else if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && player.getVehicle() != null && !state.tipped()
                 && !(fitted && com.coolfreeze23.headinajar.client.hostfit.HostFit.ringless(player.getVehicle()))) {
-            com.coolfreeze23.headinajar.client.body.CollarRing.render(pose, buffers, light, player.getVehicle(), state.compact(), partialTick);
+            float twist = CollarRing.twist(player.getVehicle(), partialTick) + shape.jarTurn(headYaw - bodyYaw);
+            CollarRing.render(pose, buffers, light, state.compact(), twist);
         }
         // the saline, the charge light, the cracks and the slosh, from the state every watcher already has
         lidLift = com.coolfreeze23.headinajar.client.genes.ActivesClient.lidHop(player, partialTick); // a host's Tongue or Spit Gland hops the lid
@@ -310,7 +322,7 @@ public final class JarRenderer {
         com.coolfreeze23.headinajar.client.body.JarLife.puddle(pose, buffers, light, vitals, age - (int) age);
         // the head turns as far as the glass lets it; the rest of the turn turns the jar
         float turn = Mth.wrapDegrees(headYaw);
-        float inside = Mth.clamp(turn, -shape.turn(), shape.turn());
+        float inside = shape.inside(turn);
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-(turn - inside)));
         pose.pushPose();

@@ -12,8 +12,8 @@ front edge, half over the body and half over the bracket.
 One bone per species, each sized to its body (vanilla 1.21.1, model px, y down, the front -z; the body boxes turned
 90 degrees as the models turn them):
 - cow (CowModel): body x -6..6, y 2..12, z -8..10; front legs z -8..-4.
-- sheep (SheepModel): body x -4..4, y 6..12, z -8..8, its wool 1.75 px over that (the girth and the shelf's back are
-  under the fleece, as if fitted shorn; the shelf runs out past the wool).
+- sheep (SheepModel): body x -4..4, y 6..12, z -8..8, its wool 1.75 px over that. The inner girth fits a shorn
+  sheep. Padding carries the outer flap and buckle over the fleece.
 - pig (PigModel): body x -5..5, y 10..18, z -8..8.
 - goat (GoatModel): the shaggy front box x -5..6, y 6..20, z -8..3 (the goat sits half a pixel left of centre).
 - polar bear (PolarBearModel): the shoulders x -6..6, y 6..16, z -13..-1; front legs z -10..-4; drawn 1.2x.
@@ -24,10 +24,13 @@ Sizes in each bone: the shelf 2w x 1 x 13 (7 px out past the chest), the bib 2b 
 The read, close up and from 10 blocks: "a bracket on the chest with a jar on it, strapped on": the brass shelf and bib
 where the head was, the girth band behind the front legs.
 """
+import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import saddlery  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'ghast_looks', 'kit'))
 import bbkit  # noqa: E402
 
@@ -66,6 +69,21 @@ def bracket(m, sp, d):
         x0, x1 = sorted((sx * w, sx * (w + 1)))
         m.box(p + 'girth_' + side, [x0, -1 - depth, g0], [x1, -1, g0 + 2], 'leather', sp, part=p + 'girth')
     m.box(p + 'girth_belly', [-w - 1, -2 - depth, g0], [w + 1, -1 - depth, g0 + 2], 'leather', sp, part=p + 'girth')
+    # Tension the shelf against the girth with leather side pieces. Give the fleece
+    # a deep padded lining. It still bears against the body after shearing.
+    wool = sp == 'sheep'
+    cy = -4.5 if wool else -4
+    edge = w + (1 if wool else 0)
+    if wool:
+        saddlery.pair(m, sp, 'flap', (w + 1, -7, g0), (w + 2, -1, g0 + 2), 'leather')
+        saddlery.pair(m, sp, 'cushion', (w, -6, 0), (w + 1, -2, g0), 'leather')
+    saddlery.pair(m, sp, 'strap', (edge, cy - 1, -1), (edge + 1, cy + 1, g0), 'leather', p + 'girth')
+    z = -1.25 if sp == 'goat' else -1
+    saddlery.pair(m, sp, 'strap_front', (edge - math.ceil(edge - bw), cy - 1, z), (edge, cy + 1, z + 1), 'leather')
+    saddlery.buckle(m, sp, edge + 1, cy, g0 + 1)
+    # A pair of short brass flanges and a lower breast buckle carry the front overhang.
+    saddlery.pair(m, sp, 'rim', (bw - .5, -3, -4), (bw + .5, -1, -1), 'brass')
+    m.box('kit_clasp_' + sp, [-1.5, -bh - 1, -2], [1.5, -bh + 2, -1], 'brass', sp)
     if g0 > back:
         m.box(p + 'back_strap', [-1.5, -1, back], [1.5, 0, g0], 'leather', sp, part=p + 'girth')
 

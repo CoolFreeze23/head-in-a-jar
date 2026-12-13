@@ -51,8 +51,8 @@ TITLES = {
 }
 # Keep the next physical action in the hover text. Keybind components follow the player's settings.
 TASKS = {
-    'stockroom': ('Collect amethyst and a seal. Offices have four shards. Kiosks have two slimeballs. Honeycomb works too.',
-                  'Pegue ametista e uma vedação. A filial tem quatro fragmentos. O quiosque tem duas bolas de slime. Favo também serve.'),
+    'stockroom': ('Collect amethyst and a seal. Make 4 lenses, each a shard between 2 glass blocks. Slime or honeycomb seals the jar.',
+                  'Pegue ametista e uma vedação. Faça 4 lentes, cada uma com 1 fragmento entre 2 vidros. Vede o pote com slime ou favo.'),
     'contingency': ('Pack a Suture Kit before signing. Mix spare saline, string, an iron nugget and a slimeball or honeycomb.',
                     'Leve um Kit de Sutura antes de assinar. Junte soro extra, linha, pepita de ferro e bola de slime ou favo.'),
     'in_writing': ('Use a Clipboard on your clock and a chest. Sneak-use another chest. Print a Hauling card on paper. Hand it to a worker.',
@@ -63,42 +63,42 @@ TASKS = {
               'Com o Brazil Legends instalado, monte na Mula-sem-cabeça como pote.'),
     'botched': ('A cut can go wrong above 80%% wear. Use a Replacement Blade on the idle chair to prevent it.',
                  'Acima de 80%% de desgaste, o corte pode dar errado. Use uma Lâmina de Reposição na cadeira parada para evitar isso.'),
-    'root': ('Mix an iron ingot, bone meal and coal or charcoal. Smelt the blend. Collect your ingot to start work.',
-             'Misture um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote.'),
-    'steel': ('Collect Surgical Steel. At a crafting table, show all recipes and search 27-B for the chair.',
-              'Pegue o Aço Cirúrgico. Na bancada, mostre todas as receitas e busque 27-B para ver a cadeira.'),
-    'powered': ('Feed a Galvanic Pile. At default settings use 10 rotten flesh or 14 raw fish for one operation.',
-                'Abasteça a Pilha Galvânica. No padrão, 10 carnes podres ou 14 peixes crus bastam para uma operação.'),
-    'chair': ('Place the chair against the lower half of a fed Pile. Keep the front, left and top clear.',
-              'Encoste a cadeira na base da Pilha abastecida. Deixe a frente, a esquerda e o alto livres.'),
+    'root': ('Mix 1 iron ingot, bone meal and coal or charcoal. Smelt and take the steel. New handbook? Book + unsmelted blend.',
+             '1 lingote de ferro + farinha de osso + carvão mineral ou vegetal. Funda e pegue o aço. Manual? Livro + mistura crua.'),
+    'steel': ('Collect steel to unlock the chair. At a crafting table, show all recipes. Search 27-B, Excision Head and Booth Console.',
+              'Pegue o aço para liberar a cadeira. Na bancada, mostre todas as receitas. Busque 27-B, Cabeçote de Excisão e Console da Cabine.'),
+    'powered': ('Save 1 extra fuel item to craft a Galvanic Pile. Feed it 10 rotten flesh (40,000 FE) or 14 raw fish (42,000 FE) by hand.',
+                'Reserve 1 combustível para fazer a Pilha Galvânica. Use nela 10 carnes podres (40.000 FE) ou 14 peixes crus (42.000 FE).'),
+    'chair': ('Search Servo, Lens and Neuro-Copper Wire. Face the Pile. Place the chair on the ground right in front of its base.',
+              'Busque Servo, Lente e Fio de Neurocobre. De frente para a Pilha, ponha a cadeira no chão, bem em frente à base.'),
     'saline': ('Mix a water bottle, sugar, redstone and kelp or seagrass twice. Each batch makes two bottles.',
                'Misture frasco de água, açúcar, redstone e alga ou erva marinha duas vezes. Cada mistura rende dois frascos.'),
     'packing_list': ('Collect a Life Support Jar, Relay Goggles Mk I and a Collar Cam. Pack four saline bottles too.',
                      'Pegue um Pote de Suporte Vital, Óculos Retransmissores Mk I e Câmera de Colar. Leve também quatro soros.'),
-    'signed': ('Sit down. Load the jar, goggles, Collar Cam and four saline bottles. Hold Sign for two seconds.',
-               'Sente-se. Coloque o pote, os óculos, a câmera e quatro soros. Segure Assinar por dois segundos.'),
+    'signed': ('Clear the patient’s left. Sit. Load jar, goggles, Collar Cam and 4 saline. At 40,000 FE on the chair, hold Sign for 2 s.',
+               'Libere sua esquerda ao sentar. Ponha pote, óculos, câmera e 4 soros. Com 40.000 FE na cadeira, segure Assinar por 2 s.'),
     'separated': ('Finish the operation. Look left for your jar or check a nearby Cradle. Open the Life in a Jar tab.',
                   'Conclua a operação. Procure o pote à esquerda ou num Berço próximo. Abra a aba Vida no Pote.'),
     'departments': ('Pick up a Staff Lanyard, Syringe or Surgical Saw, or open a Gantry. Each opens a new tab.',
                     'Pegue um Crachá de Funcionário, Seringa ou Serra Cirúrgica, ou abra um Pórtico. Cada um abre uma aba.'),
-    'branch': ('Look for a jar sign in fields or woods. Master cartographers sell maps. Try the barrel or front button.',
-               'Busque a placa de pote em campos ou matas. Cartógrafos mestres vendem mapas. Tente o barril ou o botão da frente.'),
+    'branch': ('Optional. Find an amber jar in fields or woods. Open the barrel. Offices have 4 amethyst shards, kiosks 2 slimeballs.',
+               'Opcional. Pote âmbar na mata? Abra o barril. Filial com 4 fragmentos de ametista, quiosque com 2 bolas de slime.'),
     'forwarding_address': ('Brush the branch gravel yourself. Your odds of finding records in trail ruins double.',
                            'Escove o cascalho suspeito da filial. Sua chance de achar registros nas ruínas da trilha dobra.'),
-    'prior_art': ('Press the front button twice at an office or once at a kiosk. Or brush gravel in trail ruins.',
-                  'Aperte o botão da frente duas vezes no escritório ou uma no quiosque. Ou escove cascalho nas ruínas da trilha.'),
-    'company_history': ('Read all 12 Personnel Records. DORIS binds your copy. To replace it, ring with a book in your off hand.',
-                        'Leia as 12 Fichas Funcionais. DORIS encaderna sua via. Para repor, aperte o botão com um livro na outra mão.'),
-    'jar_life': ('With your head set down, press %s to switch. As a jar, open your menu with %s.',
-                 'Com o pote no chão, aperte %s para trocar. Como pote, abra seu menu com %s.'),
+    'prior_art': ('Press the office or kiosk button. One new call from DORIS counts. Press again at the office for another record.',
+                  'Aperte o botão na Filial ou no quiosque. Basta uma ligação inédita da DORIS. Na Filial, repita para outra ficha.'),
+    'company_history': ('File 12 records. To reprint, press a branch button with your main hand empty and a plain book in your off hand.',
+                        'Arquive 12 fichas. Para repor a via, aperte o botão com a mão principal vazia e um livro comum na mão secundária.'),
+    'jar_life': ('Press %s to enter your jar, even while carrying it. Open its menu with %s. Return to your body with over 20%% signal.',
+                 'Aperte %s para ir ao pote, mesmo carregando a cabeça. Abra o menu com %s. Para voltar ao corpo, sinal acima de 20%%.'),
     'first_module': ('Switch to your jar with %s. Press %s and fit a module in the top row. Try a Manipulator Arm.',
                      'Use %s para ir ao pote. Aperte %s e instale um módulo na fileira de cima. Experimente o Braço Manipulador.'),
     'armed': ('Fit a Manipulator Arm to hold items, open chests and mine. It needs charge.',
               'Instale o Braço Manipulador para segurar itens, abrir baús e minerar. Ele precisa de carga.'),
     'charged': ('A new jar starts full. Spend some charge, then feed it redstone or use a powered Dock or Cradle.',
                 'O pote começa carregado. Gaste energia e reponha com redstone, Base de Recarga ou Berço com energia.'),
-    'head_carried': ('With a Head Satchel in your inventory, use your jar to pick it up. Sneak and use the bag to set it down.',
-                     'Com a Bolsa de Cabeça no inventário, use o pote para carregá-lo. Agache e use a bolsa para soltá-lo.'),
+    'head_carried': ('With a Head Satchel in your inventory, use your jar to carry it. Select the satchel and sneak-use it to set it down.',
+                     'Com a Bolsa de Cabeça no inventário, use o pote para pegá-lo. Selecione a bolsa e use-a agachado para pôr no chão.'),
     'reattached': ('Use a Suture Kit on your own body. If stranded, call the Courier from the Jar menu.',
                    'Use um Kit de Sutura no seu corpo. Se estiver longe, chame o Entregador pelo Menu do pote.'),
     'hosted': ('As a jar, use a headless mob to board. Sneak to get out.',
@@ -256,9 +256,21 @@ TASKS = {
 
 HINTS = {
     'filled_map.headinajar.branch': ('Closed Branch Map', 'Mapa da Filial Fechada'),
-    'tooltip.headinajar.clarity.pile': (
-        'Use rotten flesh, spider eyes, raw meat or raw fish.',
-        'Use carne podre, olhos de aranha, carne ou peixe crus.'),
+    'memo.headinajar.lost_handbook': (
+        'Lost your handbook? Craft a book with an unsmelted Surgical Steel Blend. Press %s for Orientation Day.',
+        'Perdeu o manual? Junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Aperte %s para ver Dia de Integração.'),
+    'tooltip.headinajar.pile.queue': (
+        'Takes as much of your held stack as fits. Split it to feed less.',
+        'Aceita o que couber da pilha na mão. Divida-a para usar menos.'),
+    'message.headinajar.satchel_pickup': (
+        'Hold %1$s. %2$s + %3$s to set down.',
+        'Solte com a %1$s (%2$s + %3$s).'),
+    'item.headinajar.head_satchel.how': (
+        'Use your jar to carry it. Select this satchel and sneak-use it to set the jar down.',
+        'Use o pote para carregá-lo. Selecione a bolsa e use-a agachado para pôr o pote no chão.'),
+    'tooltip.headinajar.clarity.blend': (
+        'Smelt and take the steel to unlock the chair. Add a book for a handbook.',
+        'Funda e pegue o aço para liberar a cadeira. Com um livro, vira manual.'),
     'tooltip.headinajar.clarity.optics': (
         'Four lenses for the operation. Look for shards in a geode or Field Office.',
         'A operação pede quatro lentes. Procure ametista num geodo ou na filial.'),
@@ -357,7 +369,7 @@ def run(en, pt, write, root):
         for key, (english, portuguese) in entries.items():
             term = 'advancements.headinajar.' + key + suffix
             en[term], pt[term] = english, portuguese
-    en['memo.headinajar.welcome'] = ('Welcome to Noggin & Sons. Mix an iron ingot, bone meal and coal or charcoal. '
-                                     'Smelt the blend. Press %s for Orientation Day in Advancements. Keep your head for now.')
-    pt['memo.headinajar.welcome'] = ('Boas-vindas à Noggin & Sons. Misture um lingote de ferro, farinha de osso e carvão mineral ou vegetal. '
-                                    'Funda a mistura. Aperte %s e procure Dia de Integração nos Progressos. Por ora, fique com a cabeça.')
+    en['memo.headinajar.welcome'] = ('Welcome to Noggin & Sons. Mix 1 iron ingot, bone meal and coal or charcoal. '
+                                     'Smelt the blend and take the steel. Press %s for Orientation Day in Advancements. Your head gets a jar. Your body keeps its job.')
+    pt['memo.headinajar.welcome'] = ('Boas-vindas à Noggin & Sons. Junte 1 lingote de ferro, farinha de osso e carvão mineral ou vegetal. '
+                                    'Funda a mistura e pegue o aço. Aperte %s e veja Dia de Integração nos Progressos. Sua cabeça ganha um pote. Seu corpo mantém o emprego.')

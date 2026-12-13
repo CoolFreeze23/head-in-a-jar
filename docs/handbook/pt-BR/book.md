@@ -4,7 +4,24 @@
 
 Ache o primeiro exemplar, faça outro e veja o que o Patchouli acrescenta.
 
-[Onde está o meu exemplar?](#onde-está-o-meu-exemplar) · [Qual edição eu tenho?](#qual-edição-eu-tenho) · [Qual formulário devo procurar?](#qual-formulário-devo-procurar) · [Arquivos e capítulos extras](#arquivos-e-capítulos-extras)
+[Onde está o meu exemplar?](#onde-está-o-meu-exemplar) · [Qual edição eu tenho?](#qual-edição-eu-tenho) · [Filiais fechadas](#filiais-fechadas) · [Qual formulário devo procurar?](#qual-formulário-devo-procurar) · [Arquivos e capítulos extras](#arquivos-e-capítulos-extras)
+
+## Onde está o meu exemplar?
+
+Você recebe o **Manual do Funcionário** ao entrar pela primeira vez. Confira o último espaço livre da barra de atalhos e depois o inventário. Se os dois estavam cheios, procure o livro no chão.
+
+**Primeiro dia?** Abra **Integração → Boas-vindas**. Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote de aço. Na bancada, mostre todas as receitas e procure **27-B**. Depois de achar a receita, consulte a [lista de compras](first-week.md#lista-de-compras-para-uma-operação).
+
+**Para fazer outro**, combine um livro e uma **Mistura de Aço Cirúrgico** em qualquer ordem. Use a mistura antes de fundi-la. Livros impressos antigos continuam com a paginação original. Mesmo sem o manual, você pode seguir [Dia de Integração](advancements.md) em Progressos.
+
+## Qual edição eu tenho?
+
+| Edição | Como navegar |
+| --- | --- |
+| Sem Patchouli | Abra a segunda página e clique no nome de um capítulo. As receitas vêm por escrito. |
+| Com Patchouli | Escolha um ícone para ver os itens e as receitas ilustradas. Quando aparecer **[Manual]** num memorando da DOLORES, clique no link para abrir a página correspondente. O comando `/headinajar_handbook <entry>` também funciona. |
+
+As duas edições acompanham o idioma do jogo e as teclas configuradas. Há dez capítulos e um apêndice. A empresa ainda não encontrou espaço para um índice do índice.
 
 ## Filiais fechadas
 
@@ -13,26 +30,11 @@ Em terreno novo da Superfície, procure uma placa de pote âmbar com tampa de co
 **Quer um mapa?** Um cartógrafo mestre pode trocar um Mapa da Filial Fechada por oito esmeraldas e uma bússola. Siga o estandarte ciano. Ele marca uma Filial ou um Quiosque, mesmo que alguém já tenha passado por lá. Trocas já definidas continuam iguais. Sem filial por perto, não há oferta.
 
 1. **Abra o barril.** Na Filial, olhe perto da chaminé. No quiosque, procure na lateral. Leia a dica no papel. Pegue o pincel gasto e a Mistura de Aço Cirúrgico. Nos dois locais há ingredientes para o aço e material elétrico. Na Filial sempre há **quatro fragmentos de ametista** para as lentes, além de sobras da oficina e combustível para a Pilha Galvânica. No quiosque sempre há **duas bolas de slime** para um pote e um kit de sutura, além de embalagens e um ingrediente para o soro.
-2. **Atenda às ligações perdidas.** Aperte o botão de pedra ao lado do guichê da Filial. Espere o botão voltar e aperte de novo. No Quiosque de Devoluções, aperte o botão da frente uma vez. Cada ligação lê e arquiva uma Ficha Funcional inédita, até **duas nas filiais e uma nos quiosques por jogador**. A ordem é livre. Depois, o botão repete as gravações. A terceira prateleira está vazia. A linha continua ativa.
+2. **Atenda às ligações perdidas.** Aperte o botão de pedra ao lado do guichê da Filial ou o botão da frente do Quiosque de Devoluções. Uma ligação inédita da DORIS, antiga responsável pelo arquivo, já registra uma Ficha Funcional e rende **Arte Rupestre**. Na Filial, espere o botão voltar e aperte de novo para ouvir outra ficha. Cada jogador pode arquivar **duas fichas nas filiais e uma nos quiosques**, em qualquer ordem. Depois, o botão repete as gravações. A terceira prateleira está vazia. A linha continua ativa.
 3. **Pincele o cascalho suspeito.** Segure Usar no cascalho manchado até sair o estandarte. Uma pá destrói a prova. Uma pá também explica a saída do gerente anterior.
 4. **Siga a pista.** Quem desenterra o estandarte ganha **Mudança de endereço** uma vez. O bônus continua mesmo se você pendurar ou doar o estandarte. Procure os originais em papel e complete o arquivo nas [ruínas da trilha](#arquivos-e-capítulos-extras).
 
 **Alguém chegou antes?** Os botões ainda funcionam nas filiais geradas pelo jogo, mesmo com o barril vazio e o cascalho já escavado. Cada pessoa tem seu arquivo. Levar o botão para casa ou visitar outra filial não rende mais fichas. As ligações funcionam até nas filiais de versões anteriores. Um barril já aberto não volta a encher.
-
-## Onde está o meu exemplar?
-
-Você recebe o **Manual do Funcionário** ao entrar pela primeira vez. Confira o último espaço livre da barra de atalhos e depois o inventário. Se os dois estavam cheios, procure o livro no chão.
-
-**Para fazer outro**, combine um livro e uma **Mistura de Aço Cirúrgico** em qualquer ordem. Use a mistura antes de fundi-la. Livros impressos antigos continuam com a paginação original.
-
-## Qual edição eu tenho?
-
-| Edição | Como navegar |
-| --- | --- |
-| Sem Patchouli | Abra a segunda página e clique no nome de um capítulo. As receitas vêm por escrito. |
-| Com Patchouli | Escolha um ícone para ver os itens e as receitas ilustradas. O link **[Manual]** nos memorandos da DOLORES abre a página certa. O comando `/headinajar_handbook <entry>` também funciona. |
-
-As duas edições acompanham o idioma do jogo e as teclas configuradas. Há dez capítulos e um apêndice. A empresa ainda não encontrou espaço para um índice do índice.
 
 ## Qual formulário devo procurar?
 
@@ -53,7 +55,7 @@ As duas edições acompanham o idioma do jogo e as teclas configuradas. Há dez 
 - Enquanto faltarem fichas, você encontra uma em até 20 escovações ou dez escavações. Com o bônus, o limite cai para dez escovações ou cinco escavações. Cada escavação vale duas escovações. Pode trocar de método ou sair do jogo sem perder o progresso. Ao encontrar uma ficha, a contagem recomeça.
 - Leia cada ficha assim que a encontrar. Os próximos achados dão preferência aos números que você ainda não leu nem carrega. Depois de ler, pode passar a ficha a um colega. Os [botões de atendimento](#filiais-fechadas) arquivam até três fichas diretamente. Só desenterrar o estandarte com o pincel dá o bônus de arqueologia.
 - Arquive doze fichas diferentes para concluir **Arquivo Morto**. DORIS assina a **Via dos liquidantes**, um livro com as doze fichas e o recibo final. Compartilhe o livro ou coloque-o num atril. Se o inventário estava cheio, procure no chão. Para reler o recibo no chat, use qualquer ficha arquivada enquanto estiver agachado. O Patchouli também inclui cada página no arquivo.
-- **Perdeu o livro ou terminou o arquivo numa versão antiga?** Deixe a mão principal vazia, segure um livro comum na outra e aperte o botão da frente na Filial ou no quiosque. DORIS encaderna a nova via. O setor de cópias foi o último a fechar.
+- **Perdeu o livro ou terminou o arquivo numa versão antiga?** Deixe a mão principal vazia, segure um livro comum na mão secundária e aperte o botão da frente na Filial ou no quiosque. DORIS encaderna a nova via. O setor de cópias foi o último a fechar.
 - Veja também o registro fóssil em **Pesquisa**.
 
 Com **Patchouli e Vanilla Backport**, aparecem mais duas entradas.

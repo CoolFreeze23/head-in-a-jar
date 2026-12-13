@@ -53,7 +53,7 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 | Pegar itens | Sim |
 | Abrir blocos | Todos |
 | Portais | Sim |
-| **Trocar** | Vira um pote onde você está |
+| **Trocar** | Aperte **Home** por padrão para entrar no pote sem colocá-lo no chão. Se estiver a pé e houver espaço, você acorda ao lado do corpo. |
 | Morrer | Seu corpo vira um cadáver e você vira um pote ali mesmo |
 
 ## Pote (e Pote Compacto)

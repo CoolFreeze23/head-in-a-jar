@@ -29,6 +29,7 @@ public final class BlockTooltips {
         if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
             int flesh = GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.ROTTEN_FLESH));
             int op = SeparationChairBlockEntity.energyCost();
+            tip.add(Math.min(1, tip.size()), Component.translatable("tooltip.headinajar.pile.queue").withStyle(ChatFormatting.YELLOW));
             add(tip, Component.translatable("tooltip.headinajar.pile.what"));
             add(tip, Component.translatable("tooltip.headinajar.pile.fuels", Items.ROTTEN_FLESH.getDescription(), flesh,
                     Items.SPIDER_EYE.getDescription(), GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.SPIDER_EYE)),

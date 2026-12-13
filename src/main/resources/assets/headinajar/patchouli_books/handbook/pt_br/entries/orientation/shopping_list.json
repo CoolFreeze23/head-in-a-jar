@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Para a operação e a Bolsa de Cabeça.$(br2)$(l)Sem ir ao Nether$()$(li)29 lingotes de ferro$(li)14 lingotes de cobre$(li)24 carvões$(li)21 pós de redstone$(li)4 fragmentos de ametista",
+      "text": "1 lingote primeiro. Busque 27-B. Total com bolsa.$(li)29 lingotes de ferro$(li)14 lingotes de cobre$(li)24 carvões minerais ou vegetais$(li)21 pós de redstone$(li)4 fragmentos de ametista",
       "title": "Formulário 1-A"
     },
     {
@@ -16,13 +16,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Filial dá 4 fragmentos de ametista e quiosque 2 bolas de slime. Favo de mel veda potes e kits. Erva marinha substitui alga.$(br2)Junte ferro, farinha de osso e carvão 24 vezes.",
+      "text": "A filial tem 4 fragmentos de ametista e o quiosque, 2 bolas de slime. Favo de mel veda potes e kits. Use uma tesoura para cortar erva marinha no lugar da alga.$(br2)Tudo na Superfície.",
       "title": "Primeiras peças"
     },
     {
       "type": "patchouli:smelting",
       "recipe": "headinajar:surgical_steel_ingot_from_smelting",
-      "text": "Funda as 24 misturas. Para o Kit de Sutura, junte um soro extra, linha, pepita de ferro e bola de slime ou favo de mel."
+      "text": "Funda 24 misturas ao todo. No Kit de Sutura, use soro extra, linha, pepita de ferro e bola de slime ou favo."
     }
   ]
 }

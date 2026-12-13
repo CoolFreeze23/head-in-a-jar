@@ -374,13 +374,13 @@ public final class StrikeClient {
      * pose so the jar and its hat drawn next bob with it, then the sign taped to the jar's side.
      */
     public static void collar(LivingEntity host, SecondeeClient.Seen s, PoseStack pose, MultiBufferSource buffers, int light, boolean compact,
-                              float twist, float pt) {
+                              boolean smallCollar, float twist, float jarTurn, float pt) {
         WorkerLines.Look look = WorkerLines.look(host);
         if (look != null && look.has(WorkerNet.REP) && StaffBadge.shown()) {
             pose.pushPose();
             pose.mulPose(Axis.YP.rotation(-twist));
             collarRosette(buffers.getBuffer(RenderType.entityCutoutNoCull(StaffBadge.TEXTURE)), pose.last(),
-                    compact ? COLLAR_ROSETTE_Z_COMPACT : COLLAR_ROSETTE_Z_WIDE, light);
+                    smallCollar ? COLLAR_ROSETTE_Z_COMPACT : COLLAR_ROSETTE_Z_WIDE, light);
             pose.popPose();
         }
         float bob = jarBob(host, pt);
@@ -389,13 +389,8 @@ public final class StrikeClient {
         BakedModel m = baked((compact ? CARD : BOARD)[slogan(host.getUUID(), s.head)]);
         if (m == null) return;
         pose.pushPose();
-        if (compact) {
-            // the Compact Jar turns as a whole past its little turn (JarredHeadRenderer): the card on it turns with it
-            float bodyYaw = Mth.rotLerp(pt, host.yBodyRotO, host.yBodyRot);
-            float turn = Mth.wrapDegrees(Mth.rotLerp(pt, host.yHeadRotO, host.yHeadRot) - bodyYaw);
-            float inside = Mth.clamp(turn, -JarRenderer.COMPACT.turn(), JarRenderer.COMPACT.turn());
-            pose.mulPose(Axis.YP.rotationDegrees(-(turn - inside)));
-        }
+        // The sign sticks to the jar, independent of the collar's seating twist or a fixed bracket.
+        if (jarTurn != 0) pose.mulPose(Axis.YP.rotation(-jarTurn));
         pose.translate((compact ? TAPED_X_COMPACT : TAPED_X_WIDE) / 16f, TAPED_Y / 16f, 0);
         // upright already (y up here): turned so its front faces out of the jar's left side
         pose.mulPose(Axis.YP.rotationDegrees(90));

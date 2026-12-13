@@ -57,7 +57,7 @@ conexão que volta depois de dois segundos ou mais em 0%, antes de cair, avisa e
 
 *A troca, vista por um colega: do corpo para o pote, e de volta. Aperte **Trocar**.*
 
-- **Conectado**: **Trocar** faz você acordar na sua cabeça com qualquer sinal. Seu corpo fica de pé, com a armadura.
+- **Conectado**: **Trocar** (**Home** por padrão) leva você ao pote com qualquer sinal, mesmo enquanto carrega a cabeça. Seu corpo fica de pé, com a armadura.
 - **Pote**: **Trocar** pousa sua cabeça onde ela está (num Berço, se você estiver sentado num) e passa você para o
   corpo. Exige um corpo registrado, que não seja cadáver, uma Câmera de Colar e conexão acima de 20%: "Sinal em 18%.
   Aproxime-se do corpo ou de um Mastro Retransmissor." **Usar** o seu corpo de pé faz o mesmo.
@@ -215,9 +215,7 @@ conectado: "O menu do pote está com sua cabeça. Troque para ela primeiro."
 
 ## Andando por aí como pote
 
-**Rodinhas** tomba de lado um pote sem nada: ele rola a um oitavo da velocidade de caminhada e o mundo fica de lado.
-**Rodinhas** de novo o põe sentado. Com o módulo **Rodinhas**, a tecla **Rodinhas** baixa as rodinhas (veja Módulos do
-pote). Um pote também pode andar de barco ou de carrinho de mina.
+Por padrão, aperte **V** para tombar o pote e rolar a um oitavo da velocidade de caminhada. O mundo fica de lado. Aperte de novo para se endireitar. Com o [módulo opcional Rodinhas](modules.md#rodinhas-e-tombar-o-pote) e carga, a mesma tecla baixa ou recolhe as rodas. Um pote também pode andar de barco ou de carrinho de mina.
 
 **A Carona** (com o Vanilla Backport). Aperte **Usar** num ghast feliz adulto com arreio sendo um pote sozinho e você
 fica no banco da frente: uma cadeirinha prende você com o cinto, os óculos dele descem, e ele voa para onde você olha,

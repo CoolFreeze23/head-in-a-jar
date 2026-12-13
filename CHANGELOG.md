@@ -2,6 +2,19 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
+## 0.8.5 · Orientation Day
+
+*The branches are closed. Please direct all enquiries to the button by the window.*
+
+- **Start with one ingot.** Mix an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel. At a crafting table, show all recipes and search **27-B**. Clear the search between parts. The new advancement tabs guide you from the chair to your first module, a payroll and a laboratory. The handbook is optional.
+- **Visit a closed branch.** Look for an amber jar sign in new Overworld terrain or ask a master cartographer for a map. A Field Office has four amethyst shards. A Returns Kiosk has two slimeballs. Check the barrel, brush the gravel and press the button to hear DORIS. File twelve Personnel Records for the Receivers’ Copy.
+- **Get the paperwork right.** The chair checks your supplies and shows the optional Suture Kit. Read the terms, then hold Sign for two seconds. Let go early and the terms return. If you lose the handbook before making steel, DOLORES can remind you how to replace it.
+- **Bring the right bottle.** The recipe book fills Cranial Saline with water and leaves other potions alone. The Galvanic Pile tells you to split the stack before it takes everything that fits. The DNA Sequencer keeps its instructions inside the panel.
+- **Take your head to work.** The Head Satchel shows your placement controls. A carried swap looks for a clear landing beside the body. Full-size and reduced jars have revised fittings, including the creeper’s collar and the enderman’s harness.
+- **Updating from 0.8.4?** Back up the world and update both the server and all clients. Explore new chunks with structures enabled to find branches. Existing discoveries stay unlocked. You can still complete the operation in a world without structures.
+
+This stable release includes all four Closed Branches previews below. See the [first-week guide](docs/handbook/en/first-week.md) or [manual em português](docs/handbook/pt-BR/first-week.md).
+
 ## 0.8.4-branches.4 · Return Policy
 
 - **Office Supplies** and **Return Policy** join Orientation Day. Collect optics and a seal in either order, then pack a Suture Kit before the operation. Form 27-B tells you whether you have one. Signing still works without it.

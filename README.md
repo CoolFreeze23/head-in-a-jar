@@ -1,6 +1,6 @@
 [![Head in a Jar — Lose your head. Keep your job.](docs/images/cover-en.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
 
-**[Try the 0.8.4-branches.4 prerelease (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.4/head-in-a-jar-0.8.4-branches.4.jar)** · [Download stable 0.8.4 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4/head-in-a-jar-0.8.4.jar)
+**[Download 0.8.5 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar)** · [Import a ready-to-play profile (.mrpack)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Release and checksums](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
 
 [Install](#install) · [Gameplay tour](https://coolfreeze23.github.io/head-in-a-jar/) · [Player handbook](docs/handbook/en/README.md) · [Release notes](docs/handbook/en/releases.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -8,38 +8,38 @@
 
 *At Noggin & Sons, we count employees by the head. This used to be easier.*
 
-**Choose one build.** The optional [prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.4) adds the closed branches and recipe book unlocks described below, plus [recovery and model fixes](CHANGELOG.md). Choose stable 0.8.4 to keep playing on a 0.8.4 server.
+**Stable release · 0.8.5 · Orientation Day** — Start with one steel ingot. The advancements will walk you through the paperwork. The handbook is optional.
 
 ## Install
 
-**Starting fresh?** [Download the Return Policy profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.4/head-in-a-jar-0.8.4-branches.4.mrpack) and import the `.mrpack` file in a compatible launcher. It includes Head in a Jar and fetches GeckoLib for Minecraft 1.21.1 and NeoForge 21.1.265. Launch the profile and create a world. Leave structures enabled to find the abandoned branches. You can build the chair in either case.
+**Starting fresh?** [Download the 0.8.5 profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) and import the `.mrpack` file in a compatible launcher. It includes Head in a Jar and fetches GeckoLib 4.9.3 for Minecraft Java 1.21.1 and NeoForge 21.1.265. Create a world with structures enabled to find closed branches. You can also build the chair without visiting one.
 
 **Already have a profile?** Use the manual steps below.
 
-1. Set up **Minecraft Java Edition 1.21.1** with **Java 21**. Run the [NeoForge 21.1.262 installer](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.262/neoforge-21.1.262-installer.jar) or use a launcher profile with NeoForge **21.1.200 or newer** for 1.21.1.
+1. Set up **Minecraft Java Edition 1.21.1** with **Java 21**. Run the [NeoForge 21.1.265 installer](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.265/neoforge-21.1.265-installer.jar) or use a launcher profile with NeoForge **21.1.200 or newer** for 1.21.1.
 2. Download [GeckoLib for NeoForge 1.21.1](https://modrinth.com/mod/geckolib/versions?g=1.21.1&l=neoforge). Choose **4.9.3 or a later 4.x**.
-3. Back up existing worlds before updating. Put **two files** in that profile’s `mods/` folder — your chosen Head in a Jar build and GeckoLib. Replace older copies.
+3. Back up existing worlds before updating. Put **two files** in that profile’s `mods/` folder — [Head in a Jar 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) and GeckoLib. Replace older copies.
 4. Launch the NeoForge profile and create a world or join a server. For multiplayer, install the same builds of both mods on the server and every client.
 
-The prerelease gets you started with a chat memo and the vanilla recipe book. [Patchouli and JEI are optional](docs/handbook/en/integrations.md). The game, handbook and DOLORES’s voice support English and Brazilian Portuguese.
+Read the memo in chat and open the vanilla recipe book to get started. [Patchouli and JEI are optional](docs/handbook/en/integrations.md). The game, handbook and DOLORES’s voice support English and Brazilian Portuguese.
 
 ## Your first operation
 
-Press **L** by default and open **Orientation Day**. Hover over the icons for directions. The packing list remembers each part you pick up. Other tabs open when you pick up a Staff Lanyard, Syringe or Surgical Saw, place or open a Gantry, or complete the operation.
+Start with **one ingot**. Mix an iron ingot, bone meal and coal or charcoal in any crafting grid. Smelt the **Surgical Steel Blend** and pick up the steel ingot.
 
-Look for a jar sign in fields or woods. A master cartographer can sell you a **Closed Branch Map** for eight emeralds and a compass. Follow the cyan banner and check the barrel. A **Field Office** has four amethyst shards, fuel, a furnace and a crafting table. A **Returns Kiosk** stocks two slimeballs. Try the front button. The kiosk has one recording and the office has two. The staff have gone home. The phones have not.
-
-Follow DOLORES’s first memo and the vanilla recipe book. [Your first week](docs/handbook/en/first-week.md) has the complete shopping list. [Check the branch barrel](docs/handbook/en/book.md#closed-branches). Someone left a forwarding address.
-
-1. **Make surgical steel.** Combine an iron ingot, bone meal and either coal or charcoal in any order. Smelt the blend. Pick up the ingot. In Return Policy, open the recipe book at a **crafting table**, show all recipes and search for **27-B** to see the Separation Chair.
-2. **Power the chair.** Place the lower half of a Galvanic Pile directly behind the Separation Chair. Feed it ten rotten flesh or fourteen raw fish to reach **40,000 FE**. [Leave room for the tray and moving parts.](docs/handbook/en/chair.md)
-3. **Sit down with Use.** Load a Life Support Jar, Relay Goggles Mk I, a Collar Cam and **four bottles of Cranial Saline**.
+1. **Find the chair.** Open the recipe book at a **crafting table**, show all recipes and search **27-B**. Clear the search between parts. Look up **Excision Head**, **Booth Console** and **Servo** one at a time. [Your first week](docs/handbook/en/first-week.md#shopping-list-for-one-operation) has the full shopping list.
+2. **Power the chair.** Face the Galvanic Pile and place the chair on the ground directly in front of its base. [Keep the patient’s left, the front and the space above the chair clear.](docs/handbook/en/chair.md) Crafting the Pile uses one extra piece of fuel. Split off ten rotten flesh (40,000 FE) or fourteen raw fish (42,000 FE) and feed them to the Pile. It takes as much as fits.
+3. **Sit down with Use.** Load a Life Support Jar, Relay Goggles Mk I, a Collar Cam and **four bottles of Cranial Saline**. Watch the chair’s power bar for **40,000 FE** by default. The Pile can read zero while it transfers power.
 4. **Consider packing a Suture Kit.** It takes one extra bottle of saline, a string, an iron nugget and either a slimeball or honeycomb. It saves the jar if your body dies.
 5. **Hold Sign for two seconds.** You can cancel with **Sneak** before five seconds. At the default settings, that costs **10,000 FE**.
 
 The warranty covers the jar. Your employer has declined to comment on its contents.
 
-Look on the tray to your left. If an empty Life Support Cradle was within three blocks, check there first. With a **Head Satchel** in your inventory, **Use** the jar to pick it up. A carried head has a perfect link and uses no saline.
+Look on the tray to your left. If an empty Life Support Cradle was within three blocks, check there first. With a **Head Satchel** in your inventory, **Use** the jar to pick it up. A carried head has a perfect link and uses no saline. To set it down, select the satchel and press **Sneak + Use**.
+
+**Lost the handbook?** Craft a book with an **unsmelted** Surgical Steel Blend. You can follow [Orientation Day](docs/handbook/en/advancements.md) in Advancements (**L** by default) with or without a book. Hover over the icons for directions. The packing list remembers each part you pick up.
+
+**Optional shortcut.** Look for the amber jar sign in fields or woods. [Check the barrel](docs/handbook/en/book.md#closed-branches) for four amethyst shards at a **Field Office** or two slimeballs at a **Returns Kiosk**. A master cartographer can sell you a map for eight emeralds and a compass. Press the front button to hear DORIS, the former filing clerk. One new call earns **Prior Art**. At an office, press again for another record. The staff have gone home. The phones have not.
 
 <details>
 <summary>Watch the operation from a safe distance · gameplay at 2× speed</summary>
@@ -61,7 +61,7 @@ Look on the tray to your left. If an empty Life Support Cradle was within three 
 
 ## Which key do I press?
 
-**Home** swaps between head and body. You can always return from your linked body to your jar. Going back into your body needs **more than 20% signal**.
+**Home** swaps between head and body. You can swap from your linked body to your jar even while carrying it. Going back into your body needs **more than 20% signal**.
 
 | Default | Action |
 | --- | --- |
@@ -72,13 +72,13 @@ Look on the tray to your left. If an empty Life Support Cradle was within three 
 
 [Controls for each form](docs/handbook/en/controls.md) · [All handbook chapters](docs/handbook/en/README.md) · [Replace a lost book](docs/handbook/en/book.md)
 
-## What’s new in 0.8.4?
+## What’s new in 0.8.5?
 
-**Everyone** gets fitted jars for hosts, true-size heads, the Overflow Bell and a Downsizing Tank that shrinks heads to 60% of their usual size.
+- **Orientation Day.** [Advancements](docs/handbook/en/advancements.md) guide you from your first ingot to the Separation Chair. The recipe book now fills the saline recipe with water and leaves your potions alone.
+- **Closed branches.** Follow an amber jar sign or a cartographer’s map to a [Field Office or Returns Kiosk](docs/handbook/en/book.md#closed-branches). Pick up supplies and listen to DORIS. The company still takes messages.
+- **A better fit.** [Mob hosts](docs/handbook/en/hosts.md) have revised fittings for regular and small jars. When you switch to a carried jar, it looks for a safe spot beside your body.
 
-**With Vanilla Backport**, copper golems can sort your mail for one copper nugget per day. A fully oxidized employee retires as a statue. Payroll keeps the file.
-
-[See the Copper Workforce in action](docs/handbook/en/release-0.8.4.md) · [All releases](docs/handbook/en/releases.md) · [Full changelog](CHANGELOG.md)
+[Previous release · 0.8.4 The Copper Workforce](docs/handbook/en/release-0.8.4.md) · [All releases](docs/handbook/en/releases.md) · [Full changelog](CHANGELOG.md)
 
 ## Building from source
 

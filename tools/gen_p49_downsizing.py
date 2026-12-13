@@ -53,6 +53,10 @@ CORE_LINES = [
     ('hostfit.headinajar.nautilus_mount', 'Shell Mount', 'Suporte de Concha'),
     ('hostfit.headinajar.nautilus_mouth', 'Mouth Mount', 'Suporte de Boca'),
     # a downsized head's small fittings (the jar is small because the head is)
+    ('hostfit.headinajar.personnel_gorget_small', 'Personnel Gorget', 'Gorjal de Pessoal'),
+    ('hostfit.headinajar.personnel_gorget_robe_small', 'Personnel Gorget, Robed', 'Gorjal de Pessoal, de Túnica'),
+    ('hostfit.headinajar.personnel_gorget_tall_small', 'Personnel Gorget, Long Neck', 'Gorjal de Pessoal, Pescoço Longo'),
+    ('hostfit.headinajar.special_blast_collar_small', 'Padded Blast Collar', 'Colar Antiexplosão Acolchoado'),
     ('hostfit.headinajar.stables_harness_small', 'Small Animals Harness, Reduced Grade', 'Arreio de Pequenos Animais, Modelo Reduzido'),
     ('hostfit.headinajar.special_annexe_small', 'Arachnid Annexe Webbing, Reduced Grade', 'Correame do Anexo Aracnídeo, Modelo Reduzido'),
     ('hostfit.headinajar.special_frog_saddle_small', 'Frog Saddle, Reduced Grade', 'Sela de Sapo, Modelo Reduzido'),
@@ -244,6 +248,20 @@ FIT_ARGS = {}
 # z forward): the rest seat of its small fitting (art/entity/host_fit/, `<species>.reduced`), as `neck` is the default
 # fit's. The server seats a downsized rider here, so its eye, its hitbox and the cut's effects follow the drawing.
 NECK_REDUCED = {
+    # These narrower collars keep the standard seat, just like the copper golem.
+    'zombie': [0, 1.5625, 0],
+    'husk': [0, 1.6602, 0],
+    'drowned': [0, 1.5625, 0],
+    'skeleton': [0, 1.5625, 0],
+    'stray': [0, 1.5625, 0],
+    'piglin': [0, 1.5625, 0],
+    'villager': [0, 1.4941, 0],
+    'witch': [0, 1.4941, 0],
+    'enderman': [0, 2.6875, 0],
+    'creeper': [0, 1.1875, 0],
+    'parched': [0, 1.5625, 0],
+    'creaking': [-0.1875, 1.9375, -0.0312],
+
     'cat': [0.0, 0.65, 0.15],
     'ocelot': [0.0, 0.8125, 0.1875],
     'fox': [0.0, 0.8438, -0.0938],

@@ -12,7 +12,7 @@ Compare jar capacities, goggle ranges and Collar Cam upgrades before you spend t
 
 | Jar | Recipe | Limits |
 | --- | --- | --- |
-| **Life Support Jar** | copper ingot; glass, slime ball, glass; ingot, redstone, ingot | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
+| **Life Support Jar** | Copper ingot at top center. Glass on either side of a slimeball or honeycomb in the middle. Redstone between two ingots at the bottom. | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
 | **Compact Jar** | a Life Support Jar alone in the grid (and back) | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
 | **Reinforced Life Support Jar** | netherite scrap; tinted glass, Life Support Jar, tinted glass; obsidian. Fire-proof | **Slots** 5<br>**Charge** 250 kFE<br>**Saline** 1,500 mB<br>**Glass** 20 |
 | **Executive Life Support Jar** | shulker shell, Synapse Chip, shulker shell; gold block, Reinforced Jar, gold block. Fire-proof | **Slots** 7<br>**Charge** 500 kFE<br>**Saline** 2,000 mB<br>**Glass** 30 |
@@ -80,7 +80,7 @@ Housing protects you. Two seconds between throws.
 ## Head Satchel, Suture Kit, Glass Patch
 
 - **Head Satchel**: two string and six leather. Carries your head (see Carrying your head).
-- **Suture Kit**: string, slime ball, iron nugget and a Saline Bottle, shapeless. Stacks to 16. Puts your head back on.
+- **Craft a Suture Kit** from string, an iron nugget, a Saline Bottle and a slimeball or honeycomb in any order. Stacks to 16. Puts your head back on.
 - **Glass Patch**: a glass pane and a slime ball, shapeless. Stacks to 16. Mends 5 points of glass. **Use** it in the
   air while carrying your head or as a jar with an Arm, **Use** it on your set-down head, or put it in the feed slot.
   "The glass is sound. Keep the patch for later."

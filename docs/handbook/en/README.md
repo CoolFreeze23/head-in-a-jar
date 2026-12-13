@@ -2,11 +2,11 @@
 
 # Player handbook
 
-**New employee?** [Start with the shopping list](first-week.md#day-1-surgical-steel-and-parts). Already in a jar? [Get your body back](life-support.md#putting-your-head-back-on).
+**New employee?** [Make your first steel ingot](first-week.md#day-1-surgical-steel-and-parts). Already in a jar? [Get your body back](life-support.md#putting-your-head-back-on).
 
 ## Your first day
 
-- **[Install the mod](../../../README.md#install)** — Choose the prerelease or stable build, get GeckoLib and match your server.
+- **[Install the mod](../../../README.md#install)** — Import the 0.8.5 profile or install the JAR and GeckoLib. Match your server’s versions.
 - **[Start a new world](first-week.md)** — Gather supplies, power the chair and get from your first ingot to your first mecha.
 - **[Find a closed branch](book.md#closed-branches)** — Recognise the jar sign, use the brush and pick up the trail of DORIS.
 - **[Prepare for surgery](chair.md)** — Check the space around the chair, fill its four slots and find out why DOLORES won’t let you sign.

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "Touch the Pile’s base or use $(l:headinajar:facilities/sharing_power)other power$(/l). Leave room on your left."
+      "text": "Face the Pile. Place on the ground at its base or use $(l:headinajar:facilities/sharing_power)other power$(/l)."
     },
     {
       "type": "patchouli:text",
@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "After 12 s you get up in your body. Your head goes on the tray to your left or into an empty Cradle within 3 blocks.$(br2)With a Head Satchel in your inventory, Use the jar to pick it up. Keep the receipt.",
+      "text": "After 12 s, check the left tray or an empty Cradle within 3 blocks.$(br2)With a Head Satchel in your inventory, Use your jar to carry it. Select the satchel and Sneak + Use to set it down.",
       "title": "Collect your head"
     },
     {

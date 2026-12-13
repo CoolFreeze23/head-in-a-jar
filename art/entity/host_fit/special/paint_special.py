@@ -14,8 +14,7 @@ Writes, under textures/entity/host_fit/, one sheet per fitting (each model's num
   nose cap; the running lights red to port, green to starboard.
 - special_cradle.png: the Night Shift carrier. A steel mast with a brass collar, a riveted brass tray, a steel ring,
   a red overhang flag with a warning stripe, a hemp chest band.
-- special_blast_collar.png: the blast collar. A yellow-and-black warning band, a steel plate, quilted hemp bolsters
-  with brass buckle straps.
+- special_blast_collar.png and special_blast_collar_small.png: padded side rails, copper catches and a small green grille.
 - special_heat_ring.png: the heat ring. A ceramic-tiled shield, scorched underneath; a brass ring; a finned steel
   heat sink.
 - special_cage.png: the tether cage. A brass grating over the wind, brass posts and hoop, a steel line and sinker.
@@ -250,27 +249,47 @@ def cradle():
     OUT['special_cradle.png'] = S
 
 
-def blast_collar():
-    S = P.Sheet(os.path.join(HERE, 'special_blast_collar.bbmodel'))
-    for f in S.faces('neck_band'):
-        f.by_world(lambda c, r, x, y, z: 'w2' if int(x + y + z + 100) % 4 < 2 else 'r1')
-        if f.side == 'down':
-            f.fill('r0')
+def blast_collar(name='special_blast_collar'):
+    """A compact padded rest. The little grille on the chest borrows the creeper's face."""
+    S = P.Sheet(os.path.join(HERE, name + '.bbmodel'))
     base(S, 'plate', 's')
-    for f in S.faces('plate', ('up',)):
-        rivets_round(f, 's', 4)
-    for n in S.names('bolster_'):
-        quilted(S, n, 'oxblood')
-    for n in S.names('strap_'):
-        base(S, n, 'b')
-    for side, n in (('north', 'strap_n_face'), ('south', 'strap_s_face'), ('west', 'strap_w_face'), ('east', 'strap_e_face')):
-        f = S.face(n, side)
-        # the buckle: a lit frame round a dark tongue slot
-        f.put(0, 2, 'b5')
-        f.put(1, 2, 'b4')
-        f.put(0, 3, 'b4')
-        f.put(1, 3, 'b1')
-    OUT['special_blast_collar.png'] = S
+    for f in S.faces('neck_band'):
+        f.fill('r1')
+        if f.side in P.SIDES:
+            f.row(0, 's2')
+            f.row(3, 'r0')
+            for c in range(1, f.W, 2):
+                f.put(c, 2, 's3')
+    for f in S.faces('spine'):
+        f.fill('s1')
+        if f.side == 'south':
+            f.row(2, 'c5')
+            f.row(3, 'b2')
+    for f in S.faces('buckle'):
+        f.fill('s1')
+    S.face('buckle', 'north').rows([
+        's4 s3 s3 s3 s4', 'r1 z3 s1 z3 r1', 's2 s1 r0 s1 s2',
+        's1 r0 r0 r0 s1', 's0 r0 s1 r0 s0'])
+    for n in S.names('pad_'):
+        for f in S.faces(n):
+            f.fill('m0')
+            if f.side in P.SIDES:
+                f.row(0, 'm1')
+                if f.W >= 4:
+                    f.row(0, 'm2', 2, f.W - 2)
+    for n in S.names('clamp_'):
+        for f in S.faces(n):
+            f.fill('c3')
+            if f.side in P.SIDES:
+                f.row(0, 'c7')
+                f.row(2, 'c0')
+                if f.W == 2:
+                    f.put(0, 1, 'b4')
+    for n in S.names('rivet_'):
+        base(S, n, 's')
+        for f in S.faces(n, ('west', 'east')):
+            f.rows(['c4 c7 c3', 'c2 b4 c4', 'c0 c2 c0'])
+    OUT[name + '.png'] = S
 
 
 def heat_ring():
@@ -425,6 +444,7 @@ def main():
     for paint in (annexe, annexe_cave, mantle, hull, harness, cradle, blast_collar, heat_ring, cage, frog_saddle, turtle_saddle,
                   insulator, annexe_small, frog_saddle_small, turtle_saddle_small):
         paint()
+    blast_collar('special_blast_collar_small')
     check = '--check' in sys.argv
     bad = 0
     for name, S in sorted(OUT.items()):

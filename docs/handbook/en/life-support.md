@@ -53,7 +53,7 @@ that comes back after two seconds or more at 0%, before it breaks, says so out l
 
 *Swap, seen by a colleague: out of the body into the jar, then back. Press **Swap**.*
 
-- **Linked**: **Swap** wakes you up in your head at any signal. Your body is left standing, in its armour.
+- **Linked**: **Swap** (**Home** by default) wakes you in the jar at any signal, even while you’re carrying it. Your body is left standing, in its armour.
 - **Jar**: **Swap** puts your head down where it stands (into a Cradle if you are sitting in one) and moves you into
   your body. It needs a body on file, not a corpse, a Collar Cam, and a link above 20%: "Signal at 18%. Get closer to
   your body or a Relay Mast." **Using** your standing body does the same.

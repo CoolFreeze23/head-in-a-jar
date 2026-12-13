@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.item;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.clarity.Memos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -77,7 +78,9 @@ public final class Handbook {
     /** Whether the player carries a handbook already (either edition). */
     public static boolean carries(ServerPlayer player) {
         ItemStack fresh = copy(player.server);
-        for (ItemStack s : player.getInventory().items) {
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack s = inventory.getItem(i);
             if (s.isEmpty()) continue;
             if (ItemStack.isSameItemSameComponents(s, fresh)) return true;
             if (s.is(net.minecraft.world.item.Items.WRITTEN_BOOK)) {
@@ -130,6 +133,11 @@ public final class Handbook {
      * the other tests count); a test that wants the first-day book switches this on around its own login.
      */
     public static boolean giveToTestPlayers;
+
+    @SubscribeEvent
+    public static void respawned(PlayerEvent.PlayerRespawnEvent event) {
+        if (!event.isEndConquered() && event.getEntity() instanceof ServerPlayer player) Memos.afterDeath(player);
+    }
 
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {

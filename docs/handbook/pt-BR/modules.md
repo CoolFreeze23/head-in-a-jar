@@ -109,29 +109,24 @@ laser precisa de 1 segundo entre disparos.
 
 ![Um pote sobre quatro rodinhas vem em direção à câmera](../../images/wheels.gif)
 
-*Rodinhas abaixadas: aperte **Rodinhas** com o módulo Rodinhas instalado e ande.*
+*Com o módulo opcional **Rodinhas** e carga, aperte **V** por padrão para baixar as rodas.*
 
 ![Um pote deitado de lado rola devagar pela grama](../../images/roll.gif)
 
-*Sem rodinhas: **Rodinhas** tomba o pote e ele rola, bem devagar.*
+*Mesmo sem o módulo, aperte **V** para tombar o pote e rolar devagar.*
 
 ![Um pote deitado de lado na grama, visto a dois blocos de distância e um pouco de cima, com a tampa virada para você; na tela, a frase "Você tomba o pote. Role, bem devagar. Aperte V de novo para se endireitar." acima das barras do pote](../../images/tipped_jar.png)
 
-*Um pote sozinho tombado: **Rodinhas** tomba o pote e o endireita de novo.*
+*Aperte **V** de novo para endireitar o pote.*
 
 O módulo **Rodinhas** é o vale-transporte do pote. Fabrique com 2 Pepitas de Ferro sobre 2 Corantes Pretos com um
 Lingote de Cobre entre eles.
 
-- Como **pote**, aperte **Rodinhas**: "Rodinhas abaixadas". Quatro rodinhas descem sob o pote e você anda à metade da
-  velocidade de caminhada, 10 FE por tick em movimento. Nada de pular sobre rodinhas. **Rodinhas** de novo: "Rodinhas
-  recolhidas".
-- Se a carga acabar com as rodinhas abaixadas, elas se recolhem e o pote avisa: "Rodinhas recolhidas. Carregue numa
-  Base de Recarga; (sua tecla **Rodinhas**) rola."
-- **Sem Rodinhas** (ou sem carga)? **Rodinhas** tomba o pote sozinho de lado: "Você tomba o pote. Role, bem devagar.
-  Aperte (sua tecla **Rodinhas**) de novo para se endireitar." Você rola a cerca de um oitavo da velocidade de
-  caminhada e vê o mundo de lado. Não custa nada. **Rodinhas** de novo: "De pé de novo".
+- Com o módulo e carga, aperte **V** para baixar as rodas. Você anda à metade da velocidade de caminhada e gasta 10 FE por tick em movimento. Nada de pular sobre rodinhas. Aperte **V** de novo para recolhê-las.
+- Se a carga acabar, as rodas se recolhem. Use uma Base de Recarga ou aperte **V** para rolar.
+- **Sem o módulo ou sem carga?** A mesma tecla tomba o pote de lado. Você rola a cerca de um oitavo da velocidade de caminhada e vê o mundo de lado. Não custa nada. Aperte a tecla de novo para se endireitar.
 - As rodinhas se recolhem e o pote se endireita quando você deixa a forma de **pote**. Com a cabeça no lugar,
-  **Rodinhas** diz "Nada para dirigir a pé. Isso é para potes e mechas."; **conectado**, "Seu corpo tem pernas. Ande.";
+  a tecla **V** exibe "Nada para dirigir a pé. Isso é para potes e mechas."; **conectado**, "Seu corpo tem pernas. Ande.";
   **hospedado** ou **piloto**: "Daqui de cima, não. Desça primeiro."; num soquete, "Conectado ao soquete. Agache com a
   tecla do menu do pote para sair."
 

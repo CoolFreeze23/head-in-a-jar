@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Next task? See Head in a Jar in Advancements.$(br2)$(l)Your keys$()$(br)Jar menu  $(k:key.headinajar.jar_menu)$(br)Swap  $(k:key.headinajar.swap)$(br2)Red key? Rebind it in Controls."
+      "text": "See Orientation Day in Advancements. Lost this handbook? Craft a book with unsmelted Surgical Steel Blend.$(br2)Jar menu  $(k:key.headinajar.jar_menu)$(br)Swap  $(k:key.headinajar.swap)$(br2)Red key? Rebind it in Controls."
     },
     {
       "type": "patchouli:text",

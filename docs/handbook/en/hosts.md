@@ -6,7 +6,7 @@ Board a host, build sync to unlock its abilities and get out before the body exp
 
 [The Surgical Saw](#the-surgical-saw) · [Boarding and getting off](#boarding-and-getting-off) · [Host fittings](#host-fittings) · [Lookout Necks and Shell Mounts](#lookout-necks-and-shell-mounts) · [Steering](#steering) · [The Neural Handshake](#the-neural-handshake) · [Sync](#sync) · [Freshness and rot](#freshness-and-rot) · [The host HUD](#the-host-hud) · [Abilities](#abilities) · [The headless chicken](#the-headless-chicken) · [The Corporate Wellness Treadmill](#the-corporate-wellness-treadmill) · [The Headless Mule](#the-headless-mule)
 
-![Three hosts each carrying a jar in its own fitting: a cow under a brass yoke strapped round its body, an enderman with the jar on a dark tray at its shoulders, and a bat hanging under the jar's brass tray](../../images/hosts.png)
+![A cow's strapped brass bracket, an enderman's violet forks and a creeper's copper clips each support a jar](../../images/hosts.png)
 
 A creature with its head taken off keeps walking, provided someone steers. Noggin & Sons calls this a **host**. You
 are the someone.
@@ -114,10 +114,10 @@ own size, on every body: the fitting is made to the creature, never the jar. The
 |---|---|---|
 | Stables & Pens | horse, donkey, mule | **Equine Depot Yoke**: the neck is kept, the skull is not. The jar rides the top of the neck in a riveted leather yoke |
 | | llama, camel, camel husk | **Caravan Cuff**: a woven replacement neck with the jar on top |
-| | cow, sheep, pig, goat, polar bear | **Dairy & Pork Bracket**: a bracket where the head was, and a girth band round the chest to keep it there |
+| | cow, sheep, pig, goat, polar bear | Leather side straps secure the **Dairy & Pork Bracket** to a girth band round the chest |
 | | cat, ocelot, fox, wolf, chicken | **Small Animals Harness**: the full-size jar on a company yoke, kept level when the animal sits |
 | Personnel | zombie, husk, drowned, skeleton, stray, parched, piglin, creaking | **Personnel Gorget**: a plate on the shoulders with the jar socketed in. Rusted for the dead, polished for the living, gilt for piglins, wood for the creaking |
-| | enderman | **Personnel Gorget, Long Neck** |
+| | enderman | The **Personnel Gorget, Long Neck** forks at the shoulders. Two violet inlays run up to the jar |
 | | villager, witch | **Personnel Gorget, Robed** |
 | Facilities | iron golem | **Facilities Boiler Collar**: the jar taken down into a riveted boiler collar on the shoulders |
 | | copper golem | **Facilities Copper Bracket**: a hazard-striped deck over its shoulders |
@@ -128,7 +128,7 @@ own size, on every body: the fitting is made to the creature, never the jar. The
 | | cave spider | **Arachnid Annexe Webbing, Cave Grade** |
 | | squid, glow squid | **Marine Wing Mantle Seal**: a rubber cap sealed over the mantle and clamped. Water in, water out |
 | | dolphin | **Marine Wing Hull Collar**: a riveted steel nose where the head was, a brass saddle and a depth gauge |
-| | creeper | **Padded Blast Collar**: quilted leather round the jar's foot under a warning band. If it goes off, the jar goes up, not out |
+| | creeper | Four copper clips hold the **Padded Blast Collar** snug round the jar's foot. The grille wears a creeper face. When the creeper goes off, the jar goes up |
 | | blaze | **Heat-Shielded Ring**: tiled, resting on its rods, with a heat sink hanging into the smoke |
 | | breeze | **Tethered Cage**: brass, set into the top of the wind, a line down to a sinker |
 | | frog | **Frog Saddle**: a brass tray the frog disappears under, legs excepted |
@@ -140,7 +140,7 @@ own size, on every body: the fitting is made to the creature, never the jar. The
 | Marine Division | nautilus, zombie nautilus | the **Shell Mount** or the **Mouth Mount** (see the same section) |
 
 The camel husk, parched, creaking, copper golem, happy ghast and the nautiluses need Vanilla Backport. A downsized head
-gets a small fitting on a small body and a Reducer Bushing on a big one (see [Downsized heads on
+gets a dedicated fitting where available, otherwise a Reducer Bushing (see [Downsized heads on
 hosts](downsizing.md#downsized-heads-on-hosts)).
 
 - **Where you sit.** Only the drawing moves with the body: where you ride, what you see from and where you can be hit is

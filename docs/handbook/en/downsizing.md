@@ -112,9 +112,11 @@ Reduced Jar's foot, and you sit where it sits:
 - At the small size the Mouth Mount stands the jar on a tray at the shell's opening, not inside it. The jar is taller
   than the hole.
 - A full-size head on a small body keeps its full-size yoke. Nobody is shrunk to fit the furniture.
+- Walking staff get a narrower gorget. Endermen keep the violet forks. Creepers keep all four copper clips.
+  The company has declined to reduce the number of clips.
 - Every other fitted body keeps its fitting, and the downsized head sits in a **Reducer Bushing**: a brass bushing that
   steps the socket down to its size. A body with no fitting of its own gets the bushing too.
-- Jade says which: "Fitting: Small Animals Harness, Reduced Grade (downsized head)", "Fitting: Full-Size Yoke
+- Jade says which: "Fitting: Small Animals Harness, Reduced Grade (downsized head)", "Fitting: Padded Blast Collar
   (full-size head)", "Fitting: Equine Depot Yoke, with Reducer Bushing".
 
 <img src="../../images/before_after_cat.gif" width="420" alt="A tabby cat wears a full-size Life Support Jar on a tall brass yoke; in one frame it becomes a small Reduced Jar on a low brass tray on the cat&#x27;s back">

@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity;
 import com.coolfreeze23.headinajar.entity.HeadJarEntity;
 import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.item.HeadSatchelItem;
 import com.coolfreeze23.headinajar.item.LifeSupportJarItem;
 import com.coolfreeze23.headinajar.menu.JarMenu;
 import com.coolfreeze23.headinajar.module.Telekinesis;
@@ -146,6 +147,10 @@ public final class FormActions {
      * Used by the Swap key and when the link breaks.
      */
     public static boolean linkedToJar(ServerPlayer player) {
+        return linkedToJar(player, false);
+    }
+
+    private static boolean linkedToJar(ServerPlayer player, boolean boardingHost) {
         JarState state = state(player);
         if (state.form() != Form.LINKED) return false;
         HeadRegistry registry = registry(player);
@@ -163,7 +168,10 @@ public final class FormActions {
         state.setBody(body.getUUID());
         net.minecraft.server.level.ServerLevel bodyLevel = player.serverLevel();
         Vec3 collar = body.position().add(0, LINKED_COLLAR, 0);
-        becomeHead(player, state, head);
+        // Boarding goes straight onto the host. A carried head on foot needs its own patch of floor.
+        Vec3 beside = state.carryingHead() && !boardingHost && !player.isPassenger()
+                ? CarriedHeadLanding.beside(player, body, FormEvents.jarSize(state)) : null;
+        becomeHead(player, state, head, beside);
         if (ghast != null) com.coolfreeze23.headinajar.airship.Airship.keepSeat(body, ghast);
         swapSeen(bodyLevel, collar, player.serverLevel(), player.getEyePosition(), body.getId(), player.getId(), -1);
         com.coolfreeze23.headinajar.body.BodyServer.power(body, false);
@@ -192,8 +200,8 @@ public final class FormActions {
     /**
      * Nausea (from the chair or the Suture Kit) is the body's: it stays with the body when the mind leaves it, and comes
      * back when the mind steps in again. A jar keeping it drew the effect's purple motes inside its own small box, at its
-     * eye, as large flat shapes over the view. On the body it gives off no motes: a jar woken from a carried head starts
-     * inside its body's box, where the body's motes would be born at the jar's eye just the same.
+     * eye, as large flat shapes over the view. In tight spaces the jar can still wake inside the body, so the
+     * body gives off no motes either.
      */
     public static void moveNausea(net.minecraft.world.entity.LivingEntity from, net.minecraft.world.entity.LivingEntity to) {
         MobEffectInstance nausea = from.getEffect(MobEffects.CONFUSION);
@@ -213,8 +221,8 @@ public final class FormActions {
         if (to instanceof ServerPlayer p) Network.syncGenes(p);
     }
 
-    /** Moves the player into their head: onto its Cradle, to its Head Jar, or right here if they carried it. */
-    private static void becomeHead(ServerPlayer player, JarState state, HeadRegistry.Head head) {
+    /** A carried head without a safe landing wakes in place, as does one dropped by a dying body. */
+    private static void becomeHead(ServerPlayer player, JarState state, HeadRegistry.Head head, Vec3 beside) {
         HeadRegistry registry = registry(player);
         ServerLevel headLevel = head == null ? null : player.server.getLevel(head.spot().dimension());
         Vec3 to = null;
@@ -245,6 +253,7 @@ public final class FormActions {
         player.clearFire();
         player.fallDistance = 0;
         player.stopRiding();
+        if (beside != null) player.teleportTo(beside.x, beside.y, beside.z);
         if (to != null) {
             // a head set down on a Charging Dock wakes side-on to the dock's column, never looking into it
             float yaw = player.getYRot();
@@ -254,8 +263,8 @@ public final class FormActions {
             player.teleportTo(headLevel, to.x, to.y, to.z, yaw, player.getXRot());
             player.setYHeadRot(yaw);
             if (seat != null && seat.level() == player.level()) com.coolfreeze23.headinajar.airship.Airship.keepSeat(player, seat);
-            registry.setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.PLAYER, HeadRegistry.Spot.of(player), null));
         }
+        if (beside != null || to != null) registry.setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.PLAYER, HeadRegistry.Spot.of(player), null));
         player.refreshDimensions();
         Network.sync(player);
         // body to head: the static wipe sweeps down (its click lands mid-wipe, 5 ticks in)
@@ -383,7 +392,7 @@ public final class FormActions {
         }
         boolean swapped = false;
         if (state.form() == Form.LINKED && state.carryingHead()) {
-            if (!linkedToJar(player)) return false;
+            if (!linkedToJar(player, true)) return false;
             swapped = true;
         }
         if (state.form() != Form.JAR) return false;
@@ -437,6 +446,7 @@ public final class FormActions {
         registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.CARRIED, HeadRegistry.Spot.of(player), null));
         head.discard();
         Network.sync(player);
+        HeadSatchelItem.packed(player);
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JAR_BAGGED.get(), SoundSource.PLAYERS, 1, 1);
         return true;
     }
@@ -449,6 +459,7 @@ public final class FormActions {
         state.setCarryingHead(true);
         registry(player).setHead(player.getUUID(), new HeadRegistry.Head(HeadRegistry.Where.CARRIED, HeadRegistry.Spot.of(player), null));
         Network.sync(player);
+        HeadSatchelItem.packed(player);
         return true;
     }
 
@@ -564,7 +575,7 @@ public final class FormActions {
         player.clearFire();
         player.setAirSupply(player.getMaxAirSupply());
         player.fallDistance = 0;
-        becomeHead(player, state, head);
+        becomeHead(player, state, head, null);
         player.displayClientMessage(Component.translatable("message.headinajar.body_died", Component.translatable("item.headinajar.suture_kit")), false);
         return true;
     }

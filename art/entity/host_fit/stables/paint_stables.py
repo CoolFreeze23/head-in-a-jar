@@ -27,6 +27,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import saddlery  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'ghast_looks', 'kit'))
 import boxuv_paint as P  # noqa: E402
@@ -120,6 +122,7 @@ def yoke():
                 P.rivet(f, f.W - 3, 2, 'b5', 'b1')
         else:
             f.fill('b1')
+    saddlery.finish(P, S)
     miss = S.missing()
     assert not miss, miss
     OUT['stables_yoke.png'] = S.img
@@ -194,6 +197,9 @@ def cuff():
         for f in S.faces(n):
             band(f, 'd1', 'q4', 'd0')
     brass_plate(S, 'camel_collar', rivets=False)
+    for n in ('llama_pin', 'camel_pin'):
+        for f in S.faces(n):
+            lit_sides(f, 's2', 's3', 's0')
     miss = S.missing()
     assert not miss, miss
     OUT['stables_cuff.png'] = S.img
@@ -204,6 +210,8 @@ def cuff():
 def bracket():
     S = P.Sheet(os.path.join(HERE, 'stables_bracket.bbmodel'))
     for n in S.names(''):
+        if n.startswith('kit_'):
+            continue
         part = n.split('_', 1)[1]
         if part == 'shelf':
             brass_plate(S, n)
@@ -241,6 +249,7 @@ def bracket():
                     # the buckle, half way down the left side: a steel frame with its tongue
                     r = f.H // 2 - 1
                     f.rows(['s4 s4', 's4 s1', 's3 s1'][:3], c0=0, r0=r) if f.W >= 2 else None
+    saddlery.finish(P, S)
     miss = S.missing()
     assert not miss, miss
     OUT['stables_bracket.png'] = S.img
@@ -249,6 +258,8 @@ def bracket():
 def harness():
     S = P.Sheet(os.path.join(HERE, 'stables_harness.bbmodel'))
     for n in S.names(''):
+        if n.startswith('kit_'):
+            continue
         part = n.split('_', 1)[1]
         if part == 'socket':
             brass_plate(S, n, rivets=False)
@@ -307,6 +318,7 @@ def harness():
                         f.put(0, r + 1, 's1')
                 elif f.side == 'down':
                     f.fill('m0')
+    saddlery.finish(P, S)
     miss = S.missing()
     assert not miss, miss
     OUT['stables_harness.png'] = S.img
@@ -315,6 +327,8 @@ def harness():
 def harness_small():
     S = P.Sheet(os.path.join(HERE, 'stables_harness_small.bbmodel'))
     for n in S.names(''):
+        if n.startswith('kit_'):
+            continue
         if n.startswith('socket_ring'):
             for f in S.faces(n):
                 if f.side == 'up':
@@ -378,6 +392,7 @@ def harness_small():
                         f.put(0, r + 1, 's1')
                 elif f.side == 'down':
                     f.fill('m0')
+    saddlery.finish(P, S)
     miss = S.missing()
     assert not miss, miss
     OUT['stables_harness_small.png'] = S.img
