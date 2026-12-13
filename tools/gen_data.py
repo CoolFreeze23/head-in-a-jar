@@ -195,6 +195,11 @@ import gen_p51_gallery; gen_p51_gallery.run(EN, PT, write, shaped)  # 0.8.4: the
 import gen_p27_clarity; gen_p27_clarity.run(EN, PT, write, shaped)  # HUD, tooltips, memos, career advancements, the handbook
 import gen_branches; gen_branches.run(EN, PT, write)  # field offices and returns kiosks
 import gen_career_paths; gen_career_paths.run(EN, PT, write)  # post-operation choices and lunch
+import gen_remote_shift; gen_remote_shift.run(EN, PT, write)
+import gen_branch_calls; gen_branch_calls.run(EN, PT)
+import gen_courier_recovery; gen_courier_recovery.run(EN, PT, write)
+import gen_workshops; gen_workshops.run(write)  # item discoveries in the vanilla book
+import gen_field_guide; gen_field_guide.run(EN, PT, write, RES)  # playable vanilla advancement tabs
 assert set(EN) == set(PT), set(EN) ^ set(PT)
 write('assets/headinajar/lang/en_us.json', EN)
 write('assets/headinajar/lang/pt_br.json', PT)

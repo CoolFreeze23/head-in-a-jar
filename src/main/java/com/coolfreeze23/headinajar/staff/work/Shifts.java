@@ -674,14 +674,14 @@ public final class Shifts {
 
     // --- the punch ------------------------------------------------------------------------------------------------------
 
-    /** The clock has punched it in: the advancement (its first punch), and a Cleric on site heals it 2 hearts. */
+    /** When the clock finishes a punch, the employer gets credit and a Cleric on site heals the worker 2 hearts. */
     public static void punchedIn(TimeClockBlockEntity c, Mob mob) {
         WorkerData d = Workforce.data(mob);
         if (d == null || !(mob.level() instanceof ServerLevel level)) return;
-        if (!d.has(WorkerData.FLAG_PUNCHED)) {
-            d.set(WorkerData.FLAG_PUNCHED);
-            Advance.grant(level.getServer().getPlayerList().getPlayer(d.employer), "clocking_in");
-        }
+        d.set(WorkerData.FLAG_PUNCHED);
+        // A loaded clock can punch while the employer is offline. Let the player's advancement track
+        // completion, so even a worker marked punched in an older save can give credit next shift.
+        Advance.grant(level.getServer().getPlayerList().getPlayer(d.employer), "clocking_in");
         if (mob.getHealth() < mob.getMaxHealth() && clericOnSite(c, level)) {
             mob.heal(CLERIC_HEAL);
             level.sendParticles(ParticleTypes.HEART, mob.getX(), mob.getY() + mob.getBbHeight() + 0.2, mob.getZ(), 3, 0.3, 0.2, 0.3, 0);

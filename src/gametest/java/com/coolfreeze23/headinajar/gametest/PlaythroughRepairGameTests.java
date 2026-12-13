@@ -396,7 +396,8 @@ public class PlaythroughRepairGameTests {
         p.containerMenu.clickMenuButton(p, JarMenu.BUTTON_COURIER);
         h.assertTrue(p.getPersistentData().getInt(Courier.KEY) > 0, "no Courier booked: " + Refusals.delivered(p));
         p.closeContainer();
-        // the delivery's last tick (its 30 seconds skipped): the corpse is set down beside the jar
+        h.assertTrue(Courier.quote(p).seconds() > 30, "missing corpse handling time");
+        // the delivery's last tick: the corpse is set down beside the jar
         p.getPersistentData().putInt(Courier.KEY, 1);
         tick(p);
         h.assertTrue(corpse.isAlive() && corpse.distanceTo(p) < 3, "the corpse was not delivered: " + corpse.distanceTo(p));

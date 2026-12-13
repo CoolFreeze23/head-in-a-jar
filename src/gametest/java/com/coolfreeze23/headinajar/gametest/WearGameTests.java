@@ -250,27 +250,33 @@ public class WearGameTests {
             if (!reg.id().getNamespace().equals(HeadInAJar.MOD_ID)) continue;
             var c = new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(reg);
             ours.add(c);
-            // 0.8.4 used version 6, with chair energy in kFE
-            old.add(new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(c.id(), c.version().equals(com.coolfreeze23.headinajar.network.Network.VERSION) ? "6" : c.version(), c.flow(), c.optional()));
         }
-        h.assertTrue(ours.stream().anyMatch(c -> c.version().equals("7")), "no payload at version 7");
+        h.assertTrue(ours.stream().anyMatch(c -> c.version().equals("8")), "no payload at version 8");
         var same = net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(ours, ours);
         h.assertTrue(same.success(), "the same version was refused: " + same.failureReasons());
-        for (boolean oldServer : new boolean[]{false, true}) {
-            var r = oldServer ? net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(old, ours)
-                    : net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(ours, old);
-            h.assertFalse(r.success(), "a 0.8.4 " + (oldServer ? "server" : "client") + " was let in");
-            net.minecraft.network.chat.Component why = r.failureReasons().values().iterator().next();
-            h.assertTrue(namesVersions(why), "the reason does not name the versions: " + why);
+        // Stable used chair kFE, First Shift did not send the new Jar menu estimates.
+        for (String version : java.util.List.of("6", "7")) {
+            old.clear();
+            for (var c : ours) {
+                old.add(new net.neoforged.neoforge.network.negotiation.NegotiableNetworkComponent(c.id(),
+                        c.version().equals("8") ? version : c.version(), c.flow(), c.optional()));
+            }
+            for (boolean oldServer : new boolean[]{false, true}) {
+                var r = oldServer ? net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(old, ours)
+                        : net.neoforged.neoforge.network.negotiation.NetworkComponentNegotiator.negotiate(ours, old);
+                h.assertFalse(r.success(), "a version " + version + (oldServer ? " server" : " client") + " was let in");
+                net.minecraft.network.chat.Component why = r.failureReasons().values().iterator().next();
+                h.assertTrue(namesVersions(why, version), "the reason does not name the versions: " + why);
+            }
         }
         h.succeed();
     }
 
     /** NeoForge's version-mismatch reason with both versions, anywhere in the (possibly untranslated) message. */
-    private static boolean namesVersions(Object part) {
+    private static boolean namesVersions(Object part, String version) {
         if (part instanceof net.minecraft.network.chat.Component c && c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) {
-            if (t.getKey().endsWith("version.mismatch") && java.util.Arrays.asList(t.getArgs()).containsAll(java.util.List.of("6", "7"))) return true;
-            for (Object arg : t.getArgs()) if (namesVersions(arg)) return true;
+            if (t.getKey().endsWith("version.mismatch") && java.util.Arrays.asList(t.getArgs()).containsAll(java.util.List.of(version, "8"))) return true;
+            for (Object arg : t.getArgs()) if (namesVersions(arg, version)) return true;
         }
         return false;
     }

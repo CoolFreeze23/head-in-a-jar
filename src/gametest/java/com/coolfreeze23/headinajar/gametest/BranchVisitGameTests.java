@@ -1,8 +1,12 @@
 package com.coolfreeze23.headinajar.gametest;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.heritage.FragmentItem;
 import com.coolfreeze23.headinajar.heritage.PreviousTenants;
+import com.coolfreeze23.headinajar.registry.ArchiveRegistry;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import io.netty.channel.embedded.EmbeddedChannel;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -11,6 +15,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -21,16 +26,23 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import static com.coolfreeze23.headinajar.gametest.SawTableGameTests.earned;
@@ -71,7 +83,7 @@ public class BranchVisitGameTests {
         Component name = stack.get(DataComponents.ITEM_NAME);
         h.assertTrue(name != null && name.getContents() instanceof TranslatableContents title
                 && title.getKey().equals("branch.headinajar." + key), "wrong label on " + stack);
-        h.assertValueEqual(stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines().size(), 2, key + " clues");
+        h.assertValueEqual(stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines().size(), stack.is(Items.PAPER) ? 3 : 2, key + " clues");
     }
 
     /** Open as a player before reading any slots. A premature getItem would roll the table without a visitor. */
@@ -89,6 +101,19 @@ public class BranchVisitGameTests {
         h.assertValueEqual(barrel.countItem(ModRegistry.SURGICAL_STEEL_BLEND.get()), 1, "steel blend");
         h.assertValueEqual(barrel.countItem(Items.PAPER), 1, "branch slip");
         h.assertValueEqual(barrel.countItem(Items.BRUSH), 1, "brush");
+        int steel = barrel.countItem(Items.BONE_MEAL) + barrel.countItem(Items.COAL) + barrel.countItem(Items.RAW_IRON);
+        int wiring = barrel.countItem(Items.COPPER_INGOT) + barrel.countItem(Items.REDSTONE);
+        h.assertTrue(steel >= 1 && steel <= 4 && wiring >= 1 && wiring <= 4, "missing or excessive repair supplies");
+        int packaging = barrel.countItem(Items.LEATHER);
+        if (site == OFFICE) {
+            packaging += barrel.countItem(Items.GLASS) + barrel.countItem(Items.GLASS_BOTTLE);
+            h.assertTrue(barrel.countItem(Items.ROTTEN_FLESH) >= 2 && barrel.countItem(Items.ROTTEN_FLESH) <= 3, "office fuel");
+        } else {
+            packaging += barrel.countItem(Items.STRING) + barrel.countItem(Items.WHITE_WOOL);
+            int saline = barrel.countItem(Items.SUGAR) + barrel.countItem(Items.KELP);
+            h.assertTrue(saline >= 1 && saline <= 2, "kiosk saline supplies");
+        }
+        h.assertTrue(packaging >= 1 && packaging <= 3, "missing or excessive packing materials");
         for (int i = 0; i < barrel.getContainerSize(); i++) {
             ItemStack stack = barrel.getItem(i);
             if (stack.is(Items.PAPER)) labelled(h, stack, site.name);
@@ -233,5 +258,138 @@ public class BranchVisitGameTests {
         excavate(h, latecomer, KIOSK);
         odds(h, visitor, false);
         SawTableGameTests.done(h, visitor, latecomer);
+    }
+
+    /** Include a real pool element and start reference, as worldgen would. A pasted building alone must not count. */
+    private static Runnable markStart(GameTestHelper h, Branch site) {
+        var level = h.getLevel();
+        var access = level.registryAccess();
+        var structure = access.registryOrThrow(Registries.STRUCTURE)
+                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, HeadInAJar.id(site.name)));
+        var pool = access.registryOrThrow(Registries.TEMPLATE_POOL)
+                .getOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, HeadInAJar.id("branches/" + site.name)));
+        var element = pool.getRandomTemplate(level.random);
+        BlockPos origin = h.absolutePos(site.origin);
+        var manager = level.getStructureManager();
+        var rotation = h.getTestRotation();
+        var bounds = element.getBoundingBox(manager, origin, rotation);
+        var piece = new PoolElementStructurePiece(manager, element, origin, 1, rotation, bounds, LiquidSettings.APPLY_WATERLOGGING);
+        var home = level.getChunkAt(origin);
+        var starts = new HashMap<>(home.getAllStarts());
+        var undo = new ArrayList<Runnable>();
+        home.setStartForStructure(structure, new StructureStart(structure, home.getPos(), 0, new PiecesContainer(List.of(piece))));
+        undo.add(() -> home.setAllStarts(starts));
+        for (int x = bounds.minX() >> 4; x <= bounds.maxX() >> 4; x++) {
+            for (int z = bounds.minZ() >> 4; z <= bounds.maxZ() >> 4; z++) {
+                var chunk = level.getChunk(x, z);
+                var refs = new HashMap<>(chunk.getAllReferences());
+                if (refs.containsKey(structure)) refs.put(structure, new LongOpenHashSet(refs.get(structure)));
+                undo.add(() -> chunk.setAllReferences(refs));
+                chunk.addReferenceForStructure(structure, home.getPos().toLong());
+            }
+        }
+        return () -> undo.forEach(Runnable::run);
+    }
+
+    private static int messages(ServerPlayer player, String key) {
+        var channel = (EmbeddedChannel) player.connection.getConnection().channel();
+        int count = 0;
+        for (Object packet; (packet = channel.readOutbound()) != null; ) {
+            if (packet instanceof ClientboundSystemChatPacket line && line.content().getContents() instanceof TranslatableContents text
+                    && text.getKey().equals(key)) count++;
+        }
+        return count;
+    }
+
+    private static void ring(GameTestHelper h, ServerPlayer player, BlockPos button) {
+        h.assertBlockPresent(Blocks.STONE_BUTTON, button);
+        h.useBlock(button, player);
+        h.assertTrue(h.getBlockState(button).getValue(ButtonBlock.POWERED), "service button failed");
+        // Run the vanilla release tick now so no temporary structure references survive this synchronous test.
+        h.getBlockState(button).tick(h.getLevel(), h.absolutePos(button), h.getLevel().random);
+    }
+
+    @GameTest(template = "site34", rotationSteps = 1)
+    public static void onlyRealServiceButtonsFileThreeCallsPerListener(GameTestHelper h) {
+        place(h, OFFICE);
+        place(h, KIOSK);
+        BlockPos front = OFFICE.origin.offset(6, 2, 1);
+        h.assertTrue(h.getBlockState(front.north()).isAir(), "A porch post hides the service button from the street");
+        BlockPos kiosk = KIOSK.origin.offset(2, 2, 1);
+        var visitor = TestPlayers.at(h, "Caller", front.north().below());
+        var colleague = TestPlayers.at(h, "Late", OFFICE.origin.offset(9, 1, 6));
+        ring(h, visitor, front);
+        h.assertValueEqual(PreviousTenants.count(visitor), 0, "a pasted structure issued files");
+        Runnable removeOffice = markStart(h, OFFICE);
+        Runnable removeKiosk = markStart(h, KIOSK);
+        try {
+            h.setBlock(front.west(), h.getBlockState(front));
+            ring(h, visitor, front.west());
+            h.assertValueEqual(PreviousTenants.count(visitor), 0, "an extra button in the same building issued files");
+            h.useBlock(front, visitor);
+            h.useBlock(front, visitor);
+            h.assertValueEqual(PreviousTenants.count(visitor), 1, "a held button skipped the second ring");
+            h.assertTrue(PreviousTenants.has(visitor, 4), "the third shelf's missed call");
+            h.assertValueEqual(messages(visitor, "branch.headinajar.call.again"), 1, "no second ring prompt");
+            h.getBlockState(front).tick(h.getLevel(), h.absolutePos(front), h.getLevel().random);
+            ring(h, visitor, front);
+            h.assertValueEqual(PreviousTenants.count(visitor), 2, "second office call");
+            h.assertTrue(earned(h, visitor, "branch") && earned(h, visitor, "prior_art"), "missing visit or file credit");
+            odds(h, visitor, false);
+            stand(h, visitor, KIOSK.origin.offset(2, 1, 0));
+            ring(h, visitor, kiosk);
+            h.assertValueEqual(PreviousTenants.count(visitor), 3, "kiosk call");
+            messages(visitor, "doris.headinajar.from");
+            ring(h, visitor, kiosk);
+            h.assertValueEqual(messages(visitor, "doris.headinajar.from"), 1, "replaying a kiosk call");
+            stand(h, visitor, front.north().below());
+            ring(h, visitor, front);
+            h.assertValueEqual(messages(visitor, "doris.headinajar.from"), 2, "replaying both office calls");
+            h.assertValueEqual(PreviousTenants.count(visitor), 3, "farmed the service button");
+            h.assertValueEqual(visitor.getInventory().countItem(ArchiveRegistry.PERSONNEL_RECORD.get()), 0, "button created paper");
+            h.assertValueEqual(PreviousTenants.count(colleague), 0, "a colleague inherited the calls");
+
+            BlockPos box = OFFICE.origin.offset(OFFICE.barrel);
+            BarrelBlockEntity empty = h.getBlockEntity(box);
+            empty.setLootTable(null);
+            empty.clearContent();
+            h.useBlock(box, colleague);
+            colleague.closeContainer();
+            h.assertValueEqual(messages(colleague, "branch.headinajar.call.office"), 1, "empty barrel gave no lead");
+            stand(h, colleague, front.north().below());
+            PreviousTenants.read(colleague, 4);
+            colleague.getInventory().setItem(7, FragmentItem.numbered(2));
+            ring(h, colleague, front);
+            ring(h, colleague, front);
+            h.assertValueEqual(PreviousTenants.count(colleague), 3, "old archive did not get two different unread numbers");
+            h.assertFalse(PreviousTenants.has(colleague, 2), "a call duplicated an unfiled paper in the listener's pocket");
+            odds(h, colleague, false);
+        } finally {
+            removeKiosk.run();
+            removeOffice.run();
+            visitor.server.getPlayerList().remove(visitor);
+            colleague.server.getPlayerList().remove(colleague);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "site34")
+    public static void lastUnreadRecordingClosesAnOldArchiveOnce(GameTestHelper h) {
+        place(h, KIOSK);
+        var player = TestPlayers.at(h, "Veteran", KIOSK.origin.offset(2, 1, 0));
+        BlockPos button = KIOSK.origin.offset(2, 2, 1);
+        Runnable undo = markStart(h, KIOSK);
+        try {
+            for (int n = 1; n <= 12; n++) if (n != 7) PreviousTenants.read(player, n);
+            ring(h, player, button);
+            h.assertTrue(earned(h, player, "company_history") && PreviousTenants.has(player, 7), "the last number failed to file");
+            h.assertValueEqual(messages(player, "doris.headinajar.receivers"), 1, "missing closing slip");
+            ring(h, player, button);
+            h.assertValueEqual(messages(player, "doris.headinajar.receivers"), 0, "an ordinary replay repeated the closing slip");
+        } finally {
+            undo.run();
+            player.server.getPlayerList().remove(player);
+        }
+        h.succeed();
     }
 }

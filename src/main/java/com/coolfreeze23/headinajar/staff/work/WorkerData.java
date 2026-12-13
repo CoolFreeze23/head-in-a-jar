@@ -114,7 +114,7 @@ public final class WorkerData {
 
     /** It has been given a Hard Hat once (the "Health and Safety thanks you." line is said once). */
     public static final int FLAG_HAT_THANKED = 1;
-    /** It has punched in at least once (the Clocking In advancement fires once per worker). */
+    /** It has punched in at least once, even if the employer was offline. */
     public static final int FLAG_PUNCHED = 1 << 1;
     /** Saves from before display ownership was recorded have neither bit. */
     public static final int FLAG_CARRY_CHECKED = 1 << 2, FLAG_CARRY_PROP = 1 << 3;

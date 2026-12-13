@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:galvanic_pile"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:leyden_jar",
+      "headinajar:tesla_node",
+      "headinajar:emp_grenade"
+    ]
+  }
+}

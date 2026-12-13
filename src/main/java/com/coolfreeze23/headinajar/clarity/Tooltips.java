@@ -61,6 +61,11 @@ public final class Tooltips {
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.space"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.load"));
             add(tip, Component.translatable("tooltip.headinajar.clarity.chair.pack"));
+        } else if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
+            add(tip, Component.translatable("tooltip.headinajar.remote.pile"));
+        } else if (stack.is(ModRegistry.CRADLE_ITEM.get())) {
+            add(tip, Component.translatable("tooltip.headinajar.remote.cradle"));
+            add(tip, Component.translatable("tooltip.headinajar.remote.trip", Expedition.DISTANCE));
         } else if (stack.is(ModRegistry.SALINE_BOTTLE.get())) {
             add(tip, Component.translatable("tooltip.headinajar.clarity.saline", 250));
             if (server && Minecraft.getInstance().player != null) {

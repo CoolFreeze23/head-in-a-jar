@@ -1,0 +1,29 @@
+{
+  "parent": "headinajar:head_carried",
+  "criteria": {
+    "returned": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "travel_expenses"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:life_support_cradle"
+    },
+    "title": {
+      "translate": "advancements.headinajar.travel_expenses.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.travel_expenses.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

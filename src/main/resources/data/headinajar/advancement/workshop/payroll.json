@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:staff_lanyard",
+              "headinajar:time_clock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:clipboard",
+      "headinajar:hard_hat",
+      "headinajar:safety_placard",
+      "headinajar:supervisors_whistle",
+      "headinajar:treadmill",
+      "headinajar:secondment_collar"
+    ]
+  }
+}

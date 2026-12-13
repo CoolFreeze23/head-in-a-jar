@@ -36,10 +36,16 @@ public final class HeadOfficeCommand {
                 .then(Commands.literal("courier").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     String result = com.coolfreeze23.headinajar.form.Courier.book(player);
-                    ctx.getSource().sendSuccess(() -> "courier.headinajar.booked".equals(result) ? com.coolfreeze23.headinajar.form.Courier.booked(player)
-                            : net.minecraft.network.chat.Component.translatable(result), false);
+                    ctx.getSource().sendSuccess(() -> switch (result) {
+                        case "courier.headinajar.booked", "courier.headinajar.on_its_way" -> com.coolfreeze23.headinajar.form.Courier.booked(player);
+                        default -> Component.translatable(result);
+                    }, false);
                     return 1;
-                }))
+                }).then(Commands.literal("quote").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    ctx.getSource().sendSuccess(() -> com.coolfreeze23.headinajar.form.Courier.booked(player), false);
+                    return 1;
+                })))
                 .then(Commands.literal("status")
                         .executes(c -> status(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2))

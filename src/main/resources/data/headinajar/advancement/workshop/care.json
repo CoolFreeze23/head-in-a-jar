@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:life_support_jar",
+              "headinajar:compact_life_support_jar",
+              "headinajar:reduced_jar",
+              "headinajar:reinforced_life_support_jar",
+              "headinajar:executive_life_support_jar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:life_support_cradle",
+      "headinajar:compact_life_support_jar",
+      "headinajar:life_support_jar_from_compact",
+      "headinajar:life_support_jar_from_reduced",
+      "headinajar:reinforced_life_support_jar",
+      "headinajar:relay_mast",
+      "headinajar:saline_mixer",
+      "headinajar:saline_recycler"
+    ]
+  }
+}

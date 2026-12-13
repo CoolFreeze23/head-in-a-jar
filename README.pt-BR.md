@@ -1,6 +1,6 @@
 [![Head in a Jar — Perca a cabeça. Mantenha o emprego.](docs/images/cover-pt.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
 
-**[Testar a prévia 0.8.4-branches.2 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.2/head-in-a-jar-0.8.4-branches.2.jar)** · [Baixar a versão estável 0.8.4 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4/head-in-a-jar-0.8.4.jar)
+**[Testar a prévia 0.8.4-branches.3 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.3/head-in-a-jar-0.8.4-branches.3.jar)** · [Baixar a versão estável 0.8.4 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4/head-in-a-jar-0.8.4.jar)
 
 [Instalação](#instalação) · [Ver o mod em ação](https://coolfreeze23.github.io/head-in-a-jar/) · [Manual do jogador](docs/handbook/pt-BR/README.md) · [Notas de versão](docs/handbook/pt-BR/releases.md) · [English](README.md)
 
@@ -8,11 +8,11 @@
 
 *Na Noggin & Sons, contamos os funcionários por cabeça. Já foi mais fácil.*
 
-**Escolha uma versão.** A [prévia](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.2) é opcional. Ela traz as filiais fechadas e o desbloqueio de receitas descritos abaixo, além de [melhorias na recuperação e correções nos modelos](CHANGELOG.md). Para continuar em um servidor 0.8.4, escolha a versão estável 0.8.4.
+**Escolha uma versão.** A [prévia](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.4-branches.3) é opcional. Ela traz as filiais fechadas e o desbloqueio de receitas descritos abaixo, além de [melhorias na recuperação e correções nos modelos](CHANGELOG.md). Para continuar em um servidor 0.8.4, escolha a versão estável 0.8.4.
 
 ## Instalação
 
-**Vai começar do zero?** [Baixe o perfil First Shift](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.2/head-in-a-jar-0.8.4-branches.2.mrpack) e importe o arquivo `.mrpack` em um iniciador compatível. O perfil inclui Head in a Jar e baixa o GeckoLib para Minecraft 1.21.1 e NeoForge 21.1.265. Inicie o perfil e crie um mundo. Deixe a geração de estruturas ativada para encontrar as filiais abandonadas. Dá para montar a cadeira mesmo sem visitá-las.
+**Vai começar do zero?** [Baixe o perfil Fieldwork](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.4-branches.3/head-in-a-jar-0.8.4-branches.3.mrpack) e importe o arquivo `.mrpack` em um iniciador compatível. O perfil inclui Head in a Jar e baixa o GeckoLib para Minecraft 1.21.1 e NeoForge 21.1.265. Inicie o perfil e crie um mundo. Deixe a geração de estruturas ativada para encontrar as filiais abandonadas. Dá para montar a cadeira mesmo sem visitá-las.
 
 **Já tem um perfil?** Siga os passos abaixo.
 
@@ -25,9 +25,13 @@ Na prévia, um memorando no chat e o livro de receitas do jogo já dão as prime
 
 ## Sua primeira operação
 
-Siga o primeiro memorando da DOLORES e o livro de receitas do jogo. [Sua primeira semana](docs/handbook/pt-BR/first-week.md) traz a lista de compras. Viu uma placa de pote gigante? [Confira o barril](docs/handbook/pt-BR/book.md#filiais-fechadas). Alguém deixou o novo endereço.
+Aperte **L** por padrão e abra **Dia de Integração**. Passe o cursor nos ícones para ver as instruções. A lista registra cada peça que você pega. Outras abas aparecem ao pegar um Crachá de Funcionário, uma Seringa ou uma Serra Cirúrgica, ao instalar ou abrir um Pórtico ou ao concluir a operação.
 
-1. **Faça aço cirúrgico.** Combine um lingote de ferro, farinha de osso e carvão em qualquer ordem. Funda a mistura. Pegue o lingote. No First Shift, abra o livro de receitas de uma **bancada**, mostre todas as receitas e procure **27-B** para ver a Cadeira de Separação.
+Viu uma placa de pote? Aperte o botão da frente. O quiosque tem uma gravação e o escritório tem duas. Os funcionários foram para casa. Os telefones ficaram.
+
+Siga o primeiro memorando da DOLORES e o livro de receitas do jogo. [Sua primeira semana](docs/handbook/pt-BR/first-week.md) traz a lista de compras. [Confira o barril da filial](docs/handbook/pt-BR/book.md#filiais-fechadas). Alguém deixou o novo endereço.
+
+1. **Faça aço cirúrgico.** Combine um lingote de ferro, farinha de osso e carvão em qualquer ordem. Funda a mistura. Pegue o lingote. No Fieldwork, abra o livro de receitas de uma **bancada**, mostre todas as receitas e procure **27-B** para ver a Cadeira de Separação.
 2. **Ligue a cadeira.** Coloque a metade de baixo da Pilha Galvânica logo atrás da Cadeira de Separação. Dez carnes podres fornecem os **40.000 FE** necessários. [Deixe espaço para a bandeja e as peças móveis.](docs/handbook/pt-BR/chair.md)
 3. **Sente-se com Usar.** Coloque um Pote de Suporte Vital, Óculos Retransmissores Mk I, uma Câmera de Colar e **quatro frascos de Soro Craniano**.
 4. **Segure Assinar por dois segundos.** Para cancelar, **agache-se** antes de completar cinco segundos. Na configuração padrão, isso custa **10.000 FE**.

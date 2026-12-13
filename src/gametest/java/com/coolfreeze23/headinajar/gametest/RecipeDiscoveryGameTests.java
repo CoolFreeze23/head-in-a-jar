@@ -4,6 +4,7 @@ import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.GalvanicPileBlockEntity;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
+import com.coolfreeze23.headinajar.clarity.AdvancementGuide;
 import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.clarity.MemoQueue;
 import com.coolfreeze23.headinajar.clarity.TakeASeat;
@@ -114,12 +115,199 @@ public class RecipeDiscoveryGameTests {
         h.succeed();
     }
 
+    private static void collect(ServerPlayer player, String id) {
+        var stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(HeadInAJar.id(id)));
+        if (stack.isEmpty()) throw new AssertionError("Missing item " + id);
+        player.getInventory().setItem(1, stack);
+        player.inventoryMenu.broadcastChanges();
+    }
+
+    private static void unknown(GameTestHelper h, ServerPlayer p, String... ids) {
+        for (String id : ids) h.assertFalse(p.getRecipeBook().contains(HeadInAJar.id(id)), "Disclosed early " + id);
+    }
+
+    private static void knows(GameTestHelper h, ServerPlayer p, String... ids) {
+        for (String id : ids) h.assertTrue(p.getRecipeBook().contains(HeadInAJar.id(id)), "Missing recipe " + id);
+    }
+
+    @GameTest(template = "platform")
+    public static void oneIngotIsNotTheWholeCatalogue(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            collect(p, "surgical_steel_ingot");
+            knows(h, p, "staff_lanyard", "time_clock", "syringe", "surgical_saw", "synapse_chip",
+                    "assembly_gantry", "manipulator_arm", "separation_chair");
+            unknown(h, p, "body_printer", "dna_sequencer", "quantum_goggles", "centrifuge", "employee_mount",
+                    "life_support_cradle", "clipboard", "treadmill", "relay_mast_mk2", "leyden_jar");
+            collect(p, "staff_lanyard");
+            knows(h, p, "clipboard", "treadmill", "supervisors_whistle");
+            collect(p, "syringe");
+            knows(h, p, "centrifuge", "injection_rig", "precision_syringe");
+            unknown(h, p, "dna_sequencer", "gene_splicer");
+            collect(p, "centrifuge");
+            knows(h, p, "dna_sequencer", "gene_splicer");
+            collect(p, "surgical_saw");
+            knows(h, p, "employee_mount", "nutrient_broth_bucket");
+            collect(p, "synapse_chip");
+            knows(h, p, "relay_goggles_mk2");
+            collect(p, "relay_goggles_mk2");
+            knows(h, p, "relay_goggles_mk3");
+            collect(p, "relay_goggles_mk3");
+            knows(h, p, "quantum_knot");
+            unknown(h, p, "quantum_goggles");
+            collect(p, "quantum_knot");
+            knows(h, p, "quantum_goggles", "entangled_pair");
+            h.assertFalse(earned(p, "separated"), "Other careers should not need surgery");
+            unknown(h, p, "body_printer");
+            collect(p, "life_support_jar");
+            knows(h, p, "life_support_cradle", "compact_life_support_jar", "relay_mast");
+            collect(p, "separation_chair");
+            knows(h, p, "body_printer", "charging_dock");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void sharedChairAndGrandfatheredBooksStayUsable(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            collect(p, "surgical_steel_ingot");
+            // A previously known recipe must survive resync, even without its new discovery.
+            var prior = p.server.getRecipeManager().byKey(HeadInAJar.id("quantum_goggles")).orElseThrow();
+            p.awardRecipes(java.util.List.of(prior));
+            Advance.grant(p, "separated");
+            NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
+            knows(h, p, "life_support_cradle", "relay_mast", "body_printer", "charging_dock",
+                    "quantum_goggles", "lunk_chassis");
+            unknown(h, p, "dna_sequencer", "mecha_ore_scanner");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void gantryAndComponentsWorkInEitherOrder(GameTestHelper h) {
+        for (boolean frameFirst : new boolean[]{true, false}) {
+            ServerPlayer p = player(h);
+            try {
+                collect(p, "surgical_steel_ingot");
+                if (frameFirst) collect(p, "hopper_frame");
+                unknown(h, p, "mecha_drill", "mecha_ore_scanner");
+                for (String name : java.util.List.of("gantry", "workshop/outfitting", "workshop/core")) {
+                    p.getAdvancements().award(p.server.getAdvancements().get(HeadInAJar.id(name)), "placed");
+                }
+                knows(h, p, "hopper_frame", "mecha_hydraulic_legs", "mecha_galvanic_stack");
+                if (!frameFirst) {
+                    unknown(h, p, "mecha_drill");
+                    collect(p, "hopper_frame");
+                }
+                knows(h, p, "mecha_drill");
+                unknown(h, p, "mecha_ore_scanner");
+                collect(p, "mecha_galvanic_stack");
+                knows(h, p, "mecha_ore_scanner");
+            } finally {
+                p.server.getPlayerList().remove(p);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void sharedGantryIntroducesItsOwnRecipes(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            h.setBlock(FLOOR, ModRegistry.ASSEMBLY_GANTRY.get());
+            var gantry = (com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity) h.getBlockEntity(FLOOR);
+            unknown(h, p, "hopper_frame");
+            p.containerMenu = gantry.createMenu(3, p.getInventory(), p);
+            NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open(p, p.containerMenu));
+            h.assertTrue(earned(p, "gantry") && earned(p, "departments"), "A visitor was denied the machine guide");
+            knows(h, p, "hopper_frame", "mecha_hydraulic_legs", "mecha_galvanic_stack");
+            unknown(h, p, "mecha_drill");
+            collect(p, "hopper_frame");
+            knows(h, p, "mecha_drill");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void guideIconsHaveDistinctPositionsWithinEachTab(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
+            var manager = p.server.getAdvancements();
+            var positions = new java.util.HashSet<String>();
+            for (var entry : manager.getAllAdvancements()) {
+                if (!entry.id().getNamespace().equals(HeadInAJar.MOD_ID)) continue;
+                var display = entry.value().display().orElse(null);
+                if (display == null) continue;
+                var node = manager.tree().get(entry.id());
+                h.assertTrue(node != null, "Unreachable advancement " + entry.id());
+                String cell = node.root().holder().id() + "/" + display.getX() + "/" + display.getY();
+                h.assertTrue(positions.add(cell), "Overlapping icons at " + cell + " for " + entry.id());
+                if (node.parent() == null) continue;
+                var parent = node.parent().advancement().display().orElseThrow();
+                h.assertTrue(display.getX() > parent.getX(), "Guide points backwards at " + entry.id());
+                float column = display.getX() / AdvancementGuide.COLUMN_WIDTH;
+                h.assertTrue(Math.abs(column - Math.round(column)) < .001f,
+                        "Missing guide placement for " + entry.id());
+            }
+            h.assertFalse(positions.isEmpty(), "No mod advancements loaded");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void guideTracksIndividualPartsAndIndependentCareers(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            collect(p, "surgical_steel_ingot");
+            for (String tab : java.util.List.of("personnel", "laboratory", "jar_life", "head_office", "gantry")) {
+                h.assertFalse(earned(p, tab), "Premature tab " + tab);
+            }
+            collect(p, "collar_cam");
+            collect(p, "life_support_jar");
+            h.assertFalse(earned(p, "packing_list"), "Partial packing list counted as a complete kit");
+            collect(p, "relay_goggles");
+            h.assertTrue(earned(p, "packing_list"), "Packing in a different order failed");
+            collect(p, "syringe");
+            h.assertTrue(earned(p, "departments") && earned(p, "laboratory"), "No guide for first lab tool");
+            collect(p, "blood_sample");
+            collect(p, "dna_fraction");
+            h.assertTrue(earned(p, "first_sample") && earned(p, "gene_read"), "Research needs ten samples to start");
+            collect(p, "staff_lanyard");
+            collect(p, "surgical_saw");
+            h.assertTrue(earned(p, "personnel") && earned(p, "head_office"), "Independent departments missing");
+            h.assertFalse(earned(p, "jar_life"), "Workshop forced separation");
+            Advance.grant(p, "separated");
+            h.assertTrue(earned(p, "jar_life"), "A new patient has no guide to the jar controls");
+            var tab = p.server.getAdvancements().get(HeadInAJar.id("jar_life"));
+            p.getAdvancements().revoke(tab, "done");
+            NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
+            h.assertTrue(earned(p, "jar_life"), "Returning patient lost the controls tab");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "platform")
     public static void existingProgressRepairsAMissingBookOnSync(GameTestHelper h) {
         var p = player(h);
         try {
             Advance.grant(p, "separated");
             Advance.grant(p, "assembled");
+            // Visit each independent workshop first. Sync must remember these even after the items are gone.
+            for (String tool : java.util.List.of("syringe", "centrifuge", "staff_lanyard", "surgical_saw",
+                    "synapse_chip", "galvanic_pile", "relay_mast", "relay_goggles_mk2", "relay_goggles_mk3",
+                    "quantum_knot", "reinforced_life_support_jar", "saline_recycler")) collect(p, tool);
             var recipes = p.server.getRecipeManager().getRecipes().stream()
                     .filter(r -> r.id().getNamespace().equals(HeadInAJar.MOD_ID) && !r.value().isSpecial()).toList();
             p.resetRecipes(recipes);

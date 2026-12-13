@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.menu;
 
+import com.coolfreeze23.headinajar.form.Courier;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.form.LifeSupport;
@@ -11,6 +12,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +28,9 @@ public class JarMenu extends AbstractContainerMenu {
     private final Player player;
     private final JarState state;
     private final SimpleContainer feed = new SimpleContainer(1);
+    private final SimpleContainerData courier = new SimpleContainerData(4);
+    private int nextRouteCheck;
+    private boolean booking;
 
     public JarMenu(int id, Inventory inventory) {
         super(ModRegistry.JAR_MENU.get(), id);
@@ -51,6 +56,36 @@ public class JarMenu extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
         }
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+        addDataSlots(courier);
+        if (player instanceof ServerPlayer server) updateQuote(server);
+    }
+
+    /** NeoForge syncs full int menu data, including prices over 32,767 FE on configured servers. */
+    public Courier.Quote courierQuote() {
+        return new Courier.Quote(Courier.Status.values()[courier.get(0)], courier.get(1), courier.get(2), courier.get(3));
+    }
+
+    private void updateQuote(ServerPlayer server) {
+        boolean active = server.getPersistentData().getInt(Courier.KEY) > 0;
+        Courier.Quote quote;
+        if (active || booking || server.tickCount >= nextRouteCheck) {
+            quote = Courier.quote(server);
+            nextRouteCheck = server.tickCount + 20;
+            booking = active;
+        } else {
+            if (courier.get(0) != Courier.Status.READY.ordinal() || courier.get(1) == Courier.fee(state)) return;
+            quote = courierQuote().reprice(state);
+        }
+        courier.set(0, quote.status().ordinal());
+        courier.set(1, quote.fee());
+        courier.set(2, quote.seconds());
+        courier.set(3, quote.terms());
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (player instanceof ServerPlayer server) updateQuote(server);
+        super.broadcastChanges();
     }
 
     public JarState state() {
@@ -88,7 +123,9 @@ public class JarMenu extends AbstractContainerMenu {
             return true;
         }
         if (id == BUTTON_COURIER && player instanceof ServerPlayer server) {
-            com.coolfreeze23.headinajar.form.Courier.bookFromMenu(server);
+            Courier.bookFromMenu(server);
+            nextRouteCheck = server.tickCount;
+            updateQuote(server);
             return true;
         }
         return false;

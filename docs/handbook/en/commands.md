@@ -13,7 +13,8 @@ Everything is under `/headoffice`.
 | `/headoffice trust add <players>` | anyone | Lets those players open your corpse, handle your head and body, lift you, your mecha and whatever you ride with Telekinesis, and top up your jar. "%s may now handle your head and body", or "%s is already trusted" |
 | `/headoffice trust remove <players>` | anyone | Takes that back. "%s is no longer trusted", or "%s was not on your trust list" |
 | `/headoffice trust list` | anyone | "Trusted: ..." |
-| `/headoffice courier` | anyone, as a jar or in a socket | Books the Courier, as the Jar menu's button does: your body is delivered to your head in 30 seconds, from anywhere, for a fifth of a basic jar's charge (20,000 FE by default), or all you have if less. Refused if your body is within 8 blocks, already on its way, or there is no body. |
+| `/headoffice courier quote` | anyone | Check the price and arrival time for free. After booking, check the countdown or the reason for a hold. |
+| `/headoffice courier` | anyone, as a jar or in a socket | [Call the Courier](life-support.md#the-courier) for your body or corpse. Pay up to a fifth of a basic jar’s charge (20,000 FE by default). Even 0 FE works. Calling again checks the delivery without a second charge. |
 | `/headoffice status` | anyone | Your form, link strength, where your head and body are (set down, in a Cradle, carried; standing or a corpse) with dimension and coordinates, and your charge, in your own language. |
 | `/headoffice status <player>` | operators | The same for another player. |
 | `/headoffice separate <player>` | operators | Takes the player's head off on the spot, with a new **Life Support Jar**, **Relay Goggles Mk I** and **Collar Cam**. No chair, saline or power needed. |

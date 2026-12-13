@@ -10,11 +10,12 @@ Find your first copy, craft another and check which extras Patchouli adds.
 
 On new Overworld terrain, look for an amber jar with a green copper lid. Both the Field Office and the smaller Returns Kiosk can appear in grasslands and woodland. In an existing world, explore new chunks with structure generation enabled. The workshop works even if you never find a branch.
 
-1. **Open the barrel.** Look beside the chimney in the office or around the side of the kiosk. Read the paper’s tooltip. Take the worn brush and the Surgical Steel Blend.
-2. **Brush the suspicious gravel.** Hold Use on the flecked gravel until the banner comes out. A shovel destroys the evidence. A shovel is also why the previous manager left.
-3. **Follow the files.** The person who brushed up the banner earns **Change of Address** once. The bonus stays if you hang the banner or give it away. The twelve numbered records still come from trail ruins.
+1. **Open the barrel.** Look beside the office chimney or around the side of the kiosk. Read the paper’s tooltip. Take the worn brush and the Surgical Steel Blend. Both sites have a few steel ingredients and wiring supplies. Offices also have furnace-room scraps and Galvanic Pile fuel. Kiosks have packing materials and a saline ingredient.
+2. **Answer the missed calls.** Press the stone button beside the office service window. Wait for it to pop back out, then press again. Press the front button at a Returns Kiosk once. Each call reads and files a different missing Personnel Record, up to **two from offices and one from kiosks per player**. Either order works. Further presses replay those calls. The third shelf is empty. The line is still open.
+3. **Brush the suspicious gravel.** Hold Use on the flecked gravel until the banner comes out. A shovel destroys the evidence. A shovel is also why the previous manager left.
+4. **Follow the files.** The person who brushed up the banner earns **Change of Address** once. The bonus stays if you hang the banner or give it away. Find the paper originals and finish the set in [trail ruins](#archives-and-extra-entries).
 
-The third shelf is empty. The service bell still works.
+**Someone got here first?** The buttons still work at a generated branch even after the barrel is empty and the gravel is gone. Each listener has a separate file. Moving a button home or visiting another office won’t give you extra records. Calls work in branches from earlier versions, too. An opened barrel won’t refill.
 
 ## Where’s my copy?
 
@@ -47,8 +48,8 @@ Both editions follow your game language and key bindings. There are ten chapters
 **Company History → Noggin & Sons** holds the records of the company that came before us. DORIS was in charge of filing. She was very thorough.
 
 - Brush suspicious gravel in trail ruins for a 1 in 20 chance of a Personnel Record Fragment. A sniffer host digging in the ruins has a 1 in 10 chance. With **Change of Address** those chances become 1 in 10 and 1 in 5.
-- Use each of the twelve numbered records. The last distinct one delivers the receivers’ closing slip in chat. Sneak and use any filed record to read it again, even without Patchouli.
-- Use each fragment to read it. Patchouli adds the page to your own archive. There are twelve. The printed book has only the two opening pages, so keep the paper.
+- Use each paper as you find it. New finds favour unread numbers you aren’t already carrying. You can pass a page to a colleague after reading it. The [service buttons](#closed-branches) file up to three records directly. They never dispense extra paper or grant the archaeology bonus.
+- The twelfth distinct record delivers the receivers’ closing slip in chat. Sneak and use any filed paper to read it again. Patchouli adds each filed page to your archive. The printed book has only the two opening pages, so keep the originals.
 - Look under **Research** for the fossil record.
 
 With **Patchouli and Vanilla Backport**, two more entries appear.

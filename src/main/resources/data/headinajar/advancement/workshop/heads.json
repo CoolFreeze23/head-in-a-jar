@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:surgical_saw",
+              "headinajar:jarred_head"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:employee_mount",
+      "headinajar:replacement_blade",
+      "headinajar:nutrient_broth_bucket",
+      "headinajar:cerebral_array",
+      "headinajar:neural_socket",
+      "headinajar:turret_pedestal",
+      "headinajar:board_room_core"
+    ]
+  }
+}

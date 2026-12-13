@@ -8,7 +8,7 @@ Gather supplies, power the chair and get from your first ingot to your first mec
 
 A walkthrough from a fresh world to your first jarred week. Every new employee is handed the **Employee Handbook**
 on their first day. Check the hotbar first, then the inventory. A lost copy is a book and a
-**Surgical Steel Blend**, shapeless. The advancements tab **Head in a Jar** is open from your first moment, and each
+**Surgical Steel Blend**, shapeless. The advancement tab **Orientation Day** is open from your first moment, and each
 step there says what to do next (see [Advancements](advancements.md)); DOLORES pages you in chat the first time
 something new happens (see [Memos from DOLORES](chair.md#memos-from-dolores)).
 
@@ -16,7 +16,18 @@ something new happens (see [Memos from DOLORES](chair.md#memos-from-dolores)).
 
 Open the **recipe book** at a crafting table to find the blend. Pick up one Surgical Steel Ingot to unlock the chair and its parts. At a crafting table, show all recipes and search for **27-B** to find the Separation Chair directly. Your inventory grid is too small for this recipe.
 
-You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust. Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Place a Gantry for mecha parts.
+You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust. Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Open or place an Assembly Gantry for frames and basic parts. Pick up a frame for tools and a power core for electronics.
+
+**Follow your own route.** Open Advancements (default **L**) and hover over the icons. The packing list tracks the jar, goggles and Collar Cam across separate pickups. Keep four saline bottles for the operation. An earned icon stays earned if you use the supplies.
+
+| Pick up or use | What appears next |
+| --- | --- |
+| Life Support Jar | Cradle, Relay Mast and saline machines |
+| Staff Lanyard or Time Clock | Human Resources and staff equipment |
+| Syringe, then Centrifuge | Research Division, sample tools, then lab machines |
+| Surgical Saw or Jarred Head | Head Office and stations for jarred heads |
+| Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
+| Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
 
 **One operation, including a Head Satchel and a Galvanic Pile.** You can gather everything in the Overworld. These counts include the materials for three pistons, the repeater, shears, glass pane and bottles.
 
@@ -97,7 +108,7 @@ points to your head.
 Walk too far and the link breaks: you wake up in your head. To get back:
 
 - **Drive** tips a bare jar on its side to roll, very slowly. With the **Wheels** module it drives at half speed.
-- **Courier**, in the **Jar menu**: your body is delivered to your head in 30 seconds, for 20,000 FE of charge.
+- **Courier** — Check the fee and arrival time in the **Jar menu**. The Courier accepts an empty jar. A powered relay route can save 15 seconds.
 - **Suture Kit** at your body, as a jar, sews the head back on for good.
 - **Let go**, in the **Jar menu**, is the last resort: a real death, and you respawn whole.
 

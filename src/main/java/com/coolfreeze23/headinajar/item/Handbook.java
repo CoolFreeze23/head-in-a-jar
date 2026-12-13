@@ -95,7 +95,9 @@ public final class Handbook {
     public static boolean veteran(ServerPlayer player) {
         if (com.coolfreeze23.headinajar.form.FormActions.state(player).form() != com.coolfreeze23.headinajar.form.Form.BODY) return true;
         for (var adv : player.server.getAdvancements().getAllAdvancements()) {
-            if (adv.id().getNamespace().equals(HeadInAJar.MOD_ID) && player.getAdvancements().getOrStartProgress(adv).isDone()) return true;
+            // Silent recipe unlocks from a borrowed item are not a career.
+            if (adv.id().getNamespace().equals(HeadInAJar.MOD_ID) && !adv.id().getPath().startsWith("workshop/")
+                    && player.getAdvancements().getOrStartProgress(adv).isDone()) return true;
         }
         return false;
     }

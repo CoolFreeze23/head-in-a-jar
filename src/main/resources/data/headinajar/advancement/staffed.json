@@ -22,5 +22,5 @@
       }
     }
   },
-  "parent": "headinajar:root"
+  "parent": "headinajar:head_office"
 }

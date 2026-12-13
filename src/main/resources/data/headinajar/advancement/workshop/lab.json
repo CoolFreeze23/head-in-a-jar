@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:centrifuge",
+              "headinajar:plasma_vial",
+              "headinajar:dna_sequencer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:dna_sequencer",
+      "headinajar:gene_splicer",
+      "headinajar:bio_gel",
+      "headinajar:gene_wash",
+      "headinajar:plasma_pellet",
+      "headinajar:leviathan_needle"
+    ]
+  }
+}

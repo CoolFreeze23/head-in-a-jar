@@ -101,6 +101,11 @@ public final class NeuroLink {
      * their radius, and the last mast reaches the body. A path is as good as its weakest hop, less 3% per mast.
      */
     static double viaMasts(ServerPlayer player, net.minecraft.world.phys.Vec3 head, double range) {
+        return viaMasts(player, head, range, true);
+    }
+
+    /** Read-only inquiries (the Courier's quote) must not light a route on the player's behalf. */
+    static double viaMasts(ServerPlayer player, net.minecraft.world.phys.Vec3 head, double range, boolean display) {
         var network = RelayRegistry.get(player.getServer()).network(player.level().dimension());
         if (network == null || network.masts.isEmpty()) return 0;
         long now = player.level().getGameTime();
@@ -146,6 +151,7 @@ public final class NeuroLink {
                 last = i;
             }
         }
+        if (!display) return result;
         BlockPos next = player.blockPosition();
         for (int i = last; i >= 0; i = via[i]) {
             show(player, masts[i].pos(), next, now);

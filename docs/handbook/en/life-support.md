@@ -221,13 +221,28 @@ Class**.
 
 ## The Courier
 
-From the **Jar menu** (or `/headoffice courier`), as a jar or in a socket. Thirty seconds later Noggin & Sons sets
-your body down beside you, from anywhere, another dimension included. The fee is 20,000 FE, or all your charge if you
-have less: it never refuses for charge. Refunded if the body can't be found, or if you stop being a jar first. Refusals:
-"Your body is right here. Use it." (under 8 blocks away), "The Courier is already on its way. Thank you for waiting."
-A corpse is delivered too: "one body, deceased". Aboard a happy ghast with a free seat, the body is delivered to the
-seat behind you: "Delivered to seat 2, a little damp. Please keep your arms inside the ghast." With none: "No free seat
-aboard. The Courier will deliver once you land."
+As a jar or in a socket, check the **Jar menu** or run `/headoffice courier quote` for the fee and arrival time.
+Press **Courier** or run `/headoffice courier` to bring your body or corpse to you. Within 8 blocks, walk over instead.
+
+**Even 0 FE gets a rescue.** Noggin & Sons takes a fifth of a basic jar’s capacity (20,000 FE by default) or
+your remaining charge, whichever is less. The countdown runs while you’re online. Repeating the command checks
+the delivery at no extra cost.
+
+| Pickup | Time |
+| --- | --- |
+| Living body in the same dimension | 30 s |
+| Corpse, including any belongings | Add 30 s |
+| Corpse with too little charge to pay in full | Add up to 15 s, in proportion to the shortfall |
+| Crossing dimensions | Add 30 s |
+| Same dimension with a powered Relay Mast route at booking | Save 15 s |
+
+A mast route needs at least 20 signal quality before weather and terrain. A direct link alone earns no discount.
+If the body dies or the trip crosses dimensions after booking, the Courier updates the time once for each change.
+Crossing dimensions also ends the mast discount. No second fee.
+
+Leave room beside you on solid ground. On a happy ghast, the body takes a free seat or waits for you to land.
+If the delivery fails, the body is replaced or you stop being a jar, the fee comes back.
+Press **Swap** to get back into a living body. A corpse takes a **Suture Kit**. Shipping does not include assembly.
 
 ## Body death and corpses
 

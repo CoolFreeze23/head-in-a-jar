@@ -2,6 +2,17 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
+## 0.8.4-branches.3 · Fieldwork
+
+- **Open Advancements** with L by default. Start with Orientation Day and hover over the icons. Carry-On Allowance tracks the jar, Mk I goggles and Collar Cam across separate pickups. You also need four saline bottles for the chair.
+- Five more tabs open as you play. Try a Staff Lanyard, Syringe or Surgical Saw, open an Assembly Gantry, or finish your first operation. The jar tips follow your key bindings.
+- In the base profile, first steel introduces 17 recipes. Collect tools and parts to see their upgrades. Existing discoveries stay unlocked. Guests can learn from a shared Gantry, even with limited crafting.
+- Branch barrels now carry a few different supplies. Press the service button twice at a Field Office and once at a Returns Kiosk to file up to three missing Personnel Records. Each visitor has a separate inbox. The remaining records are in trail ruins.
+- A comparator reads Galvanic Pile fuel or Life Support Cradle status. For *Travel Expenses*, leave your head docked, mine ore at least 32 blocks away horizontally and bring a drop back while linked.
+- The Jar menu and `/headoffice courier quote` show your fee and estimated arrival. A powered relay route can save 15 seconds. Recovering a corpse, crossing dimensions and a shortfall on corpse delivery take longer. Empty jars can still call for help.
+- Returning employers can earn *Clocking In* on their worker’s next punch. A Pile retains partial fuel output and a Cradle checks its occupant before using supplies.
+- **Multiplayer** uses protocol 8 for the new Courier estimates. Update every client and the server together.
+
 ## 0.8.4-branches.2 · First shift
 
 - DOLORES now gives you a shortcut when you find your first steel. Search for **27-B** in the crafting table’s recipe book to find the Separation Chair. Its tooltip separates the equipment you must load from optional supplies. The vanilla recipe book groups the three ways to make a Life Support Jar.

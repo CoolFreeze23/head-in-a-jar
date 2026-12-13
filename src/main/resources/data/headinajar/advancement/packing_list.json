@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "life_support_jar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:life_support_jar"
+            ]
+          }
+        ]
+      }
+    },
+    "relay_goggles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:relay_goggles"
+            ]
+          }
+        ]
+      }
+    },
+    "collar_cam": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:collar_cam"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:collar_cam"
+    },
+    "title": {
+      "translate": "advancements.headinajar.packing_list.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.packing_list.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "headinajar:saline"
+}

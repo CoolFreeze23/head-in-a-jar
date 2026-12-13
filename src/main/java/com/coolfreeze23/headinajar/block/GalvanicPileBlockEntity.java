@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar.block;
 import com.coolfreeze23.headinajar.machine.KitMachine;
 import com.coolfreeze23.headinajar.machine.MachineKit;
 import com.coolfreeze23.headinajar.machine.MachineLamp;
+import com.coolfreeze23.headinajar.machine.MachineTopBlock;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -44,6 +45,7 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
         }
     };
     private int burning;
+    private int lastSignal = -1;
     /** What the piece now burning was worth when it was pulled (saved; an older save takes what is left). */
     private int burnTotal;
     /** The kind of meat last pulled (drawn while the pan is otherwise empty); not saved. */
@@ -93,6 +95,14 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
         return burning + stack.getCount() * fuelValue(stack);
     }
 
+    /** Vanilla slot fullness, with one bar until the last piece actually finishes burning. */
+    public int signal() {
+        ItemStack stack = fuel.getStackInSlot(0);
+        if (stack.isEmpty() || fuelValue(stack) <= 0) return burning > 0 ? 1 : 0;
+        int limit = Math.min(fuel.getSlotLimit(0), stack.getMaxStackSize());
+        return 1 + 14 * Math.min(stack.getCount(), limit) / limit;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, GalvanicPileBlockEntity pile) {
         boolean wasBurning = pile.burning > 0;
         if (pile.burning <= 0 && pile.energy.getEnergyStored() < CAPACITY) {
@@ -100,14 +110,15 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
             int value = fuelValue(stack);
             if (value > 0) {
                 pile.lastFuel = stack.getItem();
-                pile.fuel.extractItem(0, 1, false);
                 pile.burning = value;
                 pile.burnTotal = value;
+                pile.fuel.extractItem(0, 1, false);
             }
         }
         boolean made = false;
         if (pile.burning > 0 && pile.energy.getEnergyStored() < CAPACITY) {
-            int amount = Math.min(RATE, pile.burning);
+            // A cable may draw an odd amount from a full buffer. Never burn fuel for FE that won't fit.
+            int amount = Math.min(Math.min(RATE, pile.burning), CAPACITY - pile.energy.getEnergyStored());
             pile.burning -= amount;
             pile.energy.set(pile.energy.getEnergyStored() + amount);
             made = true;
@@ -125,6 +136,11 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
         int elapsed = pile.burning > 0 ? (pile.burnTotal - pile.burning) / RATE : 0;
         pile.kit.tick(lamp, made, pile.burning > 0, elapsed);
         pushEnergy(level, pos, pile.energy);
+        int signal = pile.signal();
+        if (signal != pile.lastSignal) {
+            pile.lastSignal = signal;
+            MachineTopBlock.updateComparators(level, pos);
+        }
     }
 
     /** Shares energy among the machines on every side that can take it (not first come, first served). */
@@ -253,7 +269,8 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
         super.loadAdditional(tag, registries);
         if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
         MachineItems.load(fuel, tag.getCompound("Fuel"), registries);
-        burning = tag.getInt("Burning");
+        lastSignal = -1;
+        burning = Math.max(0, tag.getInt("Burning"));
         burnTotal = tag.contains("BurnTotal") ? tag.getInt("BurnTotal") : burning;
         if (burnTotal < burning) burnTotal = burning;
     }

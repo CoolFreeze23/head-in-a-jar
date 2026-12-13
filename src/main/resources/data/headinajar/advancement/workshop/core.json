@@ -1,0 +1,72 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:mecha_galvanic_stack",
+              "headinajar:mecha_combustion_kernel",
+              "headinajar:mecha_bio_reactor_core",
+              "headinajar:mecha_capacitor_bank",
+              "headinajar:mecha_fusion_bottle"
+            ]
+          }
+        ]
+      }
+    },
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "headinajar:assembly_gantry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "opened": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "gantry_access"
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:mecha_battery_rack",
+      "headinajar:mecha_bio_integration_port",
+      "headinajar:mecha_bio_scanner",
+      "headinajar:mecha_coolant_loop",
+      "headinajar:mecha_energy_shield",
+      "headinajar:mecha_fire_suppression",
+      "headinajar:mecha_hemo_syringe",
+      "headinajar:mecha_life_support_recycler",
+      "headinajar:mecha_medical_injector",
+      "headinajar:mecha_night_optics",
+      "headinajar:mecha_ore_scanner",
+      "headinajar:mecha_rocket_pack",
+      "headinajar:mecha_signal_booster",
+      "headinajar:mecha_solar_skin",
+      "headinajar:mecha_stealth_field",
+      "headinajar:mecha_target_lock",
+      "headinajar:mecha_thermal_imaging",
+      "headinajar:mecha_tractor_beam"
+    ]
+  },
+  "requirements": [
+    [
+      "found"
+    ],
+    [
+      "placed",
+      "opened"
+    ]
+  ]
+}

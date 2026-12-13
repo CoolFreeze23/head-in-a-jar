@@ -65,6 +65,12 @@ abaixo da carne). Uma prensa de Volta sobre uma cuba de vidro com carne.
 - Recusas: "A pilha está cheia de Carne Podre. Deixe queimar um pouco." e, para comida que ela não queima, "A Pilha
   queima Carne Podre e Olho de Aranha, não Bife." (carne e peixe crus também queimam).
 
+### Confira o combustível com um comparador
+
+Encoste a parte de trás do comparador em qualquer uma das metades da Pilha. Ele mede a pilha de combustível na fila. Meia pilha dá sinal **8** e uma pilha cheia dá **15**. A última unidade mantém o sinal em **1** enquanto queima. No **0**, é hora de repor o combustível, mesmo que ainda haja energia armazenada.
+
+Para acender uma luz quando o combustível acabar, aponte o comparador para um bloco sólido com uma tocha de redstone na lateral. A tocha acende quando a última unidade termina de queimar.
+
 ## Garrafa de Leyden
 
 ![Uma Garrafa de Leyden ao lado de uma Pilha Galvânica, as células de carga nas janelas acendendo conforme ela enche](../../images/leyden_jar.gif)
@@ -226,6 +232,25 @@ cabeça viva.
   começar tudo de novo."). De mão vazia: "Em reidratação: etapa 2 de 4. Favor não bater no vidro." Nenhuma cabeça se
   acomoda enquanto alguém está em terapia. O prontuário fica pendurado em todo Berço, em branco quando não há
   ninguém.
+
+### Monitore o Berço
+
+Encoste a parte de trás do comparador em qualquer metade do Berço. Uma cabeça acomodada ou um paciente em tratamento ocupa a vaga. Um pote sentado na almofada ainda não deu entrada.
+
+| Sinal | O que significa |
+| --- | --- |
+| **0** | Vaga livre, independentemente das reservas. |
+| **1** | Vaga ocupada e sem energia. Confira primeiro a alimentação elétrica. |
+| **2** | Vaga ocupada e com energia, mas o tanque de soro está vazio. |
+| **3–15** | Vaga ocupada e com energia. O sinal aumenta com o nível de soro. Meio tanque dá **9** e o tanque cheio dá **15**. |
+
+### Despesas de Viagem
+
+1. Deixe a cabeça no Berço e saia para minerar com o corpo conectado na mesma dimensão.
+2. Escolha um ponto onde **você e o minério estejam a pelo menos 32 blocos do Berço na horizontal**. Mantenha o sinal. Em terreno plano, de 32 a 36 blocos ainda é perto o bastante para os Óculos Retransmissores Mk I, que têm alcance de 48 blocos.
+3. Extraia o minério e pegue um dos itens que caíram. Ao receber o aviso da amostra, volte com um item desse tipo até **três blocos** do mesmo Berço. Deixe a cabeça no lugar até ganhar a conquista.
+
+O Financeiro reembolsa **25 pontos de experiência** uma única vez. Você fica com a amostra. Se a perder, minere outra. Se voltou a controlar a cabeça, acomode-a de novo e faça outra viagem.
 
 ## Placa de Segurança
 

@@ -10,11 +10,12 @@ Ache o primeiro exemplar, faça outro e veja o que o Patchouli acrescenta.
 
 Em terreno novo da Superfície, procure uma placa de pote âmbar com tampa de cobre verde. A Filial e o Quiosque de Devoluções aparecem em campos e florestas. Em um mundo antigo, explore áreas novas com a geração de estruturas ligada. A oficina funciona mesmo se você nunca achar uma filial.
 
-1. **Abra o barril.** Na Filial, olhe perto da chaminé. No quiosque, procure na lateral. Leia a dica no papel. Pegue o pincel gasto e a Mistura de Aço Cirúrgico.
-2. **Pincele o cascalho suspeito.** Segure Usar no cascalho manchado até sair o estandarte. Uma pá destrói a prova. Uma pá também explica a saída do gerente anterior.
-3. **Siga a pista.** Quem desenterra o estandarte ganha **Mudança de endereço** uma vez. O bônus continua mesmo se você pendurar ou doar o estandarte. As doze fichas numeradas continuam nas ruínas da trilha.
+1. **Abra o barril.** Na Filial, olhe perto da chaminé. No quiosque, procure na lateral. Leia a dica no papel. Pegue o pincel gasto e a Mistura de Aço Cirúrgico. Nos dois locais há ingredientes para o aço e material elétrico. Na Filial há também sobras da oficina e combustível para a Pilha Galvânica. No quiosque há embalagens e um ingrediente para o soro.
+2. **Atenda às ligações perdidas.** Aperte o botão de pedra ao lado do guichê da Filial. Espere o botão voltar e aperte de novo. No Quiosque de Devoluções, aperte o botão da frente uma vez. Cada ligação lê e arquiva uma Ficha Funcional inédita, até **duas nas filiais e uma nos quiosques por jogador**. A ordem é livre. Depois, o botão repete as gravações. A terceira prateleira está vazia. A linha continua ativa.
+3. **Pincele o cascalho suspeito.** Segure Usar no cascalho manchado até sair o estandarte. Uma pá destrói a prova. Uma pá também explica a saída do gerente anterior.
+4. **Siga a pista.** Quem desenterra o estandarte ganha **Mudança de endereço** uma vez. O bônus continua mesmo se você pendurar ou doar o estandarte. Procure os originais em papel e complete o arquivo nas [ruínas da trilha](#arquivos-e-capítulos-extras).
 
-A terceira prateleira está vazia. A campainha ainda funciona.
+**Alguém chegou antes?** Os botões ainda funcionam nas filiais geradas pelo jogo, mesmo com o barril vazio e o cascalho já escavado. Cada pessoa tem seu arquivo. Levar o botão para casa ou visitar outra filial não rende mais fichas. As ligações funcionam até nas filiais de versões anteriores. Um barril já aberto não volta a encher.
 
 ## Onde está o meu exemplar?
 
@@ -47,8 +48,8 @@ As duas edições acompanham o idioma do jogo e as teclas configuradas. Há dez 
 **História da Empresa → Noggin & Sons** guarda os registros da firma que veio antes da nossa. DORIS cuidava do arquivo. Era muito organizada.
 
 - Escove cascalho suspeito nas ruínas da trilha para ter 1 chance em 20 de achar uma Ficha Funcional (Fragmento). Se cavar com um farejador hospedeiro nas ruínas, a chance é de 1 em 10. Com **Mudança de endereço**, as chances passam a 1 em 10 e 1 em 5.
-- Use cada uma das doze fichas numeradas. A última ficha inédita traz o recibo dos liquidantes no chat. Para reler, use qualquer ficha já arquivada enquanto estiver agachado, mesmo sem o Patchouli.
-- Use cada fragmento para ler o registro. O Patchouli acrescenta a página ao seu arquivo pessoal. São doze ao todo. O manual impresso só tem as duas páginas iniciais, então guarde o papel.
+- Leia cada ficha assim que a encontrar. Os próximos achados dão preferência aos números que você ainda não leu nem carrega. Depois de ler, pode passar a ficha a um colega. Os [botões de atendimento](#filiais-fechadas) arquivam até três fichas diretamente. Eles não dão cópias em papel nem o bônus de arqueologia.
+- A 12ª ficha inédita traz o recibo dos liquidantes no chat. Para reler, use qualquer ficha já arquivada enquanto estiver agachado. O Patchouli acrescenta cada página ao seu arquivo. O manual impresso só tem as duas páginas iniciais, então guarde os originais.
 - Veja também o registro fóssil em **Pesquisa**.
 
 Com **Patchouli e Vanilla Backport**, aparecem mais duas entradas.

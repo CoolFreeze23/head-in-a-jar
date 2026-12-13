@@ -107,10 +107,24 @@ public final class PreviousTenants {
         if (finder instanceof ServerPlayer p) Advance.grant(p, PRIOR_ART);
     }
 
-    /** Which fragment a find is: one the finder has not read, while there is one; else any (duplicates are paper). */
+    /** Prefer unread numbers the finder does not already carry. A loose page in a pocket is not yet on file. */
+    static List<Integer> unread(@Nullable Player finder) {
+        List<Integer> numbers = new ArrayList<>();
+        int filed = finder == null ? 0 : bits(finder);
+        for (int n = 1; n <= FRAGMENTS; n++) if ((filed & (1 << (n - 1))) == 0) numbers.add(n);
+        if (finder == null || numbers.size() < 2) return numbers;
+        var fresh = new ArrayList<>(numbers);
+        var inventory = finder.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            var page = inventory.getItem(i);
+            if (page.getItem() instanceof FragmentItem) fresh.remove(Integer.valueOf(FragmentItem.number(page)));
+        }
+        return fresh.isEmpty() ? numbers : fresh;
+    }
+
+    /** Once the entire archive is filed, physical finds can still be passed on to colleagues. */
     public static int pick(@Nullable Player finder, RandomSource random) {
-        List<Integer> unread = new ArrayList<>();
-        for (int n = 1; n <= FRAGMENTS; n++) if (finder == null || !has(finder, n)) unread.add(n);
+        List<Integer> unread = unread(finder);
         if (unread.isEmpty()) return 1 + random.nextInt(FRAGMENTS);
         return unread.get(random.nextInt(unread.size()));
     }

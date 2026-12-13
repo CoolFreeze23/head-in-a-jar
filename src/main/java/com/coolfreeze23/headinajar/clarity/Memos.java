@@ -282,6 +282,7 @@ public final class Memos {
 
     /** The memo as its reader sees it: who it is from, the text, and the handbook entry that says more. */
     public static MutableComponent line(Memo memo, Object... args) {
+        if (memo == Memo.WELCOME) args = new Object[]{Component.keybind("key.advancements")};
         MutableComponent text = Component.translatable("memo.headinajar.from").withStyle(ChatFormatting.GOLD)
                 .append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of(memo.key(), args).withStyle(ChatFormatting.WHITE));
         if (!memo.entry.isEmpty() && Handbook.patchouli()) {

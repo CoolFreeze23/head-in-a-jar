@@ -73,6 +73,16 @@ public class GalvanicPileBlock extends BaseEntityBlock implements com.coolfreeze
     }
 
     @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof GalvanicPileBlockEntity pile ? pile.signal() : 0;
+    }
+
+    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
@@ -157,6 +167,9 @@ public class GalvanicPileBlock extends BaseEntityBlock implements com.coolfreeze
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), pile.fuel().getStackInSlot(0));
         }
         super.onRemove(state, level, pos, newState, moved);
-        if (!state.is(newState.getBlock())) com.coolfreeze23.headinajar.machine.TallMachine.removeTop(level, pos);
+        if (!state.is(newState.getBlock())) {
+            com.coolfreeze23.headinajar.machine.TallMachine.removeTop(level, pos);
+            if (!level.isClientSide) level.updateNeighbourForOutputSignal(pos, this);
+        }
     }
 }

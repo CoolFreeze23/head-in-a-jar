@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "As a jar, press $(l)Courier$() in the jar menu or type /headoffice courier.$(br2)Body or corpse arrives in 30 s from anywhere. Pay 20 kFE or your balance if less.$(br)Use $(k:key.headinajar.swap) to step in. Corpse? Use a Suture Kit."
+      "text": "The jar menu shows time and fee. Press $(l)Courier$() or use /headoffice courier, even at 0 FE.$(br2)Corpses take longer. Relays save time.$(br)Body? Press $(k:key.headinajar.swap).$(br)Corpse? Use a Suture Kit."
     },
     {
       "type": "patchouli:spotlight",

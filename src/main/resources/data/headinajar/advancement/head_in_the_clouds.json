@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:separated",
+  "parent": "headinajar:headless_horseman",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

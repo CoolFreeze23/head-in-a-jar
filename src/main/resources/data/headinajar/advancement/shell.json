@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:separated",
+  "parent": "headinajar:charged",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

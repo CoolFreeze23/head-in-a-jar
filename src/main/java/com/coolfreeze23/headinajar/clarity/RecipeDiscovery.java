@@ -1,17 +1,23 @@
 package com.coolfreeze23.headinajar.clarity;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity;
+import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
 
 /** Vanilla recipe book discovery, including a way through the first operation with doLimitedCrafting. */
@@ -49,10 +55,28 @@ public final class RecipeDiscovery {
         return steel;
     }
 
+    // Placing a Gantry and opening an existing one are equivalent, including for late joiners
+    // with limited crafting. The block's own access and range check must pass first.
+    @SubscribeEvent
+    public static void opened(PlayerContainerEvent.Open event) {
+        if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator()
+                && event.getContainer() instanceof AssemblyGantryMenu menu && menu.stillValid(player)
+                && player.level().getBlockEntity(menu.pos()) instanceof AssemblyGantryBlockEntity) {
+            Advance.grant(player, "gantry_access");
+        }
+    }
+
     /** Login and /reload both precede vanilla's initial book packet. Backfill quietly, including old saves. */
     @SubscribeEvent
     public static void sync(OnDatapackSyncEvent event) {
-        event.getRelevantPlayers().forEach(player -> discover(player, true));
+        event.getRelevantPlayers().forEach(player -> {
+            // A returning jar owner may have completed Head Start before the controls tab existed.
+            if (earned(player, "separated") && !earned(player, "jar_life")) {
+                var tab = player.server.getAdvancements().get(HeadInAJar.id("jar_life"));
+                if (tab != null) player.getAdvancements().award(tab, "done");
+            }
+            discover(player, true);
+        });
     }
 
     @SubscribeEvent
@@ -72,16 +96,43 @@ public final class RecipeDiscovery {
         }
     }
 
+    /**
+     * Inventory discoveries are vanilla advancement rewards. Leave their recipes to vanilla until earned.
+     * At sync also repair a reset book from the same rewards, without duplicating the lists or polling inventories.
+     * Shared machines can bypass the item pickup, so keep recovery and replacement parts available to their users.
+     */
+    private static void workshops(ServerPlayer player, boolean separated, boolean assembled,
+                                  Set<ResourceLocation> pending, Set<ResourceLocation> learned) {
+        for (var holder : player.server.getAdvancements().getAllAdvancements()) {
+            var id = holder.id();
+            if (!id.getNamespace().equals(HeadInAJar.MOD_ID) || !id.getPath().startsWith("workshop/")) continue;
+            boolean fallback = switch (id.getPath()) {
+                case "workshop/care", "workshop/recovery" -> separated;
+                case "workshop/core", "workshop/outfitting" -> assembled;
+                default -> false;
+            };
+            var rewards = holder.value().rewards().recipes();
+            if (fallback || player.getAdvancements().getOrStartProgress(holder).isDone()) learned.addAll(rewards);
+            else pending.addAll(rewards);
+        }
+    }
+
     private static void discover(ServerPlayer player, boolean initialSync) {
         boolean separated = earned(player, "separated") || FormActions.state(player).form() != Form.BODY;
-        boolean gantry = earned(player, "gantry") || earned(player, "assembled");
+        boolean assembled = earned(player, "assembled");
+        boolean gantry = assembled || earned(player, "gantry");
         boolean steel = separated || gantry || earned(player, "steel");
+        var pending = new HashSet<ResourceLocation>();
+        var learned = new HashSet<ResourceLocation>();
+        workshops(player, separated, assembled, pending, learned);
         var book = player.getRecipeBook();
         var missing = new ArrayList<RecipeHolder<?>>();
         for (var recipe : player.server.getRecipeManager().getRecipes()) {
             var id = recipe.id();
             if (!HeadInAJar.MOD_ID.equals(id.getNamespace()) || book.contains(recipe) || recipe.value().isSpecial()) continue;
-            if (available(id.getPath(), steel, separated, gantry)) missing.add(recipe);
+            if (learned.contains(id) || (!pending.contains(id) && available(id.getPath(), steel, separated, gantry))) {
+                missing.add(recipe);
+            }
         }
 
         if (initialSync) {

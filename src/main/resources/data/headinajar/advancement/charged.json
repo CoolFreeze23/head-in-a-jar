@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:separated",
+  "parent": "headinajar:armed",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

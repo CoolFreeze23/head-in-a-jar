@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar.block;
 import com.coolfreeze23.headinajar.entity.HeadJarEntity;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
 import com.coolfreeze23.headinajar.form.LifeSupport;
+import com.coolfreeze23.headinajar.machine.MachineTopBlock;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +24,7 @@ import java.util.UUID;
 /** Holds one player's head, safe from harm, while they walk around in their body. */
 public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coolfreeze23.headinajar.machine.KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity {
     private UUID owner;
+    private int lastSignal = -1;
     private String ownerName = "";
     private ItemStack goggles = ItemStack.EMPTY;
     /** The docked head is in a Compact Jar, so it comes out as one even when its owner is offline. */
@@ -139,10 +141,23 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         return powered;
     }
 
+    /** Zero for a free seat, one for no power, two for a dry bag, then three to fifteen for saline. */
+    public int signal() {
+        if (free()) return 0;
+        if (energy.getEnergyStored() <= 0) return 1;
+        int amount = Math.min(saline.getFluidAmount(), saline.getCapacity());
+        return amount <= 0 ? 2 : 3 + 12 * amount / saline.getCapacity();
+    }
+
     /** The server's tick, then what the chair shows: the lamp, the bag's level, the few things a client draws. */
     public static void kitTick(Level level, BlockPos pos, BlockState state, LifeSupportCradleBlockEntity cradle) {
         serverTick(level, pos, state, cradle);
         cradle.show(level);
+        int signal = cradle.signal();
+        if (signal != cradle.lastSignal) {
+            cradle.lastSignal = signal;
+            MachineTopBlock.updateComparators(level, pos);
+        }
     }
 
     private void show(Level level) {
@@ -383,6 +398,10 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     }
 
     public void dock(UUID owner, String name, ItemStack goggles) {
+        if (!owner.equals(this.owner) && level instanceof ServerLevel server) {
+            var player = server.getServer().getPlayerList().getPlayer(owner);
+            if (player != null) com.coolfreeze23.headinajar.clarity.Expedition.reset(player);
+        }
         this.owner = owner;
         this.ownerName = name;
         this.goggles = goggles.copy();
@@ -444,7 +463,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         }
         if (cradle.owner == null && level.getGameTime() % 20 == 0) cradle.restSitter(level, pos);
         if (cradle.owner == null || level.getGameTime() % 20 != 0 || level.getServer() == null) return;
-        cradle.upkeep(level.getServer().getPlayerList().getPlayer(cradle.owner), level.getGameTime());
+        // Check ownership before spending resources or charging a player who has left.
         // the registry is the truth: if the player swapped into this head, the Cradle is empty again
         HeadRegistry.Head head = HeadRegistry.get(level.getServer()).head(cradle.owner);
         if (head == null || head.where() != HeadRegistry.Where.CRADLE || !head.spot().dimension().equals(level.dimension())
@@ -452,6 +471,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             cradle.clear();
             return;
         }
+        cradle.upkeep(level.getServer().getPlayerList().getPlayer(cradle.owner), level.getGameTime());
         // 0.8.4: the owner's own head in Rehydration goes on only while its owner is online, so the end always lands on
         // them (offline, it waits at its stage, still docked and topped up)
         if (cradle.headStage > 0 && cradle.headKind == HEAD_OWN && level instanceof ServerLevel server
@@ -561,6 +581,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        lastSignal = -1;
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
         if (tag.contains("Saline")) saline.readFromNBT(registries, tag.getCompound("Saline"));

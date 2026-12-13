@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:separated",
+  "parent": "headinajar:jar_life",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",
@@ -16,7 +16,15 @@
       "translate": "advancements.headinajar.first_module.title"
     },
     "description": {
-      "translate": "advancements.headinajar.first_module.description"
+      "translate": "advancements.headinajar.first_module.description",
+      "with": [
+        {
+          "keybind": "key.headinajar.swap"
+        },
+        {
+          "keybind": "key.headinajar.jar_menu"
+        }
+      ]
     },
     "frame": "task",
     "show_toast": true,

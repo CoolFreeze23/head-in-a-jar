@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.network.Network;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,16 +16,16 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
+import java.util.Locale;
 
 /**
- * The Noggin & Sons Courier: the safety net for a head stranded away from its body. From the jar menu (or
- * /headoffice courier) a jar books a delivery; 30 seconds later the body (or its corpse) is set down beside the head,
- * from anywhere, even another dimension or an unloaded chunk. The fee is a fifth of a full basic jar (20 kFE), or all the
- * charge there is when the jar has less: the Courier never refuses a rescue. It is refunded when the body can't be found
- * or the booking lapses.
+ * Noggin & Sons rescues even an empty jar. Corpse freight and dimensional crossings take extra time.
+ * The quote uses saved records even when the body and the masts along the route are unloaded.
  */
 public final class Courier {
     public static final int DELIVERY_TICKS = 600;
+    private static final int CORPSE_SECONDS = 30, CROSSING_SECONDS = 30, RELAY_SECONDS = 15, SHORTFALL_SECONDS = 15;
+    private static final int CORPSE = 1, CROSSING = 2, RELAY = 4, SHORTFALL_SHIFT = 3;
     /** Shared by the booking and the live quote on the jar menu. */
     public static int fee(JarState state) {
         return Math.min(state.charge(), JarState.maxCharge() / 5);
@@ -33,6 +34,8 @@ public final class Courier {
     public static final String KEY = "headinajar_courier";
     /** The charge the booking took, for a refund. */
     public static final String FEE = "headinajar_courier_fee";
+    /** The target and dispatch terms are absent on older saves. Keep those countdowns exactly as booked. */
+    private static final String TARGET = "headinajar_courier_target", TERMS = "headinajar_courier_terms";
     /**
      * How many more ticks the courier keeps looking for a body whose chunk is still loading its entities. They load
      * after the chunk, from disk, and on a busy server that has been seen to take several seconds.
@@ -40,32 +43,110 @@ public final class Courier {
     private static final String SEARCH = "headinajar_courier_search";
     /** A delivery waiting for its jar to land, because every seat aboard its happy ghast is taken (told once). */
     private static final String HELD = "headinajar_courier_held";
+    private static final String BLOCKED = "headinajar_courier_blocked";
     private static final int SEARCH_TICKS = 400;
     /** Closer than this, the body is right there: no courier needed. */
     public static final double NEARBY = 8;
-    /** Keeps the body's chunk loaded from the booking until well after the delivery, so its entities are there. */
+    /** Only the last 30 seconds need a chunk ticket, even on longer runs. */
     private static final TicketType<ChunkPos> TICKET = TicketType.create("headinajar_courier", Comparator.comparingLong(ChunkPos::toLong),
             DELIVERY_TICKS + SEARCH_TICKS + 200);
 
     private Courier() {
     }
 
+    public enum Status {
+        PENDING("pending"), READY("quote"), BOOKED("booked_fee"), ONLY_JARS("only_jars"), NO_BODY("no_body"),
+        NEARBY("already_here"), HELD("no_seat"), LOADING("loading"), BLOCKED("blocked");
+
+        final String key;
+
+        Status(String suffix) {
+            key = "courier.headinajar." + suffix;
+        }
+    }
+
+    /** One server quote drives the menu, its narrated tooltip, the command and the actual booking. */
+    public record Quote(Status status, int fee, int seconds, int terms) {
+        public Quote(Status status) {
+            this(status, 0, 0, 0);
+        }
+
+        /** A feed or idle drain can change the price between the menu's once-a-second relay queries. */
+        public Quote reprice(JarState state) {
+            int paid = Courier.fee(state), full = JarState.maxCharge() / 5;
+            // Keep the shortfall even for a live pickup, in case the body dies before collection.
+            int shortfall = full == 0 ? 0 : Math.ceilDiv((full - paid) * SHORTFALL_SECONDS, full);
+            int updated = (terms & (CORPSE | CROSSING | RELAY)) | (shortfall << SHORTFALL_SHIFT);
+            return new Quote(Status.READY, paid, duration(updated), updated);
+        }
+
+        public Component describe(Locale locale) {
+            if (status == Status.NO_BODY) return Component.translatable("refusal.headinajar.courier.no_body",
+                    Component.translatable("block.headinajar.body_printer"));
+            if (status != Status.READY && status != Status.BOOKED) return Component.translatable(status.key);
+            var text = Component.translatable(status.key, String.format(locale, "%,d", fee), seconds);
+            if ((terms & CORPSE) != 0) {
+                text.append(" ").append(Component.translatable("courier.headinajar.freight", CORPSE_SECONDS));
+                int extra = terms >>> SHORTFALL_SHIFT;
+                if (extra > 0) text.append(" ").append(Component.translatable("courier.headinajar.shortfall", extra));
+            }
+            if ((terms & CROSSING) != 0) text.append(" ").append(Component.translatable("courier.headinajar.crossing", CROSSING_SECONDS));
+            if ((terms & RELAY) != 0) text.append(" ").append(Component.translatable("courier.headinajar.relay", RELAY_SECONDS));
+            return text;
+        }
+    }
+
+    private static int duration(int terms) {
+        int seconds = DELIVERY_TICKS / 20;
+        if ((terms & CORPSE) != 0) seconds += CORPSE_SECONDS + (terms >>> SHORTFALL_SHIFT);
+        if ((terms & CROSSING) != 0) seconds += CROSSING_SECONDS;
+        if ((terms & RELAY) != 0) seconds -= RELAY_SECONDS;
+        return seconds;
+    }
+
+    public static Quote quote(ServerPlayer player) {
+        return quote(player, HeadRegistry.get(player).body(player.getUUID()));
+    }
+
+    private static Quote quote(ServerPlayer player, HeadRegistry.Body body) {
+        CompoundTag data = player.getPersistentData();
+        int left = data.getInt(KEY);
+        if (left > 0) {
+            Status status = Status.BOOKED;
+            if (data.getBoolean(HELD)) status = Status.HELD;
+            else if (data.getBoolean(BLOCKED)) status = Status.BLOCKED;
+            else if (data.contains(SEARCH) && data.getInt(SEARCH) < SEARCH_TICKS) status = Status.LOADING;
+            return new Quote(status, data.getInt(FEE), status == Status.BOOKED ? Math.ceilDiv(left, 20) : 0, data.getInt(TERMS));
+        }
+        JarState state = FormActions.state(player);
+        if (state.form() != Form.JAR && state.form() != Form.SOCKET) return new Quote(Status.ONLY_JARS);
+        if (body == null) return new Quote(Status.NO_BODY);
+        boolean crossing = !body.spot().dimension().equals(player.level().dimension());
+        if (!crossing && body.spot().pos().distanceTo(player.position()) < NEARBY) return new Quote(Status.NEARBY);
+        int terms = body.corpse() ? CORPSE : 0;
+        if (crossing) terms |= CROSSING;
+        else {
+            double range = NeuroLink.range(state);
+            if (range > 0 && NeuroLink.viaMasts(player, body.spot().pos(), range, false) >= NeuroLink.QUALITY_TO_LINK) terms |= RELAY;
+        }
+        return new Quote(Status.READY, 0, 0, terms).reprice(state);
+    }
+
     /** Books a delivery. Returns the message key explaining the outcome. */
     public static String book(ServerPlayer player) {
-        JarState state = FormActions.state(player);
-        if (state.form() != Form.JAR && state.form() != Form.SOCKET) return "courier.headinajar.only_jars";
-        HeadRegistry.Body body = HeadRegistry.get(player).body(player.getUUID());
-        if (body == null) return "courier.headinajar.no_body";
-        if (body.spot().dimension().equals(player.level().dimension()) && body.spot().pos().distanceTo(player.position()) < NEARBY) {
-            return "courier.headinajar.already_here";
-        }
         if (player.getPersistentData().getInt(KEY) > 0) return "courier.headinajar.on_its_way";
-        player.getPersistentData().putInt(KEY, DELIVERY_TICKS);
-        int before = state.charge();
-        state.setCharge(before - fee(state));
-        player.getPersistentData().putInt(FEE, before - state.charge());
-        player.getPersistentData().putInt(SEARCH, SEARCH_TICKS);
-        holdChunk(player, body);
+        HeadRegistry.Body body = HeadRegistry.get(player).body(player.getUUID());
+        Quote quote = quote(player, body);
+        if (quote.status() != Status.READY) return quote.status().key;
+        JarState state = FormActions.state(player);
+        CompoundTag data = player.getPersistentData();
+        data.putUUID(TARGET, body.entity());
+        data.putInt(TERMS, quote.terms());
+        data.putInt(KEY, quote.seconds() * 20);
+        state.setCharge(state.charge() - quote.fee());
+        data.putInt(FEE, quote.fee());
+        data.putInt(SEARCH, SEARCH_TICKS);
+        if (data.getInt(KEY) <= DELIVERY_TICKS) holdChunk(player, body);
         Network.sync(player);
         player.serverLevel().playSound(null, player.blockPosition(), com.coolfreeze23.headinajar.fx.HouseSounds.COURIER_BOOKED.get(), SoundSource.PLAYERS, 1, 0.8f);
         return "courier.headinajar.booked";
@@ -76,15 +157,15 @@ public final class Courier {
         String result = book(player);
         String reason = result.substring("courier.headinajar.".length());
         switch (reason) {
-            case "booked" -> Network.refused(player, booked(player));
+            case "booked", "on_its_way" -> Network.refused(player, booked(player));
             case "no_body" -> Refusals.deny(player, "courier.no_body", Component.translatable("block.headinajar.body_printer"));
             default -> Refusals.deny(player, "courier." + reason);
         }
     }
 
-    /** The confirmation of a booking, with the fee it took (all there was, when the jar had less than the fee). */
+    /** The confirmation of a booking or the current estimate, in the reader's number format. */
     public static Component booked(ServerPlayer player) {
-        return Component.translatable("courier.headinajar.booked_fee", String.format(java.util.Locale.ROOT, "%,d", player.getPersistentData().getInt(FEE)));
+        return quote(player).describe(Locale.forLanguageTag(player.getLanguage().replace('_', '-')));
     }
 
     /** Loads the body's chunk for the delivery: its entities load a moment after the chunk does. */
@@ -97,13 +178,50 @@ public final class Courier {
 
     /** Counts a booked delivery down (called every server tick for jarred players). */
     public static void tick(ServerPlayer player) {
-        int left = player.getPersistentData().getInt(KEY);
+        CompoundTag data = player.getPersistentData();
+        int left = data.getInt(KEY);
         if (left <= 0) return;
-        player.getPersistentData().putInt(KEY, --left);
+        if (left == 1) {
+            deliver(player);
+            return;
+        }
+        if (left % 20 == 0) {
+            HeadRegistry.Body body = HeadRegistry.get(player).body(player.getUUID());
+            if (revised(player, body)) return;
+            if (body != null && left == DELIVERY_TICKS) holdChunk(player, body);
+        }
+        data.putInt(KEY, --left);
         if (left > 0 && left % 100 == 0) {
             player.displayClientMessage(Component.translatable("courier.headinajar.eta", left / 20), true);
         }
-        if (left == 0) deliver(player);
+    }
+
+    /** A portal or a death after dispatch cannot buy a cheaper pickup. Only add each surcharge once. */
+    private static boolean revised(ServerPlayer player, HeadRegistry.Body body) {
+        CompoundTag data = player.getPersistentData();
+        if (!data.hasUUID(TARGET)) return false;
+        // An unloaded body still has a record. A deleted record means the pickup is gone.
+        if (body == null) {
+            lost(player);
+            return true;
+        }
+        if (!body.entity().equals(data.getUUID(TARGET))) {
+            refund(player);
+            player.displayClientMessage(Component.translatable("courier.headinajar.replaced"), false);
+            return true;
+        }
+        int original = data.getInt(TERMS);
+        int updated = original;
+        if (body.corpse()) updated |= CORPSE;
+        if (!body.spot().dimension().equals(player.level().dimension())) updated = (updated | CROSSING) & ~RELAY;
+        if (updated == original) return false;
+        data.putInt(TERMS, updated);
+        data.putInt(KEY, data.getInt(KEY) + 20 * (duration(updated) - duration(original)));
+        data.putInt(SEARCH, SEARCH_TICKS);
+        data.remove(HELD);
+        data.remove(BLOCKED);
+        player.displayClientMessage(Component.translatable("courier.headinajar.revised", booked(player)), false);
+        return true;
     }
 
     /** The player is no longer a jar (linked, sutured): a booking still open lapses and the fee comes back. */
@@ -116,11 +234,24 @@ public final class Courier {
     private static void refund(ServerPlayer player) {
         JarState state = FormActions.state(player);
         state.setCharge(state.charge() + player.getPersistentData().getInt(FEE));
-        player.getPersistentData().remove(KEY);
-        player.getPersistentData().remove(FEE);
-        player.getPersistentData().remove(SEARCH);
-        player.getPersistentData().remove(HELD);
+        clear(player.getPersistentData());
         Network.sync(player);
+    }
+
+    private static void lost(ServerPlayer player) {
+        refund(player);
+        player.displayClientMessage(Component.translatable("courier.headinajar.lost",
+                Component.translatable("block.headinajar.body_printer")), false);
+    }
+
+    private static void clear(CompoundTag data) {
+        data.remove(KEY);
+        data.remove(FEE);
+        data.remove(SEARCH);
+        data.remove(HELD);
+        data.remove(BLOCKED);
+        data.remove(TARGET);
+        data.remove(TERMS);
     }
 
     /**
@@ -130,30 +261,34 @@ public final class Courier {
     public static boolean deliver(ServerPlayer player) {
         HeadRegistry registry = HeadRegistry.get(player);
         HeadRegistry.Body record = registry.body(player.getUUID());
+        if (revised(player, record)) return false;
         ServerLevel from = record == null ? null : player.server.getLevel(record.spot().dimension());
         var found = from == null ? null : from.getEntity(record.entity());
         if (!(found instanceof HeadlessBody body)) {
             int search = player.getPersistentData().getInt(SEARCH);
             if (record != null && from != null && search > 0) {
                 // not loaded yet: keep the chunk and look again next tick
+                if (search == SEARCH_TICKS || player.getPersistentData().getBoolean(HELD) || player.getPersistentData().getBoolean(BLOCKED))
+                    player.displayClientMessage(Component.translatable("courier.headinajar.loading"), false);
+                player.getPersistentData().remove(HELD);
+                player.getPersistentData().remove(BLOCKED);
                 player.getPersistentData().putInt(SEARCH, search - 1);
                 player.getPersistentData().putInt(KEY, 1);
                 holdChunk(player, record);
                 return false;
             }
-            refund(player);
-            player.displayClientMessage(Component.translatable("courier.headinajar.lost", Component.translatable("block.headinajar.body_printer")), false);
+            lost(player);
             return false;
         }
         if (!body.isAlive() || !player.getUUID().equals(body.ownerId())) {
-            refund(player);
-            player.displayClientMessage(Component.translatable("courier.headinajar.lost", Component.translatable("block.headinajar.body_printer")), false);
+            lost(player);
             return false;
         }
         // 0.8.3, In-Flight Delivery: aboard a happy ghast with every seat taken, the Courier waits for you to land (the
         // fee stays held, never charged twice); the body's chunk is kept loaded meanwhile
         var ghast = com.coolfreeze23.headinajar.airship.Airship.ghastUnder(player);
         if (ghast != null && ghast.getPassengers().size() >= 4) {
+            player.getPersistentData().remove(BLOCKED);
             player.getPersistentData().putInt(KEY, 1);
             player.getPersistentData().putInt(SEARCH, SEARCH_TICKS);
             if (!player.getPersistentData().getBoolean(HELD)) {
@@ -176,10 +311,7 @@ public final class Courier {
         if (ghast != null && !com.coolfreeze23.headinajar.airship.Airship.keepSeat(arrived, ghast)) {
             return retry(player, registry.body(player.getUUID()));
         }
-        player.getPersistentData().remove(KEY);
-        player.getPersistentData().remove(FEE);
-        player.getPersistentData().remove(SEARCH);
-        player.getPersistentData().remove(HELD);
+        clear(player.getPersistentData());
         if (ghast != null) return seat(player, record, arrived, ghast);
         here.sendParticles(ParticleTypes.CLOUD, to.x, player.getY() + 1, to.z, 20, 0.4, 0.8, 0.4, 0.02);
         here.playSound(null, BlockPos.containing(to), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1, 1.2f);
@@ -193,13 +325,17 @@ public final class Courier {
     private static boolean retry(ServerPlayer player, HeadRegistry.Body record) {
         int search = player.getPersistentData().getInt(SEARCH);
         if (search > 0) {
+            player.getPersistentData().remove(HELD);
+            if (!player.getPersistentData().getBoolean(BLOCKED)) {
+                player.getPersistentData().putBoolean(BLOCKED, true);
+                player.displayClientMessage(Component.translatable("courier.headinajar.blocked"), false);
+            }
             player.getPersistentData().putInt(SEARCH, search - 1);
             player.getPersistentData().putInt(KEY, 1);
             holdChunk(player, record);
         } else {
             refund(player);
-            player.displayClientMessage(Component.translatable("courier.headinajar.lost",
-                    Component.translatable("block.headinajar.body_printer")), false);
+            player.displayClientMessage(Component.translatable("courier.headinajar.failed"), false);
         }
         return false;
     }

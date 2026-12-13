@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:non_human_resources",
+  "parent": "headinajar:in_writing",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

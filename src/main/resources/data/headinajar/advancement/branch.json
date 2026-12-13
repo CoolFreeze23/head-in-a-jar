@@ -18,13 +18,20 @@
       "conditions": {
         "event": "branch_brushed"
       }
+    },
+    "call": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "branch_call"
+      }
     }
   },
   "requirements": [
     [
       "field_office",
       "returns_kiosk",
-      "gravel"
+      "gravel",
+      "call"
     ]
   ],
   "display": {

@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:branch",
+  "parent": "headinajar:forwarding_address",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",
@@ -18,7 +18,7 @@
     },
     "description": {
       "translate": "advancements.headinajar.prior_art.description",
-      "fallback": "Find a Personnel Record in trail ruins or read one from a colleague"
+      "fallback": "Find a Personnel Record in trail ruins, read one or answer a branch call"
     },
     "frame": "task",
     "show_toast": true,

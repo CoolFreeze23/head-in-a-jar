@@ -90,6 +90,16 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
     }
 
     @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof LifeSupportCradleBlockEntity cradle ? cradle.signal() : 0;
+    }
+
+    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
@@ -206,6 +216,9 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
             if (level instanceof net.minecraft.server.level.ServerLevel server) com.coolfreeze23.headinajar.airship.Therapy.interrupted(server, cradle);
         }
         super.onRemove(state, level, pos, newState, moved);
-        if (!state.is(newState.getBlock())) com.coolfreeze23.headinajar.machine.TallMachine.removeTop(level, pos);
+        if (!state.is(newState.getBlock())) {
+            com.coolfreeze23.headinajar.machine.TallMachine.removeTop(level, pos);
+            if (!level.isClientSide) level.updateNeighbourForOutputSignal(pos, this);
+        }
     }
 }

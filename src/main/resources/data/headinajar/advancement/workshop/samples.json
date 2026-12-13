@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:syringe",
+              "headinajar:precision_syringe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:centrifuge",
+      "headinajar:injection_rig",
+      "headinajar:precision_syringe",
+      "headinajar:oil_tap",
+      "headinajar:marrow_drill",
+      "headinajar:ecto_trap",
+      "headinajar:leech_jar"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:non_human_resources",
+  "parent": "headinajar:constructive_feedback",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

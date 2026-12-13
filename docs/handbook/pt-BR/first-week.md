@@ -8,7 +8,7 @@ Junte os materiais, ligue a cadeira e vá do primeiro lingote ao primeiro mecha.
 
 Um passo a passo de um mundo novo até a sua primeira semana no pote. Todo funcionário novo recebe o **Manual do
 Funcionário** no primeiro dia. Confira a barra de atalhos e depois o inventário. Uma cópia
-perdida se refaz com um livro e uma **Mistura de Aço Cirúrgico**, sem formato. A aba de conquistas **Cabeça no Pote**
+perdida se refaz com um livro e uma **Mistura de Aço Cirúrgico**, sem formato. A aba de conquistas **Dia de Integração**
 fica aberta desde o primeiro momento, e cada etapa ali diz o que fazer em seguida (veja [Conquistas](advancements.md)); a
 DOLORES chama você no chat na primeira vez que algo novo acontece (veja [Memorandos da DOLORES](chair.md#memorandos-da-dolores)).
 
@@ -16,7 +16,18 @@ DOLORES chama você no chat na primeira vez que algo novo acontece (veja [Memora
 
 Abra o **livro de receitas** na bancada para encontrar a mistura. Pegue um Lingote de Aço Cirúrgico para liberar a cadeira e as peças. Na bancada, mostre todas as receitas e procure **27-B** para achar a Cadeira de Separação diretamente. A grade do inventário é pequena demais para essa receita.
 
-Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mais três lingotes de ferro, um de cobre e um pó de redstone. A separação libera mais módulos do pote e os três chassis de serviço. Eles funcionam mesmo sem um Pórtico. Coloque um Pórtico para liberar peças de mecha.
+Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mais três lingotes de ferro, um de cobre e um pó de redstone. A separação libera mais módulos do pote e os três chassis de serviço. Eles funcionam mesmo sem um Pórtico. Abra ou coloque um Pórtico de Montagem para liberar estruturas e peças básicas. Pegue uma estrutura para liberar ferramentas e um núcleo para liberar eletrônica.
+
+**Siga seu caminho.** Abra **Progressos** (**L** por padrão) e passe o cursor nos ícones. A lista registra o pote, os óculos e a Câmera de Colar mesmo se você pegar cada peça separadamente. Reserve quatro frascos de soro. Usar os materiais não apaga o progresso.
+
+| Pegue ou use | O que aparece |
+| --- | --- |
+| Pote de Suporte Vital | Berço, mastro e máquinas de soro |
+| Crachá de Funcionário ou Relógio de Ponto | Recursos Humanos e equipamentos para funcionários |
+| Seringa e depois Centrífuga | Pesquisa, ferramentas de coleta e máquinas do laboratório |
+| Serra Cirúrgica ou Cabeça no Pote | Sede da Empresa e estações de trabalho para as cabeças |
+| Chip Sináptico e cada nível de óculos | Melhorias do vínculo e depois o Nó Quântico |
+| Pórtico de outra pessoa | As mesmas estruturas e peças básicas do seu próprio Pórtico |
 
 **Uma operação com Bolsa de Cabeça e Pilha Galvânica.** Dá para juntar tudo na Superfície. A conta inclui os materiais dos três pistões, do repetidor, da tesoura, da vidraça e dos frascos.
 
@@ -104,7 +115,7 @@ Ande longe demais e a conexão cai: você acorda na sua cabeça. Para voltar:
 
 - **Rodinhas** tomba de lado um pote sem módulos, para ele rolar, bem devagar. Com o módulo **Rodinhas**, ele anda à
   metade da velocidade.
-- **Entregador**, no **Menu do pote**: seu corpo é entregue à sua cabeça em 30 segundos, por 20.000 FE de carga.
+- **Entregador** — Confira o prazo e a taxa no **Menu do pote**. O Entregador aceita até um pote sem carga. Uma rota de mastros com energia pode poupar 15 segundos.
 - **Kit de Sutura** no seu corpo, como pote, costura a cabeça de volta de vez.
 - **Desistir**, no **Menu do pote**, é o último recurso: uma morte de verdade, e você renasce inteiro.
 

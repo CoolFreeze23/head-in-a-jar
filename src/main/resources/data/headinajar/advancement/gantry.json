@@ -1,5 +1,4 @@
 {
-  "parent": "headinajar:steel",
   "criteria": {
     "placed": {
       "trigger": "minecraft:placed_block",
@@ -14,6 +13,12 @@
             }
           }
         ]
+      }
+    },
+    "opened": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "gantry_access"
       }
     }
   },
@@ -30,6 +35,13 @@
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
-  }
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_basalt.png"
+  },
+  "requirements": [
+    [
+      "placed",
+      "opened"
+    ]
+  ]
 }

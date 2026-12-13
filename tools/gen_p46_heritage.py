@@ -124,11 +124,12 @@ FOSSIL_JEI = {
         'criatura do lugar. Só no deserto e nas ruínas da trilha há 1 chance em 20 de ficha sigilosa. A Impressora de Corpos não a '
         'imprime.'),
     'headinajar:personnel_record': (
-        'Trail ruins give a 1 in 20 chance per brushing or 1 in 10 per sniffer host dig. Unearth a branch banner to double both. '
-        'Use each record as you find it. Finds favour unread numbers. After all twelve, sneak and use any record to reread the closing slip.',
-        'Nas ruínas da trilha, a chance é de 1 em 20 com pincel ou 1 em 10 ao cavar como farejador. Desenterre o estandarte '
-        'da filial para dobrar as chances. Leia cada ficha logo para achar números inéditos. Após as doze, use qualquer ficha '
-        'agachado para reler o recibo.'),
+        'Brush gravel in trail ruins (1 in 20) or dig as a sniffer host (1 in 10). Brush up a branch banner to double both. '
+        'Press the office button twice and the kiosk button once to file up to three records. Read loose pages as you find them. '
+        'After all twelve, sneak and use any page for the closing slip.',
+        'Nas ruínas da trilha, use o pincel (1 em 20) ou cave como farejador (1 em 10). Desenterre o estandarte da filial '
+        'para dobrar as chances. Aperte o botão duas vezes na Filial e uma no quiosque para arquivar até três fichas. '
+        'Leia as demais ao encontrá-las. Após as doze, use uma ficha agachado para reler o recibo.'),
 }
 JEI_CENTRIFUGE_MORE = (' A Fossilised Sample spins in 12 s into a fossil fraction and its glass back.',
                        ' Uma Amostra Fossilizada gira em 12 s numa fração fóssil e devolve o vidro.')
@@ -279,8 +280,8 @@ TENANTS_LINES = [
     ('memo.headinajar.doris_file', 'I have read DORIS\'s file. I would like it noted that I am nothing like DORIS.',
      'Li a ficha da DORIS. Gostaria que constasse em ata que não tenho nada a ver com a DORIS.'),
     (A + 'prior_art.title', 'Prior Art', 'Arte Rupestre'),
-    (A + 'prior_art.description', 'Find a Personnel Record in trail ruins or read one from a colleague',
-     'Ache uma Ficha Funcional nas ruínas da trilha ou leia a de um colega'),
+    (A + 'prior_art.description', 'Find a Personnel Record in trail ruins, read one or answer a branch call',
+     'Ache uma Ficha Funcional nas ruínas da trilha, leia uma ou atenda uma ligação na filial'),
     (A + 'company_history.title', 'Company History', 'Arquivo Morto'),
     (A + 'company_history.description', 'Read all twelve fragments of DORIS\'s records',
      'Leia os doze fragmentos dos registros da DORIS'),

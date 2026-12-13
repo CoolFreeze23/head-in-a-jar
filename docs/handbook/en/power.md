@@ -62,6 +62,12 @@ the flesh). A Volta press over a glass pan of meat.
 - Refusals: "The pile is full of Rotten Flesh. Let it burn some first." and, for food it doesn't burn, "The Pile burns
   Rotten Flesh and Spider Eye, not Cooked Beef." (raw meat and fish burn too).
 
+### Check fuel with a comparator
+
+Put the back of a comparator against either half of the Pile. It reads the waiting fuel stack. A half stack gives **8** and a full stack gives **15**. The last piece keeps the signal at **1** while it burns. At **0**, the Pile needs more fuel, even if there is energy left in its buffer.
+
+For an empty-fuel lamp, run the comparator into a solid block with a redstone torch on its side. The torch lights when the last piece runs out.
+
 ## Leyden Jar
 
 ![A Leyden Jar beside a Galvanic Pile, the charge cells in its windows lighting as it fills](../../images/leyden_jar.gif)
@@ -214,6 +220,25 @@ alive.
   waits; broken, the dried ghast comes back ("Therapy interrupted. It will have to start again."). With an empty hand:
   "In rehydration: stage 2 of 4. Please do not tap the glass." No head docks while anything is in therapy. The chart
   hangs on every Cradle, blank when nobody is in.
+
+### Monitor a Cradle
+
+Put the back of a comparator against either half. A docked head or a patient in therapy counts as an occupant. A jar sitting on the cushion has yet to check in.
+
+| Signal | What it means |
+| --- | --- |
+| **0** | The seat is free, regardless of supplies. |
+| **1** | Occupied with no power. Check the power supply first. |
+| **2** | Occupied and powered with an empty saline tank. |
+| **3–15** | Occupied and powered. The signal rises with the saline level. Half full gives **9** and full gives **15**. |
+
+### Travel Expenses
+
+1. Leave your head in a Cradle and take your linked body mining in the same dimension.
+2. Pick a spot where **you and the ore are at least 32 blocks away horizontally**. Keep signal on the link. At ground level, 32 to 36 blocks is within the 48-block range of Relay Goggles Mk I.
+3. Mine the ore yourself and pick up a drop. When the sample notice appears, bring one item of that kind back to **within three blocks** of the same Cradle. Leave the head docked until you get the advancement.
+
+Payroll reimburses **25 XP** once. You keep the sample. Lost it? Mine another ore. If you switched back to your head, dock again and start a new trip.
 
 ## Safety Placard
 

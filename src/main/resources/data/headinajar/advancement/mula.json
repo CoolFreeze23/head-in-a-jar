@@ -22,5 +22,5 @@
       }
     }
   },
-  "parent": "headinajar:hosted"
+  "parent": "headinajar:synced"
 }

@@ -215,9 +215,9 @@ public final class Network {
      * NeoForge's reason ("The client wants the payload to be version: 4, but the server wants it to be version: 5!"),
      * before they can disagree about anything else. Raised whenever what is sent changes shape, including a mecha's synced
      * data (5: the remembered blows, which move the later fields' ids; 6: the Body Printer's Template slot and the Safety
-     * Placard's wider notice property; 7: the chair now syncs exact FE instead of thousands).
+     * Placard's wider notice property; 7: the chair syncs exact FE; 8: Jar menu syncs Courier quotes and time remaining).
      */
-    public static final String VERSION = "7";
+    public static final String VERSION = "8";
 
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar(VERSION);

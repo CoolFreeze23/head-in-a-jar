@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:blood_sample"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "headinajar:blood_sample"
+    },
+    "title": {
+      "translate": "advancements.headinajar.first_sample.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.first_sample.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "headinajar:laboratory"
+}

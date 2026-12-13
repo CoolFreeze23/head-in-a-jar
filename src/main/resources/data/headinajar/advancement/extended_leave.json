@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:lunch_is_served",
+  "parent": "headinajar:neighbourhood_watch",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

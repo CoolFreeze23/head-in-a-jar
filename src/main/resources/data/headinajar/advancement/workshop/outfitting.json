@@ -1,0 +1,82 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:hopper_frame",
+              "headinajar:wheelhouse_frame",
+              "headinajar:skitter_frame",
+              "headinajar:chimera_frame",
+              "headinajar:bulwark_frame",
+              "headinajar:kite_frame",
+              "headinajar:colossus_frame",
+              "headinajar:executive_frame"
+            ]
+          }
+        ]
+      }
+    },
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "headinajar:assembly_gantry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "opened": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "gantry_access"
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:mecha_anchor_clamps",
+      "headinajar:mecha_aqua_fins",
+      "headinajar:mecha_arc_cannon",
+      "headinajar:mecha_chainsaw",
+      "headinajar:mecha_drill",
+      "headinajar:mecha_ender_satchel",
+      "headinajar:mecha_excavator_scoop",
+      "headinajar:mecha_flamethrower",
+      "headinajar:mecha_glider_wings",
+      "headinajar:mecha_grapple_hook",
+      "headinajar:mecha_harvester",
+      "headinajar:mecha_jump_jets",
+      "headinajar:mecha_missile_pod",
+      "headinajar:mecha_passenger_pod",
+      "headinajar:mecha_plasma_lance",
+      "headinajar:mecha_reactive_armour",
+      "headinajar:mecha_riot_shield",
+      "headinajar:mecha_rivet_gun",
+      "headinajar:mecha_smoke_mortar",
+      "headinajar:mecha_spring_heels",
+      "headinajar:mecha_sprint_servos",
+      "headinajar:mecha_tesla_coil",
+      "headinajar:mecha_thorn_plating",
+      "headinajar:mecha_welding_torch",
+      "headinajar:mecha_workbench"
+    ]
+  },
+  "requirements": [
+    [
+      "found"
+    ],
+    [
+      "placed",
+      "opened"
+    ]
+  ]
+}

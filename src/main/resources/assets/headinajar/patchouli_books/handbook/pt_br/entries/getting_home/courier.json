@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Como pote, aperte $(l)Entregador$() no menu ou use /headoffice courier.$(br2)Corpo ou cadáver vem de onde estiver em 30 s. São 20 kFE ou o saldo se menor.$(br)Entre com $(k:key.headinajar.swap). Cadáver? Use Kit de Sutura."
+      "text": "No menu do pote, veja prazo e taxa. Use $(l)Entregador$() ou /headoffice courier, até com 0 FE.$(br2)Cadáver demora mais. Mastros agilizam.$(br)Corpo? Aperte $(k:key.headinajar.swap).$(br)Cadáver? Use o Kit de Sutura."
     },
     {
       "type": "patchouli:spotlight",

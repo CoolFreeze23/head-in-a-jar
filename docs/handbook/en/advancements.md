@@ -2,128 +2,219 @@
 
 # Advancements
 
-Follow the prerequisites to see what to try next and which steps need Vanilla Backport.
+Open **Advancements** (**L** by default) and find **Orientation Day** by the Surgical Steel Blend icon. Hover over an icon for the next step. The company issues your first award for arriving with your head attached.
 
-The prerelease has **83 advancements**, or **107 with Vanilla Backport**. Stable 0.8.4 has 81, or 105 with Vanilla Backport.
+[Orientation Day](#orientation-day) · [Life in a Jar](#life-in-a-jar) · [Human Resources](#human-resources) · [Research Division](#research-division) · [Mecha Division](#mecha-division) · [Head Office](#head-office)
 
-You earn **Orientation Day** on arrival. Open Advancements and look for the Surgical Steel Ingot icon. Each step from there to your first mecha tells you what to try next.
+**Your first aim is Form 27-B.** For the full shopping list, see [Your first week](first-week.md).
 
-## All advancements
+1. Mix an iron ingot, bone meal and coal. Smelt the blend and collect the ingot. At a **crafting table**, show all recipes and search for **27-B**.
+2. Collect the jar, Mk I goggles and Collar Cam. **Carry-On Allowance** remembers each piece across visits. Pack **four saline bottles** separately.
+3. Feed ten rotten flesh to a Galvanic Pile for one operation at default settings. Put the chair against its base. Leave the front, left and top clear.
 
-| Advancement | Follows | How you earn it |
-|---|---|---|
-| **Orientation Day** | - | Arrive. Given on your first moment in the world. |
-| **Closed for Business** | Orientation Day | Open the supply barrel at [either branch](book.md#closed-branches), or brush out its banner first. |
-| **Change of Address** | Closed for Business | Brush the suspicious gravel at an old branch. Your odds of finding Personnel Records in trail ruins double. |
-| **Steel Yourself** | Orientation Day | Get a **Surgical Steel Ingot** into your inventory. |
-| **Stay Hydrated** | Orientation Day | Get a bottle of **Cranial Saline** into your inventory. |
-| **Meat-Based Economy** | Steel Yourself | **Use** meat on a **Galvanic Pile**. |
-| **Corporate Wellness** | Meat-Based Economy | Power a machine from a **Corporate Wellness Treadmill** (its owner, else the nearest player). |
-| **Cardio Department** | Corporate Wellness | Be within 16 blocks of Treadmills making 100 FE/t between them. |
-| **Take a Seat** | Meat-Based Economy | Place a **Separation Chair** against the lower half of a fed **Galvanic Pile** (fuel in it, or power made), or feed a pile next to a chair. |
-| **Signed in Triplicate** | Take a Seat | Sign Form 27-B in the **Separation Chair**. |
-| **Head Start** | Signed in Triplicate | Have the chair's cut go through. |
-| **Entirely Head** (hidden) | Head Start | Saw a slime into a jar. "The jar holds the whole slime. The slime has opinions about this." |
-| **Some Assembly Required** | Head Start | As a jar, fit a module from the **Jar menu**. |
-| **Hands-Free No More** | Some Assembly Required | Fit a **Manipulator Arm**. |
-| **Plugged In** | Head Start | Charge your jar: a fed Charging Dock, a Cradle, or redstone in the feed slot. |
-| **Hands-On Management** | Head Start | Carry your own head in a **Head Satchel**. |
-| **Back on Your Shoulders** | Head Start | Put your head back on with a **Suture Kit**. |
-| **Cutting Remarks** | Head Start | Get a botched cut. |
-| **Have You Tried Turning It Off and On Again** | Head Start | Lose the neuro-link while linked. |
-| **Headless Horseman** | Head Start | Mount a horse, donkey, mule, llama or camel while linked. |
-| **Headless Aviator** (hidden, with Vanilla Backport) | Headless Horseman | Ride a happy ghast into the clouds while linked. |
-| **Head in the Clouds** | Head Start | Fly linked through the clouds with your head at least 48 blocks below and out of them, the link above 50%. |
-| **Commuter** (with Vanilla Backport) | Head Start | Fly 500 blocks as a jar in the front seat of a happy ghast. |
-| **Cargo Class** (hidden, with Vanilla Backport) | Commuter | Fly 100 blocks as a jar in a boat on a happy ghast's lead. |
-| **Head and Shoulders Above** | Head Start | Fit a **Periscope Stalk** to your Collar Cam. |
-| **Hostile Takeover** | Head Start | Board a mob host as a jar (shells and mecha don't count). |
-| **Fully Synced** | Hostile Takeover | Reach 100% sync with a host. Sync grows 1% per 12 seconds of riding. |
-| **Nose to the Grindstone** | Hostile Takeover | Dig up a seed on a sniffer host. |
-| **Nose Job** (hidden) | Fully Synced | Reach 100% sync with a sniffer host. |
-| **Relieved of Your Post** (hidden, with Vanilla Backport) | Hostile Takeover | Be unseated from a host by a lance. The body stayed on. |
-| **Mula-sem-cabeça** | Hostile Takeover | Board the Headless Mule. Needs the Brazil Legends mod. |
-| **Running Around Like a Headless Chicken** (hidden) | Hostile Takeover | Watch a headless chicken run for 10 seconds, within 16 blocks. |
-| **Temp Agency** | Head Start | As a jar, climb into a Lunk, Rover or Spider Walker. |
-| **Facilities Request** | Steel Yourself | Place an **Assembly Gantry**. |
-| **Corporate Ladder** | Facilities Request | Assemble a mecha at the Assembly Gantry. |
-| **Corner Office** | Corporate Ladder | Climb into a mecha's cockpit. |
-| **Entourage** (hidden, with Vanilla Backport) | Corner Office | Play the Executive's premium jingle with four happy ghasts on its leads. |
-| **Golden Parachute** | Corporate Ladder | Be thrown clear by your mecha's Golden Parachute: below 10% health, or wrecked. |
-| **Frequent Flyer** | Corporate Ladder | Pilot a Kite in the air for 30 seconds in all. The time adds up over every flight of that Kite and does not reset when you land. |
-| **Flight Deck** (with Vanilla Backport) | Frequent Flyer | Land a Kite on a happy ghast and take off from it again. |
-| **Heavy Is the Head** | Corporate Ladder | Board a Colossus or an Executive. |
-| **Chairman of the Board** | Heavy Is the Head | Assemble an Executive. |
-| **Out for Blood** | Orientation Day | Draw 10 Blood Samples. |
-| **Carbon Dated** | Out for Blood | Spin a Fossilised Sample in a Centrifuge. Every member of its team online earns it. |
-| **Staff Number** | Out for Blood | Have any creature entered in the register: sample it, saw it, or place or fit its head. |
-| **Before Records Began** | Staff Number | Hatch an excavated sniffer egg on a site of yours. |
-| **Turning That Frown** (hidden, with Vanilla Backport) | Staff Number | Raise a ghastling to adulthood from the tears of one Grief Counsellor. |
-| **Blood Bank** | Out for Blood | Bleed the same placed head on seven different days. |
-| **Splice of Life** | Out for Blood | Have a Gene Splicer finish a serum from your library while you are within 16 blocks. |
-| **Mutually Assured** | Splice of Life | Suffer a mutation from a serum. |
-| **Synergy!** | Splice of Life | Inject a serum that holds both genes of a synergy pair. |
-| **Chimera** | Splice of Life | Inject a serum into a mecha that leaves it carrying five or more genes. Any frame counts. |
-| **Legendary Genes** | Splice of Life | Read a Legendary gene to 100% in your library. |
-| **An Apology to the Cow** (hidden) | Out for Blood | Sample a cow, now that it counts. |
-| **Complete Census** | Out for Blood | Sample all 77 species on the books. |
-| **New Starters** (hidden, with Vanilla Backport) | Out for Blood | Sample every new arrival. Induction is mandatory. |
-| **Off the Books** (hidden) | Complete Census | File a creature Head Office has no record of. |
-| **Headhunter** | Staff Number | Jar the heads of 25 different species. |
-| **Made to Order** | Splice of Life | Print a host from a DNA Fraction. |
-| **Non-Human Resources** | Orientation Day | Hire your first member of staff with a **Staff Lanyard**. |
-| **Prior Art** | Closed for Business | Find a Personnel Record (Fragment), or read one someone else found. |
-| **Company History** | Prior Art | Read all twelve fragments of DORIS's records. |
-| **Scouted** | Non-Human Resources | Hire a creature the Talent Scout pointed out. |
-| **Airmail** (with Vanilla Backport) | Non-Human Resources | Have a happy ghast make 50 trips. It did not ask where to. |
-| **Graduate Scheme** (with Vanilla Backport) | Non-Human Resources | Hire a grown happy ghast that shadowed one of your staff as a ghastling. |
-| **Automation Is Coming** (with Vanilla Backport) | Non-Human Resources | Hire a copper golem. |
-| **Restructuring** | Non-Human Resources | Let a member of staff go. |
-| **Clocking In** | Non-Human Resources | Have a worker punch in at a **Time Clock**. |
-| **In Writing** | Clocking In | Give a worker a **Job Card** by hand. |
-| **Hieroglyphics** | In Writing | Have a zombie sort an item into a pictogram Drop-Off. |
-| **Field Work** | In Writing | Have a sniffer on staff deliver a find to a Drop-Off. |
-| **Away Day** | Clocking In | Take a detail of six more than 16 blocks out of their sites. |
-| **Benefits Package** (with Vanilla Backport) | Clocking In | Rust-proof a copper golem on staff. That is the whole package. |
-| **Act of God** (with Vanilla Backport) | Benefits Package | Have a copper golem on staff made younger by lightning at a Wellness Point. |
-| **Long Service** (with Vanilla Backport) | Clocking In | See a copper golem on staff retire. It cannot come to its own leaving do. |
-| **Emeritus** (hidden, with Vanilla Backport) | Long Service | Bring a Team Lead back from retirement. They kept the tie. |
-| **Culture Fit** (with Vanilla Backport) | Clocking In | Have a Time Clock read a week off its Mascot. Posture is policy. |
-| **Efficiency Savings** (hidden, with Vanilla Backport) | Clocking In | Have a Time and Motion Study find the copper golems ahead. |
-| **Secondment** | Hostile Takeover | Seat a mob head on a host with a **Secondment Collar**. |
-| **Truffle Season** | Secondment | Have a sniffer head seconded onto a pig find something. |
-| **Team Spirit** | Secondment | A secondee reaches 100% team sync. |
+There are **92 advancements** in the six tabs, or **116 with Vanilla Backport**. **VB** marks the 24 added when the matching content is installed. **Mula-sem-cabeça** appears in the base list but needs **Brazil Legends** to earn. The 19 secrets are included in the full count and tucked under their tabs below.
+
+The **Parent** column shows which icon the line comes from. You can earn a child first. For example, simply picking up a Syringe opens Research Division before surgery.
+
+## Orientation Day
+
+Sit down and load the tray when the [chair](chair.md) is ready. The branch and archive route is optional.
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Orientation Day** | — | Join the world. The first tick puts you on the payroll. |
+| **Steel Yourself** | Orientation Day | Pick up a Surgical Steel Ingot. This unlocks the chair recipes. |
+| **Carry-On Allowance** | Stay Hydrated | Collect a Life Support Jar, Relay Goggles Mk I and a Collar Cam. Each item counts separately, even across visits. The four saline bottles have their own job. |
+| **Stay Hydrated** | Orientation Day | Pick up one bottle of Cranial Saline. For four, craft twice with a water bottle, sugar, kelp and redstone. |
+| **Meat-Based Economy** | Steel Yourself | Feed meat to a Galvanic Pile by hand. Check that it actually went in. |
+| **Take a Seat** | Meat-Based Economy | Place a Separation Chair against the base of a fueled or charged Pile. Feeding a Pile already beside the chair also works. |
+| **Signed in Triplicate** | Take a Seat | Sit in the powered chair with its tray loaded. Hold **Sign** for two seconds on Form 27-B. |
+| **Head Start** | Signed in Triplicate | Finish the operation. Look left for your jar or check the nearby Cradle. This also opens **Life in a Jar**. |
+| **Cutting Remarks** | Head Start | Experience a botched cut. HR will record the incident without your help. |
+| **Open Positions** | Steel Yourself | Pick up a Staff Lanyard, Syringe or Surgical Saw, or place or open an Assembly Gantry. Any one counts. |
+| **Closed for Business** | Orientation Day | At a [closed branch](book.md#closed-branches), be first to open its supply barrel, brush its gravel or press the front button. The button works for every visitor. |
+| **Change of Address** | Closed for Business | Brush the branch’s suspicious gravel yourself until the banner comes out. Your odds of finding records in trail ruins double. |
+| **Prior Art** | Change of Address | Find a Personnel Record in trail ruins, read a shared one or hear a new record over a branch call. Offices offer two calls, kiosks one. |
+| **Company History** | Prior Art | File all 12 different [records](book.md#archives-and-extra-entries) from DORIS. Sneak and use a filed page to revisit the ending. |
+
+## Life in a Jar
+
+With your jar set down, press **Swap**. Open the **Jar menu** and fit a Manipulator Arm to earn two module awards at once. See [life support](life-support.md).
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Life in a Jar** | — | Finish the operation. This tab opens at the same time as **Head Start**, without a second toast. |
+| **Some Assembly Required** | Life in a Jar | Switch to your jar and fit any [module](modules.md) in the top row of the Jar menu. |
+| **Hands-Free No More** | Some Assembly Required | Fit a Manipulator Arm. It needs charge to work. |
+| **Head and Shoulders Above** | Travel Expenses | Fit a Periscope Stalk to the Collar Cam. |
+| **Plugged In** | Hands-Free No More | Spend some charge first. Refill with redstone in the menu, a powered Charging Dock or a powered Cradle. |
+| **Hands-On Management** | Life in a Jar | Keep a Head Satchel in your inventory and use your own jar to carry it. |
+| **Travel Expenses** | Hands-On Management | Leave your head in a Cradle. Mine ore while both you and the ore are at least 32 blocks away horizontally. Return with a drop to within three blocks of the [same Cradle](power.md#travel-expenses) for 25 XP. |
+| **Have You Tried Turning It Off and On Again** | Back on Your Shoulders | Lose your neural link while controlling your body. |
+| **Headless Horseman** | Travel Expenses | Ride a horse, donkey, mule, llama or camel while linked. |
+| **Head in the Clouds** | Headless Horseman | Fly linked through the clouds with signal above 50%. Keep your head outside the clouds and at least 48 blocks below you. |
+| **Commuter** (VB) | Head in the Clouds | Fly 500 blocks as a jar in the front seat of a happy ghast. |
+| **Hostile Takeover** | Life in a Jar | As a jar, board a [headless mob](hosts.md). Shells and mecha have their own awards. |
+| **Fully Synced** | Hostile Takeover | Reach 100% sync with your host. Riding normally adds 1% every 12 seconds. |
+| **Nose to the Grindstone** | Fully Synced | Ride a sniffer host and dig up a seed. |
+| **Mula-sem-cabeça** | Fully Synced | Board the Headless Mule from **Brazil Legends**. It arrives ready for work. |
+| **Secondment** | Fully Synced | Use a [Secondment Collar](secondment.md) to put a mob head on a host. |
+| **Team Spirit** | Secondment | Get a seconded worker to 100% team sync. |
+| **Truffle Season** | Secondment | Put a sniffer head on a pig and let it find something. |
 | **Redundancy Package** | Secondment | Have a seconded head land safely under its canopy. |
+| **Temp Agency** | Plugged In | As a jar, board a Lunk, Rover or Spider Walker. You can craft these [shells](shells.md) without a Gantry. |
+| **Back on Your Shoulders** | Life in a Jar | Use a Suture Kit on your own body. If it’s far away, call the [Courier](life-support.md#the-courier). |
+
+<details>
+<summary>Show 6 secret advancements</summary>
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Entirely Head** | Fully Synced | Saw a slime into a jar. The entire employee fits. |
+| **Running Around Like a Headless Chicken** | Fully Synced | Stay within 16 blocks of a headless chicken and watch it run for 10 seconds. |
+| **Nose Job** | Fully Synced | Reach 100% sync with a sniffer host. |
+| **Headless Aviator** (VB) | Headless Horseman | Ride a happy ghast into the clouds while linked. |
+| **Cargo Class** (VB) | Commuter | Fly 100 blocks as a jar in a boat towed by a happy ghast. |
+| **Relieved of Your Post** (VB) | Fully Synced | Be knocked off a host by a lance. The body keeps the position. |
+
+</details>
+
+## Human Resources
+
+Place your own Time Clock within 16 blocks of an adult pig. Hire it with a Staff Lanyard and watch it clock in during the day. See [hiring](workforce.md) and [promotions](careers.md).
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Human Resources** | — | Pick up a Staff Lanyard or Time Clock, or hire a worker. |
+| **Non-Human Resources** | Human Resources | Hire your first worker with a Staff Lanyard. An adult pig is a good first applicant. |
+| **Clocking In** | Non-Human Resources | Have a worker punch in at your Time Clock. Leave the front clear and wait for their shift. |
+| **In Writing** | Clocking In | Use a [Clipboard](workforce.md#the-clipboard-and-job-cards) on your Time Clock. Use it on one chest for Pick-Up and sneak-use another for Drop-Off. Use the Clipboard in the air, choose Hauling and print with paper. Give the Job Card to a worker by hand. |
+| **Field Work** | In Writing | Have a sniffer on staff take a find to a Drop-Off. |
+| **Hieroglyphics** | In Writing | Have a zombie sort an item into a Drop-Off marked with a pictogram. |
+| **Scouted** | In Writing | Hire a creature recommended by your Talent Scout. |
+| **Restructuring** | Constructive Feedback | Let a member of staff go. |
+| **Away Day** | Clocking In | Take a detail of six workers more than 16 blocks from their sites. |
 | **Constructive Feedback** | Clocking In | Print a Performance Review. |
-| **Middle Management** | Constructive Feedback | Have a member of staff reach Team Lead. |
-| **Promoted to the Board** | Middle Management | Promote a Team Lead to the Board, and hold a Board Meeting. |
-| **Industrial Action** | Clocking In | Have a strike. |
+| **Middle Management** | Constructive Feedback | Have an employee reach Team Lead. |
+| **Promoted to the Board** | Middle Management | Promote a Team Lead to the Board **and** earn **Board Meeting** in [Head Office](#head-office). Either order works. |
+| **Industrial Action** | Clocking In | Have workers go on strike. |
 | **Collective Bargaining** | Industrial Action | End a strike by agreement. |
-| **Closed Shop** (with Vanilla Backport) | Collective Bargaining | Settle a strike after hiring the copper golem it named. |
-| **Pizza Party** (hidden) | Industrial Action | Give the Union Rep a cake without the back pay. |
-| **Funny Money** (hidden, with Vanilla Backport) | Industrial Action | Offer Scrip to the Union Rep. |
-| **Crossing the Line** (hidden, with Vanilla Backport) | Industrial Action | Have a strike name a copper golem that would not stop working. |
-| **Employee of the Month** | Orientation Day | Hang a jarred villager on an **Employee Mount**. |
-| **Pay Grade** | Employee of the Month | Pay a placed jarred head that is not a villager its wage by hand. |
-| **Self-Funding** (hidden) | Pay Grade | Pay a sniffer head its wage with a seed it found. |
-| **Truck System** (hidden, with Vanilla Backport) | Pay Grade | Pay eight staff in Scrip on one dawn. |
-| **Family Values** | Pay Grade | Give a head a family photo: a decorated pot with a sherd of its kind. |
+| **Corporate Wellness** | Human Resources | Power a machine from a Corporate Wellness Treadmill. Credit goes to the owner or the nearest player. |
+| **Cardio Department** | Corporate Wellness | Stand within 16 blocks of Treadmills producing at least 100 FE/t in total. |
+| **Automation Is Coming** (VB) | Non-Human Resources | Hire a copper golem. |
+| **Benefits Package** (VB) | Clocking In | Rust-proof a copper golem on staff. That is the entire package. |
+| **Act of God** (VB) | Benefits Package | Have lightning rejuvenate a staff copper golem at a Wellness Point. |
+| **Long Service** (VB) | Clocking In | See a copper golem on staff retire. |
+| **Culture Fit** (VB) | Clocking In | Have a Time Clock read the week from its Mascot’s pose. |
+| **Closed Shop** (VB) | Collective Bargaining | Hire the copper golem named by the strikers, then settle their strike. |
+| **Graduate Scheme** (VB) | Non-Human Resources | Hire an adult happy ghast that shadowed one of your staff as a ghastling. |
+| **Airmail** (VB) | Non-Human Resources | Have a happy ghast complete 50 trips. |
+
+<details>
+<summary>Show 5 secret advancements</summary>
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Pizza Party** | Industrial Action | Give the Union Rep cake while back pay is still outstanding. |
+| **Efficiency Savings** (VB) | Clocking In | Run a Time and Motion Study in which the copper golems come out ahead. |
+| **Emeritus** (VB) | Long Service | Bring a Team Lead back from retirement. The tie still fits. |
+| **Crossing the Line** (VB) | Industrial Action | Have the strikers name a copper golem that kept working. |
+| **Funny Money** (VB) | Industrial Action | Offer Scrip to the Union Rep. |
+
+</details>
+
+## Research Division
+
+Use a Syringe on a cow, then spin the sample in a powered Centrifuge. The [lab guide](genetics.md) covers sequencing and serum recipes.
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Research Division** | — | Pick up a Syringe, Centrifuge, Blood Sample or DNA Fraction. Any one opens the tab. |
+| **Lab Intake** | Research Division | Collect a Blood Sample. A powered Centrifuge separates it into DNA and plasma. |
+| **Fine Print** | Lab Intake | Collect a DNA Fraction. For the next step, sequence fractions of one species until a gene reaches 30%. |
+| **Splice of Life** | Fine Print | Stay within 16 blocks while a Gene Splicer finishes a serum from your library. Bring Bio-Gel and a glass bottle. |
+| **Mutually Assured** | Splice of Life | Get a mutation from a serum. |
+| **Synergy!** | Splice of Life | Inject a serum containing both genes of a synergy pair. |
+| **Legendary Genes** | Splice of Life | Read a Legendary gene to 100% in your library. |
+| **Made to Order** | Splice of Life | Print a host from a DNA Fraction. |
+| **Chimera** | Splice of Life | Inject a serum that leaves a mecha with at least five genes. Any frame counts. |
+| **Out for Blood** | Lab Intake | Draw 10 Blood Samples. |
+| **Blood Bank** | Out for Blood | Draw a sample from the same placed head on seven different days. |
+| **Complete Census** | Out for Blood | Sample all 77 species on the books. New arrivals have a separate list. |
+| **Staff Number** | Research Division | Get a creature its first staff number. Sample an unregistered mob or hire it with a Lanyard. |
+| **Carbon Dated** | Research Division | Spin a Fossilised Sample in a Centrifuge. Online members of its team share the credit. |
+| **Before Records Began** | Staff Number | Hatch an excavated sniffer egg at a site of yours. |
+
+<details>
+<summary>Show 4 secret advancements</summary>
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **An Apology to the Cow** | Out for Blood | Draw a cow’s blood. DOLORES handles the apology. |
+| **Off the Books** | Complete Census | File any one of the three sealed species. A giant, an illusioner or a zombie horse counts. |
+| **New Starters** (VB) | Out for Blood | Sample every species on your New Arrivals list. Induction is compulsory. |
+| **Turning That Frown** (VB) | Staff Number | Raise a ghastling to adulthood with tears from a single Grief Counsellor. |
+
+</details>
+
+## Mecha Division
+
+Pick up a frame for tool recipes and a power core for electronics. Clear the pad, supply 10,000 FE and press **Assemble**. See [mecha](mecha.md).
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Mecha Division** | — | Place or open an Assembly Gantry. |
+| **Corporate Ladder** | Mecha Division | Assemble a mecha at the Gantry. A Hopper Frame and Hydraulic Legs make a good first build. |
+| **Corner Office** | Corporate Ladder | As a jar, enter a mecha’s cockpit. |
+| **Heavy Is the Head** | Corporate Ladder | Pilot a Colossus or an Executive. |
+| **Chairman of the Board** | Heavy Is the Head | Build an Executive. |
+| **Golden Parachute** | Corporate Ladder | Have the Golden Parachute eject you when your mecha drops below 10% health or is wrecked. |
+| **Frequent Flyer** | Corporate Ladder | Log 30 seconds in the air in the same Kite. Flights add up across landings. |
+| **Flight Deck** (VB) | Frequent Flyer | Land a Kite on a happy ghast and take off from it again. |
+
+<details>
+<summary>Show one secret advancement</summary>
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Entourage** (VB) | Corner Office | Play the Executive’s premium jingle with four happy ghasts on its leads. |
+
+</details>
+
+## Head Office
+
+Set a [jarred head](heads.md) on a block and bring lunch. For the [Board](board.md), gather five heads and keep the Array fed.
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Head Office** | — | Pick up a Surgical Saw or a Jarred Head. |
+| **Headhunter** | Head Office | Jar the heads of 25 different species on the register. Sealed files don’t count. |
+| **Employee of the Month** | Head Office | Fit a jarred villager to an Employee Mount. |
+| **Pay Grade** | Employee of the Month | Pay a placed jarred head by hand. Pick any employee other than a villager. |
+| **Family Values** | Pay Grade | Place a decorated pot near a staff head with a sherd matching its species. Try a Howl sherd for a wolf. |
 | **Green Fingers** | Pay Grade | Cheer a head up with a potted torchflower. |
-| **Lunch Is Served** | Employee of the Month | Feed a jarred head on its plinth a Nutrient Broth Bucket. |
+| **Let Them Eat Cake** | Pay Grade | Settle a Grievance with cake. |
+| **Board Meeting** | Employee of the Month | Stand within 16 blocks of a fed Cerebral Array with at least five heads. |
+| **Brain Trust** | Board Meeting | Stand within 16 blocks of a fed Cerebral Array producing 500 FE/t. |
+| **Lunch Is Served** | Head Office | Use a Nutrient Broth Bucket on a jarred head on its plinth. |
 | **Neighbourhood Watch** | Lunch Is Served | Have a Lookout raise the alarm. |
-| **Nose for Trouble** | Neighbourhood Watch | Have a sniffer raise the alarm on a hostile it cannot see. |
-| **Paper Trail** (with Vanilla Backport) | Lunch Is Served | Have a Records Clerk file its first stack for you. |
-| **Extended Leave** (with Vanilla Backport) | Lunch Is Served | Put nine heads on leave on three shelves side by side. |
-| **Petty Cash** (hidden, with Vanilla Backport) | Lunch Is Served | Be logged by a piglin head for opening someone else's copper chest. |
-| **Let Them Eat Cake** | Pay Grade | End a Grievance with a cake. |
-| **Board Meeting** | Employee of the Month | Be within 16 blocks of a fed Cerebral Array holding five or more heads. |
-| **Brain Trust** | Board Meeting | Be within 16 blocks of a fed Cerebral Array making 500 FE/t. |
-| **Ask Me Anything** | Orientation Day | Pulse a face from a **Neural Socket** with **Ability**. |
+| **Nose for Trouble** | Neighbourhood Watch | Have a sniffer raise the alarm for a hostile mob it can’t see. |
+| **Ask Me Anything** | Head Office | Use **Ability** to pulse a face of a Neural Socket with redstone. |
+| **Paper Trail** (VB) | Neighbourhood Watch | Have a Records Clerk file its first stack for you. |
+| **Extended Leave** (VB) | Neighbourhood Watch | Put nine heads on leave on three adjacent shelves in one chain. |
 
+<details>
+<summary>Show 3 secret advancements</summary>
 
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Self-Funding** | Pay Grade | Pay a sniffer head with a seed it found itself. |
+| **Truck System** (VB) | Pay Grade | Pay eight staff in Scrip on the same dawn. |
+| **Petty Cash** (VB) | Neighbourhood Watch | Get logged by a piglin head for opening someone else’s copper chest. |
 
-Twelve more, one for each fragment of DORIS's records, have no display and never show: they unlock the handbook's
-appendix pages. Advancements earned in an older world are kept.
+</details>
+
+The 12 individual archive pages unlock [appendix entries](book.md#archives-and-extra-entries) in Patchouli. These entries and the automatic recipe unlocks have no icons on the six tabs and are excluded from the totals. Your existing advancement progress carries over.
 
 ---
 

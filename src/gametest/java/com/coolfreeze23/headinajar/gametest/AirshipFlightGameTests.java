@@ -319,6 +319,7 @@ public class AirshipFlightGameTests {
         }
         h.assertFalse(Courier.deliver(p), "delivered with no seat free");
         h.assertValueEqual(p.getPersistentData().getInt(Courier.KEY), 1, "the delivery is not held");
+        h.assertValueEqual(Courier.quote(p).status(), Courier.Status.HELD, "a full ghast should put the delivery on hold");
         h.assertTrue(seated.getVehicle() == null, "the body was seated with no seat");
         // landed (off the ghast): delivered beside the jar
         p.stopRiding();

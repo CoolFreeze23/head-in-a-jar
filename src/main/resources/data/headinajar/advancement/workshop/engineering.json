@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:synapse_chip"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "headinajar:relay_goggles_mk2",
+      "headinajar:telekinesis",
+      "headinajar:neural_lace",
+      "headinajar:signal_jammer"
+    ]
+  }
+}

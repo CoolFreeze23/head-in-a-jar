@@ -129,16 +129,39 @@ public class MachineTopBlock extends Block {
         return level.getBlockState(below).useWithoutItem(level, player, new BlockHitResult(hit.getLocation(), hit.getDirection(), below, hit.isInside()));
     }
 
-    /** A Turret Pedestal's top cell gives the pedestal's comparator signal too. */
+    /** Comparator readers at either height see the same instrument. A stray top has no signal. */
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return state.getValue(MACHINE) == Kind.TURRET_PEDESTAL;
+        return switch (state.getValue(MACHINE)) {
+            case TURRET_PEDESTAL, GALVANIC_PILE, LIFE_SUPPORT_CRADLE -> true;
+            default -> false;
+        };
     }
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        if (state.getValue(MACHINE) != Kind.TURRET_PEDESTAL) return 0;
-        return level.getBlockEntity(pos.below()) instanceof com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t ? t.signal() : 0;
+        BlockPos base = pos.below();
+        BlockState lower = level.getBlockState(base);
+        if (!hasAnalogOutputSignal(state) || !(lower.getBlock() instanceof TallMachine machine)
+                || machine.topKind() != state.getValue(MACHINE)) return 0;
+        return lower.getAnalogOutputSignal(level, base);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        super.onRemove(state, level, pos, replacement, moved);
+        if (!level.isClientSide && hasAnalogOutputSignal(state) && !replacement.is(this)) {
+            level.updateNeighbourForOutputSignal(pos, this);
+        }
+    }
+
+    /** Call when a gauge crosses a redstone step. Works for old, single-height machines too. */
+    public static void updateComparators(Level level, BlockPos base) {
+        level.updateNeighbourForOutputSignal(base, level.getBlockState(base).getBlock());
+        BlockPos above = base.above();
+        if (level.getBlockState(above).getBlock() instanceof MachineTopBlock top) {
+            level.updateNeighbourForOutputSignal(above, top);
+        }
     }
 
     /** It breaks as fast as the machine, with the same tool. */

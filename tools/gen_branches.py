@@ -41,24 +41,39 @@ def pool(*items, rolls=1):
     return {'rolls': rolls, 'entries': list(items)}
 
 
-def labelled(name, key, *functions):
+def labelled(name, key, *functions, prompt=None):
     def line(suffix):
         return {'translate': 'branch.headinajar.' + key + suffix, 'italic': False}
+    lore = [dict(line('.1'), color='gray'), dict(line('.2'), color='aqua')]
+    if prompt:
+        lore.append({'translate': 'branch.headinajar.call.' + prompt, 'italic': False, 'color': 'gold'})
     return item(name, {'function': 'minecraft:set_name', 'target': 'item_name', 'name': line('')},
-                {'function': 'minecraft:set_lore', 'mode': 'append',
-                 'lore': [dict(line('.1'), color='gray'), dict(line('.2'), color='aqua')]}, *functions)
+                {'function': 'minecraft:set_lore', 'mode': 'append', 'lore': lore}, *functions)
+
+
+def bundle(name, low, high):
+    return item(name, {'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}})
 
 
 def salvage(write):
     for site in SITES:
-        # Bring a new player all the way to the first brushing, even without the recipe book.
-        supplies = [pool(labelled('paper', site)), pool(item('brush', {
-            'function': 'minecraft:set_damage', 'damage': 0.2})), pool(item(NS + 'surgical_steel_blend')),
-            pool(item('copper_ingot'), item('redstone'), item('bone_meal'), item('coal'), rolls=2)]
-        if site == 'field_office':
-            supplies.append(pool(item('glass_bottle'), item('leather'), item('rotten_flesh'), rolls=2))
+        # Separate rolls guarantee a few different materials without handing out finished equipment.
+        office = site == 'field_office'
+        supplies = [pool(labelled('paper', site, prompt='office' if office else 'kiosk')),
+                    pool(item('brush', {'function': 'minecraft:set_damage', 'damage': 0.2})),
+                    pool(item(NS + 'surgical_steel_blend')),
+                    pool(bundle('raw_iron', 1, 2), bundle('bone_meal', 2, 4), bundle('coal', 2, 4)),
+                    pool(bundle('copper_ingot', 1, 3), bundle('redstone', 2, 4))]
+        if office:
+            # A broken window, medical supplies and somebody's last attempt to charge the Pile.
+            supplies += [pool(bundle('glass', 2, 3), bundle('glass_bottle', 1, 2), bundle('leather', 1, 2)),
+                         pool(bundle('rotten_flesh', 2, 3))]
+        else:
+            # Packing offcuts and saline ingredients from the returns desk.
+            supplies += [pool(bundle('string', 1, 2), bundle('white_wool', 1, 2), bundle('leather', 1, 2)),
+                         pool(bundle('kelp', 1, 2), bundle('sugar', 1, 2))]
         write(BASE + 'loot_table/chests/' + site + '.json', {'type': 'minecraft:chest', 'pools': supplies})
-    # One banner, one stack. A placed banner needs only vanilla components. No numbered file in a branch.
+    # The old standard remains the sole archaeological drop here. Calls file records without creating tradable pages.
     badge = [('stripe_center', 'light_blue'), ('circle', 'yellow'), ('stripe_bottom', 'black'),
              ('stripe_top', 'orange'), ('border', 'cyan')]
     banner = labelled('cyan_banner', 'standard', {
@@ -81,8 +96,8 @@ TEXT = {
     'branch.headinajar.filed': ('[Recorded by DORIS] Office closed. Try the trail ruins. Your odds of finding Personnel Records there have doubled.',
                                 '[Gravação da DORIS] Filial fechada. Procure nas ruínas da trilha. Sua chance de achar Fichas Funcionais lá dobrou.'),
     'advancements.headinajar.branch.title': ('Closed for Business', 'Encerramos as atividades'),
-    'advancements.headinajar.branch.description': ('Look for a jar sign in open country or woodland. Check the barrel at a Field Office or Returns Kiosk.',
-                                                   'Procure a placa em forma de pote em campos ou florestas. Abra o barril de uma Filial ou de um Quiosque de Devoluções.'),
+    'advancements.headinajar.branch.description': ('Look for a jar sign in open country or woodland. Open the barrel or press the front button at either branch.',
+                                                   'Procure a placa em forma de pote em campos ou florestas. Abra o barril ou aperte o botão da frente em qualquer filial.'),
     'advancements.headinajar.forwarding_address.title': ('Change of Address', 'Mudança de endereço'),
     'advancements.headinajar.forwarding_address.description': ('Brush the suspicious gravel at either branch to double your chances of finding Personnel Records in trail ruins.',
                                                                'Pincele o cascalho suspeito de uma das filiais para dobrar a chance de achar Fichas Funcionais nas ruínas da trilha.'),
@@ -101,7 +116,8 @@ def ladder(write):
     excavated = {'trigger': NS + 'event', 'conditions': {'event': 'branch_brushed'}}
     opens = {site: {'trigger': 'minecraft:player_generates_container_loot',
                     'conditions': {'loot_table': NS + 'chests/' + site}} for site in SITES}
-    award('branch', 'root', 'barrel', {**opens, 'gravel': excavated})
+    call = {'trigger': NS + 'event', 'conditions': {'event': 'branch_call'}}
+    award('branch', 'root', 'barrel', {**opens, 'gravel': excavated, 'call': call})
     award('forwarding_address', 'branch', 'brush', {'gravel': excavated})
 
 

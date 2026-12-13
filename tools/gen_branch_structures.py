@@ -201,7 +201,10 @@ def field_office():
     for x in range(7, 11):
         b.slab(x, 1, 1, top=True)
         b.slab(x, 4, 1, TEAL)
-    for x in (1, 6):
+    # Keep a clear sightline to the service button from the street. The former post at
+    # (6, 0) left the control accessible only through a narrow side angle.
+    b.box((6, 1, 0), (6, 3, 0), 'air')
+    for x in (1, 5):
         b.post(x, 0, 4)
     b.box((1, 4, 0), (6, 4, 0), LOG, axis='x')
     b.box((1, 4, 1), (6, 4, 1), 'spruce_planks')

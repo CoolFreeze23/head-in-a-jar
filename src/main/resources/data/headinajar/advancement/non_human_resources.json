@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:root",
+  "parent": "headinajar:personnel",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

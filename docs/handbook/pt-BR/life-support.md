@@ -237,14 +237,28 @@ tudo. "Frete aéreo para cabeças. Mantenha a tampa dentro do barco." 100 blocos
 
 ## O Entregador
 
-Pelo **Menu do pote** (ou `/headoffice courier`), como pote ou num soquete. Trinta segundos depois, a Noggin & Sons
-pousa seu corpo ao seu lado, venha de onde vier, outra dimensão incluída. A taxa é de 20.000 FE, ou toda a sua carga,
-se você tiver menos: o pedido nunca é recusado por falta de carga. Reembolsada se o corpo não for encontrado, ou se
-você deixar de ser um pote antes. Recusas: "Seu corpo está bem aqui. Use-o." (a menos de 8 blocos), "O Entregador já
-está a caminho. Obrigado por aguardar." Um cadáver também é entregue: "um corpo, falecido". A bordo de um ghast feliz
-com assento livre, o corpo é entregue no banco de trás: "Entregue no assento 2, meio úmido. Mantenha os braços dentro
-do ghast; os seus acabaram de chegar." Sem assento: "Lotação esgotada a bordo. O Entregador entrega quando você
-pousar; ele não faz baldeação."
+Como pote ou num soquete, veja a taxa e o prazo no **Menu do pote** ou use `/headoffice courier quote`.
+Aperte **Entregador** ou use `/headoffice courier` para buscar seu corpo ou cadáver. A menos de 8 blocos, vá até ele.
+
+**Tem resgate até com 0 FE.** A Noggin & Sons cobra um quinto da capacidade de um pote básico (20.000 FE por padrão)
+ou o saldo que restar, o que for menor. O prazo só corre enquanto você está online. Repita o comando para acompanhar
+a entrega sem pagar de novo.
+
+| Retirada | Prazo |
+| --- | --- |
+| Corpo vivo na mesma dimensão | 30 s |
+| Cadáver com tudo o que estiver nele | Some 30 s |
+| Cadáver sem carga suficiente no pote para pagar a taxa inteira | Some até 15 s, na proporção da carga que faltar |
+| Travessia entre dimensões | Some 30 s |
+| Mesma dimensão com rota por Mastros Retransmissores ligados na hora do pedido | Desconte 15 s |
+
+A rota pelos mastros exige qualidade de sinal de pelo menos 20 antes dos efeitos do clima e do terreno.
+A conexão direta sozinha não dá desconto. Se o corpo morrer ou a entrega passar a cruzar dimensões, o Entregador
+atualiza o prazo uma vez por mudança. A travessia também cancela o desconto dos mastros. A taxa continua a mesma.
+
+Deixe espaço ao seu lado em chão firme. Num ghast feliz, o corpo ocupa um assento livre ou aguarda o pouso.
+Se a entrega falhar, o corpo for substituído ou você deixar de ser pote, a taxa volta para você.
+Aperte **Trocar** para entrar num corpo vivo. Para o cadáver, use o **Kit de Sutura**. O frete não inclui montagem.
 
 ## Morte do corpo e cadáveres
 

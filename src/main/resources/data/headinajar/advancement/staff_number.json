@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:out_for_blood",
+  "parent": "headinajar:laboratory",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",

@@ -16,12 +16,12 @@
     {
       "type": "patchouli:text",
       "title": "Find a recipe",
-      "text": "Open the recipe book at a crafting table. Take a Surgical Steel Ingot to unlock the chair and parts.$(br2)Separate for jar gear. Place a Gantry for mecha parts."
+      "text": "Pick up steel. At a crafting table, show all recipes and search 27-B for the chair.$(br2)Check Orientation Day in Advancements. Each tool reveals new recipes."
     },
     {
       "type": "patchouli:text",
       "title": "Closed branches",
-      "text": "Look for jar signs on old offices and kiosks. Check the barrel. Brush suspicious gravel for a banner and a lead on DORIS’s missing files.$(br2)Orientation is optional. So was the roof."
+      "text": "Look for jar signs. Check the barrel. Brush suspicious gravel for a banner.$(br2)Press the front button twice at an office, once at a kiosk. Up to 3 files. DORIS still takes calls."
     }
   ]
 }

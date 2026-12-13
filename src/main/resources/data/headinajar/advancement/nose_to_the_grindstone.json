@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:hosted",
+  "parent": "headinajar:synced",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",
