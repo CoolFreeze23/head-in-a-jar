@@ -1,18 +1,15 @@
 {
   "criteria": {
     "tool": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "headinajar:event",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "headinajar:syringe",
-              "headinajar:centrifuge",
-              "headinajar:blood_sample",
-              "headinajar:dna_fraction"
-            ]
-          }
-        ]
+        "event": "first_sample"
+      }
+    },
+    "read": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "gene_read"
       }
     }
   },
@@ -27,9 +24,15 @@
       "translate": "advancements.headinajar.laboratory.description"
     },
     "frame": "task",
-    "show_toast": true,
+    "show_toast": false,
     "announce_to_chat": false,
-    "hidden": false,
-    "background": "minecraft:textures/block/cyan_terracotta.png"
-  }
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "tool",
+      "read"
+    ]
+  ],
+  "parent": "headinajar:departments"
 }

@@ -1,0 +1,250 @@
+{
+  "mecha_hydraulic_legs": {
+    "title": ["Give a Hopper its first stride", "Os primeiros passos do Saltador"],
+    "links": ["hopper_frame", "mecha_stilts", "assembly_gantry"],
+    "steps": [
+      ["minecraft:crafting_table", "servo", "show", "Put a Servo above two plates in each outer column. Leave the middle free.", "Nas duas colunas laterais, ponha um Servo sobre duas Placas de Mecha. Deixe o meio livre."],
+      ["assembly_gantry", "hopper_frame", "feed", "Put a Hopper Frame in the top left. The green slot accepts Legs.", "Ponha a Estrutura do Saltador no alto à esquerda. O espaço verde aceita Pernas."],
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Fit the legs. Select them with the arrows, then use + or − to set Stride.", "Instale as pernas. Selecione-as com as setas e ajuste a Passada com + ou −."],
+      ["assembly_gantry", "galvanic_pile", "power", "Store more than 10 kFE and press Assemble. The spare charge goes into the frame.", "Acumule mais de 10 kFE e aperte Montar. A energia que sobrar vai para o mecha."],
+      ["@mech", "mecha_hydraulic_legs", "move", "As a jar, right-click to board. At 50% Stride, this 210 kg Hopper walks at full speed.", "Como pote, clique com o botão direito para entrar. Com Passada de 50%, 210 kg dão velocidade normal."]
+    ]
+  },
+  "mecha_spring_heels": {
+    "title": ["Jump on an empty battery", "Pule mesmo sem bateria"],
+    "links": ["kite_frame", "mecha_jump_jets", "mecha_anchor_clamps"],
+    "steps": [
+      ["assembly_gantry", "kite_frame", "feed", "Choose a Kite at the Gantry. Only a Kite can walk with these heels.", "Escolha a Pipa no Pórtico. Só ela consegue andar com estes calcanhares."],
+      ["assembly_gantry", "mecha_spring_heels", "equip", "Fit them in Legs. Increase Tension for a higher jump before you assemble.", "Instale em Pernas. Aumente a Tensão antes de montar para pular mais alto."],
+      ["@mech", "mecha_spring_heels", "move", "With an empty battery, tap Jump on the ground. Keep the Kite at or below 280 kg.", "Com a bateria vazia, toque em Pular no chão. Respeite o limite de 280 kg da Pipa."],
+      ["@mech", "kite_frame", "power", "With power, Jump starts a flight instead. The springs get a paid break.", "Com energia, Pular inicia o voo. As molas ganham folga remunerada."]
+    ]
+  },
+  "mecha_anchor_clamps": {
+    "title": ["Hold a landing spot", "Fique firme ao pousar"],
+    "links": ["mecha_spring_heels", "kite_frame", "mecha_aqua_fins"],
+    "steps": [
+      ["assembly_gantry", "kite_frame", "feed", "Put a Kite Frame in the Gantry. Its built-in legs leave the green slot free.", "Ponha a Estrutura da Pipa no Pórtico. As pernas de fábrica deixam o espaço verde livre."],
+      ["assembly_gantry", "mecha_anchor_clamps", "equip", "Fit the clamps in the green slot and assemble. They engage on their own.", "Instale os grampos no espaço verde e monte a Pipa. Eles se prendem sozinhos."],
+      ["@mech", "mecha_anchor_clamps", "move", "Land on solid ground. While the Kite is grounded, hits cannot knock it back.", "Pouse em solo firme. Enquanto estiver no chão, a Pipa resiste à repulsão dos golpes."],
+      ["@mech", "kite_frame", "success", "Walk away when ready. The clamps let you move without a release key.", "Quando quiser, volte a andar. Os grampos dispensam uma tecla para soltar."]
+    ]
+  },
+  "mecha_aqua_fins": {
+    "title": ["Swim a Kite to shore", "Leve a Pipa até a margem"],
+    "links": ["mecha_hover_skirt", "kite_frame", "mecha_sprint_servos"],
+    "steps": [
+      ["assembly_gantry", "kite_frame", "feed", "Load a Kite Frame. The fins need a Legs slot on a frame that already walks.", "Coloque a Estrutura da Pipa. As barbatanas exigem um espaço de Pernas num mecha que já anda."],
+      ["assembly_gantry", "mecha_aqua_fins", "equip", "Fit the fins in green, then press Assemble. Board as a jar and head for water.", "Instale as barbatanas no verde e aperte Montar. Entre como pote e siga até a água."],
+      ["@mech", "minecraft:water_bucket", "move", "Steer toward the bank. The fins double your speed in water without using extra FE.", "Nade até a margem. As barbatanas dobram a velocidade na água sem consumir energia extra."],
+      ["@mech", "mecha_aqua_fins", "success", "Keep pushing into the bank. The fins lift the Kite up the edge.", "Continue avançando contra a margem. As barbatanas erguem a Pipa até a borda."]
+    ]
+  },
+  "mecha_sprint_servos": {
+    "title": ["Tune a Kite for speed", "Ajuste a velocidade da Pipa"],
+    "links": ["kite_frame", "servo", "mecha_capacitor_bank"],
+    "steps": [
+      ["assembly_gantry", "kite_frame", "feed", "Start with a Kite. The other frames either need walking legs or lack a Legs slot.", "Comece com a Pipa. Os outros mechas precisam de pernas para andar ou não têm esse espaço."],
+      ["assembly_gantry", "mecha_sprint_servos", "equip", "Fit the servos in Legs. Raise Boost from 50% to 100% to double the bonus from 40% to 80%.", "Instale os servos em Pernas. Suba o Impulso de 50% para 100%. O bônus passa de 40% para 80%."],
+      ["@mech", "mecha_sprint_servos", "move", "Assemble and board as a jar. Walk with charge to get the boost. No sprint key needed.", "Monte e entre como pote. Ande com carga para ganhar velocidade. Não precisa apertar Correr."],
+      ["@mech", "mecha_capacitor_bank", "warn", "Moving costs another 15 FE per tick. The boost cuts out when the battery runs dry.", "Mover-se custa mais 15 FE por tick. O impulso acaba quando a bateria zera."]
+    ]
+  },
+  "mecha_stilts": {
+    "title": ["Step up a two-block ledge", "Suba um degrau de dois blocos"],
+    "links": ["mecha_arachnid_legs", "hopper_frame", "mecha_jump_jets"],
+    "steps": [
+      ["assembly_gantry", "hopper_frame", "feed", "Give the Gantry a Hopper Frame. One green Legs slot opens.", "Coloque a Estrutura do Saltador no Pórtico. Abre-se um espaço verde de Pernas."],
+      ["assembly_gantry", "mecha_stilts", "equip", "Fit Stilts and assemble. At 35 kg, they leave 25 kg more room than Hydraulic Legs.", "Instale as Pernas de Pau e monte. Com 35 kg, sobram 25 kg a mais que com Pernas Hidráulicas."],
+      ["@mech", "minecraft:stone", "show", "Try a two-block step. Leave three blocks clear above it for your Hopper.", "Procure um degrau de dois blocos. Deixe três blocos livres acima dele para o Saltador."],
+      ["@mech", "mecha_stilts", "move", "Walk straight into the ledge. The extra block of step height saves you a jump.", "Ande direto contra o degrau. O bloco extra de altura na passada poupa um salto."]
+    ]
+  },
+  "mecha_arachnid_legs": {
+    "title": ["Walk up a wall", "Ande pela parede"],
+    "links": ["skitter_frame", "hopper_frame", "mecha_stilts"],
+    "steps": [
+      ["assembly_gantry", "hopper_frame", "feed", "Load a Hopper in the Gantry. The green slot takes one pair of legs.", "Ponha um Saltador no Pórtico. O espaço verde recebe um par de pernas."],
+      ["assembly_gantry", "mecha_arachnid_legs", "equip", "Install Arachnid Legs and assemble. The legs add 90 kg.", "Instale as Pernas Aracnídeas e monte o mecha. Elas somam 90 kg."],
+      ["@mech", "minecraft:stone", "show", "Face a wall with a clear lip. Check the battery before climbing.", "Olhe para uma parede com a borda livre. Confira a bateria antes de subir."],
+      ["@mech", "mecha_arachnid_legs", "move", "Walk into a wall and hold forward. Climbing costs 12 extra FE per tick.", "Ande contra uma parede e continue avançando. O mecha sobe gastando mais 12 FE por tick."],
+      ["@mech", "skitter_frame", "show", "Want to pause on the wall? A Skitter can cling when you stop and let go with Sneak.", "Quer parar na parede? O Rastejador se segura quando você para. Aperte Agachar para soltar."]
+    ]
+  },
+  "mecha_hover_skirt": {
+    "title": ["Skim a liquid surface", "Deslize sobre líquidos"],
+    "links": ["mecha_lava_treads", "hopper_frame", "mecha_battery_rack"],
+    "steps": [
+      ["assembly_gantry", "mecha_hover_skirt", "equip", "Put a Hover Skirt in the Hopper’s Legs slot. It counts as walking gear.", "Instale a Saia Flutuante em Pernas no Saltador. Ela já serve para andar."],
+      ["assembly_gantry", "mecha_hover_skirt", "show", "Set Altitude to minimum for a half-block hover. At maximum the skirt lifts two blocks.", "Ajuste a Altitude no mínimo para flutuar a meio bloco do chão. No máximo, são dois blocos."],
+      ["@mech", "minecraft:water_bucket", "move", "Move from solid ground onto water. The powered skirt follows the surface.", "Passe da terra firme para a água. Com energia, a saia acompanha a superfície."],
+      ["@mech", "mecha_battery_rack", "warn", "Budget 30 FE and 2 heat per tick even at a standstill with a pilot aboard.", "Reserve 30 FE e 2 de calor por tick mesmo com o mecha parado, se houver piloto."]
+    ]
+  },
+  "mecha_lava_treads": {
+    "title": ["Keep moving on lava", "Atravesse a lava sem parar"],
+    "links": ["mecha_coolant_loop", "hopper_frame", "mecha_hover_skirt"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:magma_block", "show", "Place a Mecha Plating between two magma blocks in the same row.", "Ponha uma Placa de Mecha entre dois blocos de magma na mesma fileira."],
+      ["assembly_gantry", "mecha_lava_treads", "equip", "Fit the treads to a Hopper in the green Legs slot. Leave room for cooling.", "Instale as esteiras no espaço verde de Pernas do Saltador. Reserve espaço para resfriamento."],
+      ["@mech", "minecraft:lava_bucket", "move", "The treads lift the frame out of lava and put out flames. Head for the bank.", "As esteiras erguem o mecha na lava e apagam as chamas. Siga até a margem."],
+      ["@mech", "mecha_coolant_loop", "warn", "On lava, budget 20 FE and 3 heat per tick for the treads. Immersion adds 10 more heat.", "Sobre a lava, as esteiras gastam 20 FE e geram 3 de calor por tick. Mergulhar soma mais 10."]
+    ]
+  },
+  "mecha_jump_jets": {
+    "title": ["Chain three bursts in midair", "Dê três impulsos no ar"],
+    "links": ["mecha_glider_wings", "hopper_frame", "mecha_hydraulic_legs"],
+    "steps": [
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Fit Hydraulic Legs in green first. Jump Jets need a walking frame.", "Instale as Pernas Hidráulicas no espaço verde. Os Jatos de Salto precisam de um mecha que ande."],
+      ["assembly_gantry", "mecha_jump_jets", "equip", "Now put the Jump Jets in the Hopper’s blue Back slot.", "Agora ponha os Jatos de Salto no espaço azul de Costas do Saltador."],
+      ["assembly_gantry", "mecha_jump_jets", "show", "Raise Thrust for a higher burst. Budget 600 FE for each of three bursts.", "Aumente o Empuxo para subir mais. Reserve 600 FE por impulso, até três impulsos."],
+      ["@mech", "mecha_jump_jets", "move", "Jump, release, then tap Jump again in midair. Each tap adds 15 heat.", "Pule, solte e aperte Pular de novo no ar. Cada impulso gera 15 de calor."],
+      ["@mech", "mecha_hydraulic_legs", "success", "After the third burst, touch down to get all three back.", "Depois do terceiro impulso, toque o chão para recuperar os três."]
+    ]
+  },
+  "mecha_rocket_pack": {
+    "title": ["Match thrust to takeoff mass", "Ajuste o empuxo ao peso"],
+    "links": ["mecha_capacitor_bank", "hopper_frame", "mecha_hydraulic_legs"],
+    "steps": [
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Fit Hydraulic Legs to a bare Hopper. Together they weigh 210 kg.", "Instale Pernas Hidráulicas num Saltador sem outros módulos. Juntos pesam 210 kg."],
+      ["assembly_gantry", "mecha_rocket_pack", "equip", "Fit the 110 kg pack in Back. Your total mass now reads 320 kg.", "Instale a mochila de 110 kg em Costas. O indicador de massa agora marca 320 kg."],
+      ["assembly_gantry", "mecha_rocket_pack", "show", "At 50% Thrust, total mass must stay below 500 kg to lift. This Hopper clears the test.", "Com Empuxo de 50%, a massa total precisa ficar abaixo de 500 kg para voar. Este Saltador passa."],
+      ["@mech", "mecha_rocket_pack", "move", "Hold Jump to climb. At this setting the pack uses 210 FE and adds 6 heat per tick.", "Segure Pular para subir. Com esse ajuste, a mochila gasta 210 FE e gera 6 de calor por tick."],
+      ["@mech", "mecha_capacitor_bank", "warn", "The pack fills Back. To extend your trip, fit a Capacitor Bank in Core and charge up.", "A mochila ocupa as Costas. Instale um Banco de Capacitores no Núcleo e recarregue para ir além."]
+    ]
+  },
+  "mecha_glider_wings": {
+    "title": ["Glide home without power", "Plane de volta sem energia"],
+    "links": ["mecha_rocket_pack", "hopper_frame", "mecha_spring_heels"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:phantom_membrane", "show", "Put a Mecha Plating between two phantom membranes in one row.", "Na mesma fileira, ponha uma Placa de Mecha entre duas membranas de phantom."],
+      ["assembly_gantry", "mecha_glider_wings", "equip", "Add the wings to a Hopper’s Back at the Gantry. Keep its walking legs.", "Instale as asas em Costas no Pórtico. Mantenha as pernas do Saltador."],
+      ["@mech", "mecha_glider_wings", "move", "Start falling, then hold Jump. Look toward your landing spot to steer.", "Quando começar a cair, segure Pular. Olhe para o local de pouso para guiar o voo."],
+      ["@mech", "mecha_glider_wings", "success", "Keep gliding to the ground to avoid fall damage. Even an empty battery will do.", "Plane até o chão para evitar dano de queda. Funciona até com a bateria vazia."]
+    ]
+  },
+  "mecha_cargo_hold": {
+    "title": ["Load and unload a mecha", "Carregue o mecha para o trabalho"],
+    "links": ["mecha_combustion_kernel", "hopper_frame", "mecha_passenger_pod"],
+    "steps": [
+      ["assembly_gantry", "mecha_cargo_hold", "equip", "Give a walking Hopper a Cargo Hold in Back. It adds 80 kg and 27 slots.", "Instale o Compartimento de Carga em Costas no Saltador com pernas. São 80 kg e 27 espaços."],
+      ["@mech", "mecha_cargo_hold", "show", "In the cockpit, press Swap (Home by default) to open the hold.", "Na cabine, aperte Trocar (Home por padrão) para abrir o compartimento."],
+      ["@mech", "mecha_cargo_hold", "show", "In your body, sneak and right-click your unoccupied mecha with an empty hand.", "No seu corpo, agache-se e clique com o botão direito no mecha sem ocupantes com a mão vazia."],
+      ["@mech", "minecraft:coal", "feed", "Coal in the hold feeds a Combustion Kernel. Each occupied slot adds 1 kg.", "O carvão na carga abastece o Núcleo de Combustão. Cada espaço ocupado soma 1 kg."],
+      ["assembly_gantry", "minecraft:chest", "warn", "Empty the hold before pressing Take apart on the Gantry. Leftovers drop onto the pad.", "Esvazie o compartimento antes de apertar Desmontar no Pórtico. As sobras caem na plataforma."]
+    ]
+  },
+  "mecha_passenger_pod": {
+    "title": ["Bring a colleague along", "Dê carona a um colega"],
+    "links": ["hopper_frame", "wheelhouse_frame", "mecha_medical_injector"],
+    "steps": [
+      ["assembly_gantry", "mecha_passenger_pod", "equip", "Add a Passenger Pod to a Hopper’s Back. One seat costs 120 kg. Luggage travels separately.", "Instale a Cápsula de Passageiro nas Costas do Saltador. Um assento pesa 120 kg. Bagagem à parte."],
+      ["@mech", "life_support_jar", "show", "The pilot must board first as a jar. A passenger sees only status until then.", "O piloto entra primeiro como pote. Sem piloto, o mecha só informa seu estado ao passageiro."],
+      ["@player", "mecha_passenger_pod", "show", "Now a friend in their body can right-click the piloted frame with an empty hand.", "Agora um amigo no próprio corpo pode usar a mão vazia no mecha pilotado para entrar."],
+      ["@player", "mecha_passenger_pod", "success", "The passenger presses Sneak to leave. No exit interview required.", "O passageiro aperta Agachar para sair. A entrevista de desligamento é opcional."]
+    ]
+  },
+  "mecha_radiator_fins": {
+    "title": ["Buy a little cooling time", "Dê tempo para o mecha esfriar"],
+    "links": ["mecha_coolant_loop", "hopper_frame", "mecha_plasma_lance"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:iron_bars", "show", "Place three iron bars in a row directly above three plates.", "Na fileira logo acima de três placas, ponha três grades de ferro."],
+      ["assembly_gantry", "mecha_radiator_fins", "equip", "Fit the fins to the Hopper’s Back. Base cooling rises from 3 to 7 heat per tick.", "Instale as aletas em Costas no Saltador. A refrigeração básica sobe de 3 para 7 por tick."],
+      ["@mech", "mecha_radiator_fins", "success", "Watch the heat gauge. The fins open automatically as the frame runs hot.", "Observe o indicador de calor. As aletas se abrem sozinhas quando o mecha esquenta."],
+      ["@mech", "mecha_coolant_loop", "warn", "The Nether halves cooling. A Coolant Loop in Torso adds 3 more heat loss per tick there.", "No Nether, o resfriamento cai à metade. Lá, o Circuito no Torso dissipa mais 3 por tick."]
+    ]
+  },
+  "mecha_battery_rack": {
+    "title": ["Save the Core slot for a generator", "Deixe o Núcleo livre para um gerador"],
+    "links": ["mecha_galvanic_stack", "hopper_frame", "leyden_jar"],
+    "steps": [
+      ["minecraft:crafting_table", "leyden_jar", "show", "Place three Leyden Jars directly above three Mecha Plating pieces.", "Ponha três Garrafas de Leyden em linha sobre três Placas de Mecha."],
+      ["assembly_gantry", "mecha_battery_rack", "equip", "Install it in Back. A standard Hopper can now store 225 kFE instead of 100.", "Instale em Costas. O Saltador comum passa de 100 para 225 kFE de capacidade."],
+      ["assembly_gantry", "mecha_galvanic_stack", "equip", "Add a Galvanic Stack in the free Core slot to recharge on the go.", "Instale a Pilha Galvânica Compacta no Núcleo livre para recarregar em viagem."],
+      ["@mech", "galvanic_pile", "power", "Park on a powered Gantry for a faster fill. It transfers up to 5,000 FE/t.", "Para encher mais rápido, estacione no Pórtico com energia. Ele transfere até 5.000 FE/t."]
+    ]
+  },
+  "mecha_ender_satchel": {
+    "title": ["Open your own Ender Chest", "Abra seu próprio Baú do Ender"],
+    "links": ["mecha_cargo_hold", "hopper_frame", "mecha_workbench"],
+    "steps": [
+      ["assembly_gantry", "mecha_ender_satchel", "equip", "Install the satchel in the blue Back slot. Set aside 2,000 FE per visit.", "Instale a bolsa no espaço azul de Costas. Reserve 2.000 FE por acesso."],
+      ["@mech", "mecha_ender_satchel", "show", "One utility? It’s selected. With more, cycle to the satchel with Secondary (Mouse 5).", "Só um utilitário? Já está selecionado. Com mais, use Secundária (botão 5 do mouse) até ver a bolsa."],
+      ["minecraft:ender_chest", "mecha_ender_satchel", "success", "Press Ability (R by default) to open your personal Ender Chest from the seat.", "Aperte Habilidade (R por padrão) para abrir seu Baú do Ender sem sair do assento."],
+      ["@mech", "mecha_cargo_hold", "warn", "Cores cannot reach your Ender Chest. Keep furnace fuel in a Cargo Hold.", "Os núcleos não acessam seu Baú do Ender. Guarde combustível no Compartimento de Carga."]
+    ]
+  },
+  "mecha_smoke_mortar": {
+    "title": ["Check the smoke utility", "Confira o utilitário de fumaça"],
+    "links": ["mecha_stealth_field", "hopper_frame", "mecha_ender_satchel"],
+    "steps": [
+      ["assembly_gantry", "mecha_smoke_mortar", "show", "Find the blue Back slot at the Gantry. This utility uses 35 kg of the load rating.", "Veja o espaço azul de Costas no Pórtico. Este utilitário ocupa 35 kg da capacidade de carga."],
+      ["@mech", "mecha_smoke_mortar", "show", "Choose it with Secondary. Ability spends 2 kFE and adds 10 heat.", "Selecione com Secundária. Habilidade gasta 2 kFE e gera 10 de calor."],
+      ["@mech", "mecha_smoke_mortar", "warn", "The smoke lasts ten seconds. Blindness also affects players inside the cloud.", "A fumaça dura dez segundos. A cegueira também afeta jogadores dentro da nuvem."],
+      ["@mech", "mecha_stealth_field", "show", "For passive concealment, see the Stealth Field in Torso.", "Para ocultação passiva, consulte o Campo Furtivo no Torso."]
+    ]
+  },
+  "mecha_missile_pod": {
+    "title": ["Read the utility budget", "Confira o custo do utilitário"],
+    "links": ["mecha_battery_rack", "hopper_frame", "mecha_coolant_loop"],
+    "steps": [
+      ["assembly_gantry", "mecha_missile_pod", "show", "Check the Back slot and mass readout. The pod adds 90 kg to the frame.", "Veja o espaço de Costas e o indicador de massa. O módulo soma 90 kg ao mecha."],
+      ["@mech", "mecha_missile_pod", "show", "Secondary cycles utilities on the pilot panel. Ability uses the selected one.", "Secundária alterna os utilitários no painel. Habilidade ativa o selecionado."],
+      ["@mech", "mecha_missile_pod", "warn", "The four projectiles cost 16 kFE in total. With less charge, fewer appear.", "Os quatro projéteis custam 16 kFE ao todo. Com pouca carga aparecem menos."],
+      ["@mech", "mecha_coolant_loop", "show", "Track heat as well as charge. Venting pauses all utilities.", "Acompanhe o calor e a carga. Os utilitários param durante a liberação de vapor."]
+    ]
+  },
+  "mecha_galvanic_stack": {
+    "title": ["Let the battery fill while parked", "Carregue a bateria ao estacionar"],
+    "links": ["mecha_battery_rack", "hopper_frame", "galvanic_pile"],
+    "steps": [
+      ["minecraft:crafting_table", "galvanic_pile", "show", "Put a Galvanic Pile directly above one Mecha Plating on the crafting grid.", "Na grade de fabricação, ponha uma Pilha Galvânica logo acima de uma Placa de Mecha."],
+      ["assembly_gantry", "mecha_galvanic_stack", "equip", "Fit the Stack in a Hopper’s yellow Core slot beside the blue Back slot.", "Instale a Pilha Galvânica Compacta no Núcleo amarelo do Saltador, ao lado de Costas."],
+      ["@mech", "mecha_galvanic_stack", "power", "It produces 10 FE per tick without fuel. The mecha uses some of that to run.", "Ela produz 10 FE por tick sem combustível. O mecha usa parte disso para funcionar."],
+      ["@mech", "hopper_frame", "success", "Park off the pad and step out. After idle drain, the battery gains 180 FE each second.", "Estacione fora do Pórtico e saia. Descontado o consumo em repouso, sobram 180 FE por segundo."]
+    ]
+  },
+  "mecha_combustion_kernel": {
+    "title": ["Turn coal into battery charge", "Transforme carvão em energia"],
+    "links": ["mecha_cargo_hold", "bulwark_frame", "mecha_bio_reactor_core"],
+    "steps": [
+      ["assembly_gantry", "mecha_cargo_hold", "equip", "Give a Bulwark Hydraulic Legs and a Cargo Hold in Back. Leave room for fuel weight.", "Baluarte com Pernas Hidráulicas e Compartimento de Carga nas Costas. Reserve peso para o carvão."],
+      ["assembly_gantry", "mecha_combustion_kernel", "equip", "Fit the Kernel in yellow Core. Assemble. Each slot holding fuel adds 1 kg.", "Ponha o Núcleo de Combustão no amarelo e monte. Cada espaço com combustível soma 1 kg."],
+      ["@mech", "mecha_cargo_hold", "show", "From the pilot seat, press Swap to open the hold. Home is the default.", "No assento do piloto, aperte Trocar para abrir a carga. A tecla padrão é Home."],
+      ["@mech", "minecraft:coal", "feed", "One coal produces 16,000 FE over ten seconds. Other furnace fuels work too.", "Um carvão rende 16.000 FE em dez segundos. Outros combustíveis de fornalha também servem."],
+      ["@mech", "minecraft:oak_planks", "warn", "Unload spare fuel before parking. The Kernel burns through it even at full charge.", "Retire o combustível extra antes de estacionar. O núcleo segue queimando com a bateria cheia."]
+    ]
+  },
+  "mecha_bio_reactor_core": {
+    "title": ["Give a mecha a lunch break", "Sirva o almoço do mecha"],
+    "links": ["bio_gel", "hopper_frame", "mecha_cargo_hold"],
+    "steps": [
+      ["assembly_gantry", "mecha_bio_reactor_core", "equip", "Install the reactor in Core at the Gantry. Reserve the Back slot for storage.", "Instale o reator em Núcleo no Pórtico. Reserve o espaço de Costas para a carga."],
+      ["assembly_gantry", "mecha_cargo_hold", "equip", "Fit a Cargo Hold in Back. On this Hopper you have 10 kg left for 10 stacks.", "Instale o Compartimento de Carga nas Costas. Neste Saltador sobram 10 kg para 10 pilhas."],
+      ["@mech", "bio_gel", "feed", "Press Swap (Home by default) in the cab. Load Bio-Gel for 20,000 FE per unit.", "Na cabine, aperte Trocar (Home por padrão). Cada Biogel na carga rende 20.000 FE."],
+      ["@mech", "plasma_vial", "power", "A Plasma Vial gives 10,000 FE. The reactor supplies up to 60 FE per tick.", "Um Frasco de Plasma rende 10.000 FE. O reator fornece até 60 FE por tick."],
+      ["@mech", "minecraft:bread", "warn", "The first usable stack goes first. A loaf gives 10,000 FE. Guard your lunch.", "O reator come a primeira pilha compatível. Um pão rende 10.000 FE. Proteja seu almoço."]
+    ]
+  },
+  "mecha_capacitor_bank": {
+    "title": ["Store half a million more FE", "Guarde mais meio milhão de FE"],
+    "links": ["mecha_battery_rack", "hopper_frame", "mecha_arc_cannon"],
+    "steps": [
+      ["minecraft:crafting_table", "leyden_jar", "show", "Set three Leyden Jars above a Synapse Chip flanked by two plates.", "Ponha um Chip Sináptico entre duas placas. Na fileira acima, use três Garrafas de Leyden."],
+      ["assembly_gantry", "mecha_capacitor_bank", "equip", "Fit the Bank in Core. A standard Hopper’s capacity jumps from 100 to 600 kFE.", "Instale o Banco em Núcleo. A capacidade do Saltador comum passa de 100 para 600 kFE."],
+      ["assembly_gantry", "mecha_battery_rack", "equip", "Add a Battery Rack in Back. With both modules, the Hopper stores 725 kFE.", "Acrescente um Rack de Baterias em Costas. Com os dois módulos, o Saltador armazena 725 kFE."],
+      ["@mech", "galvanic_pile", "power", "Keep the Gantry powered after assembly. The Bank stores only what you supply.", "Mantenha o Pórtico com energia após a montagem. O Banco só armazena o que recebe."]
+    ]
+  },
+  "mecha_fusion_bottle": {
+    "title": ["Balance fusion heat and charge", "Equilibre calor e carga na fusão"],
+    "links": ["plasma_pellet", "bulwark_frame", "mecha_coolant_loop"],
+    "steps": [
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Fit Hydraulic Legs to a Bulwark. Leave another 140 kg for the Bottle.", "Instale Pernas Hidráulicas num Baluarte. Reserve mais 140 kg para a Garrafa."],
+      ["assembly_gantry", "mecha_fusion_bottle", "equip", "Install the Bottle in Core. Set Output low for a cooler first trip.", "Instale a Garrafa em Núcleo. Comece com a Saída baixa para gerar menos calor."],
+      ["@mech", "plasma_pellet", "feed", "Carry a Plasma Pellet in your inventory or Cargo Hold. It supplies 1,000,000 FE.", "Leve uma Pastilha de Plasma no inventário ou na carga. Ela rende 1.000.000 FE."],
+      ["@mech", "mecha_fusion_bottle", "power", "At minimum it supplies 150 FE per tick. At maximum it gives 600 and adds 15 heat.", "No mínimo, fornece 150 FE por tick. No máximo, chega a 600 e soma 15 de calor."],
+      ["@mech", "mecha_coolant_loop", "warn", "At full Output, even a Coolant Loop alone cannot keep a Bulwark cool.", "Com a Saída no máximo, nem o Circuito de Refrigeração sozinho dá conta do calor no Baluarte."]
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+# Texture review. The same fixed world and cameras for both builds.
+@world flat
+@gamemode creative
+@difficulty peaceful
+@observe 2
+wait 30
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+gamerule sendCommandFeedback false
+weather clear
+time set 5200
+fpscap 24 vsync 0
+clear @s
+hud off
+fill -10 -61 -10 10 -61 5 minecraft:spruce_planks
+fill -9 -60 4 9 -53 4 minecraft:light_gray_terracotta
+fill -9 -60 3 9 -59 3 minecraft:polished_deepslate
+fill -9 -58 3 9 -58 3 minecraft:dark_oak_slab
+fill -9 -55 3 9 -55 3 minecraft:stripped_dark_oak_log[axis=x]
+fill -5 -60 2 -5 -53 2 minecraft:stripped_dark_oak_log
+fill 5 -60 2 5 -53 2 minecraft:stripped_dark_oak_log
+fill -9 -55 2 9 -55 2 minecraft:dark_oak_log[axis=x]
+fill -6 -61 -1 6 -61 1 minecraft:polished_andesite
+setblock -4 -60 0 minecraft:barrel[facing=north]
+setblock -4 -59 0 minecraft:flower_pot
+setblock 4 -60 0 minecraft:crafting_table
+setblock -3 -60 2 minecraft:barrel[facing=north]
+setblock 3 -60 2 minecraft:bookshelf
+setblock -4 -60 2 minecraft:waxed_cut_copper
+setblock 4 -60 2 minecraft:blast_furnace[facing=north]
+setblock -2 -60 0 headinajar:galvanic_pile[facing=north]
+setblock 2 -60 0 headinajar:separation_chair[facing=north]
+tp @s 0.5 -60 -3.1 0 9
+wait 25
+jarhead villager 0 -60 0
+wait 36
+clear @s
+lookpos 0.5 -59.1 0.5
+wait 28
+shot lineup
+tp @s 0.5 -60 -6.9 0 6
+wait 26
+shot distance
+tp @s 3.86 -60 -2.05 0 8
+wait 10
+lookpos 2.5 -58.98 0.5
+wait 25
+shot chair
+tp @s 1.18 -60 -1.32 0 10
+wait 10
+lookpos 0.5 -59.11 0.5
+wait 25
+shot jar
+tp @s -2.84 -60 -2.0 0 10
+wait 10
+lookpos -1.5 -59.1 0.5
+wait 25
+shot pile
+tp @s 0.5 -60 -1.25 0 21
+wait 27
+shot straight
+tp @s 2.4 -60 -2.9 0 10
+wait 10
+lookpos 0.45 -59.04 0.5
+wait 26
+shot side
+time set 18000
+wait 40
+shot moon
+setblock -3 -59 2 minecraft:lantern
+setblock 3 -59 2 minecraft:lantern
+setblock 4 -59 0 minecraft:lantern
+setblock -4 -59 0 minecraft:lantern
+setblock 0 -60 -2 minecraft:torch
+tp @s 0.5 -60 -3.1 0 10
+wait 39
+shot warm
+setblock 0 -60 -2 air
+time set 5200
+tp @s 0.5 -60 -3.1 0 11
+wait 30
+shot daylight
+give @s headinajar:life_support_jar
+give @s headinajar:compact_life_support_jar
+give @s headinajar:reinforced_life_support_jar
+give @s headinajar:executive_life_support_jar
+give @s headinajar:reduced_jar
+give @s headinajar:jarred_head
+give @s headinajar:separation_chair
+give @s headinajar:galvanic_pile
+hotbar 9
+hud on
+wait 29
+shot items
+hud off
+clear @s
+tp @s 0.5 -60 -6.0 180 0
+wait 25
+separate
+wait 30
+tp @s 1.48 -60 -8.96 0 20
+wait 10
+lookpos 0.5 -59.46 -7.5
+wait 25
+shot life

@@ -638,20 +638,20 @@
    "name": "mass",
    "origin": [
     0.0,
-    26.0,
-    0.0
+    25.875,
+    -0.125
    ],
    "color": 0,
    "type": "cube",
    "from": [
     -9,
-    22,
-    -8
+    21.875,
+    -8.125
    ],
    "to": [
     9,
-    30,
-    8
+    29.875,
+    7.875
    ],
    "box_uv": true,
    "uv_offset": [
@@ -1429,19 +1429,19 @@
    "uuid": "7cc83963-8f22-55f0-ad6f-224990e85134",
    "name": "vein_rim",
    "origin": [
-    -13.0,
+    -13.125,
     32.5,
     -6.5
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -13.5,
+    -13.625,
     30,
     -7
    ],
    "to": [
-    -12.5,
+    -12.625,
     35,
     -6
    ],
@@ -6264,25 +6264,26 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.25
   },
   {
    "uuid": "fe1650af-a379-5869-a4bc-9e183f1c8702",
    "name": "shoulder_l",
    "origin": [
-    -15.0,
+    -15.125,
     27.0,
     -2.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -17,
+    -17.125,
     25,
     -4.5
    ],
    "to": [
-    -13,
+    -13.125,
     29,
     0.5
    ],
@@ -6358,19 +6359,19 @@
    "uuid": "89271927-3fcf-5432-8e14-34dce486ec7b",
    "name": "upper_arm_l",
    "origin": [
-    -15.0,
+    -14.875,
     23.0,
     -2.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -16.5,
+    -16.375,
     21,
     -4
    ],
    "to": [
-    -13.5,
+    -13.375,
     25,
     0
    ],
@@ -6886,19 +6887,19 @@
    "uuid": "762c252c-26bf-5151-b961-a0b3e46a6035",
    "name": "thigh_vein_l",
    "origin": [
-    -8.0,
+    -7.875,
     16.5,
     3.5
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -8.5,
+    -8.375,
     13.0,
     3
    ],
    "to": [
-    -7.5,
+    -7.375,
     20.0,
     4
    ],
@@ -6974,19 +6975,19 @@
    "uuid": "928e7d4f-cf15-56d7-b63b-a0976c81ca02",
    "name": "thigh_brace_l",
    "origin": [
-    -8.0,
+    -8.125,
     17.0,
     0.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -11,
+    -11.125,
     16.0,
     -3.5
    ],
    "to": [
-    -5,
+    -5.125,
     18.0,
     3.5
    ],
@@ -8200,25 +8201,26 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.25
   },
   {
    "uuid": "8948cdb0-2e0b-51cd-98ce-e6e7e71e47a2",
    "name": "shoulder_r",
    "origin": [
-    15.0,
+    15.125,
     27.0,
     -2.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    13,
+    13.125,
     25,
     -4.5
    ],
    "to": [
-    17,
+    17.125,
     29,
     0.5
    ],
@@ -8294,19 +8296,19 @@
    "uuid": "e2f40486-0a75-5a3c-a6ed-a62754b944b9",
    "name": "upper_arm_r",
    "origin": [
-    15.0,
+    14.875,
     23.0,
     -2.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    13.5,
+    13.375,
     21,
     -4
    ],
    "to": [
-    16.5,
+    16.375,
     25,
     0
    ],
@@ -8822,19 +8824,19 @@
    "uuid": "e2cadabd-646c-5719-bc64-70e90a3d789b",
    "name": "thigh_vein_r",
    "origin": [
-    8.0,
+    7.875,
     16.5,
     3.5
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    7.5,
+    7.375,
     13.0,
     3
    ],
    "to": [
-    8.5,
+    8.375,
     20.0,
     4
    ],
@@ -8910,19 +8912,19 @@
    "uuid": "7870ff5a-f72d-5c47-9700-7803b22934f3",
    "name": "thigh_brace_r",
    "origin": [
-    8.0,
+    8.125,
     17.0,
     0.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    5,
+    5.125,
     16.0,
     -3.5
    ],
    "to": [
-    11,
+    11.125,
     18.0,
     3.5
    ],

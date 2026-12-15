@@ -143,7 +143,7 @@ MODULES['rivet_gun'] = dict(
            C('drum_case', [-3, 2, -7], [3, 6, -3], 'brass', 'drum'),
            C('drum_cap', [-3.5, 3, -6], [3.5, 5, -4], 'dsteel', 'drum'),
            C('barrel_tube', [-1, -0.5, -20], [1, 1.5, -9], 'bright', 'barrel'),
-           C('shroud', [-1.5, -1, -14.5], [1.5, 2, -9.5], 'steel', 'barrel'),
+           C('shroud', [-1.5, -1.25, -14.5], [1.5, 1.75, -9.5], 'steel', 'barrel'),
            C('muzzle', [-1.5, -1, -21], [1.5, 2, -20], 'dsteel', 'barrel')],
     locators=[('fx_tip', [0, 0.5, -21], 'barrel')],
     clips={'recoil': {'length': 6, 'loop': 'once', 'bones': {
@@ -158,11 +158,11 @@ MODULES['riot_shield'] = dict(
     slot='ARM', verb='guard',
     bones=[('mount', [0, 0, 0], None, None), ('shield', [0, 0, -4], 'mount', None)],
     cubes=[plate(),
-           C('bracket', [-1.5, -2, -4], [1.5, 2, -1], 'dsteel', 'mount'),
+           C('bracket', [-1.5, -2.25, -4], [1.5, 1.75, -1], 'dsteel', 'mount'),
            C('face', [-6, -8, -6], [6, 8, -4], 'enamel', 'shield'),
            C('rim_t', [-6.5, 8, -6.5], [6.5, 9, -3.5], 'steel', 'shield'),
            C('rim_b', [-6.5, -9, -6.5], [6.5, -8, -3.5], 'steel', 'shield'),
-           C('window', [-3, 3, -6.5], [3, 6, -5.5], 'lens', 'shield'),
+           C('window', [-3, 3, -6.5], [3, 6, -5.5], 'lens', 'shield', inflate=0.0625),
            C('stripe', [-5.5, -6, -6.5], [5.5, -4, -5.5], 'yellow', 'shield')],
     locators=[('fx_face', [0, 0, -6.5], 'shield')],
     clips={'guard': {'length': 6, 'loop': 'hold', 'bones': {
@@ -178,7 +178,7 @@ MODULES['manipulator_hand'] = dict(
            ('finger_b', [0, -2.5, -8], 'mount', None)],
     cubes=[plate(),
            C('wrist', [-2, -2, -5], [2, 2, -1], 'dsteel', 'mount'),
-           C('palm', [-3, -3, -8], [3, 3, -5], 'steel', 'mount'),
+           C('palm', [-3, -3, -8], [3, 3, -5], 'steel', 'mount', inflate=0.0625),
            C('finger_tl', [-3, 2, -14], [-1, 3, -8], 'steel', 'finger_t'),
            C('finger_tr', [1, 2, -14], [3, 3, -8], 'steel', 'finger_t'),
            C('tip_tl', [-3, 1, -15], [-1, 3, -14], 'rubber', 'finger_t'),
@@ -240,10 +240,10 @@ MODULES['arc_cannon'] = dict(
            C('body', [-3, -3, -8], [3, 3, -1], 'dsteel', 'mount'),
            C('ring_a', [-3.5, -3.5, -5], [3.5, 3.5, -4], 'copper', 'mount'),
            C('ring_b', [-3.5, -3.5, -7.5], [3.5, 3.5, -6.5], 'copper', 'mount'),
-           C('prong_lc', [-3, -1, -17], [-1, 1, -8], 'copper', 'prong_l'),
-           C('ball_l', [-3.5, -1.5, -18], [-0.5, 1.5, -17], 'brass', 'prong_l'),
-           C('prong_rc', [1, -1, -17], [3, 1, -8], 'copper', 'prong_r'),
-           C('ball_r', [0.5, -1.5, -18], [3.5, 1.5, -17], 'brass', 'prong_r')],
+           C('prong_lc', [-3.5, -1, -17], [-1.5, 1, -8], 'copper', 'prong_l'),
+           C('ball_l', [-4.5, -1.5, -18], [-1.5, 1.5, -17], 'brass', 'prong_l'),
+           C('prong_rc', [1.5, -1, -17], [3.5, 1, -8], 'copper', 'prong_r'),
+           C('ball_r', [1.5, -1.5, -18], [4.5, 1.5, -17], 'brass', 'prong_r')],
     locators=[('fx_arc', [0, 0, -17.5], 'mount')],
     clips={'sustain': {'length': 6, 'loop': 'loop', 'bones': {
         'prong_l': {'rotation': [k(0, [0, 0, 0]), k(3, [0, -8, 0], 'easeInOutSine'), k(6, [0, 0, 0], 'easeInOutSine')]},
@@ -312,11 +312,14 @@ MODULES['welding_torch'] = dict(
     motion='a gas bottle and regulator, a torch with a hooked nozzle; a blue flame 3 px long flickers down from the hook')
 
 MODULES['plasma_lance'] = dict(
+    reuse_uv={'shaft_inset': 'shaft'},
     slot='ARM', verb='strike',
     bones=[('mount', [0, 0, 0], None, None), ('lance', [0, 0, -7], 'mount', None), ('core', [0, 0, -9], 'lance', None)],
     cubes=[plate(),
            C('grip', [-2, -2, -6], [2, 2, -1], 'dsteel', 'mount'),
-           C('guard', [-4, -1, -7], [4, 1, -6], 'brass', 'mount'),
+           C('guard', [-4, -1.25, -7], [4, 0.75, -6], 'brass', 'mount'),
+           # A recessed strip of the same steel stays visible only across the extension.
+           C('shaft_inset', [-1, -1, -14.75], [1, 1, -3.75], 'steel', 'mount', inflate=-0.375),
            C('shaft', [-1, -1, -18], [1, 1, -7], 'steel', 'lance'),
            C('ring_a', [-1.5, -1.5, -13], [1.5, 1.5, -12], 'brass', 'lance'),
            C('head_back', [-3, -3, -19], [3, 3, -18], 'brass', 'lance'),
@@ -365,14 +368,14 @@ MODULES['glider_wings'] = dict(
     slot='BACK', verb='deploy',
     bones=[('mount', [0, 0, 0], None, None), ('wing_l', [-2, 5, -2], 'mount', None), ('wing_r', [2, 5, -2], 'mount', None)],
     cubes=[plate(8, 6),
-           C('spine', [-2, -6, -3], [2, 6, -1], 'dsteel', 'mount'),
-           C('hinge_l', [-3, 4, -3.5], [-1, 7, -0.5], 'brass', 'wing_l'),
+           C('spine', [-2, -6, -2.75], [2, 6, -0.75], 'dsteel', 'mount'),
+           C('hinge_l', [-3.25, 3.75, -3.5], [-1.25, 6.75, -0.5], 'brass', 'wing_l'),
            C('spar_l', [-4, -8, -3], [-2, 5, -1], 'brass', 'wing_l'),
            C('web_l_root', [-7, -3, -2.5], [-4, 4, -1.5], 'enamel', 'wing_l'),
            C('web_l_mid', [-6, -6, -2.5], [-4, -3, -1.5], 'enamel', 'wing_l'),
            C('web_l_tip', [-5, -8, -2.5], [-4, -6, -1.5], 'enamel', 'wing_l'),
            C('rib_l', [-7, 0, -3.5], [-4, 1, -2.5], 'steel', 'wing_l'),
-           C('hinge_r', [1, 4, -3.5], [3, 7, -0.5], 'brass', 'wing_r'),
+           C('hinge_r', [1.25, 3.75, -3.5], [3.25, 6.75, -0.5], 'brass', 'wing_r'),
            C('spar_r', [2, -8, -3], [4, 5, -1], 'brass', 'wing_r'),
            C('web_r_root', [4, -3, -2.5], [7, 4, -1.5], 'enamel', 'wing_r'),
            C('web_r_mid', [4, -6, -2.5], [6, -3, -1.5], 'enamel', 'wing_r'),
@@ -595,7 +598,9 @@ def main():
     for name, m in MODULES.items():
         d = os.path.join(HERE, name.replace('_heavy', ''))
         os.makedirs(d, exist_ok=True)
-        offs = pack(m['cubes'])
+        reuse = m.get('reuse_uv', {})
+        offs = pack([c for c in m['cubes'] if c[0] not in reuse])
+        offs.update({part: offs[source] for part, source in reuse.items()})
         png = os.path.join(d, '%s_placeholder.png' % name)
         draw(m['cubes'], offs, png)
         path = os.path.join(d, '%s.bbmodel' % name)

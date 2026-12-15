@@ -10,6 +10,8 @@ Ache o primeiro exemplar, faça outro e veja o que o Patchouli acrescenta.
 
 Você recebe o **Manual do Funcionário** ao entrar pela primeira vez. Confira o último espaço livre da barra de atalhos e depois o inventário. Se os dois estavam cheios, procure o livro no chão.
 
+**Prévia.** O manual chega sem memorando de boas-vindas. Passe o cursor sobre qualquer edição para ver a receita da Mistura de Aço Cirúrgico. No modo Sobrevivência, a dica também aparece no lingote de ferro até você liberar a receita da Cadeira de Separação. A leitura é opcional.
+
 **Primeiro dia?** Abra **Integração → Boas-vindas**. Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote de aço. Na bancada, mostre todas as receitas e procure **27-B**. Depois de achar a receita, consulte a [lista de compras](first-week.md#lista-de-compras-para-uma-operação).
 
 **Para fazer outro**, combine um livro e uma **Mistura de Aço Cirúrgico** em qualquer ordem. Use a mistura antes de fundi-la. Livros impressos antigos continuam com a paginação original. Mesmo sem o manual, você pode seguir [Dia de Integração](advancements.md) em Progressos.
@@ -28,6 +30,8 @@ As duas edições acompanham o idioma do jogo e as teclas configuradas. Há dez 
 Em terreno novo da Superfície, procure uma placa de pote âmbar com tampa de cobre verde. A Filial e o Quiosque de Devoluções aparecem em campos e florestas. Em um mundo antigo, explore áreas novas com a geração de estruturas ligada. A oficina funciona mesmo se você nunca achar uma filial.
 
 **Quer um mapa?** Um cartógrafo mestre pode trocar um Mapa da Filial Fechada por oito esmeraldas e uma bússola. Siga o estandarte ciano. Ele marca uma Filial ou um Quiosque, mesmo que alguém já tenha passado por lá. Trocas já definidas continuam iguais. Sem filial por perto, não há oferta.
+
+**Olhe no balcão dos fundos.** Na prévia, cada Filial nova tem um de cinco ambientes possíveis, da clínica ao refeitório. Procure a placa que diz **“Use a maquete.”** Na clínica, a **Maquete de Treinamento** mostra a posição da Pilha Galvânica atrás da cadeira. Use a maquete para receber uma pista. Mostre o item certo e ela ganha vida por alguns instantes. Você fica com o item. Quebre a maquete para recuperar um Fio de Neurocobre. A empresa prefere que você termine o treinamento antes.
 
 1. **Abra o barril.** Na Filial, olhe perto da chaminé. No quiosque, procure na lateral. Leia a dica no papel. Pegue o pincel gasto e a Mistura de Aço Cirúrgico. Nos dois locais há ingredientes para o aço e material elétrico. Na Filial sempre há **quatro fragmentos de ametista** para as lentes, além de sobras da oficina e combustível para a Pilha Galvânica. No quiosque sempre há **duas bolas de slime** para um pote e um kit de sutura, além de embalagens e um ingrediente para o soro.
 2. **Atenda às ligações perdidas.** Aperte o botão de pedra ao lado do guichê da Filial ou o botão da frente do Quiosque de Devoluções. Uma ligação inédita da DORIS, antiga responsável pelo arquivo, já registra uma Ficha Funcional e rende **Arte Rupestre**. Na Filial, espere o botão voltar e aperte de novo para ouvir outra ficha. Cada jogador pode arquivar **duas fichas nas filiais e uma nos quiosques**, em qualquer ordem. Depois, o botão repete as gravações. A terceira prateleira está vazia. A linha continua ativa.

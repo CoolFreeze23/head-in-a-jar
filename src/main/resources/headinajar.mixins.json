@@ -45,6 +45,9 @@
   },
   "client": [
     "SalineRecipeBookMixin",
+    "OrientationTabMixin",
+    "OrientationScreenAccess",
+    "CareerProgressAccess",
     "ModelPartMixin",
     "HumanoidModelCarryMixin",
     "GameRendererCarryMixin",

@@ -1,4 +1,4 @@
-"""Check links, image files, contents and chapter pairs in the GitHub handbooks."""
+"""Check local links and images in the changelog, READMEs and GitHub handbooks."""
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -23,9 +23,8 @@ def anchors(text):
 
 def main():
     roots = [ROOT / name for name in ('README.md', 'README.pt-BR.md')]
-    docs = {p: p.read_text(encoding='utf-8') for p in roots + sorted(BOOK.glob('*/*.md'))}
+    docs = {p: p.read_text(encoding='utf-8') for p in roots + [ROOT / 'CHANGELOG.md'] + sorted(BOOK.glob('*/*.md'))}
     files = {p.resolve().relative_to(ROOT).as_posix() for p in docs}
-    files.add('CHANGELOG.md')
     files.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/images').rglob('*') if p.is_file())
     targets = {p: anchors(value) for p, value in docs.items()}
     errors, images, links = [], set(), 0

@@ -411,10 +411,14 @@ public final class FormActions {
         var data = com.coolfreeze23.headinajar.host.Hosts.data(host);
         if (!data.handshaken && !data.shell) Network.startHandshake(player, host);
         if (host instanceof com.coolfreeze23.headinajar.entity.MechaEntity boarded) {
+            com.coolfreeze23.headinajar.Advance.grant(player, "boarded");
             if (boarded.frame() == com.coolfreeze23.headinajar.mecha.MechaFrame.COLOSSUS || boarded.frame() == com.coolfreeze23.headinajar.mecha.MechaFrame.EXECUTIVE) {
                 com.coolfreeze23.headinajar.Advance.grant(player, "heavy_head");
             }
-        } else if (!data.shell) {
+        } else if (data.shell) {
+            // A rider can dismount before the next once-a-second Guideposts check.
+            com.coolfreeze23.headinajar.Advance.grant(player, "shell");
+        } else {
             com.coolfreeze23.headinajar.Advance.grant(player, "hosted");
             com.coolfreeze23.headinajar.genetics.Directory.file(player, host.getType(), com.coolfreeze23.headinajar.genetics.Directory.Stamp.RIDDEN);
             if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).toString().equals("brazil_legends:headless_mule")) {
@@ -656,6 +660,7 @@ public final class FormActions {
         Network.sync(player);
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.SUTURE.get(), SoundSource.PLAYERS, 1, 0.7f);
         com.coolfreeze23.headinajar.body.BodyServer.tool(player, null, com.coolfreeze23.headinajar.fx.Fx.TOOL_SUTURE);
+        com.coolfreeze23.headinajar.Advance.grant(player, "reattached");
         return true;
     }
 
@@ -693,6 +698,7 @@ public final class FormActions {
         body.discard();
         Network.sync(player);
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.REATTACH.get(), SoundSource.PLAYERS, 1.0f, 0.7f);
+        com.coolfreeze23.headinajar.Advance.grant(player, "reattached");
         return true;
     }
 

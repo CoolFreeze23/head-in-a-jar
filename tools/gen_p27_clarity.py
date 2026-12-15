@@ -480,8 +480,9 @@ ROOT = ('Orientation Day', 'Smelt Surgical Steel to unlock the Separation Chair 
 
 def emit_ladder(EN, PT, write):
     root = json.load(open(os.path.join(RES, 'data/headinajar/advancement/root.json'), encoding='utf-8'))
-    # granted on the first tick in the world, so the tab and its next steps show from the start; not announced
-    root['criteria'] = {'arrived': {'trigger': 'minecraft:tick'}}
+    # The final guide expands this inventory trigger to cover the whole first-operation kit.
+    root['criteria'] = {'arrived': {'trigger': 'minecraft:inventory_changed',
+                                     'conditions': {'items': [{'items': 'headinajar:surgical_steel_blend'}]}}}
     root['display']['announce_to_chat'] = False
     write('data/headinajar/advancement/root.json', root)
     EN['advancements.headinajar.root.title'], EN['advancements.headinajar.root.description'] = ROOT[0], ROOT[1]

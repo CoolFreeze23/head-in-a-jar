@@ -193,7 +193,9 @@ def model(body=None, materials=False, door_glass=True):
     # ---- bones -------------------------------------------------------------------------------------------------
     # door: the whole front, a brass frame round clear glass, hinged on the machine's left (-X).
     m.bone('door', [-8, FLOOR, -8])   # the hinge in the front-left corner step: open, the slab stands clear of the doorway
-    m.box('door_stile_h', [-7, 3, -8], [-6, 28, -7], 'brass', 'door', part='door')
+    # Stand the hinge stile just proud of the jamb during the door's wind-up.
+    gap = 1 / 16
+    m.box('door_stile_h', [-7, 3, -8 - gap], [-6, 28, -7 - gap], 'brass', 'door', part='door')
     m.box('door_stile_f', [6, 3, -8], [7, 28, -7], 'brass', 'door', part='door')
     m.box('door_rail_b', [-6, 3, -8], [6, 4, -7], 'brass', 'door', part='door')
     m.box('door_rail_t', [-6, 27, -8], [6, 28, -7], 'brass', 'door', part='door')
@@ -212,9 +214,12 @@ def model(body=None, materials=False, door_glass=True):
     # centre, +9 = the sleeve end (x 1..5). Its top is 1 px above the beam's (y 3 at rest: the floor's level; the body steps
     # over it).
     m.bone('carriage', [-6, 0, -12], parent='ring')
-    m.box('head', [-8, 0, -14], [-4, 3, -12], 'copper', 'carriage', part='carriage')
-    m.box('head_lip', [-8, 2, -12], [-4, 3, -10], 'copper', 'carriage', part='carriage')
-    m.box('head_lens', [-7, 1, -15], [-5, 2, -14], 'lens_work', 'carriage', part='head_lens')
+    # The lip dips into the beam during the last print taps. Keep the clamp's
+    # side and back faces off the beam's planes throughout those half-pixel taps.
+    x, z = -8 + gap, -12 - gap
+    m.box('head', [x, 0, z - 2], [x + 4, 3, z], 'copper', 'carriage', part='carriage')
+    m.box('head_lip', [x, 2, z], [x + 4, 3, z + 2], 'copper', 'carriage', part='carriage')
+    m.box('head_lens', [x + 1, 1, z - 3], [x + 3, 2, z - 2], 'lens_work', 'carriage', part='head_lens')
 
     # ---- locators (static points, model px) ---------------------------------------------------------------------
     m.locator('doorway', [0, 12, -10])        # the deliver puff (the server's poof is at the front cell)

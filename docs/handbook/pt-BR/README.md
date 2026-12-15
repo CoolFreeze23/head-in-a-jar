@@ -8,6 +8,7 @@
 
 - **[Instalar o mod](../../../README.pt-BR.md#instalação)** — Importe o perfil da versão 0.8.5 ou instale o JAR e o GeckoLib. Use as mesmas versões do servidor.
 - **[Começar em um mundo novo](first-week.md)** — Junte os materiais, ligue a cadeira e vá do primeiro lingote ao primeiro mecha.
+- **[Encontrar a próxima conquista](advancements.md)** — Abra Dia de Integração, siga a lista da cadeira ou experimente uma carreira. Você pode cumprir as etapas fora de ordem.
 - **[Encontrar uma filial fechada](book.md#filiais-fechadas)** — Reconheça a placa de pote, use o pincel e siga a pista da DORIS.
 - **[Preparar a operação](chair.md)** — Confira o espaço em volta da cadeira, preencha os quatro espaços e descubra por que a DOLORES não deixa você assinar.
 - **[Descobrir o que seu corpo pode fazer](forms.md)** — Escolha sua forma atual para ver como se mover, usar itens e sair dela.
@@ -41,7 +42,6 @@
 
 ## Mundo e servidor
 
-- **[Encontrar a próxima conquista](advancements.md)** — Siga os pré-requisitos para saber o que fazer agora e quais etapas exigem o Vanilla Backport.
 - **[Consultar um comando](commands.md)** — Veja quem pode executar cada comando e o que ele altera.
 - **[Configurar o mundo ou o cliente](configuration.md)** — Consulte os arquivos, os valores padrão e os limites de cada opção.
 - **[Escolher mods opcionais](integrations.md)** — Confira o que cada mod acrescenta e quais versões são compatíveis.

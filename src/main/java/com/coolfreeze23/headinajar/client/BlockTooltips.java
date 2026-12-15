@@ -2,22 +2,20 @@ package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity;
 import com.coolfreeze23.headinajar.block.GalvanicPileBlockEntity;
+import com.coolfreeze23.headinajar.block.SalineMixerBlockEntity;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
+import com.coolfreeze23.headinajar.clarity.Expedition;
+import com.coolfreeze23.headinajar.clarity.TooltipHelp;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
-import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-import java.util.List;
-
-/**
- * The facts a player needs at the moment they hold the block: what the Galvanic Pile burns and how much an operation
- * takes, that the Assembly Gantry is itself the pad a mecha stands on, how the Charging Dock and the Cradle are fed, and
- * how an Employee Mount is hung on a machine.
- */
+/** Start with placement and requirements. Keep secondary uses and technical readouts under Shift. */
 public final class BlockTooltips {
     private BlockTooltips() {
     }
@@ -25,39 +23,54 @@ public final class BlockTooltips {
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        List<Component> tip = event.getToolTip();
+        if (!(stack.getItem() instanceof BlockItem) || stack.has(DataComponents.HIDE_ADDITIONAL_TOOLTIP)) return;
+        TooltipHelp tip = new TooltipHelp(event);
         if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
             int flesh = GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.ROTTEN_FLESH));
             int op = SeparationChairBlockEntity.energyCost();
-            tip.add(Math.min(1, tip.size()), Component.translatable("tooltip.headinajar.pile.queue").withStyle(ChatFormatting.YELLOW));
-            add(tip, Component.translatable("tooltip.headinajar.pile.what"));
-            add(tip, Component.translatable("tooltip.headinajar.pile.fuels", Items.ROTTEN_FLESH.getDescription(), flesh,
-                    Items.SPIDER_EYE.getDescription(), GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.SPIDER_EYE)),
-                    GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.BEEF))));
-            add(tip, Component.translatable("tooltip.headinajar.pile.operation", Component.translatable("block.headinajar.separation_chair"),
-                    op, (op + flesh - 1) / flesh, Items.ROTTEN_FLESH.getDescription()));
+            tip.line("tooltip.headinajar.help.pile.start", (op + flesh - 1) / flesh, Items.ROTTEN_FLESH.getDescription());
+            tip.line("tooltip.headinajar.pile.queue");
+            if (tip.details()) {
+                tip.line("tooltip.headinajar.pile.what");
+                tip.line("tooltip.headinajar.pile.operation", Component.translatable("block.headinajar.separation_chair"),
+                        op, (op + flesh - 1) / flesh, Items.ROTTEN_FLESH.getDescription());
+                tip.line("tooltip.headinajar.pile.fuels", Items.ROTTEN_FLESH.getDescription(), flesh,
+                        Items.SPIDER_EYE.getDescription(), GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.SPIDER_EYE)),
+                        GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.BEEF)));
+                tip.line("tooltip.headinajar.remote.pile");
+            }
+        } else if (stack.is(ModRegistry.SEPARATION_CHAIR_ITEM.get())) {
+            tip.line("tooltip.headinajar.clarity.chair.power");
+            tip.line("tooltip.headinajar.help.chair.load", SeparationChairBlockEntity.SALINE_NEEDED);
+            if (tip.details()) {
+                tip.line("tooltip.headinajar.clarity.chair.space");
+                tip.line("tooltip.headinajar.clarity.chair.pack");
+            }
+        } else if (stack.is(ModRegistry.SALINE_MIXER_ITEM.get())) {
+            tip.line("tooltip.headinajar.help.mixer");
+            tip.line("tooltip.headinajar.fed_by", ModRegistry.GALVANIC_PILE_ITEM.get().getDescription());
+            if (tip.details()) tip.line("tooltip.headinajar.help.mixer.batch",
+                    SalineMixerBlockEntity.FE_PER_TICK * SalineMixerBlockEntity.BATCH_TICKS);
         } else if (stack.is(ModRegistry.ASSEMBLY_GANTRY_ITEM.get())) {
-            add(tip, Component.translatable("tooltip.headinajar.gantry.pad"));
-            add(tip, Component.translatable("tooltip.headinajar.gantry.cost", AssemblyGantryBlockEntity.ASSEMBLE_COST));
+            tip.line("tooltip.headinajar.gantry.pad");
+            tip.line("tooltip.headinajar.gantry.cost", AssemblyGantryBlockEntity.ASSEMBLE_COST);
         } else if (stack.is(ModRegistry.CHARGING_DOCK_ITEM.get())) {
-            add(tip, Component.translatable("tooltip.headinajar.dock.how", Component.translatable("item.headinajar.head_satchel")));
-            add(tip, Component.translatable("tooltip.headinajar.fed_by", Component.translatable("block.headinajar.galvanic_pile")));
+            tip.line("tooltip.headinajar.dock.how", ModRegistry.HEAD_SATCHEL.get().getDescription());
+            tip.line("tooltip.headinajar.fed_by", ModRegistry.GALVANIC_PILE_ITEM.get().getDescription());
         } else if (stack.is(ModRegistry.CRADLE_ITEM.get())) {
-            add(tip, Component.translatable("tooltip.headinajar.cradle.how", Component.translatable("item.headinajar.saline_bottle")));
-            add(tip, Component.translatable("tooltip.headinajar.fed_by", Component.translatable("block.headinajar.galvanic_pile")));
+            tip.line("tooltip.headinajar.cradle.how", ModRegistry.SALINE_BOTTLE.get().getDescription());
+            tip.line("tooltip.headinajar.fed_by", ModRegistry.GALVANIC_PILE_ITEM.get().getDescription());
+            if (tip.details()) {
+                tip.line("tooltip.headinajar.remote.cradle");
+                tip.line("tooltip.headinajar.remote.trip", Expedition.DISTANCE);
+            }
+        } else if (stack.is(ModRegistry.DOWNSIZING_TANK_ITEM.get())) {
+            // The permanent effect and its reversal always stay in view.
+            tip.line("block.headinajar.downsizing_tank.desc");
+            tip.line("block.headinajar.downsizing_tank.desc2");
         } else if (stack.is(ModRegistry.EMPLOYEE_MOUNT_ITEM.get())) {
-            // without sneak, a use on a machine with a screen opens the machine (as with any block placed against a chest)
-            add(tip, Component.translatable("tooltip.headinajar.mount.how", Component.keybind("key.sneak")));
-            add(tip, Component.translatable("tooltip.headinajar.mount.staff"));
+            tip.line("tooltip.headinajar.mount.how", Component.keybind("key.sneak"));
+            tip.line("tooltip.headinajar.mount.staff");
         }
-    }
-
-    private static void add(List<Component> tip, Component line) {
-        // after the name, before anything a mod or the advanced view appends
-        tip.add(Math.min(1 + (int) tip.stream().skip(1).filter(BlockTooltips::ours).count(), tip.size()), line.copy().withStyle(ChatFormatting.GRAY));
-    }
-
-    private static boolean ours(Component line) {
-        return line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t && t.getKey().startsWith("tooltip.headinajar.");
     }
 }

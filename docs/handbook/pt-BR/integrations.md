@@ -58,6 +58,30 @@ Nenhum é necessário. Cada integração só liga quando o mod dela está presen
   da Hidra (a Hydra do Twilight Forest), Alma Flamejante (o Ignis do L_Ender's Cataclysm), Sopro Atômico (o Godzilla do
   OreSpawn). Criaturas do Twilight Forest, do Friends & Foes e do OreSpawn também carregam alguns genes vanilla.
 
+## Ponder
+
+**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Cada um dos **190 itens** do mod tem sua própria aula inicial. Passe o cursor sobre o item no inventário e segure **W** ou a tecla indicada na dica do item. As aulas só abrem quando você pede.
+
+- Use as **setas do Ponder** para passar de um capítulo a outro. A linha do tempo permite rever uma etapa.
+- Passe o cursor sobre o número do capítulo para ver o roteiro. Quando houver uma **Receita**, abra-a e selecione uma peça destacada para aprender a fazê-la. Clique no ícone do item anterior no canto inferior esquerdo para voltar. **Esc** fecha o Ponder.
+- Selecione um **item relacionado no canto superior direito** para abrir a aula dele.
+- Use os **botões de categoria à esquerda** para explorar os **nove departamentos**.
+
+Os capítulos incluem **oito demonstrações completas**. Comece por um dos itens abaixo e siga as setas. Pausas para perguntas contam como treinamento remunerado.
+
+| Comece por | Demonstração completa |
+| --- | --- |
+| Cadeira de Separação | Ponha a Pilha atrás da cadeira, libere a bandeja e acompanhe a energia. |
+| Óculos Retransmissores | Preencha os quatro espaços, assine o Formulário 27-B e encontre sua cabeça. |
+| Bolsa de Cabeça | Carregue o pote ou encaixe-o em um Berço com energia. |
+| Braço Manipulador | Instale as Rodinhas e o braço, recarregue e vá até um baú. |
+| Crachá de Funcionário | Contrate um porco, marque uma rota e mande-o fazer uma entrega. |
+| Prancheta | Distribua tarefas de Triagem, Lavoura, Garimpo e Segurança. A Triagem Terceirizada exige Vanilla Backport. |
+| Seringa | Aprenda a comer grama com uma amostra de vaca. |
+| Pórtico de Montagem | Instale a estrutura, as pernas e a fonte de energia de um Saltador. |
+
+O JAR em desenvolvimento inclui o Ponder e o Flywheel. Ele exige o NeoForge 21.1.206 ou posterior para Minecraft 1.21.1 e o GeckoLib de sempre. Não precisa instalar o Create nem outro mod de guias.
+
 ## Vanilla Backport (o fornecedor)
 
 O Vanilla Backport traz criaturas do Minecraft mais novo para a 1.21.1 com os nomes delas. A Matriz chama ele de **o

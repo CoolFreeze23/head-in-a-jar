@@ -246,7 +246,7 @@ def cubes():
         cube('hip_cap', (-15, -14), (41, 45), (-2, 2), 'brass', 'hips')
         cube('lapel_hi', (-9, -4), (52, 55), (-10, -9), 'dsteel', 'torso')
         cube('lapel_lo', (-7, -4), (49, 52), (-10, -9), 'dsteel', 'torso')
-        cube('vent_flap', (-10, -4), (51, 55), (8.5, 9.5), 'yellow', 'vent')
+        cube('vent_flap', (-9.875, -3.875), (51, 55), (8.5, 9.5), 'yellow', 'vent')
         # the shoulder line: a dark yoke out to big padded enamel shoulders, the vial rack on each
         cube('yoke', (-18, -13), (52, 56), (-6, 6), 'rubber', 'torso')
         cube('shoulder_pad', (-25, -17), (53, 60), (-7, 7), 'enamel', 'torso')
@@ -267,7 +267,7 @@ def cubes():
         cube('lamp_lit_b', (-16, -13), (76, 78), (12, 15), 'lamp_a', 'lamp_tail', inflate=0.25)
         # the jar's clamp: a steel knuckle on the collar, a 3 px brass post, a rubber pad under the lid
         cube('clamp_knuckle', (-12, -8), (J + 1.1, J + 4.1), (-2, 2), 'steel', 'clamp')
-        cube('clamp_post', (-11, -8), (J + 4.1, J + 12.1), (-1.5, 1.5), 'brass', 'clamp')
+        cube('clamp_post', (-11, -8), (J + 4.1, J + 12.1), (-1.625, 1.375), 'brass', 'clamp')
         cube('clamp_pad', (-8, -6), (J + 10.1, J + 12.1), (-2, 2), 'rubber', 'clamp')
         # ---- arm: a dark joint under the shoulder pad, dark sleeves, a white shirt cuff and a white-gloved hand ----
         cube('shoulder_joint', (-24, -18), (50, 54), (-4, 2), 'dsteel', 'arm')
@@ -282,7 +282,7 @@ def cubes():
         cube('thigh', (-13, -7), (K - 1, HIP_Y + 1), (-3, 3), 'dsteel', 'leg')
         cube('knee', (-13.5, -6.5), (K - 2, K + 2), (-3, 3), 'steel', 'shin')
         cube('shin', (-12.5, -7.5), (A + 6, K - 1), (-2.5, 2.5), 'dsteel', 'shin')
-        cube('spat', (-14, -6), (A + 1, A + 7), (-4, 4), 'enamel', 'shin')
+        cube('spat', (-14.125, -6.125), (A + 1, A + 7), (-4, 4), 'enamel', 'shin')
         cube('ankle', (-12.5, -7.5), (A - 2, A + 2), (-2.5, 2.5), 'steel', 'foot')
         cube('shoe', (-14, -6), (A - 4, A), (-12, 6), 'rubber', 'foot')
     # the watch, left wrist only

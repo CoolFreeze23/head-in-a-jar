@@ -8,6 +8,8 @@ Compare a capacidade dos potes, o alcance dos óculos e as melhorias da Câmera 
 
 ## Os potes
 
+**Prova grátis na prévia.** A pé e com a cabeça ainda no lugar, segure um Pote de Suporte Vital vazio e aperte **Agachar + Usar** numa bancada com o bloco de cima livre. Continue com o pote na mão e dê a volta na bancada. Só você vê a prévia de seis segundos da sua cabeça no pote. Os dois continuam com você.
+
 ![À esquerda, um Pote de Suporte Vital montado numa vaca sem cabeça, com o soro cheio e o colar de latão em volta da base; à direita, um Pote Compacto, do tamanho de uma cabeça, montado num zumbi-múmia sem cabeça](../../images/jars.png)
 
 | Pote | Receita | Limites |

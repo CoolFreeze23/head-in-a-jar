@@ -56,6 +56,8 @@ public final class RetirementRegistry {
 
     /** The certificate in the creative tab, where there are copper golems to retire. */
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() == ModRegistry.TAB.get() && Copper.present()) event.accept(LONG_SERVICE_CERTIFICATE.get());
+        CreativeCatalogue.personnelEntries(event, out -> {
+            if (Copper.present()) out.accept(LONG_SERVICE_CERTIFICATE.get());
+        });
     }
 }

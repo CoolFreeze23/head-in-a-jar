@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.item;
 
+import com.coolfreeze23.headinajar.clarity.TooltipHelp;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import net.minecraft.ChatFormatting;
@@ -57,15 +58,17 @@ public class MechaFrameItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.headinajar.help.frame").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("mecha_frame.headinajar.stats", frame.health, frame.armor, frame.load, frame.battery / 1000).withStyle(ChatFormatting.GRAY));
-        StringBuilder slots = new StringBuilder();
+        genes(stack).ifPresent(g -> tooltip.add(Component.translatable("mecha_frame.headinajar.genes_kept", g.serums.size()).withStyle(ChatFormatting.AQUA)));
+        if (!TooltipHelp.details(context, flag, tooltip)) return;
+        var slots = Component.empty();
         for (MechaModule.Slot s : MechaModule.Slot.values()) {
             if (frame.slots(s) == 0) continue;
-            if (!slots.isEmpty()) slots.append(", ");
-            slots.append(frame.slots(s)).append(' ').append(Component.translatable("mecha_slot.headinajar." + s.name().toLowerCase(java.util.Locale.ROOT)).getString());
+            if (!slots.getSiblings().isEmpty()) slots.append(", ");
+            slots.append(frame.slots(s) + " ").append(Component.translatable("mecha_slot.headinajar." + s.name().toLowerCase(java.util.Locale.ROOT)));
         }
-        tooltip.add(Component.literal(slots.toString()).withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(slots.withStyle(ChatFormatting.GRAY));
         if (frame.genePorts() > 0) tooltip.add(Component.translatable("mecha_frame.headinajar.gene_ports", frame.genePorts()).withStyle(ChatFormatting.LIGHT_PURPLE));
-        genes(stack).ifPresent(g -> tooltip.add(Component.translatable("mecha_frame.headinajar.genes_kept", g.serums.size()).withStyle(ChatFormatting.AQUA)));
     }
 }

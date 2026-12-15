@@ -459,8 +459,13 @@ public class HostMechaRepairGameTests {
         ServerPlayer a = player(h, FLOOR.west(1)), b = player(h, FLOOR.west(2)), c = player(h, FLOOR.south(2));
         MechaEntity m = mecha(h, MechaFrame.WHEELHOUSE, FLOOR.east(3), pilot.getUUID(), 100_000);
         FormActions.detach(pilot, 3);
+        h.assertFalse(SawTableGameTests.earned(h, pilot, "gantry"), "Ownership alone earned Mecha Division");
         h.assertTrue(FormActions.mountHost(pilot, m), "could not board");
+        h.assertTrue(SawTableGameTests.earned(h, pilot, "gantry") && SawTableGameTests.earned(h, pilot, "boarded"),
+                "Taking the controls did not count as operating the mecha");
+        h.assertFalse(SawTableGameTests.earned(h, pilot, "hosted"), "A machine counted as a living host");
         a.interactOn(m, InteractionHand.MAIN_HAND);
+        h.assertFalse(SawTableGameTests.earned(h, a, "gantry"), "A passenger counted as the pilot");
         b.interactOn(m, InteractionHand.MAIN_HAND);
         h.assertTrue(a.getVehicle() == m && b.getVehicle() == m, "the Wheelhouse's seats are out of reach");
         c.interactOn(m, InteractionHand.MAIN_HAND);
@@ -504,7 +509,9 @@ public class HostMechaRepairGameTests {
         var spider = host(h, EntityType.SPIDER, FLOOR.east(2), p);
         Hosts.data(spider).sync = 60;
         FormActions.detach(p, 3);
-        FormActions.mountHost(p, spider);
+        h.assertFalse(SawTableGameTests.earned(h, p, "hosted"), "Preparing a host counted as boarding");
+        h.assertTrue(FormActions.mountHost(p, spider) && SawTableGameTests.earned(h, p, "hosted"),
+                "Boarding the spider missed the host milestone");
         p.setXRot(90);
         // the block the jar looks straight down at, and the space above it, where the web goes
         Vec3 eye = p.getEyePosition();

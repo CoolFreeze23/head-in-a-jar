@@ -181,7 +181,7 @@ def cubes():
         # ---- what grew through it (the growth bone): a pale mass filling the cage, bulging out between the posts,
         # and lobes that break the box: one welling up over the rim beside the jar, one sagging under the belly,
         # one slumped over the left shoulder; Bio-Gel veins on the parts that stick out ----
-        C('mass', [-9, 22, -8], [9, 30, 8], 'growth', 'growth'),
+        C('mass', [-9, 21.875, -8.125], [9, 29.875, 7.875], 'growth', 'growth'),
         C('bulge_f', [-7, 22.5, -11], [7, 27.5, -8], 'growth', 'growth'),
         C('bulge_b', [-8, 21.5, 8.5], [8, 28.5, 11.5], 'growth', 'growth'),
         C('lobe_rim', [-13, 29, -9], [-8, 34, -2], 'growth', 'growth'),
@@ -190,7 +190,7 @@ def cubes():
         C('lobe_shoulder', [-18, 28.5, -4], [-12, 32.5, 3], 'growth', 'growth'),
         C('vein_f1', [-4, 23, -11.5], [-3, 27, -10.5], 'vein', 'growth'),
         C('vein_f3', [-3, 25, -11.5], [2, 26, -10.5], 'vein', 'growth'),
-        C('vein_rim', [-13.5, 30, -7], [-12.5, 35, -6], 'vein', 'growth'),
+        C('vein_rim', [-13.625, 30, -7], [-12.625, 35, -6], 'vein', 'growth'),
         C('vein_belly', [-4, 15.5, -4], [3, 16.5, -3], 'vein', 'growth'),
         C('vein_shoulder', [-17, 32, -2], [-14, 33, -1], 'vein', 'growth'),
         # the gills: a dark backing, three teal glass vials in black socket rings, two thirds full, brass caps
@@ -260,11 +260,11 @@ def cubes():
         cube('vein_s', (-12.5, -11.5), (23.5, 26.5), (-3, -2), 'vein', 'growth')
         cube('gill_cover', (-14, -13), (23, 28), (-5, 3), 'steel', 'vent')
         cube('tail_lens', (-12.5, -10.5), (30, 31), (8.5, 10.5), 'lens', 'torso')
-        cube('tail_lit', (-12.5, -10.5), (30, 31), (8.5, 10.5), 'lamp_a', 'lamp')
+        cube('tail_lit', (-12.5, -10.5), (30, 31), (8.5, 10.5), 'lamp_a', 'lamp', inflate=0.25)
         # arm: a steel collar at the shoulder clamped round a grown upper arm (a steel band on it), the company's
         # steel tool tube for a forearm, a rubber cuff (the wrist socket)
-        cube('shoulder', (-17, -13), (25, 29), (-4.5, 0.5), 'steel', 'arm')
-        cube('upper_arm', (-16.5, -13.5), (21, 25), (-4, 0), 'growth', 'arm')
+        cube('shoulder', (-17.125, -13.125), (25, 29), (-4.5, 0.5), 'steel', 'arm')
+        cube('upper_arm', (-16.375, -13.375), (21, 25), (-4, 0), 'growth', 'arm')
         cube('arm_band', (-17, -13), (22, 23), (-4.5, 0.5), 'steel', 'arm')
         cube('forearm', (-16.5, -11.5), (14, 21), (-4.5, 0.5), 'steel', 'forearm')
         cube('cuff', (-17, -11), (13, 15), (-5, 1), 'rubber', 'forearm')
@@ -272,8 +272,8 @@ def cubes():
         # knee cap, steel shin, dark ankle, rubber sole with a heel spur
         cube('hip_bracket', (-10, -6), (HIP_Y - 3, HIP_Y + 3), (-3.5, 3.5), 'dsteel', 'leg')
         cube('thigh', (-10.5, -5.5), (K + 1, HIP_Y), (-3, 3), 'growth', 'leg')
-        cube('thigh_vein', (-8.5, -7.5), (K + 3, HIP_Y - 4), (3, 4), 'vein', 'leg')
-        cube('thigh_brace', (-11, -5), (K + 6, K + 8), (-3.5, 3.5), 'steel', 'leg')
+        cube('thigh_vein', (-8.375, -7.375), (K + 3, HIP_Y - 4), (3, 4), 'vein', 'leg')
+        cube('thigh_brace', (-11.125, -5.125), (K + 6, K + 8), (-3.5, 3.5), 'steel', 'leg')
         cube('knee_axle', (-10, -6), (K - 1, K + 2), (-1.5, 1.5), 'dsteel', 'shin')
         cube('knee', (-11, -5), (K - 5, K - 1), (-2.5, 2.5), 'brass', 'shin')
         cube('shin', (-10, -6), (A + 1, K - 4), (-2, 2), 'steel', 'shin')

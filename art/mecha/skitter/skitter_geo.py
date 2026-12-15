@@ -153,16 +153,16 @@ def cubes():
         C('lip_b', [-8.5, J + 14.5, 6.5], [8.5, J + 15.5, 8.5], 'brass', 'restraint'),
         C('lip_l', [-8.5, J + 14.5, -6.5], [-6.5, J + 15.5, 6.5], 'brass', 'restraint'),
         C('lip_r', [6.5, J + 14.5, -6.5], [8.5, J + 15.5, 6.5], 'brass', 'restraint'),
-        C('post_fl', [-9.5, J + 2.5, -9.5], [-7.5, J + 12.5, -7.5], 'steel', 'restraint'),
-        C('post_fr', [7.5, J + 2.5, -9.5], [9.5, J + 12.5, -7.5], 'steel', 'restraint'),
-        C('post_rl', [-9.5, J + 2.5, 7.5], [-7.5, J + 12.5, 9.5], 'steel', 'restraint'),
-        C('post_rr', [7.5, J + 2.5, 7.5], [9.5, J + 12.5, 9.5], 'steel', 'restraint'),
+        C('post_fl', [-9.375, J + 2.5, -9.375], [-7.375, J + 12.5, -7.375], 'steel', 'restraint'),
+        C('post_fr', [7.375, J + 2.5, -9.375], [9.375, J + 12.5, -7.375], 'steel', 'restraint'),
+        C('post_rl', [-9.375, J + 2.5, 7.375], [-7.375, J + 12.5, 9.375], 'steel', 'restraint'),
+        C('post_rr', [7.375, J + 2.5, 7.375], [9.375, J + 12.5, 9.375], 'steel', 'restraint'),
         C('clamp_pad_l', [-8, J + 8.5, -2], [-7, J + 12.5, 2], 'rubber', 'clamp_l'),
         C('clamp_pad_r', [7, J + 8.5, -2], [8, J + 12.5, 2], 'rubber', 'clamp_r'),
         # ---- the survey head at the front (the look): an enamel box, a dark brow, two lamp eyes sunk a pixel ----
         C('neck', [-3, 11, -11], [3, 15, -9], 'dsteel', 'sensor'),
-        C('head', [-4.5, 10, -15], [4.5, 16, -11], 'enamel', 'sensor'),
-        C('brow', [-4.5, 16, -15.5], [4.5, 17, -11.5], 'dsteel', 'sensor'),
+        C('head', [-4.5, 9.875, -15], [4.5, 15.875, -11], 'enamel', 'sensor'),
+        C('brow', [-4.5, 15.875, -15.5], [4.5, 16.875, -11.5], 'dsteel', 'sensor'),
         C('eye_lens_l', [-3.5, 12.5, -15.5], [-1.5, 14.5, -14.5], 'lens', 'sensor'),
         C('eye_lens_r', [1.5, 12.5, -15.5], [3.5, 14.5, -14.5], 'lens', 'sensor'),
         C('eye_lit_l', [-3.5, 12.5, -15.5], [-1.5, 14.5, -14.5], 'lamp_g', 'lamp_core', inflate=0.25),
@@ -180,10 +180,10 @@ def cubes():
         C('cable', [-5, 9, 10], [5, 17, 18], 'rubber', 'reel'),
         C('cable_tag', [-4, 16.5, 12], [4, 17.5, 16], 'yellow', 'reel'),     # a hi-vis tag on the drum: its turning shows
         C('axle', [-7, 12, 13], [7, 14, 15], 'dsteel', 'reel'),
-        C('stay', [-6, 6, 16], [6, 8, 18], 'dsteel', 'body'),
+        C('stay', [-5.875, 6.125, 16], [6.125, 8.125, 18], 'dsteel', 'body'),
         # ---- the line gun: on a dark bracket over the front-right hip, outside the jar's bounds, beside the cage:
         # a 3 x 3 x 8 steel barrel, a dark breech, a brass muzzle ring ----
-        C('launcher_bracket', [8, 16, -9.5], [13, 18, -6.5], 'dsteel', 'body'),
+        C('launcher_bracket', [8.125, 16, -9.5], [13.125, 18, -6.5], 'dsteel', 'body'),
         C('launcher_breech', [10.5, 18.5, -9], [12.5, 20.5, -7], 'dsteel', 'launcher'),
         C('launcher_barrel', [10, 18, -17], [13, 21, -9], 'steel', 'launcher'),
         C('launcher_muzzle', [9.5, 17.5, -18], [13.5, 21.5, -17], 'brass', 'launcher'),
@@ -199,7 +199,7 @@ def cubes():
     pair('tail_lit', (6, 8), (12, 14), (17, 18), 'lamp_a', 'lamp_tail', inflate=0.25)
     # vents on the flanks behind the side sockets: a rubber mouth under a striped flap hinged along its top
     pair('vent_mouth', (9.5, 10.5), (11, 15), (1, 6), 'rubber', 'body')
-    pair('vent_flap', (10.5, 11.5), (11, 15), (1, 6), 'yellow', 'vent_{s}')
+    pair('vent_flap', (10.5, 11.5), (11, 15), (1.125, 6.125), 'yellow', 'vent_{s}')
     # ---- the four legs, each modelled straight along -Z from its hip (the hip bone's rest yaw turns it to its
     # corner; the femur and shin rest pitches fold it): a brass hip drum, an enamel femur (the light part of the leg,
     # so legs don't merge into a dark fringe), a brass knee drum, a steel tibia, a dark cuff and a rubber pad ----
@@ -209,9 +209,9 @@ def cubes():
 
         def leg(name, xs, ys, zs, mat, parent):
             c.append(C('%s_%s' % (name, cn), [px + xs[0], ys[0], zs[0]], [px + xs[1], ys[1], zs[1]], mat, parent + cn))
-        leg('hip_drum', (-2.5, 2.5), (10, 16), (pz - 2.5, pz + 2.5), 'brass', 'hip_')
+        leg('hip_drum', (-2.5, 2.5), (10.125, 16.125), (pz - 2.5, pz + 2.5), 'brass', 'hip_')
         leg('femur', (-2, 2), (11, 15), (k + 2, pz - 2), 'enamel', 'leg_')
-        leg('knee', (-2, 2), (11, 15), (k - 2, k + 2), 'dsteel', 'shin_')
+        leg('knee', (-2 + sx * 0.125, 2 + sx * 0.125), (11, 15), (k - 2, k + 2), 'dsteel', 'shin_')
         leg('tibia', (-1.5, 1.5), (11.5, 14.5), (k - TIBIA + 4, k - 2), 'steel', 'shin_')
         leg('cuff', (-2, 2), (11, 15), (k - TIBIA + 2, k - TIBIA + 4), 'dsteel', 'shin_')
         leg('pad', (-2.5, 2.5), (10.5, 15.5), (k - TIBIA, k - TIBIA + 2), 'rubber', 'shin_')

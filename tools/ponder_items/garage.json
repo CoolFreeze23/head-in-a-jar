@@ -1,0 +1,123 @@
+{
+  "bulwark_frame": {
+    "title": ["Moving house with a Bulwark", "Mudança com o Baluarte"],
+    "links": ["mecha_hydraulic_legs", "assembly_gantry", "colossus_frame"],
+    "steps": [
+      ["assembly_gantry", "bulwark_frame", "feed", "Clear four blocks above the Gantry. Put the Bulwark Frame in the top left.", "Deixe quatro blocos livres acima do Pórtico. Ponha a estrutura no canto superior esquerdo."],
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Install Hydraulic Legs. Assemble with charge to spare for Heavy Lifting.", "Instale as Pernas Hidráulicas. Monte com carga de sobra para erguer blocos."],
+      ["@mech", "minecraft:sand", "show", "Board as a jar. Face sand within three blocks. Keep mobs clear and leave room above.", "Entre como pote. Mire na areia a até três blocos. Afaste os animais e deixe espaço acima."],
+      ["@mech", "minecraft:sand", "move", "Press Drive (V by default) to lift. Budget 500 FE plus 5 FE per tick to carry.", "Aperte Rodinhas (V por padrão) para erguer. Gaste 500 FE e mais 5 FE/t para carregar."],
+      ["@mech", "minecraft:sand", "warn", "Look straight down and tap Drive again. The sand lands in front of the frame.", "Olhe bem para baixo e toque em Rodinhas de novo. A areia fica à frente do mecha."]
+    ]
+  },
+  "chimera_frame": {
+    "title": ["Borrowing a gene for a minute", "Um gene emprestado por um minuto"],
+    "links": ["mecha_hemo_syringe", "bio_gel", "assembly_gantry"],
+    "steps": [
+      ["assembly_gantry", "mecha_hemo_syringe", "equip", "Fit walking legs to a Chimera. Put a Hemo-Syringe in the first red Arm slot.", "Dê pernas à Quimera. Instale uma Hemosseringa no primeiro espaço vermelho de Braço."],
+      ["@mech", "mecha_hemo_syringe", "show", "Assemble with 12,000 FE to spare. Board as a jar carrying one Bio-Gel.", "Monte com 12.000 FE de sobra. Entre como pote e leve um Biogel."],
+      ["@cow", "mecha_hemo_syringe", "show", "Face a cow within four blocks. Tap Attack once to take a sample.", "Olhe para uma vaca a até quatro blocos. Toque em Atacar para colher uma amostra."],
+      ["@mech", "bio_gel", "move", "Press Drive (V by default) within five seconds. The graft costs one Bio-Gel and 2,000 FE.", "Aperte Rodinhas (V por padrão) em até 5 segundos. O enxerto custa um Biogel e 2.000 FE."],
+      ["@mech", "chimera_frame", "success", "Look for Ruminant Gut. The graft uses 3 FE/t for a minute and leaves Gene Ports free.", "Procure Pança Ruminante. O enxerto usa 3 FE/t por um minuto e deixa as Portas Genéticas livres."]
+    ]
+  },
+  "colossus_frame": {
+    "title": ["Finding room to kneel", "Espaço para ajoelhar"],
+    "links": ["bulwark_frame", "executive_frame", "assembly_gantry"],
+    "steps": [
+      ["minecraft:crafting_table", "bulwark_frame", "feed", "Build around a Bulwark Frame. Put a netherite ingot on each side.", "Use a estrutura do Baluarte no centro e uma barra de netherita de cada lado."],
+      ["assembly_gantry", "colossus_frame", "feed", "Clear five blocks above the Gantry. Fit walking legs and assemble the Colossus.", "Deixe cinco blocos livres sobre o Pórtico. Instale pernas para andar e monte o Colosso."],
+      ["@mech", "life_support_jar", "show", "Board as a jar. Stop on dry, firm ground. Clear 3 blocks each side and 4 behind.", "Entre como pote. Pare em solo firme e seco. Libere 3 blocos de cada lado e 4 atrás."],
+      ["@mech", "colossus_frame", "move", "Press Drive (V by default) to kneel. Allow 10,000 FE to start and 8 FE/t to stay.", "Aperte Rodinhas (V por padrão) para ajoelhar. Reserve 10.000 FE e mais 8 FE/t para ficar."],
+      ["@mech", "colossus_frame", "success", "Siege boosts cooling by 50%. Press Drive again to stand before moving.", "No Cerco, o resfriamento aumenta 50%. Aperte Rodinhas para levantar antes de andar."]
+    ]
+  },
+  "executive_frame": {
+    "title": ["Giving the Executive a voice", "Dando voz ao Executivo"],
+    "links": ["serum_cassette", "colossus_frame", "assembly_gantry"],
+    "steps": [
+      ["minecraft:crafting_table", "colossus_frame", "feed", "Promote a Colossus. Put one Nether Star on each side of its frame.", "Promova um Colosso. Coloque uma Estrela do Nether de cada lado da estrutura."],
+      ["assembly_gantry", "executive_frame", "feed", "Clear five blocks above the Gantry. Fit walking legs and assemble the Executive.", "Deixe cinco blocos livres sobre o Pórtico. Instale pernas para andar e monte o Executivo."],
+      ["@mech", "serum_cassette", "use", "In your body, use a Serum Cassette of load 8 or less on your parked Executive.", "No seu corpo, use um Cartucho de Soro Genético de peso até 8 no Executivo parado."],
+      ["@mech", "life_support_jar", "show", "Board as a jar. Each of the four vials shows one Gene Port’s colour and load.", "Entre como pote. Cada um dos quatro frascos mostra a cor e o peso do soro de uma Porta Genética."],
+      ["@mech", "executive_frame", "move", "Tap Drive (V by default) for the company jingle. It costs up to 20,000 FE. Mandatory fun.", "Toque em Rodinhas (V por padrão) para o jingle da firma. Até 20.000 FE de diversão obrigatória."]
+    ]
+  },
+  "hopper_frame": {
+    "title": ["Your first Pogo jump", "Seu primeiro salto Pogo"],
+    "links": ["life_support_jar", "assembly_gantry", "mecha_hydraulic_legs"],
+    "steps": [
+      ["minecraft:crafting_table", "hopper_frame", "take", "Use two plates, three Servos and a Collar Cam. Clear 3 blocks above the Gantry.", "Use duas placas, três Servos e uma Câmera de Colar. Libere 3 blocos acima do Pórtico."],
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Put the frame at top left and Hydraulic Legs in green. Press Assemble at 12,000 FE.", "Ponha a estrutura no alto à esquerda e as Pernas Hidráulicas no verde. Aperte Montar com 12.000 FE."],
+      ["@mech", "life_support_jar", "show", "As a jar, right-click to board. Find flat ground and face a clear path.", "Como pote, clique com o botão direito para entrar. Procure uma pista plana e livre."],
+      ["@mech", "hopper_frame", "move", "Hold Drive (V by default) for 1½ seconds. Release to leap nine blocks for 1,000 FE.", "Segure Rodinhas (V por padrão) por 1,5 segundo. Solte para saltar nove blocos por 1.000 FE."],
+      ["@mech", "life_support_jar", "success", "After landing, hold Sneak and Jar menu (Shift + J by default) for one second to exit.", "Ao pousar, segure Agachar e Menu do pote (Shift + J por padrão) por um segundo para sair."]
+    ]
+  },
+  "kite_frame": {
+    "title": ["Flying a sheep home", "Levando uma ovelha para casa"],
+    "links": ["mecha_solar_skin", "mecha_galvanic_stack", "assembly_gantry"],
+    "steps": [
+      ["assembly_gantry", "kite_frame", "feed", "Assemble the Kite at the Gantry. The wings are built in. You can skip the legs.", "Monte a Pipa no Pórtico. As asas vêm de fábrica. As pernas são opcionais."],
+      ["@mech", "life_support_jar", "show", "Board as a jar. Stay at or below 280 kg to fly. Allow 40 extra FE/t in the air.", "Entre como pote. Respeite o limite de 280 kg para voar. Reserve 40 FE/t extras no ar."],
+      ["@mech", "kite_frame", "move", "Hold Jump through the crouch. The first downstroke lifts you off the ground.", "Segure Pular enquanto a Pipa se agacha. A primeira batida de asas tira você do chão."],
+      ["@sheep", "kite_frame", "show", "Fly low over a sheep. Tap Drive (V by default) to pick it up for 625 FE.", "Voe baixo sobre uma ovelha. Toque em Rodinhas (V por padrão) para pegá-la por 625 FE."],
+      ["@sheep", "minecraft:grass_block", "success", "Release Jump to descend. When the sheep’s feet touch grass, the talons open.", "Solte Pular para descer. Quando as patas da ovelha tocam a grama, as garras se abrem."]
+    ]
+  },
+  "skitter_frame": {
+    "title": ["Crossing a gap on a line", "Atravessando um vão por um cabo"],
+    "links": ["mecha_arachnid_legs", "assembly_gantry", "mecha_ore_scanner"],
+    "steps": [
+      ["assembly_gantry", "skitter_frame", "feed", "Build the Skitter at the Gantry. Its four legs and safety line come attached.", "Monte o Rastejador no Pórtico. As quatro pernas e o cabo de segurança já vêm instalados."],
+      ["@mech", "life_support_jar", "show", "Board as a jar. Aim at a solid ledge within 24 blocks. Save 2,000 FE for the line.", "Entre como pote. Mire numa borda firme a até 24 blocos. Reserve 2.000 FE para o cabo."],
+      ["@mech", "skitter_frame", "move", "Hold Drive (V by default) to anchor the line. Reeling in uses another 3 FE/t.", "Segure Rodinhas (V por padrão) para prender o cabo. Recolher o cabo custa mais 3 FE/t."],
+      ["@mech", "skitter_frame", "show", "Release Drive to swing. Hold Jump to let out line, or hold Drive again to reel in.", "Solte Rodinhas para balançar. Segure Pular para soltar cabo ou Rodinhas para recolher."],
+      ["@mech", "skitter_frame", "warn", "Land first. A quick tap of Drive cuts the line, even over a very long drop.", "Pouse primeiro. Um toque rápido em Rodinhas corta o cabo, mesmo sobre um abismo."]
+    ]
+  },
+  "wheelhouse_frame": {
+    "title": ["Making the most of a paved road", "Aproveitando a estrada pavimentada"],
+    "links": ["mecha_passenger_pod", "assembly_gantry", "mecha_cargo_hold"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:minecart", "feed", "Start with a minecart in the middle of the Wheelhouse recipe.", "Comece com um carrinho de mina no centro da receita da Casa sobre Rodas."],
+      ["assembly_gantry", "wheelhouse_frame", "feed", "Assemble at the Gantry. Wheels and two passenger seats come with the frame.", "Monte no Pórtico. As rodas e dois assentos de passageiro já vêm com a estrutura."],
+      ["@mech", "life_support_jar", "show", "Board as a jar. On stone you drive three times as fast as on dirt or gravel.", "Entre como pote. Na pedra, a velocidade é o triplo da que se atinge na terra ou no cascalho."],
+      ["@mech", "wheelhouse_frame", "move", "On the road, tap Drive (V by default) for a four-second rush. Save over 3,000 FE.", "Na estrada, toque em Rodinhas (V por padrão) para acelerar por 4 segundos. Reserve mais de 3.000 FE."],
+      ["@mech", "minecraft:stone", "warn", "Allow ten seconds after each sprint. The Wheelhouse cannot jump. Budget for ramps.", "Espere dez segundos após cada arrancada. A Casa sobre Rodas não pula. Reserve verba para rampas."]
+    ]
+  },
+  "assembly_gantry": {
+    "title": ["Getting a frame off the pad", "Tirando um mecha da plataforma"],
+    "links": ["mecha_plating", "galvanic_pile", "hopper_frame", "synapse_chip"],
+    "steps": [
+      ["assembly_gantry", "assembly_gantry", "show", "Place the Gantry to unlock recipes. Clear three blocks above the pad for a Hopper.", "Coloque o Pórtico para liberar receitas. Deixe três blocos livres acima dele para o Saltador."],
+      ["galvanic_pile", "minecraft:rotten_flesh", "feed", "Add a Galvanic Pile beside it. Three rotten flesh give 12,000 FE in 30 seconds.", "Encoste uma Pilha Galvânica nele. Três carnes podres fornecem 12.000 FE em 30 segundos."],
+      ["assembly_gantry", "hopper_frame", "feed", "Put a Hopper Frame in the top-left slot. Each colour shows which parts fit this frame.", "Ponha a Estrutura do Saltador no alto à esquerda. Cada cor indica as peças compatíveis."],
+      ["assembly_gantry", "mecha_hydraulic_legs", "equip", "Fit Hydraulic Legs in green. Check the load, then press Assemble for 10,000 FE.", "Instale Pernas Hidráulicas no verde. Confira o peso e aperte Montar para gastar 10.000 FE."],
+      ["@mech", "life_support_jar", "show", "As a jar, right-click to board. To refit, park here, exit and press Take apart.", "Como pote, clique com o botão direito para entrar. Para trocar peças, volte, saia e use Desmontar."]
+    ]
+  },
+  "mecha_plating": {
+    "title": ["Saving a plate for repairs", "Guardando uma placa para reparos"],
+    "links": ["mecha_welding_torch", "surgical_steel_ingot", "mecha_armor_plating"],
+    "steps": [
+      ["minecraft:crafting_table", "surgical_steel_ingot", "feed", "Surround one iron block with eight Surgical Steel Ingots at a crafting table.", "Na bancada, cerque um bloco de ferro com oito barras de Aço Cirúrgico."],
+      ["minecraft:crafting_table", "assembly_gantry", "take", "Two batches give four plates. Use three along the bottom to craft the Gantry.", "Duas levas rendem quatro placas. Use três na fileira de baixo para fazer o Pórtico."],
+      ["@mech", "mecha_plating", "use", "Back in your body, use the spare plate on your damaged mecha to restore up to 20 health.", "De volta ao seu corpo, use a placa extra no seu mecha danificado para repor até 20 de vida."],
+      ["assembly_gantry", "mecha_plating", "feed", "For larger repairs, park on the Gantry and climb out. Put plates below the frame slot.", "Para um conserto maior, estacione no Pórtico e saia. Ponha placas sob o espaço da estrutura."],
+      ["assembly_gantry", "mecha_plating", "success", "Press Repair. The Gantry uses plates as needed and shares its battery charge.", "Aperte Reparar. O Pórtico usa as placas necessárias e repõe a carga se tiver energia."]
+    ]
+  },
+  "plasma_pellet": {
+    "title": ["Keeping a Fusion Bottle fed", "Abastecendo a Garrafa de Fusão"],
+    "links": ["mecha_fusion_bottle", "mecha_cargo_hold", "bio_gel"],
+    "steps": [
+      ["minecraft:crafting_table", "plasma_pellet", "take", "Line up a blaze rod, ender pearl and Bio-Gel in one row for one Plasma Pellet.", "Alinhe uma vara de blaze, uma pérola do Ender e Biogel para fazer uma Pastilha de Plasma."],
+      ["assembly_gantry", "mecha_fusion_bottle", "equip", "Start with a Bulwark on Hydraulic Legs. Fit a Fusion Bottle in the yellow Core slot.", "Use um Baluarte com Pernas Hidráulicas. Instale a Garrafa de Fusão no Núcleo amarelo."],
+      ["assembly_gantry", "mecha_cargo_hold", "equip", "Fit a Cargo Hold in blue and assemble. Board as a jar. Press Swap (Home by default).", "Instale o Compartimento de Carga no azul e monte. Entre como pote e aperte Trocar (Home por padrão)."],
+      ["@mech", "plasma_pellet", "feed", "Load one pellet for 1,000,000 FE. The Bottle checks cargo before your pockets.", "Guarde uma pastilha para obter 1.000.000 FE. A Garrafa busca na carga e depois nos seus bolsos."],
+      ["assembly_gantry", "mecha_fusion_bottle", "show", "Running hot? Park on the Gantry, climb out and press Take apart to lower Output.", "Esquentou demais? Pare no Pórtico, saia e aperte Desmontar para reduzir a Saída."]
+    ]
+  }
+}

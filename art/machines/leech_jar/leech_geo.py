@@ -96,7 +96,9 @@ def model(samples_shown=3):
     # carrier: code rotY about the globe's axis: turns the leech, the nozzle's flange and the nozzle to the
     # creature's side. Its own cubes: the brass flange on the glass's outside (4x4x1) the nozzle runs through
     m.bone('carrier', list(CARRIER), code=('rotation',))
-    P(m, 'flange', [-2, 15, -8], [2, 19, -7], 'dsteel', 'flange', 'carrier')
+    # The turning flange crosses the square globe's step at its corners.
+    y = 15 + 1 / 16
+    P(m, 'flange', [-2, y, -8], [2, y + 4, -7], 'dsteel', 'flange', 'carrier')
     # leech: lying on the water's surface (y 19), light against the dark water; keyed (wake, press, settle, sulk).
     # The Butcher's paper hat is a cube the renderer hides (hiddenCubes)
     m.bone('leech', [0, 19, -1], 'carrier')

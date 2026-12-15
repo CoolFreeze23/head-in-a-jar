@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -83,6 +85,31 @@ public class SeparationChairBlock extends BaseEntityBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    /** A dry run of the chair's ordinary BlockItem. Operation clearance never prevents placing the seat. */
+    public Placement preview(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = getStateForPlacement(context);
+        Player player = context.getPlayer();
+        boolean fits = context.canPlace() && !level.isOutsideBuildHeight(pos) && level.getWorldBorder().isWithinBounds(pos)
+                && state.canSurvive(level, pos)
+                && level.isUnobstructed(state, pos, player == null ? CollisionContext.empty() : CollisionContext.of(player));
+        // BlockItem applies any explicit state properties after checking the original shape.
+        var properties = context.getItemInHand().getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+        return new Placement(pos, properties.apply(state), fits);
+    }
+
+    public record Placement(BlockPos pos, BlockState state, boolean fits) {
+        public Direction facing() {
+            return state.getValue(FACING);
+        }
+
+        /** A convenient contact for the Pile's base. Other power sources and sides still work. */
+        public BlockPos pileContact() {
+            return pos.relative(facing().getOpposite());
+        }
+    }
+
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -115,6 +142,10 @@ public class SeparationChairBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!level.isClientSide) {
+            if (chair.wear() == 0) {
+                player.displayClientMessage(Component.translatable("gui.headinajar.chair.help.fresh"), true);
+                return ItemInteractionResult.CONSUME;
+            }
             chair.setWear(0);
             stack.consume(1, player);
             level.playSound(null, pos, com.coolfreeze23.headinajar.fx.HouseSounds.NEW_BLADE.get(), SoundSource.BLOCKS, 1, 1.2f);

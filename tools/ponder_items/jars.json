@@ -1,0 +1,243 @@
+{
+  "hop_springs": {
+    "title": ["Getting around in short hops","Como se deslocar aos pulos"],
+    "links": ["wheels","spider_legs","propeller"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:piston","show","Put a piston above copper, slime below and an iron ingot on each side.","Coloque um pistão sobre o cobre, uma bola de slime embaixo e ferro dos dois lados."],
+      ["@jar","hop_springs","equip","As a jar, open the Jar menu (default J) and slide the springs into a free slot.","Como pote, abra o Menu do pote (J por padrão) e encaixe as molas numa vaga."],
+      ["@jar","minecraft:redstone","power","One redstone dust in the feed slot adds up to 5,000 FE. Each hop costs 100.","Um pó de redstone no alimentador dá até 5.000 FE. Cada salto custa 100."],
+      ["@jar","hop_springs","move","Hold a movement key. The next hop starts as soon as you land.","Segure uma tecla de movimento. Assim que você pousar, o pote pula de novo."],
+      ["@jar","wheels","warn","No bounce? Raise the wheels and remove Spider Legs. Both override automatic hops.","Sem pulos? Recolha as Rodinhas e retire as Pernas de Aranha. Ambas impedem o pulo automático."]
+    ]
+  },
+  "propeller": {
+    "title": ["Taking off in a jar","Como decolar de pote"],
+    "links": ["hop_springs","water_jet","charging_dock"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:feather","show","Feathers at corners, copper at centre, redstone below. Fill the gaps with iron.","Penas nos cantos, cobre no centro e redstone embaixo. Complete as lacunas com ferro."],
+      ["@jar","propeller","equip","Fit the Propeller in the Jar menu (J). Check the charge bar before takeoff.","Instale a Hélice no Menu do pote (J). Confira a barra de carga antes de decolar."],
+      ["@jar","propeller","move","With the wheels up, tap Jump twice quickly. Hold Jump to gain height.","Com as Rodinhas recolhidas, aperte Pular duas vezes rápido. Segure Pular para subir."],
+      ["@jar","minecraft:redstone","power","Flight uses 25 FE per tick, even when hovering. Hold Sneak to descend.","Voar gasta 25 FE por tick, até parado no ar. Segure Agachar para descer."],
+      ["charging_dock","propeller","warn","Descend onto a powered Dock before the bar empties. Landing ends the flight.","Desça sobre uma Base de Recarga com energia antes de zerar a carga. Pousar encerra o voo."]
+    ]
+  },
+  "manipulator_arm": {
+    "title": ["Opening your first chest as a jar","Como abrir um baú de pote"],
+    "links": ["wheels","drill_bit","magnet"],
+    "steps": [
+      ["minecraft:crafting_table","manipulator_arm","take","Put redstone left of copper. Add iron above, below and at the top right.","Ponha redstone à esquerda do cobre. Ferro acima, abaixo e no canto superior direito."],
+      ["@jar","manipulator_arm","equip","Swap to your jar (Home). Open the Jar menu (J) and shift-click the arm.","Passe ao pote (Home). Abra o Menu do pote (J) e clique no braço segurando Shift."],
+      ["@jar","minecraft:redstone","feed","A flat jar loses its grip. Add redstone dust to the feed slot.","Sem carga, o pote fica sem jeito. Coloque pó de redstone no alimentador."],
+      ["minecraft:chest","manipulator_arm","use","Close the menu. Use the chest empty-handed. You can pick up loose items too.","Feche o menu. Use o baú de mão vazia. Agora também pode apanhar itens do chão."],
+      ["@jar","drill_bit","show","Breaking or placing a block costs 200 FE. Fit a Drill Bit for faster digging.","Quebrar ou colocar um bloco custa 200 FE. Instale a Broca para cavar mais rápido."]
+    ]
+  },
+  "telekinesis": {
+    "title": ["Moving a cow without a lead","Como mover uma vaca sem laço"],
+    "links": ["lacrimal_laser","manipulator_arm","charging_dock"],
+    "steps": [
+      ["@jar","telekinesis","equip","Dismount first. Fit Telekinesis in the Jar menu (J). Keep redstone handy.","Desmonte. Instale a Telecinese no Menu do pote (J). Tenha redstone à mão."],
+      ["@cow","telekinesis","show","Aim at a cow within 16 blocks. When teal brackets appear, press Ability (R).","Mire numa vaca a até 16 blocos. Ao ver os cantos azul-petróleo, aperte Habilidade (R)."],
+      ["@cow","telekinesis","move","Look up to raise the cow, then turn slowly. Watch the line from your goggles.","Olhe para cima para erguer a vaca. Vire devagar e siga a linha que sai dos óculos."],
+      ["@jar","minecraft:redstone","power","The grab costs 500 FE, then 1,000 FE per second. Empty jars let go.","Pegar custa 500 FE, mais 1.000 FE por segundo. Sem carga, o pote solta a vaca."],
+      ["@cow","telekinesis","success","Ability sets it down. Attack throws it for 2,000 FE. HR recommends the first.","Habilidade põe no chão. Atacar arremessa por 2.000 FE. O RH recomenda a primeira opção."]
+    ]
+  },
+  "drill_bit": {
+    "title": ["Mining with two module slots","Como minerar com dois módulos"],
+    "links": ["manipulator_arm","night_lens","reinforced_life_support_jar"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:diamond","show","Stack diamond, gold and copper. Put an iron ingot on each side of the copper.","Faça uma coluna de diamante, ouro e cobre. Ponha um lingote de ferro de cada lado do cobre."],
+      ["@jar","manipulator_arm","equip","In the Jar menu (J), fit a Manipulator Arm first. Keep the jar charged.","No Menu do pote (J), instale primeiro um Braço Manipulador. Mantenha o pote carregado."],
+      ["@jar","drill_bit","equip","Put the Drill Bit into a second open slot. The arm still does the digging.","Coloque a Broca em outra vaga. É o braço que continua cavando."],
+      ["minecraft:stone","minecraft:iron_pickaxe","show","Hold a suitable pickaxe and use Attack on the stone. Usual tool rules apply.","Segure uma picareta adequada e use Atacar na pedra. Valem as regras normais da ferramenta."],
+      ["minecraft:stone","minecraft:cobblestone","take","The bit digs six times faster than the arm alone. Each block still costs 200 FE.","Com a Broca, o braço cava seis vezes mais rápido. Cada bloco ainda custa 200 FE."]
+    ]
+  },
+  "armor_plating": {
+    "title": ["Adding armour under the glass","Como reforçar o vidro por dentro"],
+    "links": ["glass_patch","shock_lid","hat_mount"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:iron_ingot","show","Surround one copper ingot with eight iron ingots to make Armour Plating.","Cerque um lingote de cobre com oito lingotes de ferro para fazer a Blindagem."],
+      ["@jar","armor_plating","equip","Fit the plate in the Jar menu (J). Gain six armour and two toughness for free.","Instale a placa no Menu do pote (J). Ganhe seis de armadura e dois de resistência sem custo."],
+      ["@jar","minecraft:glass_pane","warn","Watch the glass bar. The jar absorbs hits first, then armour protects the head.","Confira a barra de vidro. O pote absorve golpes primeiro. Depois a armadura protege a cabeça."],
+      ["@jar","glass_patch","feed","Feed a Glass Patch to restore up to five glass points. The plate stays fitted.","Ponha um Remendo de Vidro no alimentador para repor até 5 pontos sem tirar a Blindagem."]
+    ]
+  },
+  "heat_shield": {
+    "title": ["Keeping glass cool around magma","Como manter o vidro frio no magma"],
+    "links": ["charging_dock","glass_patch","saline_recycler"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:magma_cream","show","Place copper in the centre, blaze powder in the corners and magma cream between.","Ponha cobre no centro, pó de blaze nos cantos e creme de magma nos espaços restantes."],
+      ["@jar","heat_shield","equip","Fit the Heat Shield in the Jar menu (J) before crossing hot ground.","Instale o Escudo Térmico no Menu do pote (J) antes de atravessar terreno quente."],
+      ["minecraft:magma_block","heat_shield","success","With charge, magma, fire and lava cannot hurt the jar. It also puts out flames.","Com carga, o escudo apaga as chamas e protege o pote de magma, fogo e lava."],
+      ["@jar","minecraft:redstone_block","warn","In lava the shield spends 100 FE per tick. Keep redstone handy for the feed slot.","Na lava, o escudo gasta 100 FE por tick. Tenha redstone à mão para o alimentador."]
+    ]
+  },
+  "night_lens": {
+    "title": ["Seeing down a dark shaft","Como enxergar no fundo da mina"],
+    "links": ["spider_legs","drill_bit","collar_night_optics"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:golden_carrot","show","Glass over copper, a golden carrot below, a gold nugget on either side of copper.","Vidro sobre cobre, cenoura dourada embaixo e uma pepita de ouro de cada lado do cobre."],
+      ["@jar","night_lens","equip","Drag the Night Lens into a free slot in the Jar menu (J). No switch required.","Arraste a Lente Noturna para um espaço livre no Menu do pote (J). Ela liga sozinha."],
+      ["@jar","night_lens","success","Night Vision refreshes automatically in the jar. The lens consumes no charge.","A Visão Noturna se renova sozinha no pote. A lente não consome carga."],
+      ["@body","collar_night_optics","show","Exploring in your linked body? Fit Night Optics to the Collar Cam for that view.","Vai explorar no corpo conectado? Instale a Óptica Noturna na Câmera de Colar para essa visão."]
+    ]
+  },
+  "magnet": {
+    "title": ["Collecting drops without a hand","Como coletar itens sem mãos"],
+    "links": ["manipulator_arm","telekinesis","wheels"],
+    "steps": [
+      ["minecraft:crafting_table","magnet","take","Redstone at top left, lapis at top right. Cup the copper in three iron ingots.","Redstone no alto à esquerda, lápis-lazúli à direita. Três lingotes de ferro cercam o cobre."],
+      ["@jar","magnet","equip","Fit the Magnet in the Jar menu (J). It works with an empty battery and no arm.","Instale o Ímã no Menu do pote (J). Funciona mesmo sem carga e sem braço."],
+      ["@jar","minecraft:iron_ingot","feed","Approach a dropped item. Within six blocks, it slides towards the jar.","Aproxime-se de um item no chão. A até seis blocos de distância, ele desliza até o pote."],
+      ["@jar","minecraft:iron_ingot","warn","Items staying put? Wait out the pickup delay and free an inventory slot.","O item não sai do lugar? Espere o prazo de coleta e libere espaço no inventário."]
+    ]
+  },
+  "water_jet": {
+    "title": ["Swimming out of the reservoir","Como sair do reservatório a nado"],
+    "links": ["wheels","propeller","collar_waterproof_seal"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:prismarine_shard","show","Kelp over copper, prismarine shards on each side. Redstone between iron below.","Alga sobre o cobre e fragmentos de prismarinho dos lados. Embaixo, redstone entre dois ferros."],
+      ["@jar","water_jet","equip","Fit the Water Jet in the Jar menu (J). Feed it redstone before getting wet.","Instale o Jato d'água no Menu do pote (J). Adicione redstone antes de se molhar."],
+      ["@jar","minecraft:water_bucket","move","Hold a movement key in water. Swim at 2.5× speed or hop along the bottom.","Segure uma tecla de movimento na água. Nade 2,5 vezes mais rápido ou pule pelo fundo."],
+      ["@jar","wheels","warn","Swimming drains about 50 FE per tick. Fit Wheels for the walk home.","Nadar gasta cerca de 50 FE por tick. Instale Rodinhas para voltar por terra."]
+    ]
+  },
+  "suction_cups": {
+    "title": ["Climbing a straight wall","Como escalar uma parede"],
+    "links": ["spider_legs","hop_springs","wheels"],
+    "steps": [
+      ["@jar","spider_legs","equip","In the Jar menu (J), fit Spider Legs, Hop Springs or Wheels to reach the wall.","No Menu do pote (J), instale Pernas de Aranha, Molas ou Rodinhas para chegar à parede."],
+      ["@jar","suction_cups","equip","Fit Suction Cups in a second slot. They need some charge but draw none themselves.","Encaixe as Ventosas em outra vaga. Elas precisam de carga, mas não gastam energia."],
+      ["minecraft:stone_bricks","suction_cups","show","Face the wall and hold Forward. The cups reset your fall distance on contact.","Vire para a parede e segure Avançar. Ao tocar nela, as Ventosas zeram a distância de queda."],
+      ["@jar","suction_cups","move","Keep pressing forward to climb. Hold Sneak against the wall to pause halfway.","Continue avançando para subir. Segure Agachar contra a parede para parar no meio."]
+    ]
+  },
+  "spider_legs": {
+    "title": ["Stepping up a full block","Como subir um bloco inteiro"],
+    "links": ["servo","suction_cups","spider_walker_chassis"],
+    "steps": [
+      ["minecraft:crafting_table","servo","show","Centre a Servo between two Surgical Steel Ingots. Put string in all four corners.","Ponha um Servo entre dois Lingotes de Aço Cirúrgico no centro e linha nos quatro cantos."],
+      ["@jar","spider_legs","equip","Install Spider Legs in the Jar menu (J). Feed redstone if the bar is empty.","Instale as Pernas de Aranha no Menu do pote (J). Sem carga? Use redstone no alimentador."],
+      ["minecraft:stone","spider_legs","show","Approach a one-block ledge with the wheels up. Keep holding Forward.","Com as Rodinhas recolhidas, aproxime-se de um degrau de um bloco. Continue avançando."],
+      ["@jar","spider_legs","move","The legs step up by themselves. For taller walls, fit Suction Cups too.","As pernas sobem o degrau sozinhas. Para paredes mais altas, instale também as Ventosas."]
+    ]
+  },
+  "speaker_grille": {
+    "title": ["Giving the jar a voice","Como dar voz ao pote"],
+    "links": ["neuro_copper_wire","hat_mount","supervisors_whistle"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:note_block","show","Set a note block between two Neuro-Copper Wires. Put three iron bars on top.","Coloque um bloco musical entre dois Fios de Neurocobre. Ponha três grades de ferro acima."],
+      ["@jar","speaker_grille","equip","Install the Speaker Grille in the Jar menu (J), then send a chat message.","Instale a Grade de Alto-falante no Menu do pote (J). Envie uma mensagem no chat."],
+      ["@jar","minecraft:paper","success","Your words float over the lid for five seconds. Try “I am here for the meeting.”","Sua fala flutua sobre a tampa por cinco segundos. Tente “Vim para a reunião.”"],
+      ["@jar","speaker_grille","show","Only the first 60 characters fit overhead. Management applauds brevity.","Só os primeiros 60 caracteres cabem sobre o pote. A diretoria agradece a brevidade."],
+      ["@worker","supervisors_whistle","use","Use a Supervisor’s Whistle on your staff. The grille lets a jar whistle too.","Use um Apito do Supervisor na sua equipe. Com a grade, até um pote consegue apitar."]
+    ]
+  },
+  "saline_recycler": {
+    "title": ["Making saline last twice as long","Como fazer o soro durar o dobro"],
+    "links": ["saline_bottle","saline_mixer","life_support_cradle"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:hopper","show","Set a hopper between glass blocks. Below, flank a Servo with Neuro-Copper Wire.","Ponha um funil entre dois vidros. Abaixo, um Servo entre dois Fios de Neurocobre."],
+      ["@jar","saline_recycler","equip","Fit the Recycler in the Jar menu (J). With charge it halves saline use.","Instale o Reciclador no Menu do pote (J). Com carga, o consumo de soro cai pela metade."],
+      ["@jar","minecraft:redstone","power","Leave your head at home. It now uses 1 mB every 24 seconds by default.","Deixe a cabeça em casa. Por padrão, agora o pote usa 1 mB a cada 24 segundos."],
+      ["@jar","saline_bottle","feed","Running low? Each saline bottle in the feed slot restores up to 250 mB.","Pouco soro? Cada frasco de soro no alimentador repõe até 250 mB."]
+    ]
+  },
+  "shock_lid": {
+    "title": ["Making the lid answer back","Como fazer a tampa revidar"],
+    "links": ["armor_plating","heat_shield","glass_patch"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:lightning_rod","show","Line up three lightning rods above a redstone block flanked by Neuro-Copper Wire.","Alinhe três para-raios sobre um bloco de redstone com um Fio de Neurocobre de cada lado."],
+      ["@jar","shock_lid","equip","Fit the Shock Lid in the Jar menu (J). Each zap needs 500 FE.","Instale a Tampa de Choque no Menu do pote (J). Cada choque custa 500 FE."],
+      ["@zombie","shock_lid","move","A melee hit triggers a jolt that deals three damage and pushes the attacker back.","Um golpe corpo a corpo ativa um choque que causa 3 de dano e empurra o agressor para trás."],
+      ["@jar","glass_patch","warn","The hit still counts. Check the glass bar after the fight and patch any cracks.","O golpe ainda conta. Confira a barra de vidro depois do encontro e remende as rachaduras."]
+    ]
+  },
+  "self_righting_gyro": {
+    "title": ["Keeping the horizon level","Como manter o horizonte no lugar"],
+    "links": ["wheels","armor_plating","replacement_blade"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:compass","show","Place a compass in the centre. Put a gold ingot on each side, above and below.","Ponha uma bússola no centro. Coloque um lingote de ouro de cada lado, acima e abaixo."],
+      ["@jar","self_righting_gyro","equip","Upside down after surgery? Fit the Gyro in the Jar menu (J) to level the view.","De ponta-cabeça após a cirurgia? Instale o Giroscópio no Menu do pote (J) para nivelar."],
+      ["@jar","self_righting_gyro","success","The jar also resists knockback without spending charge. No balancing act required.","O pote também resiste à repulsão sem gastar carga. Dispensa aulas de equilíbrio."],
+      ["@jar","wheels","show","Tipped over on purpose? Press Jar wheels again (default V) to sit upright.","Tombou o pote de propósito? Aperte Rodinhas de novo (V por padrão) para ficar em pé."]
+    ]
+  },
+  "hub_antenna": {
+    "title": ["Getting more range from your goggles","Como ampliar o alcance dos óculos"],
+    "links": ["relay_goggles","collar_antenna_whip","relay_mast"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:lightning_rod","show","Lightning rod over wire over a Synapse Chip. Flank the chip with Surgical Steel.","Alinhe um para-raios, um fio e um Chip Sináptico. Ponha aço cirúrgico dos dois lados do chip."],
+      ["@jar","hub_antenna","equip","Open the Jar menu (J) and fit the Hub Antenna before swapping to your body.","Abra o Menu do pote (J) e instale a Antena Central antes de voltar ao corpo."],
+      ["@jar","relay_goggles","power","With charge, range grows by 50%. At default settings Mk I reaches 72 blocks.","Com carga, o alcance aumenta 50%. Por padrão, os óculos Mk I passam de 48 para 72 blocos."],
+      ["@body","collar_cam","move","Press Swap (default Home) to return to your body. Watch the link bar as you walk.","Aperte Trocar (Home por padrão) para voltar ao corpo. Observe a barra de conexão ao andar."],
+      ["@jar","minecraft:redstone","warn","The bonus ends at zero charge. Feed redstone to your jar before a long trip.","Com a carga zerada, o bônus acaba. Abasteça o pote com redstone antes de uma viagem longa."]
+    ]
+  },
+  "life_sign_monitor": {
+    "title": ["Checking on your idle body","Como acompanhar a vida do corpo"],
+    "links": ["body_recall_beacon","collar_cam","life_support_jar"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:glistering_melon_slice","show","Place a glistering melon slice between two Neuro-Copper Wires.","Ponha uma fatia de melancia reluzente entre dois Fios de Neurocobre."],
+      ["minecraft:crafting_table","minecraft:redstone","show","On the row below, put redstone between two Surgical Steel Ingots.","Na linha de baixo, ponha redstone entre dois Lingotes de Aço Cirúrgico."],
+      ["@jar","life_sign_monitor","equip","As a jar, fit the Life Sign Monitor in the Jar menu (J). It needs no charge.","Como pote, instale o Monitor de Sinais Vitais no Menu do pote (J). Ele dispensa carga."],
+      ["@body","life_sign_monitor","show","Stay near your idle body. Outside loaded chunks the last reading stays frozen.","Fique perto do corpo parado. Fora da área carregada, a última leitura fica congelada."],
+      ["@jar","life_sign_monitor","success","Look above the glass bar. Green shows current health. A red zero means death.","Olhe acima da barra de vidro. Em verde, a vida atual do corpo. Zero em vermelho indica morte."]
+    ]
+  },
+  "hat_mount": {
+    "title": ["Dressing for the job","Como se vestir para o cargo"],
+    "links": ["surgical_steel_ingot","hard_hat","speaker_grille"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:leather_helmet","show","Craft the mount by placing a leather cap between two Surgical Steel Ingots.","Faça o suporte colocando um capuz de couro entre dois Lingotes de Aço Cirúrgico."],
+      ["@jar","hat_mount","equip","Fit the Hat Mount in the Jar menu (J). Close the menu to reach your helmet.","Instale o Suporte de Chapéu no Menu do pote (J). Feche o menu para pegar o capacete."],
+      ["@jar","hard_hat","equip","Open your inventory and equip a helmet in the usual head slot. Try a Hard Hat.","Abra o inventário e equipe um capacete no espaço da cabeça. Experimente o Capacete de Obra."],
+      ["@jar","hard_hat","success","Switch to third person. The helmet sits on the lid. Safety has signed off.","Mude para a terceira pessoa. O capacete fica sobre a tampa. A segurança aprovou."]
+    ]
+  },
+  "cortex_coprocessor": {
+    "title": ["Catching one wrong DNA call","Como corrigir uma base do DNA"],
+    "links": ["synapse_chip","dna_sequencer","mecha_target_lock"],
+    "steps": [
+      ["@jar","cortex_coprocessor","equip","Fit the Coprocessor in the Jar menu (J). Keep some charge in the jar.","Instale o Coprocessador no Menu do pote (J). Mantenha alguma carga no pote."],
+      ["dna_sequencer","dna_fraction","show","As a jar, load a DNA Fraction into a powered Sequencer. Turn Auto off.","Como pote, ponha uma Fração de DNA no Sequenciador ligado. Desative o modo Auto."],
+      ["dna_sequencer","cortex_coprocessor","success","Call all 12 bases with A, C, G and T. The chip forgives one mistake per read.","Use A, C, G e T para indicar as 12 bases. O chip perdoa um erro por leitura."],
+      ["@mech","cortex_coprocessor","show","In a powered mecha, it also nudges your aim towards nearby hostiles.","Num mecha com bateria, ele também ajusta sua mira na direção de inimigos próximos."]
+    ]
+  },
+  "lacrimal_laser": {
+    "title": ["Testing your tear ducts","Como testar os canais lacrimais"],
+    "links": ["lens","telekinesis","charging_dock"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:ghast_tear","show","Place a lens above a copper ingot and a ghast tear on either side of the copper.","Coloque uma lente sobre um lingote de cobre e uma lágrima de ghast de cada lado do cobre."],
+      ["@jar","lacrimal_laser","equip","Leave your host or cockpit first. Fit the Lacrimal Laser in the Jar menu (J).","Saia do hospedeiro ou da cabine. Instale o Laser Lacrimal no Menu do pote (J)."],
+      ["@zombie","lacrimal_laser","show","Face a mob within eight blocks. Press Secondary (mouse button 5 by default).","Olhe para uma criatura a até oito blocos. Aperte Secundária (botão 5 do mouse por padrão)."],
+      ["@zombie","lacrimal_laser","success","The first creature in view takes two hearts of damage. Walls stop the tears.","A primeira criatura na mira sofre dois corações de dano. Paredes detêm as lágrimas."],
+      ["@jar","minecraft:redstone","warn","Each shot costs 1,500 FE, even a miss. Give the goggles one second to recover.","Cada disparo custa 1.500 FE, mesmo se errar. Dê um segundo para os óculos se recuperarem."]
+    ]
+  },
+  "body_recall_beacon": {
+    "title": ["Calling your body back on foot","Como chamar seu corpo de volta a pé"],
+    "links": ["life_sign_monitor","collar_cam","wheels"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:bell","show","Set a bell over Neuro-Copper Wire. Put a copper ingot on each side of the wire.","Ponha um sino sobre um Fio de Neurocobre. Coloque um lingote de cobre de cada lado do fio."],
+      ["@jar","body_recall_beacon","equip","Fit the Beacon in the Jar menu (J). Keep your body nearby in this dimension.","Instale o Farol no Menu do pote (J). Mantenha o corpo por perto na mesma dimensão."],
+      ["@body","body_recall_beacon","move","Move your jar away. Your body follows on foot until it gets within three blocks.","Afaste o pote. Seu corpo segue a pé até ficar a menos de três blocos de você."],
+      ["@body","minecraft:redstone","power","Walking costs 10 FE/t. Your body stops at fire, lava and drops over three blocks.","Andar custa 10 FE/t. O corpo para diante de fogo, lava e quedas de mais de três blocos."],
+      ["@jar","body_recall_beacon","warn","Stranded? Check /headoffice status. In jar form, open J and check the Courier fee.","Preso? Use /headoffice status. Como pote, abra o menu com J e veja a taxa do Entregador."]
+    ]
+  },
+  "wheels": {
+    "title": ["Driving and rolling home","Como voltar para casa sobre rodas"],
+    "links": ["manipulator_arm","hop_springs","charging_dock","self_righting_gyro"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:black_dye","show","Place copper between two black dyes. Put an iron nugget above each dye.","Ponha cobre entre dois corantes pretos. Coloque uma pepita de ferro sobre cada corante."],
+      ["@jar","wheels","equip","Swap to your jar (Home). Fit Wheels in the Jar menu (J). Feed redstone dust.","Passe ao pote (Home). Instale as Rodinhas no Menu do pote (J). Adicione pó de redstone."],
+      ["@jar","wheels","move","Close the menu. Press Jar wheels (default V), then use the movement keys.","Feche o menu. Aperte Rodinhas (V por padrão) e use as teclas de movimento."],
+      ["@jar","wheels","show","Driving uses 10 FE per tick. Fold the wheels with V to use Hop Springs.","Rodar gasta 10 FE por tick. Recolha as rodas com V para usar as Molas."],
+      ["@jar","minecraft:redstone","warn","Out of charge? The same key tips the jar for a slow roll. Press again to sit up.","Sem carga? A mesma tecla tomba o pote para rolar devagar. Aperte de novo para ficar em pé."]
+    ]
+  }
+}

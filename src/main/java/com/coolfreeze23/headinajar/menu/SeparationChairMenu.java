@@ -9,10 +9,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** The chair's console: four input slots, the checklist and Form 27-B. */
 public class SeparationChairMenu extends AbstractContainerMenu {
@@ -22,6 +22,25 @@ public class SeparationChairMenu extends AbstractContainerMenu {
     private final SeparationChairBlockEntity chair;
     private final ContainerData data;
     private final BlockPos pos;
+    private final DataSlot botchChance;
+
+    /** The same order as the chair's payment checks, after patient and clearance checks. */
+    public enum Step {
+        RUNNING, ALREADY, BLOCKED, POWER,
+        JAR(SeparationChairBlockEntity.SLOT_JAR), GOGGLES(SeparationChairBlockEntity.SLOT_GOGGLES),
+        COLLAR(SeparationChairBlockEntity.SLOT_COLLAR), SALINE(SeparationChairBlockEntity.SLOT_SALINE),
+        SIT, READY;
+
+        public final int slot;
+
+        Step() {
+            this(-1);
+        }
+
+        Step(int slot) {
+            this.slot = slot;
+        }
+    }
 
     /** Client side. */
     public SeparationChairMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
@@ -41,10 +60,24 @@ public class SeparationChairMenu extends AbstractContainerMenu {
         }
         for (int col = 0; col < 9; col++) addSlot(new net.minecraft.world.inventory.Slot(inventory, col, 8 + col * 18, 156));
         addDataSlots(data);
+        // Risk depends on this viewer's previous procedures, not the chair alone.
+        botchChance = addDataSlot(new DataSlot() {
+            private int synced;
+
+            @Override
+            public int get() {
+                return inventory.player instanceof ServerPlayer sp ? SeparationChairBlockEntity.botchChance(sp, wear()) : synced;
+            }
+
+            @Override
+            public void set(int value) {
+                synced = value;
+            }
+        });
     }
 
     /** A part slot: locked from the signature to the end of the operation, so nothing leaves before the cut uses it. */
-    private class PartSlot extends SlotItemHandler {
+    private class PartSlot extends MachineMenu.MachineSlot {
         PartSlot(ItemStackHandler items, int index, int x, int y) {
             super(items, index, x, y);
         }
@@ -93,6 +126,31 @@ public class SeparationChairMenu extends AbstractContainerMenu {
         return data.get(2);
     }
 
+    public int botchChance() {
+        return botchChance.get();
+    }
+
+    public int salineNeeded() {
+        return Math.max(0, SeparationChairBlockEntity.SALINE_NEEDED - getSlot(SeparationChairBlockEntity.SLOT_SALINE).getItem().getCount());
+    }
+
+    public BlockPos obstruction() {
+        if (chair == null || chair.getLevel() == null) return null;
+        return SeparationChairBlockEntity.blockedAt(chair.getLevel(), pos, chair.facing());
+    }
+
+    public Step nextStep(Player viewer) {
+        if (opTick() >= 0) return Step.RUNNING;
+        if (viewer.getData(ModRegistry.JAR_STATE).form().isDecapitated()) return Step.ALREADY;
+        if (obstruction() != null) return Step.BLOCKED;
+        if (energy() < SeparationChairBlockEntity.energyCost()) return Step.POWER;
+        if (!getSlot(Step.JAR.slot).hasItem()) return Step.JAR;
+        if (!getSlot(Step.GOGGLES.slot).hasItem()) return Step.GOGGLES;
+        if (!getSlot(Step.COLLAR.slot).hasItem()) return Step.COLLAR;
+        if (salineNeeded() > 0) return Step.SALINE;
+        return viewerSeated(viewer) ? Step.READY : Step.SIT;
+    }
+
     /** Whether the viewer is the one sitting in this chair. */
     public boolean viewerSeated(Player player) {
         return player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.SeatEntity seat && seat.chairPos().equals(pos);
@@ -105,12 +163,13 @@ public class SeparationChairMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        // A merge into an existing saline stack can otherwise bypass PartSlot.mayPlace.
+        if (chair != null && chair.running()) return ItemStack.EMPTY;
         var slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
         if (index < 4) {
-            if (chair != null && chair.running()) return ItemStack.EMPTY;
             if (!moveItemStackTo(stack, 4, slots.size(), true)) return ItemStack.EMPTY;
         } else {
             boolean moved = false;

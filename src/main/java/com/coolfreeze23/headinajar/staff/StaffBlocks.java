@@ -67,6 +67,7 @@ public final class StaffBlocks {
         head.firstLook();
         if (fresh) Staff.numbered(by, f);
         show(head, f);
+        com.coolfreeze23.headinajar.Advance.grant(by, "head_stationed");
         com.coolfreeze23.headinajar.clarity.Memos.send(by, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_HEAD_PLACED);
     }
 
@@ -260,6 +261,7 @@ public final class StaffBlocks {
         Staff.write(head, f);
         station.setChanged();
         if (fresh) Staff.numbered(by, f);
+        com.coolfreeze23.headinajar.Advance.grant(by, "head_stationed");
         if (station instanceof Badged badged) badged.setBadge(colour(level, f));
     }
 

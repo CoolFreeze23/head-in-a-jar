@@ -60,6 +60,8 @@ they held is kept.
 
 Face the Pile and place the [chair](chair.md#what-it-needs) on the ground directly in front of its base. Leave room on the patient’s left for the tray. Watch the chair’s power bar. The Pile can read zero while transferring energy.
 
+**In the prerelease**, aim at the ground while holding the chair. A tick beside the bolt confirms contact with the Pile. A red X marks a block to clear.
+
 - It burns 20 FE a tick into its own 50,000 FE store, and shares it evenly, up to 1,000 FE a tick each, among the
   machines touching its lower half. **Use** it with an empty hand to see its charge and fuel.
 - At work the handle turns the press screw a quarter at a time, a spark jumps the terminals, the meat smokes a little

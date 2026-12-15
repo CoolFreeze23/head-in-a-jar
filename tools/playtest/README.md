@@ -39,14 +39,28 @@ python -B tools/playtest/run.py controls "$lab/controls"
 python -B tools/playtest/run.py survey "$lab/survey"
 python -B tools/playtest/run.py review "$lab/review"
 python -B tools/playtest/run.py signing "$lab/signing"
+python -B tools/playtest/run.py onboarding "$lab/onboarding"
+python -B tools/playtest/run.py materials "$lab/materials"
+python -B tools/playtest/run.py discovery "$lab/discovery"
+python -B tools/playtest/run.py discovery_ui "$lab/discovery_ui"
+python -B tools/playtest/run.py ponder "$lab/ponder"
 python -B tools/playtest/run.py patchouli "$lab/patchouli"
 ```
 
 Run the last command in the Patchouli copy. Use `--offline` with an already populated Gradle cache. Read `report.txt`, the client log and screenshots for each scenario. A successful process exit alone does not verify a screen.
 
 - **Controls** checks the opening book in both languages, recipe placement with a potion and then water, and one post-death recovery message. Look for zero output and a disabled craftable filter with only a healing potion, then two saline bottles with water. Verify that no replacement book appears automatically.
+- **Materials** uses twelve named shots in a fresh flat world. Run the same script for each build with separate session folders, the same resolution and the same client settings. Compare the chair, occupied jar and Pile at a distance, in close-up, at night and by lantern light. Check the hotbar and the free jar separately. Keep these screenshots out of survival scoring.
+- **Onboarding** stages a two-by-two blend recipe, the five training scenes, machine panels and signing. Check that the iron clue survives an early visit and disappears after steel. Read each sign, inspect the ghost items, then compare the empty aisle with a blocked ceiling. Check that releasing Sign halfway cancels it. These are operator screenshots. They do not show what an unprompted player will notice.
 - **Review** stages a Pile tooltip, two potion types, placement from the recipe book, a satchel pickup and a carried swap. Inspect the actual tooltip, output, pickup hint, body spacing and successful return. This footage is an operator demonstration, excluded from scoring.
 - **Signing** shows the revised Pile warning, the steel advancement, empty sequencer and a stocked chair. Inspect the terms on hover, an unobstructed progress bar while held, terms again after cancellation and a completed signature. Check the Pile and sequencer in both languages.
+- **Discovery** is a staged walkthrough in a separate flat world, excluded from survival scoring. The runner sets 1280 × 720 and GUI scale 2. Check the folded corner after reopening Orientation Day, all seven results for `27-B`, the Servo quantities and the chair recipe. Compare both fittings with the empty table after expiry. Inspect the tray and overhead warnings, rear Pile contact, chair screen, all five demonstrations and the first five Creative rows. The runner checks the bookmark file, screens, supply responses and screenshot files. It cannot tell whether the pictures look right.
+- **Discovery UI** repeats the first bookmark, then clears it at GUI scale 3. Check both instructions below the advancement panel. Verify that aiming at the crafting table shows no chalk and opens the table. Aiming at stone should show a footprint that matches where the chair lands.
+- **Ponder** takes about 150 seconds after entering a fresh Survival world. Use English, 1280 × 720, GUI scale 2, the default W binding and a closed recipe book. The script stages six workshop items and eight frames. It checks each W transition, the visible Related buttons against `guide.json`, the frame tag round trip, 80 named screenshots and 41 short timing logs. Inspect the pictures separately.
+  1. Compare the chair’s prompt and W progress with the first recipe page. Hovering and clicking the first Related icon should lead to the Excision Head. Check the return to the chair, then the two right-arrow clicks for placement and signing. Look for the green clearance outline and the jar on the tray.
+  2. Check the steel recipe, Pile fuel and power, rolling jar, cow and blood sample, and the pig beside the Time Clock. For each of the eight frames compare the `drive` and `motion` poses and inspect the intervening strip. On Wheelhouse, verify the Gantry and frames tag lists the other frames and Backspace returns to the chapter.
+  3. The `_tNNNN` suffix records the client tick requesting each screenshot. Match it to `INPUT` in the report and the tick column in `recording/*/frames.csv`. Milliseconds start at zero in each strip. Timeline clicks skip ahead, so these samples cannot establish uninterrupted playback or reading time.
+  4. Check packaging separately. First test the built JAR without loose Ponder or Flywheel libraries, then with Create installed. Verify the mod list contains one copy of each library.
 - **Survey** tests valid normal-world starts for seeds 10000 through 10023. Record nearest branch type, distance and misses within 1,024 blocks. Distances are horizontal from the climate spawn target to structure locate coordinates. Check terrain, visibility, barrel loot and buttons separately in play.
 - **Patchouli** shows both spreads of Welcome and Shopping List in both languages. Use a full resource reload for language changes. Inspect for clipping, broken links or a fallback page. Wait for the steel memo and check both translations. Check the written edition and previously issued books separately.
 - **GameTests** cover the core progression and the new saline, death, Pile and carried-swap paths. Check ownership, saved-state reload, small jars, blocked space, diagonals, potions in either grid, shift-clicks and a replaced recipe. Confirm the expected count for the selected integration profile and zero required failures.
@@ -129,3 +143,29 @@ Log elapsed time, screenshot or chapter, what the player expected, what happened
 **Judgment.** Score discoverability 25%, vanilla integration 20%, progression and balance 20%, reliability 15%, lore and identity 10%, visual and interaction polish 10%. Cite a time or a test for each finding. A pass requires at least 9.5/10 weighted, every category at least 9, all blind milestones, all required tests and zero open critical progression issues. Return failed criteria to their owner and independently retest changes. Publish the measured result even when the target is missed.
 
 **Package locally.** Inspect the JAR for required assets, mixins and translations and exclude smoke and GameTest classes. Verify the pack index, dependency hashes and exact embedded JAR. Launch the packaged JAR in a clean production profile and join a disposable world. Keep the candidate, source diff, SHA-256 sums, test record and player together. Leave the public release untouched.
+
+## Ponder motion review
+
+Run [ponder-qc.txt](ponder-qc.txt) as the smoke script with `-Dheadinajar.smoke.ponder=true`, English, a fresh flat world, 1280 × 720 and GUI scale 2. Put the packaged mod on the smoke path with its embedded dependencies. Keep the recipe book closed. Use a fresh output folder.
+
+- The opening inputs hold W on the Time Clock, follow its next arrow to Dispatch and click the tabs on Creative page 2. Compare the seven department slot lists to the registered items, allowing the copper conditions and numbered records.
+- In the report, check both `PONDER SCAN` and `PONDER MOTION SCAN`. The first checks native routes. The second replays movement one tick at a time. Inspect the raw trajectories for physical contact, heading and a zero stride after each stop. A wheel-supported jar rides above its bare collision box.
+- The rest uses `ponderstage ITEM SCENE STEP OFFSET` to seek from a zero-based step, then `pondergrab SCENE` to verify the active chapter and capture a frame. This gives one image per item and tour for visual review. Keep this separate from held-W coverage.
+- For every caption, run `python tools/playtest/ponder_all.py path/to/new-scenario.txt` after regenerating the guide. Run that scenario with the same client settings. Match each `pondergrab SCENE NUMBER` to a unique `qc_SCENE_NUMBER.png` and check the end marker. These are sampled stills. Use the moving sequences to check foot contact and timing.
+- Hover the chapter count to check the active page, titles and bound navigation keys. The walkthrough follows the first Related icon from Dispatch into Staff Lanyard. Check both the screen and the matching `PONDER OPEN` line.
+- Review the six pig strips and Spider Walker at normal speed and frame by frame. Watch the snout at both barrels, the load on the back, the whistle icon during Follow, and the feet through the wall transition. The recorder runs concurrently with the script, so keep the waits following each `frames` command.
+
+### Recipe navigation regression
+
+Run [ponder-recipe.txt](ponder-recipe.txt) with the same 1280 × 720 client settings. The script stages the chair at the white wool instruction and uses actual mouse clicks for the round trip. Check these frames together.
+
+- `chair_closed` should show the small crafting grid. In `recipe_narrow`, only the interactive grid should remain. The Servo hint and the white wool caption must have space between them. Check the department button above the grid too.
+- `linked_servo` should say “Build three Servos.” In `back_tooltip`, the pointer should be on the chair icon at bottom left. Check that `back_actual` returns to “Build your first chair.” Esc closes the entire Ponder screen.
+- For a wide comparison, use GUI scale 2, stage the same chair step, click Recipe at (35, 64) and hover the Servo at (92, 124). Close Recipe and confirm the animated grid returns. Repeat with the gantry in the Hydraulic Legs lesson to check the machine inset.
+
+### Final review order
+
+1. **Lesson authors** split the nine departments across the workshop, clinic and jar team, the network, staff and lab team, and the garage, drive and equipment team. Check both languages against live recipes, ingredient quantities, default key bindings, resource costs, successful actions and recovery after failure. Follow the arrows from steel to surgery and back to a body, then follow the alternate items without opening a book.
+2. **Rendering and gameplay reviewers** check the same actions from outside the lesson. Run `python -B tools/check_model_faces.py`, compare rest and moving joints in the game, and inspect world-space glass and lighting from multiple angles. Check that the player's distance from world spawn does not change a Ponder prop. Compare predicted chair placement with Use on a clear floor and on a vanilla control. Run the packaged server GameTests and the full caption sweep separately.
+3. **One independent judge** gets the resulting build, logs and captured screens. Try a recipe ingredient link, a second-page shortcut, a long route and a compact department page. Inspect whether each lesson actually shows the outcome it describes. Return defects with the subject, step, camera and evidence file. A successful timeline seek says nothing about the pixels it produced.
+4. **The lead** checks each finding against the implementation, reruns affected cases, and records the artifact hash, supported configurations, outstanding risks and exact coverage. Keep original failure shots alongside the corrected ones. Distinguish direct timeline seeks, live input, scripted setup and survival play.

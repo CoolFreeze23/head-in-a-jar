@@ -33,7 +33,7 @@ when it is short of power, dark when empty, and red when it refuses. Open its sc
 **Mecha Plating** comes 2 at a time from 8 Surgical Steel Ingot around 1 Iron Block. It goes into the Gantry, most frames
 and many modules, and it is how a mecha is patched (see *Damage and repair*).
 
-**Use** the Gantry to open its screen:
+**Use** the Gantry to open its screen. In the prerelease, the Gantry shows one step at a time. If it asks for legs, hover over the prompt to see which modules let you walk. A red outline marks a misplaced module.
 
 - The frame goes in the top-left slot, Mecha Plating under it. Then up to 16 module slots, in rows of six. Only as many
   slots as the frame has are open; the rest are grey. Each open slot is tinted by kind (Legs green, Back blue, Core
@@ -372,6 +372,8 @@ if that player trusts the pilot (`/headoffice trust add`) or is on the pilot's t
 
 ## Gene Ports
 
+**In the prerelease**, once you’ve read DNA yourself and assembled or boarded a mecha, hover over an empty **Torso** slot at the Gantry. If no **Bio-Integration Port** is fitted, the tip explains the trade-off. You gain one serum slot and lose 20% of battery capacity.
+
 **Before rebuilding**, count the saved serums on your frame. Each needs a Gene Port. If you removed the Bio-Integration Port, refit it before assembly. Upgrading a Bulwark to a Colossus or a Colossus to an Executive keeps those serums.
 
 The Chimera has 3 Gene Ports, the Executive 4, and a **Bio-Integration Port** adds 1 to any frame. A player with hands
@@ -530,7 +532,9 @@ something." and "That arm is still cycling. One moment." apply throughout.
 
 A utility that cannot pay: "Missile Pod needs 4 kFE. Charge it at the Assembly Gantry."
 
-Advancements in this division: **Facilities Request** (place an Assembly Gantry), **Corporate Ladder** (assemble a
+**Prerelease.** Place or open an Assembly Gantry to unlock the recipes. Assemble or board a mecha to earn [Mecha Division](advancements.md#mecha-division).
+
+Other milestones include **Corporate Ladder** (assemble a
 mecha), **Corner Office** (climb into its cockpit), **Chairman of the Board** (build an Executive),
 **Heavy Is the Head** (pilot a Colossus or an Executive), **Golden Parachute** (be thrown clear by it), **Frequent
 Flyer** (30 seconds aloft in one Kite, all its flights counted together), **Chimera** (give a mecha five or more genes). Jade,

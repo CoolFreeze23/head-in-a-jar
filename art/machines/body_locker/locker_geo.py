@@ -80,7 +80,8 @@ def model():
     m.bone('shutter', [0, 21, -1.5])
     m.box('shutter_back', [-4, 21, -1], [4, 29, 0], 'brass', 'shutter', part='shutter')
     for i in range(4):
-        y = 21 + 2 * i
+        # The second slat meets the casing's underside during the one-pixel wind-up.
+        y = 21 + 2 * i + (1 / 16 if i == 1 else 0)
         m.box('slat_%d' % i, [-4, y, -2], [4, y + 1, -1], 'brass', 'shutter', part='shutter')
 
     # ---- the ticket (bone): a tag 2x4x1 on a ring, hung from the hook ----

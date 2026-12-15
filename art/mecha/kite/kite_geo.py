@@ -168,17 +168,17 @@ def cubes():
         C('standin_head', [-4, J + 1.5, -4], [4, J + 9.5, 4], 'stand', 'standin_jar'),
     ]
     # four corner posts from the collar up to the belly plate: a cage on every side, nothing across the glass
-    pair('post_f', (7.5, 9.5), (J + 2.1, J + 16.1), (-9.5, -7.5), 'steel', 'torso')
-    pair('post_b', (7.5, 9.5), (J + 2.1, J + 16.1), (7.5, 9.5), 'steel', 'torso')
+    pair('post_f', (7.375, 9.375), (J + 2.1, J + 16.1), (-9.375, -7.375), 'steel', 'torso')
+    pair('post_b', (7.375, 9.375), (J + 2.1, J + 16.1), (7.375, 9.375), 'steel', 'torso')
     # ---- the wings (modelled spread out flat): a brass leading spar, a thin enamel membrane, dark ribs under it (the
     # darks from below), and at the wingtip three primaries like fingers and a nav lamp (red left, green right) ----
     pair('wing_root', (5.5, 9.5), (29.5, 33.5), (-4.5, 0.5), 'brass', 'torso')
-    pair('spar_in', (sx + 0.5, sx + INNER + 0.5), (31, 33), (-4, -2), 'brass', 'wing_{s}')
+    pair('spar_in', (sx + 0.375, sx + INNER + 0.375), (31, 33), (-3.875, -1.875), 'brass', 'wing_{s}')
     pair('membrane_in', (sx + 0.5, sx + INNER + 0.5), (31.5, 32.5), (-2, 8), 'enamel', 'wing_{s}')
     for i, x in enumerate((sx + 3.5, sx + 7.5, sx + 11)):
-        pair('rib_in%d' % i, (x - 0.5, x + 0.5), (30.5, 31.5), (-2, 7), 'dsteel', 'wing_{s}')
+        pair('rib_in%d' % i, (x - 0.5, x + 0.5), (30.625, 31.625), (-1.875, 7.125), 'dsteel', 'wing_{s}')
     xo = sx + INNER
-    pair('spar_out', (xo, xo + OUTER), (30.5, 31.5), (-5, -3), 'brass', 'wingtip_{s}')
+    pair('spar_out', (xo + 0.125, xo + OUTER + 0.125), (30.375, 31.375), (-4.875, -2.875), 'brass', 'wingtip_{s}')
     pair('membrane_out', (xo, xo + OUTER), (30.5, 31.5), (-3, 4), 'enamel', 'wingtip_{s}')
     pair('rib_out', (xo + 5.5, xo + 6.5), (29.5, 30.5), (-3, 3), 'dsteel', 'wingtip_{s}')
     for i, (z0, z1) in enumerate(((-3, -1), (0, 2), (3, 5))):
@@ -189,7 +189,7 @@ def cubes():
     # ---- arms (small, under the chest; the module on the forearm) ----
     pair('outrigger', (7, 14), (27, 29), (-4, -2), 'dsteel', 'torso')
     pair('shoulder', (14, 18), (26, 30), (-5, -1), 'brass', 'arm_{s}')
-    pair('upper', (15, 17), (22, 26), (-4, -2), 'steel', 'arm_{s}')
+    pair('upper', (15.125, 17.125), (22, 26), (-4.125, -2.125), 'steel', 'arm_{s}')
     pair('elbow', (14.5, 17.5), (20, 23), (-4.5, -1.5), 'dsteel', 'forearm_{s}')
     pair('fore', (15, 17), (17, 20), (-4, -2), 'enamel', 'forearm_{s}')
     pair('cuff', (14.5, 17.5), (16, 17), (-4.5, -1.5), 'rubber', 'forearm_{s}')

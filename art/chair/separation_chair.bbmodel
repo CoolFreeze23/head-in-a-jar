@@ -2049,12 +2049,12 @@
    "from": [
     8,
     13,
-    -9
+    -8.9375
    ],
    "to": [
     10,
     15,
-    -7
+    -6.9375
    ],
    "box_uv": true,
    "uv_offset": [
@@ -2137,12 +2137,12 @@
    "from": [
     8,
     15,
-    -9
+    -8.9375
    ],
    "to": [
     10,
     32,
-    -7
+    -6.9375
    ],
    "box_uv": true,
    "uv_offset": [
@@ -2225,12 +2225,12 @@
    "from": [
     8,
     17,
-    -7
+    -6.9375
    ],
    "to": [
     9,
     31,
-    -6
+    -5.9375
    ],
    "box_uv": true,
    "uv_offset": [
@@ -2313,12 +2313,12 @@
    "from": [
     8,
     10,
-    -7
+    -6.9375
    ],
    "to": [
     11,
     14,
-    -4
+    -3.9375
    ],
    "box_uv": true,
    "uv_offset": [
@@ -2738,7 +2738,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "14f7cede-d312-4b68-8a70-b0fc30eca27f",
@@ -2826,7 +2827,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.125
   },
   {
    "uuid": "86c984f0-3498-4e5d-aa28-a1c4c505f018",
@@ -3098,19 +3100,19 @@
    "origin": [
     -5,
     23.5,
-    5
+    4.75
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    -6,
+    -5.9375,
     19,
-    4
+    3.75
    ],
    "to": [
-    -4,
+    -3.9375,
     28,
-    6
+    5.75
    ],
    "box_uv": true,
    "uv_offset": [
@@ -3186,19 +3188,19 @@
    "origin": [
     5,
     23.5,
-    5
+    4.75
    ],
    "color": 0,
    "type": "cube",
    "from": [
-    4,
+    3.9375,
     19,
-    4
+    3.75
    ],
    "to": [
-    6,
+    5.9375,
     28,
-    6
+    5.75
    ],
    "box_uv": true,
    "uv_offset": [
@@ -3354,7 +3356,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.125
   },
   {
    "uuid": "a88ae705-0abb-497f-8590-c53037fa2f62",
@@ -3442,7 +3445,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.125
   },
   {
    "uuid": "dadbc4b0-fad7-4eda-a6e5-2ed02c1ef947",

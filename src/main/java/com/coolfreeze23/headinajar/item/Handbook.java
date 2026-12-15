@@ -2,11 +2,15 @@ package com.coolfreeze23.headinajar.item;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.clarity.Memos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,7 +19,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 /**
  * The employee handbook: every new player is handed one on their first day (once, remembered across deaths and
  * dimensions), and a lost copy is crafted from a book and a Surgical Steel Blend. With Patchouli installed it is the
- * Patchouli book; without it, a plain written book with the opening chapters, whose pages are translated by each
+ * Patchouli book; without it, a plain written book whose pages are translated by each
  * reader's own client. The copy is whatever the loaded recipe makes, so the gift and the recipe can't disagree, and no
  * Patchouli class is ever touched (the Patchouli book is only an item id and a data component).
  */
@@ -23,7 +27,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public final class Handbook {
     /** Remembered in the part of a player's data that survives death. */
     public static final String GIVEN = "headinajar_handbook_given";
-    public static final net.minecraft.resources.ResourceLocation PATCHOULI_RECIPE = HeadInAJar.id("handbook_copy"),
+    private static final ResourceLocation GUIDE_BOOK = ResourceLocation.fromNamespaceAndPath("patchouli", "guide_book");
+    private static final ResourceLocation BOOK_COMPONENT = ResourceLocation.fromNamespaceAndPath("patchouli", "book");
+    private static final ResourceLocation HANDBOOK = HeadInAJar.id("handbook");
+    public static final ResourceLocation PATCHOULI_RECIPE = HeadInAJar.id("handbook_copy"),
             WRITTEN_RECIPE = HeadInAJar.id("handbook_copy_written");
 
     private Handbook() {
@@ -48,7 +55,7 @@ public final class Handbook {
 
     /**
      * Set with the gift for a player who shows no sign of having worked here before (see {@link #veteran}): only they
-     * are welcomed as a new employee. A player handed the book by an older version never has it.
+     * are eligible for the first-steel hint. A player handed the book before this flag existed never has it.
      */
     public static final String NEW_EMPLOYEE = "headinajar_new_employee";
 
@@ -75,6 +82,18 @@ public final class Handbook {
         return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getBoolean(NEW_EMPLOYEE);
     }
 
+    /** Recognise our own handbook on either side, including older printed copies and renamed books. */
+    public static boolean isHandbook(ItemStack stack) {
+        if (stack.is(Items.WRITTEN_BOOK)) {
+            var content = stack.get(DataComponents.WRITTEN_BOOK_CONTENT);
+            return content != null && content.author().equals("Noggin & Sons")
+                    && content.title().raw().equals("Employee Handbook");
+        }
+        if (!GUIDE_BOOK.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) return false;
+        var type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(BOOK_COMPONENT);
+        return type != null && HANDBOOK.equals(stack.get(type));
+    }
+
     /** Whether the player carries a handbook already (either edition). */
     public static boolean carries(ServerPlayer player) {
         ItemStack fresh = copy(player.server);
@@ -82,18 +101,14 @@ public final class Handbook {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack s = inventory.getItem(i);
             if (s.isEmpty()) continue;
-            if (ItemStack.isSameItemSameComponents(s, fresh)) return true;
-            if (s.is(net.minecraft.world.item.Items.WRITTEN_BOOK)) {
-                var content = s.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
-                if (content != null && content.author().equals("Noggin & Sons")) return true;
-            }
+            if (ItemStack.isSameItemSameComponents(s, fresh) || isHandbook(s)) return true;
         }
         return false;
     }
 
     /**
      * Signs that a player has worked here before: their head is off (any form but a whole body), or they have earned
-     * any of the company's advancements (the first is smelting Surgical Steel; separation, hosts and mecha follow).
+     * any of the company's visible advancements, including Orientation Day.
      */
     public static boolean veteran(ServerPlayer player) {
         if (com.coolfreeze23.headinajar.form.FormActions.state(player).form() != com.coolfreeze23.headinajar.form.Form.BODY) return true;

@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.block.ChargingDockBlock;
 import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.feedback.Nudge;
 import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.item.QuantumItems;
 import com.coolfreeze23.headinajar.module.ModuleEffects;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.module.Telekinesis;
@@ -14,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -55,6 +57,15 @@ public final class FormEvents {
 
     /** A headless body: fits under 1.5-block gaps; the Collar Cam sits on the neck. */
     public static final EntityDimensions LINKED_SIZE = EntityDimensions.fixed(0.6f, 1.45f).withEyeHeight(1.32f);
+    // Match the vanilla sneak drop (1.62 to 1.27) without changing the headless body's clearance.
+    private static final EntityDimensions LINKED_CROUCHING_SIZE = LINKED_SIZE.withEyeHeight(LINKED_SIZE.eyeHeight() - 0.35f);
+
+    /** The hands lower with the camera when sneaking. Frame the held jar from the same height as when standing. */
+    public static float carryEyeHeight(Player player) {
+        if (player.getPose() != Pose.CROUCHING) return player.getEyeHeight();
+        return QuantumItems.has(player, QuantumItems.Upgrade.PERISCOPE_STALK)
+                ? player.getEyeHeight(Pose.STANDING) : LINKED_SIZE.eyeHeight();
+    }
 
     private static JarState state(Player player) {
         return player.getData(ModRegistry.JAR_STATE);
@@ -83,9 +94,9 @@ public final class FormEvents {
             Form form = state(player).form();
             // riding a host the jar keeps its own size: a full player size would seat it 0.6 below the neck, sunk into the body
             if (form == Form.JAR || form == Form.SOCKET || form == Form.HOSTED) event.setNewSize(jarSize(state(player)));
-            else if (form == Form.LINKED && event.getPose() != net.minecraft.world.entity.Pose.SLEEPING
-                    && !com.coolfreeze23.headinajar.item.QuantumItems.has(state(player).collar(), com.coolfreeze23.headinajar.item.QuantumItems.Upgrade.PERISCOPE_STALK)) {
-                event.setNewSize(LINKED_SIZE);
+            else if (form == Form.LINKED && event.getPose() != Pose.SLEEPING
+                    && !QuantumItems.has(player, QuantumItems.Upgrade.PERISCOPE_STALK)) {
+                event.setNewSize(event.getPose() == Pose.CROUCHING ? LINKED_CROUCHING_SIZE : LINKED_SIZE);
             }
         }
     }

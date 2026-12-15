@@ -2,13 +2,17 @@
 
 # Advancements
 
-Open **Advancements** (**L** by default) and find **Orientation Day** by the Surgical Steel Blend icon. Hover over an icon for the next step. The company issues your first award for arriving with your head attached.
+**Prerelease.** All six paths share one **Orientation Day** tab in Minecraft’s **Advancements** screen (**L** by default). The [0.8.5 guide](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/en/advancements.md) covers the six separate tabs in the stable release.
+
+**When does it appear?** Take a Surgical Steel Blend, answer a [branch phone](book.md#closed-branches) or draw a sample from a cow. Look for the blend icon, then hover over a step. In Survival, iron ingots keep showing the blend hint until you unlock the Separation Chair recipe. Just arriving earns you a handbook. Payroll requires a little more evidence.
+
+**Keep a goal in view.** Shift-click an icon in **Orientation Day** to bookmark it. Reopen the tab to centre the view on that goal. Shift-click the same icon to clear it or another to move it. Your bookmark stays on this device, one per player and world or server.
 
 [Orientation Day](#orientation-day) · [Life in a Jar](#life-in-a-jar) · [Human Resources](#human-resources) · [Research Division](#research-division) · [Mecha Division](#mecha-division) · [Head Office](#head-office)
 
 **Start with one ingot.** Combine an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot. Follow the icons even if you lost the handbook. To replace it, craft a book with a fresh, unsmelted blend.
 
-1. At a **crafting table**, show all recipes and search **27-B** for the chair. Search for **Excision Head**, **Booth Console** and **Servo** separately. See [Your first week](first-week.md#shopping-list-for-one-operation) for the totals.
+1. At a **crafting table**, show all recipes and search **27-B** for the chair and six component recipes. The chair uses two Servos, including the one in the Excision Head. Reserve a third for the Collar Cam. See [Your first week](first-week.md#shopping-list-for-one-operation) for totals.
 2. Collect the Life Support Jar, Relay Goggles Mk I and Collar Cam. **Carry-On Allowance** remembers each piece across visits. Pack **four saline bottles** separately.
 3. Allow one extra piece of fuel to craft the Galvanic Pile. Split off ten rotten flesh (40,000 FE) or fourteen raw fish (42,000 FE) and feed them to the Pile. It takes as much as fits.
 4. Face the Pile and place the chair on the ground directly in front of its base. Keep the patient’s left, the front and the space above the chair clear. Watch the chair’s power bar for **40,000 FE** by default.
@@ -16,9 +20,9 @@ Open **Advancements** (**L** by default) and find **Orientation Day** by the Sur
 
 **Optional shortcut.** Find an amber jar sign in fields or woods. Check the barrel for four amethyst shards at a Field Office or two slimeballs at a Returns Kiosk.
 
-The six tabs contain **93 advancements** in the base mod. **Vanilla Backport** adds 24 marked **VB**, bringing the total to **117**. **Brazil Legends** adds **Mula-sem-cabeça** when its Headless Mule is present. With both integrations, the total is **118**, including 19 secrets tucked under their tabs.
+The base mod has **94 advancements**. **Vanilla Backport** adds 24 marked **VB**, bringing the total to **118**. **Brazil Legends** adds **Mula-sem-cabeça** when its Headless Mule is present. With both integrations, the total is **119**.
 
-The **Parent** column shows which icon the line comes from. You can earn a child first. For example, simply picking up a Syringe opens Research Division before surgery.
+The **Parent** column shows which icon the line comes from. You can earn a child first. Each career branches from **Open Positions** when you do its first job, even before surgery. You keep any progress earned under the old rules.
 
 ## Orientation Day
 
@@ -26,22 +30,32 @@ Sit down and load the tray when the [chair](chair.md) is ready. The branch and a
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Orientation Day** | — | Join the world. The first tick puts you on the payroll. |
-| **Office Supplies** | Orientation Day | Pick up one item for optics (an amethyst shard or a Lens) and one for sealing (a slimeball, honeycomb, a Life Support Jar or a Suture Kit). Either order counts. |
+| **Orientation Day** | — | Pick up any one of these items — Surgical Steel Blend, Surgical Steel Ingot, Lens, Life Support Jar, Galvanic Pile, Separation Chair, Cranial Saline, Collar Cam or Relay Goggles. |
 | **Steel Yourself** | Orientation Day | Pick up a Surgical Steel Ingot. This unlocks the chair recipes. |
-| **Stay Hydrated** | Orientation Day | Pick up one bottle of Cranial Saline. Mix a water bottle, sugar, redstone and kelp or seagrass twice for four bottles. |
+| **Office Supplies** | Steel Yourself | Collect a **Lens** and a seal in either order. A slimeball, honeycomb, Life Support Jar or Suture Kit counts as a seal. Existing seal credit carries over. Craft the Lens with an amethyst shard between two glass blocks. |
+| **Stay Hydrated** | Steel Yourself | Pick up one bottle of Cranial Saline. Mix a water bottle, sugar, redstone and kelp or seagrass twice for four bottles. |
 | **Carry-On Allowance** | Stay Hydrated | Collect a Life Support Jar, Relay Goggles Mk I and a Collar Cam. Each piece counts across separate pickups. Reserve the four saline bottles for the chair. |
 | **Return Policy** | Carry-On Allowance | Pick up a Suture Kit. Combine spare saline, string, an iron nugget and a slimeball or honeycomb. Carry it into surgery. |
 | **Meat-Based Economy** | Steel Yourself | Feed a Galvanic Pile by hand with rotten flesh, a spider eye, raw meat or raw fish. |
 | **Take a Seat** | Meat-Based Economy | Place a Separation Chair against the base of a fueled or charged Pile. Feeding a Pile already beside the chair also works. |
-| **Signed in Triplicate** | Take a Seat | Sit in the powered chair with its tray loaded. Hold **Sign** for two seconds on Form 27-B. |
+| **Signed in Triplicate** | Take a Seat | Sit in the powered chair with its tray loaded. Press **Hold to sign** for two seconds on Form 27-B. |
 | **Head Start** | Signed in Triplicate | Finish the operation. Look left for your jar or check the nearby Cradle. This also opens **Life in a Jar**. |
-| **Cutting Remarks** | Head Start | Experience a botched cut. HR will record the incident without your help. |
-| **Open Positions** | Steel Yourself | Pick up a Staff Lanyard, Syringe or Surgical Saw, or place or open an Assembly Gantry. Any one counts. |
-| **Closed for Business** | Orientation Day | At a [closed branch](book.md#closed-branches), be first to open its supply barrel, brush its gravel or press the front button. The button works for every visitor. |
+| **Cutting Remarks** | Head Start | Experience a botched cut. Your first separation is covered, even on a worn chair. HR records any later incidents. |
+| **Open Positions** | Steel Yourself | Hire a worker, draw a sample, read DNA manually, assemble or board a mecha, or put a jarred head to work. One job is enough. |
+| **Staff Number** | Open Positions | Get a creature its first staff number. Try sampling an unregistered mob or hiring it with a Lanyard. |
+| **Closed for Business** | Office Supplies | At a [closed branch](book.md#closed-branches), be first to open its supply barrel, brush its gravel or press the front button. The button works for every visitor. |
 | **Change of Address** | Closed for Business | Brush the branch’s suspicious gravel yourself until the banner comes out. Your odds of finding records in trail ruins double. |
 | **Prior Art** | Change of Address | Press the front button at either [branch](book.md#closed-branches). One new call from DORIS, the former filing clerk, is enough. Press again at an office for another record. Finding a record in trail ruins or reading a shared one also counts. |
 | **Company History** | Prior Art | File all 12 different [records](book.md#archives-and-extra-entries) from DORIS. You receive the 14-page **Receivers’ Copy**. Sneak and use a filed paper to revisit the ending. |
+
+<details>
+<summary>Show one secret advancement</summary>
+
+| Advancement | Parent | How to earn it |
+| --- | --- | --- |
+| **Paid Training** | Closed for Business | Use a [Training Model](book.md#closed-branches) at a Field Office for a clue, then show it the matching supply for a short demonstration. You keep the item and receive one imaginary raise. |
+
+</details>
 
 **Finding the missing files.** While your archive has gaps, trail ruins yield a record within 20 successful brushings or 10 digs with a sniffer host. With **Change of Address**, the limits drop to 10 brushings or five digs. Each dig counts as two brushings. You can mix methods.
 
@@ -53,7 +67,7 @@ Press **Swap** (**Home** by default) to enter your jar, even while carrying it. 
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Life in a Jar** | — | Finish the operation. This tab opens at the same time as **Head Start**, without a second toast. |
+| **Life in a Jar** | Head Start | Complete the operation. You earn this alongside **Head Start**, without a second toast. |
 | **Some Assembly Required** | Life in a Jar | Switch to your jar and fit any [module](modules.md) in the top row of the Jar menu. |
 | **Hands-Free No More** | Some Assembly Required | Fit a Manipulator Arm. It needs charge to work. |
 | **Head and Shoulders Above** | Travel Expenses | Use a Periscope Stalk while wearing a Collar Cam, or hold a spare Cam in your off hand to upgrade that one. |
@@ -95,7 +109,7 @@ Place your own Time Clock within 16 blocks of an adult pig. Hire it with a Staff
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Human Resources** | — | Pick up a Staff Lanyard or Time Clock, or hire a worker. |
+| **Human Resources** | Open Positions | Hire a worker with a Staff Lanyard. |
 | **Non-Human Resources** | Human Resources | Hire your first worker with a Staff Lanyard. An adult pig is a good first applicant. |
 | **Clocking In** | Non-Human Resources | Have a worker punch in at your Time Clock. Leave the front clear and wait for their shift. |
 | **In Writing** | Clocking In | Use a [Clipboard](workforce.md#the-clipboard-and-job-cards) on your Time Clock. Use it on one chest for Pick-Up and sneak-use another for Drop-Off. Use the Clipboard in the air, choose Hauling and print with paper. Give the Job Card to a worker by hand. |
@@ -139,9 +153,9 @@ Use a Syringe on a cow, then spin the sample in a powered Centrifuge. The [lab g
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Research Division** | — | Pick up a Syringe, Centrifuge, Blood Sample or DNA Fraction. Any one opens the tab. |
-| **Lab Intake** | Research Division | Collect a Blood Sample. A powered Centrifuge separates it into DNA and plasma. |
-| **Fine Print** | Lab Intake | Collect a DNA Fraction. For the next step, sequence fractions of one species until a gene reaches 30%. |
+| **Research Division** | Open Positions | Draw a sample yourself or complete a manual DNA read. |
+| **Lab Intake** | Research Division | Use a Syringe to collect a sample yourself. A powered Centrifuge separates DNA from plasma. |
+| **Fine Print** | Lab Intake | Read a DNA Fraction in the Sequencer by calling the bases yourself. Auto reads still advance research but earn no credit for this task. |
 | **Splice of Life** | Fine Print | Stay within 16 blocks while a Gene Splicer finishes a serum from your library. Bring Bio-Gel and a glass bottle. |
 | **Mutually Assured** | Splice of Life | Suffer a mutation from a serum. Check its tooltip first. Below 60 stability there is a chance on injection. |
 | **Synergy!** | Splice of Life | Inject a serum with a synergy pair. Try **Spider Climb** and **Venom Sac** from cave spider samples. |
@@ -151,7 +165,6 @@ Use a Syringe on a cow, then spin the sample in a powered Centrifuge. The [lab g
 | **Out for Blood** | Lab Intake | Draw 10 samples yourself. Try several cows or return to the same head on different days. |
 | **Blood Bank** | Out for Blood | Use a Syringe on the same jarred head on its plinth on seven different days. One sample per day. |
 | **Complete Census** | Out for Blood | Check the Staff Directory for missing samples. Sample all 77 species on the books. The New Arrivals list is separate. |
-| **Staff Number** | Research Division | Get a creature its first staff number. Sample an unregistered mob or hire it with a Lanyard. |
 | **Carbon Dated** | Research Division | Brush suspicious gravel in trail ruins for a chance at a Fossilised Sample. Spin it in a Centrifuge. Online members of its team share the credit. |
 | **Before Records Began** | Staff Number | Brush a sniffer egg from a warm ocean ruin. Hatch it inside your Time Clock site. |
 
@@ -173,7 +186,7 @@ Pick up a frame for tool recipes and a power core for electronics. Clear the pad
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Mecha Division** | — | Place or open an Assembly Gantry. |
+| **Mecha Division** | Open Positions | Assemble a mecha or board one. Placing or opening an Assembly Gantry unlocks recipes only. |
 | **Corporate Ladder** | Mecha Division | Assemble a mecha at the Gantry. A Hopper Frame and Hydraulic Legs make a good first build. |
 | **Corner Office** | Corporate Ladder | As a jar, use your mecha to enter the cockpit. Hold Sneak and Jar menu together to climb out. |
 | **Heavy Is the Head** | Corporate Ladder | Pilot a Colossus or an Executive. |
@@ -197,7 +210,7 @@ Set a [jarred head](heads.md) on a block and bring lunch. For the [Board](board.
 
 | Advancement | Parent | How to earn it |
 | --- | --- | --- |
-| **Head Office** | — | Pick up a Surgical Saw or a Jarred Head. |
+| **Head Office** | Open Positions | Place a Jarred Head on a block or fit one into a station. |
 | **Headhunter** | Head Office | Use a Surgical Saw with an empty jar in your off hand. Collect heads from 25 different species in the register. Sealed files don’t count. |
 | **Employee of the Month** | Head Office | Place an Employee Mount on a machine. Use a jarred villager on the mount to fill the vacancy. |
 | **Pay Grade** | Employee of the Month | Pay a placed jarred head by hand. Try wheat for a cow or a carrot for a pig. Villagers trade instead. |
@@ -224,7 +237,7 @@ Set a [jarred head](heads.md) on a block and bring lunch. For the [Board](board.
 
 </details>
 
-The 12 individual archive pages unlock [appendix entries](book.md#archives-and-extra-entries) in Patchouli. These entries and the automatic recipe unlocks have no icons on the six tabs and are excluded from the totals. Your existing advancement progress carries over.
+The 12 individual archive pages unlock [appendix entries](book.md#archives-and-extra-entries) in Patchouli. These entries and the automatic recipe unlocks are excluded from the advancement count. Your existing advancement progress carries over.
 
 ---
 

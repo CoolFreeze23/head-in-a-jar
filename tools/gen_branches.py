@@ -1,4 +1,5 @@
-"""Abandoned branches. Generate the two NBT pieces separately with gen_branch_structures.py."""
+"""Abandoned branches. Generate the NBT pieces separately with gen_branch_structures.py."""
+from gen_branch_structures import ROOMS, office_name
 NS = 'headinajar:'
 BASE = 'data/headinajar/'
 SITES = ('field_office', 'returns_kiosk')
@@ -21,10 +22,11 @@ def world(write):
     for site in SITES:
         pool = NS + 'branches/' + site
         # No connectors. One start piece, no paths. GroundLevelDelta=1 puts local Y=0 in the turf.
+        variants = [office_name(room) for room in ROOMS] if site == 'field_office' else [site]
         write(BASE + 'worldgen/template_pool/branches/' + site + '.json', {
             'name': pool, 'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
-                'element_type': 'minecraft:single_pool_element', 'location': NS + site,
-                'processors': NS + 'branch_foundation', 'projection': 'rigid'}}]})
+                'element_type': 'minecraft:single_pool_element', 'location': NS + variant,
+                'processors': NS + 'branch_foundation', 'projection': 'rigid'}} for variant in variants]})
         write(BASE + 'worldgen/structure/' + site + '.json', {
             'type': 'minecraft:jigsaw', 'biomes': '#headinajar:has_structure/branches',
             'step': 'surface_structures', 'terrain_adaptation': 'beard_thin', 'spawn_overrides': {},
@@ -88,7 +90,7 @@ def salvage(write):
 
 TEXT = {
     'branch.headinajar.field_office': ('Noggin & Sons · Missed call #62', 'Noggin & Sons · Ligação perdida nº 62'),
-    'branch.headinajar.field_office.1': ('The third shelf rang twice. Nobody picked up.', 'A terceira prateleira tocou duas vezes. Ninguém atendeu.'),
+    'branch.headinajar.field_office.1': ('Store spares in the barrel. The third shelf is taken.', 'Guarde peças no barril. A terceira prateleira está ocupada.'),
     'branch.headinajar.field_office.2': ('Fuel the stove with charcoal. Brush the gravel by the counter.', 'Use carvão vegetal no forno. Pincele o cascalho junto ao balcão.'),
     'branch.headinajar.returns_kiosk': ('Noggin & Sons · Return receipt #62', 'Noggin & Sons · Devolução nº 62'),
     'branch.headinajar.returns_kiosk.1': ('One head returned. Owner still outstanding.', 'Uma cabeça devolvida. Titular ainda em falta.'),

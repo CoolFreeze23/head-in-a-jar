@@ -181,7 +181,8 @@ def cubes():
         C('drawer_3', [-8, 25, -8], [8, 28, -7], 'steel', 'drawer'),
         C('pull_3', [-2, 25.5, -9], [2, 26.5, -8], 'rubber', 'drawer'),
         C('label_3', [-2.5, 26.75, -8.5], [2.5, 27.75, -7.5], 'brass', 'drawer'),
-        C('drawer_3_box', [-7, 25.5, -6.5], [7, 27.5, 5.5], 'dsteel', 'drawer'),
+        # Seat the box just inside its front so the seam stays covered as the drawer slides.
+        C('drawer_3_box', [-7, 25.5, -7.0625], [7, 27.5, 4.9375], 'dsteel', 'drawer'),
         # back: a steel rim round a recessed dark field, a rubber cable in a slot down it, the asset tag and the LED
         C('back_rim_t', [-9, 27, 8], [9, 29, 9], 'steel', 'torso'),
         C('back_rim_b', [-9, 16, 8], [9, 18, 9], 'steel', 'torso'),

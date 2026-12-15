@@ -132,7 +132,6 @@ def add(EN, PT, write, shaped):
 
     # language: (key, en, pt)
     rows = [
-        ('itemGroup.headinajar', 'Head Office', 'Cabeça no Pote'),
         ('item.headinajar.surgical_steel_blend', 'Surgical Steel Blend', 'Mistura de Aço Cirúrgico'),
         ('item.headinajar.surgical_steel_ingot', 'Surgical Steel Ingot', 'Lingote de Aço Cirúrgico'),
         ('item.headinajar.neuro_copper_wire', 'Neuro-Copper Wire', 'Fio de Neurocobre'),

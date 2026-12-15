@@ -8,14 +8,18 @@ Gather supplies, power the chair and get from your first ingot to your first mec
 
 ## Day 1: Surgical Steel and parts
 
-1. **Make one blend.** Combine **1 iron ingot, 1 bone meal and 1 coal or charcoal** in any order in your inventory grid. You get a **Surgical Steel Blend**.
+1. **Make one blend.** Combine **1 iron ingot, 1 bone meal and 1 coal or charcoal** in any order in your inventory grid. Take the **Surgical Steel Blend**. In the prerelease, this opens the [Orientation Day](advancements.md) tab.
 2. **Collect your steel.** Smelt the blend in a furnace for 10 seconds or a blast furnace for 5 seconds. Take the **Surgical Steel Ingot** to unlock the chair and its parts.
-3. **Find the chair.** Open the recipe book at a **crafting table**. Show **all recipes**, including ones with missing ingredients. Search **27-B** for the Separation Chair. The chair needs a 3×3 grid.
-4. **Look up the parts.** Clear the search between names. Start with **Neuro-Copper Wire**, **Lens** and **Servo**. Pick the plain Lens with an amethyst shard between two glass blocks. Then find **Excision Head** and **Booth Console**.
+3. **Find the chair.** Open the recipe book at a **crafting table**. Show **all recipes**, including ones with missing ingredients, and search **27-B**. In the prerelease, that also finds **Excision Head**, **Booth Console**, **Servo**, **Block of Surgical Steel**, **Neuro-Copper Wire** and **Lens**. In **0.8.5**, search each part by name.
+4. **Plan for three Servos.** The chair takes two, including the one in the Excision Head. Save the third for the Collar Cam. For the plain Lens, put an amethyst shard between two glass blocks.
 
-**Need directions?** Open [Advancements](advancements.md) (**L** by default) and hover over **Orientation Day**. Check your hotbar and inventory for the [Employee Handbook](book.md). A book plus one **unsmelted** blend makes a replacement. [DOLORES](chair.md#memos-from-dolores) also sends tips in chat.
+**Need directions?** In the prerelease, hover over the [handbook](book.md) for the recipe. An iron ingot shows the same hint in Survival until you unlock the Separation Chair recipe. Hold **Shift** when a tooltip offers more detail. Press **L** by default to follow the steps in [Advancements](advancements.md). [DOLORES](chair.md#memos-from-dolores) sends new recruits the chair search hint when they take the steel. A book and an **unsmelted** blend make a replacement handbook.
 
-**A shortcut for missing parts.** Look for an amber jar sign in the woods or grasslands. A new [Field Office](book.md#closed-branches) has a furnace and crafting table. Its barrel always has **four amethyst shards** for the lenses and **one charcoal** to smelt the blend. A Returns Kiosk has **two slimeballs**, enough to seal both the jar and the Suture Kit. You can also use honeycomb for either seal.
+**Looking for the mod in Creative?** In the prerelease, press **E**, then use **>** above the inventory to find the jar icon. With only Head in a Jar and its dependencies, it’s on page 2. The main tab has the whole catalogue. Seven smaller tabs group the workshop, jars, relays, personnel, genetics, garage and mecha equipment. Hover over a mod item and hold **W** to see it in action.
+
+**Trying the chair?** The first row of the main tab holds the Galvanic Pile, rotten flesh, Separation Chair, Life Support Jar, Relay Goggles Mk I, Collar Cam, Cranial Saline, Suture Kit and Head Satchel. Take ten rotten flesh and four bottles of saline for one operation. The next four rows cover jar care, staffing, research and the garage.
+
+**A shortcut for missing parts.** Look for an amber jar sign in the woods or grasslands. A [Field Office](book.md#closed-branches) has a furnace and crafting table. Its barrel has **four amethyst shards** for the lenses and **one charcoal** to smelt the blend. A Returns Kiosk has **two slimeballs**, enough to seal both the jar and the Suture Kit. You can also use honeycomb for either seal.
 
 ### Shopping list for one operation
 
@@ -53,6 +57,8 @@ These totals include your **first ingot**, a Head Satchel, a Galvanic Pile and t
 
 **Carry-On Allowance** tracks the jar, goggles and Collar Cam across separate pickups. An earned icon stays earned if you use the supplies. Reserve the four saline bottles separately.
 
+**Before you sign**, try a [free fitting](gear.md#the-jars) in the prerelease. Hold the empty jar and press **Sneak + Use** on a clear crafting table while you’re on foot with your head attached.
+
 You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust.
 
 | Item | Recipe | What it is for |
@@ -71,8 +77,8 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
 2. Face the Galvanic Pile. Place the chair on the ground directly in front of its base. The chair faces you.
 3. Keep the room clear (left as the patient sits): the block to the left of the seat and the one above it (the jar tray), the block in front and
    the two above it, the front-left block one and two up, and the space above the chair.
-4. **Use** the chair to sit down. Load the jar, goggles, Collar Cam and four bottles of saline. Watch the chair’s power bar. The Pile can read zero while it transfers power. At **40,000 FE** (about 100 seconds on ten rotten flesh), hold **Sign** for two seconds.
-5. To cancel, press **Sneak** before five seconds. You keep the parts and lose a quarter of the power (10,000 FE by default). After five seconds, DOLORES finishes.
+4. **Use** the chair to sit down. Load the jar, goggles, Collar Cam and four bottles of saline. Watch the chair’s power bar. The Pile can read zero while it transfers power. At **40,000 FE** (about 100 seconds on ten rotten flesh), press **Hold to sign** for two seconds.
+5. To cancel after signing, press **Sneak** before five seconds. You keep the parts. The fee is a quarter of the operation cost (**10,000 FE** by default). Once the five seconds are up, you can’t cancel.
 
 You stand up in your own headless body, seeing through the Collar Cam. Your head is in its jar on the chair's tray,
 to your left. If an empty **Life Support Cradle** stood within 3 blocks of the chair, your head was piped there
@@ -104,14 +110,16 @@ Lost the signal? When you wake in your jar, look for your body. Press **Drive** 
 
 Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassis. You can drive these three without a Gantry. Open or place an Assembly Gantry for frames and basic parts. Pick up a frame for tools and a power core for electronics.
 
-| Pick up or use | What appears next |
+| Pick up or use | Recipes unlocked |
 | --- | --- |
 | Life Support Jar | Cradle, Relay Mast and saline machines |
-| Staff Lanyard or Time Clock | Human Resources and staff equipment |
-| Syringe, then Centrifuge | Research Division, sample tools, then lab machines |
-| Surgical Saw or Jarred Head | Head Office and stations for jarred heads |
+| Staff Lanyard or Time Clock | Staff equipment |
+| Syringe, then Centrifuge | Sample tools, then lab machines |
+| Surgical Saw or Jarred Head | Stations for jarred heads |
 | Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
 | Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
+
+**Looking for work?** In the prerelease, hover over **Open Positions** in DOLORES’s overtime memo to see unfinished jobs. [Orientation Day](advancements.md) shows which actions earn career progress.
 
 - **Borrow a body.** Make a **Surgical Saw**, wear a creature down to half its health or less and saw its head
   off. As a jar, **Use** the standing body to climb on. See [Hostile Takeover](hosts.md).

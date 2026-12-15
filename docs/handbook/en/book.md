@@ -10,6 +10,8 @@ Find your first copy, craft another and check which extras Patchouli adds.
 
 You get the **Employee Handbook** the first time you join. Check the last open slot on your hotbar, then your inventory. If both were full, check the ground at your feet.
 
+**Prerelease.** The handbook arrives without a welcome memo. Hover over either edition for the Surgical Steel Blend recipe. In Survival, iron ingots also show the blend hint until you unlock the Separation Chair recipe. Reading the book is optional.
+
 **First day?** Open **Orientation → Welcome**. Combine one iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot. At a crafting table, show all recipes and search **27-B**. See [Your first week](first-week.md#shopping-list-for-one-operation) for the full list once you’ve found the recipe.
 
 **To make a replacement**, combine a book and a **Surgical Steel Blend** in any crafting grid. Use the blend before smelting it. Existing printed copies keep their original page order. You can also follow [Orientation Day](advancements.md) in Advancements without a handbook.
@@ -28,6 +30,8 @@ Both editions follow your game language and key bindings. There are ten chapters
 On new Overworld terrain, look for an amber jar with a green copper lid. Both the Field Office and the smaller Returns Kiosk can appear in grasslands and woodland. In an existing world, explore new chunks with structure generation enabled. The workshop works even if you never find a branch.
 
 **Need directions?** A master cartographer can offer a Closed Branch Map for eight emeralds and a compass. Follow the cyan banner. It may point to an office or a kiosk, including a site another player has visited. Already rolled trades stay the same. No nearby branch means no offer.
+
+**Check the back counter.** In the prerelease, each new Field Office has one of five rooms, from a clinic to a staff canteen. Look for the sign that says **“Try the model.”** In the clinic, the **Training Model** shows where the Galvanic Pile goes behind the chair. Use the model for a clue. Show it a matching item and it briefly springs to life. You keep the item. Break the model to recover one Neuro-Copper Wire. The company would prefer you finish training first.
 
 1. **Open the barrel.** Look beside the office chimney or around the side of the kiosk. Read the paper’s tooltip. Take the worn brush and the Surgical Steel Blend. Both sites have a few steel ingredients and wiring supplies. Offices always include **four amethyst shards** for lenses, along with workshop scraps and Galvanic Pile fuel. Kiosks always include **two slimeballs** for a jar and a spare Suture Kit, plus packing materials and a saline ingredient.
 2. **Answer the missed calls.** Press the stone button beside the office service window or the front button at a Returns Kiosk. One new call from DORIS, the former filing clerk, files a Personnel Record and earns **Prior Art**. At an office, wait for the button to pop back out and press again for another record. Each player can file **two records from offices and one from kiosks**, in either order. Further presses replay those calls. The third shelf is empty. The line is still open.

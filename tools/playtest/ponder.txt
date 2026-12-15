@@ -1,0 +1,577 @@
+# Staged Survival walkthrough. Use a fresh world, 1280 x 720, GUI scale 2 and a closed recipe book.
+# tNNNN is the Observer client tick requesting the screenshot. Each frames.csv clock restarts at its strip.
+# Progress bar clicks jump between keyframes. Record each page title from the image, including after Next.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 45
+fpscap 20 vsync 0
+guiscale 2
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+gamerule announceAdvancements false
+tp @s 0.5 -60 0.5 0 14
+clear @s
+hotbar 9
+item replace entity @s hotbar.0 with headinajar:separation_chair
+item replace entity @s hotbar.1 with headinajar:surgical_steel_blend
+item replace entity @s hotbar.2 with headinajar:galvanic_pile
+item replace entity @s hotbar.3 with headinajar:wheels
+item replace entity @s hotbar.4 with headinajar:syringe
+item replace entity @s hotbar.5 with headinajar:staff_lanyard
+item replace entity @s inventory.0 with headinajar:hopper_frame
+item replace entity @s inventory.1 with headinajar:bulwark_frame
+item replace entity @s inventory.2 with headinajar:chimera_frame
+item replace entity @s inventory.3 with headinajar:colossus_frame
+item replace entity @s inventory.4 with headinajar:executive_frame
+item replace entity @s inventory.5 with headinajar:kite_frame
+item replace entity @s inventory.6 with headinajar:skitter_frame
+item replace entity @s inventory.7 with headinajar:wheelhouse_frame
+wait 20
+
+report Lesson separation_chair inv:0
+press e
+wait 6
+widgets
+slots
+mouse 248 247
+wait 5
+shot 01_chair_hint_t0139
+press w down
+wait 6
+shot 01_chair_hold_t0151
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 01_chair_open 6
+wait 2
+shot 01_chair_open_t0207
+# First Related item is the Excision Head. Return through native Backspace before changing pages.
+mouse 544 40
+wait 12
+shot 01_chair_link_hint_t0225
+at 544 40 left
+mouse 12 12
+wait 55
+widgets
+frames 01_chair_excision 6
+wait 2
+shot 01_chair_excision_t0293
+press backspace
+wait 18
+widgets
+frames 01_chair_back 6
+wait 2
+shot 01_chair_back_t0322
+# Next is the native right arrow. On the placement tour seek to the clear floor overlay.
+at 348 319 left
+mouse 12 12
+wait 49
+widgets
+frames 01_chair_placement 6
+wait 2
+shot 01_chair_placement_t0384
+at 345 333 left
+mouse 12 12
+wait 40
+frames 01_chair_room 6
+wait 2
+shot 01_chair_room_t0436
+at 348 319 left
+mouse 12 12
+wait 49
+widgets
+frames 01_chair_signing 6
+wait 2
+shot 01_chair_signing_t0498
+at 375 333 left
+mouse 12 12
+wait 32
+frames 01_chair_form 6
+wait 2
+shot 01_chair_form_t0542
+at 408 333 left
+mouse 12 12
+wait 32
+frames 01_chair_tray 6
+wait 2
+shot 01_chair_tray_t0586
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson surgical_steel_blend inv:1
+press e
+wait 6
+widgets
+slots
+mouse 266 247
+wait 5
+shot 02_blend_hint_t0619
+press w down
+wait 6
+shot 02_blend_hold_t0631
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 02_blend_open 6
+wait 2
+shot 02_blend_open_t0687
+at 294 333 left
+mouse 12 12
+wait 34
+frames 02_blend_fuel 6
+wait 2
+shot 02_blend_fuel_t0733
+at 404 333 left
+mouse 12 12
+wait 36
+frames 02_blend_smelt 6
+wait 2
+shot 02_blend_smelt_t0781
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson galvanic_pile inv:2
+press e
+wait 6
+widgets
+slots
+mouse 284 247
+wait 5
+shot 03_pile_hint_t0814
+press w down
+wait 6
+shot 03_pile_hold_t0826
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 03_pile_open 6
+wait 2
+shot 03_pile_open_t0882
+at 368 333 left
+mouse 12 12
+wait 42
+frames 03_pile_feed 6
+wait 2
+shot 03_pile_feed_t0936
+at 403 333 left
+mouse 12 12
+wait 40
+frames 03_pile_power 6
+wait 2
+shot 03_pile_power_t0988
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson wheels inv:3
+press e
+wait 6
+widgets
+slots
+mouse 302 247
+wait 5
+shot 04_wheels_hint_t1021
+press w down
+wait 6
+shot 04_wheels_hold_t1033
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 04_wheels_open 6
+wait 2
+shot 04_wheels_open_t1089
+at 277 333 left
+mouse 12 12
+wait 37
+frames 04_wheels_fit 6
+wait 2
+shot 04_wheels_fit_t1138
+at 324 333 left
+mouse 12 12
+wait 34
+frames 04_wheels_drive 22
+wait 2
+shot 04_wheels_drive_t1184
+wait 12
+shot 04_wheels_rolling_t1201
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson syringe inv:4
+press e
+wait 6
+widgets
+slots
+mouse 320 247
+wait 5
+shot 05_syringe_hint_t1234
+press w down
+wait 6
+shot 05_syringe_hold_t1246
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 05_syringe_open 6
+wait 2
+shot 05_syringe_open_t1302
+at 298 333 left
+mouse 12 12
+wait 40
+frames 05_syringe_cow 6
+wait 2
+shot 05_syringe_cow_t1354
+at 350 333 left
+mouse 12 12
+wait 37
+frames 05_syringe_blood 6
+wait 2
+shot 05_syringe_blood_t1403
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson staff_lanyard inv:5
+press e
+wait 6
+widgets
+slots
+mouse 338 247
+wait 5
+shot 06_staff_hint_t1436
+press w down
+wait 6
+shot 06_staff_hold_t1448
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 06_staff_open 6
+wait 2
+shot 06_staff_open_t1504
+at 325 333 left
+mouse 12 12
+wait 42
+frames 06_staff_hire 6
+wait 2
+shot 06_staff_hire_t1558
+at 369 333 left
+mouse 12 12
+wait 42
+frames 06_staff_clock 6
+wait 2
+shot 06_staff_clock_t1612
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+# Eight frame lessons use inventory slots 9 through 16. Each movement cue gets two poses and a short strip.
+
+report Lesson hopper_frame inv:9
+press e
+wait 6
+widgets
+slots
+mouse 248 189
+wait 5
+shot 07_hopper_hint_t1645
+press w down
+wait 6
+shot 07_hopper_hold_t1657
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 07_hopper_open 6
+wait 2
+shot 07_hopper_open_t1713
+at 369 333 left
+mouse 12 12
+wait 31
+frames 07_hopper_drive 20
+wait 2
+shot 07_hopper_drive_t1756
+wait 10
+shot 07_hopper_motion_t1771
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson bulwark_frame inv:10
+press e
+wait 6
+widgets
+slots
+mouse 266 189
+wait 5
+shot 08_bulwark_hint_t1804
+press w down
+wait 6
+shot 08_bulwark_hold_t1816
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 08_bulwark_open 6
+wait 2
+shot 08_bulwark_open_t1872
+at 369 333 left
+mouse 12 12
+wait 31
+frames 08_bulwark_drive 20
+wait 2
+shot 08_bulwark_drive_t1915
+wait 10
+shot 08_bulwark_motion_t1930
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson chimera_frame inv:11
+press e
+wait 6
+widgets
+slots
+mouse 284 189
+wait 5
+shot 09_chimera_hint_t1963
+press w down
+wait 6
+shot 09_chimera_hold_t1975
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 09_chimera_open 6
+wait 2
+shot 09_chimera_open_t2031
+at 369 333 left
+mouse 12 12
+wait 31
+frames 09_chimera_drive 20
+wait 2
+shot 09_chimera_drive_t2074
+wait 10
+shot 09_chimera_motion_t2089
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson colossus_frame inv:12
+press e
+wait 6
+widgets
+slots
+mouse 302 189
+wait 5
+shot 10_colossus_hint_t2122
+press w down
+wait 6
+shot 10_colossus_hold_t2134
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 10_colossus_open 6
+wait 2
+shot 10_colossus_open_t2190
+at 369 333 left
+mouse 12 12
+wait 31
+frames 10_colossus_drive 20
+wait 2
+shot 10_colossus_drive_t2233
+wait 10
+shot 10_colossus_motion_t2248
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson executive_frame inv:13
+press e
+wait 6
+widgets
+slots
+mouse 320 189
+wait 5
+shot 11_executive_hint_t2281
+press w down
+wait 6
+shot 11_executive_hold_t2293
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 11_executive_open 6
+wait 2
+shot 11_executive_open_t2349
+at 404 333 left
+mouse 12 12
+wait 31
+frames 11_executive_drive 20
+wait 2
+shot 11_executive_drive_t2392
+wait 10
+shot 11_executive_motion_t2407
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson kite_frame inv:14
+press e
+wait 6
+widgets
+slots
+mouse 338 189
+wait 5
+shot 12_kite_hint_t2440
+press w down
+wait 6
+shot 12_kite_hold_t2452
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 12_kite_open 6
+wait 2
+shot 12_kite_open_t2508
+at 325 333 left
+mouse 12 12
+wait 31
+frames 12_kite_drive 20
+wait 2
+shot 12_kite_drive_t2551
+wait 10
+shot 12_kite_motion_t2566
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson skitter_frame inv:15
+press e
+wait 6
+widgets
+slots
+mouse 356 189
+wait 5
+shot 13_skitter_hint_t2599
+press w down
+wait 6
+shot 13_skitter_hold_t2611
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 13_skitter_open 6
+wait 2
+shot 13_skitter_open_t2667
+at 325 333 left
+mouse 12 12
+wait 31
+frames 13_skitter_drive 20
+wait 2
+shot 13_skitter_drive_t2710
+wait 10
+shot 13_skitter_motion_t2725
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report Lesson wheelhouse_frame inv:16
+press e
+wait 6
+widgets
+slots
+mouse 374 189
+wait 5
+shot 14_wheelhouse_hint_t2758
+press w down
+wait 6
+shot 14_wheelhouse_hold_t2770
+wait 25
+press w up
+mouse 12 12
+widgets
+wait 20
+frames 14_wheelhouse_open 6
+wait 2
+shot 14_wheelhouse_open_t2826
+at 369 333 left
+mouse 12 12
+wait 31
+frames 14_wheelhouse_drive 20
+wait 2
+shot 14_wheelhouse_drive_t2869
+wait 10
+shot 14_wheelhouse_motion_t2884
+# The last item opens the native Gantry and frames tag. Return before closing the inventory stack.
+mouse 41 91
+wait 15
+shot 14_wheelhouse_tag_hint_t2905
+at 41 91 left
+mouse 12 12
+wait 32
+widgets
+frames 14_wheelhouse_tag 6
+wait 2
+shot 14_wheelhouse_tag_t2950
+press backspace
+wait 23
+widgets
+frames 14_wheelhouse_back 6
+wait 2
+shot 14_wheelhouse_back_t2984
+press escape
+wait 5
+widgets
+screen none
+wait 2
+
+report End of Ponder navigation

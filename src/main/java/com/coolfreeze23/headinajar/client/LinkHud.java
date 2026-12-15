@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Player;
 public final class LinkHud {
     private static final ResourceLocation SCANLINES = HeadInAJar.id("textures/gui/scanlines.png");
     private static final ResourceLocation STATIC = HeadInAJar.id("textures/gui/static.png");
-    private static Form lastForm = Form.BODY;
+    private static Form lastForm;
     private static int wipeTicks;
     private static int lastQuality = 100;
     private static int barTicks;
@@ -34,6 +34,12 @@ public final class LinkHud {
     /** How many dropped clicks this session were explained in a line; after a few the flash says it alone. */
     private static int lossExplained;
     public static final int LOSS_EXPLAINED_TIMES = 3;
+
+    static void reset() {
+        lastForm = null;
+        lastQuality = 100;
+        wipeTicks = barTicks = lossTicks = lossExplained = 0;
+    }
 
     /**
      * A click the weak link dropped: the link bar flashes it at once, and the first few times a line says the link is weak
@@ -61,7 +67,7 @@ public final class LinkHud {
         if (lossTicks > 0) lossTicks--;
         JarState state = player.getData(ModRegistry.JAR_STATE);
         if (state.form() != lastForm) {
-            if (lastForm.isDecapitated() || state.form().isDecapitated()) {
+            if (lastForm != null && (lastForm.isDecapitated() || state.form().isDecapitated())) {
                 wipeTicks = 10;
                 // the commute: the old view pulls back and up, one burst of static, the new view drops into place
                 com.coolfreeze23.headinajar.client.body.CommuteFx.start(state.form() == Form.LINKED || state.form() == Form.BODY);
@@ -102,12 +108,8 @@ public final class LinkHud {
         JarState state = player.getData(ModRegistry.JAR_STATE);
         if (state.form() == Form.LINKED && !mc.options.hideGui) {
             linkedOverlay(g, mc, state, w, h);
-        }
-        if ((state.form() == Form.LINKED || state.form() == Form.JAR && !state.collar().isEmpty()) && !mc.options.hideGui) {
+        } else if (state.form() == Form.JAR && !state.collar().isEmpty() && !mc.options.hideGui) {
             topBar(g, mc, state, w);
-        }
-        if (state.form() == Form.LINKED && !state.carryingHead() && state.headAt() != JarState.HEAD_UNKNOWN && !mc.options.hideGui) {
-            headPill(g, mc, state, w);
         }
         if (wipeTicks > 0) {
             float a = wipeTicks / 10f;
@@ -131,51 +133,50 @@ public final class LinkHud {
             var random = new java.util.Random(System.nanoTime());
             tileAround(g, STATIC, w, h, Math.min(1, (40 - q) / 40f * 0.7f * k), random.nextInt(64), random.nextInt(64));
         }
+        int bottom = topBar(g, mc, state, w);
         if (q < 20) {
             String key = q == 0 ? "hud.headinajar.lost" : "hud.headinajar.weak";
             boolean show = photosensitive() || (mc.level.getGameTime() / 10) % 2 == 0;
             if (show) {
                 Component text = Component.translatable(key).withStyle(q == 0 ? ChatFormatting.RED : ChatFormatting.YELLOW, ChatFormatting.BOLD);
-                g.drawCenteredString(mc.font, text, w / 2, h / 3, 0xFFFFFF);
+                g.drawCenteredString(mc.font, text, w / 2, Math.max(h / 3, bottom + 2), 0xFFFFFF);
             }
         }
         // the botched cut: a dark stripe where the crooked collar sees its own housing
         if (state.rollTicks() > 0) g.fill(0, h - 14, w, h, 0x60000000);
     }
 
-    /** Where the link bar was drawn this frame (the head pill sits beside it, or under it). */
-    private static int barY = 4;
-
     private static boolean pillShown(JarState state) {
         return state.form() == Form.LINKED && !state.carryingHead() && state.headAt() != JarState.HEAD_UNKNOWN;
     }
 
-    private static void topBar(GuiGraphics g, Minecraft mc, JarState state, int w) {
+    /** Bottom of the complete link display, including the dropped-click warning. */
+    private static int topBar(GuiGraphics g, Minecraft mc, JarState state, int w) {
         int q = state.quality();
         // a head left out in the world keeps the bar up: its distance, the chevron and the pill beside it belong together
-        boolean always = q < 70 || state.form() == Form.JAR
-                || state.form() == Form.LINKED && !state.carryingHead() && state.headAt() != JarState.HEAD_UNKNOWN;
-        if (!always && barTicks <= 0) return;
+        boolean pill = pillShown(state);
+        boolean always = q < 70 || state.form() == Form.JAR || pill;
+        if (!always && barTicks <= 0) return 0;
         float alpha = always ? 1 : Math.min(1, barTicks / 20f);
         int a = (int) (alpha * 255) << 24;
-        // under Jade's look-at box when it is showing there, never across it (the chevron left of the bar, the pill right)
-        int x = w / 2 - 90, y = OverlayRoom.below(x - 12, x + 180 + (pillShown(state) ? 90 : 0), 4, 12);
-        barY = y;
-        g.fill(x, y, x + 180, y + 12, (int) (alpha * 0x90) << 24);
+        String dist = state.headDistance() < 0 ? "--" : String.valueOf(Math.round(state.headDistance()));
+        int ping = state.headDistance() < 0 ? 999 : 5 + Math.round(state.headDistance() / 8);
+        String label = state.form() == Form.LINKED ? "hud.headinajar.head" : "hud.headinajar.body";
+        Component text = Component.translatable("hud.headinajar.bar", q, ping, Component.translatable(label), dist);
+        Component carried = state.carryingHead() ? Component.translatable("hud.headinajar.carried") : null;
+        // Keep the translated status and carry labels four pixels apart even in Portuguese.
+        int width = Math.max(180, 28 + mc.font.width(text) + (carried == null ? 0 : 4 + mc.font.width(carried)) + 4);
+        int x = w / 2 - width / 2, right = x + width;
+        int y = OverlayRoom.below(x - 12, right + (pill ? 90 : 0), 4, 12);
+        g.fill(x, y, right, y + 12, (int) (alpha * 0x90) << 24);
         int bars = q >= 80 ? 5 : q >= 60 ? 4 : q >= 40 ? 3 : q >= 20 ? 2 : q > 0 ? 1 : 0;
         int color = q >= 60 ? 0x55FF77 : q >= 20 ? 0xFFD040 : 0xFF4040;
         for (int i = 0; i < 5; i++) {
             int bh = 2 + i * 2;
             g.fill(x + 4 + i * 4, y + 10 - bh, x + 7 + i * 4, y + 10, (i < bars ? color : 0x404040) | a);
         }
-        String dist = state.headDistance() < 0 ? "--" : String.valueOf(Math.round(state.headDistance()));
-        int ping = state.headDistance() < 0 ? 999 : 5 + Math.round(state.headDistance() / 8);
-        String label = state.form() == Form.LINKED ? "hud.headinajar.head" : "hud.headinajar.body";
-        Component text = Component.translatable("hud.headinajar.bar", q, ping, Component.translatable(label), dist);
-        g.drawString(mc.font, text, x + 28, y + 2, 0xE0FFFFFF & 0xFFFFFF | a, false);
-        // after the text, wherever it ends (it is longer in some languages), never on top of it
-        if (state.carryingHead()) g.drawString(mc.font, Component.translatable("hud.headinajar.carried"), Math.min(x + 176 - mc.font.width(Component.translatable("hud.headinajar.carried")),
-                Math.max(x + 140, x + 32 + mc.font.width(text))), y + 2, 0x55FF77 | a, false);
+        g.drawString(mc.font, text, x + 28, y + 2, 0xFFFFFF | a, false);
+        if (carried != null) g.drawString(mc.font, carried, right - 4 - mc.font.width(carried), y + 2, 0x55FF77 | a, false);
         // which way the other half is, when this client can see it: just left of the bar
         var other = com.coolfreeze23.headinajar.clarity.Wayfinding.otherHalf(mc.player, state.form() == Form.LINKED);
         String arrow = other == null ? null : com.coolfreeze23.headinajar.clarity.Wayfinding.chevron(mc.player, other.position());
@@ -183,16 +184,19 @@ public final class LinkHud {
             g.fill(x - 12, y, x - 1, y + 12, (int) (alpha * 0x90) << 24);
             g.drawCenteredString(mc.font, arrow, x - 6, y + 2, 0x55FF77 | a);
         }
+        int bottom = pill ? headPill(g, mc, state, w, right, y) : y + 12;
         if (lossTicks > 0) {
-            // a dropped click: the bar's frame goes red and says so, under the bar
-            int red = ((lossTicks / 3) % 2 == 0 ? 0xFF4040 : 0xB02020) | a;
-            g.fill(x, y, x + 180, y + 1, red);
-            g.fill(x, y + 11, x + 180, y + 12, red);
+            // Keep the warning below the gauges even when the pill wrapped onto a second row.
+            int red = (photosensitive() || (lossTicks / 3) % 2 == 0 ? 0xFF4040 : 0xB02020) | a;
+            g.fill(x, y, right, y + 1, red);
+            g.fill(x, y + 11, right, y + 12, red);
             g.fill(x, y, x + 1, y + 12, red);
-            g.fill(x + 179, y, x + 180, y + 12, red);
+            g.fill(right - 1, y, right, y + 12, red);
             Component lost = Component.translatable("hud.headinajar.packet_lost").withStyle(ChatFormatting.BOLD);
-            g.drawCenteredString(mc.font, lost, w / 2, y + 14, 0xFF5050);
+            g.drawCenteredString(mc.font, lost, w / 2, bottom + 2, 0xFF5050);
+            bottom += 2 + mc.font.lineHeight;
         }
+        return bottom;
     }
 
     /**
@@ -200,13 +204,12 @@ public final class LinkHud {
      * is the one way a linked player dies for real, so this is always shown while the head is away. Right of the link
      * bar, or under it when the screen is too narrow (a large GUI scale).
      */
-    private static void headPill(GuiGraphics g, Minecraft mc, JarState state, int w) {
+    private static int headPill(GuiGraphics g, Minecraft mc, JarState state, int w, int right, int barY) {
         boolean docked = state.headAt() == JarState.HEAD_DOCKED;
         Component label = Component.translatable(docked ? "hud.headinajar.pill.docked" : "hud.headinajar.pill.placed");
         int barW = 24, pad = 3;
         int pw = pad + mc.font.width(label) + 4 + barW + pad;
-        int barX = w / 2 - 90;
-        int x = barX + 184, y = barY;
+        int x = right + 4, y = barY;
         if (x + pw > w - 2) {
             x = Math.max(2, w / 2 - pw / 2);
             y = barY + 14;
@@ -220,6 +223,7 @@ public final class LinkHud {
         int bx = x + pad + mc.font.width(label) + 4;
         bar(g, bx, y + 2, barW, saline, dry ? 0xFF4040 : 0x50A8FF);
         bar(g, bx, y + 7, barW, glass, glass < 0.3f ? 0xFF4040 : 0xD8E8F0);
+        return y + 12;
     }
 
     private static void bar(GuiGraphics g, int x, int y, int width, float fill, int color) {

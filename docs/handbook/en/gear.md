@@ -8,6 +8,8 @@ Compare jar capacities, goggle ranges and Collar Cam upgrades before you spend t
 
 ## The jars
 
+**Free fitting in the prerelease.** While on foot with your head still attached, hold an empty Life Support Jar and press **Sneak + Use** on a crafting table with air above it. Keep holding the jar and walk around the table. Only you can see the six-second preview of your head in the jar. You keep both.
+
 ![Left, a Life Support Jar riding a headless cow, its saline full and its brass collar round the base; right, a Compact Jar, head-sized, riding a headless husk](../../images/jars.png)
 
 | Jar | Recipe | Limits |

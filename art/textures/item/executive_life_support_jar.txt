@@ -1,0 +1,36 @@
+# The Executive Jar. Polished brass bands, gilt fittings and a violet status light.
+# Lit from the upper left. Cutout glass keeps the inventory silhouette crisp.
+texture: item/executive_life_support_jar.png
+size: 16x16
+key:
+  .  clear
+  O  steel.0
+  T  teal_glass.0
+  b  brass.1
+  c  brass.2
+  g  brass.3
+  G  brass.4
+  Y  brass.5
+  d  saline.0
+  f  saline.1
+  l  saline.2
+  L  saline.3
+  v  violet.2
+  V  violet.3
+pixels:
+......bbbb......
+.....bYYGGb.....
+....bbggccbb....
+...bYYGGggccb...
+..bGGgccbbcccb..
+...TLlllfllTO...
+.bbOL......dObb.
+bGgOL......dOGgb
+.GcOl.L....lOcb.
+.gbOlLlllllfObb.
+.gbOlLffffldObb.
+.bbOlfddddfdObb.
+...OTTTTTTTOO...
+..bYYGGggbvvcb..
+..bggccbbbVvbb..
+...OOOOOOOOOO...

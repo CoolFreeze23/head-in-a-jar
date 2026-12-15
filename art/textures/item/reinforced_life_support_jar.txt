@@ -1,0 +1,37 @@
+# The Reinforced Jar. Riveted steel cage, dark outer corners, cyan status light.
+# Lit from the upper left. Cutout glass keeps the inventory silhouette crisp.
+texture: item/reinforced_life_support_jar.png
+size: 16x16
+key:
+  .  clear
+  O  steel.0
+  s  steel.2
+  w  steel.4
+  T  teal_glass.0
+  b  brass.1
+  g  brass.3
+  G  brass.4
+  d  saline.0
+  f  saline.1
+  l  saline.2
+  L  saline.3
+  A  cyan.3
+  C  cyan.2
+  B  rubber.0
+pixels:
+......bbbb......
+..OOObGGggbOOO..
+.OssOObbbbOOssO.
+OswwssOOOOsswsBO
+OsOOOOsssssOOOBO
+.BOBTLlllldTBOB.
+.ssOL......TOsO.
+sGgOL......TOggO
+.sBOl.L...lTOsB.
+.sBOlLllllfTOsB.
+.sBOlLfflfdTOsB.
+.OBOlfdddffTOBO.
+OswOOTTTOOOOswBO
+OsOOTdddTCCOOOBO
+OsOOTTTTOACOOOBO
+.BBBBB....BBBBB.

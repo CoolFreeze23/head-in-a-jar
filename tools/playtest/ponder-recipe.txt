@@ -1,0 +1,55 @@
+# English, fresh flat world, GUI scale 2 at 1280 x 720. Enable -Dheadinajar.smoke.ponder=true.
+# Native input first. Direct timeline sampling begins at the first ponderstage line.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 45
+fpscap 20 vsync 0
+guiscale 2
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+gamerule announceAdvancements false
+tp @s 0.5 -60 0.5 0 14
+clear @s
+hotbar 9
+item replace entity @s hotbar.0 with headinajar:time_clock
+wait 25
+press e
+wait 7
+mouse 248 247
+wait 7
+shot time_clock_hint
+press w down
+wait 32
+press w up
+mouse 12 12
+wait 19
+shot time_clock_open
+
+press escape
+wait 7
+screen none
+mouse 12 12
+wait 4
+guiscale 3
+wait 5
+ponderstage separation_chair item_separation_chair 1 47
+shot chair_closed
+at 35 64 left
+mouse 91 123
+wait 5
+shot recipe_narrow
+at 91 123 left
+mouse 12 12
+wait 32
+shot linked_servo
+mouse 41 199
+wait 12
+shot back_tooltip
+at 41 199 left
+mouse 12 12
+wait 38
+shot back_actual
+wait 18
+shot back_actual_later
+report End breadcrumb proof

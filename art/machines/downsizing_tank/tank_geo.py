@@ -142,6 +142,8 @@ def model():
     # ---- bones -----------------------------------------------------------------------------------------------------
     m.bone('needle', list(NEEDLE_PIVOT), rot=[0, 0, NEEDLE_REST])
     nx, ny, nz = NEEDLE_PIVOT
+    # Keep the outer corner inside the 2 px dial radius as the needle sweeps.
+    ny -= 5 / 64
     P(m, 'needle', [nx - 0.5, ny, -8], [nx + 0.5, ny + 2, -7], 'rubber', 'needle', 'needle')
 
     m.bone('sponge', list(SPONGE_PIVOT))
@@ -153,7 +155,9 @@ def model():
     for i in (1, 2, 3):
         b = 'bubble_%d' % i
         m.bone(b, [BUBBLE_X, BUBBLE_REST_Y + 0.5, 1.5], 'bubbles')
-        P(m, b, [BUBBLE_X - 0.5, BUBBLE_REST_Y, BUBBLE_Z[0]], [BUBBLE_X + 0.5, BUBBLE_REST_Y + 1, BUBBLE_Z[1]],
+        # Let each bubble finish just inside the drum above the window.
+        y = BUBBLE_REST_Y + 1 / 16
+        P(m, b, [BUBBLE_X - 0.5, y, BUBBLE_Z[0]], [BUBBLE_X + 0.5, y + 1, BUBBLE_Z[1]],
           'bubble', b, b)
 
     # ---- locators (root ones are for the game code's numbers; the sponge's rides its bone) ----------------------

@@ -8,6 +8,7 @@
 
 - **[Install the mod](../../../README.md#install)** — Import the 0.8.5 profile or install the JAR and GeckoLib. Match your server’s versions.
 - **[Start a new world](first-week.md)** — Gather supplies, power the chair and get from your first ingot to your first mecha.
+- **[Find the next advancement](advancements.md)** — Open Orientation Day, follow the chair checklist or try a new career. You can earn steps out of order.
 - **[Find a closed branch](book.md#closed-branches)** — Recognise the jar sign, use the brush and pick up the trail of DORIS.
 - **[Prepare for surgery](chair.md)** — Check the space around the chair, fill its four slots and find out why DOLORES won’t let you sign.
 - **[Check what your body can do](forms.md)** — Pick the form you’re in to see how to move, use items and get out again.
@@ -41,7 +42,6 @@
 
 ## World and server reference
 
-- **[Find the next advancement](advancements.md)** — Follow the prerequisites to see what to try next and which steps need Vanilla Backport.
 - **[Look up a command](commands.md)** — Check who can run each command and what it changes.
 - **[Configure a world or client](configuration.md)** — Check the file paths, defaults and allowed values for each setting.
 - **[Choose optional mods](integrations.md)** — Check what each mod adds and which versions work with this release.

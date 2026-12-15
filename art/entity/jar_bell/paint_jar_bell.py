@@ -9,7 +9,7 @@ The look: company equipment for a head the standard jar refused, bolted together
   brass plate, stamped: the plate says EXCEEDS STANDARD in the only way 3 px allow, a row of punched marks.
 - The lid is the same steel, a lighter rim, its size stencilled on top in red (S or M) in front of the valve, as a
   crate is marked.
-- The four corner posts are plain steel, a lit cap at the top.
+- The four corner posts are teal enamel with brass compression rings over steel shoes.
 - The glass, the saline and the valve's copper are the Life Support Jar's own: their colours are read from
   textures/entity/jar.png, so the bell holds the same glass and the same saline as the jar it replaces. The glass: a
   pale rim round each face, clear inside, a shine down its left; its top and bottom (flush with the lid and the
@@ -101,7 +101,11 @@ def paint(key):
         elif f.side == 'down':
             f.fill('s1')
         else:
-            f.fill('s4')
+            f.fill('t1')
+            f.row(0, 't2')
+            for i in (1, f.W - 2):
+                f.col(i, 'b3')
+                f.put(i, 0, 'b4')
     for f in S.faces('valve'):
         f.fill(k('copper_lit') if f.side == 'up' else k('copper'))
     for n in ('post_bl', 'post_br', 'post_fl', 'post_fr'):
@@ -111,9 +115,13 @@ def paint(key):
             elif f.side == 'down':
                 f.fill('s1')
             else:
-                f.fill('s3')
-                f.row(0, 's5')
-                f.row(f.H - 1, 's2')
+                f.fill('t1' if f.side in ('north', 'west') else 't0')
+                f.row(0, 's2')
+                f.row(1, 'b4')
+                f.row(2, 'b2')
+                f.row(f.H - 3, 'b3')
+                f.row(f.H - 2, 'b1')
+                f.row(f.H - 1, 's1')
     for f in S.faces('glass'):
         if f.side in ('up', 'down'):
             continue
@@ -129,7 +137,7 @@ def paint(key):
             continue
         f.fill(k('saline'))
         if f.side == 'up':
-            f.by_world(lambda c, r, x, y, z: k('meniscus') if (c + r) % 5 == 0 else None)
+            f.by_world(lambda c, r, x, y, z: k('meniscus') if c in (0, f.W - 1) or r in (0, f.H - 1) else None)
         else:
             f.row(0, k('meniscus'))
     miss = S.missing(clear_ok=('glass', 'fluid'))

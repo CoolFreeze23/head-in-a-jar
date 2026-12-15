@@ -136,8 +136,8 @@ def cubes():
 
     # ---- chassis (unsprung, dark): two rails and two axle beams. They show in the shadow gap under the body ----
     pair('rail', (3, 6), (3, 7), (-21, 18), 'dsteel', 'chassis')
-    c.append(C('axle_f', [-10, 6, Z_FRONT - 1], [10, 8, Z_FRONT + 1], 'dsteel', 'chassis'))
-    c.append(C('axle_r', [-10, 6, Z_REAR - 1], [10, 8, Z_REAR + 1], 'dsteel', 'chassis'))
+    c.append(C('axle_f', [-10, 5.875, Z_FRONT - 1], [10, 7.875, Z_FRONT + 1], 'dsteel', 'chassis'))
+    c.append(C('axle_r', [-10.125, 5.875, Z_REAR - 1], [9.875, 7.875, Z_REAR + 1], 'dsteel', 'chassis'))
 
     # ---- the four wheel stations: a stub axle and a damper on the strut. The tyre (a rubber ring stepped 2-1-1-2
     # like a circle) hangs on the steer bone and never spins, so its outline never turns into a diamond; inside it, on
@@ -147,19 +147,19 @@ def cubes():
         def w(name, xs, ys, zs, mat, parent):
             x0, x1 = (xs[0], xs[1]) if s > 0 else (-xs[1], -xs[0])
             c.append(C('%s_%s' % (name, cn), [x0, ys[0], z + zs[0]], [x1, ys[1], z + zs[1]], mat, parent + cn))
-        w('stub', (10, 12), (6, 8), (-1, 1), 'dsteel', 'strut_')
-        w('damper', (8.5, 10.5), (8, 14), (-1, 1), 'steel', 'strut_')
+        w('stub', (9.875, 11.875), (6, 8), (-1.125, 0.875), 'dsteel', 'strut_')
+        w('damper', (8.5, 10.5), (8, 14), (-1.125, 0.875), 'steel', 'strut_')
         w('tyre_top', (12, 17), (11, 14), (-4, 4), 'rubber', 'steer_')
         w('tyre_bot', (12, 17), (0, 3), (-4, 4), 'rubber', 'steer_')
         w('tyre_f', (12, 17), (3, 11), (-7, -4), 'rubber', 'steer_')
         w('tyre_k', (12, 17), (3, 11), (4, 7), 'rubber', 'steer_')
-        w('rim', (12, 15), (3, 11), (-4, 4), 'steel', 'wheel_')
+        w('rim', (11.875, 14.875), (3, 11), (-4, 4), 'steel', 'wheel_')
         # one-pixel shoulders in the four corners, so the outline steps 2-1-1-2 like a circle instead of a cross
         w('tyre_c1', (12, 17), (11, 12), (-5, -4), 'rubber', 'steer_')
         w('tyre_c2', (12, 17), (11, 12), (4, 5), 'rubber', 'steer_')
         w('tyre_c3', (12, 17), (2, 3), (-5, -4), 'rubber', 'steer_')
         w('tyre_c4', (12, 17), (2, 3), (4, 5), 'rubber', 'steer_')
-        w('spider_v', (15, 18), (4, 10), (-1, 1), 'brass', 'wheel_')
+        w('spider_v', (14.875, 17.875), (4, 10), (-1, 1), 'brass', 'wheel_')
         w('spider_h', (14.5, 17.5), (6, 8), (-3, 3), 'brass', 'wheel_')
 
     # ---- the body (sprung): a 20-wide tub, a narrower bonnet between the front wheels (room for full lock), the
@@ -227,7 +227,7 @@ def cubes():
         # ---- the tool boom at the bumper's left end (v3): a dark bracket from the nose's lower left corner, the steel
         # cradle that elevates, the dark ram that slides, the brass tool plate the arm module mounts on ----
         C('tool_bracket', [-12, 10.5, -22.5], [-8, 12.5, -20.5], 'dsteel', 'body'),
-        C('cradle', [-16, 9, -25], [-12, 13, -21], 'steel', 'arm_l'),
+        C('cradle', [-16, 9, -24.875], [-12, 13, -20.875], 'steel', 'arm_l'),
         C('ram', [-15, 10, -30], [-13, 12, -22], 'dsteel', 'forearm_l'),
         C('tool_plate', [-16, 9, -31], [-12, 13, -30], 'brass', 'forearm_l'),
         # ---- the buffer beam (striped, it moves) on two brass-headed spring buffers ----
@@ -295,14 +295,14 @@ def cubes():
     pair('tail_rim_o', (17, 18), (19, 21), (17, 19), 'dsteel', 'body')
     pair('tail_lens', (15, 17), (19, 21), (17, 18), 'lens', 'body')
     pair('brake_lens', (13, 15), (19, 21), (17, 18), 'lens', 'body')
-    pair('tail_lit', (15, 17), (19, 21), (17, 18), 'lamp_a', 'lamp_tail', inflate=0.25)
+    pair('tail_lit', (15, 17), (19, 21), (17, 18), 'lamp_a', 'lamp_tail', inflate=0.125)
     pair('brake_lit', (13, 15), (19, 21), (17, 18), 'lamp_r', 'lamp_brake', inflate=0.25)
     # vents on the flanks ahead of the rear wheels: a rubber mouth, a striped flap hinged along its top
     pair('vent_mouth', (10, 11), (11, 15), (-5, 2), 'rubber', 'body')
-    pair('vent_flap', (11, 12), (11, 15), (-5, 2), 'yellow', 'vent_{s}')
+    pair('vent_flap', (11, 12), (11, 15), (-4.875, 2.125), 'yellow', 'vent_{s}')
     # exhaust pipes poking out of the shadow gap under the stern, each capped by a striped flap that blows open
     pair('exhaust_pipe', (7, 11), (5, 9), (12, 21), 'steel', 'body')
-    pair('exhaust_cap', (7, 11), (5, 9), (21, 22), 'yellow', 'exhaust_{s}')
+    pair('exhaust_cap', (7.125, 11.125), (5, 9), (21, 22), 'yellow', 'exhaust_{s}')
     # buffers: steel plungers and brass heads
     pair('buffer_plunger', (7, 9), (6.5, 8.5), (-24, -23), 'steel', 'buffer')
     pair('buffer_head', (6, 10), (5.5, 9.5), (-25, -24), 'brass', 'buffer')
@@ -311,7 +311,7 @@ def cubes():
     # still 1.5 px inside the bonnet. At rest
     # the rods are hidden in the bonnet; the sleeves show either side of the grille
     pair('buffer_rod', (5.5, 7.5), (8, 11), (-21.5, -11.5), 'steel', 'buffer')
-    pair('buffer_sleeve', (4.5, 8.5), (7, 12), (-21.25, -20.25), 'dsteel', 'body')
+    pair('buffer_sleeve', (4.5, 8.5), (6.875, 11.875), (-21.25, -20.25), 'dsteel', 'body')
     return c
 
 

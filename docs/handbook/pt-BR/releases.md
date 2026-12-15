@@ -2,6 +2,8 @@
 
 # Notas de versão
 
+**[Baixar a prévia](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** · [0.8.6-rc.1 · Paid Training — GIFs, imagens e histórico completo em inglês](../../../CHANGELOG.md)
+
 ## [0.8.5 · Dia de Integração](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
 
 **Versão estável atual.** [Baixar o mod](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) · [Importar o perfil](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Guia de instalação](../../../README.pt-BR.md#instalação)

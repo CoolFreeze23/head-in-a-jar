@@ -132,7 +132,7 @@ them.
 
 ## Propeller
 
-The **Propeller** gives the jar flight. Craft it from 4 Feathers in the corners, 2 Iron Ingots, a Copper Ingot in the
+The **Propeller** gives the jar flight. Craft it from 4 Feathers in the corners, 3 Iron Ingots, a Copper Ingot in the
 middle and a Redstone at the bottom.
 
 A bare jar can't walk, but with a Propeller it can **Jump**. Press **Jump** twice quickly to take off, then fly as in
@@ -147,7 +147,7 @@ All recipes are shaped, on a crafting table. "Needs some charge" means it stops 
 | Module | What it does | Recipe |
 | --- | --- | --- |
 | **Hop Springs**<br>**Key** walk | the jar hops along whenever you walk, at 60% speed<br>**Cost** 100 FE a hop | Piston on top, Iron Ingot, Copper Ingot, Iron Ingot across, Slime Ball below |
-| **Propeller**<br>**Key** **Jump** | flight (**Jump** twice)<br>**Cost** 25 FE a tick flying | 4 Feathers, 2 Iron Ingots, Copper Ingot, Redstone |
+| **Propeller**<br>**Key** **Jump** | flight (**Jump** twice)<br>**Cost** 25 FE a tick flying | 4 Feathers, 3 Iron Ingots, Copper Ingot, Redstone |
 | **Wheels**<br>**Key** **Drive** | drive at half walking speed<br>**Cost** 10 FE a tick moving | 2 Iron Nuggets, 2 Black Dye, Copper Ingot |
 | **Spider Legs**<br>**Key** walk | walk at 80% speed and step up full blocks<br>**Cost** needs some charge | 4 String, 2 Surgical Steel Ingots, Servo |
 | **Suction Cups**<br>**Key** walk, **Sneak** | walk into a wall to climb it; **Sneak** to hang on; no fall damage while on it. Needs legs, springs or wheels to reach the wall<br>**Cost** needs some charge | 2 Slime Balls, Copper Ingot, Surgical Steel Ingot |

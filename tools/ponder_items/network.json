@@ -1,0 +1,220 @@
+{
+  "collar_cam": {
+    "title": ["See through your collar", "Enxergue pela câmera do colar"],
+    "links": ["relay_goggles", "collar_night_optics", "collar_noise_filter", "servo"],
+    "steps": [
+      ["minecraft:crafting_table", "servo", "show", "Servo between Neuro-Copper Wires, Lens above, three Surgical Steel Ingots below.", "Servo entre Fios de Neurocobre, Lente em cima e três lingotes de aço cirúrgico embaixo."],
+      ["@player", "collar_cam", "equip", "For upgrades, move the cam to your off hand. Use up to four different upgrades on it.", "Para instalar melhorias, passe a câmera à mão secundária. Use até quatro melhorias diferentes."],
+      ["separation_chair", "collar_cam", "feed", "At the chair, put the jar above the goggles on the left. The cam goes at top right.", "Na cadeira, ponha o pote acima dos óculos à esquerda. A câmera fica no alto à direita."],
+      ["separation_chair", "saline_bottle", "feed", "Add four bottles of Cranial Saline at bottom right. With power on, hold to sign.", "Ponha quatro frascos de Soro Craniano embaixo à direita. Com a cadeira ligada, segure para assinar."],
+      ["@player", "relay_goggles", "success", "Leave the jar behind and take a few steps. You’re seeing through your collar.", "Deixe o pote onde está e dê alguns passos. Você enxerga pela câmera do colar."]
+    ]
+  },
+  "collar_antenna_whip": {
+    "title": ["Stretch the first hop", "Amplie o alcance inicial"],
+    "links": ["collar_cam", "relay_goggles", "hub_antenna"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:lightning_rod", "show", "Stack a lightning rod over two copper ingots in one column.", "Monte uma coluna com um para-raios sobre dois lingotes de cobre."],
+      ["@player", "collar_antenna_whip", "use", "Use the Whip with a Collar Cam in your other hand to add 25% range.", "Use a Antena Chicote com a Câmera de Colar na outra mão para ganhar 25% de alcance."],
+      ["@jar", "relay_goggles", "success", "With standard Mk I goggles, the cutoff moves from 48 to 60 blocks.", "Com os óculos Mk I padrão, o sinal passa a zerar a 60 blocos em vez de 48."],
+      ["@player", "collar_antenna_whip", "move", "Signal fading? Walk back to the jar. Within 30 blocks, distance costs nothing.", "Sinal fraco? Volte em direção ao pote. A até 30 blocos, a distância já não afeta o sinal."]
+    ]
+  },
+  "collar_night_optics": {
+    "title": ["Keep the night shift visible", "Ilumine o turno da noite"],
+    "links": ["collar_cam", "night_lens", "collar_thermal_overlay"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:golden_carrot", "show", "Craft a Lens directly above a golden carrot.", "Ponha uma Lente logo acima de uma cenoura dourada na grade de criação."],
+      ["@player", "collar_night_optics", "use", "Use Night Optics with the cam in your other hand, or while linked to your body.", "Use a Óptica Noturna com a câmera na outra mão ou enquanto controla o corpo conectado."],
+      ["@player", "collar_cam", "success", "Enter a cave while linked. The cam refreshes Night Vision every five seconds.", "No corpo conectado, entre na caverna. A câmera renova a Visão Noturna a cada cinco segundos."],
+      ["@jar", "night_lens", "show", "Planning to explore in the jar itself? Fit a Night Lens to the jar.", "Vai explorar no próprio pote? Instale nele uma Lente Noturna."]
+    ]
+  },
+  "collar_noise_filter": {
+    "title": ["Quiet a noisy picture", "Reduza a estática da imagem"],
+    "links": ["collar_cam", "collar_shielded_housing", "relay_mast"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:amethyst_shard", "show", "Put an amethyst shard between two white wool blocks in a row.", "Coloque um fragmento de ametista entre dois blocos de lã branca na mesma linha."],
+      ["@player", "collar_noise_filter", "use", "Use the Filter with a cam in your off hand. It halves visual and audio static.", "Use o Filtro com a câmera na mão secundária. A estática da imagem e do som cai pela metade."],
+      ["@player", "relay_goggles", "warn", "Keep an eye on the signal meter. The filter leaves the actual percentage alone.", "Fique de olho no medidor de sinal. A porcentagem continua a mesma."],
+      ["relay_mast", "relay_mast", "power", "If range is the problem, try a powered Mast within 24 blocks of the Mk I jar.", "Se faltar alcance, tente um Mastro com energia a até 24 blocos do pote com óculos Mk I."]
+    ]
+  },
+  "collar_periscope_stalk": {
+    "title": ["Return to eye level", "Volte à altura dos olhos"],
+    "links": ["collar_cam", "separation_chair", "collar_wide_lens"],
+    "steps": [
+      ["@body", "collar_cam", "show", "Your linked body stands 1.45 blocks tall. The cam sits just above your shoulders.", "Seu corpo conectado mede 1,45 bloco de altura. A câmera fica logo acima dos ombros."],
+      ["minecraft:crafting_table", "lens", "show", "Set a Lens on top of two iron bars stacked in a column.", "Ponha uma Lente sobre duas grades de ferro na mesma coluna."],
+      ["@body", "collar_periscope_stalk", "show", "Find open ground. While linked, hold the Stalk and use it in the air.", "Procure um espaço aberto. No corpo conectado, segure o Periscópio e use-o no ar."],
+      ["minecraft:stone_slab", "collar_periscope_stalk", "warn", "Your view returns to eye level. Crouch before entering a 1.5-block gap.", "A visão volta à altura dos olhos. Agache antes de entrar numa passagem de um bloco e meio."]
+    ]
+  },
+  "collar_shielded_housing": {
+    "title": ["Stay linked during a pulse", "Mantenha a conexão durante um pulso"],
+    "links": ["collar_cam", "emp_grenade", "relay_mast"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:lead", "show", "Put a lead between two iron ingots in a single row.", "Na bancada, coloque um laço entre dois lingotes de ferro na mesma linha."],
+      ["@player", "collar_shielded_housing", "use", "Use the Housing with a cam in your off hand. It takes one of four upgrade slots.", "Use a Carcaça com a câmera na mão secundária. Ela ocupa uma das quatro vagas de melhoria."],
+      ["@player", "collar_cam", "success", "An EMP can no longer send your linked body back to the jar.", "Um PEM já não interrompe o controle do corpo nem manda você de volta ao pote."],
+      ["@mech", "mecha_battery_rack", "warn", "Your collar protects you. The mecha still loses half its battery.", "O colar protege você. O mecha ainda perde metade da carga da bateria."]
+    ]
+  },
+  "collar_thermal_overlay": {
+    "title": ["Find a missing sheep", "Ache a ovelha que sumiu"],
+    "links": ["collar_cam", "collar_waterproof_seal", "collar_zoom_optic"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:glow_ink_sac", "show", "Combine a Lens with a glow ink sac directly underneath.", "Combine uma Lente com uma bolsa de tinta brilhante logo abaixo."],
+      ["@player", "collar_thermal_overlay", "use", "Use the Overlay with a cam in your other hand. Then control your linked body.", "Use a Sobreposição com a câmera na outra mão. Depois, controle seu corpo conectado."],
+      ["@sheep", "collar_thermal_overlay", "success", "Follow the glowing outline. The cam scans 24 blocks around you every two seconds.", "Siga o contorno brilhante. A câmera procura criaturas a até 24 blocos a cada dois segundos."],
+      ["@player", "collar_cam", "warn", "Other players can see the glow too. Discretion remains a separate department.", "Outros jogadores também veem o brilho. Discrição é com outro departamento."]
+    ]
+  },
+  "collar_waterproof_seal": {
+    "title": ["Keep a clear underwater link", "Preserve o sinal debaixo d’água"],
+    "links": ["collar_cam", "water_jet", "relay_mast"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:slime_ball", "show", "Put a slimeball between two pieces of dried kelp in a row.", "Coloque uma bola de slime entre duas algas secas na mesma linha."],
+      ["@player", "collar_waterproof_seal", "use", "Use the Seal with the cam in your off hand before diving.", "Antes de mergulhar, use a Vedação com a câmera na mão secundária."],
+      ["@player", "minecraft:water_bucket", "success", "Submerge your linked body. The Seal removes the usual 40% signal loss from water.", "Mergulhe com o corpo conectado. A Vedação evita a perda de 40% do sinal causada pela água."],
+      ["@jar", "relay_goggles", "warn", "Check your distance. The Seal protects the signal. You still need air.", "Confira a distância. A Vedação protege o sinal. Você ainda precisa respirar."]
+    ]
+  },
+  "collar_wide_lens": {
+    "title": ["See more on either side", "Amplie a visão lateral"],
+    "links": ["collar_cam", "collar_periscope_stalk", "collar_zoom_optic"],
+    "steps": [
+      ["minecraft:crafting_table", "lens", "show", "Place a Lens between two glass panes in one row.", "Na mesma linha, ponha uma Lente entre dois painéis de vidro."],
+      ["@player", "collar_wide_lens", "use", "Use the Wide Lens with the cam in your other hand. It takes one of four slots.", "Use a Grande-Angular com a câmera na outra mão. Ela ocupa uma das quatro vagas."],
+      ["@cow", "collar_cam", "show", "Face the herd while linked. The cam widens your view by 15% automatically.", "Olhe para o rebanho no corpo conectado. A câmera aumenta o campo de visão em 15%."],
+      ["@player", "collar_zoom_optic", "success", "Need a closer look? Add a Zoom Optic to the same cam and hold Collar zoom.", "Quer ver de perto? Instale a Óptica de Zoom na mesma câmera e segure Zoom do colar."]
+    ]
+  },
+  "collar_zoom_optic": {
+    "title": ["Read the distant sign", "Leia a placa de longe"],
+    "links": ["collar_cam", "lens", "collar_wide_lens"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:spyglass", "show", "Set a spyglass between two Lenses in a row.", "Monte uma linha com uma luneta entre duas Lentes."],
+      ["@player", "collar_zoom_optic", "use", "Use the Optic with a Collar Cam in your other hand, or fit it while linked.", "Use a Óptica com a Câmera de Colar na outra mão ou instale-a no corpo conectado."],
+      ["safety_placard", "collar_zoom_optic", "show", "Aim at a distant sign while linked. Hold Collar zoom (default C) for a 3× view.", "No corpo conectado, mire na placa. Segure Zoom do colar (C por padrão) para ampliar 3×."],
+      ["@player", "collar_cam", "success", "Release the key to pull back. Your hands stay free the entire time.", "Solte a tecla para voltar à visão normal. Suas mãos ficam livres o tempo todo."]
+    ]
+  },
+  "entangled_pair": {
+    "title": ["Take the portal, leave the jar", "Atravesse o portal sem levar o pote"],
+    "links": ["entangled_shard", "quantum_knot", "head_satchel"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:end_crystal", "show", "Set an end crystal between two Quantum Knots in a row.", "Coloque um cristal do End entre dois Nós Quânticos na mesma linha."],
+      ["@player", "entangled_pair", "use", "Use the Pair in the air. It splits into two Shards with the same code.", "Use o Par no ar. Ele se divide em dois Fragmentos com o mesmo código."],
+      ["@player", "entangled_shard", "show", "In your inventory, craft one Shard with the cam and its twin with the goggles.", "Na grade do inventário, combine um Fragmento com a câmera e o outro com os óculos."],
+      ["separation_chair", "collar_cam", "feed", "Load both linked items in the chair. Even Mk I goggles can take this trip.", "Ponha os dois itens emaranhados na cadeira. Até os óculos Mk I servem para a viagem."],
+      ["@player", "relay_goggles", "success", "Your body can cross dimensions alone. Signal starts at 80% before local effects.", "Seu corpo já pode mudar de dimensão sozinho. O sinal começa em 80% antes dos efeitos locais."]
+    ]
+  },
+  "entangled_shard": {
+    "title": ["Match the two shard codes", "Confira os códigos dos fragmentos"],
+    "links": ["collar_cam", "relay_goggles", "entangled_pair"],
+    "steps": [
+      ["@player", "entangled_pair", "use", "Use an Entangled Pair. Hover over each new Shard and compare the purple codes.", "Use um Par Emaranhado. Passe o cursor sobre cada Fragmento e compare os códigos roxos."],
+      ["minecraft:crafting_table", "entangled_shard", "feed", "Craft one Shard with the goggles you’ll wear. Check the result for the same code.", "Combine um Fragmento com os óculos que vai usar. Confira se o código é o mesmo no resultado."],
+      ["minecraft:crafting_table", "collar_cam", "feed", "Repeat with the other Shard and the loose Collar Cam. Its upgrades carry over.", "Repita com o outro Fragmento e a Câmera de Colar solta. As melhorias são preservadas."],
+      ["separation_chair", "relay_goggles", "equip", "Load both pieces in the chair. Mismatched pairs lose the cross-dimensional link.", "Ponha os dois itens na cadeira. Pares trocados perdem a conexão entre dimensões."],
+      ["separation_chair", "entangled_shard", "warn", "Upgrading your goggles? Craft the new tier first, then pair it with the cam.", "Vai melhorar os óculos? Fabrique o novo modelo primeiro. Depois, emaranhe-o com a câmera."]
+    ]
+  },
+  "quantum_goggles": {
+    "title": ["Reach across one dimension", "Alcance uma dimensão inteira"],
+    "links": ["entangled_pair", "relay_goggles_mk3", "quantum_knot"],
+    "steps": [
+      ["minecraft:crafting_table", "relay_goggles_mk3", "show", "Set Mk III goggles between two Quantum Knots in one row.", "Ponha os óculos Mk III entre dois Nós Quânticos na mesma linha."],
+      ["@jar", "quantum_goggles", "use", "As the linked body, use the new pair on your jar on the ground or in its Cradle.", "No corpo conectado, use os óculos novos no seu pote no chão ou no Berço."],
+      ["@player", "quantum_goggles", "move", "Walk away. The range now spans your dimension. Local interference still counts.", "Afaste-se. O alcance agora cobre a dimensão inteira. Interferências locais ainda contam."],
+      ["@jar", "entangled_pair", "warn", "Planning a portal trip? Pair your goggles and cam before loading the chair.", "Vai passar por um portal? Emaranhe os óculos e a câmera antes de preparar a cadeira."]
+    ]
+  },
+  "quantum_knot": {
+    "title": ["Choose a route for two Knots", "Escolha o destino de dois Nós"],
+    "links": ["synapse_chip", "quantum_goggles", "entangled_pair"],
+    "steps": [
+      ["minecraft:crafting_table", "synapse_chip", "show", "Center a Synapse Chip. Add eyes of ender in each corner and an echo shard above.", "Chip Sináptico no centro, olhos de ender nos quatro cantos e um fragmento de eco no topo."],
+      ["minecraft:crafting_table", "quantum_knot", "take", "Fill the last three spaces with amethyst shards. Make a second Knot the same way.", "Complete os três espaços com fragmentos de ametista. Faça outro Nó da mesma forma."],
+      ["minecraft:crafting_table", "quantum_goggles", "show", "For long trips in one dimension, put Mk III goggles between the two Knots.", "Para viajar longe na mesma dimensão, ponha os óculos Mk III entre os dois Nós."],
+      ["minecraft:crafting_table", "entangled_pair", "show", "For a portal trip instead, put an end crystal between them to make a Pair.", "Para cruzar portais, ponha um cristal do End entre os Nós para fazer um Par."],
+      ["@player", "entangled_pair", "use", "Use the Pair in the air. Save one Shard for the cam and one for your goggles.", "Use o Par no ar. Reserve um Fragmento para a câmera e outro para os óculos."]
+    ]
+  },
+  "relay_goggles": {
+    "title": ["Make your first link", "Faça sua primeira conexão"],
+    "links": ["relay_goggles_mk2", "collar_cam", "collar_antenna_whip", "lens"],
+    "steps": [
+      ["minecraft:crafting_table", "neuro_copper_wire", "show", "Put copper between two pieces of leather. Below, put Neuro-Copper Wire between Lenses.", "Ponha cobre entre dois couros. Na linha de baixo, um Fio de Neurocobre entre duas Lentes."],
+      ["separation_chair", "relay_goggles", "feed", "Seat yourself. Put the goggles below the jar and the Collar Cam at top right.", "Sente-se. Ponha os óculos embaixo do pote e a Câmera de Colar no alto à direita."],
+      ["separation_chair", "saline_bottle", "feed", "Add four Cranial Saline bottles at bottom right. Power the chair and hold to sign.", "Ponha quatro frascos de Soro Craniano embaixo à direita. Ligue a cadeira e segure para assinar."],
+      ["@jar", "relay_goggles", "success", "Walk away from the jar. With Mk I, signal fades past 24 blocks and hits zero at 48.", "Afaste-se do pote. Com os Mk I, o sinal começa a cair após 24 blocos e zera aos 48."],
+      ["@jar", "relay_goggles", "warn", "At zero, turn back. Five seconds without signal puts you back in the jar.", "Ao zerar, volte. Após cinco segundos sem sinal, você acorda no pote."]
+    ]
+  },
+  "relay_goggles_mk2": {
+    "title": ["Change goggles after separation", "Troque os óculos após a separação"],
+    "links": ["relay_goggles_mk3", "life_support_cradle", "relay_goggles"],
+    "steps": [
+      ["minecraft:crafting_table", "synapse_chip", "show", "Center a Synapse Chip between two gold ingots. Put spare Mk I goggles below it.", "Coloque o Chip Sináptico entre dois lingotes de ouro e óculos Mk I extras embaixo do chip."],
+      ["@jar", "relay_goggles_mk2", "use", "As the linked body, set your jar down and use the Mk II goggles on it.", "No corpo conectado, coloque o pote no chão e use os óculos Mk II nele."],
+      ["life_support_cradle", "relay_goggles_mk2", "use", "Head already docked? Use the goggles on its Cradle instead.", "A cabeça já está encaixada? Use os óculos diretamente no Berço."],
+      ["@jar", "relay_goggles", "take", "Your old pair comes back. Mk II reaches 160 blocks by default and fades past 80.", "Você recebe o par antigo. Por padrão, o Mk II alcança 160 blocos e perde sinal após 80."]
+    ]
+  },
+  "relay_goggles_mk3": {
+    "title": ["Plan a longer trip", "Planeje uma viagem mais longa"],
+    "links": ["quantum_goggles", "relay_mast_mk2", "signal_jammer"],
+    "steps": [
+      ["minecraft:crafting_table", "synapse_chip", "show", "Put a Synapse Chip between diamonds. Add Mk II goggles between ender pearls below.", "Ponha um Chip Sináptico entre diamantes. Embaixo, ponha óculos Mk II entre pérolas do End."],
+      ["life_support_cradle", "relay_goggles_mk3", "use", "Use Mk III goggles on the Cradle holding your head to trade in the old pair.", "Com a cabeça encaixada, use os óculos Mk III no Berço para trocar o par antigo."],
+      ["@player", "relay_goggles_mk3", "move", "At default range, distance costs nothing up to 320 blocks. Signal runs out at 640.", "No alcance padrão, a distância não pesa até 320 blocos. O sinal acaba aos 640."],
+      ["@player", "relay_mast_mk2", "warn", "To switch back to your body, get above 20% signal and press Swap (default Home).", "Para voltar ao corpo, recupere o sinal acima de 20% e aperte Trocar (Home por padrão)."]
+    ]
+  },
+  "relay_mast": {
+    "title": ["Bridge a weak signal", "Leve o sinal mais longe"],
+    "links": ["relay_mast_mk2", "galvanic_pile", "relay_goggles"],
+    "steps": [
+      ["@jar", "relay_goggles", "show", "Leave your jar at home. Place the first Mast within half your goggles' range.", "Deixe o pote em casa. Instale o primeiro Mastro a até metade do alcance dos óculos."],
+      ["relay_mast", "relay_mast", "show", "With Mk I goggles, try a Mast 20 blocks away. Leave two blocks of height.", "Com os óculos Mk I padrão, teste um Mastro a 20 blocos. Reserve dois blocos de altura."],
+      ["relay_mast", "galvanic_pile", "power", "Power the base with a Galvanic Pile. It needs 1 FE per tick. No power, no relay.", "Ligue a base à Pilha Galvânica. O Mastro consome 1 FE por tick. Sem energia, sem sinal extra."],
+      ["@player", "collar_cam", "move", "Walk 40 blocks beyond the Mast. Watch the dish turn as the new route takes over.", "Ande mais 40 blocos além do Mastro. Veja o prato girar quando o sinal tomar a rota melhor."],
+      ["relay_mast", "relay_mast", "success", "Each Mast costs 3% signal. Keep within 48 blocks of this one. At 96, its signal is gone.", "Cada Mastro custa 3% de sinal. Fique a até 48 blocos deste aqui. Aos 96, o sinal dele zera."]
+    ]
+  },
+  "relay_mast_mk2": {
+    "title": ["Chain two relay stations", "Ligue dois mastros em série"],
+    "links": ["relay_mast", "synapse_chip", "mecha_signal_booster"],
+    "steps": [
+      ["minecraft:crafting_table", "relay_mast", "show", "Set a Mast between Neuro-Copper Wires. Put a Synapse Chip above and a gold block below.", "Ponha o Mastro entre Fios de Neurocobre, com um Chip Sináptico em cima e um bloco de ouro embaixo."],
+      ["relay_mast", "relay_goggles", "show", "Keep your first Mast inside goggle range. Leave two blocks of height at each stop.", "Deixe o primeiro Mastro no alcance dos óculos. Reserve dois blocos de altura em cada parada."],
+      ["relay_mast_mk2", "relay_mast_mk2", "power", "Add a Mk II 40 blocks farther along. Give each Mast 1 FE per tick.", "Instale um Mk II 40 blocos adiante. Forneça 1 FE por tick a cada Mastro."],
+      ["relay_mast", "relay_mast", "warn", "The shorter range wins. Keep mixed Masts within 48 blocks for best signal.", "Vale o menor alcance. Para o melhor sinal, deixe até 48 blocos entre Mastros diferentes."],
+      ["relay_mast_mk2", "relay_mast_mk2", "success", "With two Mk II Masts, use 96 blocks for best signal. At 192 the link breaks.", "Com dois Mastros Mk II, use até 96 blocos para o melhor sinal. Aos 192, a conexão cai."]
+    ]
+  },
+  "emp_grenade": {
+    "title": ["Recover after an EMP", "Recupere-se depois de um PEM"],
+    "links": ["collar_shielded_housing", "life_support_cradle", "relay_mast"],
+    "steps": [
+      ["@player", "emp_grenade", "warn", "Caught in an EMP? A linked player suddenly wakes up back in the jar.", "Foi atingido por um PEM? Quem controlava o corpo acorda de repente no pote."],
+      ["@jar", "relay_goggles", "show", "Check your link. Move closer to your body until you have more than 20% signal.", "Verifique a conexão. Aproxime-se do corpo até o sinal passar de 20%."],
+      ["@player", "collar_cam", "success", "Press Swap (Home by default) to return to your body. Your shift continues.", "Use Trocar (Home por padrão) para voltar ao corpo. Seu expediente continua."],
+      ["life_support_cradle", "life_support_jar", "power", "Already in jar form when it hit? You lose half your charge. Recharge at a Cradle.", "Já estava no pote quando ocorreu o pulso? Você perde metade da carga. Recarregue no Berço."]
+    ]
+  },
+  "signal_jammer": {
+    "title": ["Trace a sudden signal drop", "Investigue uma queda de sinal"],
+    "links": ["galvanic_pile", "relay_goggles", "relay_mast"],
+    "steps": [
+      ["signal_jammer", "signal_jammer", "show", "Place the Jammer on the floor. It fits in one block, turbine included.", "Ponha o Bloqueador no chão. Ele cabe em um único bloco, incluindo a turbina."],
+      ["signal_jammer", "galvanic_pile", "power", "Supply 4 FE per tick. Look for the turbine spinning slowly while idle.", "Forneça 4 FE por tick. Em espera, a turbina gira devagar."],
+      ["@player", "relay_goggles", "move", "A stranger’s linked body within 16 blocks keeps just 30% of its previous signal.", "A até 16 blocos, o corpo conectado de um estranho mantém só 30% do sinal anterior."],
+      ["signal_jammer", "signal_jammer", "warn", "Turbine racing? Leave its radius to clear the interference.", "A turbina disparou? Saia do raio de ação para eliminar a interferência."],
+      ["@player", "collar_cam", "success", "The Jammer spares its owner and trusted players. Payroll remains unaffected.", "O Bloqueador poupa o dono e as pessoas de confiança. A folha de pagamento segue intacta."]
+    ]
+  }
+}

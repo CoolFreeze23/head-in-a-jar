@@ -11,6 +11,18 @@ public final class OverlayRoom {
     private OverlayRoom() {
     }
 
+    static void reset() {
+        width = height = 0;
+        seenAt = Long.MIN_VALUE;
+    }
+
+    private static boolean visible() {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level == null || width <= 0 || height <= 0) return false;
+        long age = level.getGameTime() - seenAt;
+        return age >= 0 && age <= 2;
+    }
+
     public static void seen(int bx, int by, int bw, int bh) {
         var mc = net.minecraft.client.Minecraft.getInstance();
         x = bx;
@@ -22,15 +34,13 @@ public final class OverlayRoom {
 
     /** The box drawn there now, as {x, y, width, height}; null when none has been drawn in the last two ticks. */
     public static int[] box() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        if (mc.level == null || mc.level.getGameTime() - seenAt > 2 || width <= 0 || height <= 0) return null;
+        if (!visible()) return null;
         return new int[]{x, y, width, height};
     }
 
     /** The lowest y a strip from {@code left} to {@code right}, wanting to sit at {@code top}, must start at to clear the box. */
     public static int below(int left, int right, int top, int stripHeight) {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        if (mc.level == null || mc.level.getGameTime() - seenAt > 2) return top;
+        if (!visible()) return top;
         boolean across = left < x + width && right > x;
         boolean down = top < y + height && top + stripHeight > y;
         return across && down ? y + height + 2 : top;

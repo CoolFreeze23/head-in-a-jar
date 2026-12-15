@@ -96,6 +96,13 @@ public final class ChargeHud {
 
     private static int lastSum = -1, shownTicks;
 
+    static void reset() {
+        lastSum = -1;
+        shownTicks = 0;
+        drewBars = false;
+        HudStack.reset();
+    }
+
     /** The numbers show for three seconds after a change, while low, while sneaking, or always with the option on. */
     static boolean numbersShown(Minecraft mc, JarState state, float lowest) {
         int sum = state.charge() / 1000 + state.saline() + state.integrity() * 7919;

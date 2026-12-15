@@ -109,19 +109,19 @@
    "name": "bracket",
    "origin": [
     0.0,
-    0.0,
+    -0.5,
     -5.0
    ],
    "color": 0,
    "type": "cube",
    "from": [
     -3.0,
-    -4.0,
+    -4.5,
     -8.0
    ],
    "to": [
     3.0,
-    4.0,
+    3.5,
     -2.0
    ],
    "box_uv": true,
@@ -542,7 +542,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "31fbefaa-008e-5a95-8382-59162b1c376b",

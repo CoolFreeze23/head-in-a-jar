@@ -34,6 +34,14 @@ versionRange="${geckolib_version_range}"
 ordering="NONE"
 side="BOTH"
 
+# Embedded Ponder includes its own client dependency on the bundled Flywheel renderer.
+[[dependencies.${mod_id}]]
+modId="ponder"
+type="required"
+versionRange="[${ponder_version}+mc${minecraft_version},2.0)"
+ordering="AFTER"
+side="CLIENT"
+
 # Optional integrations: none is needed. A version older than the one each hook was written against is refused by the
 # loader with a clear message instead of failing later; newer ones are guarded in code (compat/).
 [[dependencies.${mod_id}]]

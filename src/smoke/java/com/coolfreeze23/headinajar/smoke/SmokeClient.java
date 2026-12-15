@@ -285,6 +285,7 @@ public class SmokeClient {
                 for (int i = lines.size() - 1; i >= 0; i--) script.addFirst(lines.get(i));
             }
             case "stateread" -> report.add(StateIdProbe.read(mc));
+            case "restprobe" -> report.add(com.coolfreeze23.headinajar.client.RestBakeProbe.run(mc, parts));
             case "station", "staffed" -> StationProbe.run(mc, parts, report); // the stations' numbers, for the old-world check
             case "card", "chatlift" -> report.add(StaffProbe.run(mc, parts)); // the Personnel File and the chat over the bars
             case "staffbadge", "staffband", "headsize", "staffshake", "headlook", "lanyards",
@@ -548,6 +549,18 @@ public class SmokeClient {
                 if (until < 1) until += period;
                 wait = until;
                 report.add("waitchant -> " + until + " ticks");
+            }
+            // Automated visual sampling, kept separate from all keyboard/mouse walkthroughs.
+            case "ponderstage" -> {
+                PonderFrame.stage(mc, parts[1], report);
+                wait = 3;
+            }
+            case "pondergrab" -> {
+                String[] sample = parts[1].split(" ", 2);
+                PonderFrame.check(mc, sample[0]);
+                String suffix = sample.length == 1 ? "" : "_" + Integer.parseInt(sample[1]);
+                Screenshot.grab(dir.toFile(), "qc_" + sample[0] + suffix + ".png", mc.getMainRenderTarget(), m -> {});
+                wait = 1;
             }
             case "shot" -> {
                 Screenshot.grab(dir.toFile(), parts[1] + ".png", mc.getMainRenderTarget(), m -> {

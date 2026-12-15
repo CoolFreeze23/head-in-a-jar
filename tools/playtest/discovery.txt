@@ -1,0 +1,334 @@
+# Operator demonstration. Fresh offline development world only. Supplies and camera cuts are staged.
+# Prepare at SMOKE_WIDTH=1280 SMOKE_HEIGHT=720. Absolute positions below use the 640 x 360 GUI.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 4
+fpscap 20 vsync 0
+guiscale 2
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+gamerule doDaylightCycle false
+time set 2500
+weather clear
+tp @s 0.5 -60 -12.1 0 23
+setblock 0 -60 -10 minecraft:crafting_table
+wait 24
+clear @s
+hotbar 1
+wait 8
+
+# Give only the mod ingot. An ordinary iron ingot would also open the Minecraft advancement tree.
+report 01 Steel discovery and Orientation Day bookmark
+give @s headinajar:surgical_steel_ingot
+wait 26
+inspect me
+shot steel_memo
+press l
+wait 16
+widgets
+mouse 12 12
+wait 7
+shot orientation
+# With only root and steel earned, vanilla centres the four visible rows. Hover Steel Yourself.
+mouse 304 170
+wait 10
+shot steel_hint
+at 304 170 shift
+wait 9
+shot steel_toggle
+mouse 12 12
+wait 8
+shot steel_bookmark
+press escape
+wait 9
+screen none
+wait 6
+press l
+wait 14
+mouse 12 12
+wait 7
+shot steel_reopened
+press escape
+wait 9
+screen none
+wait 7
+
+# A brand-new book starts closed and set to show all. Do not grant any recipes directly.
+report 02 Crafting table and recipe search
+hotbar 9
+lookpos 0.5 -59.5 -9.5
+wait 10
+inspect aim
+key use
+wait 16
+widgets
+slots
+shot table
+at 247 140 left
+wait 11
+widgets
+at 206 116 left
+wait 5
+type 27-B
+wait 14
+mouse 12 12
+wait 6
+shot search_27b
+# Hover all seven expected result positions without assuming any sorting order.
+mouse 183 140
+wait 6
+shot search_01
+mouse 208 140
+wait 6
+shot search_02
+mouse 233 140
+wait 6
+shot search_03
+mouse 258 140
+wait 6
+shot search_04
+mouse 283 140
+wait 6
+shot search_05
+mouse 183 165
+wait 6
+shot search_06
+mouse 208 165
+wait 6
+shot search_07
+# Narrow by the chair's own tooltip. The ingot also mentions "Separation Chair" by name.
+press backspace
+press backspace
+press backspace
+press backspace
+type Form 27-B
+wait 10
+at 183 140 left
+wait 12
+mouse 12 12
+wait 7
+shot chair_recipe
+closegui
+wait 12
+
+# Use the actual binding. Server-only useblock skips the client fitting event.
+report 03 Table fitting with two sizes and a view from the side
+clear @s
+item replace entity @s hotbar.0 with headinajar:life_support_jar
+item replace entity @s hotbar.1 with headinajar:compact_life_support_jar
+hotbar 1
+wait 14
+look 7 4
+wait 8
+shot fitting_before
+sneak down
+wait 8
+lookpos 0.5 -59.5 -9.5
+wait 8
+inspect aim
+key use
+wait 7
+sneak up
+look 7 4
+wait 13
+shot fitting_standard
+tp @s 2.25 -60 -11.35 50 4
+wait 14
+shot fitting_turn
+hotbar 9
+wait 12
+shot fitting_released
+closegui
+tp @s 0.5 -60 -12.1 0 23
+hotbar 2
+wait 12
+sneak down
+wait 8
+lookpos 0.5 -59.5 -9.5
+wait 8
+inspect aim
+key use
+wait 7
+sneak up
+look 7 4
+wait 13
+shot fitting_compact
+wait 110
+shot fitting_expired
+inspect me
+inspect block 0 -59 -10
+closegui
+wait 9
+
+# Face south to project a north-facing chair at 10 -60 -10. West is the tray, south the Pile.
+report 04 Chair site clearance and actual console
+tp @s 10.5 -60 -13 0 25
+clear @s
+item replace entity @s hotbar.0 with headinajar:separation_chair
+hotbar 1
+wait 15
+cmdout data get entity @s SelectedItem
+lookpos 10.5 -60 -9.5
+wait 12
+inspect aim
+shot layout_clear
+setblock 9 -60 -10 minecraft:stone
+wait 15
+inspect aim
+shot layout_tray_blocked
+setblock 9 -60 -10 minecraft:air
+setblock 10 -58 -11 minecraft:stone
+wait 15
+inspect aim
+shot layout_ceiling_blocked
+setblock 10 -58 -11 minecraft:air
+setblock 10 -60 -9 headinajar:galvanic_pile
+wait 16
+shot layout_contact
+# The floor directly under the player cannot accept the chair's collision shape.
+look 0 85
+wait 10
+inspect aim
+shot layout_seat_blocked
+lookpos 10.5 -60 -9.5
+wait 12
+inspect aim
+key use
+wait 16
+inspect block 10 -60 -10
+shot seat_placed
+hotbar 9
+wait 9
+inspect me
+look 0 19
+sneak down
+wait 8
+lookpos 10.5 -59.73 -9.5
+wait 8
+inspect aim
+key use
+wait 16
+sneak up
+mouse 12 12
+wait 8
+slots
+shot seat_console
+setblock 10 -58 -11 minecraft:stone
+wait 18
+shot seat_obstructed
+setblock 10 -58 -11 minecraft:air
+wait 15
+shot seat_cleared
+closegui
+wait 12
+
+# Five matching samples. Each one-shot animation lasts 56 game ticks.
+report 05 Training exhibits with real held samples
+tp @s -6.5 -60 -11.4 0 10
+clear @s
+setblock -7 -60 -10 minecraft:smooth_stone
+setblock -7 -59 -10 headinajar:training_model[room=clinic,facing=north]
+item replace entity @s hotbar.0 with minecraft:rotten_flesh
+item replace entity @s hotbar.1 with headinajar:syringe
+item replace entity @s hotbar.2 with headinajar:servo
+item replace entity @s hotbar.3 with headinajar:staff_lanyard
+item replace entity @s hotbar.4 with headinajar:life_support_jar
+hotbar 9
+wait 16
+lookpos -6.5 -58.65 -9.5
+wait 10
+inspect aim
+key use
+wait 14
+shot clinic_hint
+hotbar 1
+wait 10
+key use
+wait 7
+shot clinic_fuel
+wait 15
+shot clinic_power
+wait 34
+shot clinic_idle
+cmdout execute if entity @s[advancements={headinajar:paid_training=true}]
+setblock -7 -59 -10 headinajar:training_model[room=research,facing=north]
+hotbar 2
+wait 14
+inspect aim
+key use
+wait 15
+shot research_spin
+wait 25
+shot research_split
+wait 15
+setblock -7 -59 -10 headinajar:training_model[room=garage,facing=north]
+hotbar 3
+wait 14
+inspect aim
+key use
+wait 9
+shot garage_build
+wait 17
+shot garage_jump
+wait 14
+shot garage_land
+wait 10
+setblock -7 -59 -10 headinajar:training_model[room=canteen,facing=north]
+hotbar 4
+wait 14
+inspect aim
+key use
+wait 10
+shot canteen_load
+wait 25
+shot canteen_walk
+wait 18
+setblock -7 -59 -10 headinajar:training_model[room=containment,facing=north]
+hotbar 5
+wait 14
+inspect aim
+key use
+wait 17
+shot containment_flight
+wait 20
+shot containment_host
+wait 20
+shot containment_idle
+inspect me
+
+# NeoForge 21.1.262, no optional tabs. Ten vanilla groups occupy page one.
+report 06 Creative catalogue
+clear @s
+gamemode creative @s
+wait 24
+press e
+wait 20
+widgets
+shot creative_first
+widget ">"
+wait 12
+mouse 235 96
+wait 8
+shot creative_tab
+at 235 96 left
+wait 16
+mouse 12 12
+wait 9
+slots
+shot creative_catalogue
+mouse 275 138
+wait 8
+shot creative_chair
+mouse 311 177
+scroll -3
+wait 11
+mouse 12 12
+wait 7
+slots
+shot creative_more
+press escape
+wait 10
+screen none
+wait 7
+report Walkthrough reached end

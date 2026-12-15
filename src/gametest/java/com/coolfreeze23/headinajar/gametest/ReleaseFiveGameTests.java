@@ -7,6 +7,7 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
+import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
@@ -455,34 +456,35 @@ public class ReleaseFiveGameTests {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(p));
     }
 
-    /**
-     * Only a new employee is welcomed: a player who logs in with no history gets the book and the welcome; one who
-     * already carries a handbook, or has earned the company's advancements before (an upgraded world), is not
-     * welcomed as new, and the one carrying a copy is not handed a second.
-     */
+    /** Login quietly gives a single handbook. Only new employees qualify for later guidance. */
     @GameTest(template = "platform")
-    public static void onlyANewEmployeeIsWelcomed(GameTestHelper h) {
+    public static void theHandbookArrivesQuietly(GameTestHelper h) {
         ServerPlayer fresh = player(h, FLOOR), carrying = player(h, FLOOR.east()), veteran = player(h, FLOOR.west());
-        ItemStack book = com.coolfreeze23.headinajar.item.Handbook.copy(h.getLevel().getServer());
+        ServerPlayer creative = player(h, FLOOR.north());
+        creative.setGameMode(GameType.CREATIVE);
+        var players = List.of(fresh, carrying, veteran, creative);
+        ItemStack book = Handbook.copy(h.getLevel().getServer());
         carrying.getInventory().setItem(20, book.copy());
         var separated = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id("separated"));
         for (String c : separated.value().criteria().keySet()) veteran.getAdvancements().award(separated, c);
-        com.coolfreeze23.headinajar.item.Handbook.giveToTestPlayers = true;
+        Handbook.giveToTestPlayers = true;
         try {
-            for (ServerPlayer p : List.of(fresh, carrying, veteran)) {
+            for (ServerPlayer p : players) {
                 NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(p));
             }
         } finally {
-            com.coolfreeze23.headinajar.item.Handbook.giveToTestPlayers = false;
+            Handbook.giveToTestPlayers = false;
         }
-        for (ServerPlayer p : List.of(fresh, carrying, veteran)) memoTick(p);
-        long carried = carrying.getInventory().items.stream().filter(s -> ItemStack.isSameItemSameComponents(s, book)).count();
-        h.assertValueEqual(carried, 1L, "handbooks carried by the player who already had one");
         var welcome = com.coolfreeze23.headinajar.clarity.Memos.Memo.WELCOME;
-        h.assertTrue(com.coolfreeze23.headinajar.clarity.Memos.sent(fresh, welcome), "a new employee was not welcomed");
-        h.assertFalse(com.coolfreeze23.headinajar.clarity.Memos.sent(carrying, welcome), "a player who had the book was welcomed as new");
-        h.assertFalse(com.coolfreeze23.headinajar.clarity.Memos.sent(veteran, welcome), "a veteran was welcomed as new");
-        done(h, fresh, carrying, veteran);
+        for (ServerPlayer p : players) {
+            memoTick(p);
+            long carried = p.getInventory().items.stream().filter(s -> ItemStack.isSameItemSameComponents(s, book)).count();
+            h.assertValueEqual(carried, 1L, "handbooks after login");
+            h.assertFalse(com.coolfreeze23.headinajar.clarity.Memos.sent(p, welcome), "a welcome interrupted login");
+        }
+        h.assertTrue(Handbook.newEmployee(fresh), "new employee lost access to later guidance");
+        h.assertFalse(Handbook.newEmployee(carrying) || Handbook.newEmployee(veteran), "a returning player was marked new");
+        done(h, fresh, carrying, veteran, creative);
     }
 
     // --- the build's seat ticks ---------------------------------------------------------------------------------

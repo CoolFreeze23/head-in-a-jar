@@ -1,0 +1,197 @@
+# Visual inspection in an isolated flat world. Operator staging only, never blind evidence.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 1
+fpscap 20 vsync 0
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+time set 1000
+tp @s 0.5 -60 0.5 0 5
+wait 24
+shot welcome
+clear @s
+give @s minecraft:iron_ingot
+give @s minecraft:bone_meal
+give @s minecraft:charcoal
+wait 6
+press e
+wait 9
+mouse rel 16 150
+wait 6
+shot iron
+at rel 16 150 left
+at rel 106 26 left
+at rel 34 150 left
+at rel 124 26 left
+at rel 52 150 left
+at rel 106 44 left
+wait 6
+mouse rel 162 36
+wait 9
+shot blend_recipe
+press escape
+wait 6
+place template headinajar:field_office -6 -61 1
+tp @s 0.5 -60 6.1 0 13
+wait 23
+shot clinic
+lookpos 0.5 -58.6 8.5
+wait 6
+key use
+wait 10
+shot hint
+clear @s
+give @s minecraft:rotten_flesh
+wait 6
+key use
+wait 11
+shot lesson
+clear @s
+give @s minecraft:iron_ingot
+wait 20
+press e
+wait 6
+mouse rel 16 150
+wait 4
+shot hint_again
+press escape
+wait 8
+place template headinajar:field_office_canteen -6 -61 1
+wait 24
+shot canteen
+place template headinajar:field_office_containment -6 -61 1
+wait 28
+shot containment
+place template headinajar:field_office_research -6 -61 1
+wait 24
+shot research
+place template headinajar:field_office_garage -6 -61 1
+wait 24
+shot garage
+tp @s 0.5 -60 -12.5 0 22
+wait 8
+give @s headinajar:surgical_steel_ingot
+wait 7
+press e
+wait 7
+mouse rel 16 150
+wait 6
+shot iron_retired
+press escape
+clear @s
+give @s headinajar:galvanic_pile
+wait 12
+press e
+wait 10
+mouse rel 16 150
+wait 7
+shot pile
+sneak down
+wait 6
+shot pile_shift
+sneak up
+press escape
+clear @s
+wait 12
+setblock 0 -60 -10 headinajar:saline_mixer
+wait 10
+look 0 25
+key use
+wait 11
+mouse 0 0
+wait 5
+shot mixer
+press escape
+wait 8
+setblock 0 -60 -10 headinajar:centrifuge
+wait 10
+look 0 25
+key use
+wait 11
+mouse 0 0
+wait 5
+shot centrifuge
+press escape
+wait 8
+setblock 0 -60 -10 headinajar:assembly_gantry
+give @s headinajar:hopper_frame
+wait 10
+look 0 25
+key use
+wait 11
+mouse 0 0
+wait 5
+shot gantry
+at rel 16 180 shift
+wait 8
+mouse 0 0
+wait 4
+shot gantry_frame
+press escape
+wait 8
+# Keep the chair away from the loaded gantry. Its dropped frame would consume the next sneak-use.
+tp @s 10.5 -60 -12.5 0 25
+wait 8
+clear @s
+hotbar 9
+setblock 10 -60 -10 headinajar:separation_chair
+wait 10
+look 0 25
+sneak down
+wait 6
+key use
+wait 14
+sneak up
+mouse 0 0
+wait 5
+shot unpowered
+setblock 10 -58 -11 minecraft:stone
+wait 14
+shot ceiling
+setblock 10 -58 -11 minecraft:air
+data merge block 10 -60 -10 {Energy:40000}
+wait 22
+shot ghost
+mouse rel 33 29
+wait 8
+shot part
+press escape
+wait 12
+lang pt_br
+wait 89
+look 0 25
+sneak down
+wait 5
+key use
+wait 11
+sneak up
+mouse 0 0
+wait 5
+shot part_pt
+setblock 9 -58 -11 minecraft:stone
+wait 11
+shot ceiling_pt
+setblock 9 -58 -11 minecraft:air
+press escape
+wait 8
+lang en_us
+wait 89
+chair 10 -60 -10
+wait 10
+look 0 25
+key use
+wait 21
+mouse 0 0
+wait 8
+shot ready
+mouse rel 121 78
+wait 22
+shot consent
+click left down
+wait 20
+shot partial
+click left up
+wait 10
+shot cancelled
+wait 12

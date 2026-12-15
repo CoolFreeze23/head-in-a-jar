@@ -22,17 +22,18 @@ profissional quanto a isso.
   dele (a bandeja: com eles bloqueados, nem dá para colocar um pote), o bloco da frente e os dois acima dele, o bloco
   da frente à esquerda a um e a dois de altura, e o espaço acima da cadeira.
 
+**Antes de colocar a cadeira na prévia**, segure-a e mire no chão. A seta indica para onde a bandeja vai sair. O raio marca a conexão com a Pilha. Uma marca de confirmação indica que as bases se encostam, mesmo com a Pilha vazia. Remova os blocos marcados com um X vermelho, inclusive no teto.
+
 **Usar** senta você e abre o console. **Agachar** e **Usar** de mãos vazias o abre sem sentar. Quem clicar enquanto
 alguém está sentado, e qualquer pote, recebe só o console. Só o paciente sentado pode assinar.
 
-O console lista Energia (40 kFE), Pote de Suporte, Óculos Retransm., Câmera de Colar e Soro Cran. x4, marcados ou não, e
-mostra o desgaste da lâmina. **Formulário 27-B**: segure o botão Assinar por dois segundos. Solte ou escorregue para
-fora e a caneta se levanta. Aponte para **Assinar** primeiro: se ainda não dá para assinar, o texto que aparece ao passar
-o mouse diz por quê ("Sente e assine", ou a fala da DOLORES sobre a primeira peça que falta).
+**Na prévia**, o console indica uma pendência por vez, da bandeja bloqueada ao último frasco de soro que falta. Se o aviso mencionar o teto, libere o terceiro bloco acima do piso no ponto indicado, à frente ou na diagonal à esquerda de quem está sentado. Passe o cursor sobre o ícone esmaecido de um espaço para ver qual peça vai ali e como colocá-la.
+
+Depois de se sentar, com a cadeira pronta, passe o cursor sobre **Segure e assine** para conferir o custo, a taxa de cancelamento e o risco de erro da lâmina. Pressione o botão por dois segundos para aprovar o **Formulário 27-B**. Se soltar antes ou tirar o cursor do botão, a caneta se levanta e você não paga nada.
 
 ## O que é recusado
 
-Só a primeira coisa que falta é citada, nas palavras da DOLORES:
+Estas são as falas da DOLORES na **0.8.5**. Na prévia, siga a próxima instrução do console.
 
 | Falta | Ela diz |
 |---|---|
@@ -70,12 +71,13 @@ ao Berço." Seu pote começa cheio de carga, soro e vidro.
 
 ## Levantando antes do corte
 
-**Agachar** antes da marca dos cinco segundos cancela a operação: "Procedimento cancelado. Sua cabeça continua no lugar.
-Por enquanto." Você fica com todas as peças. A cadeira mantém três quartos da energia: um cancelamento custa 10.000 FE.
-Depois da marca dos cinco segundos, as amarras seguram. Um paciente que sai do jogo depois do corte tem a operação
-concluída na hora.
+**Agache-se** antes de completar cinco segundos para cancelar. Você fica com todas as peças. A cadeira cobra um quarto do custo da operação (**10.000 FE** por padrão). Depois de cinco segundos, as amarras seguram. Se o paciente sair do jogo depois do corte, a operação termina na hora.
+
+**Na prévia**, se alguém bloquear a cadeira depois da assinatura e a operação precisar parar, você recupera as peças e a energia, sem taxa de cancelamento. A DOLORES já identificou o bloco responsável.
 
 ## Desgaste da lâmina e o erro
+
+**Na prévia**, não há risco de erro na sua primeira separação, mesmo que a lâmina de uma cadeira de uso coletivo já esteja gasta. A operação ainda desgasta a lâmina. Nas próximas visitas, confira o risco antes de assinar.
 
 Cada operação soma 5% de desgaste à lâmina (3% com um Pedreiro de plantão ao lado da cadeira). Acima de 80%, a lâmina
 pode errar: 10% de chance com 85% de desgaste, subindo até 40% com 100%. Sem Pedreiro, as primeiras 17 operações saem
@@ -99,14 +101,16 @@ o paciente a ouve abafada pela anestesia. Cada recusa dela é falada no máximo 
 
 *Um memorando chegando: a primeira vez que você é um pote sem Braço Manipulador.*
 
-A DOLORES manda uma mensagem no chat com um bipe. Veja dez dos 63 memorandos. A maioria chega uma vez por jogador. Se outro funcionário sumir, ela pode avisar de novo.
+Em geral, um bipe anuncia a mensagem da DOLORES no chat. A maioria dos memorandos chega uma vez por jogador. Se outro funcionário sumir, ela pode avisar de novo.
+
+**Prévia.** A primeira receita aparece na dica do [manual](book.md). O memorando de boas-vindas se aposentou com todos os benefícios.
 
 | Quando | O que ela diz |
 |---|---|
-| Seu primeiro dia | Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o aço. Veja **Dia de Integração** em Progressos. |
-| Perdeu o manual ao morrer antes de obter aço | Para repor o [manual](book.md), junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Você ainda pode seguir Dia de Integração. |
-| Primeiro lingote de aço | Abra o livro de receitas na bancada, mostre todas as receitas e procure **27-B** para ver a cadeira. |
-| Em segurança após a primeira operação | DOLORES sugere projetos pendentes. Contrate um porco adulto, centrifugue uma amostra de vaca ou coloque um Pórtico. As opções são independentes. |
+| Perdeu o manual ao morrer antes de obter aço | Para repor o [manual](book.md), junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Na prévia, esse lembrete só aparece depois da conquista **Dia de Integração**. |
+| Primeiro lingote de aço | Na bancada, mostre todas as receitas e procure **27-B**. Na prévia, a busca também mostra as [peças da cadeira](first-week.md#dia-1-aço-cirúrgico-e-peças). |
+| Primeira vez que você abastece a Pilha à mão | Na prévia, se você ainda precisa ligar a [cadeira à Pilha](power.md#pilha-galvânica) no modo Sobrevivência, a DOLORES manda uma dica de posicionamento. Com a voz dela ativada, você ouve um agradecimento no seu idioma. |
+| Em segurança após a primeira operação | Na prévia, se ainda houver trabalho, chega um convite curto para fazer hora extra. Passe o cursor sobre **Vagas Abertas** no chat para ver o que falta. Consulte as metas em [Progressos](advancements.md). |
 | Conectado, com a cabeça deixada para trás (na bandeja, no chão ou acoplada) | Teste **Trocar** perto da cadeira e tenha um Kit de Sutura à mão. A Bolsa de Cabeça poupa soro na estrada. Um Berço ligado cuida da cabeça em casa. |
 | Conectado, com a cabeça deixada abaixo de um quarto do soro | Quando acabar, o vidro racha, e aí a morte é de verdade: use Soro Craniano nela, ou carregue-a. |
 | Um pote sem Braço Manipulador | Potes não têm mãos; as máquinas da firma atendem você, o resto não. Instale um Braço pelo **Menu do pote**: fabrique-o ainda com as mãos (3 lingotes de ferro, redstone, uma lingote de cobre) e guarde-o no bolso. |
@@ -114,7 +118,7 @@ A DOLORES manda uma mensagem no chat com um bipe. Veja dez dos 63 memorandos. A 
 | Sua primeira montaria num hospedeiro | A sincronia sobe uns 5% por minuto; a primeira habilidade abre em 50% (**Habilidade**), a segunda em 75%. **Agachar** faz você descer. |
 | Seu primeiro mecha montado | Está na plataforma: **Trocar** para o pote e **Usar** no mecha para entrar; segure **Agachar** e **Menu do pote** para sair. |
 
-Os nomes das teclas seguem a sua configuração. Com o Patchouli instalado, clique em **[Manual]** quando o link aparecer para abrir a página correspondente. O memorando que sugere projetos de vários departamentos vem sem link. Para desligar os memorandos, use `memos = false` na configuração do cliente. Os avisos únicos que você perder não serão reenviados.
+Os nomes das teclas seguem a sua configuração. Com o Patchouli instalado, clique em **[Manual]** quando o link aparecer para abrir a página correspondente. O convite para hora extra mostra os detalhes ao passar o cursor e vem sem link para o manual. Para desligar os memorandos, use `memos = false` na configuração do cliente. Os avisos únicos que você perder não serão reenviados.
 
 ---
 

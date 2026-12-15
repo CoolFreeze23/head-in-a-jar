@@ -64,6 +64,7 @@ public final class Samples {
      */
     public static void drawn(ServerPlayer by, EntityType<?> type) {
         if (by == null || type == null) return;
+        com.coolfreeze23.headinajar.Advance.grant(by, "first_sample");
         Directory.file(by, type, Directory.Stamp.SAMPLED);
         if (type == EntityType.COW) {
             com.coolfreeze23.headinajar.Advance.grant(by, "apology_to_the_cow");

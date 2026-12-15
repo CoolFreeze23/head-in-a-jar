@@ -34,6 +34,15 @@ public final class SwapFx {
     private static RenderTarget last;
     private static int fadeTicks;
 
+    public static void reset() {
+        TRIPS.clear();
+        fadeTicks = 0;
+        if (last != null) {
+            last.destroyBuffers();
+            last = null;
+        }
+    }
+
     static void handle(Fx fx) {
         var level = Minecraft.getInstance().level;
         if (level == null) return;

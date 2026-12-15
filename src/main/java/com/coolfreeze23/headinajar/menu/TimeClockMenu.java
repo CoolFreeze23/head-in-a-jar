@@ -24,7 +24,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
 
 import java.util.UUID;
 
@@ -91,7 +90,7 @@ public class TimeClockMenu extends AbstractContainerMenu {
         IItemHandler rack = c != null ? c.rack() : new ItemStackHandler(TimeClockBlockEntity.RACK);
         IItemHandler drawer = c != null ? c.drawer() : new ItemStackHandler(TimeClockBlockEntity.DRAWER);
         for (int i = 0; i < TimeClockBlockEntity.RACK; i++) {
-            addSlot(new SlotItemHandler(rack, i, RACK_X + i * 18, RACK_Y) {
+            addSlot(new MachineMenu.MachineSlot(rack, i, RACK_X + i * 18, RACK_Y) {
                 @Override
                 public boolean isActive() {
                     return tab.get() == RACK;
@@ -104,7 +103,7 @@ public class TimeClockMenu extends AbstractContainerMenu {
             });
         }
         for (int i = 0; i < TimeClockBlockEntity.DRAWER; i++) {
-            addSlot(new SlotItemHandler(drawer, i, DRAWER_X + i * 18, DRAWER_Y) {
+            addSlot(new MachineMenu.MachineSlot(drawer, i, DRAWER_X + i * 18, DRAWER_Y) {
                 @Override
                 public boolean isActive() {
                     return tab.get() == DRAWER;
@@ -243,8 +242,15 @@ public class TimeClockMenu extends AbstractContainerMenu {
 
     // --- clicks -------------------------------------------------------------------------------------------------------
 
+    /** Double-clicking a stack in the player's inventory must not collect wages from a hidden drawer. */
+    @Override
+    public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+        return slot.isActive() && super.canTakeItemForPickAll(stack, slot);
+    }
+
     @Override
     public void clicked(int slotId, int button, ClickType type, Player p) {
+        if (slotId >= 0 && slotId < INV_START && !slots.get(slotId).isActive()) return;
         if (p instanceof ServerPlayer sp && clock != null && slotId >= RACK_START && slotId < DRAWER_START && tab.get() == RACK) {
             ItemStack carried = getCarried();
             if (!carried.isEmpty() && !clock.forHere(carried) && (type == ClickType.PICKUP || type == ClickType.QUICK_CRAFT)) refuseCard(sp, carried);
@@ -266,7 +272,7 @@ public class TimeClockMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player p, int index) {
         Slot slot = slots.get(index);
-        if (!slot.hasItem()) return ItemStack.EMPTY;
+        if (!slot.isActive() || !slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
         if (index < INV_START) {

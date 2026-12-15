@@ -242,9 +242,9 @@ public final class GeneticsItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-            tooltip.add(Component.translatable("item.headinajar.syringe.quality", min, max).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.translatable(kind.bloodless ? "item.headinajar.syringe.bloodless" : "item.headinajar.syringe.how",
-                    Component.translatable("blood.headinajar." + kind.name().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.DARK_GRAY));
+                    Component.translatable("blood.headinajar." + kind.name().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("item.headinajar.syringe.quality", min, max).withStyle(ChatFormatting.GRAY));
         }
     }
 

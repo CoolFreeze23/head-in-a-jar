@@ -1,15 +1,9 @@
 {
   "criteria": {
     "sample": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "headinajar:event",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "headinajar:blood_sample"
-            ]
-          }
-        ]
+        "event": "first_sample"
       }
     }
   },

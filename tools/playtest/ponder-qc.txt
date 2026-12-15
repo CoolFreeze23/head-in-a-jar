@@ -1,0 +1,559 @@
+# English, fresh flat world, GUI scale 2 at 1280 x 720. Enable -Dheadinajar.smoke.ponder=true.
+# Native input first. Direct timeline sampling begins at the first ponderstage line.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 45
+fpscap 20 vsync 0
+guiscale 2
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+gamerule announceAdvancements false
+tp @s 0.5 -60 0.5 0 14
+clear @s
+hotbar 9
+item replace entity @s hotbar.0 with headinajar:time_clock
+wait 25
+press e
+wait 7
+mouse 248 247
+wait 7
+shot time_clock_hint
+press w down
+wait 32
+press w up
+mouse 12 12
+wait 19
+shot time_clock_open
+at 401 333 left
+mouse 12 12
+wait 4
+frames clock_walk 76
+wait 78
+shot clock_queue
+at 348 319 left
+mouse 12 12
+wait 32
+shot dispatch_open
+at 395 333 left
+mouse 12 12
+wait 2
+frames dispatch_delivery 198
+wait 201
+shot dispatch_finish
+mouse 75 64
+wait 5
+shot dispatch_chapters
+mouse 545 40
+wait 6
+shot dispatch_related
+at 545 40 left
+mouse 12 12
+wait 30
+shot dispatch_lanyard
+press escape
+wait 7
+screen none
+gamemode creative @s
+wait 25
+press e
+wait 12
+widgets
+shot creative_page1
+widget >
+wait 8
+shot creative_page2
+at rel 13 -14 left
+wait 3
+mouse 12 12
+slots
+shot creative_0_main
+at rel 40 -14 left
+wait 3
+mouse 12 12
+slots
+shot creative_1_workshop
+at rel 67 -14 left
+wait 3
+mouse 12 12
+slots
+shot creative_2_jars
+at rel 94 -14 left
+wait 3
+mouse 12 12
+slots
+shot creative_3_network
+at rel 121 -14 left
+wait 3
+mouse 12 12
+slots
+shot creative_4_staff
+at rel 13 155 left
+wait 3
+mouse 12 12
+slots
+shot creative_5_lab
+at rel 40 155 left
+wait 3
+mouse 12 12
+slots
+shot creative_6_garage
+at rel 67 155 left
+wait 3
+mouse 12 12
+slots
+shot creative_7_equipment
+press escape
+wait 5
+screen none
+mouse 12 12
+ponderstage job_card item_job_card 4 4
+frames job_card 76
+wait 78
+shot after_job_card
+ponderstage performance_review item_performance_review 0 26
+frames performance_review 76
+wait 78
+shot after_performance_review
+ponderstage supervisors_whistle item_supervisors_whistle 2 4
+frames supervisors_whistle 76
+wait 78
+shot after_supervisors_whistle
+ponderstage separation_notice item_separation_notice 4 4
+frames separation_notice 76
+wait 78
+shot after_separation_notice
+ponderstage spider_walker_chassis item_spider_walker_chassis 2 4
+frames spider_walker_chassis 76
+wait 78
+shot after_spider_walker_chassis
+ponderstage surgical_steel_blend item_surgical_steel_blend 2 44
+pondergrab item_surgical_steel_blend
+ponderstage surgical_steel_ingot item_surgical_steel_ingot 2 44
+pondergrab item_surgical_steel_ingot
+ponderstage surgical_steel_block item_surgical_steel_block 2 44
+pondergrab item_surgical_steel_block
+ponderstage neuro_copper_wire item_neuro_copper_wire 2 44
+pondergrab item_neuro_copper_wire
+ponderstage lens item_lens 2 44
+pondergrab item_lens
+ponderstage servo item_servo 2 44
+pondergrab item_servo
+ponderstage excision_head item_excision_head 2 44
+pondergrab item_excision_head
+ponderstage booth_console item_booth_console 2 44
+pondergrab item_booth_console
+ponderstage synapse_chip item_synapse_chip 2 44
+pondergrab item_synapse_chip
+ponderstage separation_chair item_separation_chair 2 44
+pondergrab item_separation_chair
+ponderstage surgical_wrench item_surgical_wrench 2 44
+pondergrab item_surgical_wrench
+ponderstage replacement_blade item_replacement_blade 2 44
+pondergrab item_replacement_blade
+ponderstage glass_patch item_glass_patch 2 44
+pondergrab item_glass_patch
+ponderstage galvanic_pile item_galvanic_pile 2 44
+pondergrab item_galvanic_pile
+ponderstage treadmill item_treadmill 2 44
+pondergrab item_treadmill
+ponderstage charging_dock item_charging_dock 3 44
+pondergrab item_charging_dock
+ponderstage saline_mixer item_saline_mixer 2 44
+pondergrab item_saline_mixer
+ponderstage cranial_saline_bucket item_cranial_saline_bucket 2 44
+pondergrab item_cranial_saline_bucket
+ponderstage saline_bottle item_saline_bottle 2 44
+pondergrab item_saline_bottle
+ponderstage nutrient_broth_bucket item_nutrient_broth_bucket 2 44
+pondergrab item_nutrient_broth_bucket
+ponderstage leyden_jar item_leyden_jar 2 44
+pondergrab item_leyden_jar
+ponderstage tesla_node item_tesla_node 2 44
+pondergrab item_tesla_node
+ponderstage safety_placard item_safety_placard 2 44
+pondergrab item_safety_placard
+ponderstage oil_tap item_oil_tap 2 44
+pondergrab item_oil_tap
+ponderstage life_support_jar item_life_support_jar 2 44
+pondergrab item_life_support_jar
+ponderstage compact_life_support_jar item_compact_life_support_jar 2 44
+pondergrab item_compact_life_support_jar
+ponderstage reinforced_life_support_jar item_reinforced_life_support_jar 2 44
+pondergrab item_reinforced_life_support_jar
+ponderstage executive_life_support_jar item_executive_life_support_jar 2 44
+pondergrab item_executive_life_support_jar
+ponderstage life_support_cradle item_life_support_cradle 2 44
+pondergrab item_life_support_cradle
+ponderstage jarred_head item_jarred_head 2 44
+pondergrab item_jarred_head
+ponderstage reduced_jar item_reduced_jar 2 44
+pondergrab item_reduced_jar
+ponderstage downsizing_tank item_downsizing_tank 2 44
+pondergrab item_downsizing_tank
+ponderstage surgical_saw item_surgical_saw 2 44
+pondergrab item_surgical_saw
+ponderstage embalming_fluid item_embalming_fluid 2 44
+pondergrab item_embalming_fluid
+ponderstage body_locker item_body_locker 1 44
+pondergrab item_body_locker
+ponderstage body_printer item_body_printer 2 44
+pondergrab item_body_printer
+ponderstage neural_lace item_neural_lace 0 54
+pondergrab item_neural_lace
+ponderstage head_satchel item_head_satchel 2 44
+pondergrab item_head_satchel
+ponderstage suture_kit item_suture_kit 2 44
+pondergrab item_suture_kit
+ponderstage lunk_chassis item_lunk_chassis 2 44
+pondergrab item_lunk_chassis
+ponderstage rover_chassis item_rover_chassis 3 44
+pondergrab item_rover_chassis
+ponderstage spider_walker_chassis item_spider_walker_chassis 2 44
+pondergrab item_spider_walker_chassis
+ponderstage neural_socket item_neural_socket 2 44
+pondergrab item_neural_socket
+ponderstage collar_cam item_collar_cam 2 44
+pondergrab item_collar_cam
+ponderstage collar_antenna_whip item_collar_antenna_whip 3 44
+pondergrab item_collar_antenna_whip
+ponderstage collar_night_optics item_collar_night_optics 2 44
+pondergrab item_collar_night_optics
+ponderstage collar_noise_filter item_collar_noise_filter 2 44
+pondergrab item_collar_noise_filter
+ponderstage collar_periscope_stalk item_collar_periscope_stalk 2 44
+pondergrab item_collar_periscope_stalk
+ponderstage collar_shielded_housing item_collar_shielded_housing 3 44
+pondergrab item_collar_shielded_housing
+ponderstage collar_thermal_overlay item_collar_thermal_overlay 2 44
+pondergrab item_collar_thermal_overlay
+ponderstage collar_waterproof_seal item_collar_waterproof_seal 2 44
+pondergrab item_collar_waterproof_seal
+ponderstage collar_wide_lens item_collar_wide_lens 2 44
+pondergrab item_collar_wide_lens
+ponderstage collar_zoom_optic item_collar_zoom_optic 2 44
+pondergrab item_collar_zoom_optic
+ponderstage entangled_pair item_entangled_pair 2 44
+pondergrab item_entangled_pair
+ponderstage entangled_shard item_entangled_shard 2 44
+pondergrab item_entangled_shard
+ponderstage quantum_goggles item_quantum_goggles 2 44
+pondergrab item_quantum_goggles
+ponderstage quantum_knot item_quantum_knot 2 44
+pondergrab item_quantum_knot
+ponderstage relay_goggles item_relay_goggles 2 44
+pondergrab item_relay_goggles
+ponderstage relay_goggles_mk2 item_relay_goggles_mk2 2 44
+pondergrab item_relay_goggles_mk2
+ponderstage relay_goggles_mk3 item_relay_goggles_mk3 2 44
+pondergrab item_relay_goggles_mk3
+ponderstage relay_mast item_relay_mast 3 44
+pondergrab item_relay_mast
+ponderstage relay_mast_mk2 item_relay_mast_mk2 2 44
+pondergrab item_relay_mast_mk2
+ponderstage emp_grenade item_emp_grenade 2 44
+pondergrab item_emp_grenade
+ponderstage signal_jammer item_signal_jammer 2 44
+pondergrab item_signal_jammer
+ponderstage staff_lanyard item_staff_lanyard 2 44
+pondergrab item_staff_lanyard
+ponderstage time_clock item_time_clock 4 36
+pondergrab item_time_clock
+ponderstage clipboard item_clipboard 2 44
+pondergrab item_clipboard
+ponderstage job_card item_job_card 4 36
+pondergrab item_job_card
+ponderstage hard_hat item_hard_hat 2 44
+pondergrab item_hard_hat
+ponderstage supervisors_whistle item_supervisors_whistle 2 36
+pondergrab item_supervisors_whistle
+ponderstage performance_review item_performance_review 0 54
+pondergrab item_performance_review
+ponderstage separation_notice item_separation_notice 4 36
+pondergrab item_separation_notice
+ponderstage condolence_card item_condolence_card 2 44
+pondergrab item_condolence_card
+ponderstage long_service_certificate item_long_service_certificate 2 44
+pondergrab item_long_service_certificate
+ponderstage scrip item_scrip 2 36
+pondergrab item_scrip
+ponderstage personnel_record item_personnel_record 2 44
+pondergrab item_personnel_record
+ponderstage secondment_collar item_secondment_collar 2 44
+pondergrab item_secondment_collar
+ponderstage employee_mount item_employee_mount 2 44
+pondergrab item_employee_mount
+ponderstage turret_pedestal item_turret_pedestal 2 44
+pondergrab item_turret_pedestal
+ponderstage cerebral_array item_cerebral_array 2 44
+pondergrab item_cerebral_array
+ponderstage board_room_core item_board_room_core 2 44
+pondergrab item_board_room_core
+ponderstage syringe item_syringe 2 44
+pondergrab item_syringe
+ponderstage precision_syringe item_precision_syringe 2 44
+pondergrab item_precision_syringe
+ponderstage leviathan_needle item_leviathan_needle 2 44
+pondergrab item_leviathan_needle
+ponderstage marrow_drill item_marrow_drill 2 44
+pondergrab item_marrow_drill
+ponderstage ecto_trap item_ecto_trap 2 44
+pondergrab item_ecto_trap
+ponderstage blood_sample item_blood_sample 2 44
+pondergrab item_blood_sample
+ponderstage dna_fraction item_dna_fraction 2 44
+pondergrab item_dna_fraction
+ponderstage plasma_vial item_plasma_vial 2 44
+pondergrab item_plasma_vial
+ponderstage bio_gel item_bio_gel 2 44
+pondergrab item_bio_gel
+ponderstage serum_cassette item_serum_cassette 3 44
+pondergrab item_serum_cassette
+ponderstage gene_wash item_gene_wash 2 44
+pondergrab item_gene_wash
+ponderstage centrifuge item_centrifuge 2 44
+pondergrab item_centrifuge
+ponderstage dna_sequencer item_dna_sequencer 2 44
+pondergrab item_dna_sequencer
+ponderstage gene_splicer item_gene_splicer 2 44
+pondergrab item_gene_splicer
+ponderstage injection_rig item_injection_rig 2 44
+pondergrab item_injection_rig
+ponderstage leech_jar item_leech_jar 1 44
+pondergrab item_leech_jar
+ponderstage fossilised_sample item_fossilised_sample 2 44
+pondergrab item_fossilised_sample
+ponderstage hop_springs item_hop_springs 3 44
+pondergrab item_hop_springs
+ponderstage propeller item_propeller 2 44
+pondergrab item_propeller
+ponderstage manipulator_arm item_manipulator_arm 2 44
+pondergrab item_manipulator_arm
+ponderstage telekinesis item_telekinesis 2 44
+pondergrab item_telekinesis
+ponderstage drill_bit item_drill_bit 2 44
+pondergrab item_drill_bit
+ponderstage armor_plating item_armor_plating 2 44
+pondergrab item_armor_plating
+ponderstage heat_shield item_heat_shield 2 44
+pondergrab item_heat_shield
+ponderstage night_lens item_night_lens 2 44
+pondergrab item_night_lens
+ponderstage magnet item_magnet 2 44
+pondergrab item_magnet
+ponderstage water_jet item_water_jet 2 44
+pondergrab item_water_jet
+ponderstage suction_cups item_suction_cups 3 44
+pondergrab item_suction_cups
+ponderstage spider_legs item_spider_legs 3 44
+pondergrab item_spider_legs
+ponderstage speaker_grille item_speaker_grille 2 44
+pondergrab item_speaker_grille
+ponderstage saline_recycler item_saline_recycler 2 44
+pondergrab item_saline_recycler
+ponderstage shock_lid item_shock_lid 2 44
+pondergrab item_shock_lid
+ponderstage self_righting_gyro item_self_righting_gyro 2 44
+pondergrab item_self_righting_gyro
+ponderstage hub_antenna item_hub_antenna 3 44
+pondergrab item_hub_antenna
+ponderstage life_sign_monitor item_life_sign_monitor 2 44
+pondergrab item_life_sign_monitor
+ponderstage hat_mount item_hat_mount 2 44
+pondergrab item_hat_mount
+ponderstage cortex_coprocessor item_cortex_coprocessor 3 44
+pondergrab item_cortex_coprocessor
+ponderstage lacrimal_laser item_lacrimal_laser 2 44
+pondergrab item_lacrimal_laser
+ponderstage body_recall_beacon item_body_recall_beacon 2 44
+pondergrab item_body_recall_beacon
+ponderstage wheels item_wheels 2 44
+pondergrab item_wheels
+ponderstage bulwark_frame item_bulwark_frame 3 44
+pondergrab item_bulwark_frame
+ponderstage chimera_frame item_chimera_frame 3 44
+pondergrab item_chimera_frame
+ponderstage colossus_frame item_colossus_frame 3 44
+pondergrab item_colossus_frame
+ponderstage executive_frame item_executive_frame 4 44
+pondergrab item_executive_frame
+ponderstage hopper_frame item_hopper_frame 3 44
+pondergrab item_hopper_frame
+ponderstage kite_frame item_kite_frame 2 44
+pondergrab item_kite_frame
+ponderstage skitter_frame item_skitter_frame 2 44
+pondergrab item_skitter_frame
+ponderstage wheelhouse_frame item_wheelhouse_frame 3 44
+pondergrab item_wheelhouse_frame
+ponderstage assembly_gantry item_assembly_gantry 4 44
+pondergrab item_assembly_gantry
+ponderstage mecha_plating item_mecha_plating 2 44
+pondergrab item_mecha_plating
+ponderstage plasma_pellet item_plasma_pellet 3 44
+pondergrab item_plasma_pellet
+ponderstage mecha_hydraulic_legs item_mecha_hydraulic_legs 4 44
+pondergrab item_mecha_hydraulic_legs
+ponderstage mecha_spring_heels item_mecha_spring_heels 2 44
+pondergrab item_mecha_spring_heels
+ponderstage mecha_anchor_clamps item_mecha_anchor_clamps 2 44
+pondergrab item_mecha_anchor_clamps
+ponderstage mecha_aqua_fins item_mecha_aqua_fins 2 44
+pondergrab item_mecha_aqua_fins
+ponderstage mecha_sprint_servos item_mecha_sprint_servos 2 44
+pondergrab item_mecha_sprint_servos
+ponderstage mecha_stilts item_mecha_stilts 3 44
+pondergrab item_mecha_stilts
+ponderstage mecha_arachnid_legs item_mecha_arachnid_legs 3 44
+pondergrab item_mecha_arachnid_legs
+ponderstage mecha_hover_skirt item_mecha_hover_skirt 2 44
+pondergrab item_mecha_hover_skirt
+ponderstage mecha_lava_treads item_mecha_lava_treads 2 44
+pondergrab item_mecha_lava_treads
+ponderstage mecha_jump_jets item_mecha_jump_jets 3 44
+pondergrab item_mecha_jump_jets
+ponderstage mecha_rocket_pack item_mecha_rocket_pack 3 44
+pondergrab item_mecha_rocket_pack
+ponderstage mecha_glider_wings item_mecha_glider_wings 2 44
+pondergrab item_mecha_glider_wings
+ponderstage mecha_cargo_hold item_mecha_cargo_hold 1 44
+pondergrab item_mecha_cargo_hold
+ponderstage mecha_passenger_pod item_mecha_passenger_pod 1 44
+pondergrab item_mecha_passenger_pod
+ponderstage mecha_radiator_fins item_mecha_radiator_fins 2 44
+pondergrab item_mecha_radiator_fins
+ponderstage mecha_battery_rack item_mecha_battery_rack 3 44
+pondergrab item_mecha_battery_rack
+ponderstage mecha_ender_satchel item_mecha_ender_satchel 1 44
+pondergrab item_mecha_ender_satchel
+ponderstage mecha_smoke_mortar item_mecha_smoke_mortar 1 44
+pondergrab item_mecha_smoke_mortar
+ponderstage mecha_missile_pod item_mecha_missile_pod 1 44
+pondergrab item_mecha_missile_pod
+ponderstage mecha_galvanic_stack item_mecha_galvanic_stack 2 44
+pondergrab item_mecha_galvanic_stack
+ponderstage mecha_combustion_kernel item_mecha_combustion_kernel 2 44
+pondergrab item_mecha_combustion_kernel
+ponderstage mecha_bio_reactor_core item_mecha_bio_reactor_core 2 44
+pondergrab item_mecha_bio_reactor_core
+ponderstage mecha_capacitor_bank item_mecha_capacitor_bank 3 44
+pondergrab item_mecha_capacitor_bank
+ponderstage mecha_fusion_bottle item_mecha_fusion_bottle 2 44
+pondergrab item_mecha_fusion_bottle
+ponderstage mecha_armor_plating item_mecha_armor_plating 3 44
+pondergrab item_mecha_armor_plating
+ponderstage mecha_thorn_plating item_mecha_thorn_plating 2 44
+pondergrab item_mecha_thorn_plating
+ponderstage mecha_fire_suppression item_mecha_fire_suppression 2 44
+pondergrab item_mecha_fire_suppression
+ponderstage mecha_life_support_recycler item_mecha_life_support_recycler 2 44
+pondergrab item_mecha_life_support_recycler
+ponderstage mecha_signal_booster item_mecha_signal_booster 2 44
+pondergrab item_mecha_signal_booster
+ponderstage mecha_solar_skin item_mecha_solar_skin 2 44
+pondergrab item_mecha_solar_skin
+ponderstage mecha_coolant_loop item_mecha_coolant_loop 2 44
+pondergrab item_mecha_coolant_loop
+ponderstage mecha_reactive_armour item_mecha_reactive_armour 2 44
+pondergrab item_mecha_reactive_armour
+ponderstage mecha_energy_shield item_mecha_energy_shield 2 44
+pondergrab item_mecha_energy_shield
+ponderstage mecha_medical_injector item_mecha_medical_injector 2 44
+pondergrab item_mecha_medical_injector
+ponderstage mecha_stealth_field item_mecha_stealth_field 2 44
+pondergrab item_mecha_stealth_field
+ponderstage mecha_tesla_coil item_mecha_tesla_coil 1 44
+pondergrab item_mecha_tesla_coil
+ponderstage mecha_workbench item_mecha_workbench 2 44
+pondergrab item_mecha_workbench
+ponderstage mecha_bio_integration_port item_mecha_bio_integration_port 1 44
+pondergrab item_mecha_bio_integration_port
+ponderstage mecha_drill item_mecha_drill 3 44
+pondergrab item_mecha_drill
+ponderstage mecha_chainsaw item_mecha_chainsaw 3 44
+pondergrab item_mecha_chainsaw
+ponderstage mecha_hydraulic_fist item_mecha_hydraulic_fist 2 44
+pondergrab item_mecha_hydraulic_fist
+ponderstage mecha_grapple_hook item_mecha_grapple_hook 2 44
+pondergrab item_mecha_grapple_hook
+ponderstage mecha_tractor_beam item_mecha_tractor_beam 2 44
+pondergrab item_mecha_tractor_beam
+ponderstage mecha_rivet_gun item_mecha_rivet_gun 1 44
+pondergrab item_mecha_rivet_gun
+ponderstage mecha_riot_shield item_mecha_riot_shield 1 44
+pondergrab item_mecha_riot_shield
+ponderstage mecha_manipulator_hand item_mecha_manipulator_hand 1 44
+pondergrab item_mecha_manipulator_hand
+ponderstage mecha_excavator_scoop item_mecha_excavator_scoop 2 44
+pondergrab item_mecha_excavator_scoop
+ponderstage mecha_flamethrower item_mecha_flamethrower 1 44
+pondergrab item_mecha_flamethrower
+ponderstage mecha_arc_cannon item_mecha_arc_cannon 2 44
+pondergrab item_mecha_arc_cannon
+ponderstage mecha_hemo_syringe item_mecha_hemo_syringe 2 44
+pondergrab item_mecha_hemo_syringe
+ponderstage mecha_harvester item_mecha_harvester 4 44
+pondergrab item_mecha_harvester
+ponderstage mecha_welding_torch item_mecha_welding_torch 2 44
+pondergrab item_mecha_welding_torch
+ponderstage mecha_plasma_lance item_mecha_plasma_lance 1 44
+pondergrab item_mecha_plasma_lance
+ponderstage mecha_night_optics item_mecha_night_optics 2 44
+pondergrab item_mecha_night_optics
+ponderstage mecha_bio_scanner item_mecha_bio_scanner 3 44
+pondergrab item_mecha_bio_scanner
+ponderstage mecha_thermal_imaging item_mecha_thermal_imaging 2 44
+pondergrab item_mecha_thermal_imaging
+ponderstage mecha_ore_scanner item_mecha_ore_scanner 1 44
+pondergrab item_mecha_ore_scanner
+ponderstage mecha_target_lock item_mecha_target_lock 1 44
+pondergrab item_mecha_target_lock
+ponderstage surgical_steel_blend site 1 43
+pondergrab site
+ponderstage surgical_steel_ingot separation 1 43
+pondergrab separation
+ponderstage servo recovery 1 43
+pondergrab recovery
+ponderstage time_clock dispatch 1 43
+pondergrab dispatch
+ponderstage clipboard assignments 1 49
+pondergrab assignments
+ponderstage syringe research 1 43
+pondergrab research
+ponderstage separation_chair modules 1 43
+pondergrab modules
+ponderstage bulwark_frame garage 1 43
+pondergrab garage
+ponderstage servo recovery 0 266
+shot proof_recovery_270
+ponderstage servo recovery 0 331
+shot proof_recovery_335
+ponderstage servo recovery 0 406
+shot proof_recovery_410
+ponderstage servo recovery 0 451
+shot proof_recovery_455
+ponderstage surgical_steel_ingot separation 0 126
+shot proof_separation_130
+ponderstage surgical_steel_ingot separation 0 241
+shot proof_separation_245
+ponderstage surgical_steel_ingot separation 0 302
+shot proof_separation_306
+ponderstage surgical_steel_ingot separation 0 388
+shot proof_separation_392
+ponderstage syringe research 0 121
+shot proof_research_125
+ponderstage syringe research 0 226
+shot proof_research_230
+ponderstage syringe research 0 337
+shot proof_research_341
+ponderstage syringe research 0 466
+shot proof_research_470
+ponderstage time_clock dispatch 0 473
+shot proof_dispatch_477
+ponderstage time_clock dispatch 0 514
+shot proof_dispatch_518
+ponderstage time_clock dispatch 0 530
+shot proof_dispatch_534
+ponderstage time_clock dispatch 0 548
+shot proof_dispatch_552
+screen none
+report End of visual scan

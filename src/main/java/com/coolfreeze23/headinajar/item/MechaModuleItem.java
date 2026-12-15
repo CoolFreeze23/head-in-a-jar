@@ -37,8 +37,8 @@ public class MechaModuleItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("mecha_module.headinajar." + type.name().toLowerCase(java.util.Locale.ROOT) + ".desc").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("mecha_module.headinajar.stats", Component.translatable("mecha_slot.headinajar." + type.slot.name().toLowerCase(java.util.Locale.ROOT)),
-                type.mass).withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.headinajar.help.frame.module", Component.translatable("mecha_slot.headinajar." + type.slot.name().toLowerCase(java.util.Locale.ROOT)),
+                type.mass).withStyle(ChatFormatting.GRAY));
         if (type.slider != null) {
             tooltip.add(Component.translatable("mecha_module.headinajar.slider", Component.translatable("mecha_slider.headinajar." + type.slider), slider(stack))
                     .withStyle(ChatFormatting.DARK_AQUA));

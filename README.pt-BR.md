@@ -10,6 +10,8 @@
 
 **Versão estável · 0.8.5 · Dia de Integração** — Comece com um lingote de aço. Os progressos ajudam com a papelada. O manual é opcional.
 
+**[Testar 0.8.6-rc.1 · Paid Training](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** — Segure **W** para aprender a usar qualquer item do mod. [Ver os GIFs e as novidades](CHANGELOG.md) · [Importar o perfil da prévia](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack)
+
 ## Instalação
 
 **Vai começar do zero?** [Baixe o perfil da versão 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) e importe o arquivo `.mrpack` em um launcher compatível. O perfil inclui Head in a Jar e baixa o GeckoLib 4.9.3 para Minecraft Java 1.21.1 e NeoForge 21.1.265. Crie um mundo com a geração de estruturas ativada para encontrar as filiais fechadas. Dá para montar a cadeira mesmo sem visitar uma filial.
@@ -21,17 +23,21 @@
 3. Faça um backup dos mundos antes de atualizar. Coloque **dois arquivos** na pasta `mods/` desse perfil — [Head in a Jar 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) e o GeckoLib. Substitua as cópias antigas.
 4. Abra o jogo pelo perfil do NeoForge e crie um mundo ou entre em um servidor. Para jogar em grupo, instale as mesmas versões dos dois mods no servidor e no computador de cada jogador.
 
-Um memorando no chat e o livro de receitas do jogo já dão as primeiras instruções. [Patchouli e JEI são opcionais](docs/handbook/pt-BR/integrations.md). O jogo, o manual e a voz da DOLORES estão disponíveis em português do Brasil e inglês.
+Use o livro de receitas do jogo para começar. [Patchouli e JEI são opcionais](docs/handbook/pt-BR/integrations.md). O jogo, o manual e a voz da DOLORES estão disponíveis em português do Brasil e inglês.
+
+**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Passe o cursor sobre qualquer um dos **190 itens** do mod no inventário e segure **W** para abrir a [aula do Ponder](docs/handbook/pt-BR/integrations.md#ponder) daquele item. Comece pela Cadeira de Separação e siga as setas para ver onde colocar a Pilha Galvânica. O Ponder já vem no mod, o Create é opcional e as aulas só abrem quando você pede. [Ver as novidades da 0.8.6 com imagens e GIFs (em inglês)](CHANGELOG.md)
 
 ## Sua primeira operação
 
-Comece com **um lingote**. Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal em qualquer ordem. Funda a **Mistura de Aço Cirúrgico** e pegue o lingote de aço.
+Comece com **um lingote**. Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal em qualquer ordem. Funda a **Mistura de Aço Cirúrgico** e pegue o lingote para liberar a cadeira. A DOLORES manda aos novatos um memorando sobre o Formulário 27-B.
 
-1. **Encontre a cadeira.** Abra o livro de receitas na **bancada**, mostre todas as receitas e procure **27-B**. Limpe a busca entre as peças. Procure **Cabeçote de Excisão**, **Console da Cabine** e **Servo**, um por vez. [Sua primeira semana](docs/handbook/pt-BR/first-week.md#lista-de-compras-para-uma-operação) traz a lista completa de compras.
+**Na prévia**, passe o cursor sobre o manual para ver a receita da mistura. No modo Sobrevivência, a dica também aparece nos lingotes de ferro até você liberar a receita da Cadeira de Separação. Ao fazer a mistura, você abre [Dia de Integração](docs/handbook/pt-BR/advancements.md), uma única aba para todos os departamentos. Cada carreira começa quando você põe a mão na massa. Segurar uma prancheta já não conta como expediente.
+
+1. **Encontre a cadeira.** Na **bancada**, mostre todas as receitas e procure **27-B**. Na prévia, essa busca mostra a cadeira e seis [receitas de componentes](docs/handbook/pt-BR/first-week.md#lista-de-compras-para-uma-operação). Na **0.8.5**, procure **Cabeçote de Excisão**, **Console da Cabine** e **Servo** separadamente.
 2. **Ligue a cadeira.** De frente para a Pilha Galvânica, coloque a cadeira no chão, bem em frente à base da Pilha. [Deixe livres a esquerda de quem se senta, a frente e o espaço acima da cadeira.](docs/handbook/pt-BR/chair.md) A receita da Pilha consome uma unidade extra de combustível. Separe dez carnes podres (40.000 FE) ou catorze peixes crus (42.000 FE) e abasteça a Pilha. Ela aceita tudo que couber.
 3. **Sente-se com Usar.** Coloque um Pote de Suporte Vital, Óculos Retransmissores Mk I, uma Câmera de Colar e **quatro frascos de Soro Craniano**. Acompanhe a barra de energia da cadeira até chegar a **40.000 FE** na configuração padrão. A Pilha pode marcar zero enquanto transfere energia.
 4. **Vale levar um Kit de Sutura.** Junte um frasco extra de soro, uma linha, uma pepita de ferro e uma bola de slime ou um favo de mel. O kit salva o pote se o corpo morrer.
-5. **Segure Assinar por dois segundos.** Para cancelar, **agache-se** antes de completar cinco segundos. Na configuração padrão, isso custa **10.000 FE**.
+5. **Assine o Formulário 27-B.** Pressione **Segure e assine** por dois segundos. Para cancelar, **agache-se** antes de completar cinco segundos. Na configuração padrão, isso custa **10.000 FE**.
 
 A garantia cobre o pote. A empresa preferiu não comentar sobre o conteúdo.
 
@@ -40,6 +46,8 @@ Procure sua cabeça na bandeja à esquerda. Se havia um Berço de Suporte Vital 
 **Perdeu o manual?** Junte um livro e uma Mistura de Aço Cirúrgico **antes de fundi-la**. Mesmo sem o livro, você pode seguir a aba [Dia de Integração](docs/handbook/pt-BR/advancements.md) em Progressos (**L** por padrão). Passe o cursor nos ícones para ver as instruções. A lista registra cada peça que você pega.
 
 **Atalho opcional.** Procure a placa de pote âmbar em campos e matas. [Olhe no barril](docs/handbook/pt-BR/book.md#filiais-fechadas) para achar quatro fragmentos de ametista na **Filial** ou duas bolas de slime no **Quiosque de Devoluções**. Um cartógrafo mestre pode vender um mapa por oito esmeraldas e uma bússola. Aperte o botão da frente para ouvir a DORIS, antiga responsável pelo arquivo. Uma ligação inédita já rende **Arte Rupestre**. Na Filial, aperte de novo para ouvir outra ficha. Os funcionários foram para casa. Os telefones ficaram.
+
+**As Filiais da prévia** têm uma Maquete de Treinamento no balcão dos fundos. Use-a para receber uma pista e mostre o item correspondente para ver uma breve demonstração. Você fica com o item. [O manual](docs/handbook/pt-BR/book.md#filiais-fechadas) explica o que dá para reaproveitar.
 
 <details>
 <summary>Veja a operação de uma distância segura · vídeo do jogo a 2×</summary>
@@ -52,6 +60,7 @@ Procure sua cabeça na bandeja à esquerda. Se havia um Berço de Suporte Vital 
 
 | Quero… | Comece por aqui |
 | --- | --- |
+| Experimentar um pote antes de assinar | [Prova grátis](docs/handbook/pt-BR/gear.md#os-potes) na bancada, na prévia |
 | Achar a cabeça ou colocá-la de volta | [Conexão e recuperação](docs/handbook/pt-BR/life-support.md) · [Kit de Sutura](docs/handbook/pt-BR/life-support.md#recolocando-a-cabeça) |
 | Me locomover no pote | [O que cada forma pode fazer](docs/handbook/pt-BR/forms.md) · [Módulos](docs/handbook/pt-BR/modules.md) · [Enxugamento](docs/handbook/pt-BR/downsizing.md) |
 | Pegar um corpo emprestado | [Hospedeiros](docs/handbook/pt-BR/hosts.md) · [Cascos Utilitários](docs/handbook/pt-BR/shells.md) |

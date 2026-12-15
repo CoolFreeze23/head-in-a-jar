@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.block;
 
 import com.coolfreeze23.headinajar.Config;
+import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.entity.SeatEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
@@ -50,7 +51,7 @@ import java.util.function.IntSupplier;
 
 /**
  * The Separation Chair: holds the parts and a full energy buffer, and runs the 12-second operation on the player
- * who sat down and signed. Once the cut has started it always finishes.
+ * who sat down and signed. The patient can cancel only until the cut.
  * <p>
  * The operation runs on one clock: the game time it started at ({@link #opStart}), synced to every client. The
  * machine's animation and the patient's overlay both read {@link #elapsed}, so every viewer, however late, sees the
@@ -374,10 +375,15 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         return List.of(l, l.above(), f, f.above(), f.above(2), fl.above(), fl.above(2), pos.above());
     }
 
+    /** Shared by the placement marks, the sliding tray and the operation. Non-colliding plants can stay. */
+    public static boolean obstructed(BlockGetter level, BlockPos pos) {
+        return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
     /** The first block in the work space that is in the way, or null when the space is clear. */
     public static BlockPos blockedAt(BlockGetter level, BlockPos pos, Direction facing) {
         for (BlockPos p : workSpace(pos, facing)) {
-            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) return p;
+            if (obstructed(level, p)) return p;
         }
         return null;
     }
@@ -392,7 +398,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     public BlockPos trayBlocked() {
         if (level == null) return null;
         for (BlockPos p : traySpace(worldPosition, facing())) {
-            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) return p;
+            if (obstructed(level, p)) return p;
         }
         return null;
     }
@@ -456,12 +462,16 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         return true;
     }
 
-    private String spaceName(BlockPos blocked) {
+    public String spaceName(BlockPos blocked) {
         Direction facing = facing();
         BlockPos column = new BlockPos(blocked.getX(), worldPosition.getY(), blocked.getZ());
         String which = column.equals(worldPosition) ? "above"
                 : column.equals(worldPosition.relative(facing)) ? "front"
                 : column.equals(worldPosition.relative(facing.getCounterClockWise())) ? "left" : "front_left";
+        // The hood swings into the third block up. Its obstruction may be above an empty aisle.
+        int height = blocked.getY() - worldPosition.getY();
+        if (height == 2) which += "_ceiling";
+        else if (height == 1 && !column.equals(worldPosition)) which += "_head";
         return "gui.headinajar.chair.space." + which;
     }
 
@@ -570,13 +580,15 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
                 say(player, "scan");
             }
             case CUT_TICK -> {
-                // the critical phase: everything is spent here, and nothing can stop it now
+                // A neighbour can obstruct the machine after signing. Check before taking payment.
                 if (!committed()) {
-                    if (!inJar.isEmpty() || !inGoggles.isEmpty() || !inCollar.isEmpty() || !missing().isEmpty()) {
-                        abort(player, "abort");
+                    if (!checkSpace(player)) return;
+                    if (!inJar.isEmpty() || !inGoggles.isEmpty() || !inCollar.isEmpty() || !inSaline.isEmpty() || !missing().isEmpty()) {
+                        resetAfterAbort(null, "abort", false);
+                        player.displayClientMessage(Component.translatable("gui.headinajar.chair.help.retry"), true);
                         return;
                     }
-                    consume();
+                    consume(player);
                 }
                 say(player, "cut");
             }
@@ -646,7 +658,15 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         return !inJar.isEmpty() && !inGoggles.isEmpty() && !inCollar.isEmpty();
     }
 
-    private void consume() {
+    /** A patient's first successful separation is covered, even in a well-used public chair. */
+    public static int botchChance(ServerPlayer player, int wear) {
+        if (wear <= 80 || !Config.get(Config.BOTCH_ENABLED, true)) return 0;
+        var separated = player.server.getAdvancements().get(HeadInAJar.id("separated"));
+        if (separated != null && !player.getAdvancements().getOrStartProgress(separated).isDone()) return 0;
+        return (wear - 80) * 2;
+    }
+
+    private void consume(ServerPlayer player) {
         internal = true;
         inJar = items.extractItem(SLOT_JAR, 1, false);
         inGoggles = items.extractItem(SLOT_GOGGLES, 1, false);
@@ -657,7 +677,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         energyPaid = energyCost();
         energy.set(energyBeforeCut - energyPaid);
         // the blade decides now: a worn one fumbles the head on the way to the jar, in front of everyone
-        botched = Config.get(Config.BOTCH_ENABLED, true) && wear > 80 && level.random.nextInt(100) < (wear - 80) * 2;
+        int chance = botchChance(player, wear);
+        botched = chance > 0 && level.random.nextInt(100) < chance;
         // 0.8.4: a downsized head is cut into a Reduced Jar (the loaded jar is spent all the same, as stores' issue fee)
         inReduced = level instanceof ServerLevel server && patient != null
                 && com.coolfreeze23.headinajar.form.Downsizing.reduced(server.getServer().getPlayerList().getPlayer(patient));
@@ -676,11 +697,22 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         finish(player);
     }
 
+    /** Recheck before taking payment and again before moving either the patient or their new jar. */
+    private boolean checkSpace(ServerPlayer player) {
+        BlockPos blocked = blockedAt(level, worldPosition, facing());
+        if (blocked == null) return true;
+        resetAfterAbort(null, "abort", false);
+        player.displayClientMessage(Component.translatable("gui.headinajar.chair.help.obstructed",
+                Component.translatable(spaceName(blocked))), true);
+        return false;
+    }
+
     private void finish(ServerPlayer player) {
         if (!committed()) {
             abort(player, "abort");
             return;
         }
+        if (!checkSpace(player)) return;
         ServerLevel server = (ServerLevel) level;
         boolean botch = botched;
         // the op is over: release the restraints before standing the patient up
@@ -700,10 +732,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         player.setYRot(front.toYRot());
         player.setYHeadRot(front.toYRot());
         if (!FormActions.separate(player, inJar, inGoggles, collar, outlet, cradle)) {
-            // A denied jar spawn did no work. Restore the payment even though the restraints have already opened.
-            energy.refund(energyBeforeCut, energyPaid);
-            putBack(inSaline, SLOT_SALINE);
-            resetAfterAbort(null, "abort");
+            // Keep the more specific refusal from the failed handoff visible.
+            resetAfterAbort(null, "abort", false);
             return;
         }
         if (!docked) {
@@ -750,23 +780,24 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         changed();
     }
 
-    /** Stops before the cut: everything is kept except a quarter of the energy. After it, the parts are given back. */
+    /** Leaving before the cut incurs the advertised fee. After payment only a failed operation can abort. */
     public void abort(ServerPlayer player, String why) {
         if (!running()) return;
-        resetAfterAbort(player, why);
+        resetAfterAbort(player, why, !committed());
     }
 
-    private void resetAfterAbort(ServerPlayer player, String why) {
+    private void resetAfterAbort(ServerPlayer player, String why, boolean chargeFee) {
+        if (committed()) energy.refund(energyBeforeCut, energyPaid);
+        else if (chargeFee) energy.set(energy.getEnergyStored() - cancellationCost());
         internal = true;
-        if (!inJar.isEmpty() || !inGoggles.isEmpty() || !inCollar.isEmpty()) {
-            // after the cut the parts are spent; give back what the chair still holds
+        try {
             putBack(inJar, SLOT_JAR);
             putBack(inGoggles, SLOT_GOGGLES);
             putBack(inCollar, SLOT_COLLAR);
-        } else {
-            energy.set(energy.getEnergyStored() - cancellationCost());
+            putBack(inSaline, SLOT_SALINE);
+        } finally {
+            internal = false;
         }
-        internal = false;
         inJar = inGoggles = inCollar = inSaline = ItemStack.EMPTY;
         inReduced = false;
         opTick = -1;

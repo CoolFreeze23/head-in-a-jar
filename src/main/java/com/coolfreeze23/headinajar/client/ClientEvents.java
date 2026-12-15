@@ -13,6 +13,7 @@ import net.minecraft.client.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
@@ -28,6 +29,18 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class ClientEvents {
     private static JarState state(Player player) {
         return player.getData(ModRegistry.JAR_STATE);
+    }
+
+    /** A new world must not inherit a captured frame, controls or a warning from the last one. */
+    @SubscribeEvent
+    public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        LinkHud.reset();
+        ChargeHud.reset();
+        OverlayRoom.reset();
+        FormChangeClient.reset();
+        ClientHooks.reset();
+        PilotClient.reset();
+        com.coolfreeze23.headinajar.client.fx.SwapFx.reset();
     }
 
     @SubscribeEvent

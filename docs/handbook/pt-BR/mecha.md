@@ -35,7 +35,7 @@ quando recusa. Abra a tela e a cabeça se ergue e olha para você.
 **Placa de Mecha** sai de 2 em 2 a partir de 8 Lingote de Aço Cirúrgico em volta de 1 Bloco de Ferro. Vai no Pórtico,
 na maioria das estruturas e em muitos módulos, e é com ela que se remenda um mecha (veja *Dano e reparo*).
 
-**Use** o Pórtico para abrir a tela:
+**Use** o Pórtico para abrir a tela. Na prévia, o Pórtico indica uma etapa por vez. Se pedir pernas, passe o cursor sobre a instrução para ver quais módulos permitem andar. Um contorno vermelho indica um módulo no lugar errado.
 
 - A estrutura vai no espaço de cima à esquerda, a Placa de Mecha logo abaixo. Depois vêm até 16 espaços de módulo, em
   fileiras de seis. Só ficam abertos tantos espaços quantos a estrutura tiver; o resto fica cinza. Cada espaço aberto
@@ -394,6 +394,8 @@ movem outro jogador se esse jogador confiar no piloto (`/headoffice trust add`) 
 
 ## Portas Genéticas
 
+**Na prévia**, depois de ler o DNA manualmente e de montar um mecha ou entrar em um, passe o cursor sobre um espaço vazio de **Torso** no Pórtico. Se ainda não tiver uma **Porta de Biointegração** instalada, a dica explica a troca. Você ganha espaço para mais um soro e perde 20% da capacidade da bateria.
+
 **Antes de remontar**, conte os soros salvos na estrutura. Cada um precisa de uma Porta Genética. Se você tirou a Porta de Biointegração, reinstale-a. Os soros continuam na estrutura ao melhorar o Baluarte para Colosso ou o Colosso para Executivo.
 
 A Quimera tem 3 Portas Genéticas, o Executivo 4, e uma **Porta de Biointegração** acrescenta 1 a qualquer estrutura. Um
@@ -554,7 +556,9 @@ ao alcance. Mire em algo." e "Esse braço ainda está recarregando. Um instante.
 
 Um utilitário que não consegue pagar: "Lança-Mísseis precisa de 4 kFE. Carregue no Pórtico de Montagem."
 
-Conquistas desta divisão: **Pedido à Manutenção** (coloque um Pórtico de Montagem), **Subindo na Carreira** (monte um
+**Prévia.** Coloque ou abra um Pórtico de Montagem para liberar as receitas. Monte um mecha ou entre em um para ganhar [Divisão de Mechas](advancements.md#divisão-de-mechas).
+
+Outras conquistas incluem **Subindo na Carreira** (monte um
 mecha), **Sala da Diretoria** (entre na cabine), **Presidente do Conselho** (construa um Executivo), **Pesada É a
 Cabeça** (pilote um Colosso ou um Executivo), **Paraquedas Dourado** (seja ejetado por ele), **Milhas Acumuladas** (30
 segundos no ar numa Pipa, somando todos os voos dela), **Quimera** (dê cinco ou mais genes a um mecha). O Jade, se

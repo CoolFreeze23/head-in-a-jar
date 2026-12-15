@@ -66,7 +66,9 @@ def model():
     # v2: at rest the lamp sits behind the dish's top (rim top y 28); carrying a link it rises 4 px over the outline
     m.bone('stage2', [0, 24, 0])
     m.box('stage_rod', [-1, 19, -1], [1, 24, 1], 'dsteel', 'stage2', part='stage')
-    m.box('beacon_base', [-2, 24, -2], [2, 26, 2], 'brass', 'stage2', part='beacon_b')
+    # Separate all four brass faces from the pole during the half-pixel dip.
+    d = 0.0625
+    m.box('beacon_base', [-2 + d, 24, -2 + d], [2 + d, 26, 2 + d], 'brass', 'stage2', part='beacon_b')
     m.box('beacon_lens', [-1, 26, -1], [1, 28, 1], 'lens_fault', 'stage2', part='beacon_l')
     m.locator('beacon', [0, 28, 0], 'stage2')
 

@@ -30,7 +30,7 @@ public class CollarCamItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.headinajar.collar_cam.how").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.headinajar.help.collar").withStyle(ChatFormatting.GRAY));
         if (isCrooked(stack)) tooltip.add(Component.translatable("item.headinajar.collar_cam.crooked").withStyle(ChatFormatting.RED));
     }
 }

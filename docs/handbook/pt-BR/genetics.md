@@ -145,7 +145,7 @@ sangue. No Cretáceo."
 **Sequenciador de DNA:** quatro Lingotes de Aço Cirúrgico, uma Lente, duas lingotes de cobre, um Chip Sináptico e
 redstone. Uma caixa registradora de dois blocos de altura. Comporta 40.000 FE (até 2.000 FE por tick).
 
-Coloque uma Fração de DNA. Há duas formas de lê-la, e cada leitura consome a fração:
+Cada leitura consome uma Fração de DNA. Na prévia, identifique as bases manualmente para ganhar [Letras Miúdas](advancements.md#pesquisa). A leitura automática continua contribuindo para sua pesquisa.
 
 - **Auto.** Aperte **Auto**: lê uma fração a cada 10 segundos por 4.000 FE, com 60% de precisão, e continua enquanto
   chegarem frações. Aperte **Auto** de novo para parar.

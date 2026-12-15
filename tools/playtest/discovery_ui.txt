@@ -1,0 +1,104 @@
+# Operator demonstration. Fresh offline development world only. Supplies and camera cuts are staged.
+# Prepare at SMOKE_WIDTH=1280 SMOKE_HEIGHT=720. Absolute positions below use the 640 x 360 GUI.
+@world flat
+@gamemode survival
+@difficulty peaceful
+@observe 4
+fpscap 20 vsync 0
+guiscale 2
+gamerule doMobSpawning false
+gamerule sendCommandFeedback false
+gamerule doDaylightCycle false
+time set 2500
+weather clear
+tp @s 0.5 -60 -12.1 0 23
+setblock 0 -60 -10 minecraft:crafting_table
+wait 24
+clear @s
+hotbar 1
+wait 8
+
+# Give only the mod ingot. An ordinary iron ingot would also open the Minecraft advancement tree.
+report 01 Steel discovery and Orientation Day bookmark
+give @s headinajar:surgical_steel_ingot
+wait 26
+inspect me
+shot steel_memo
+press l
+wait 16
+widgets
+mouse 12 12
+wait 7
+shot orientation
+# With only root and steel earned, vanilla centres the four visible rows. Hover Steel Yourself.
+mouse 304 170
+wait 10
+shot steel_hint
+at 304 170 shift
+wait 9
+shot steel_toggle
+mouse 12 12
+wait 8
+shot steel_bookmark
+press escape
+wait 9
+screen none
+wait 6
+press l
+wait 14
+mouse 12 12
+wait 7
+shot steel_reopened
+press escape
+wait 9
+screen none
+wait 7
+
+report 02 Compact GUI
+guiscale 3
+wait 8
+press l
+wait 12
+widgets
+mouse 12 12
+wait 6
+shot compact_marked
+mouse 198 110
+wait 8
+shot compact_hint
+at 198 110 shift
+wait 8
+shot compact_clear
+mouse 12 12
+wait 6
+shot compact_empty
+press escape
+wait 8
+screen none
+guiscale 2
+wait 8
+report 03 Table use or placement
+clear @s
+item replace entity @s hotbar.0 with headinajar:separation_chair
+hotbar 1
+wait 12
+lookpos 0.5 -59.5 -9.5
+wait 8
+inspect aim
+shot table_no_marks
+key use
+wait 12
+widgets
+shot table_open
+closegui
+wait 8
+setblock 0 -60 -10 minecraft:stone
+lookpos 0.5 -59.5 -9.5
+wait 10
+inspect aim
+shot stone_marks
+key use
+wait 12
+inspect block 0 -60 -11
+shot stone_placed
+report Correction reached end

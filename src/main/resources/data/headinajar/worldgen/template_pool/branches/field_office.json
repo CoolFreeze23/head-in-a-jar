@@ -10,6 +10,42 @@
         "processors": "headinajar:branch_foundation",
         "projection": "rigid"
       }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "headinajar:field_office_canteen",
+        "processors": "headinajar:branch_foundation",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "headinajar:field_office_research",
+        "processors": "headinajar:branch_foundation",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "headinajar:field_office_garage",
+        "processors": "headinajar:branch_foundation",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "headinajar:field_office_containment",
+        "processors": "headinajar:branch_foundation",
+        "projection": "rigid"
+      }
     }
   ]
 }

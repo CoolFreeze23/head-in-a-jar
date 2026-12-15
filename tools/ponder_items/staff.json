@@ -1,0 +1,189 @@
+{
+  "staff_lanyard": {
+    "title": ["Hire your first hauler", "Contrate um porco para entregas"],
+    "links": ["time_clock", "clipboard", "job_card", "neuro_copper_wire"],
+    "steps": [
+      ["minecraft:crafting_table", "neuro_copper_wire", "show", "Put string at both ends of the top row with Neuro-Copper Wire between them.", "Na fileira de cima, ponha um Fio de Neurocobre entre duas linhas."],
+      ["minecraft:crafting_table", "staff_lanyard", "take", "Add paper in the centre and a gold nugget below. Collect both lanyards.", "Ponha papel no centro e uma pepita de ouro logo abaixo. Recolha os dois crachás."],
+      ["@pig", "staff_lanyard", "use", "Use a lanyard on an adult pig. Look for its new badge.", "Use um crachá em um porco adulto. Veja se ele aparece no pescoço."],
+      ["time_clock", "time_clock", "show", "Place a Time Clock within 16 blocks. Open its Roster and look for the pig.", "Coloque um Relógio de Ponto a até 16 blocos. Procure o porco no Quadro de Pessoal."],
+      ["time_clock", "clipboard", "use", "Pig missing? Use a Clipboard on this clock, then on the pig to assign it.", "Faltou o porco? Use uma Prancheta neste relógio e depois no porco para vinculá-lo."]
+    ]
+  },
+  "time_clock": {
+    "title": ["Set up the day shift", "Organize o turno do dia"],
+    "links": ["clipboard", "staff_lanyard", "performance_review"],
+    "steps": [
+      ["time_clock", "time_clock", "show", "Leave 8 blocks between clocks and room in front for the queue.", "Deixe 8 blocos entre relógios e espaço na frente para a fila."],
+      ["@worker", "staff_lanyard", "use", "Hire a pig nearby. A clock has room for eight workers by default.", "Contrate um porco por perto. Por padrão, cada relógio aceita oito funcionários."],
+      ["time_clock", "time_clock", "show", "Open the Roster. Under Shifts, leave the pig on Day. Redstone needs a signal.", "Abra o Quadro de Pessoal. Em Turnos, mantenha o porco em Dia. Redstone exige sinal."],
+      ["time_clock", "minecraft:carrot", "feed", "Leave one carrot per dawn in the Pay Drawer. Unpaid pigs wait here.", "Deixe uma cenoura por amanhecer na Gaveta de Pagamento. Sem salário, o porco espera aqui."],
+      ["@worker", "job_card", "move", "Post a Hauling card in the Job Rack. On Day, pigs punch in after sunrise.", "Ponha um cartão de Transporte no Quadro de Tarefas. No turno Dia, o porco bate o ponto de manhã."]
+    ]
+  },
+  "clipboard": {
+    "title": ["Draw a delivery route", "Trace uma rota de entrega"],
+    "links": ["job_card", "time_clock", "separation_notice"],
+    "steps": [
+      ["time_clock", "clipboard", "use", "Use a Clipboard on your Time Clock. Mark stops up to 16 blocks out and 8 up or down.", "Use a Prancheta no Relógio de Ponto. Marque paradas a até 16 blocos de lado e 8 na vertical."],
+      ["minecraft:chest", "clipboard", "use", "Use it on a stocked chest for Pick-Up. Staff collect from the face you mark.", "Use-a num baú com itens para marcar a Coleta. A equipe retira itens pela face marcada."],
+      ["minecraft:barrel", "clipboard", "sneak", "Sneak and use it on the barrel to mark the Drop-Off. Use it again to undo.", "Agache-se e use a Prancheta no barril para marcar a Entrega. Repita para desmarcar."],
+      ["minecraft:barrel", "clipboard", "show", "Use it in the air. Choose Hauling, then “Everything else goes here” for the barrel.", "Use no ar. Escolha Transporte e marque “Todo o resto vem para cá” no barril."],
+      ["time_clock", "job_card", "feed", "Print with one sheet of paper. Put the card in this clock’s Job Rack.", "Imprima com uma folha de papel. Ponha o cartão no Quadro de Tarefas deste relógio."]
+    ]
+  },
+  "job_card": {
+    "title": ["Post a route or assign a driver", "Publique uma rota ou escolha quem leva"],
+    "links": ["performance_review", "clipboard", "time_clock"],
+    "steps": [
+      ["time_clock", "clipboard", "use", "Bind a Clipboard to the clock. Use it on a chest, then sneak-use it on a barrel.", "Vincule a Prancheta ao relógio. Use-a num baú e depois, agachado, num barril."],
+      ["@player", "minecraft:paper", "show", "Use it in the air. Choose Hauling and press Print. Each card takes one paper.", "Use-a no ar. Escolha Transporte e aperte Imprimir. Cada cartão custa uma folha de papel."],
+      ["time_clock", "job_card", "feed", "For a shared route, put it in this Job Rack. Other sites reject the card.", "Para dividir a rota, ponha o cartão neste Quadro de Tarefas. Outros locais o recusam."],
+      ["@worker", "job_card", "use", "For one driver, skip the rack. Use the card on a hauler from this site.", "Para escolher quem faz a entrega, use o cartão direto em um transportador deste local."],
+      ["@worker", "job_card", "move", "Personal cards come first. In the Roster, select the pig and press Recall to end its run.", "O cartão pessoal vem primeiro. No Quadro de Pessoal, selecione o porco e use Chamar de Volta."]
+    ]
+  },
+  "hard_hat": {
+    "title": ["Move a zombie to days", "Passe um zumbi para o turno do dia"],
+    "links": ["time_clock", "staff_lanyard", "hat_mount"],
+    "steps": [
+      ["minecraft:crafting_table", "hard_hat", "take", "Two yellow dyes flank an iron ingot. Put a leather cap below the iron.", "Ponha uma barra de ferro entre dois corantes amarelos e um capuz de couro sob a barra."],
+      ["@zombie", "staff_lanyard", "use", "In shade, use a Staff Lanyard on an adult zombie at half health or less.", "À sombra, use um Crachá de Funcionário num zumbi adulto com metade da vida ou menos."],
+      ["@zombie", "hard_hat", "use", "Use the Hard Hat on your worker. Any old helmet comes back to you.", "Use o Capacete de Obra no funcionário. Você recebe de volta o capacete anterior."],
+      ["time_clock", "time_clock", "success", "At the clock, switch from Night to Day in Shifts. The hat keeps the sun off.", "No relógio, abra Turnos e troque Noite por Dia. O capacete protege o zumbi do sol."],
+      ["time_clock", "minecraft:rotten_flesh", "feed", "Put two rotten flesh per dawn in the Pay Drawer. Lunch is a contractual matter.", "Ponha duas carnes podres por amanhecer na Gaveta de Pagamento. O almoço consta no contrato."]
+    ]
+  },
+  "supervisors_whistle": {
+    "title": ["Call a team off site", "Leve uma equipe para fora"],
+    "links": ["speaker_grille", "staff_lanyard", "time_clock"],
+    "steps": [
+      ["minecraft:crafting_table", "supervisors_whistle", "take", "Combine an iron nugget, a copper ingot and string in any order.", "Junte uma pepita de ferro, uma barra de cobre e uma linha em qualquer ordem."],
+      ["@worker", "supervisors_whistle", "use", "Use it on up to six workers to bring them along. Use again to remove one.", "Use o apito em até seis funcionários para levá-los junto. Use de novo para retirar um."],
+      ["@worker", "supervisors_whistle", "move", "Blow in the air to switch orders. One blast means Follow, two mean Hold.", "Apite no ar para trocar de ordem. Um apito manda seguir, dois mandam ficar."],
+      ["@worker", "supervisors_whistle", "show", "Sneak and blow in the air to send the whole team back to work.", "Agache-se e apite no ar para mandar a equipe de volta ao trabalho."],
+      ["@jar", "speaker_grille", "equip", "Whistling from a jar? Fit a Speaker Grille. Lips are no longer supplied.", "Quer apitar de dentro do pote? Instale a Grade de Alto-falante. O kit não inclui lábios."]
+    ]
+  },
+  "performance_review": {
+    "title": ["Turn 50 trips into a promotion", "Transforme 50 viagens em promoção"],
+    "links": ["job_card", "time_clock", "secondment_collar"],
+    "steps": [
+      ["@worker", "job_card", "move", "Let a pig haul for a shift. Each completed trip counts as one task.", "Deixe o porco fazer entregas por um turno. Cada viagem concluída conta como uma tarefa."],
+      ["time_clock", "time_clock", "show", "After 50 tasks, open the Roster and look for Review due.", "Após 50 tarefas, abra o Quadro de Pessoal e procure “Avaliação pendente”."],
+      ["time_clock", "minecraft:paper", "show", "Keep one paper on you. Once the pig is nearby, select its row and press Review.", "Tenha uma folha de papel. Com o porco por perto, selecione a linha dele e clique em Avaliar."],
+      ["@worker", "performance_review", "success", "An Intern becomes an Associate, works 10% faster and gains 5 morale.", "O Estagiário vira Associado, trabalha 10% mais rápido e ganha 5 pontos de moral."],
+      ["@player", "performance_review", "show", "Hover over the slip to read the rating. One review per worker per day.", "Passe o cursor sobre a ficha para ler a nota. Uma avaliação por funcionário por dia."]
+    ]
+  },
+  "separation_notice": {
+    "title": ["Let a worker go", "Dispense um funcionário"],
+    "links": ["clipboard", "staff_lanyard", "condolence_card"],
+    "steps": [
+      ["@worker", "clipboard", "sneak", "Sneak and use a Clipboard on your employee. Read the confirmation.", "Agache-se e use uma Prancheta no seu funcionário. Leia a confirmação."],
+      ["@worker", "clipboard", "warn", "Repeat within three seconds to confirm. To cancel, let the prompt expire.", "Repita em até três segundos para confirmar. Para cancelar, espere o aviso expirar."],
+      ["@worker", "staff_lanyard", "take", "The badge and Form 45-S return to you. The ten-second notice period begins.", "Você recebe o crachá e o Formulário 45-S. Começam os dez segundos de aviso prévio."],
+      ["@player", "separation_notice", "show", "Hover over the notice for their name, staff number and last day.", "Passe o cursor sobre o aviso para ver o nome, a matrícula e o último dia."],
+      ["@worker", "separation_notice", "move", "The pig walks away and goes back to being a pig. A zombie goes back to being hostile.", "O porco vai embora e volta a ser só um porco. Um zumbi volta a ser hostil."]
+    ]
+  },
+  "condolence_card": {
+    "title": ["Read an exit interview", "Leia a entrevista de desligamento"],
+    "links": ["separation_notice", "staff_lanyard", "long_service_certificate"],
+    "steps": [
+      ["@player", "condolence_card", "show", "Pick up the HR card where your employee died. HR sends one copy.", "Recolha o cartão do RH onde seu funcionário morreu. O RH fornece uma única via."],
+      ["@player", "condolence_card", "warn", "Lava can take the card too. Check the Exit Interview in chat for the cause.", "A lava também pode levar o cartão. Veja a causa na entrevista de desligamento no chat."],
+      ["@player", "condolence_card", "show", "Hover over the card to read the name, species, staff number and day.", "Passe o cursor sobre o cartão para ver nome, espécie, matrícula e dia."],
+      ["@worker", "condolence_card", "warn", "Your other workers within 16 blocks lose 5 morale.", "Seus outros funcionários a até 16 blocos perdem 5 pontos de moral."],
+      ["@worker", "minecraft:cake", "use", "Use a cake on a worker for 40 morale. One cake per worker per day.", "Use um bolo num funcionário para dar 40 de moral. Um bolo por funcionário por dia."]
+    ]
+  },
+  "long_service_certificate": {
+    "title": ["Start a copper pension", "Pague a aposentadoria em cobre"],
+    "links": ["scrip", "staff_lanyard", "time_clock"],
+    "steps": [
+      ["time_clock", "staff_lanyard", "show", "With Vanilla Backport, hire a copper golem near your clock and leave it unwaxed.", "Com Vanilla Backport, contrate um golem de cobre perto do relógio e deixe-o sem cera."],
+      ["@player", "long_service_certificate", "show", "When it retires as a statue, pick up the certificate beside it.", "Quando ele se aposentar e virar estátua, recolha o certificado ao lado dela."],
+      ["@player", "long_service_certificate", "success", "Hover to see its grade, tasks and days served. HR has counted every one.", "Passe o cursor para ver cargo, tarefas e dias de serviço. O RH contou cada um."],
+      ["time_clock", "time_clock", "show", "Starting next dawn, keep one copper nugget per day in the Pay Drawer for its pension.", "A partir do próximo amanhecer, deixe uma pepita de cobre por dia na Gaveta de Pagamento."],
+      ["@player", "minecraft:iron_axe", "show", "To rehire, scrape to bare copper with an axe, then use the axe once more.", "Para recontratar, raspe a estátua com um machado até o cobre puro e use-o mais uma vez."]
+    ]
+  },
+  "scrip": {
+    "title": ["Cover a missing wage", "Cubra um salário em falta"],
+    "links": ["time_clock", "staff_lanyard", "long_service_certificate"],
+    "steps": [
+      ["minecraft:crafting_table", "scrip", "take", "With Vanilla Backport, combine paper and a copper nugget for four Scrip.", "Com Vanilla Backport, junte papel e uma pepita de cobre para fazer quatro vales."],
+      ["time_clock", "scrip", "feed", "Put Scrip in the Pay Drawer. Staff won’t take it from your hand.", "Ponha os vales na Gaveta de Pagamento. A equipe recusa a entrega em mãos."],
+      ["@worker", "scrip", "warn", "If there’s no carrot at dawn, a new pig takes one Scrip and loses 3 morale.", "Sem cenoura ao amanhecer, o porco recém-contratado aceita um vale e perde 3 de moral."],
+      ["time_clock", "minecraft:carrot", "feed", "Restock carrots for tomorrow. The union won’t accept Scrip for back pay.", "Reponha as cenouras para amanhã. O sindicato recusa vales para salários atrasados."],
+      ["time_clock", "minecraft:cake", "show", "Strike? Ask the Rep empty-handed. Put all back pay in the drawer, then give the Rep cake.", "Greve? Fale com o representante de mão vazia. Ponha os atrasados na gaveta e dê um bolo a ele."]
+    ]
+  },
+  "personnel_record": {
+    "title": ["Rebuild the company archive", "Reconstitua o arquivo da empresa"],
+    "links": ["fossilised_sample", "surgical_steel_blend"],
+    "steps": [
+      ["minecraft:suspicious_gravel", "minecraft:brush", "use", "Brush trail ruins’ suspicious gravel for pages. Brush up a branch banner for double odds.", "Escove cascalho suspeito nas ruínas da trilha. Escove o da filial para dobrar a chance."],
+      ["@player", "personnel_record", "show", "Use a numbered page to file it and read it in chat. You can still pass it on.", "Use uma página numerada para arquivá-la e ler o texto no chat. Pode passá-la adiante."],
+      ["@player", "minecraft:stone_button", "show", "Ring twice at a Field Office and once at a Returns Kiosk for up to three records.", "Toque duas vezes na Filial e uma no Quiosque de Devoluções para arquivar até três fichas."],
+      ["@player", "minecraft:written_book", "success", "File all twelve numbers for the Receivers’ Copy. DORIS kept the originals.", "Arquive os doze números para ganhar a Via dos liquidantes. DORIS guardou os originais."],
+      ["@player", "personnel_record", "sneak", "After filing all twelve, sneak and use a page to replay the closing slip.", "Após arquivar as doze, agache-se e use uma página para reler o recibo final."]
+    ]
+  },
+  "secondment_collar": {
+    "title": ["Pair a head with a host", "Una a cabeça ao hospedeiro"],
+    "links": ["jarred_head", "nutrient_broth_bucket", "time_clock"],
+    "steps": [
+      ["@host", "secondment_collar", "use", "Use the collar on a vacant, headless host. Listen for the click.", "Use a coleira em um hospedeiro sem cabeça e sem ocupante. Ouça o clique."],
+      ["@host", "jarred_head", "use", "Fit a villager’s jarred head. The villager brings the skills, the cow the legs.", "Encaixe o pote com a cabeça de um aldeão. Ele traz as habilidades e a vaca, as pernas."],
+      ["time_clock", "nutrient_broth_bucket", "use", "Use a broth bucket on your clock within 16 blocks. Staff refill when they punch in.", "Use um balde de caldo no relógio a até 16 blocos. A equipe reabastece ao bater o ponto."],
+      ["time_clock", "job_card", "feed", "Pay the villager one emerald per dawn in the Pay Drawer. Post a Hauling card.", "Pague uma esmeralda por amanhecer na Gaveta de Pagamento. Ponha um cartão de Transporte."],
+      ["@host", "jarred_head", "take", "Sneak and use an empty hand to recover the head. Use shears to reclaim the collar.", "Agache-se e use a mão vazia para retirar a cabeça. Use uma tesoura para recuperar a coleira."]
+    ]
+  },
+  "employee_mount": {
+    "title": ["Hire a fisherman for the Mixer", "Contrate um pescador para o misturador"],
+    "links": ["saline_mixer", "jarred_head", "turret_pedestal"],
+    "steps": [
+      ["saline_mixer", "employee_mount", "sneak", "Sneak and place the Mount against the Saline Mixer. Leave two blocks of height.", "Agache-se e fixe o suporte na lateral do Misturador de Soro. Reserve dois blocos de altura."],
+      ["employee_mount", "jarred_head", "use", "Fit a jarred fisherman. Only villagers qualify for a desk.", "Instale o pote com a cabeça de um pescador. Só aldeões têm direito a uma mesa."],
+      ["minecraft:chest", "minecraft:emerald", "feed", "Put an emerald per day in a chest touching the Mount. Check pay by using the Mount.", "Ponha uma esmeralda por dia num baú junto ao suporte. Use o suporte para conferir o salário."],
+      ["saline_mixer", "saline_bottle", "success", "A paid fisherman speeds mixing by 25%. Unpaid, the bonus drops to 12.5%.", "Com salário, o pescador acelera a mistura em 25%. Sem salário, o bônus cai para 12,5%."],
+      ["employee_mount", "jarred_head", "take", "Sneak and use the Mount with an empty hand to take the jar back.", "Agache-se e use o suporte com a mão vazia para retirar o pote."]
+    ]
+  },
+  "turret_pedestal": {
+    "title": ["Hire a lookout with a moo", "Ponha uma vaca de vigia"],
+    "links": ["jarred_head", "galvanic_pile", "employee_mount"],
+    "steps": [
+      ["turret_pedestal", "turret_pedestal", "show", "Give the Pedestal two blocks of height. This post is for a cow.", "Reserve dois blocos de altura para o pedestal. A vaga é para uma vaca."],
+      ["galvanic_pile", "minecraft:rotten_flesh", "power", "Feed rotten flesh to the Galvanic Pile beside the Pedestal.", "Ponha carne podre na Pilha Galvânica ao lado do pedestal."],
+      ["turret_pedestal", "jarred_head", "use", "Use a jarred cow head on the Pedestal. This lookout gets paid to moo.", "Use no pedestal o pote com a cabeça de uma vaca. O cargo exige um bom mugido."],
+      ["turret_pedestal", "jarred_head", "success", "A moo and a double ding mean the lookout has spotted trouble.", "Um mugido e dois toques de sino avisam que a vigia viu encrenca."],
+      ["turret_pedestal", "jarred_head", "take", "Use an empty hand to take the jar home. The cow has clocked out.", "Use a mão vazia para levar o pote para casa. A vaca encerrou o expediente."]
+    ]
+  },
+  "cerebral_array": {
+    "title": ["Generate power by committee", "Gere energia em reunião"],
+    "links": ["nutrient_broth_bucket", "board_room_core", "jarred_head"],
+    "steps": [
+      ["cerebral_array", "cerebral_array", "show", "Clear a 3 × 3 floor with four blocks of height. Place the Array in the middle.", "Libere uma área de 3 × 3 com quatro blocos de altura. Coloque a Matriz no centro."],
+      ["cerebral_array", "jarred_head", "feed", "Open the rack and put a jarred head in a seat by hand. There are nine seats.", "Abra o painel e ponha o pote com a cabeça em um dos nove assentos, à mão."],
+      ["cerebral_array", "nutrient_broth_bucket", "use", "Use a Nutrient Broth Bucket on the Array. Allow 1 mB per head each second.", "Use um Balde de Caldo Nutritivo na Matriz. Reserve 1 mB por cabeça a cada segundo."],
+      ["cerebral_array", "leyden_jar", "power", "Check FE/t on the screen. For storage, put a Leyden Jar directly under the centre.", "Confira os FE/t na tela. Para guardar a energia, ponha uma Garrafa de Leyden sob o centro."],
+      ["cerebral_array", "jarred_head", "success", "Seat five heads for 10% more power and a vote every five minutes.", "Com cinco cabeças, a produção sobe 10% e há uma votação a cada cinco minutos."]
+    ]
+  },
+  "board_room_core": {
+    "title": ["Seat the dragon on the Board", "Leve o dragão ao conselho"],
+    "links": ["cerebral_array", "synapse_chip", "nutrient_broth_bucket"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:nether_star", "show", "Put a Nether Star in the center with a gold block in each corner.", "Ponha uma Estrela do Nether no centro e um bloco de ouro em cada canto."],
+      ["minecraft:crafting_table", "synapse_chip", "feed", "Fill the four gaps with Synapse Chips to make the Core.", "Complete os quatro espaços com Chips Sinápticos para fazer o núcleo."],
+      ["cerebral_array", "board_room_core", "feed", "Open the Cerebral Array and place the Core in the tenth slot by hand.", "Abra a Matriz Cerebral e ponha o núcleo à mão no décimo espaço."],
+      ["cerebral_array", "minecraft:dragon_head", "feed", "Seat a Dragon Head from an End ship in one of the nine head slots. No jar needed.", "Ponha a Cabeça de Dragão de um navio do End em um dos nove assentos. Dispense o pote."],
+      ["cerebral_array", "nutrient_broth_bucket", "power", "Add broth. One dragon supplies 300 FE/t. A second adds nothing.", "Adicione caldo. Um dragão fornece 300 FE/t. Um segundo não acrescenta nada."]
+    ]
+  }
+}

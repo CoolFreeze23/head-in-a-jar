@@ -247,7 +247,7 @@ def cubes():
         cube('merlon_f', (-19, -10), (77, 79), (-6, -3), 'enamel', 'torso')
         cube('merlon_b', (-19, -10), (77, 79), (3, 6), 'enamel', 'torso')
         cube('grille', (-17, -12), (63, 71), (5, 6), 'rubber', 'torso')
-        cube('vent_flap', (-17, -12), (63, 70), (6, 7), 'yellow', 'vent')
+        cube('vent_flap', (-16.875, -11.875), (63, 70), (6, 7), 'yellow', 'vent')
         cube('tail_lens', (-16, -13), (57, 59), (5, 6), 'lens', 'torso')
         cube('tail_lit', (-16, -13), (57, 59), (5, 6), 'lamp_a', 'lamp_tail', inflate=0.25)
         # the shoulder weapon's cradle: a dark box in the crenel, hinged at the back, folded back over the tower's
@@ -265,7 +265,7 @@ def cubes():
         cube('upper_arm', (-25.5, -20.5), (53, 58), (-4, 2), 'steel', 'arm')
         cube('elbow', (-26.5, -19.5), (49, 54), (-4.5, 1.5), 'dsteel', 'forearm')
         cube('forearm', (-27, -19), (42, 50), (-5, 3), 'enamel', 'forearm')
-        cube('cuff', (-27.5, -18.5), (40, 42), (-5.5, 3.5), 'rubber', 'forearm')
+        cube('cuff', (-27.5, -18.5), (40, 42), (-5.625, 3.375), 'rubber', 'forearm')
         cube('palm', (-27.5, -18.5), (34, 40), (-5.5, 3.5), 'dsteel', 'hand')
         cube('knuckles', (-27.5, -18.5), (32, 34), (-5.5, -2.5), 'steel', 'hand')
         cube('fingers', (-27, -19), (29, 35), (-1.5, 2.5), 'yellow', 'grip')

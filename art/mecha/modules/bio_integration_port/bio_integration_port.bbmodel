@@ -366,7 +366,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "31cceb4d-e74c-5589-ae9c-7fd4b7eb0002",

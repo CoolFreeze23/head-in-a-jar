@@ -45,7 +45,8 @@ def model():
     # v2: the turntable dark steel (one brass cradle on a dark mount on a grey base), and the fork made visible: two
     # cheeks 2x3x6 out at x +-5..7 with brass pin caps on their outer faces, on the pitch axis
     m.box('turn_a', [-7, 8, -5], [7, 10, 5], 'dsteel', 'yaw', part='turntable')
-    m.box('turn_b', [-5, 8, -7], [5, 10, 7], 'dsteel', 'yaw', part='turntable', off=('up', 'down'))
+    # GeckoLib box UV draws both end faces. Step the crosspiece above the deck.
+    m.box('turn_b', [-5, 8.125, -7], [5, 10.125, 7], 'dsteel', 'yaw', part='turntable')
     m.box('cheek_l', [-7, 10, -3], [-5, 13, 3], 'dsteel', 'yaw', part='cheek_l')
     m.box('cheek_r', [5, 10, -3], [7, 13, 3], 'dsteel', 'yaw', part='cheek_r')
     m.box('pin_l', [-8, 12, -1], [-7, 14, 1], 'brass', 'yaw', part='pin_l')
@@ -55,18 +56,22 @@ def model():
     m.bone('pitch', [0, 13, 0], 'yaw', code=('rotation',))
     m.box('lug_l', [-5, 11, -1], [-4, 14, 1], 'brass', 'pitch', part='lug_l')          # the tray's lugs on the pin
     m.box('lug_r', [4, 11, -1], [5, 14, 1], 'brass', 'pitch', part='lug_r')
-    m.box('tray', [-7, 14, -7], [7, 15, 7], 'brass', 'pitch')
+    # A shallow lip keeps the tilting tray clear of the cheeks' side planes.
+    lip = 1 / 32
+    m.box('tray', [-7 + lip, 14, -7], [7 + lip, 15, 7], 'brass', 'pitch')
     J = JAR_Y
     # 0.8.4, true size: the band (16 px, the jar's foot only) is now a vise. Two brass jaws 8 wide and 4 tall (y 14-18,
     # the tray's edge to a bell collar's top), each on a steel arm in a slot in the tray; bones `jaw_l` / `jaw_r`
-    # (position X by code) closed to the vessel's foot: 7 px out for the Life Support Jar (biting its 14.3 px plate by
-    # 0.15, as the band did), 11 for Bell S, 15 for Bell M (JAWS). At rest (the jar) the arms are inside the tray.
+    # (position X by code) closed to the vessel's foot: pivots 7 px out for the Life Support Jar, 11 for Bell S,
+    # 15 for Bell M (JAWS). At rest (the jar) the arms are under the tray.
     for side, s in (('l', 1), ('r', -1)):
         b = m.bone('jaw_' + side, [s * 7, 14, 0], 'pitch', code=('position',))
-        x0, x1 = sorted((s * 7, s * 8))
+        # Keep the brass trim just outside the pin caps' side planes.
+        offset = s / 16
+        x0, x1 = sorted((s * 7 + offset, s * 8 + offset))
         m.box('jaw_' + side, [x0, 14, -4], [x1, 18, 4], 'brass', b, part='jaw_' + side)
         # the arm under the tray (y 13-14, behind the pin's lugs), 10 long so it still reaches under the tray at 15
-        a0, a1 = sorted((s * -3, s * 7))
+        a0, a1 = sorted((s * -3 + offset, s * 7 + offset))
         z0 = 2 if s > 0 else 5
         m.box('arm_' + side, [a0, 13, z0], [a1, 14, z0 + 2], 'steel', b, part='arm_' + side)
         m.box('cap_' + side, [x0, 18, -3], [x1, 19, 3], 'brass', b, part='jaw_' + side)
@@ -75,7 +80,9 @@ def model():
     # ---- the muzzle (recoil): a barrel under the tray's front, a flared frame round a black mouth ----
     m.bone('recoil', [0, 12, -8], 'pitch')
     # v2: a barrel longer than it is wide (4x4, 7 px) ending in a 6x6x2 collar round a 2x2 dark bore
-    m.box('barrel', [-2, 10, -11], [2, 14, -4], 'brass', 'recoil')
+    # Keep the brass sides off the lamp bezel's edges at a quarter turn.
+    gap = 1 / 16
+    m.box('barrel', [-2 + gap, 10, -11], [2 + gap, 14, -4], 'brass', 'recoil')
     kit.rim(m, 'collar', 'north', -11, -3, 3, 9, 15, mat='brass', parent='recoil', width=2, depth=2)
     m.box('bore', [-1, 11, -12], [1, 13, -11], 'rubber', 'recoil')
     m.locator('muzzle', [0, 12, -14], 'recoil')             # the beam's start (guardian lock) and every shot's spawn

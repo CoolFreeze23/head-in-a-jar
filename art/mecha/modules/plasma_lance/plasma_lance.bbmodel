@@ -197,19 +197,19 @@
    "name": "guard",
    "origin": [
     0.0,
-    0.0,
+    -0.25,
     -6.5
    ],
    "color": 0,
    "type": "cube",
    "from": [
     -4,
-    -1,
+    -1.25,
     -7
    ],
    "to": [
     4,
-    1,
+    0.75,
     -6
    ],
    "box_uv": true,
@@ -279,6 +279,95 @@
    "render_order": "default",
    "allow_mirror_modeling": true,
    "autouv": 0
+  },
+  {
+   "uuid": "4f79215d-341f-5feb-b42f-0030287066c8",
+   "name": "shaft_inset",
+   "origin": [
+    0.0,
+    0.0,
+    -9.25
+   ],
+   "color": 0,
+   "type": "cube",
+   "from": [
+    -1,
+    -1,
+    -14.75
+   ],
+   "to": [
+    1,
+    1,
+    -3.75
+   ],
+   "box_uv": true,
+   "uv_offset": [
+    0,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11,
+      20,
+      13,
+      22
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      20,
+      11,
+      22
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      24,
+      20,
+      26,
+      22
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      13,
+      20,
+      24,
+      22
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      13,
+      20,
+      11,
+      9
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      15,
+      9,
+      13,
+      20
+     ],
+     "texture": 0
+    }
+   },
+   "rescale": false,
+   "locked": false,
+   "light_emission": 0,
+   "render_order": "default",
+   "allow_mirror_modeling": true,
+   "autouv": 0,
+   "inflate": -0.375
   },
   {
    "uuid": "23ca1087-4e41-592b-ba41-214d4d7d28a6",
@@ -922,7 +1011,8 @@
     },
     "d5bc295a-ea08-532e-b472-9e2c84fe9677",
     "cf01206b-b14c-5648-93c4-55b66664531a",
-    "c5a522f5-4351-51f7-b68c-af4953db3a21"
+    "c5a522f5-4351-51f7-b68c-af4953db3a21",
+    "4f79215d-341f-5feb-b42f-0030287066c8"
    ]
   }
  ],

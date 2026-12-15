@@ -40,7 +40,7 @@ TEX = 'headinajar:block/machine/'
 FACINGS = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 DIAL = [-45, -22.5, 0, 22.5, 45]
 DIAL_CENTRE = (0, 11)            # x, y of the dial face's centre (the bezel is round it)
-PIVOT_Y = 10.5                   # the needle turns about (0, 10.5): its last half pixel, under the hub
+PIVOT_Y = 10.5                   # the needle turns about (0, 10.5), under the hub
 CELL_SHIFT = {'head': 16, 'foot': 0}   # kit z + this = the cell's own kit z (-8..8)
 
 # Collision and outline, Java cell coordinates (0..16), facing north (turn by facing). The deck is 6 px on both cells;
@@ -80,9 +80,11 @@ def model():
     B('bezel_b', cx - 2, cx + 2, cy - 3, cy - 2, 2, 3, 'brass', 'head', part='bezel')
     B('bezel_l', cx - 3, cx - 2, cy - 2, cy + 2, 2, 3, 'brass', 'head', part='bezel')
     B('bezel_r', cx + 2, cx + 3, cy - 2, cy + 2, 2, 3, 'brass', 'head', part='bezel')
-    for n in range(5):   # the needle: 1 x 3, level with the bezel's front, pivoting half a pixel from its tail
-        # (under the hub; a longer tail past the pivot read as a spinning bar)
-        B('needle_%d' % n, cx - 0.5, cx + 0.5, cy - 1, cy + 2, 2, 3, 'steel', 'state_dial_%d' % n, part='needle')
+    # At 45 degrees the far corner reaches (2.25 + 0.5) / sqrt(2) < 2 px from the hub.
+    # Keep the whole 1 x 3 needle inside the bezel at every reading, including its corners.
+    for n in range(5):
+        B('needle_%d' % n, cx - 0.5, cx + 0.5, PIVOT_Y - 0.75, PIVOT_Y + 2.25, 2, 3,
+          'steel', 'state_dial_%d' % n, part='needle')
     # the hub: a brass cap 1 px in front of the needle's pivot (a critic read a needle without one as a loose stick)
     B('hub', cx - 0.5, cx + 0.5, cy - 1, cy, 1, 2, 'brass', 'head')
 

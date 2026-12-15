@@ -119,7 +119,13 @@ public final class WorkerLines {
     }
 
     /** A creature's worker look, or null for one that is not staff (as far as this client was told). */
+    /** A local actor may supply its own uniform without touching the live server's entity IDs. */
+    public interface Preview {
+        Look uniform();
+    }
+
     public static Look look(Entity e) {
+        if (e instanceof Preview preview) return preview.uniform();
         if (heardIn == null || e.level() != heardIn) return null;
         return LOOKS.get(e.getId());
     }

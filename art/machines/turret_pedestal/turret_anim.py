@@ -66,9 +66,9 @@ PULSE = {'length': 10, 'loop': 'once',
          'bones': {M: {'position': [k(0, P()), k(3, P(z=-1), 'easeOutQuad'), k(5, P(), 'easeInQuad'),
                                     k(7, P(z=-0.6), 'easeOutQuad'), k(9, P(), 'easeInQuad'), k(10, P())]}},
          'effects': [(0, 'sound', 'headinajar:turret.hiss|0.6|1.0', None)]}
-# lob 12 (once): witch. The muzzle dips 0.5 px, then throws up 1 px and back 0.5 (the potion lobbed), returns.
+# lob 12 (once): witch. Leave 1/8 px between barrel top and tray surface at the peak.
 LOB = {'length': 12, 'loop': 'once',
-       'bones': {M: {'position': [k(0, P()), k(2, P(y=-0.5), 'easeOutQuad'), k(5, P(y=1, z=0.5), 'easeOutCubic'),
+       'bones': {M: {'position': [k(0, P()), k(2, P(y=-0.5), 'easeOutQuad'), k(5, P(y=0.875, z=0.5), 'easeOutCubic'),
                                   k(10, P(y=-0.1), 'easeInOutSine'), k(12, P(), 'easeInOutSine')]}},
        'effects': [(5, 'particle', 'minecraft:witch', 'muzzle')]}
 REFUSE = kit.refuse_clip(M, 'position', axis=0, amount=0.5)

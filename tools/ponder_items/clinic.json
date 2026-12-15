@@ -1,0 +1,209 @@
+{
+  "life_support_jar": {
+    "title": ["Try on your first jar","Experimente seu primeiro pote"],
+    "links": ["separation_chair","compact_life_support_jar","manipulator_arm","suture_kit"],
+    "steps": [
+      ["minecraft:crafting_table","minecraft:honeycomb","show","Seal the jar with honeycomb or a slimeball between two glass blocks.","Para vedar o pote, ponha um favo de mel ou uma bola de slime entre dois blocos de vidro."],
+      ["minecraft:crafting_table", "surgical_steel_ingot", "feed", "Put copper above the seal. Place redstone between two Surgical Steel Ingots below.", "Ponha cobre sobre a vedação. Abaixo, redstone entre dois lingotes de aço cirúrgico."],
+      ["minecraft:crafting_table","life_support_jar","sneak","Head still attached? Sneak and use the jar on a crafting table with air above it.","Com a cabeça no lugar, agache e use o pote numa bancada com espaço livre em cima."],
+      ["@jar","life_support_jar","success","Keep holding it and walk around the table. Six seconds. No surgery, no invoice.","Continue segurando o pote e dê a volta na bancada. Seis segundos. Sem cirurgia, sem cobrança."],
+      ["separation_chair","life_support_jar","feed","Put the jar in the chair’s top left slot. Pack a Suture Kit for the way back.","Tudo pronto? Pote no canto superior esquerdo da cadeira. Leve um Kit de Sutura para a volta."]
+    ]
+  },
+  "compact_life_support_jar": {
+    "title": ["Change the fit without losing slots","Mude o tamanho sem perder espaços"],
+    "links": ["life_support_jar","reinforced_life_support_jar","downsizing_tank"],
+    "steps": [
+      ["minecraft:crafting_table","life_support_jar","feed","Craft an empty Life Support Jar by itself to make it compact.","Coloque só um Pote de Suporte Vital vazio na grade para fazer o Pote Compacto."],
+      ["minecraft:crafting_table","compact_life_support_jar","sneak","Before surgery, sneak and use the empty Compact Jar on a clear crafting table.","Antes da cirurgia, agache e use o Pote Compacto vazio numa bancada livre."],
+      ["@jar","compact_life_support_jar","show","Walk around the preview. The whole jar turns with your head.","Dê uma volta ao redor da prévia. O pote inteiro gira junto com a sua cabeça."],
+      ["separation_chair","compact_life_support_jar","feed","Load it at top left in the chair. Same three module slots. Full-size head.","Na cadeira, ponha o pote no alto à esquerda. Três vagas de módulo. Cabeça em tamanho normal."],
+      ["minecraft:crafting_table","life_support_jar","take","Want the wide jar back? Craft the empty Compact Jar by itself before signing.","Prefere o pote largo? Antes de assinar, ponha só o Pote Compacto vazio na grade."]
+    ]
+  },
+  "reinforced_life_support_jar": {
+    "title": ["Make room for five modules","Abra espaço para cinco módulos"],
+    "links": ["life_support_jar","executive_life_support_jar","glass_patch"],
+    "steps": [
+      ["minecraft:crafting_table","life_support_jar","show","Center an empty basic jar. Put tinted glass on the left and right.","Ponha o pote básico vazio no centro, com vidro fosco à esquerda e à direita."],
+      ["minecraft:crafting_table","minecraft:netherite_scrap","feed","Netherite scrap goes above the jar and obsidian goes below it.","Ponha um fragmento de netherita acima do pote e obsidiana embaixo."],
+      ["separation_chair","reinforced_life_support_jar","feed","Fit it in the chair before signing. You get five slots and 20 glass points.","Coloque o pote na cadeira antes de assinar. São cinco espaços e 20 pontos de vidro."],
+      ["life_support_cradle","saline_bottle","power","Fill up at a powered Cradle. The jar holds 1,500 mB, or six bottles of saline.","Abasteça no Berço com energia. O pote comporta 1.500 mB, ou seis frascos de soro."],
+      ["life_support_cradle","reinforced_life_support_jar","success","Check the charge bar. The default limit is 250,000 FE, enough for a long shift.","Confira a barra de carga. O limite padrão é de 250.000 FE, o bastante para um turno longo."]
+    ]
+  },
+  "executive_life_support_jar": {
+    "title": ["Approve a seven-slot upgrade","Aprove a promoção para sete espaços"],
+    "links": ["reinforced_life_support_jar","synapse_chip","downsizing_tank"],
+    "steps": [
+      ["minecraft:crafting_table","reinforced_life_support_jar","show","Set an empty Reinforced Jar between two gold blocks. Expenses preapproved.","Ponha o pote reforçado vazio entre dois blocos de ouro. Despesa pré-aprovada."],
+      ["minecraft:crafting_table","synapse_chip","feed","In the row above, put a Synapse Chip between two shulker shells.","Na linha de cima, ponha um Chip Sináptico entre duas cascas de shulker."],
+      ["downsizing_tank","executive_life_support_jar","warn","The Tank refuses Executive Jars. Management is exempt from downsizing.","O tanque recusa Potes Executivos. A diretoria está isenta dos cortes."],
+      ["separation_chair","executive_life_support_jar","feed","Use this jar for the operation to get seven module slots and 30 glass points.","Use este pote na operação para ganhar sete espaços de módulo e 30 pontos de vidro."],
+      ["separation_chair","saline_bottle","success","The chair still needs four bottles. Your new jar holds eight when full.","A cadeira ainda pede quatro frascos. Seu pote novo comporta oito quando cheio."]
+    ]
+  },
+  "life_support_cradle": {
+    "title": ["Dock a head and repair the glass","Acomode a cabeça e repare o vidro"],
+    "links": ["galvanic_pile","saline_bottle","head_satchel"],
+    "steps": [
+      ["life_support_cradle","life_support_cradle","show","Leave two blocks of height for the Cradle and keep the seat clear.","Reserve dois blocos de altura para o Berço e deixe o assento livre."],
+      ["galvanic_pile","minecraft:rotten_flesh","use","Set a Galvanic Pile against its base. Use rotten flesh on the Pile to power it.","Encoste uma Pilha Galvânica na base do Berço. Use carne podre na Pilha para gerar energia."],
+      ["life_support_cradle","saline_bottle","use","Use Cranial Saline on the Cradle. Each bottle adds 250 mB to its tank.","Use Soro Craniano no Berço. Cada frasco acrescenta 250 mB ao reservatório."],
+      ["life_support_cradle","head_satchel","show","Use the seat empty-handed to dock a carried head. As a jar, use it to climb in.","Use o assento de mão vazia para acomodar a cabeça que carrega. Como pote, use-o para subir."],
+      ["life_support_cradle","life_support_jar","success","The powered seat refills the jar and repairs one glass point every ten seconds.","Com energia, o assento reabastece o pote e repara um ponto de vidro a cada dez segundos."]
+    ]
+  },
+  "jarred_head": {
+    "title": ["Trade with a jarred villager","Negocie com um aldeão no pote"],
+    "links": ["surgical_saw","personnel_record","nutrient_broth_bucket"],
+    "steps": [
+      ["@villager","life_support_jar","equip","Keep an empty jar in your off hand to collect the head. This costs the body.","Para ficar com a cabeça, leve o pote vazio na mão secundária. Você perde o corpo."],
+      ["@villager","surgical_saw","use","In your body, use the saw on an unnamed adult villager at half health or less.","No seu corpo, use a serra em um aldeão adulto sem nome com metade da vida ou menos."],
+      ["jarred_head","jarred_head","show","Place the Jarred Head on a surface. The villager keeps the same trades.","Coloque a Cabeça no Pote sobre uma superfície. O aldeão mantém as mesmas trocas."],
+      ["jarred_head","minecraft:emerald","use","Use it to trade. Feed it Nutrient Broth, then use an emerald for its best offer.","Use o pote para trocar. Dê Caldo Nutritivo e use uma esmeralda para ouvir a melhor oferta."],
+      ["jarred_head","personnel_record","sneak","Sneak and use the jar with an empty hand to read the file instead.","Para consultar a ficha, agache e use o pote com a mão vazia."]
+    ]
+  },
+  "reduced_jar": {
+    "title": ["Recover space after downsizing","Recupere espaço após o enxugamento"],
+    "links": ["downsizing_tank","life_support_cradle","suture_kit"],
+    "steps": [
+      ["@jar","reduced_jar","show","The Tank issues a Reduced Jar around your smaller head. Two slots, 600 mB.","O tanque entrega sua cabeça menor num Pote Reduzido. Dois espaços e 600 mB."],
+      ["life_support_cradle","saline_bottle","power","Power a Cradle. Therapy takes 400 mB of saline in addition to any jar refills.","Ligue o Berço. A terapia usa 400 mB de soro além do que o pote precisar para encher."],
+      ["life_support_cradle","reduced_jar","sneak","Dock your head. From your body, empty both hands and sneak-use the Cradle.","Acomode a cabeça. No corpo, esvazie as duas mãos, agache e use o Berço."],
+      ["life_support_cradle","life_support_jar","success","Stay online and nearby. Four stages in about four minutes restore slot three.","Fique conectado e por perto. Em cerca de quatro minutos, quatro etapas devolvem a 3ª vaga."],
+      ["minecraft:crafting_table","life_support_jar","take","Sutured? Craft the empty jar alone. Only the glass goes back to full size.","Após a sutura, ponha só o pote vazio na grade. Só o vidro volta ao tamanho normal."]
+    ]
+  },
+  "downsizing_tank": {
+    "title": ["Fit your head into a smaller jar","Encolha a cabeça para um pote menor"],
+    "links": ["saline_recycler","reduced_jar","life_support_cradle"],
+    "steps": [
+      ["downsizing_tank","downsizing_tank","power","Power the Tank with a Pile. Clear the output trays. One cycle takes 24,000 FE.","Ligue o tanque a uma Pilha. Libere as bandejas de saída. Cada ciclo consome 24.000 FE."],
+      ["downsizing_tank","minecraft:sponge","sneak","In a basic or Compact Jar, sneak-use with both hands empty. Add a dry sponge.","No pote básico ou compacto, agache e use com as mãos vazias. Ponha uma esponja seca."],
+      ["downsizing_tank","saline_bottle","feed","Add a bottle of Cranial Saline. Leave the head slot empty for your own treatment.","Adicione um frasco de Soro Craniano. Deixe vazio o espaço de cabeça para o seu tratamento."],
+      ["downsizing_tank","life_support_jar","use","Close the panel. Release Sneak and use the Tank empty-handed. Stay one minute.","Feche o painel. Solte Agachar e use o tanque de mão vazia. Fique lá por um minuto."],
+      ["downsizing_tank","reduced_jar","success","Your head is now 60% of its old size. Collect any third module from the tray.","Sua cabeça ficou com 60% do tamanho original. Se havia um terceiro módulo, pegue-o na bandeja."]
+    ]
+  },
+  "surgical_saw": {
+    "title": ["Choose the body or the head","Escolha o corpo ou a cabeça"],
+    "links": ["jarred_head","embalming_fluid","neural_lace","staff_lanyard"],
+    "steps": [
+      ["@cow","surgical_saw","show","Start with an adult cow at half health or less. A name tag protects it.","Comece com uma vaca adulta com metade da vida ou menos. Uma etiqueta de nome a protege."],
+      ["@cow","life_support_jar","warn","Choose first. An empty jar in your off hand keeps the head and costs you the body.","Escolha antes. Com o pote vazio na mão secundária, você fica com a cabeça e perde o corpo."],
+      ["@cow","surgical_saw","use","For a mount, empty your off hand and use the saw on the cow.","Para obter uma montaria, esvazie a mão secundária e use a serra na vaca."],
+      ["@host","life_support_jar","use","Swap to jar form (Home). Use the host empty-handed to start the handshake.","Passe ao pote (Home). Use o hospedeiro de mão vazia para começar a sincronização."],
+      ["@host","life_support_jar","show","Press Ability (R) as each ring meets the circle. Ride, then sneak to dismount.","Aperte Habilidade (R) quando cada anel tocar o círculo. Para desmontar, agache."]
+    ]
+  },
+  "embalming_fluid": {
+    "title": ["Buy time before a host decays","Ganhe tempo antes da decomposição"],
+    "links": ["surgical_saw","neural_lace","body_locker"],
+    "steps": [
+      ["@host","surgical_saw","show","A host starts decaying once the head is gone. Flies mean freshness is below 50%.","O hospedeiro começa a apodrecer sem a cabeça. Moscas indicam frescor abaixo de 50%."],
+      ["minecraft:crafting_table","saline_bottle","feed","Craft Cranial Saline with a spider eye, sugar and bone meal in any order.","Combine Soro Craniano, olho de aranha, açúcar e farinha de osso em qualquer ordem."],
+      ["@host","embalming_fluid","use","Use the fluid on the headless host. Freshness hits 100%. You keep the bottle.","Use o fluido no animal sem cabeça. O frescor volta a 100% e você recupera o frasco."],
+      ["@host","neural_lace","show","Decay slows by half for 20 minutes. Reach 50% sync to stop it with Neural Lace.","O apodrecimento cai à metade por 20 minutos. Com 50% de sincronia, a Renda Neural o detém."]
+    ]
+  },
+  "body_locker": {
+    "title": ["Check a host into cold storage","Guarde um hospedeiro no frio"],
+    "links": ["surgical_saw","embalming_fluid","lunk_chassis"],
+    "steps": [
+      ["body_locker","body_locker","show","Allow two blocks of height and leave the floor in front clear. No power needed.","Reserve dois blocos de altura e deixe o chão livre na frente. Dispensa energia."],
+      ["@host","life_support_jar","move","Ride your host to within three blocks of the Locker. Sneak to get off.","Leve o hospedeiro até três blocos do Armário. Agache para desmontar."],
+      ["body_locker","body_locker","use","Use the Locker. It stores the nearest available riderless host and pauses decay.","Use o Armário para guardar o hospedeiro sem cavaleiro mais próximo. Isso pausa a decomposição."],
+      ["body_locker","body_locker","success","Use it again for pickup. Only you and people you trust can check the host out.","Use de novo para retirar o hospedeiro. Só você e quem tem sua confiança podem fazer isso."]
+    ]
+  },
+  "body_printer": {
+    "title": ["Print a replacement body","Imprima um corpo substituto"],
+    "links": ["cranial_saline_bucket","dna_fraction","body_recall_beacon"],
+    "steps": [
+      ["body_printer","body_printer","show","Clear the door. Empty Template prints your body. Valid DNA prints a host.","Libere a saída. Molde vazio imprime seu corpo. DNA válido gera um hospedeiro."],
+      ["body_printer","minecraft:rotten_flesh","feed","Load 16 rotten flesh and eight bone blocks into the first two slots.","Ponha 16 carnes podres e oito blocos de osso nos dois primeiros espaços."],
+      ["body_printer","minecraft:slime_ball","feed","Add four redstone blocks and eight slimeballs to complete the material row.","Complete a fileira de materiais com quatro blocos de redstone e oito bolas de slime."],
+      ["body_printer","cranial_saline_bucket","power","Pour in two buckets of Cranial Saline. Store all 200,000 FE before starting.","Despeje dois baldes de Soro Craniano. Acumule os 200.000 FE antes de começar."],
+      ["@body","collar_cam","success","As a jar, press Print. Stay a jar for one minute until the new body arrives.","Como pote, aperte Imprimir. Fique nessa forma por um minuto até o corpo novo chegar."]
+    ]
+  },
+  "neural_lace": {
+    "title": ["Stop a host from decaying","Impeça a decomposição do hospedeiro"],
+    "links": ["surgical_saw","synapse_chip","embalming_fluid"],
+    "steps": [
+      ["@host","life_support_jar","move","Ride the same host to 50% sync. From zero, allow ten minutes in the saddle.","Monte o mesmo hospedeiro até atingir 50% de sincronia. Do zero, são dez minutos montado."],
+      ["minecraft:crafting_table","synapse_chip","show","Center a Synapse Chip between spider eyes. Put string above and below it.","Ponha um Chip Sináptico no centro, entre olhos de aranha, com linha em cima e embaixo."],
+      ["minecraft:crafting_table","minecraft:gold_nugget","feed","Fill the four corners with gold nuggets to finish the lace.","Complete os quatro cantos com pepitas de ouro para terminar a renda."],
+      ["@host","neural_lace","use","Dismount, then use the lace on the host. Below 50% sync you keep it for later.","Desmonte e use a renda no hospedeiro. Abaixo de 50% de sincronia, você fica com a renda."],
+      ["@host","neural_lace","success","Freshness returns to 100% and stays there. The flies have been reassigned.","O frescor volta a 100% e fica lá. As moscas foram transferidas."]
+    ]
+  },
+  "head_satchel": {
+    "title": ["Carry your head through a portal","Atravesse um portal com sua cabeça"],
+    "links": ["life_support_jar","life_support_cradle","suture_kit"],
+    "steps": [
+      ["minecraft:crafting_table","head_satchel","show","Fill the rim with leather except the top corners. Put string in those two slots.","Contorne a grade com couro, menos nos dois cantos de cima. Preencha os cantos com linha."],
+      ["@jar","head_satchel","use","Keep the satchel in your pack. In your linked body, use your jar empty-handed.","Deixe a bolsa no inventário. No corpo conectado, use seu pote de mão vazia para pegá-lo."],
+      ["@jar","saline_bottle","show","A carried head keeps a perfect link, consumes no saline and can cross portals.","Na bolsa, a cabeça mantém a conexão perfeita, dispensa soro e atravessa portais."],
+      ["@jar","head_satchel","sneak","Face open ground. Hold the satchel, sneak and use it to set your head down.","Vire-se para um espaço livre no chão. Segure a bolsa, agache e use-a para pousar a cabeça."],
+      ["life_support_cradle","head_satchel","success","Or use an empty Cradle with a free hand to dock your head straight from the bag.","Ou use um Berço vazio de mão livre para acomodar a cabeça direto da bolsa."]
+    ]
+  },
+  "suture_kit": {
+    "title": ["Reattach your head and keep the jar","Recupere o corpo e conserve o pote"],
+    "links": ["head_satchel","saline_bottle","body_printer"],
+    "steps": [
+      ["minecraft:crafting_table","suture_kit","show","Combine string, an iron nugget, Cranial Saline and honeycomb or a slimeball.","Combine linha, pepita de ferro, Soro Craniano e favo de mel ou bola de slime."],
+      ["@jar","head_satchel","use","In your linked body, keep a satchel in your pack. Use your jar empty-handed.","No corpo conectado, leve uma Bolsa de Cabeça no inventário. Use seu pote de mão vazia."],
+      ["@player","suture_kit","use","Carrying your head? Hold Use with the kit for three seconds. You keep the jar.","Com a cabeça na bolsa, segure Usar com o kit por três segundos. Você fica com o pote."],
+      ["@jar","suture_kit","show","As a jar, use the kit on your body or corpse. No kit? Inspect the corpse first.","No pote, use o kit no seu corpo ou cadáver. Sem kit? Examine o cadáver primeiro."],
+      ["@player","life_support_jar","warn","Close the loot screen. Sneak-use with empty hands within 15s to give up the jar.","Feche o inventário. Em até 15 s, agache e use de mãos vazias para sacrificar o pote."]
+    ]
+  },
+  "lunk_chassis": {
+    "title": ["Put a Lunk to work","Ponha o Brutamontes para trabalhar"],
+    "links": ["collar_cam","charging_dock","body_locker"],
+    "steps": [
+      ["@shell","lunk_chassis","show","Use the chassis on open ground to unfold the Lunk. It won’t fold up again.","Use o chassi em terreno livre para montar o Brutamontes. Ele não se dobra de novo."],
+      ["@shell","life_support_jar","use","As a jar, use the Lunk empty-handed to board. It runs on your jar’s charge.","Como pote, use o Brutamontes de mão vazia para subir. Ele usa a carga do pote."],
+      ["@sheep","lunk_chassis","show","Look at a creature within four blocks. Press Ability (R) for a toss.","Mire numa criatura a até quatro blocos. Aperte Habilidade (R) para lançá-la."],
+      ["@shell","lunk_chassis","warn","Empty scoop? Move closer. Lifting another player requires their trust.","Pegou só ar? Chegue mais perto. Para erguer outro jogador, você precisa da confiança dele."],
+      ["body_locker","body_locker","success","Sneak to dismount. Use a Body Locker nearby if you need to store the Lunk.","Agache para descer. Use um Armário de Corpos por perto para guardar o Brutamontes."]
+    ]
+  },
+  "rover_chassis": {
+    "title": ["Move cargo with a Rover","Transporte carga com o Rover"],
+    "links": ["lunk_chassis","head_satchel","charging_dock"],
+    "steps": [
+      ["@shell","rover_chassis","show","Use the Rover Chassis on the ground. Leave room for a straight run.","Use o Chassi do Rover no chão. Deixe espaço para uma corrida em linha reta."],
+      ["@shell","minecraft:chest","sneak","Sneak and use the Rover empty-handed to load its nine slots. Anyone can open it.","Agache e use o Rover de mão vazia para encher os nove espaços. Qualquer um pode abrir."],
+      ["@shell","head_satchel","use","Carry your head or swap to jar form. Use the Rover empty-handed to board.","Carregue a cabeça ou passe à forma de pote. Use o Rover de mão vazia para montar."],
+      ["@shell","rover_chassis","move","Press Ability (R) for a five-second sprint. A fast crash costs one glass point.","Aperte Habilidade (R) para correr por 5 s. Bater em alta custa um ponto de vidro."],
+      ["charging_dock","charging_dock","power","Slowing down? Sneak to get off and recharge your jar on the Dock.","Perdendo velocidade? Agache para descer e recarregue o pote na Base de Recarga."]
+    ]
+  },
+  "spider_walker_chassis": {
+    "title": ["Climb walls in a Spider Walker","Escale paredes no Andador Aranha"],
+    "links": ["rover_chassis","spider_legs","charging_dock"],
+    "steps": [
+      ["minecraft:stone_bricks","spider_walker_chassis","show","Use the chassis at the foot of a wall. Pick a route with a clear top edge.","Use o chassi no chão, ao pé de uma parede. Escolha um trecho com a borda livre."],
+      ["@shell","life_support_jar","use","In jar form, use the Walker empty-handed to board. Your jar supplies the power.","Como pote, use o Andador de mão vazia para subir. A energia vem do seu pote."],
+      ["@shell","spider_walker_chassis","move","Walk straight into the wall and keep moving forward. The feet climb on their own.","Ande contra a parede e continue avançando. Os pés sobem por conta própria."],
+      ["@shell","minecraft:cobweb","show","Aim at a free face within 16 blocks. Ability (R) leaves a web for ten seconds.","Mire numa face livre a até 16 blocos. Habilidade (R) deixa uma teia por dez segundos."],
+      ["@shell","spider_walker_chassis","success","The Walker takes no fall damage. Land before you sneak to get off.","O Andador não sofre dano de queda. Espere tocar o chão antes de agachar para descer."]
+    ]
+  },
+  "neural_socket": {
+    "title": ["Run a redstone line from your jar","Controle a redstone com seu pote"],
+    "links": ["synapse_chip","jarred_head","neuro_copper_wire"],
+    "steps": [
+      ["neural_socket","neural_socket","show","Place a Socket beside a redstone line. Each of its six faces has its own output.","Ponha o Soquete junto a uma linha de redstone. Cada uma das seis faces tem sua saída."],
+      ["neural_socket","life_support_jar","use","As a jar, use the empty Socket to plug in. Scroll to pick the face on the line.","Como pote, use o Soquete vazio para se conectar. Role a roda do mouse até a face da linha."],
+      ["neural_socket","minecraft:redstone","power","Press 9 for full power or 0 for off. Press Ability (R) to pulse that face once.","Aperte 9 para força máxima ou 0 para desligar. Habilidade (R) envia um pulso nessa face."],
+      ["neural_socket","neural_socket","show","Hold Sneak and press Jar menu (J) to unplug. Now you can move again.","Segure Agachar e aperte Menu do pote (J) para se soltar. Agora você pode se mover."],
+      ["neural_socket","jarred_head","success","Want a clock? Fit a jarred zombie head to pulse every second on all six faces.","Quer um relógio? A cabeça de zumbi no pote emite um pulso por segundo nas seis faces."]
+    ]
+  }
+}

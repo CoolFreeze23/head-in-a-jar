@@ -11,13 +11,16 @@ import com.coolfreeze23.headinajar.form.FormEvents;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.form.NeuroLink;
+import com.coolfreeze23.headinajar.item.QuantumItems;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -157,6 +160,45 @@ public class HeadStartGameTests {
         h.assertTrue(Math.abs(p.getBbHeight() - FormEvents.LINKED_SIZE.height()) < 1e-4, "height " + p.getBbHeight());
         h.assertTrue(Math.abs(p.getEyeHeight() - 1.32f) < 1e-4, "eye " + p.getEyeHeight());
         h.assertFalse(FormEvents.lockedOut(p), "a linked body is locked out");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void linkedCameraFollowsCrouchWithoutChangingClearance(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        float standingEye = p.getEyeHeight();
+        p.setPose(Pose.CROUCHING);
+        float vanillaDrop = standingEye - p.getEyeHeight();
+        p.setPose(Pose.STANDING);
+
+        separate(h, p, FLOOR.east(2));
+        float collarEye = p.getEyeHeight();
+        p.setPose(Pose.CROUCHING);
+        h.assertTrue(vanillaDrop > 0 && Math.abs(collarEye - p.getEyeHeight() - vanillaDrop) < 1e-4,
+                "crouching collar eye " + p.getEyeHeight());
+        h.assertTrue(Math.abs(FormEvents.carryEyeHeight(p) - collarEye) < 1e-4, "crouching raised the jar into view");
+        h.assertTrue(p.getBbHeight() == FormEvents.LINKED_SIZE.height() && p.getBbWidth() == FormEvents.LINKED_SIZE.width(),
+                "crouching changed the linked body's hitbox");
+        p.setPose(Pose.STANDING);
+        h.assertTrue(Math.abs(p.getEyeHeight() - collarEye) < 1e-4, "collar eye did not rise after crouching");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void fittingPeriscopeWhileCrouchedImmediatelyRestoresVanillaView(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        separate(h, p, FLOOR.east(2));
+        p.setPose(Pose.CROUCHING);
+        ItemStack stalk = new ItemStack(ModRegistry.COLLAR_UPGRADES.get(QuantumItems.Upgrade.PERISCOPE_STALK).get());
+        p.setItemInHand(InteractionHand.MAIN_HAND, stalk);
+        stalk.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+        h.assertTrue(QuantumItems.has(p, QuantumItems.Upgrade.PERISCOPE_STALK), "periscope was not fitted");
+        h.assertTrue(Math.abs(p.getEyeHeight() - p.getEyeHeight(Pose.CROUCHING)) < 1e-4, "stale crouched periscope eye");
+        h.assertTrue(p.getBbHeight() == p.getDimensions(Pose.CROUCHING).height(), "stale crouched periscope hitbox");
+        float carryEye = FormEvents.carryEyeHeight(p);
+        p.setPose(Pose.STANDING);
+        h.assertTrue(Math.abs(p.getEyeHeight() - p.getEyeHeight(Pose.STANDING)) < 1e-4, "wrong standing periscope eye");
+        h.assertTrue(Math.abs(carryEye - p.getEyeHeight()) < 1e-4, "periscope changed jar framing when standing");
         done(h, p);
     }
 

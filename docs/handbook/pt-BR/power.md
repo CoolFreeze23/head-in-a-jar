@@ -62,6 +62,8 @@ viradas para o norte. Tudo o que elas guardavam é mantido.
 
 De frente para a Pilha, coloque a [cadeira](chair.md#do-que-ela-precisa) no chão, bem em frente à base da Pilha. Deixe espaço à esquerda de quem se senta para a bandeja. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia.
 
+**Na prévia**, mire no chão com a cadeira na mão. Uma marca ao lado do raio confirma o contato com a Pilha. Um X vermelho indica um bloco que precisa ser removido.
+
 - Ela queima 20 FE por tick para o próprio estoque de 50.000 FE e divide a energia igualmente, até 1.000 FE por tick
   para cada uma, entre as máquinas encostadas na sua metade de baixo. **Usar** com a mão vazia mostra a carga e o
   combustível.

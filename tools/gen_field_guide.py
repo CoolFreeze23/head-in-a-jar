@@ -1,12 +1,19 @@
-"""Vanilla advancement guide. Preserve old IDs and progress, put optional careers on their own tabs."""
+"""One vanilla advancement tab. Keep earned IDs and criteria across upgrades."""
 import json
 from pathlib import Path
 
 NS = 'headinajar:'
 TREE = 'data/headinajar/advancement/'
 
-# The first screen is a short route to the tray. Other tabs open on the tools that start a career.
+# Parents control visibility, never prerequisites. Start with the furnace and show optional
+# careers only when the player actually tries them, even if they skip the chair entirely.
+CAREERS = ('gantry', 'personnel', 'laboratory', 'head_office')
 PARENTS = {
+    'root': 'steel',
+    'steel': 'powered stockroom saline departments',
+    'stockroom': 'branch',
+    'separated': 'jar_life botched',
+    'departments': 'staff_number ' + ' '.join(CAREERS),
     'saline': 'packing_list',
     'forwarding_address': 'prior_art',
     'jar_life': 'first_module head_carried hosted reattached',
@@ -23,7 +30,7 @@ PARENTS = {
     'personnel': 'non_human_resources corporate_wellness',
     'in_writing': 'scouted',
     'constructive_feedback': 'restructuring',
-    'laboratory': 'first_sample staff_number carbon_dated',
+    'laboratory': 'first_sample carbon_dated',
     'first_sample': 'gene_read out_for_blood',
     'out_for_blood': 'blood_bank apology_to_the_cow',
     'gene_read': 'spliced',
@@ -31,12 +38,8 @@ PARENTS = {
     'lunch_is_served': 'neighbourhood_watch',
     'neighbourhood_watch': 'paper_trail petty_cash extended_leave',
 }
-TABS = {
-    'root': 'white_terracotta', 'jar_life': 'light_blue_terracotta',
-    'gantry': 'smooth_basalt', 'personnel': 'stripped_oak_log',
-    'laboratory': 'cyan_terracotta', 'head_office': 'stripped_spruce_log',
-}
 TITLES = {
+    'paid_training': ('Paid Training', 'Treinamento Remunerado'),
     'stockroom': ('Office Supplies', 'Material de Escritório'),
     'contingency': ('Return Policy', 'Política de Devolução'),
     'packing_list': ('Carry-On Allowance', 'Bagagem de Mão'),
@@ -51,8 +54,10 @@ TITLES = {
 }
 # Keep the next physical action in the hover text. Keybind components follow the player's settings.
 TASKS = {
-    'stockroom': ('Collect amethyst and a seal. Make 4 lenses, each a shard between 2 glass blocks. Slime or honeycomb seals the jar.',
-                  'Pegue ametista e uma vedação. Faça 4 lentes, cada uma com 1 fragmento entre 2 vidros. Vede o pote com slime ou favo.'),
+    'paid_training': ('Show the right supply to an office model. Payroll has approved one imaginary raise.',
+                      'Mostre o material certo a uma maquete da filial. O financeiro aprovou um aumento imaginário.'),
+    'stockroom': ('Make a Lens with an amethyst shard between 2 glass blocks. Collect slime or honeycomb to seal the jar. You need 4 lenses.',
+                  'Faça uma Lente com ametista entre 2 blocos de vidro. Pegue slime ou favo para vedar o pote. Você precisa de 4 lentes.'),
     'contingency': ('Pack a Suture Kit before signing. Mix spare saline, string, an iron nugget and a slimeball or honeycomb.',
                     'Leve um Kit de Sutura antes de assinar. Junte soro extra, linha, pepita de ferro e bola de slime ou favo.'),
     'in_writing': ('Use a Clipboard on your clock and a chest. Sneak-use another chest. Print a Hauling card on paper. Hand it to a worker.',
@@ -77,12 +82,12 @@ TASKS = {
                      'Pegue um Pote de Suporte Vital, Óculos Retransmissores Mk I e Câmera de Colar. Leve também quatro soros.'),
     'signed': ('Clear the patient’s left. Sit. Load jar, goggles, Collar Cam and 4 saline. At 40,000 FE on the chair, hold Sign for 2 s.',
                'Libere sua esquerda ao sentar. Ponha pote, óculos, câmera e 4 soros. Com 40.000 FE na cadeira, segure Assinar por 2 s.'),
-    'separated': ('Finish the operation. Look left for your jar or check a nearby Cradle. Open the Life in a Jar tab.',
-                  'Conclua a operação. Procure o pote à esquerda ou num Berço próximo. Abra a aba Vida no Pote.'),
-    'departments': ('Pick up a Staff Lanyard, Syringe or Surgical Saw, or open a Gantry. Each opens a new tab.',
-                    'Pegue um Crachá de Funcionário, Seringa ou Serra Cirúrgica, ou abra um Pórtico. Cada um abre uma aba.'),
-    'branch': ('Optional. Find an amber jar in fields or woods. Open the barrel. Offices have 4 amethyst shards, kiosks 2 slimeballs.',
-               'Opcional. Pote âmbar na mata? Abra o barril. Filial com 4 fragmentos de ametista, quiosque com 2 bolas de slime.'),
+    'separated': ('Finish the operation. Look left for your jar or check a nearby Cradle. Follow Life in a Jar for the controls.',
+                  'Conclua a operação. Procure o pote à esquerda ou num Berço próximo. Siga Vida no Pote para ver os controles.'),
+    'departments': ('Try a lanyard on a pig, a syringe on a cow, a head at a desk or a mecha. Drag up for new positions. No résumé needed.',
+                    'Teste crachá no porco, seringa na vaca, cabeça na mesa ou um mecha. Arraste para cima para ver novas vagas. Sem currículo.'),
+    'branch': ('Look for an amber jar in fields or woods. Open the barrel. A master cartographer may sell a Closed Branch Map.',
+               'Procure o pote âmbar no campo ou na mata. Abra o barril. Um cartógrafo mestre pode vender o Mapa da Filial Fechada.'),
     'forwarding_address': ('Brush the branch gravel yourself. Your odds of finding records in trail ruins double.',
                            'Escove o cascalho suspeito da filial. Sua chance de achar registros nas ruínas da trilha dobra.'),
     'prior_art': ('Press the office or kiosk button. One new call from DORIS counts. Press again at the office for another record.',
@@ -91,40 +96,40 @@ TASKS = {
                         'Arquive 12 fichas. Para repor a via, aperte o botão com a mão principal vazia e um livro comum na mão secundária.'),
     'jar_life': ('Press %s to enter your jar, even while carrying it. Open its menu with %s. Return to your body with over 20%% signal.',
                  'Aperte %s para ir ao pote, mesmo carregando a cabeça. Abra o menu com %s. Para voltar ao corpo, sinal acima de 20%%.'),
-    'first_module': ('Switch to your jar with %s. Press %s and fit a module in the top row. Try a Manipulator Arm.',
-                     'Use %s para ir ao pote. Aperte %s e instale um módulo na fileira de cima. Experimente o Braço Manipulador.'),
-    'armed': ('Fit a Manipulator Arm to hold items, open chests and mine. It needs charge.',
-              'Instale o Braço Manipulador para segurar itens, abrir baús e minerar. Ele precisa de carga.'),
+    'first_module': ('Press %s to switch to your jar. Open %s and fit a module in the top row. Hands sold separately.',
+                     'Use %s para ir ao pote. Abra %s e instale um módulo na fileira de cima. Mãos vendidas à parte.'),
+    'armed': ('Fit a Manipulator Arm. With a little charge, you can open chests and mine. Welcome back to manual labour.',
+              'Instale o Braço Manipulador. Com carga, dá para abrir baús e minerar. Boas-vindas de volta ao trabalho manual.'),
     'charged': ('A new jar starts full. Spend some charge, then feed it redstone or use a powered Dock or Cradle.',
                 'O pote começa carregado. Gaste energia e reponha com redstone, Base de Recarga ou Berço com energia.'),
     'head_carried': ('With a Head Satchel in your inventory, use your jar to carry it. Select the satchel and sneak-use it to set it down.',
                      'Com a Bolsa de Cabeça no inventário, use o pote para pegá-lo. Selecione a bolsa e use-a agachado para pôr no chão.'),
     'reattached': ('Use a Suture Kit on your own body. If stranded, call the Courier from the Jar menu.',
                    'Use um Kit de Sutura no seu corpo. Se estiver longe, chame o Entregador pelo Menu do pote.'),
-    'hosted': ('As a jar, use a headless mob to board. Sneak to get out.',
-               'Como pote, use uma criatura sem cabeça para assumir o controle. Agache para sair.'),
+    'hosted': ('As a jar, use a headless mob to take the controls. Sneak to dismount. Mileage varies by species.',
+               'Como pote, use uma criatura sem cabeça para assumir o controle. Agache para sair. A autonomia varia por espécie.'),
     'shell': ('Place a Rover chassis on the ground in body mode. Switch to your jar and use the shell to board.',
               'Com seu corpo, coloque um chassi de Rover no chão. Passe para o pote e use o casco para entrar.'),
-    'personnel': ('Collect a Staff Lanyard or a Time Clock. Start with an adult pig and a clear space for the clock.',
-                  'Pegue um Crachá de Funcionário ou um Relógio de Ponto. Comece com um porco adulto e espaço para o relógio.'),
-    'non_human_resources': ('Use a Staff Lanyard on an adult pig. Give it a Time Clock of your own within 16 blocks.',
-                            'Use um Crachá de Funcionário num porco adulto. Coloque seu Relógio de Ponto a até 16 blocos.'),
+    'personnel': ('Hire a worker with a Staff Lanyard. An adult pig is a good candidate. References optional.',
+                  'Contrate com um Crachá de Funcionário. Um porco adulto é um bom candidato. Referências opcionais.'),
+    'non_human_resources': ('Give a willing mob a Staff Lanyard. Put your Time Clock within 16 blocks. Pigs work days.',
+                            'Dê um Crachá a uma criatura disposta. Ponha seu Relógio de Ponto a até 16 blocos. Porcos trabalham de dia.'),
     'clocking_in': ('Leave the front of your Time Clock clear. Day workers like pigs walk up and punch in.',
                     'Deixe livre a frente do seu Relógio de Ponto. No turno diurno, o porco vai até lá e bate o ponto.'),
-    'laboratory': ('Collect a Syringe or Centrifuge. Use a Syringe on a cow to get a Blood Sample.',
-                   'Pegue uma Seringa ou Centrífuga. Use a seringa numa vaca para obter uma Amostra de Sangue.'),
-    'first_sample': ('Collect a Blood Sample. Spin it in a powered Centrifuge for a DNA Fraction and plasma.',
-                     'Pegue uma Amostra de Sangue. Processe-a na Centrífuga com energia para obter uma Fração de DNA e plasma.'),
-    'gene_read': ('Collect a DNA Fraction. Read fractions from the same species in a DNA Sequencer until a gene reaches 30%%.',
-                  'Pegue uma Fração de DNA. Leia frações da mesma espécie no Sequenciador de DNA até um gene atingir 30%%.'),
+    'laboratory': ('Draw a sample or read a DNA Fraction by hand. The lab accepts walk-ins. So do most pastures.',
+                   'Colha uma amostra ou leia uma Fração de DNA à mão. O laboratório atende sem hora marcada. O pasto também.'),
+    'first_sample': ('Take a sample yourself. A Syringe works on most farm animals. Spin the sample in a powered Centrifuge.',
+                     'Colha uma amostra. Uma Seringa serve para a maioria dos animais da fazenda. Use a Centrífuga com energia.'),
+    'gene_read': ('Call the bases of a DNA Fraction in the Sequencer yourself. Keep reading the same species to reach 30%%.',
+                  'Identifique as bases de uma Fração de DNA no Sequenciador manualmente. Leia mais da mesma espécie até atingir 30%%.'),
     'spliced': ('Select a gene in your Gene Splicer. Add Bio-Gel and a glass bottle. Stay within 16 blocks until it finishes.',
                 'Escolha um gene no Emendador de Genes. Use Biogel e um frasco de vidro. Fique a até 16 blocos até terminar.'),
-    'gantry': ('Place or open an Assembly Gantry. Collect a frame for tools and a power core for electronics.',
-               'Coloque ou abra um Pórtico de Montagem. Pegue uma estrutura para liberar ferramentas e um núcleo para eletrônica.'),
+    'gantry': ('Assemble a mecha or board one. Open a Gantry for frame recipes. Supervising from the menu doesn’t count.',
+               'Monte um mecha ou entre em um. Abra o Pórtico para obter receitas de estruturas. Só supervisionar pelo menu não conta.'),
     'assembled': ('Try a Hopper Frame and Hydraulic Legs. Supply 10,000 FE to the Gantry, clear the pad and press Assemble.',
                   'Use Estrutura do Saltador e Pernas Hidráulicas. Forneça 10.000 FE ao Pórtico, libere a plataforma e monte.'),
-    'head_office': ('Collect a Surgical Saw or a Jarred Head. Set a jarred head on a block to meet your new colleague.',
-                    'Pegue uma Serra Cirúrgica ou uma Cabeça no Pote. Coloque a cabeça num bloco para conhecer o novo colega.'),
+    'head_office': ('Place a Jarred Head on a block or fit it into a station. We call this a desk job.',
+                    'Ponha uma Cabeça no Pote sobre um bloco ou instale-a numa estação. É o que chamamos de trabalho de escritório.'),
     'family_values': ('Place a decorated pot near a staff head. Match its pottery sherd to the species, like Howl for a wolf.',
                       'Ponha um vaso decorado perto da cabeça. Combine o fragmento com a espécie, como Uivo para um lobo.'),
     # Body, hosts and secondments
@@ -151,8 +156,8 @@ TASKS = {
     'redundancy': ('When a seconded body dies, its collar launches the head. Leave the canopy room to land on solid ground.',
                    'Se o corpo destacado morrer, a coleira ejeta a cabeça. Deixe espaço para o paraquedas pousar em terra firme.'),
     # Research Division
-    'staff_number': ('Draw a sample from an unregistered animal. It gets a staff number. Employment remains optional.',
-                     'Colha uma amostra de um animal sem registro. Ele ganha matrícula. O emprego continua opcional.'),
+    'staff_number': ('Get a creature on file by sampling or hiring it. A staff number is free. Wages are a separate matter.',
+                     'Cadastre uma criatura ao colher uma amostra ou contratá-la. A matrícula é gratuita. O salário é outra questão.'),
     'out_for_blood': ('Draw 10 samples yourself. Try several cows or return to the same head on different days.',
                       'Colha 10 amostras pessoalmente. Procure várias vacas ou volte à mesma cabeça em dias diferentes.'),
     'blood_bank': ('Use a Syringe on the same jarred head on its plinth on seven different days. One sample per day.',
@@ -259,6 +264,9 @@ HINTS = {
     'memo.headinajar.lost_handbook': (
         'Lost your handbook? Craft a book with an unsmelted Surgical Steel Blend. Press %s for Orientation Day.',
         'Perdeu o manual? Junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Aperte %s para ver Dia de Integração.'),
+    'tooltip.headinajar.pile.details': (
+        'Hold Shift for fuel values and redstone.',
+        'Segure Shift para ver combustíveis e redstone.'),
     'tooltip.headinajar.pile.queue': (
         'Takes as much of your held stack as fits. Split it to feed less.',
         'Aceita o que couber da pilha na mão. Divida-a para usar menos.'),
@@ -268,9 +276,12 @@ HINTS = {
     'item.headinajar.head_satchel.how': (
         'Use your jar to carry it. Select this satchel and sneak-use it to set the jar down.',
         'Use o pote para carregá-lo. Selecione a bolsa e use-a agachado para pôr o pote no chão.'),
+    'tooltip.headinajar.clarity.start': (
+        'Mix 1 iron ingot, bone meal and coal or charcoal. Smelt the blend.',
+        'Junte 1 lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura.'),
     'tooltip.headinajar.clarity.blend': (
-        'Smelt and take the steel to unlock the chair. Add a book for a handbook.',
-        'Funda e pegue o aço para liberar a cadeira. Com um livro, vira manual.'),
+        'Smelt and collect the steel. Press %s for Orientation Day.',
+        'Funda e pegue o aço. Aperte %s para ver Dia de Integração.'),
     'tooltip.headinajar.clarity.optics': (
         'Four lenses for the operation. Look for shards in a geode or Field Office.',
         'A operação pede quatro lentes. Procure ametista num geodo ou na filial.'),
@@ -324,34 +335,55 @@ def run(en, pt, write, root):
         changes[key] = adv
 
     # Two pickups, in either order. Keep the first one credited when it goes into a recipe.
-    new('stockroom', 'minecraft:amethyst_shard', {
-        'optics': have('minecraft:amethyst_shard', 'lens'),
+    new('stockroom', 'lens', {
+        'optics': have('lens'),
         'seal': have('minecraft:slime_ball', 'minecraft:honeycomb', 'life_support_jar', 'suture_kit')}, 'root')
+    new('paid_training', 'minecraft:tripwire_hook', {'done': event('paid_training')}, 'branch')
+    changes['paid_training']['display']['hidden'] = True
     new('contingency', 'suture_kit', {'kit': have('suture_kit')}, 'packing_list')
     # The mule's host is provided by Brazil Legends. Don't leave an impossible challenge on the base tab.
     existing('mula')['neoforge:conditions'] = [
         {'type': NS + 'registered', 'registry': 'entity_type', 'id': 'brazil_legends:headless_mule'}]
     new('packing_list', 'collar_cam', {item: have(item) for item in
         ('life_support_jar', 'relay_goggles', 'collar_cam')}, 'steel')
-    new('departments', 'minecraft:compass', {
-        'tool': have('staff_lanyard', 'syringe', 'surgical_saw'),
-        'opened': event('gantry_access'), 'placed': existing('gantry')['criteria']['placed']}, 'steel', True)
-    # The tool toast (or Head Start) already tells the player something changed. Never toast twice.
-    changes['departments']['display']['show_toast'] = False
-    new('jar_life', 'life_support_jar', {'done': event('separated')})
-    new('personnel', 'staff_lanyard', {'tool': have('staff_lanyard', 'time_clock'),
-                                     'hired': event('non_human_resources')}, any_of=True)
-    new('laboratory', 'syringe', {'tool': have('syringe', 'centrifuge', 'blood_sample', 'dna_fraction')})
-    new('head_office', 'surgical_saw', {'tool': have('surgical_saw', 'jarred_head')})
-    new('first_sample', 'blood_sample', {'sample': have('blood_sample')}, 'laboratory')
-    new('gene_read', 'dna_fraction', {'sample': have('dna_fraction')}, 'first_sample')
+    # Recipe access and earned milestones are separate. Keep this marker display-free, including
+    # for visitors using a shared Gantry. Reuse the same access conditions as its equipment recipes.
+    access = json.loads((folder / 'workshop/outfitting.json').read_text(encoding='utf-8'))['criteria']
+    changes['workshop/gantry'] = {'criteria': {key: access[key] for key in ('placed', 'opened')},
+                                  'requirements': [['placed', 'opened']]}
 
-    existing('gantry')['criteria']['opened'] = event('gantry_access')
-    existing('gantry')['requirements'] = [['placed', 'opened']]
-    for key, texture in TABS.items():
-        row = existing(key)
-        row.pop('parent', None)
-        row['display']['background'] = 'minecraft:textures/block/' + texture + '.png'
+    # Keep the previous criterion names as alternatives so existing credits survive a reload.
+    new('departments', 'minecraft:compass', {
+        'tool': event('first_sample'), 'opened': event('boarded'), 'placed': event('head_stationed'),
+        'hired': event('non_human_resources'), 'read': event('gene_read'), 'built': event('assembled')
+    }, 'steel', True)
+    new('jar_life', 'life_support_jar', {'done': event('separated')})
+    new('personnel', 'staff_lanyard', {'tool': {'trigger': 'minecraft:impossible'},
+                                     'hired': event('non_human_resources')}, any_of=True)
+    new('laboratory', 'syringe', {'tool': event('first_sample'), 'read': event('gene_read')}, any_of=True)
+    new('head_office', 'surgical_saw', {'tool': event('head_stationed')})
+    new('first_sample', 'blood_sample', {'sample': event('first_sample')}, 'laboratory')
+    new('gene_read', 'dna_fraction', {'sample': event('gene_read')}, 'first_sample')
+    new('gantry', 'assembly_gantry', {'placed': event('assembled'), 'opened': event('boarded')}, any_of=True)
+
+    # A sample, a hire and placing a head all create personnel files. Filing alone opens no other career.
+    for key in (*CAREERS, 'staff_number'):
+        display = existing(key)['display']
+        display.pop('background', None)
+        display['hidden'] = True
+    # The actual experiment (or the employee number memo) already tells the player what happened.
+    for key in ('departments', 'laboratory', 'personnel', 'gantry', 'staff_number'):
+        existing(key)['display'].update(show_toast=False, announce_to_chat=False)
+    # A normal crafting table, the starter book and vanilla loot never put anyone on the payroll.
+    # Keep 'arrived' so old worlds retain their credit. Don't toast twice on a direct steel pickup.
+    orientation = existing('root')
+    orientation.pop('parent', None)
+    orientation['criteria'] = {'arrived': have('surgical_steel_blend', 'surgical_steel_ingot', 'lens',
+        'life_support_jar', 'galvanic_pile', 'separation_chair', 'saline_bottle', 'collar_cam', 'relay_goggles')}
+    orientation['display']['background'] = 'minecraft:textures/block/white_terracotta.png'
+    orientation['display']['show_toast'] = False
+    for key in ('steel', 'saline'):
+        existing(key)['display']['announce_to_chat'] = False
     for parent, children in PARENTS.items():
         for key in children.split():
             existing(key)['parent'] = NS + parent

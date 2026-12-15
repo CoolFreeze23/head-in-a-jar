@@ -43,7 +43,7 @@ def canister(band, symbol, clips, motion):
     return dict(
         slot='TORSO', verb=list(clips)[0],
         bones=[('mount', [0, 0, 0], None, None), ('valve', [0, 0.5, -3], 'mount', None), ('nozzle', [2.5, -3, -3], 'mount', None)],
-        cubes=[small_plate(4, 3, 1),
+        cubes=[small_plate(4, 3, 0.75),  # clear the spinning wheel at the back corners
                C('tank', [-2, -11, -5], [2, -1, -1], 'steel', 'mount'),
                C('cap', [-1, -1, -4], [1, 0, -2], 'dsteel', 'mount'),
                C('band', [-2.5, -8, -5.5], [2.5, -4, -0.5], band, 'mount'),
@@ -212,7 +212,7 @@ MODULES['bio_integration_port'] = dict(
     cubes=[small_plate(4, 3, 1),
            C('backing', [-2.5, -10, -2], [2.5, -2, 0], 'dsteel', 'mount'),
            C('vial', [-1.5, -10, -4], [1.5, -2, -2], 'vial', 'mount'),
-           C('socket_ring', [-2, -11, -4.5], [2, -9, -1.5], 'rubber', 'mount'),
+           C('socket_ring', [-2, -11, -4.5], [2, -9, -1.5], 'rubber', 'mount', inflate=0.0625),
            C('vial_cap', [-2, -2, -4.5], [2, -1, -1.5], 'brass', 'mount'),
            C('serum_fill', [-1, -9, -3.5], [1, -4, -2.5], 'serum', 'serum'),
            C('status', [1.5, -7, -3], [2.5, -6, -2], 'lamp_g', 'mount')],

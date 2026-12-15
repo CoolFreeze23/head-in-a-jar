@@ -1,11 +1,11 @@
 # Service recordings and short prompts after closing a branch barrel.
 TEXT = {
     'branch.headinajar.call.office': (
-        'Two calls waiting. Press the button by the bell.',
-        'Duas ligações. Aperte o botão junto ao sino.'),
+        'Two recordings. Press the button by the bell.',
+        'Duas gravações. Aperte o botão junto ao sino.'),
     'branch.headinajar.call.kiosk': (
-        'One call waiting. Press the button on the front.',
-        'Uma ligação. Aperte o botão da frente.'),
+        'One recording. Press the button on the front.',
+        'Uma gravação. Aperte o botão da frente.'),
     'branch.headinajar.call.again': (
         'One call left. Press again when the button pops back out.',
         'Falta uma ligação. Quando o botão voltar, aperte de novo.'),

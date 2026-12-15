@@ -6,6 +6,7 @@ import com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity;
 import com.coolfreeze23.headinajar.clarity.Guideposts;
 import com.coolfreeze23.headinajar.clarity.MemoQueue;
 import com.coolfreeze23.headinajar.clarity.Memos;
+import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.feedback.Nudge;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
@@ -29,6 +30,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
@@ -36,6 +38,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -116,8 +119,8 @@ public class ClarityGameTests {
         menu.setCarried(new ItemStack(ModRegistry.MODULES.get(com.coolfreeze23.headinajar.module.ModuleType.MANIPULATOR_ARM).get()));
         menu.clicked(0, 0, ClickType.PICKUP, p);
         h.assertTrue(FormActions.state(p).has(com.coolfreeze23.headinajar.module.ModuleType.MANIPULATOR_ARM), "setup: the arm did not go in");
+        h.assertTrue(earned(h, p, "first_module") && earned(h, p, "armed"), "a fitted arm missed credit until the next tick");
         second(p);
-        h.assertTrue(earned(h, p, "first_module") && earned(h, p, "armed"), "a fitted Manipulator Arm earned neither step");
         // Restoring a saved value or a refund is not a charging action.
         JarState s = FormActions.state(p);
         s.setCharge(0);
@@ -132,6 +135,38 @@ public class ClarityGameTests {
         feed.setChanged();
         h.assertTrue(!feed.hasItem() && s.charge() == s.chargeCapacity(), "A one-FE top-up did not finish");
         h.assertTrue(earned(h, p, "charged"), "A real feed-slot top-up did not earn Plugged In");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void pickupAndRecoveryDoNotNeedAPreviousGuidepostTick(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()),
+                new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()),
+                h.absoluteVec(Vec3.atBottomCenterOf(FLOOR.east())), null), "separation failed");
+        var head = h.getEntities(ModRegistry.HEAD_JAR.get()).get(0);
+        h.assertFalse(FormActions.pickUpHead(p, head) || earned(h, p, "head_carried"), "credited a missing satchel");
+        h.assertFalse(FormActions.suture(p, null) || earned(h, p, "reattached"), "credited a failed suture");
+        p.getInventory().add(new ItemStack(ModRegistry.HEAD_SATCHEL.get()));
+        h.assertTrue(FormActions.pickUpHead(p, head), "satchel did not collect head");
+        // Resume with the head packed and sew it on before the first one-second poll after login.
+        Guideposts.forget(p);
+        h.assertTrue(FormActions.suture(p, null), "suture failed");
+        Guideposts.check(p);
+        h.assertTrue(earned(h, p, "head_carried") && earned(h, p, "reattached"), "missed the carry or recovery");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void quickShellRideCountsOnlyAsAShell(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        var rover = h.spawn(ModRegistry.ROVER.get(), FLOOR.east());
+        h.assertFalse(FormActions.mountHost(p, rover) || earned(h, p, "shell"), "credited a refused mount");
+        h.assertTrue(FormActions.detach(p, 3) && FormActions.mountHost(p, rover), "could not board Rover");
+        FormActions.leaveHost(p);
+        Guideposts.check(p);
+        h.assertTrue(earned(h, p, "shell") && !earned(h, p, "hosted") && !earned(h, p, "boarded"),
+                "brief shell ride missed Temp Agency or counted as a mob or mecha");
         done(h, p);
     }
 
@@ -227,14 +262,66 @@ public class ClarityGameTests {
     }
 
     @GameTest(template = "platform")
-    public static void rootIsOnTheFirstTickAndHasTheNextSteps(GameTestHelper h) {
+    public static void reattachmentClearsQueuedJarAdviceWithoutUsingItUp(GameTestHelper h) {
         ServerPlayer p = player(h, FLOOR);
+        h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()), new ItemStack(ModRegistry.RELAY_GOGGLES.get()),
+                new ItemStack(ModRegistry.COLLAR_CAM.get()), h.absoluteVec(Vec3.atBottomCenterOf(FLOOR.east(2))), null), "separation failed");
+        second(p);
+        h.assertTrue(memos(p, Memos.Memo.HEAD_LEFT) == 1, "missing tray memo");
+        h.assertTrue(FormActions.linkedToJar(p), "could not enter jar");
+        JarState state = FormActions.state(p);
+        state.setCharge(0);
+        Guideposts.check(p);
+        h.assertTrue(MemoQueue.waiting(p, Memos.Memo.NO_HANDS) == 1 && MemoQueue.waiting(p, Memos.Memo.CHARGE_LOW) == 1,
+                "jar advice did not wait behind the tray memo");
+        HeadlessBody body = (HeadlessBody) h.getLevel().getEntity(state.body());
+        h.assertTrue(FormActions.suture(p, body) && state.form() == Form.BODY, "could not reattach");
+        MemoQueue.backdate(p, MemoQueue.SPACING);
+        MemoQueue.tick(new PlayerTickEvent.Post(p));
+        h.assertTrue(memos(p, Memos.Memo.NO_HANDS) == 0 && memos(p, Memos.Memo.CHARGE_LOW) == 0,
+                "a whole player received stale jar advice");
+        h.assertTrue(FormActions.detach(p, 3), "could not enter a new jar");
+        Guideposts.check(p);
+        h.assertTrue(memos(p, Memos.Memo.NO_HANDS) == 1, "discarding a stale memo suppressed the next real one");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void refillingAPlacedHeadClearsQueuedDryingAdvice(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()), new ItemStack(ModRegistry.RELAY_GOGGLES.get()),
+                new ItemStack(ModRegistry.COLLAR_CAM.get()), h.absoluteVec(Vec3.atBottomCenterOf(FLOOR.east(2))), null), "separation failed");
+        second(p);
+        JarState state = FormActions.state(p);
+        state.setSaline(state.maxSaline() / 5);
+        Guideposts.check(p);
+        h.assertTrue(MemoQueue.waiting(p, Memos.Memo.HEAD_DRYING) == 1, "missing queued saline warning");
+        state.setSaline(state.maxSaline());
+        MemoQueue.backdate(p, MemoQueue.SPACING);
+        MemoQueue.tick(new PlayerTickEvent.Post(p));
+        h.assertTrue(memos(p, Memos.Memo.HEAD_DRYING) == 0 && !Memos.sent(p, Memos.Memo.HEAD_DRYING),
+                "a warning about a refilled head was delivered or remembered");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
+    public static void orientationWaitsForTheFirstBlendAndHasTheNextSteps(GameTestHelper h) {
+        ServerPlayer p = player(h, FLOOR);
+        h.assertTrue(Handbook.giveOnce(p), "No handbook on arrival");
         p.tick();
-        h.assertTrue(earned(h, p, "root"), "Orientation Day was not granted on the first tick");
+        second(p);
+        h.assertFalse(earned(h, p, "root"), "The gift started Orientation Day on its own");
+        p.getInventory().add(new ItemStack(ModRegistry.SURGICAL_STEEL_BLEND.get()));
+        p.inventoryMenu.broadcastChanges();
+        second(p);
+        h.assertTrue(earned(h, p, "root"), "Making the blend did not start Orientation Day");
+        h.assertFalse(Memos.sent(p, Memos.Memo.WELCOME), "An unsolicited welcome interrupted the first recipe");
         var server = h.getLevel().getServer().getAdvancements();
-        for (String id : List.of("steel", "saline")) {
-            var adv = server.get(HeadInAJar.id(id));
-            h.assertTrue(adv != null && adv.value().parent().orElseThrow().equals(HeadInAJar.id("root")), id + " does not hang from the root");
+        h.assertValueEqual(server.get(HeadInAJar.id("steel")).value().parent().orElseThrow(),
+                HeadInAJar.id("root"), "The first step should lead to the furnace");
+        for (String id : List.of("powered", "stockroom", "saline", "departments")) {
+            h.assertValueEqual(server.get(HeadInAJar.id(id)).value().parent().orElseThrow(),
+                    HeadInAJar.id("steel"), id + " does not follow the first ingot");
         }
         h.assertTrue(server.get(HeadInAJar.id("signed")).value().parent().orElseThrow().equals(HeadInAJar.id("chair")), "signing does not follow the chair");
         done(h, p);
@@ -323,6 +410,19 @@ public class ClarityGameTests {
         }
         for (Memos.Memo m : Memos.Memo.values()) if (!lang.has(m.key())) missing.add(m.key());
         h.assertTrue(missing.isEmpty(), "no name for " + missing);
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void onlyOurHandbookGetsTheStarterHint(GameTestHelper h) {
+        ItemStack book = Handbook.copy(h.getLevel().getServer());
+        h.assertTrue(Handbook.isHandbook(book), "The loaded handbook edition lost its starter hint");
+        h.assertTrue(Language.getInstance().has("tooltip.headinajar.clarity.start"), "Missing starter hint");
+        h.assertFalse(Handbook.isHandbook(new ItemStack(book.getItem())), "All books of this item type got the hint");
+        ItemStack other = new ItemStack(Items.WRITTEN_BOOK);
+        other.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+                Filterable.passThrough("Annual Report"), "Noggin & Sons", 0, List.of(), true));
+        h.assertFalse(Handbook.isHandbook(other), "Another book by the same author got the hint");
         h.succeed();
     }
 

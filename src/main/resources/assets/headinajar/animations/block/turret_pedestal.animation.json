@@ -320,7 +320,7 @@
             "0.25": {
               "vector": [
                 0,
-                1,
+                0.875,
                 0.5
               ],
               "easing": "easeOutCubic"

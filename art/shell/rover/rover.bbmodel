@@ -2390,7 +2390,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "75b6a114-794b-5487-bf0f-5a94966e4a90",
@@ -4424,19 +4425,19 @@
    "origin": [
     7.0,
     17.0,
-    9.0
+    9.0625
    ],
    "color": 0,
    "type": "cube",
    "from": [
     5.5,
     16,
-    7.5
+    7.5625
    ],
    "to": [
     8.5,
     18,
-    10.5
+    10.5625
    ],
    "box_uv": true,
    "uv_offset": [

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two Noggin & Sons branch templates for Java 1.21.1.
+"""Build the Noggin & Sons branch templates for Java 1.21.1.
 
 Run python tools/gen_branch_structures.py [--check]. Standard library only.
 Both entrances look north (-Z). A rigid single pool with WORLD_SURFACE_WG
@@ -8,9 +8,17 @@ leave the world alone. Only the rooms and covered openings contain explicit air.
 """
 import argparse
 import gzip
+import json
 from collections import Counter
 from pathlib import Path
 from struct import pack
+
+ROOMS = ('clinic', 'canteen', 'research', 'garage', 'containment')
+
+
+def office_name(room):
+    return 'field_office' if room == 'clinic' else 'field_office_' + room
+
 
 OUT = Path(__file__).resolve().parents[1] / 'src/main/resources/data/headinajar/structure'
 VERSION = 3955
@@ -53,7 +61,7 @@ class Branch:
     def put(self, x, y, z, block, *, entity=None, **props):
         pos = (x, y, z)
         assert all(0 <= i < limit for i, limit in zip(pos, self.size)), (pos, self.size)
-        state = {'Name': 'minecraft:' + block}
+        state = {'Name': block if ':' in block else 'minecraft:' + block}
         if props:
             state['Properties'] = {k: str(v).lower() for k, v in sorted(props.items())}
         self.cells[pos] = state, entity
@@ -95,13 +103,14 @@ class Branch:
         blocks, states, indices = [], [], {}
         counts = Counter(s['Name'] for s, _ in self.cells.values())
         assert counts['minecraft:barrel'] == counts['minecraft:suspicious_gravel'] == 1
-        assert sum(e is not None for _, e in self.cells.values()) == 2
+        office = self.name.startswith('field_office')
+        assert sum(e is not None for _, e in self.cells.values()) == (3 if office else 2)
+        assert counts['headinajar:training_model'] == int(office)
 
         def at(x, y, z):
             return self.cells.get((x, y, z), ({'Name': ''}, None))[0]['Name']
 
         # The entire approach must work when the original slope fills the first two blocks of headroom.
-        office = self.name == 'field_office'
         approach = ([(x, z) for z in range(3) for x in (3, 4)] + [(9, 6), (3, 6)] if office else
                     [(x, 0) for x in range(7)] + [(x, z) for x in (0, 6) for z in (1, 2)] + [(5, 2)])
         for x, z in approach:
@@ -142,7 +151,7 @@ class Branch:
         return bytes(gz)
 
 
-def field_office():
+def field_office(room='clinic'):
     b = Branch('field_office', (13, 10, 11))
     # A masonry sill and small apron, worn through at the entrance and below the roof break.
     for x in range(1, 12):
@@ -275,7 +284,53 @@ def field_office():
     b.put(4, 1, 8, 'gravel')
     b.put(3, 1, 8, 'moss_carpet')
     b.finds((9, 1, 7), (3, 1, 7))
+    # Preserve the desk, approach, salvage, and DORIS coordinates for every rotation.
+    b.name = office_name(room)
+    training_bay(b, room)
     return b
+
+
+def training_bay(b, room):
+    """The rear counter shows an actual arrangement at model scale, with a different scene around it."""
+    b.box((5, 1, 7), (7, 1, 7), 'spruce_planks')
+    b.put(6, 2, 7, 'headinajar:training_model', facing='north', room=room)
+    messages = [json.dumps({'translate': f'branch.headinajar.sign.{room}.{i}'}) for i in range(4)]
+    b.put(6, 3, 8, 'birch_wall_sign', facing='north', waterlogged=False,
+          entity={'id': 'minecraft:sign', 'front_text': {'messages': messages, 'color': 'black'}})
+    if room == 'clinic':
+        b.box((5, 1, 7), (7, 1, 7), 'smooth_stone')
+        b.put(5, 2, 7, 'flower_pot')
+        b.put(7, 2, 7, 'white_candle', candles=2, lit=False, waterlogged=False)
+        b.put(5, 1, 6, 'redstone_wire', power=0)
+        b.put(7, 1, 8, 'water_cauldron', level=1)
+    elif room == 'canteen':
+        b.put(5, 2, 7, 'cake', bites=4)
+        b.put(7, 2, 7, 'brown_carpet')
+        b.stair(6, 1, 6, 'south')
+        b.put(7, 1, 8, 'composter', level=2)
+        b.put(5, 1, 8, 'hay_block', axis='x')
+    elif room == 'research':
+        b.box((5, 1, 7), (7, 1, 7), 'polished_diorite')
+        b.put(5, 2, 7, 'potted_red_mushroom')
+        b.put(7, 2, 7, 'potted_brown_mushroom')
+        b.put(5, 1, 8, 'bookshelf')
+        b.put(7, 1, 8, 'water_cauldron', level=2)
+    elif room == 'garage':
+        b.box((5, 1, 7), (7, 1, 7), 'polished_andesite')
+        b.put(5, 2, 7, 'grindstone', face='floor', facing='east')
+        b.put(7, 2, 7, 'chain', axis='x', waterlogged=False)
+        b.put(7, 1, 8, 'smithing_table')
+        b.put(5, 1, 6, 'rail', shape='north_south', waterlogged=False)
+    elif room == 'containment':
+        b.box((5, 1, 7), (7, 1, 7), 'cracked_stone_bricks')
+        for y in (1, 2, 3):
+            b.put(5, y, 8, 'iron_bars', north=False, south=True, east=False, west=False, waterlogged=False)
+        b.put(7, 2, 7, 'light_blue_stained_glass')
+        b.put(5, 2, 7, 'chain', axis='y', waterlogged=False)
+        b.put(7, 1, 6, 'moss_carpet')
+        b.put(7, 3, 8, 'cobweb')
+    else:
+        raise ValueError(room)
 
 
 def returns_kiosk():
@@ -335,7 +390,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true', help='fail on differences without writing')
     args = ap.parse_args()
-    for branch in (field_office(), returns_kiosk()):
+    for branch in (*map(field_office, ROOMS), returns_kiosk()):
         payload = branch.encode()
         path = OUT / (branch.name + '.nbt')
         if args.check:

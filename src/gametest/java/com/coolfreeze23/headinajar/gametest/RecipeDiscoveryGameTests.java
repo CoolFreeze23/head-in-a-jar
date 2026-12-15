@@ -3,20 +3,31 @@ package com.coolfreeze23.headinajar.gametest;
 import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.GalvanicPileBlockEntity;
+import com.coolfreeze23.headinajar.block.LabMachines;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
 import com.coolfreeze23.headinajar.clarity.AdvancementGuide;
 import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.clarity.MemoQueue;
 import com.coolfreeze23.headinajar.clarity.TakeASeat;
+import com.coolfreeze23.headinajar.item.GeneticsItems;
+import com.coolfreeze23.headinajar.item.Handbook;
+import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import com.coolfreeze23.headinajar.machine.TallMachine;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.registry.WorkRegistry;
+import com.coolfreeze23.headinajar.staff.work.Workforce;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementTree;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.advancements.AdvancementVisibilityEvaluator;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -63,26 +74,59 @@ public class RecipeDiscoveryGameTests {
 
     @GameTest(template = "platform")
     public static void firstSteelTeachesTheTableOnlyOnce(GameTestHelper h) {
-        ServerPlayer novice = player(h);
-        ServerPlayer returning = player(h);
+        ServerPlayer novice = player(h), returning = player(h), legacy = player(h), creative = player(h);
+        var players = java.util.List.of(novice, returning, legacy, creative);
         try {
             // Mojang's mock overrides isCreative() even after the server switches it to survival.
             h.assertValueEqual(novice.gameMode.getGameModeForPlayer(), GameType.SURVIVAL, "server game mode");
-            Memos.send(novice, Memos.Memo.WELCOME);
-            for (ServerPlayer p : java.util.List.of(novice, returning)) {
-                p.getInventory().add(new ItemStack(ModRegistry.SURGICAL_STEEL_INGOT.get()));
-                p.inventoryMenu.broadcastChanges();
+            creative.setGameMode(GameType.CREATIVE);
+            h.assertTrue(Handbook.giveOnce(novice) && Handbook.giveOnce(creative), "The quiet gift was missing");
+            Memos.send(legacy, Memos.Memo.WELCOME);
+            for (ServerPlayer p : players) {
+                collect(p, "surgical_steel_ingot");
+                h.assertTrue(earned(p, "root"), "Picking up steel without making the blend missed orientation");
                 NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
             }
-            h.assertValueEqual(Memos.told(novice, Memos.Memo.FIRST_STEEL), 1, "new employee missed the recipe book hint");
-            h.assertValueEqual(Memos.told(returning, Memos.Memo.FIRST_STEEL), 0, "backfill sent a tutorial");
-            Advance.grant(novice, "separated");
-            MemoQueue.backdate(novice, MemoQueue.SPACING);
-            MemoQueue.tick(new PlayerTickEvent.Post(novice));
-            h.assertValueEqual(Memos.told(novice, Memos.Memo.FIRST_STEEL), 0, "old table instructions after the operation");
+            var hint = Memos.Memo.FIRST_STEEL;
+            h.assertValueEqual(Memos.told(novice, hint), 1, "new employee missed the recipe book hint");
+            h.assertValueEqual(MemoQueue.waiting(novice, hint), 0, "an intro delayed the table instructions");
+            h.assertValueEqual(Memos.told(returning, hint), 0, "backfill sent a tutorial");
+            h.assertValueEqual(Memos.told(creative, hint), 0, "testing steel in Creative sent a tutorial");
+            h.assertValueEqual(MemoQueue.waiting(legacy, hint), 1, "a previously welcomed employee lost the hint");
+            Advance.grant(legacy, "separated");
+            MemoQueue.backdate(legacy, MemoQueue.SPACING);
+            MemoQueue.tick(new PlayerTickEvent.Post(legacy));
+            h.assertValueEqual(Memos.told(legacy, hint), 0, "old table instructions after the operation");
         } finally {
-            novice.server.getPlayerList().remove(novice);
-            returning.server.getPlayerList().remove(returning);
+            for (ServerPlayer p : players) p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void firstPileFeedOnlyExplainsAnUnconnectedChair(GameTestHelper h) {
+        ServerPlayer novice = player(h), ready = player(h), waiting = player(h), creative = player(h);
+        try {
+            creative.setGameMode(GameType.CREATIVE);
+            Advance.grant(ready, "chair_powered");
+            Memos.send(waiting, Memos.Memo.WELCOME);
+            var hint = Memos.Memo.PILE_BASE;
+            for (var p : java.util.List.of(novice, ready, waiting, creative)) Advance.grant(p, "pile_fed");
+            h.assertTrue(earned(novice, "powered") && earned(ready, "chair"), "Missing advancement after hook");
+            h.assertValueEqual(Memos.told(novice, hint), 1, "missing base hint on first hand feed");
+            Advance.grant(novice, "pile_fed");
+            Memos.firstPileFeed(novice);
+            h.assertValueEqual(Memos.told(novice, hint), 1, "repeated fuel hint");
+            h.assertValueEqual(Memos.told(ready, hint), 0, "already connected");
+            h.assertValueEqual(Memos.told(creative, hint), 0, "creative player");
+            h.assertValueEqual(MemoQueue.waiting(waiting, hint), 1, "hint ignored pager spacing");
+            Advance.grant(waiting, "chair_powered");
+            MemoQueue.backdate(waiting, MemoQueue.SPACING);
+            MemoQueue.tick(new PlayerTickEvent.Post(waiting));
+            h.assertValueEqual(Memos.told(waiting, hint), 0, "obsolete hint after connecting the chair");
+            h.assertValueEqual(MemoQueue.waiting(waiting, hint), 0, "obsolete entry stuck in the queue");
+        } finally {
+            for (var p : java.util.List.of(novice, ready, waiting, creative)) p.server.getPlayerList().remove(p);
         }
         h.succeed();
     }
@@ -109,7 +153,7 @@ public class RecipeDiscoveryGameTests {
             craftable(h, p, "hat_mount", "collar_zoom_optic", "body_recall_beacon", "cortex_coprocessor",
                     "hub_antenna", "life_sign_monitor", "lunk_chassis", "rover_chassis", "spider_walker_chassis");
             h.assertFalse(p.getRecipeBook().contains(HeadInAJar.id("hopper_frame")), "A utility shell unlocked mecha");
-            var gantry = p.server.getAdvancements().get(HeadInAJar.id("gantry"));
+            var gantry = p.server.getAdvancements().get(HeadInAJar.id("workshop/gantry"));
             p.getAdvancements().award(gantry, "placed");
             craftable(h, p, "hopper_frame", "mecha_hydraulic_legs");
         } finally {
@@ -181,7 +225,9 @@ public class RecipeDiscoveryGameTests {
             h.assertFalse(earned(p, "stockroom"), "credited optics without a seal");
             p.getInventory().setItem(1, new ItemStack(Items.HONEYCOMB));
             p.inventoryMenu.broadcastChanges();
-            h.assertTrue(earned(p, "stockroom"), "forgot an earlier shard or rejected a wax seal");
+            h.assertFalse(earned(p, "stockroom") || earned(p, "root"), "Vanilla loot started orientation");
+            collect(p, "lens");
+            h.assertTrue(earned(p, "stockroom"), "Did not remember the earlier wax seal");
             collect(p, "suture_kit");
             h.assertTrue(earned(p, "contingency"), "a prepared player got no credit");
             boolean installed = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(
@@ -260,7 +306,7 @@ public class RecipeDiscoveryGameTests {
                 collect(p, "surgical_steel_ingot");
                 if (frameFirst) collect(p, "hopper_frame");
                 unknown(h, p, "mecha_drill", "mecha_ore_scanner");
-                for (String name : java.util.List.of("gantry", "workshop/outfitting", "workshop/core")) {
+                for (String name : java.util.List.of("workshop/gantry", "workshop/outfitting", "workshop/core")) {
                     p.getAdvancements().award(p.server.getAdvancements().get(HeadInAJar.id(name)), "placed");
                 }
                 knows(h, p, "hopper_frame", "mecha_hydraulic_legs", "mecha_galvanic_stack");
@@ -288,7 +334,8 @@ public class RecipeDiscoveryGameTests {
             unknown(h, p, "hopper_frame");
             p.containerMenu = gantry.createMenu(3, p.getInventory(), p);
             NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open(p, p.containerMenu));
-            h.assertTrue(earned(p, "gantry") && earned(p, "departments"), "A visitor was denied the machine guide");
+            h.assertTrue(earned(p, "workshop/gantry"), "A visitor was denied the machine recipes");
+            h.assertFalse(earned(p, "gantry") || earned(p, "departments"), "Opening a menu counted as mecha work");
             knows(h, p, "hopper_frame", "mecha_hydraulic_legs", "mecha_galvanic_stack");
             unknown(h, p, "mecha_drill");
             collect(p, "hopper_frame");
@@ -299,8 +346,144 @@ public class RecipeDiscoveryGameTests {
         h.succeed();
     }
 
+    private static void hire(GameTestHelper h, ServerPlayer p) {
+        var pig = h.spawn(EntityType.PIG, FLOOR.west(2));
+        pig.setBaby(false);
+        h.assertTrue(Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), pig), "Pig refused a job");
+    }
+
+    private static void drawSample(GameTestHelper h, ServerPlayer p) {
+        var syringe = ModRegistry.SYRINGE.get();
+        h.assertTrue(syringe.draw(p, new ItemStack(syringe), h.spawn(EntityType.PIG, FLOOR.east(2)),
+                InteractionHand.MAIN_HAND) == InteractionResult.CONSUME, "Sample failed");
+        h.assertTrue(earned(p, "first_sample") && earned(p, "laboratory") && earned(p, "departments"),
+                "A real sample did not open Research");
+    }
+
     @GameTest(template = "platform")
-    public static void guideIconsHaveDistinctPositionsWithinEachTab(GameTestHelper h) {
+    public static void experimentsNeedAnOperatorEvenInCreative(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            p.setGameMode(GameType.CREATIVE);
+            for (String item : java.util.List.of("syringe", "blood_sample", "centrifuge", "dna_fraction",
+                    "surgical_saw", "staff_lanyard", "time_clock", "assembly_gantry")) collect(p, item);
+            h.assertTrue(visibleGoals(p).isEmpty(), "Browsing Creative inventory started a career");
+            var syringe = ModRegistry.SYRINGE.get();
+            syringe.draw(p, new ItemStack(syringe), h.spawn(EntityType.SKELETON, FLOOR.west(2)), InteractionHand.MAIN_HAND);
+            h.assertFalse(earned(p, "first_sample") || earned(p, "laboratory"), "Refused sample got credit");
+            drawSample(h, p);
+            h.setBlock(FLOOR, ModRegistry.DNA_SEQUENCER.get());
+            var machine = (LabMachines.Sequencer) h.getBlockEntity(FLOOR);
+            var input = GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.RABBIT, 80);
+            machine.items().setStackInSlot(0, input.copy());
+            machine.energy().set(0);
+            h.assertFalse(machine.button(p, LabMachines.Sequencer.CALL) || earned(p, "gene_read"), "Unpowered read counted");
+            h.assertTrue(machine.read(h.getLevel(), 0.5f) && !earned(p, "gene_read"), "Machine read gave the player credit");
+            machine.items().setStackInSlot(0, input);
+            machine.energy().set(40_000);
+            h.assertTrue(machine.button(p, LabMachines.Sequencer.CALL) && earned(p, "gene_read"), "Manual read got no credit");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    // Inspect the same set of advancements vanilla sends, including incomplete ancestors of a shortcut.
+    private static java.util.Set<String> visibleGoals(ServerPlayer player) {
+        var visible = new java.util.HashSet<String>();
+        var root = player.server.getAdvancements().tree().get(HeadInAJar.id("root"));
+        AdvancementVisibilityEvaluator.evaluateVisibility(root,
+                node -> player.getAdvancements().getOrStartProgress(node.holder()).isDone(),
+                (node, show) -> { if (show) visible.add(node.holder().id().getPath()); });
+        return visible;
+    }
+
+    @GameTest(template = "platform")
+    public static void vanillaPlayStaysQuietAndOnlyTheChosenCareerOpens(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        try {
+            Handbook.giveOnce(p);
+            for (Item item : java.util.List.of(Items.CRAFTING_TABLE, Items.IRON_INGOT, Items.AMETHYST_SHARD, Items.SLIME_BALL)) {
+                p.getInventory().setItem(1, new ItemStack(item));
+                p.inventoryMenu.broadcastChanges();
+            }
+            p.tick();
+            h.assertTrue(visibleGoals(p).isEmpty(), "Ordinary supplies opened a mod tab");
+            collect(p, "surgical_steel_blend");
+            var start = visibleGoals(p);
+            h.assertTrue(start.containsAll(java.util.List.of("root", "steel")) && start.size() <= 6,
+                    "The first screen lost the furnace or showed too much " + start);
+            collect(p, "surgical_steel_ingot");
+            var steel = visibleGoals(p);
+            h.assertTrue(steel.containsAll(java.util.List.of("chair", "branch", "packing_list")) && steel.size() <= 9,
+                    "Steel should show the chair, the office and its packing list " + steel);
+            collect(p, "syringe");
+            h.assertTrue(visibleGoals(p).equals(steel), "Looking at a syringe revealed careers");
+            drawSample(h, p);
+            var lab = visibleGoals(p);
+            h.assertTrue(lab.contains("first_sample") && !lab.contains("personnel") && !lab.contains("head_office")
+                    && !lab.contains("gantry"), "Trying one career exposed the other departments " + lab);
+            Advance.grant(p, "branch_call");
+            h.assertFalse(visibleGoals(p).contains("paid_training"), "The office model secret was given away");
+            Advance.grant(p, "paid_training");
+            h.assertTrue(visibleGoals(p).contains("paid_training"), "Training remained hidden after the demonstration");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    // Use a packet round trip so relaying out the client's visible subset cannot alter the server tree.
+    private static void inOpeningView(GameTestHelper h, ServerPlayer player, String... expected) {
+        var tree = new AdvancementTree();
+        var data = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), player.registryAccess());
+        try {
+            var manager = player.server.getAdvancements();
+            var visible = visibleGoals(player).stream().map(name -> manager.get(HeadInAJar.id(name))).toList();
+            AdvancementHolder.LIST_STREAM_CODEC.encode(data, visible);
+            tree.addAll(AdvancementHolder.LIST_STREAM_CODEC.decode(data));
+        } finally {
+            data.release();
+        }
+        AdvancementGuide.arrange(tree);
+        int width = 0, height = 0;
+        for (var node : tree.nodes()) {
+            var icon = node.advancement().display().orElseThrow();
+            width = Math.max(width, (int) (icon.getX() * 28) + 28);
+            height = Math.max(height, (int) (icon.getY() * 27) + 27);
+        }
+        int panX = width <= 234 ? 117 - width / 2 : Math.clamp(104 - AdvancementGuide.focus(tree), 234 - width, 0);
+        int panY = height <= 113 ? 56 - height / 2 : 0;
+        for (String name : expected) {
+            var icon = tree.get(HeadInAJar.id(name)).advancement().display().orElseThrow();
+            int x = panX + (int) (icon.getX() * 28), y = panY + (int) (icon.getY() * 27);
+            h.assertTrue(x >= 0 && x + 26 <= 234 && y >= 0 && y + 26 <= 113,
+                    name + " outside initial view at " + x + ", " + y);
+        }
+    }
+
+    @GameTest(template = "platform")
+    public static void openingViewKeepsTheCurrentOperationInFrame(GameTestHelper h) {
+        for (String tool : java.util.List.of("staff_lanyard", "syringe")) {
+            ServerPlayer p = player(h);
+            try {
+                collect(p, "surgical_steel_ingot");
+                collect(p, tool);
+                if (tool.equals("syringe")) drawSample(h, p);
+                else hire(h, p);
+                inOpeningView(h, p, "steel", "chair", "powered", "stockroom", "saline", "packing_list");
+                Advance.grant(p, "separated");
+                inOpeningView(h, p, "jar_life", "first_module", "head_carried", "hosted", "reattached",
+                        "armed", "travel_expenses", "link_lost", "synced");
+            } finally {
+                p.server.getPlayerList().remove(p);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void guideIconsShareOneTabWithDistinctPositions(GameTestHelper h) {
         ServerPlayer p = player(h);
         try {
             NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
@@ -312,7 +495,8 @@ public class RecipeDiscoveryGameTests {
                 if (display == null) continue;
                 var node = manager.tree().get(entry.id());
                 h.assertTrue(node != null, "Unreachable advancement " + entry.id());
-                String cell = node.root().holder().id() + "/" + display.getX() + "/" + display.getY();
+                h.assertValueEqual(node.root().holder().id(), HeadInAJar.id("root"), "Extra tab for " + entry.id());
+                String cell = display.getX() + "/" + display.getY();
                 h.assertTrue(positions.add(cell), "Overlapping icons at " + cell + " for " + entry.id());
                 if (node.parent() == null) continue;
                 var parent = node.parent().advancement().display().orElseThrow();
@@ -333,29 +517,37 @@ public class RecipeDiscoveryGameTests {
         ServerPlayer p = player(h);
         try {
             collect(p, "surgical_steel_ingot");
-            for (String tab : java.util.List.of("personnel", "laboratory", "jar_life", "head_office", "gantry")) {
-                h.assertFalse(earned(p, tab), "Premature tab " + tab);
+            for (String goal : java.util.List.of("personnel", "laboratory", "jar_life", "head_office", "gantry")) {
+                h.assertFalse(earned(p, goal), "Premature milestone " + goal);
             }
             collect(p, "collar_cam");
             collect(p, "life_support_jar");
             h.assertFalse(earned(p, "packing_list"), "Partial packing list counted as a complete kit");
             collect(p, "relay_goggles");
             h.assertTrue(earned(p, "packing_list"), "Packing in a different order failed");
-            collect(p, "syringe");
-            h.assertTrue(earned(p, "departments") && earned(p, "laboratory"), "No guide for first lab tool");
-            collect(p, "blood_sample");
-            collect(p, "dna_fraction");
-            h.assertTrue(earned(p, "first_sample") && earned(p, "gene_read"), "Research needs ten samples to start");
-            collect(p, "staff_lanyard");
-            collect(p, "surgical_saw");
-            h.assertTrue(earned(p, "personnel") && earned(p, "head_office"), "Independent departments missing");
+            for (String item : java.util.List.of("syringe", "blood_sample", "dna_fraction", "staff_lanyard",
+                    "surgical_saw", "jarred_head", "assembly_gantry", "manipulator_arm")) collect(p, item);
+            for (String goal : java.util.List.of("departments", "first_sample", "gene_read", "personnel",
+                    "head_office", "laboratory", "gantry", "first_module", "hosted")) {
+                h.assertFalse(earned(p, goal), "Item pickup awarded " + goal);
+            }
+            hire(h, p);
+            h.assertTrue(earned(p, "personnel") && earned(p, "non_human_resources"), "Actual hire got no credit");
+            h.assertFalse(visibleGoals(p).contains("laboratory"), "A personnel file started a lab career");
+            h.setBlock(FLOOR, ModRegistry.EMPLOYEE_MOUNT.get());
+            var mount = (com.coolfreeze23.headinajar.block.EmployeeMountBlockEntity) h.getBlockEntity(FLOOR);
+            var villager = h.spawn(EntityType.VILLAGER, FLOOR.east(3));
+            ItemStack head = JarredHeadItem.of(villager);
+            villager.discard();
+            mount.use(p, head);
+            h.assertTrue(earned(p, "head_office") && earned(p, "staffed"), "Fitting a head got no credit");
             h.assertFalse(earned(p, "jar_life"), "Workshop forced separation");
             Advance.grant(p, "separated");
             h.assertTrue(earned(p, "jar_life"), "A new patient has no guide to the jar controls");
             var tab = p.server.getAdvancements().get(HeadInAJar.id("jar_life"));
             p.getAdvancements().revoke(tab, "done");
             NeoForge.EVENT_BUS.post(new OnDatapackSyncEvent(p.server.getPlayerList(), p));
-            h.assertTrue(earned(p, "jar_life"), "Returning patient lost the controls tab");
+            h.assertTrue(earned(p, "jar_life"), "Returning patient lost the controls branch");
         } finally {
             p.server.getPlayerList().remove(p);
         }

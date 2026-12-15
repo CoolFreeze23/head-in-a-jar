@@ -6,7 +6,6 @@
         "items": [
           {
             "items": [
-              "minecraft:amethyst_shard",
               "headinajar:lens"
             ]
           }
@@ -31,7 +30,7 @@
   },
   "display": {
     "icon": {
-      "id": "minecraft:amethyst_shard"
+      "id": "headinajar:lens"
     },
     "title": {
       "translate": "advancements.headinajar.stockroom.title"
@@ -44,5 +43,5 @@
     "announce_to_chat": false,
     "hidden": false
   },
-  "parent": "headinajar:root"
+  "parent": "headinajar:steel"
 }

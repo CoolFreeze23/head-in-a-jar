@@ -2,6 +2,164 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
+## 0.8.6-rc.1 · Paid Training
+
+**[Download the prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** · [Ready-to-play profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack) · [Mod JAR](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.jar) · [Optional Foundry textures](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/Head-in-a-Jar-Foundry-0.8.6-rc.1.zip)
+
+*All employees are entitled to a demonstration before signing. Watching the demonstration does not constitute consent. The button still does.*
+
+**Since [0.8.5 · Orientation Day](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)** · Minecraft Java 1.21.1 · English and Brazilian Portuguese
+
+You can now **hold <kbd>W</kbd> over any of the mod’s 190 items** to see how it works. Follow a part back to its recipe, try on a jar before surgery, or ask a miniature pig to demonstrate the terms of its employment. The handbook is optional.
+
+[First steps](#first-steps) · [Jar fitting](#try-on-a-jar) · [Field Offices](#field-office-training) · [Mecha](#from-the-gantry-to-the-cockpit) · [Fixes](#workshop-and-camera-fixes) · [Updating](#updating-an-existing-world)
+
+### Ponder comes with the mod
+
+Hover over a **Separation Chair** in your inventory and hold the key shown in its tooltip. Open **Recipe** and click the highlighted **Servo**. When you’ve seen how to build it, click the chair icon at bottom left to return.
+
+![The player holds W on the Separation Chair, opens Recipe, follows a Servo to its own lesson and returns to the chair.](docs/images/paid-training/ponder.gif)
+
+- **Follow a process.** Each item opens its own lesson. Use the arrows to follow three to six chapters. Hover over the chapter count for the route, or click the timeline to replay a step.
+- **Follow a part.** Related items at the top right change with the chapter. Nine departments on the left let you browse by subject. The longer lists now fit on smaller screens.
+- **Check the recipe.** Where available, the drawer shows the opening item’s crafting grid. It uses the shaped or shapeless recipe from your world, including data pack changes. It replaces the demonstration grid while open. Press <kbd>Esc</kbd> to close Ponder.
+
+<details>
+<summary><strong>All eight guided demonstrations and where to find them</strong></summary>
+
+Start on the item in the left column and follow the chapter arrows.
+
+| Hover over | Learn how to |
+| --- | --- |
+| Separation Chair | Connect a Galvanic Pile and leave room for the tray, seat and hood. |
+| Relay Goggles Mk I | Load the four chair slots, sign Form 27-B and find your head afterward. |
+| Head Satchel | Pick up your jar and dock it in a powered Life Support Cradle. |
+| Manipulator Arm | Fit Wheels and an arm, charge the jar, drive to a chest and open it. |
+| Staff Lanyard | Hire a pig, mark two barrels and watch it deliver a stack. |
+| Clipboard | Print and post Job Cards for Sorting, Farming, Survey and Security. Contract Sorting uses a copper golem from Vanilla Backport. |
+| Syringe | Take a cow sample through the Centrifuge, Sequencer, Splicer and Injection Rig. Enjoy your new ability to eat grass. |
+| Assembly Gantry | Supply power, fit a Hopper Frame and Hydraulic Legs, then assemble the mech. |
+
+The pig now turns, walks and stops at each barrel. The Spider Walker changes surfaces, the Mixer shows its power source and the Tesla Nodes show the transfer arc. Captions have room to fade between steps.
+
+</details>
+
+### First steps
+
+1. Mix **one iron ingot, one bone meal and one coal or charcoal** in your inventory to make **Surgical Steel Blend**. Both handbook editions show this hint. In Survival, look for it on an iron ingot until you learn the chair recipe.
+2. Smelt the blend. Take the steel out of the furnace, open a crafting table, show **all recipes** and search **27-B**. One search now finds the chair and all six parts. You’ll need two Servos for the chair and a third for the Collar Cam.
+3. Open Minecraft’s Advancements screen with <kbd>L</kbd> by default and select **Orientation Day**. **Shift-click a goal to bookmark it.** Reopen the tab to center it, or Shift-click it again to clear the bookmark.
+
+![The Steel Yourself advancement explains the 27-B search. A separate hint below the window shows how to bookmark it.](docs/images/paid-training/bookmark.png)
+
+**One vanilla tab, six paths.** Orientation Day sits alongside Minecraft’s own tabs. Empty rows collapse and careers appear as you explore. You can start a career before surgery. Each player gets one bookmark per world or server on this device.
+
+<details>
+<summary><strong>Advancement credit, quieter reminders and Creative inventory</strong></summary>
+
+- The handbook still arrives when you join. DOLORES has retired the welcome memo. Advice expires once you’ve solved the problem. A missing-book reminder can appear on respawn after starting orientation, before your first steel. Renamed and older handbooks count.
+- Hold <kbd>Shift</kbd> where offered for fuel values, range, power and redstone details. After surgery, hover over **Open Positions** in the overtime memo for unfinished jobs.
+- **Open Positions** branches when you hire staff, collect a sample or read DNA by hand, assemble or board a mech, or put a Jarred Head to work. Steel Yourself and Stay Hydrated keep their personal toasts without announcing them to the whole server. Several department pop-ups have been retired.
+- Placing or opening a shared Gantry teaches its recipes. Assembling or boarding a mech earns the career credit. **Lab Intake** requires a sample you collected. **Fine Print** requires manual base calls. Auto still advances research.
+- **Office Supplies** accepts a Lens and seal in either order. Slimeballs, honeycomb, a Life Support Jar and a Suture Kit all count as seals. **Life in a Jar** unlocks with **Head Start** without a second toast.
+- Short actions now count immediately, including boarding a mech or Utility Shell, fitting a module or Manipulator Arm, picking up or undocking your head, stationing a Jarred Head and reattaching.
+- **Paid Training** brings the base count to **94 advancements**. Vanilla Backport adds 24 and Brazil Legends adds one when the Headless Mule is available, for up to **119**.
+- Creative’s main catalogue starts with five hotbar-sized rows for surgery, jar care, staffing, research and mecha. The first includes fuel. Use the page arrow above the inventory to find **Workshop**, **Jars & Modules**, **Relays & Optics**, **Personnel**, **Genetics**, **Mecha Garage** and **Mecha Gear**. Search lists each item once. Personnel includes the twelve records and shows copper rewards when eligible.
+
+</details>
+
+### Try on a jar
+
+With your head still attached, hold an empty **Life Support Jar** and sneak while using a crafting table with air above it. Keep the jar selected and walk around the table. You get six seconds to see the fit, including any previous downsizing. Only you see the preview.
+
+![The player tries on a Life Support Jar at a crafting table and walks around it. The preview disappears and the player keeps the jar.](docs/images/paid-training/jar-fitting.gif)
+
+*The fitting is free. The operation has a separate billing department.*
+
+The **chair placement preview** marks where the tray slides out. Facing the seat, keep the space on **your right** clear. Red crosses identify obstructions in the eight working spaces. A green tick confirms contact with the Pile’s base, even when the Pile is empty.
+
+| The tray is blocked | The Pile is connected |
+| --- | --- |
+| ![A red cross marks the block in the tray’s path.](docs/images/paid-training/tray-blocked.png) | ![A tick next to the bolt marks a connected Pile. The cyan arrow points to open space on the right.](docs/images/paid-training/pile-contact.png) |
+
+<details>
+<summary><strong>Chair instructions, consent and refunds</strong></summary>
+
+- The preview respects ordinary clicks on chests, crafting tables, doors and switches. You can place a chair in a cramped room and clear the space before operating it.
+- The first time you fuel a Pile by hand, DOLORES can say “Thank you” and show written connection instructions. The console identifies blockages by direction and height, distinguishes charging from waiting for power, counts missing saline and tells you when to sit. Hover over an empty slot for help.
+- Hover over **Hold to sign** to check when supplies are spent, the energy cost, cancellation window, fee, Suture Kit status and blade risk. Hold for two seconds to sign. Release early or move off the button and there’s no charge.
+- A worn blade can’t botch your first separation, even in a shared chair. The blade still wears down. Later visits show your risk when it’s above zero. A fresh blade leaves your spare in your hand.
+- The chair checks clearance before payment and again before handing over the jar. If a blockage stops surgery, it restores the parts, saline and pre-payment charge without a cancellation fee. Voluntarily cancelling in the first five seconds still costs a quarter of the energy, **10,000 FE** by default.
+- Saline top-ups now save correctly. Shift-clicking respects the slot lock during surgery. The lesson reminds you to pack a Head Satchel if you plan to carry your jar.
+
+</details>
+
+### Field Office training
+
+Look for **Try the model** at the back counter of a newly generated Field Office. Use the model for a clue, then show it the matching item. You keep the item and earn **Paid Training**. Payroll has approved one imaginary raise.
+
+![A player shows a Staff Lanyard to the tiny Time Clock in a Field Office break room. A miniature pig walks across the counter with a barrel.](docs/images/paid-training/field-office.gif)
+
+| Counter | Show the model | Watch for |
+| --- | --- | --- |
+| Clinic | Pile fuel such as rotten flesh | The chair powers up. |
+| Canteen | Staff Lanyard | A pig hauls a barrel. A real hire earns one carrot at dawn. |
+| Research | Syringe | A sample separates into DNA and plasma. |
+| Garage | Servo or mecha frame | A Hopper assembles and jumps. |
+| Containment | Life Support Jar | A jar takes control of a pig. |
+
+Each counter is repeatable. Its outline turns with the display so you can click it from either side. Breaking the model returns one Neuro-Copper Wire. Branch signs, paperwork and phone prompts now point you toward the service button and recordings.
+
+### From the Gantry to the cockpit
+
+Ponder shows where the parts go. The **Assembly Gantry** itself now tells you what’s missing, which legs fit, whether the load is too heavy and what’s blocking the pad.
+
+![The Ponder lesson shows the frame and leg slots. The view switches to gameplay and the player’s jar walks away in the finished Hopper.](docs/images/paid-training/hopper.gif)
+
+**Ready to board?** After surgery, you’re still controlling your body. With a Head Satchel in your inventory, right-click your jar empty-handed. Carry it to the empty Hopper and right-click the mech itself. Your body stays behind. Hold <kbd>Shift</kbd> + <kbd>J</kbd> for one second to climb out as a jar.
+
+![The player’s head is visible inside the Hopper’s cockpit above the Gantry, with the Separation Chair beside it.](docs/images/paid-training/inside-hopper.png)
+
+*Your company vehicle seats one employee from the neck up.*
+
+### Workshop and camera fixes
+
+- **Sneaking in a headless body** lowers the Collar Cam by 0.35 blocks. Body clearance stays the same and your carried jar stays in frame. A Periscope Stalk updates the view immediately.
+- **Machine prompts** explain inputs, power, blocked outputs and next steps in the Saline Mixer, Centrifuge, Downsizing Tank, Injection Rig and Cerebral Array.
+- **Glass, fittings and moving parts** have cleaner joins. The stopped Signal Jammer keeps its rotor. The chair, machines, mecha, modules, shells and parachutes received seam adjustments to reduce flicker.
+
+<details>
+<summary><strong>Research, payroll, controls and artwork</strong></summary>
+
+- The DNA Sequencer clears unfinished calls when the specimen or strand changes. It respects an inventory key rebound to a DNA letter. Auto shows **Reading** only while progressing. Gene Splicer selections, stability and mutation labels fit their panels.
+- After a manual DNA read and assembling or boarding a mech, hover over an empty Torso slot for the Bio-Integration Port hint. The port trades 20% of battery capacity for one extra serum slot. The Gantry also checks saved serums.
+- Time Clock stack changes now save. Shift-clicking and double-click collection respect inactive racks and hidden wage drawers.
+- Changing forms clears stale wheel and tipped-jar poses. Reinstalled Wheels wait for you to engage drive. Leaving a world clears captured swap frames, charge indicators, link warnings and held pilot controls.
+- The link display leaves room for translated labels, carried-head status and missed-input warnings. The warning border stays steady in photosensitive mode.
+- Resting machines draw a face at a block seam only once. The jar mouth stays open when a host lifts the lid. Other fixes cover the chair’s scanner, treadmill needle, Turret Pedestal turntable, mecha lights and module mounts.
+- **18 built-in texture changes** bring ivory enamel, darker steel, copper fittings and clearer glass to the workshop. Stealth Field has its own inventory icon. The separate **Foundry** resource pack changes **650 of 720** mod sheets compared with 0.8.5, including those 18. It keeps vanilla textures intact and leaves the tagged Ghast Tear visible. To use it, put the Foundry ZIP in `resourcepacks` and enable it under **Options → Resource Packs**.
+- Both handbook languages now cover all eight demonstrations and the route back from an ingredient. The Propeller guide lists the correct three iron ingots.
+
+</details>
+
+### Updating an existing world
+
+**This is a prerelease.** The [profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack) uses NeoForge 21.1.262 and GeckoLib 4.9.3. The [stable download](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5) is still 0.8.5.
+
+- Use **Minecraft Java 1.21.1**, **Java 21**, **NeoForge 21.1.206 or newer** for 1.21.1 and **GeckoLib 4.9.3 or later in the 4.x series**. The previous NeoForge minimum was 21.1.200.
+- The mod includes **Ponder 1.0.82** and **Flywheel 1.0.6**. No separate Create, Ponder or Flywheel install is required. JEI and Patchouli remain optional.
+- Back up your world and update the server and clients together. Existing advancement progress and learned recipes carry over. Recipe costs and power rates are unchanged.
+- Explore new terrain with structures enabled to find the training counters. Existing Field Offices keep their original layouts.
+
+<details>
+<summary><strong>What we tested</strong></summary>
+
+The release candidate passed all 1,612 required GameTests on NeoForge 21.1.262 with Create absent. The client on the matching preview build resolved 190 items to 659 chapter entries across 198 timelines. It checked all 911 captions for overlapping text boxes and replayed 51 movement scenes. We also followed the chair recipe to the Servo and back in game.
+
+The art checks covered 13,121 block states, 826 animation clips and both texture sets. Some moving surfaces still meet briefly during a Bulwark lift and on both Redundancy Packages. We haven’t confirmed visible flicker there. Foundry was checked offline. The gameplay clips use prepared scenes and supplies.
+
+</details>
+
 ## 0.8.5 · Orientation Day
 
 *The branches are closed. Please direct all enquiries to the button by the window.*

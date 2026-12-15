@@ -25,6 +25,8 @@ public final class MailRegistry {
 
     /** Scrip after the rest of the mod's items, where there is a copper nugget to print it on. */
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() == ModRegistry.TAB.get() && Copper.nugget().isPresent()) event.accept(SCRIP.get());
+        CreativeCatalogue.personnelEntries(event, out -> {
+            if (Copper.nugget().isPresent()) out.accept(SCRIP.get());
+        });
     }
 }

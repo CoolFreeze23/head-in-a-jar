@@ -114,7 +114,9 @@ def model():
     for tag, (x0, z0, h) in CAN.items():
         b = 'cap_' + tag
         m.bone(b, [x0 + 2, 27 + h, z0 + 4])
-        m.box(b + '_lid', [x0, 27 + h, z0], [x0 + 4, 28 + h, z0 + 4], 'brass', b)
+        # Stagger the lid edges from the glass rim during the dose and opening dip.
+        x, z = x0 + 0.0625, z0 - 0.0625
+        m.box(b + '_lid', [x, 27 + h, z], [x + 4, 28 + h, z + 4], 'brass', b)
 
     # tap: an upright brass housing 4x6x4 on the right side at the front (x 7..11), a dark steel collar band on
     # top; the bone is a 2x2 stick (its root 1 px down in the collar) and a 4x2x4 rubber ball knob. The stick is

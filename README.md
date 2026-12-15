@@ -10,6 +10,8 @@
 
 **Stable release · 0.8.5 · Orientation Day** — Start with one steel ingot. The advancements will walk you through the paperwork. The handbook is optional.
 
+**[Try 0.8.6-rc.1 · Paid Training](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** — Hold **W** to learn how any item works. [See the GIFs and changelog](CHANGELOG.md) · [Import the preview profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack)
+
 ## Install
 
 **Starting fresh?** [Download the 0.8.5 profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) and import the `.mrpack` file in a compatible launcher. It includes Head in a Jar and fetches GeckoLib 4.9.3 for Minecraft Java 1.21.1 and NeoForge 21.1.265. Create a world with structures enabled to find closed branches. You can also build the chair without visiting one.
@@ -21,17 +23,21 @@
 3. Back up existing worlds before updating. Put **two files** in that profile’s `mods/` folder — [Head in a Jar 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) and GeckoLib. Replace older copies.
 4. Launch the NeoForge profile and create a world or join a server. For multiplayer, install the same builds of both mods on the server and every client.
 
-Read the memo in chat and open the vanilla recipe book to get started. [Patchouli and JEI are optional](docs/handbook/en/integrations.md). The game, handbook and DOLORES’s voice support English and Brazilian Portuguese.
+Use the vanilla recipe book to get started. [Patchouli and JEI are optional](docs/handbook/en/integrations.md). The game, handbook and DOLORES’s voice support English and Brazilian Portuguese.
+
+**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Hover over any of the mod’s **190 items** in your inventory and hold **W** for its own [Ponder lesson](docs/handbook/en/integrations.md#ponder). Try the Separation Chair, then follow the arrows to see where the Galvanic Pile goes. Ponder is included, Create is optional and lessons only open on request. [See the illustrated 0.8.6 changelog](CHANGELOG.md)
 
 ## Your first operation
 
-Start with **one ingot**. Mix an iron ingot, bone meal and coal or charcoal in any crafting grid. Smelt the **Surgical Steel Blend** and pick up the steel ingot.
+Start with **one ingot**. Mix an iron ingot, bone meal and coal or charcoal in any crafting grid. Smelt the **Surgical Steel Blend** and take the ingot to unlock the chair. DOLORES sends new recruits a memo about Form 27-B.
 
-1. **Find the chair.** Open the recipe book at a **crafting table**, show all recipes and search **27-B**. Clear the search between parts. Look up **Excision Head**, **Booth Console** and **Servo** one at a time. [Your first week](docs/handbook/en/first-week.md#shopping-list-for-one-operation) has the full shopping list.
+**In the prerelease**, hover over your handbook for the blend recipe. In Survival, iron ingots also show the blend hint until you unlock the Separation Chair recipe. Making the blend opens [Orientation Day](docs/handbook/en/advancements.md), one tab for all departments. Careers open as you do the work. HR has stopped giving credit for holding a clipboard.
+
+1. **Find the chair.** At a **crafting table**, show all recipes and search **27-B**. In the prerelease, that one search finds the chair and six [component recipes](docs/handbook/en/first-week.md#shopping-list-for-one-operation). In **0.8.5**, look up **Excision Head**, **Booth Console** and **Servo** separately.
 2. **Power the chair.** Face the Galvanic Pile and place the chair on the ground directly in front of its base. [Keep the patient’s left, the front and the space above the chair clear.](docs/handbook/en/chair.md) Crafting the Pile uses one extra piece of fuel. Split off ten rotten flesh (40,000 FE) or fourteen raw fish (42,000 FE) and feed them to the Pile. It takes as much as fits.
 3. **Sit down with Use.** Load a Life Support Jar, Relay Goggles Mk I, a Collar Cam and **four bottles of Cranial Saline**. Watch the chair’s power bar for **40,000 FE** by default. The Pile can read zero while it transfers power.
 4. **Consider packing a Suture Kit.** It takes one extra bottle of saline, a string, an iron nugget and either a slimeball or honeycomb. It saves the jar if your body dies.
-5. **Hold Sign for two seconds.** You can cancel with **Sneak** before five seconds. At the default settings, that costs **10,000 FE**.
+5. **Sign Form 27-B.** Press **Hold to sign** for two seconds. You can cancel with **Sneak** before five seconds. At the default settings, that costs **10,000 FE**.
 
 The warranty covers the jar. Your employer has declined to comment on its contents.
 
@@ -40,6 +46,8 @@ Look on the tray to your left. If an empty Life Support Cradle was within three 
 **Lost the handbook?** Craft a book with an **unsmelted** Surgical Steel Blend. You can follow [Orientation Day](docs/handbook/en/advancements.md) in Advancements (**L** by default) with or without a book. Hover over the icons for directions. The packing list remembers each part you pick up.
 
 **Optional shortcut.** Look for the amber jar sign in fields or woods. [Check the barrel](docs/handbook/en/book.md#closed-branches) for four amethyst shards at a **Field Office** or two slimeballs at a **Returns Kiosk**. A master cartographer can sell you a map for eight emeralds and a compass. Press the front button to hear DORIS, the former filing clerk. One new call earns **Prior Art**. At an office, press again for another record. The staff have gone home. The phones have not.
+
+**Field Offices in the prerelease** have a Training Model on the back counter. Use it for a clue, then show it a matching item for a short demonstration. You keep the item. [The field guide](docs/handbook/en/book.md#closed-branches) explains what you can salvage.
 
 <details>
 <summary>Watch the operation from a safe distance · gameplay at 2× speed</summary>
@@ -52,6 +60,7 @@ Look on the tray to your left. If an empty Life Support Cradle was within three 
 
 | I want to… | Start here |
 | --- | --- |
+| Try a jar before signing | [Free fitting](docs/handbook/en/gear.md#the-jars) at a crafting table in the prerelease |
 | Find my head or put it back on | [Link and recovery](docs/handbook/en/life-support.md) · [Suture Kit](docs/handbook/en/life-support.md#putting-your-head-back-on) |
 | Get around in a jar | [What my form can do](docs/handbook/en/forms.md) · [Modules](docs/handbook/en/modules.md) · [Downsizing](docs/handbook/en/downsizing.md) |
 | Borrow a body | [Mob hosts](docs/handbook/en/hosts.md) · [Utility Shells](docs/handbook/en/shells.md) |

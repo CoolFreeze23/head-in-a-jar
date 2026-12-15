@@ -1,5 +1,7 @@
 package com.coolfreeze23.headinajar.item;
 
+import com.coolfreeze23.headinajar.clarity.TooltipHelp;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -36,9 +38,13 @@ public class LifeSupportJarItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("item.headinajar.life_support_jar.how").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.headinajar.life_support_jar.slots", slots).withStyle(ChatFormatting.GRAY));
+        if (!TooltipHelp.details(context, flag, tooltip)) return;
         tooltip.add(Component.translatable(compact ? "item.headinajar.life_support_jar.compact" : "item.headinajar.life_support_jar.wide")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.headinajar.life_support_jar.how").withStyle(ChatFormatting.DARK_GRAY));
+        if (stack.is(ModRegistry.LIFE_SUPPORT_JAR.get())) {
+            tooltip.add(Component.translatable("tooltip.headinajar.clarity.seals").withStyle(ChatFormatting.GRAY));
+        }
     }
 }

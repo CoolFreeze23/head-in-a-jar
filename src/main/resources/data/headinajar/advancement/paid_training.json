@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "headinajar:event",
+      "conditions": {
+        "event": "paid_training"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:tripwire_hook"
+    },
+    "title": {
+      "translate": "advancements.headinajar.paid_training.title"
+    },
+    "description": {
+      "translate": "advancements.headinajar.paid_training.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "headinajar:branch"
+}

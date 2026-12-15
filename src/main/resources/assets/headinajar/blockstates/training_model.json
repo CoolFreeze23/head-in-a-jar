@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=north,room=clinic": {
+      "model": "headinajar:block/training_clinic",
+      "y": 0
+    },
+    "facing=east,room=clinic": {
+      "model": "headinajar:block/training_clinic",
+      "y": 90
+    },
+    "facing=south,room=clinic": {
+      "model": "headinajar:block/training_clinic",
+      "y": 180
+    },
+    "facing=west,room=clinic": {
+      "model": "headinajar:block/training_clinic",
+      "y": 270
+    },
+    "facing=north,room=canteen": {
+      "model": "headinajar:block/training_canteen",
+      "y": 0
+    },
+    "facing=east,room=canteen": {
+      "model": "headinajar:block/training_canteen",
+      "y": 90
+    },
+    "facing=south,room=canteen": {
+      "model": "headinajar:block/training_canteen",
+      "y": 180
+    },
+    "facing=west,room=canteen": {
+      "model": "headinajar:block/training_canteen",
+      "y": 270
+    },
+    "facing=north,room=research": {
+      "model": "headinajar:block/training_research",
+      "y": 0
+    },
+    "facing=east,room=research": {
+      "model": "headinajar:block/training_research",
+      "y": 90
+    },
+    "facing=south,room=research": {
+      "model": "headinajar:block/training_research",
+      "y": 180
+    },
+    "facing=west,room=research": {
+      "model": "headinajar:block/training_research",
+      "y": 270
+    },
+    "facing=north,room=garage": {
+      "model": "headinajar:block/training_garage",
+      "y": 0
+    },
+    "facing=east,room=garage": {
+      "model": "headinajar:block/training_garage",
+      "y": 90
+    },
+    "facing=south,room=garage": {
+      "model": "headinajar:block/training_garage",
+      "y": 180
+    },
+    "facing=west,room=garage": {
+      "model": "headinajar:block/training_garage",
+      "y": 270
+    },
+    "facing=north,room=containment": {
+      "model": "headinajar:block/training_containment",
+      "y": 0
+    },
+    "facing=east,room=containment": {
+      "model": "headinajar:block/training_containment",
+      "y": 90
+    },
+    "facing=south,room=containment": {
+      "model": "headinajar:block/training_containment",
+      "y": 180
+    },
+    "facing=west,room=containment": {
+      "model": "headinajar:block/training_containment",
+      "y": 270
+    }
+  }
+}

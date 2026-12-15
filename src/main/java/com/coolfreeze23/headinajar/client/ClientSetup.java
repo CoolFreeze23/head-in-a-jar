@@ -62,6 +62,7 @@ public class ClientSetup {
         NeoForge.EVENT_BUS.addListener(HeadSpeech::loggedOut);
         NeoForge.EVENT_BUS.addListener(RestBake::onFrame);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            com.coolfreeze23.headinajar.compat.ponder.OrientationPonder.install();
             com.coolfreeze23.headinajar.compat.Compat.clientSetup();
             for (var fluid : com.coolfreeze23.headinajar.registry.ModFluids.ALL) {
                 net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(fluid.source.get(), net.minecraft.client.renderer.RenderType.translucent());

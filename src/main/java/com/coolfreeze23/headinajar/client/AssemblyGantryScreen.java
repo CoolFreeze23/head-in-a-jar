@@ -4,15 +4,20 @@ import com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity;
 import com.coolfreeze23.headinajar.item.MechaFrameItem;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
+import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 
+import java.util.EnumSet;
 import java.util.Locale;
 
 /**
@@ -20,10 +25,14 @@ import java.util.Locale;
  * rating, standing power drain, heat capacity), the selected slot's slider, and Assemble / Disassemble / Repair.
  */
 public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
+    private static final int ACTION_Y = AssemblyGantryMenu.INV_Y - 28;
+    private static final int STEP_Y = ACTION_Y - 11;
+    private static final int STATS_Y = AssemblyGantryMenu.INV_Y - 11;
+
     public AssemblyGantryScreen(AssemblyGantryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         energy(100_000);
-        imageHeight = 184;
+        imageHeight = AssemblyGantryMenu.INV_Y + 82;
         inventoryLabelY = 10_000;
     }
 
@@ -31,9 +40,9 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
     protected void init() {
         super.init();
         int x = leftPos, y = topPos;
-        add(x + 6, y + 74, 52, 14, "gui.headinajar.gantry.assemble", AssemblyGantryMenu.ASSEMBLE);
-        add(x + 59, y + 74, 66, 14, "gui.headinajar.gantry.disassemble", AssemblyGantryMenu.DISASSEMBLE);
-        add(x + 126, y + 74, 44, 14, "gui.headinajar.gantry.repair", AssemblyGantryMenu.REPAIR);
+        add(x + 6, y + ACTION_Y, 50, 14, "gui.headinajar.gantry.assemble", AssemblyGantryMenu.ASSEMBLE);
+        add(x + 57, y + ACTION_Y, 64, 14, "gui.headinajar.gantry.disassemble", AssemblyGantryMenu.DISASSEMBLE);
+        add(x + 122, y + ACTION_Y, 48, 14, "gui.headinajar.gantry.repair", AssemblyGantryMenu.REPAIR);
         add(x + 117, y + 55, 13, 14, "<", AssemblyGantryMenu.PREV);
         add(x + 130, y + 55, 13, 14, ">", AssemblyGantryMenu.NEXT);
         add(x + 145, y + 55, 13, 14, "-", AssemblyGantryMenu.MINUS);
@@ -82,8 +91,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
         for (int i = 0; i < AssemblyGantryBlockEntity.MODULE_SLOTS; i++) {
             Slot slot = menu.getSlot(AssemblyGantryBlockEntity.FIRST_MODULE + i);
             int sx = leftPos + slot.x, sy = topPos + slot.y;
-            if (slot.hasItem() && frame != null
-                    && (!(slot.getItem().getItem() instanceof MechaModuleItem part) || part.type().slot != frame.slotAt(i))) {
+            if (frame != null && misplaced(frame, i, slot.getItem())) {
                 g.renderOutline(sx - 1, sy - 1, 18, 18, 0xFFFF5030);
             } else if (frame == null || i >= frame.totalSlots()) {
                 g.fill(sx, sy, sx + 16, sy + 16, 0xC0555555);
@@ -102,46 +110,108 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
         }
     }
 
-    /** The mouse is on the mass line of a loadout over the lock (its tooltip is drawn after the labels). */
-    private boolean lockedTip;
+    private static boolean misplaced(MechaFrame frame, int i, ItemStack stack) {
+        return !stack.isEmpty() && (!(stack.getItem() instanceof MechaModuleItem part) || part.type().slot != frame.slotAt(i));
+    }
+
+    // Decode a disassembled frame's saved genes only when its component changes.
+    private CustomData frameData;
+    private int savedSerums;
+
+    private int savedSerums() {
+        ItemStack stack = menu.getSlot(AssemblyGantryBlockEntity.SLOT_FRAME).getItem();
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data != frameData) {
+            frameData = data;
+            savedSerums = MechaFrameItem.genes(stack).map(genes -> genes.serums.size()).orElse(0);
+        }
+        return savedSerums;
+    }
+
+    private Component detail;
+
+    /** One prompt. The server still checks the actual build, pad clearance and world collisions on the click. */
+    private Component assemblyStep(MechaFrame frame, int wrong, EnumSet<MechaModule> fitted, boolean locked, boolean hovering) {
+        if (minecraft.level != null && minecraft.level.getBlockEntity(menu.pos()) instanceof AssemblyGantryBlockEntity gantry) {
+            if (gantry.job() != AssemblyGantryBlockEntity.JOB_NONE) return MachineHelp.hint("gantry.wait");
+            if (gantry.loaded()) return MachineHelp.hint("gantry.pad");
+        }
+        if (frame == null) return MachineHelp.hint("frame");
+        if (wrong >= 0) return MachineHelp.hint("gantry.move", wrong + 1);
+        if (!MechaLogic.walks(frame, fitted::contains)) {
+            if (hovering) {
+                var options = Component.empty().append(MachineHelp.hint("gantry.options"));
+                for (MechaModule legs : MechaLogic.WALKING_LEGS)
+                    options.append("\n").append(ModRegistry.mechaModule(legs).getDescription());
+                detail = options;
+            }
+            return MachineHelp.hint("gantry.legs", ModRegistry.mechaModule(MechaLogic.WALKING_LEGS.getFirst()).getDescription());
+        }
+        int energy = menu.data(0) * 10;
+        if (energy < AssemblyGantryBlockEntity.ASSEMBLE_COST) {
+            if (hovering) detail = MachineHelp.hint("power");
+            return MachineHelp.hint("gantry.charge", energy, AssemblyGantryBlockEntity.ASSEMBLE_COST);
+        }
+        int ports = frame.genePorts() + (fitted.contains(MechaModule.BIO_INTEGRATION_PORT) ? 1 : 0);
+        if (savedSerums() > ports) {
+            if (hovering) detail = Component.translatable("refusal.headinajar.gantry.saved_serums", savedSerums, ports);
+            return MachineHelp.hint("gantry.port", ModRegistry.mechaModule(MechaModule.BIO_INTEGRATION_PORT).getDescription());
+        }
+        if (locked) {
+            if (hovering) detail = lockTip();
+            return MachineHelp.hint("gantry.load");
+        }
+        return MachineHelp.hint("gantry.assemble");
+    }
+
+    private static Component lockTip() {
+        return Component.translatable("gui.headinajar.gantry.locked_tip", Math.round(MechaLogic.LOAD_LOCK * 100));
+    }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        if (lockedTip) g.renderComponentTooltip(font, java.util.List.of(Component.translatable("gui.headinajar.gantry.locked_tip",
-                Math.round(com.coolfreeze23.headinajar.mecha.MechaLogic.LOAD_LOCK * 100))), mouseX, mouseY);
+        if (detail != null) g.renderTooltip(font, font.split(detail, Math.min(185, width - 24)), mouseX, mouseY);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        super.renderLabels(g, mouseX, mouseY);
+        drawFitted(g, title, 8, 6, 98, 0x404040);
         MechaFrame frame = frame();
-        lockedTip = false;
+        detail = null;
+        int x = mouseX - leftPos, y = mouseY - topPos;
+        boolean hovering = x >= 8 && x < 168 && y >= STEP_Y && y < STEP_Y + 9;
         if (frame == null) {
-            g.drawString(font, Component.translatable("gui.headinajar.gantry.need_frame"), 8, 91, 0x804040, false);
+            drawFitted(g, assemblyStep(null, -1, EnumSet.noneOf(MechaModule.class), false, hovering), 8, STEP_Y, 160, 0x204D45);
+            drawFitted(g, playerInventoryTitle, 8, STATS_Y, 160, 0x404040);
             return;
         }
-        int mass = frame.dryMass, power = Math.round(frame.idleDrain());
-        for (int i = 0; i < frame.totalSlots(); i++) {
+        int mass = frame.dryMass, power = Math.round(frame.idleDrain()), wrong = -1;
+        EnumSet<MechaModule> fitted = EnumSet.noneOf(MechaModule.class);
+        for (int i = 0; i < AssemblyGantryBlockEntity.MODULE_SLOTS; i++) {
             ItemStack stack = menu.getSlot(AssemblyGantryBlockEntity.FIRST_MODULE + i).getItem();
-            if (stack.getItem() instanceof MechaModuleItem m) {
+            if (misplaced(frame, i, stack)) {
+                if (wrong < 0) wrong = i;
+            } else if (stack.getItem() instanceof MechaModuleItem m) {
+                fitted.add(m.type());
                 mass += m.type().mass;
                 power += m.type().idlePower;
             }
         }
         float load = mass / (float) frame.load;
-        // over the load lock the machine is built but cannot move: the line says so, and its tooltip says what to do
-        boolean locked = load > com.coolfreeze23.headinajar.mecha.MechaLogic.LOAD_LOCK;
+        boolean locked = load > MechaLogic.LOAD_LOCK;
+        drawFitted(g, assemblyStep(frame, wrong, fitted, locked, hovering), 8, STEP_Y, 160, 0x204D45);
         Component massLine = Component.translatable(locked ? "gui.headinajar.gantry.mass_locked" : "gui.headinajar.gantry.mass", mass, frame.load);
-        g.drawString(font, massLine, 8, 91, load > 1 ? 0xC03030 : 0x404040, false);
-        lockedTip = locked && mouseX - leftPos >= 8 && mouseX - leftPos < 8 + font.width(massLine) && mouseY - topPos >= 90 && mouseY - topPos < 100;
+        drawFitted(g, massLine, 8, STATS_Y, 85, load > 1 ? 0xC03030 : 0x404040);
+        if (locked && x >= 8 && x < 8 + Math.min(85, font.width(massLine)) && y >= STATS_Y - 1 && y < STATS_Y + 9)
+            detail = lockTip();
         int selected = menu.data(1);
         ItemStack sel = selected < frame.totalSlots() ? menu.getSlot(AssemblyGantryBlockEntity.FIRST_MODULE + selected).getItem() : ItemStack.EMPTY;
         String kind = selected < frame.totalSlots() ? frame.slotAt(selected).name().toLowerCase(Locale.ROOT) : "torso";
         Component slotLine = sel.getItem() instanceof MechaModuleItem m && m.type().slider != null
                 ? Component.translatable("gui.headinajar.gantry.slider", Component.translatable("mecha_slider.headinajar." + m.type().slider), MechaModuleItem.slider(sel))
                 : Component.translatable("mecha_slot.headinajar." + kind);
-        g.drawString(font, slotLine, 96, 91, 0x404040, false);
-        g.drawString(font, Component.translatable("gui.headinajar.gantry.power", power, frame.heatCap), 112, 6, 0x606060, false);
+        drawFitted(g, slotLine, 96, STATS_Y, 73, 0x404040);
+        drawFitted(g, Component.translatable("gui.headinajar.gantry.power", power, frame.heatCap), 110, 6, 59, 0x606060);
     }
 }

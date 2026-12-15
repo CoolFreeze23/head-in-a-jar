@@ -2,6 +2,8 @@
 
 # Release notes
 
+**[Download the prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** · [0.8.6-rc.1 · Paid Training — GIFs, screenshots and the full changelog](../../../CHANGELOG.md)
+
 ## [0.8.5 · Orientation Day](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
 
 **Current stable release.** [Download the mod](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar) · [Import the profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Installation guide](../../../README.md#install)

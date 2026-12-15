@@ -137,7 +137,7 @@ says "It gave blood a very long time ago."
 **DNA Sequencer:** four Surgical Steel Ingots, a Lens, two copper ingots, a Synapse Chip and redstone. A cash register,
 two blocks tall. Holds 40,000 FE (up to 2,000 FE a tick).
 
-Put a DNA Fraction in. There are two ways to read it, and each read uses up the fraction:
+Each read uses up one DNA Fraction. In the prerelease, call the bases yourself to earn [Fine Print](advancements.md#research-division). Auto reads still contribute to your research.
 
 - **Auto.** Press **Auto**: it reads one fraction every 10 seconds for 4,000 FE at 60% accuracy, and keeps going while
   fractions arrive. Press **Auto** again to stop.

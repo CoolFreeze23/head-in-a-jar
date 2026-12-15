@@ -99,7 +99,7 @@ MODULES = {
             C('hose', [1.5, -3, -2], [2.5, 3, -1], 'rubber', 'mount_thigh'),
             C('damper', [-1, -5, -2], [1, 3, 0], 'bright', 'mount_shin'),
             C('damper_can', [-1.5, 1, -3], [1.5, 5, -1], 'copper', 'damper_slide'),
-            C('damper_boot', [-1.5, -5, -3], [1.5, -3, -1], 'rubber', 'mount_shin'),
+            C('damper_boot', [-1.5, -5.125, -3], [1.5, -3.125, -1], 'rubber', 'mount_shin'),
         ],
         'locators': [],
         'clips': {

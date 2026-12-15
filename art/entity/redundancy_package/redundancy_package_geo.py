@@ -124,7 +124,8 @@ def cubes():
     c = [
         # ---- the envelope on the lid, round the valve; its flap and crimson seal; the swivel on the flap ----
         C('pack', [-P, LT, -P], [P, LT + 3, P], 'enamel', 'pack'),
-        C('flap', [-P, LT + 3, -P], [P, LT + 4, P], 'enamel', 'flap'),
+        # Match the Golden Parachute's slight overhang during the opening twitch.
+        C('flap', [-P, LT + 3, -P], [P, LT + 4, P], 'enamel', 'flap', inflate=0.0625),
         C('seal', [-1.5, LT + 2.5, -P - 0.5], [1.5, LT + 4.5, -P + 0.5], 'ribbon', 'flap'),   # on the front strap's end
         C('swivel', [-1, LT + 2.5, -1], [1, SWIVEL_TOP, 1], 'brass', 'canopy'),
         # ---- the address label on its cord, hanging from the back lug behind the glass ----
@@ -178,14 +179,16 @@ def cubes():
         h0, h1 = sorted((s * (CROWN + PANEL - 1), s * (CROWN + PANEL)))
         c += [C('panel_' + side, [-w, Y - 0.5, z0], [w, Y + 0.5, z1], 'brass', 'panel_' + side),
               C('hem_' + side, [-w, Y - 0.5 - HEM, h0], [w, Y - 0.5, h1], 'ribbon', 'panel_' + side)]
+    # In the water clip the panels settle flat together. Layer their corner seams.
+    side_y = Y + 0.0625
     for side in ('l', 'r'):
         s = -1 if side == 'l' else 1
         x0, x1 = sorted((s * CROWN, s * (CROWN + PANEL)))
         h0, h1 = sorted((s * (CROWN + PANEL - 1), s * (CROWN + PANEL)))
-        c += [C('panel_' + side, [x0, Y - 0.5, -w], [x1, Y + 0.5, w], 'brass', 'panel_' + side),
-              C('hem_' + side, [h0, Y - 0.5 - HEM, -w], [h1, Y - 0.5, w], 'ribbon', 'panel_' + side),
-              C('tassel_%s_f' % side, [h0, Y - 0.5 - HEM - 2, -w], [h1, Y - 0.5 - HEM, -w + 1], 'brass', 'tassels_' + side),
-              C('tassel_%s_b' % side, [h0, Y - 0.5 - HEM - 2, w - 1], [h1, Y - 0.5 - HEM, w], 'brass', 'tassels_' + side)]
+        c += [C('panel_' + side, [x0, side_y - 0.5, -w], [x1, side_y + 0.5, w], 'brass', 'panel_' + side),
+              C('hem_' + side, [h0, side_y - 0.5 - HEM, -w], [h1, side_y - 0.5, w], 'ribbon', 'panel_' + side),
+              C('tassel_%s_f' % side, [h0, side_y - 0.5 - HEM - 2, -w], [h1, side_y - 0.5 - HEM, -w + 1], 'brass', 'tassels_' + side),
+              C('tassel_%s_b' % side, [h0, side_y - 0.5 - HEM - 2, w - 1], [h1, side_y - 0.5 - HEM, w], 'brass', 'tassels_' + side)]
     # the cords: white, each modelled straight up from the swivel and turned out to its corner by its bone
     for cn in CORNERS:
         c.append(C('cord_' + cn, [-0.5, S, -0.5], [0.5, S + L, 0.5], 'enamel', 'cord_' + cn))

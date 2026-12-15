@@ -7,10 +7,8 @@ Then: python -I tools/tex/tex.py adopt block/machine/jarred_head.png
 One sheet, 128x80, for the baked plinth (no bones). The jar is the game's, at 1:1.
 
 The value plan: the jar is the subject; under it one brass band on one dark line.
-  The plinth's sides are painted as ONE COUNTER: its front, back and both ends carry the same rows by world height
-  (a b4 lit lip at the top, the b3 field, a b2 row and a b1 foot over the dark kick), with no darker end columns and
-  no end caps, so two or more side by side join into one continuous reception counter. Its top: b3 with a b4 front
-  edge only (no edge along the ends, which would draw a seam between neighbours).
+  Brass trim over teal enamel wraps around the counter. Its bands meet across adjacent display cases.
+  A recessed seat on the counter top locates the cylinder. The engraved plaque stays ivory.
   The plaque: a dark steel backing (s1, a lit s2 top row) round a pale nameplate (e4, one engraved e1 line: the
   monogram does not fit 7x2); the push bell: a brass dome (b4, a b5 glint) on a dark plate.
 """
@@ -32,8 +30,25 @@ def paint(S):
     K.recess(S, 'kick', 'r0')
     p = 'plinth'
     for f in S.faces(p, K.SIDES):
-        f.by_world(lambda c, r, x, y, z: 'b4' if y > 6 else ('b1' if y < 2 else ('b2' if y < 3 else 'b3')))
-    S.face(p, 'up').by_world(lambda c, r, x, y, z: 'b4' if z < -5 else 'b3')
+        # Continuous at both ends. Give the plaque breathing room, with the shadows below the lip.
+        for y, key in enumerate(('b4', 'b2', 't0', 't1', 't1', 't0')):
+            f.row(y, key)
+        if f.side == 'north':
+            f.row(0, 'b5', 2, 5)
+            f.row(1, 'b3', 2, 6)
+            f.row(5, 's0', 4, 13)
+        else:
+            f.row(0, 'b5', 3, 6)
+            f.row(1, 'b3', 2, 6)
+            f.row(3, 't2', 3, 6)
+            f.row(4, 't2', 2, 5)
+    def socket(c, r, x, y, z):
+        if z < -5:
+            return 'b4'
+        if abs(x) > 6 or abs(z) > 6:
+            return 'b2' if abs(x) > 7 else 'b3'
+        return 's1' if abs(x) < 5 and abs(z) < 5 else 't0'
+    S.face(p, 'up').by_world(socket)
     S.face(p, 'down').fill('b1')
     for n in ('plaque_back', 'bell_plate'):
         for f in S.faces(n, K.SIDES):

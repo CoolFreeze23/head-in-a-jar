@@ -1,0 +1,155 @@
+{
+  "site": {
+    "blocks": [
+      [3, 1, 3, "separation_chair", {"facing": "north"}],
+      [3, 1, 4, "galvanic_pile", {"facing": "north"}],
+      [2, 1, 3, "minecraft:barrel", {"facing": "up"}]
+    ],
+    "text": [
+      ["Making room for a Separation Chair", "Abrindo espaço para a Cadeira de Separação"],
+      ["Start with a Galvanic Pile. Leave two blocks of height for it.", "Comece com a Pilha Galvânica. Reserve dois blocos de altura."],
+      ["Face the Pile. Place the chair on the floor against its base.", "De frente para a Pilha, coloque a cadeira no chão, encostada na base."],
+      ["This barrel blocks the tray. Remove it before loading the jar.", "Este barril bloqueia a bandeja. Retire-o antes de colocar o pote."],
+      ["Keep all eight outlined spaces clear for the tray, your feet and the hood.", "Deixe os oito espaços marcados livres para a bandeja, seus pés e a cúpula."],
+      ["Feed ten rotten flesh to the Pile for one operation at default costs.", "Alimente a Pilha com dez carnes podres para uma operação no custo padrão."],
+      ["Watch the chair's bar. Reaching 40,000 FE takes about 100 seconds with no other loads.", "Observe a barra da cadeira. Com a Pilha só para ela, leva cerca de 100 segundos para atingir 40.000 FE."]
+    ]
+  },
+  "separation": {
+    "blocks": [
+      [3, 1, 3, "separation_chair", {"facing": "north"}],
+      [3, 1, 4, "galvanic_pile", {"facing": "north"}]
+    ],
+    "text": [
+      ["Signing Form 27-B", "Como assinar o Formulário 27-B"],
+      ["Want to carry your jar later? Pack a Head Satchel. Use the charged chair empty-handed to sit.", "Quer carregar o pote depois? Leve uma Bolsa de Cabeça. Use a cadeira carregada com a mão vazia para se sentar."],
+      ["Put a Life Support Jar in the top left slot. Watch the tray.", "Coloque o Pote de Suporte Vital no espaço superior esquerdo. Observe a bandeja."],
+      ["Relay Goggles go below the jar. The Collar Cam goes at the top right.", "Os Óculos Retransmissores vão abaixo do pote. A Câmera de Colar vai no canto superior direito."],
+      ["Four bottles of Cranial Saline go below the camera. Check the blade wear.", "Ponha quatro frascos de Soro Craniano abaixo da câmera. Confira o desgaste da lâmina."],
+      ["Hold to sign for two seconds. Sneak in the first five seconds to cancel for a fee.", "Segure o botão por dois segundos para assinar. Agache nos primeiros cinco segundos para cancelar mediante taxa."],
+      ["Your head stays linked. Without a free Cradle nearby, look on the tray.", "Sua cabeça continua conectada. Se não houver um Berço livre por perto, procure na bandeja."]
+    ]
+  },
+  "recovery": {
+    "blocks": [
+      [5, 1, 2, "minecraft:barrel", {"facing": "up"}],
+      [3, 1, 3, "life_support_cradle", {"facing": "north"}],
+      [2, 1, 3, "galvanic_pile", {"facing": "north"}]
+    ],
+    "text": [
+      ["Carrying and docking your head", "Como carregar a cabeça e acomodá-la no Berço"],
+      ["Power a Life Support Cradle by feeding the Galvanic Pile beside it.", "Para dar energia ao Berço de Suporte Vital, abasteça a Pilha Galvânica ao lado."],
+      ["Use two bottles of Cranial Saline on the Cradle to add 500 mB.", "Use dois frascos de Soro Craniano no Berço para adicionar 500 mB."],
+      ["Keep a Head Satchel in your inventory. Right-click your jar with an empty hand.", "Com uma Bolsa de Cabeça no inventário e a mão vazia, clique com o botão direito no seu pote."],
+      ["Dry jars lose integrity. Carry your head to pause saline use and keep a perfect link.", "Potes secos perdem integridade. Carregue a cabeça para poupar soro e manter o sinal perfeito."],
+      ["Right-click the empty Cradle with a free hand to dock your head.", "Com a mão vazia, clique com o botão direito no Berço vazio para acomodar sua cabeça."],
+      ["The Cradle refills your jar. The light on the jar turns green at 25% charge.", "O Berço reabastece o pote. A luz do pote fica verde com 25% de carga."]
+    ]
+  },
+  "modules": {
+    "blocks": [
+      [0, 1, 3, "minecraft:chest", {"facing": "north", "type": "single", "waterlogged": "false"}]
+    ],
+    "text": [
+      ["Driving a jar and opening chests", "Como dirigir um pote e abrir baús"],
+      ["Press Swap (Home by default) to enter your jar. Open the Jar menu with J.", "Use Trocar (Home por padrão) para entrar no pote. Abra o menu do pote com J."],
+      ["Shift-click a Manipulator Arm to fit it. This lets you use blocks.", "Use Shift + clique no Braço Manipulador para instalá-lo. Com ele, você pode usar blocos."],
+      ["Fit Wheels in a second slot to drive the jar.", "Instale as Rodinhas no segundo espaço para dirigir o pote."],
+      ["Put a block of redstone in the feed slot. Both modules need charge.", "Ponha um bloco de redstone no espaço de recarga. Os dois módulos precisam de energia."],
+      ["Close the menu. Lower the Wheels (V by default) and use the movement keys.", "Feche o menu. Baixe as Rodinhas (V por padrão) e use as teclas de movimento."],
+      ["Right-click the chest. The Manipulator Arm opens it.", "Clique com o botão direito no baú para abri-lo com o Braço Manipulador."]
+    ]
+  },
+  "assignments": {
+    "blocks": [
+      [5, 1, 5, "time_clock", {"facing": "north", "lamp": "ready", "cards": "0"}],
+      [5, 1, 1, "minecraft:barrel", {"facing": "up", "open": "false"}],
+      [1, 1, 5, "minecraft:chest", {"facing": "north", "type": "single", "waterlogged": "false"}],
+      [1, 1, 1, "minecraft:farmland", {"moisture": "7"}],
+      [1, 2, 1, "minecraft:wheat", {"age": "7"}],
+      [1, 1, 2, "minecraft:farmland", {"moisture": "7"}],
+      [1, 2, 2, "minecraft:wheat", {"age": "7"}],
+      [1, 1, 3, "minecraft:farmland", {"moisture": "7"}],
+      [1, 2, 3, "minecraft:wheat", {"age": "7"}],
+      [2, 1, 1, "minecraft:farmland", {"moisture": "7"}],
+      [2, 2, 1, "minecraft:wheat", {"age": "7"}],
+      [2, 1, 2, "minecraft:farmland", {"moisture": "7"}],
+      [2, 2, 2, "minecraft:wheat", {"age": "7"}],
+      [2, 1, 3, "minecraft:farmland", {"moisture": "7"}],
+      [2, 2, 3, "minecraft:wheat", {"age": "7"}],
+      [3, 1, 1, "minecraft:farmland", {"moisture": "7"}],
+      [3, 2, 1, "minecraft:wheat", {"age": "7"}],
+      [3, 1, 2, "minecraft:farmland", {"moisture": "7"}],
+      [3, 2, 2, "minecraft:wheat", {"age": "7"}],
+      [3, 1, 3, "minecraft:farmland", {"moisture": "7"}],
+      [3, 2, 3, "minecraft:wheat", {"age": "7"}]
+    ],
+    "text": [
+      ["One Clipboard, five more jobs", "Uma Prancheta, mais cinco tarefas"],
+      ["Bind to a clock. Mark stops, choose a job in the air and print with paper. Post the card here.", "Vincule ao relógio. Marque paradas, escolha a tarefa no ar e imprima com papel. Ponha o cartão no quadro."],
+      ["Sorting needs one Pick-Up. Sneak-use a chest for Drop-Off and set its filter on the Clipboard.", "Triagem usa uma Coleta. Agache e use a Prancheta num baú para Entrega. Defina o filtro no painel."],
+      ["Farming needs a Drop-Off and a field. Mark opposite corners with the Clipboard.", "Lavoura exige uma Entrega e um campo. Marque dois cantos opostos com a Prancheta."],
+      ["For Survey, hire a sniffer first. Mark diggable soil and a Drop-Off for its finds.", "Para Garimpo, contrate um farejador antes. Marque terra para cavar e uma Entrega para os achados."],
+      ["For Security, mark a patrol area or leave it blank. A hired villager can patrol the whole site.", "Para Segurança, marque uma área ou deixe em branco. Um aldeão contratado pode patrulhar todo o local."],
+      ["Contract Sorting needs Vanilla Backport. Hire a copper golem. Mark a regular chest for Drop-Off.", "Triagem Terceirizada exige Vanilla Backport. Contrate um golem de cobre e marque um baú comum para Entrega."]
+    ]
+  },
+  "dispatch": {
+    "blocks": [
+      [5, 1, 5, "time_clock", {"facing": "north", "lamp": "off", "cards": "0"}],
+      [5, 1, 1, "minecraft:barrel", {"facing": "up", "open": "false"}],
+      [1, 1, 4, "minecraft:barrel", {"facing": "up", "open": "false"}]
+    ],
+    "text": [
+      ["Hiring a Delivery Pig", "Como contratar um porco entregador"],
+      ["Hire an adult pig near your Time Clock with a Staff Lanyard.", "Use um Crachá de Funcionário para contratar um porco adulto perto do seu Relógio de Ponto."],
+      ["Pigs work days. Stock the clock's Pay Drawer with one carrot per dawn.", "Porcos trabalham de dia. Deixe na Gaveta de Pagamento do relógio uma cenoura para cada amanhecer."],
+      ["Use a Clipboard on the clock, then on a stocked barrel to mark the Pick-Up.", "Use uma Prancheta no relógio e depois num barril com itens para marcar a Coleta."],
+      ["Sneak and use the Clipboard on a second barrel to mark the Drop-Off.", "Agache-se e use a Prancheta em outro barril para marcar a Entrega."],
+      ["Use the Clipboard in the air. Print a Hauling card with one sheet of paper.", "Use a Prancheta no ar. Imprima um cartão de Transporte com uma folha de papel."],
+      ["Give the card to the pig. It carries one stack at a time.", "Dê o cartão ao porco. Ele leva uma pilha de cada vez."]
+    ]
+  },
+  "research": {
+    "blocks": [
+      [6, 1, 4, "centrifuge", {"facing": "north"}],
+      [5, 1, 4, "galvanic_pile", {"facing": "north", "lamp": "work"}],
+      [4, 1, 4, "dna_sequencer", {"facing": "north"}],
+      [3, 1, 4, "minecraft:crafting_table", {}],
+      [2, 1, 4, "gene_splicer", {"facing": "north"}],
+      [1, 1, 4, "galvanic_pile", {"facing": "north", "lamp": "work"}],
+      [0, 1, 4, "injection_rig", {"facing": "north"}],
+      [2, 1, 1, "minecraft:grass_block", {}],
+      [3, 1, 1, "minecraft:grass_block", {}],
+      [4, 1, 1, "minecraft:grass_block", {}],
+      [5, 1, 1, "minecraft:grass_block", {}],
+      [4, 1, 2, "minecraft:grass_block", {}],
+      [5, 1, 2, "minecraft:grass_block", {}],
+      [4, 2, 2, "minecraft:oxeye_daisy", {}]
+    ],
+    "text": [
+      ["Learn to graze with cow DNA", "Aprenda a pastar com DNA de vaca"],
+      ["Use a Syringe on a healthy cow to draw a Blood Sample.", "Use uma Seringa em uma vaca saudável para coletar uma Amostra de Sangue."],
+      ["Power all four machines. Spin each sample in the Centrifuge for a DNA Fraction and plasma.", "Forneça energia às quatro máquinas. Processe cada amostra na Centrífuga para obter uma Fração de DNA e plasma."],
+      ["Load cow DNA into the Sequencer, then press Auto. Add more until Ruminant Gut reaches 30%.", "Insira DNA de vaca no Sequenciador e aperte Auto. Adicione mais até Pança Ruminante chegar a 30%."],
+      ["Pick Ruminant Gut in the Gene Splicer. Add Bio-Gel and a glass bottle, then press Splice.", "Selecione Pança Ruminante no Emendador de Genes. Adicione Biogel e um frasco de vidro e aperte Emendar."],
+      ["In your body, load the Serum Cassette into the Injection Rig. Press Inject and stand still.", "No seu corpo, coloque o Cartucho de Soro Genético na Estação de Injeção. Aperte Injetar e fique parado."],
+      ["Hungry? Sneak and use a grass block with an empty hand. Each bite restores one food point.", "Com fome? Agache-se e use um bloco de grama com a mão vazia. Cada mordida recupera um ponto de fome."]
+    ]
+  },
+  "garage": {
+    "blocks": [
+      [3, 1, 3, "assembly_gantry", {"facing": "north", "lamp": "off"}],
+      [4, 1, 3, "galvanic_pile", {"facing": "north", "lamp": "off"}]
+    ],
+    "text": [
+      ["Assembling your first Hopper", "Como montar seu primeiro Saltador"],
+      ["Leave three blocks clear above the Assembly Gantry for the Hopper.", "Deixe três blocos livres acima do Pórtico de Montagem para o Saltador."],
+      ["Place a Galvanic Pile against the Gantry. Three rotten flesh yield 12,000 FE in 30 seconds.", "Encoste uma Pilha Galvânica no Pórtico. Três carnes podres geram 12.000 FE em 30 segundos."],
+      ["Open the Gantry and put the Hopper Frame in the top-left slot.", "Abra o Pórtico e coloque a Estrutura do Saltador no espaço superior esquerdo."],
+      ["Fit Hydraulic Legs in the green Legs slot so the Hopper can walk.", "Instale as Pernas Hidráulicas no encaixe verde de Pernas para o Saltador andar."],
+      ["For 10 FE/t on the move, add a Galvanic Stack to the gold Core slot.", "Para gerar 10 FE/t em movimento, instale a Pilha Galvânica Compacta no encaixe dourado do Núcleo."],
+      ["Press Assemble. It costs 10,000 FE and leaves 2,000 FE in the Hopper.", "Aperte Montar. A montagem custa 10.000 FE e sobram 2.000 FE para o Saltador."]
+    ]
+  }
+}

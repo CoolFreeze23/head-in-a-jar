@@ -43,7 +43,7 @@ MODULES['armor_plating'] = dict(
     slot='TORSO', verb='hit',
     bones=[('mount', [0, 0, 0], None, None), ('plate_0', [0, -1.5, -1], 'mount', None), ('plate_1', [0, -5.5, -1], 'mount', None), ('plate_2', [0, -9.5, -1], 'mount', None)],
     cubes=[small_plate(4, 3, 1),
-           C('hanger', [-1, -10, -2], [1, 1, -1], 'dsteel', 'mount'),
+           C('hanger', [-1, -10.125, -1.875], [1, 0.875, -0.875], 'dsteel', 'mount'),
            C('plate_0', [-2.5, -3, -3.0], [2.5, 0, -1], 'steel', 'plate_0'),
            C('rivet_0a', [-2.0, -2.0, -4.0], [-1.0, -1.0, -3.0], 'brass', 'plate_0'),
            C('rivet_0b', [1.0, -2.0, -4.0], [2.0, -1.0, -3.0], 'brass', 'plate_0'),
@@ -60,7 +60,7 @@ HEAVY_OWN = {'armor_plating': dict(
     slot='TORSO', verb='hit',
     bones=[('mount', [0, 0, 0], None, None), ('plate_0', [0, -2.0, -1], 'mount', None), ('plate_1', [0, -7.0, -1], 'mount', None), ('plate_2', [0, -12.0, -1], 'mount', None)],
     cubes=[small_plate(4, 3, 1),
-           C('hanger', [-1, -13, -2], [1, 1, -1], 'dsteel', 'mount'),
+           C('hanger', [-1, -13.125, -1.875], [1, 0.875, -0.875], 'dsteel', 'mount'),
            C('plate_0', [-3.5, -4, -4.0], [3.5, 0, -1], 'steel', 'plate_0'),
            C('rivet_0a', [-3.0, -2.0, -5.0], [-2.0, -1.0, -4.0], 'brass', 'plate_0'),
            C('rivet_0b', [2.0, -2.0, -5.0], [3.0, -1.0, -4.0], 'brass', 'plate_0'),
@@ -168,7 +168,7 @@ MODULES['bio_scanner'] = dict(
            C('ring_l', [-3, -2, -5], [-2, 2, -3], 'brass', 'mount'),
            C('ring_r', [2, -2, -5], [3, 2, -3], 'brass', 'mount'),
            C('face', [-2, -2, -4], [2, 2, -3], 'lamp_g', 'mount'),
-           C('needle_bar', [-0.5, 0, -5], [0.5, 2, -4], 'lens', 'needle')],
+           C('needle_bar', [-0.5, 0, -4.9375], [0.5, 2, -3.9375], 'lens', 'needle')],
     locators=[('fx_scan', [0, 0, -5], 'mount')],
     clips={'sustain': {'length': 12, 'loop': 'loop', 'bones': {
         'needle': {'rotation': [k(0, [0, 0, -60]), k(6, [0, 0, 60], 'easeInOutSine'), k(12, [0, 0, -60], 'easeInOutSine')]},
@@ -207,7 +207,7 @@ MODULES['target_lock'] = dict(
     slot='SENSOR', verb='sustain',
     bones=[('mount', [0, 0, 0], None, None), ('scope', [0, 0, -3], 'mount', None)],
     cubes=[small_plate(4, 4, 2),
-           C('yoke', [-2, -1, -3], [2, 1, -1], 'dsteel', 'mount'),
+           C('yoke', [-2, -1.125, -3], [2, 0.875, -1], 'dsteel', 'mount'),
            C('tube', [-1, -1, -3.5], [1, 6, -1.5], 'steel', 'scope'),
            C('hood', [-1.5, 5.5, -4], [1.5, 6.5, -1], 'dsteel', 'scope'),
            C('reticle', [-0.5, 6.5, -3], [0.5, 7.5, -2], 'lamp_r', 'scope')],
@@ -221,13 +221,16 @@ MODULES['target_lock'] = dict(
 # LEGS (dressings at socket_thigh_l/r and socket_shin_l/r: -Z out of the leg's outer face, +Y up the leg)
 # ==================================================================================================================
 MODULES['spring_heels'] = dict(
+    reuse_uv={'housing_guide': 'brace'},
     slot='LEGS', verb='burst',
     bones=[('mount_thigh', [0, 0, 0], None, None), ('mount_shin', [0, 0, 0], None, None), ('spring', [0, -4, -2], 'mount_shin', None)],
     cubes=[C('brace', [-1.5, -2, -2], [1.5, 2, 0], 'dsteel', 'mount_thigh'),
            C('clamp', [-2, 0, -2], [2, 2, 0], 'dsteel', 'mount_shin'),
-           C('coil_a', [-2, -1, -5], [2, 0, -1], 'yellow', 'spring'),
-           C('coil_b', [-2, -3, -5], [2, -2, -1], 'yellow', 'spring'),
-           C('coil_c', [-2, -5, -5], [2, -4, -1], 'yellow', 'spring'),
+           # The return lip of the shin bracket stays behind the top coil through the kick.
+           C('housing_guide', [-1.5, -3.75, -2.75], [1.5, 0.25, -0.75], 'dsteel', 'mount_shin'),
+           C('coil_a', [-2, -1, -5], [2, 0, -1], 'yellow', 'spring', inflate=0.0625),
+           C('coil_b', [-2, -3, -5], [2, -2, -1], 'yellow', 'spring', inflate=0.0625),
+           C('coil_c', [-2, -5, -5], [2, -4, -1], 'yellow', 'spring', inflate=0.0625),
            C('core', [-0.5, -6, -3.5], [0.5, 1, -2.5], 'bright', 'spring'),
            C('pad', [-2.5, -7, -5.5], [2.5, -6, -0.5], 'rubber', 'spring')],
     locators=[('fx_heel', [0, -7, -3], 'spring')],
@@ -302,7 +305,7 @@ MODULES['arachnid_legs'] = dict(
     slot='LEGS', verb='deploy',
     bones=[('mount_thigh', [0, 0, 0], None, None), ('mount_shin', [0, 0, 0], None, None),
            ('upper', [0, 1, -2], 'mount_thigh', [0, 0, 0]), ('lower', [0, 1, -9], 'upper', [0, 0, 0])],
-    cubes=[C('hub', [-2, -2, -3], [2, 2, 0], 'dsteel', 'mount_thigh'),
+    cubes=[C('hub', [-2, -1.75, -3], [2, 2.25, 0], 'dsteel', 'mount_thigh'),
            C('upper_seg', [-1, 0, -9], [1, 2, -2], 'steel', 'upper'),
            C('knuckle', [-1.5, -0.5, -10], [1.5, 2.5, -8], 'brass', 'upper'),
            C('lower_seg', [-0.5, -9, -9.5], [0.5, 1, -8.5], 'steel', 'lower'),
@@ -416,7 +419,9 @@ def main():
     for name, m in MODULES.items():
         d = os.path.join(HERE, name.replace('_heavy', ''))
         os.makedirs(d, exist_ok=True)
-        offs = M.pack(m['cubes'])
+        reuse = m.get('reuse_uv', {})
+        offs = M.pack([c for c in m['cubes'] if c[0] not in reuse])
+        offs.update({part: offs[source] for part, source in reuse.items()})
         png = os.path.join(d, '%s_placeholder.png' % name)
         M.draw(m['cubes'], offs, png)
         path = os.path.join(d, '%s.bbmodel' % name)

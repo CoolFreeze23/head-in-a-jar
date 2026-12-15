@@ -3,6 +3,7 @@ package com.coolfreeze23.headinajar.clarity;
 import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity;
+import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
@@ -25,6 +26,8 @@ import java.util.Set;
 public final class RecipeDiscovery {
     private RecipeDiscovery() {
     }
+
+    private static final ResourceLocation GANTRY_ACCESS = HeadInAJar.id("workshop/gantry");
 
     // No steel, chair, or previous advancement required to get started. Only one handbook recipe will be loaded.
     private static final Set<String> START = Set.of(
@@ -79,6 +82,17 @@ public final class RecipeDiscovery {
         });
     }
 
+    // In NeoForge 21.1 PlayerAdvancements.award fires AdvancementEarnEvent only inside display().ifPresent.
+    // The invisible workshop marker still gets a progress event, with progress updated before this callback.
+    @SubscribeEvent
+    public static void gantryAccess(AdvancementEvent.AdvancementProgressEvent event) {
+        if (GANTRY_ACCESS.equals(event.getAdvancement().id())
+                && event.getProgressType() == AdvancementEvent.AdvancementProgressEvent.ProgressType.GRANT
+                && event.getAdvancementProgress().isDone() && event.getEntity() instanceof ServerPlayer player) {
+            discover(player, false);
+        }
+    }
+
     @SubscribeEvent
     public static void earned(AdvancementEvent.AdvancementEarnEvent event) {
         var id = event.getAdvancement().id();
@@ -88,10 +102,12 @@ public final class RecipeDiscovery {
                 discover(player, false);
                 // The inventory book only lists 2x2 recipes. Send the table hint on first acquisition,
                 // never on login, recipe backfill, or when the player has already found the chair.
-                if (Memos.sent(player, Memos.Memo.WELCOME) && !Memos.resolved(player, Memos.Memo.FIRST_STEEL)) {
+                if ((Handbook.newEmployee(player) || Memos.sent(player, Memos.Memo.WELCOME))
+                        && !Memos.resolved(player, Memos.Memo.FIRST_STEEL)) {
                     Memos.send(player, Memos.Memo.FIRST_STEEL);
                 }
             }
+            case "powered" -> Memos.firstPileFeed(player);
             case "separated", "gantry", "assembled" -> discover(player, false);
         }
     }
@@ -120,7 +136,7 @@ public final class RecipeDiscovery {
     private static void discover(ServerPlayer player, boolean initialSync) {
         boolean separated = earned(player, "separated") || FormActions.state(player).form() != Form.BODY;
         boolean assembled = earned(player, "assembled");
-        boolean gantry = assembled || earned(player, "gantry");
+        boolean gantry = assembled || earned(player, "gantry") || earned(player, "workshop/gantry");
         boolean steel = separated || gantry || earned(player, "steel");
         var pending = new HashSet<ResourceLocation>();
         var learned = new HashSet<ResourceLocation>();

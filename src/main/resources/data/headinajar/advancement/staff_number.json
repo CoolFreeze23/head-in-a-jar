@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:laboratory",
+  "parent": "headinajar:departments",
   "criteria": {
     "done": {
       "trigger": "headinajar:event",
@@ -19,8 +19,8 @@
       "translate": "advancements.headinajar.staff_number.description"
     },
     "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
   }
 }

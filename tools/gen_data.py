@@ -73,6 +73,13 @@ MODULES = {
 
 EN = {
     'itemGroup.headinajar': 'Head in a Jar',
+    'itemGroup.headinajar.workshop': 'Head in a Jar · Workshop',
+    'itemGroup.headinajar.jars': 'Head in a Jar · Jars & Modules',
+    'itemGroup.headinajar.network': 'Head in a Jar · Relays & Optics',
+    'itemGroup.headinajar.staff': 'Head in a Jar · Personnel',
+    'itemGroup.headinajar.lab': 'Head in a Jar · Genetics',
+    'itemGroup.headinajar.garage': 'Head in a Jar · Mecha Garage',
+    'itemGroup.headinajar.equipment': 'Head in a Jar · Mecha Gear',
     'item.headinajar.life_support_jar': 'Life Support Jar',
     'item.headinajar.reinforced_life_support_jar': 'Reinforced Life Support Jar',
     'item.headinajar.life_support_jar.slots': '%s module slots',
@@ -96,6 +103,13 @@ EN = {
 }
 PT = {
     'itemGroup.headinajar': 'Cabeça no Pote',
+    'itemGroup.headinajar.workshop': 'Cabeça no Pote · Oficina',
+    'itemGroup.headinajar.jars': 'Cabeça no Pote · Potes e módulos',
+    'itemGroup.headinajar.network': 'Cabeça no Pote · Sinal e visão',
+    'itemGroup.headinajar.staff': 'Cabeça no Pote · Pessoal',
+    'itemGroup.headinajar.lab': 'Cabeça no Pote · Genética',
+    'itemGroup.headinajar.garage': 'Cabeça no Pote · Garagem mecha',
+    'itemGroup.headinajar.equipment': 'Cabeça no Pote · Peças de mecha',
     'item.headinajar.life_support_jar': 'Pote de Suporte Vital',
     'item.headinajar.reinforced_life_support_jar': 'Pote de Suporte Vital Reforçado',
     'item.headinajar.life_support_jar.slots': '%s encaixes de módulo',
@@ -199,7 +213,13 @@ import gen_remote_shift; gen_remote_shift.run(EN, PT, write)
 import gen_branch_calls; gen_branch_calls.run(EN, PT)
 import gen_courier_recovery; gen_courier_recovery.run(EN, PT, write)
 import gen_workshops; gen_workshops.run(write)  # item discoveries in the vanilla book
-import gen_field_guide; gen_field_guide.run(EN, PT, write, RES)  # playable vanilla advancement tabs
+import gen_field_guide; gen_field_guide.run(EN, PT, write, RES)  # one vanilla advancement tab
+import gen_training; gen_training.run(EN, PT, write, RES)
+import gen_chair_help; gen_chair_help.run(EN, PT)
+import gen_tooltip_help; gen_tooltip_help.run(EN, PT)
+import gen_machine_help; gen_machine_help.run(EN, PT)
+import gen_discovery; gen_discovery.run(EN, PT)
+import gen_ponder; gen_ponder.run(EN, PT, RES)
 assert set(EN) == set(PT), set(EN) ^ set(PT)
 write('assets/headinajar/lang/en_us.json', EN)
 write('assets/headinajar/lang/pt_br.json', PT)

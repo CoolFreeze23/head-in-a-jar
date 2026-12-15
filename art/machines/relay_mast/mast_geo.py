@@ -57,7 +57,9 @@ def dish(m, bone, cy, half, z_front, bowl_back=2, receiver=False):
     if receiver:
         # a small steel receiver on the back, facing backwards
         m.box('recv_stalk', [-1, cy + 3, pz + 2], [1, cy + 5, pz + 3], 'dsteel', bone)
-        m.box('recv_dish', [-2, cy + 2, pz + 3], [2, cy + 5, pz + 4], 'steel', bone)
+        # Clear both the pole and the offset beacon when the Mk II flinches.
+        gap = 1 / 8
+        m.box('recv_dish', [-2 + gap, cy + 2, pz + 3], [2 + gap, cy + 5, pz + 4], 'steel', bone)
     return pz + 2
 
 
@@ -86,7 +88,9 @@ def model():
 
     # ---- the dish (bone): a collar round the pole, a yoke arm, the dish ----
     m.bone('dish', [0, DISH_Y, 0], code=('rotation',))
-    m.box('collar', [-3, DISH_Y - 2, -3], [3, DISH_Y + 2, 3], 'dsteel', 'dish')
+    # At a quarter turn the tilted collar crosses the cable's back face.
+    gap = 1 / 16
+    m.box('collar', [-3 + gap, DISH_Y - 2, -3], [3 + gap, DISH_Y + 2, 3], 'dsteel', 'dish')
     m.box('yoke', [-2, DISH_Y - 1, -7], [2, DISH_Y + 1, -3], 'dsteel', 'dish')      # v2: 4 wide, runs into the can
     dish(m, 'dish', DISH_Y, 6, -10)
 

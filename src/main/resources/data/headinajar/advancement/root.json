@@ -10,14 +10,31 @@
       "translate": "advancements.headinajar.root.description"
     },
     "frame": "task",
-    "show_toast": true,
+    "show_toast": false,
     "announce_to_chat": false,
     "hidden": false,
     "background": "minecraft:textures/block/white_terracotta.png"
   },
   "criteria": {
     "arrived": {
-      "trigger": "minecraft:tick"
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "headinajar:surgical_steel_blend",
+              "headinajar:surgical_steel_ingot",
+              "headinajar:lens",
+              "headinajar:life_support_jar",
+              "headinajar:galvanic_pile",
+              "headinajar:separation_chair",
+              "headinajar:saline_bottle",
+              "headinajar:collar_cam",
+              "headinajar:relay_goggles"
+            ]
+          }
+        ]
+      }
     }
   }
 }

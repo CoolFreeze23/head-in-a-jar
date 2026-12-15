@@ -41,6 +41,7 @@ public final class Observer {
     public static int ambient;
 
     private final List<String> report;
+    private PonderAudit ponderAudit;
     int window = 20;
     private int nextId = 1;
     private long now;
@@ -286,6 +287,10 @@ public final class Observer {
     void tick(Minecraft mc) {
         now++;
         if (mc.player == null || mc.level == null) return;
+        if (now > 18 && Boolean.getBoolean("headinajar.smoke.ponder")) {
+            if (ponderAudit == null) ponderAudit = new PonderAudit();
+            ponderAudit.tick(mc, report);
+        }
         Snapshot snap = snapshot(mc);
         Obs obs = current();
         if (last != null && obs != null) diff(last, snap, obs);

@@ -193,8 +193,8 @@ def cubes():
         C('flank_rim_b_r', [10, 20, -8], [11, 21, 0], 'enamel', 'torso'),
         C('flank_rim_f_r', [10, 21, -8], [11, 25, -6], 'enamel', 'torso'),
         C('flank_rim_k_r', [10, 21, -2], [11, 25, 0], 'enamel', 'torso'),
-        C('grille_l', [-11, 20, 1], [-10, 25, 7], 'rubber', 'torso'),
-        C('grille_r', [10, 20, 1], [11, 25, 7], 'rubber', 'torso'),
+        C('grille_l', [-11, 20, 1.125], [-10, 25, 7.125], 'rubber', 'torso'),
+        C('grille_r', [10, 20, 1.125], [11, 25, 7.125], 'rubber', 'torso'),
         C('vent_flap_l', [-12, 20, 1], [-11, 25, 7], 'yellow', 'vent_l'),
         C('louvre_1_l', [-13, 21, 1], [-12, 22, 7], 'yellow', 'vent_l'),
         C('louvre_2_l', [-13, 23, 1], [-12, 24, 7], 'yellow', 'vent_l'),
@@ -222,8 +222,8 @@ def cubes():
         C('backbar', [-7, L, 7], [7, L + 2, 9], 'brass', 'restraint'),
         C('hook_l', [-9.5, L - 3, -9.5], [-7.5, L, -7.5], 'brass', 'restraint'),
         C('hook_r', [7.5, L - 3, -9.5], [9.5, L, -7.5], 'brass', 'restraint'),
-        C('knuckle_l', [-10.5, 27.5, 8.5], [-7.5, 30.5, 11.5], 'steel', 'restraint'),
-        C('knuckle_r', [7.5, 27.5, 8.5], [10.5, 30.5, 11.5], 'steel', 'restraint'),
+        C('knuckle_l', [-10.625, 27.5, 8.5], [-7.625, 30.5, 11.5], 'steel', 'restraint'),
+        C('knuckle_r', [7.625, 27.5, 8.5], [10.625, 30.5, 11.5], 'steel', 'restraint'),
         C('clamp_arm_l', [-8, L - 4, -1], [-7, L, 1], 'steel', 'clamp_l'),
         C('clamp_arm_r', [7, L - 4, -1], [8, L, 1], 'steel', 'clamp_r'),
         C('pad_l', [-7, L - 4, -2], [-6, L - 1, 2], 'rubber', 'clamp_l'),
@@ -247,14 +247,14 @@ def cubes():
         # forearm, rubber cuff (the wrist socket)
         cube('shoulder_boss', (-11, -10), (26, 28), (-3, -1), 'dsteel', 'arm')
         cube('shoulder', (-15, -11), (25, 29), (-4.5, 0.5), 'brass', 'arm')
-        cube('upper_arm', (-14.5, -10.5), (21, 25), (-4, 0), 'steel', 'arm')
-        cube('forearm', (-15, -10), (14, 21), (-4.5, 0.5), 'enamel', 'forearm')
+        cube('upper_arm', (-14.5, -10.5), (21, 25), (-4.125, -0.125), 'steel', 'arm')
+        cube('forearm', (-15.125, -10.125), (14, 21), (-4.5, 0.5), 'enamel', 'forearm')
         cube('cuff', (-15.5, -9.5), (13, 15), (-5, 1), 'rubber', 'forearm')
         # leg (unchanged rig): brass hip housing in the dark wheel arch (clear of the flank), steel thigh, a dark
         # knee axle (the gap between segments), a wider brass knee drum, steel shin, steel ankle, rubber foot with a
         # heel spur. Modelled straight down; the rest rotations fold it (knee back)
-        cube('hip_joint', (-9, -5), (18, 24), (-3, 3), 'brass', 'leg')
-        cube('thigh', (-9.5, -4.5), (12, 21), (-2.5, 2.5), 'steel', 'leg')
+        cube('hip_joint', (-9.125, -5.125), (18, 24), (-3, 3), 'brass', 'leg')
+        cube('thigh', (-9.625, -4.625), (12, 21), (-2.5, 2.5), 'steel', 'leg')
         cube('knee_axle', (-9, -5), (11, 12), (-1.5, 1.5), 'dsteel', 'shin')
         cube('knee', (-10, -4), (7, 11), (-2.5, 2.5), 'brass', 'shin')
         cube('shin', (-9, -5), (-4, 7), (-2, 2), 'steel', 'shin')

@@ -2,6 +2,8 @@ package com.coolfreeze23.headinajar.gametest;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.heritage.BranchMap;
+import com.coolfreeze23.headinajar.heritage.TrainingModelBlock;
+import com.coolfreeze23.headinajar.registry.WorkRegistry;
 import com.coolfreeze23.headinajar.heritage.FragmentItem;
 import com.coolfreeze23.headinajar.heritage.PreviousTenants;
 import com.coolfreeze23.headinajar.registry.ArchiveRegistry;
@@ -58,6 +60,45 @@ public class BranchVisitGameTests {
             new BlockPos(9, 1, 7), new BlockPos(3, 1, 7), Direction.NORTH);
     private static final Branch KIOSK = new Branch("returns_kiosk", new BlockPos(21, 4, 12),
             new BlockPos(5, 1, 3), new BlockPos(1, 1, 2), Direction.WEST);
+
+    @GameTest(template = "site34")
+    public static void tryEveryOfficeModelWithoutSpendingTheSample(GameTestHelper h) {
+        for (var room : TrainingModelBlock.Room.values()) {
+            String name = room == TrainingModelBlock.Room.CLINIC ? "field_office" : "field_office_" + room.getSerializedName();
+            place(h, new Branch(name, OFFICE.origin, OFFICE.barrel, OFFICE.gravel, OFFICE.approach));
+            BlockPos desk = OFFICE.origin.offset(6, 2, 7);
+            var state = h.getBlockState(desk);
+            h.assertTrue(state.is(ModRegistry.TRAINING_MODEL.get()) && state.getValue(TrainingModelBlock.ROOM) == room,
+                    "Missing model in " + name);
+            h.assertTrue(h.getBlockEntity(OFFICE.origin.offset(6, 3, 8)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                    && !sign.getFrontText().getMessage(0, false).getString().isBlank(), "Missing plaque in " + name);
+            h.assertBlockPresent(Blocks.BARREL, OFFICE.origin.offset(OFFICE.barrel));
+            var player = h.makeMockServerPlayerInLevel();
+            try {
+                stand(h, player, desk.north(2).below());
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+                h.useBlock(desk, player);
+                h.assertFalse(earned(h, player, "paid_training"), "Wrong sample awarded " + name);
+                ItemStack sample = new ItemStack(switch (room) {
+                    case CLINIC -> Items.ROTTEN_FLESH;
+                    case CANTEEN -> WorkRegistry.STAFF_LANYARD.get();
+                    case RESEARCH -> ModRegistry.SYRINGE.get();
+                    case GARAGE -> ModRegistry.SERVO.get();
+                    case CONTAINMENT -> ModRegistry.LIFE_SUPPORT_JAR.get();
+                });
+                player.setItemInHand(InteractionHand.MAIN_HAND, sample.copy());
+                h.useBlock(desk, player);
+                h.assertTrue(earned(h, player, "paid_training"), "The display did not recognise " + name);
+                h.assertTrue(ItemStack.matches(sample, player.getMainHandItem()), "Lost the sample in " + name);
+                var drops = Block.getDrops(state, h.getLevel(), h.absolutePos(desk), null);
+                h.assertTrue(drops.size() == 1 && drops.getFirst().is(ModRegistry.NEURO_COPPER_WIRE.get()),
+                        "Unexpected salvage in " + name);
+            } finally {
+                player.server.getPlayerList().remove(player);
+            }
+        }
+        h.succeed();
+    }
 
     @GameTest(template = "platform")
     public static void onlyMasterCartographersSellBranchMaps(GameTestHelper h) {
@@ -133,6 +174,9 @@ public class BranchVisitGameTests {
         h.useBlock(at, p);
         h.assertTrue(h.getBlockState(at).getValue(BarrelBlock.OPEN), "could not open " + site.name);
         h.assertTrue(earned(h, p, "branch"), "opening " + site.name + " did not count");
+        // The client uses the chair unlock to retire its one-line steel hint, even when this opened the tab.
+        h.assertFalse(p.getRecipeBook().contains(HeadInAJar.id("separation_chair")),
+                "Visiting " + site.name + " skipped the first steel clue");
         h.assertValueEqual(barrel.countItem(ModRegistry.SURGICAL_STEEL_BLEND.get()), 1, "steel blend");
         h.assertValueEqual(barrel.countItem(Items.PAPER), 1, "branch slip");
         h.assertValueEqual(barrel.countItem(Items.BRUSH), 1, "brush");

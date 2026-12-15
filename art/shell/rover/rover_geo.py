@@ -104,7 +104,8 @@ def cubes():
         w('stem', (5.5, 6.5), (7, 8), (-0.5, 0.5), 'steel', 'strut_')
     c += [
         # ---- the shelf: the cargo drawer's housing; a rubber bumper on its nose; amber reflectors on its back ----
-        C('shelf', [-7, 8, -9], [7, 11, 9], 'enamel', 'body'),
+        # A narrow overhang clears the rails and forks through full boarding compression.
+        C('shelf', [-7, 8, -9], [7, 11, 9], 'enamel', 'body', inflate=0.0625),
         C('shelf_lip', [-7.5, 10.5, -9.5], [7.5, 11.5, 9.5], 'enamel', 'body'),
         C('bumper', [-6, 8, -10], [6, 10, -9], 'rubber', 'buffer'),
         C('drawer_front', [-5, 8.5, 8.5], [5, 10.5, 9.5], 'enamel', 'drawer'),
@@ -133,7 +134,7 @@ def cubes():
         C('handle_post_l', [-5.5, 11, 9], [-4.5, 15, 10], 'steel', 'body'),
         C('handle_post_r', [4.5, 11, 9], [5.5, 15, 10], 'steel', 'body'),
         C('plate', [-3, 10.5, 9.5], [3, 11.5, 10.5], 'brass', 'body'),
-        C('bell', [5.5, 16, 7.5], [8.5, 18, 10.5], 'brass', 'helm'),
+        C('bell', [5.5, 16, 7.5625], [8.5, 18, 10.5625], 'brass', 'helm'),
         # the bicycle lamp (front middle)
         C('lamp_housing', [-1.5, 14, -12], [1.5, 17, -10], 'brass', 'body'),
         C('lamp_lens', [-1, 14.5, -12.5], [1, 16.5, -11.5], 'lens', 'body'),

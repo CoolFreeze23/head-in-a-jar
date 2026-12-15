@@ -27,6 +27,11 @@ public final class ClientHooks {
     private ClientHooks() {
     }
 
+    static void reset() {
+        handshakeEntity = -1;
+        flash = 0;
+    }
+
     public static void startHandshake(int entityId) {
         startHandshake(entityId, 0);
     }
@@ -46,6 +51,7 @@ public final class ClientHooks {
         }
         com.coolfreeze23.headinajar.client.body.HandshakeNotes.start();
         round = 0;
+        flash = 0;
         tick = 0;
         hits = 0;
         pressedThisRound = false;

@@ -193,6 +193,94 @@
    "autouv": 0
   },
   {
+   "uuid": "2a7bd82a-ff2f-5613-8bdc-64c3f159cd73",
+   "name": "housing_guide",
+   "origin": [
+    0.0,
+    -1.75,
+    -1.75
+   ],
+   "color": 0,
+   "type": "cube",
+   "from": [
+    -1.5,
+    -3.75,
+    -2.75
+   ],
+   "to": [
+    1.5,
+    0.25,
+    -0.75
+   ],
+   "box_uv": true,
+   "uv_offset": [
+    4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      2,
+      9,
+      6
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      4,
+      2,
+      6,
+      6
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      11,
+      2,
+      14,
+      6
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      9,
+      2,
+      11,
+      6
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      9,
+      2,
+      6,
+      0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      12,
+      0,
+      9,
+      2
+     ],
+     "texture": 0
+    }
+   },
+   "rescale": false,
+   "locked": false,
+   "light_emission": 0,
+   "render_order": "default",
+   "allow_mirror_modeling": true,
+   "autouv": 0
+  },
+  {
    "uuid": "2cd00045-656d-529d-844a-8670e2bf0983",
    "name": "coil_a",
    "origin": [
@@ -278,7 +366,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "7292425a-9758-5da8-957d-6639eff1e348",
@@ -366,7 +455,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "07979446-cf68-56ff-a50b-4579d6327f04",
@@ -454,7 +544,8 @@
    "light_emission": 0,
    "render_order": "default",
    "allow_mirror_modeling": true,
-   "autouv": 0
+   "autouv": 0,
+   "inflate": 0.0625
   },
   {
    "uuid": "54c271cd-ec76-5886-9f1f-c7748c6b520f",
@@ -743,7 +834,8 @@
       "02063daf-0cd4-5bb6-b0c7-9dac7460625d"
      ]
     },
-    "c4b19f6b-ce37-5142-b243-955def50b013"
+    "c4b19f6b-ce37-5142-b243-955def50b013",
+    "2a7bd82a-ff2f-5613-8bdc-64c3f159cd73"
    ]
   }
  ],

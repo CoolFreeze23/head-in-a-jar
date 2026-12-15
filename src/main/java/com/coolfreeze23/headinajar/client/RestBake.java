@@ -200,6 +200,9 @@ public final class RestBake {
 
         /** Sutherland-Hodgman against y = 1, keeping below or above; 3 to 5 corners into {@code kept}. */
         private static int clip(float[] q, boolean below, float[] kept) {
+            // A whole face on the seam belongs to one cell. The top of the lower part faces up,
+            // the underside of the upper part faces down. Keep shared edges for crossing faces.
+            if (q[1] == 1 && q[10] == 1 && q[19] == 1 && q[28] == 1 && below != (q[7] >= 0)) return 0;
             int k = 0;
             for (int i = 0; i < 4; i++) {
                 int j = (i + 1) % 4;

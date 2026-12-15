@@ -147,8 +147,8 @@ def cubes():
         C('body', [-14, 23, -9], [14, 36, 9], 'enamel', 'torso'),
         C('body_cross', [-12, 22, -11], [12, 35, 11], 'enamel', 'torso'),
         C('belly', [-5, 18, -8], [5, 22, 8], 'dsteel', 'torso'),
-        C('hip_housing_l', [-14, 18, -5], [-6, 22, 5], 'brass', 'hips'),
-        C('hip_housing_r', [6, 18, -5], [14, 22, 5], 'brass', 'hips'),
+        C('hip_housing_l', [-13.875, 18, -5], [-5.875, 22, 5], 'brass', 'hips'),
+        C('hip_housing_r', [5.875, 18, -5], [13.875, 22, 5], 'brass', 'hips'),
         # the jar's seat, the collar's dark base and the brass collar
         C('seat', [-6, 35.4, -6], [6, 36.4, 6], 'dsteel', 'torso'),
         C('collar_base_f', [-8.5, 35.5, -8.5], [8.5, 36.5, -7.5], 'dsteel', 'torso'),
@@ -193,8 +193,8 @@ def cubes():
         C('flank_rim_k_r', [14, 24, -5], [15, 29, -4], 'enamel', 'torso'),
         C('grille_l', [-15, 24, 2], [-14, 31, 9], 'rubber', 'torso'),
         C('grille_r', [14, 24, 2], [15, 31, 9], 'rubber', 'torso'),
-        C('vent_flap_l', [-16, 24, 2], [-15, 31, 9], 'yellow', 'vent_l'),
-        C('vent_flap_r', [15, 24, 2], [16, 31, 9], 'yellow', 'vent_r'),
+        C('vent_flap_l', [-16, 24, 1.875], [-15, 31, 8.875], 'yellow', 'vent_l'),
+        C('vent_flap_r', [15, 24, 1.875], [16, 31, 8.875], 'yellow', 'vent_r'),
         # ---- the jar's clamps: two 3 px brass posts from knuckles on the collar's sides, at the jar's mid-depth,
         # rubber pads pressing the glass just under the lid (above the jar's side pipes). Nothing behind the jar ----
         C('clamp_knuckle_l', [-12, 37.5, -2], [-8, 40.5, 2], 'steel', 'clamp_l'),
@@ -225,7 +225,7 @@ def cubes():
         cube('upper_arm', (-20, -15), (26, 31), (-4, 1), 'enamel', 'arm')
         cube('elbow', (-20.5, -14.5), (25, 27), (-3.5, 0.5), 'dsteel', 'forearm')
         cube('forearm', (-21, -14), (19, 25), (-5, 2), 'brass', 'forearm')
-        cube('cuff', (-21.5, -13.5), (17, 19), (-5.5, 2.5), 'rubber', 'forearm')
+        cube('cuff', (-21.5, -13.5), (17, 19), (-5.625, 2.375), 'rubber', 'forearm')
         cube('palm', (-21.5, -13.5), (11, 17), (-5.5, 2.5), 'dsteel', 'hand')
         cube('knuckles', (-21.5, -13.5), (9, 11), (-5.5, -3.5), 'steel', 'hand')
         cube('fingers', (-21, -14), (7, 12), (-1, 2), 'yellow', 'grip')
@@ -234,7 +234,7 @@ def cubes():
         cube('thigh', (-14.5, -5.5), (13, 29), (-4.5, 4.5), 'steel', 'leg')
         cube('knee_axle', (-14, -6), (11, 13), (-3, 3), 'dsteel', 'shin')
         cube('knee_pad', (-15, -5), (7, 13), (-7, -4), 'brass', 'shin')
-        cube('shin', (-14, -6), (-5, 11), (-4, 4), 'steel', 'shin')
+        cube('shin', (-14.125, -6.125), (-5, 11), (-4, 4), 'steel', 'shin')
         cube('ankle', (-14.5, -5.5), (-7.5, -4.5), (-4.5, 4.5), 'dsteel', 'foot')
         cube('boot', (-15.5, -4.5), (-9, -6), (-10, 7), 'rubber', 'foot')
         cube('toe_cap', (-15, -5), (-9, -7), (-11, -10), 'brass', 'foot')

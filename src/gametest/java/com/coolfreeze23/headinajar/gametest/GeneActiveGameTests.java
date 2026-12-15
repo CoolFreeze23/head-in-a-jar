@@ -450,18 +450,23 @@ public class GeneActiveGameTests {
         Cow cow = host(h, EntityType.COW, FLOOR.north(3), sawyer);
         give(h, cow, Genetics.Target.HOST, Gene.LEVITATION_BOLT);
         ride(h, p, cow);
-        Pig pig = h.spawn(EntityType.PIG, FLOOR.south(2));
+        // Vanilla can turn after just ten ticks. Outside two blocks it excludes the previous
+        // axis, then picks a random detour if the target is straight ahead. A three-block lane
+        // still starts outside direct homing, but reaches it by the earliest possible turn.
+        Pig pig = h.spawn(EntityType.PIG, FLOOR);
         pig.setNoAi(true);
         p.setXRot(-80);
         h.assertTrue("gene.no_target".equals(fire(cow, p)), "a bolt went off at the sky");
         p.lookAt(EntityAnchorArgument.Anchor.EYES, pig.getBoundingBox().getCenter());
         expect(h, null, fire(cow, p), "the bolt did not fire");
         h.assertTrue(GeneEffects.cooldown(cow, 0) == GeneNumbers.BOLT_COOLDOWN, "cooldown " + GeneEffects.cooldown(cow, 0));
-        h.assertTrue(!h.getLevel().getEntitiesOfClass(ShulkerBullet.class, cow.getBoundingBox().inflate(4)).isEmpty(), "no bullet");
+        h.assertTrue(!h.getLevel().getEntitiesOfClass(ShulkerBullet.class, cow.getBoundingBox().inflate(4),
+                shot -> shot.getOwner() == cow).isEmpty(), "no bullet from this host");
         h.succeedWhen(() -> {
             MobEffectInstance lift = pig.getEffect(MobEffects.LEVITATION);
             h.assertTrue(lift != null, "not hit yet");
-            h.assertTrue(lift.getDuration() <= GeneNumbers.BOLT_LEVITATION, "Levitation for " + lift.getDuration() + " ticks");
+            h.assertTrue(lift.getDuration() >= GeneNumbers.BOLT_LEVITATION - 1 && lift.getDuration() <= GeneNumbers.BOLT_LEVITATION,
+                    "Levitation for " + lift.getDuration() + " ticks");
             h.assertTrue(pig.getMaxHealth() - pig.getHealth() > 3.9f, "the bolt did " + (pig.getMaxHealth() - pig.getHealth()));
             pig.discard();
             h.getLevel().getServer().getPlayerList().remove(sawyer);

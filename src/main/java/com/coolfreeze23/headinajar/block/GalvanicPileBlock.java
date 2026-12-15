@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.block;
 
 import com.coolfreeze23.headinajar.Advance;
+import com.coolfreeze23.headinajar.clarity.TakeASeat;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -140,8 +141,10 @@ public class GalvanicPileBlock extends BaseEntityBlock implements com.coolfreeze
                         com.coolfreeze23.headinajar.machine.MachineSounds.pitch("pile.plop", 1, level.random));
                 pile.kit().event(com.coolfreeze23.headinajar.machine.MachineKit.EV_PLOP, 0);
                 // Refusals consume the interaction too. Only fuel that went into the slot counts.
+                ServerPlayer operator = (ServerPlayer) player;
+                // Award the chair first so a working pair never reports a missing connection.
+                TakeASeat.pileChanged(operator, level, pos);
                 Advance.grant(player, "pile_fed");
-                com.coolfreeze23.headinajar.clarity.TakeASeat.pileChanged((ServerPlayer) player, level, pos);
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);

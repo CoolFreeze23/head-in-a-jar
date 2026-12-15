@@ -150,7 +150,10 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
             g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
             if (why != null) g.drawString(font, why, whyX, titleLabelY, 0x902020, false);
         }
-        if (inventoryLabel) g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
+        // One action in place of "Inventory". The mixer gauges and slot borders extend through row 73.
+        Component step = MachineHelp.next(menu, status);
+        if (step != null) drawFitted(g, step, 8, 74, imageWidth - 16, 0x204D45);
+        else if (inventoryLabel) g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
         for (String[] row : wrapped) {
             int x = Integer.parseInt(row[0]), y = Integer.parseInt(row[1]);
             for (var part : font.split(Component.translatable(row[3]), Integer.parseInt(row[2]))) {
@@ -162,8 +165,31 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
             String[] xy = row[0].split(",");
             Object[] args = new Object[row.length - 2];
             for (int i = 2; i < row.length; i++) args[i - 2] = menu.data(Integer.parseInt(row[i]));
-            g.drawString(font, Component.translatable(row[1], args), Integer.parseInt(xy[0]), Integer.parseInt(xy[1]), 0x404040, false);
+            int x = Integer.parseInt(xy[0]);
+            drawFitted(g, Component.translatable(row[1], args), x, Integer.parseInt(xy[1]), imageWidth - x - 6, 0x404040);
         }
+    }
+
+    /** Keep a translated label within its own column, including with wider resource pack fonts. */
+    protected void drawFitted(GuiGraphics g, Component text, int x, int y, int width, int color) {
+        float scale = Math.min(1f, (float) width / Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
+    }
+
+    @Override
+    protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
+        if (hoveredSlot instanceof MachineMenu.MachineSlot && !hoveredSlot.hasItem() && menu.getCarried().isEmpty()) {
+            Component hint = MachineHelp.slot(menu, hoveredSlot.index);
+            if (hint != null) {
+                g.renderTooltip(font, font.split(hint, Math.min(180, width - 24)), mouseX, mouseY);
+                return;
+            }
+        }
+        super.renderTooltip(g, mouseX, mouseY);
     }
 
     @Override

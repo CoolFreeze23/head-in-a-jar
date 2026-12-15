@@ -320,6 +320,12 @@ public final class JarState {
     public void setForm(Form form) {
         if (this.form != form) lastGround = null;
         this.form = form;
+        // Boarding and swapping send the new form immediately, before the next module tick.
+        // A sideways jar skips the host fitting and rolls the first-person camera.
+        if (form != Form.JAR) {
+            wheels = false;
+            tipped = false;
+        }
         dirty = true;
     }
 
@@ -338,6 +344,7 @@ public final class JarState {
 
     public void setModule(int slot, ItemStack stack) {
         modules.set(slot, stack);
+        if (wheels && !fitted(ModuleType.WHEELS)) wheels = false;
         dirty = true;
     }
 

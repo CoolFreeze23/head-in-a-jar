@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.GeneArchive;
 import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.menu.LabMenu;
+import com.coolfreeze23.headinajar.menu.MachineMenu;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -32,7 +33,6 @@ public final class LabScreens {
                 new MachineScreen<>(menu, inv, title).energy(20_000).arrow(72, 35, 1, LabMachines.Centrifuge.TICKS));
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.INJECTION_RIG).get(), (LabMenu menu, Inventory inv, Component title) ->
                 new MachineScreen<>(menu, inv, title).energy(20_000)
-                        .line(22, 56, "gui.headinajar.rig.how")
                         .button(104, 28, 56, 20, "gui.headinajar.rig.inject", LabMachines.InjectionRig.INJECT));
         // the Sequencer with its Staff Directory tab (DirectoryView)
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.DNA_SEQUENCER).get(), DirectoryView.TabbedSequencer::new);
@@ -62,6 +62,7 @@ public final class LabScreens {
         private static final int[] COLOURS = {0xFF55C060, 0xFF3F9BE4, 0xFFE0B030, 0xFFE05050};
         private final List<Integer> calls = new ArrayList<>();
         private int seenSeed = -1;
+        private EntityType<?> seenSpecies;
         // Leave the slot and arrow clear on the left and the panel border clear on the right.
         private static final int INFO_X = 80;
         private static final int INFO_WIDTH = 88;
@@ -92,14 +93,28 @@ public final class LabScreens {
             }
         }
 
+        // Taking a fraction out doesn't reroll its seed. Check the specimen as well, including
+        // on input in case a slot update arrived since the last frame or while reading the Directory.
+        private EntityType<?> syncStrand() {
+            int seed = menu.data(2);
+            EntityType<?> species = GeneticsItems.species(menu.getSlot(0).getItem());
+            if (seed != seenSeed || species != seenSpecies) {
+                seenSeed = seed;
+                seenSpecies = species;
+                calls.clear();
+            }
+            return species;
+        }
+
         private void call(int base) {
+            EntityType<?> species = syncStrand();
             var stack = menu.slots.get(0).getItem();
             // decided here, so said here (the server never hears of a half-called strand)
             if (stack.isEmpty()) {
                 ClientRefusals.local(com.coolfreeze23.headinajar.feedback.Refusals.line("lab.sequencer.empty", Component.translatable("item.headinajar.dna_fraction")));
                 return;
             }
-            if (GeneticsItems.species(stack) == null) {
+            if (species == null) {
                 ClientRefusals.local(com.coolfreeze23.headinajar.feedback.Refusals.line("lab.sequencer.unreadable"));
                 return;
             }
@@ -117,6 +132,8 @@ public final class LabScreens {
 
         @Override
         public boolean keyPressed(int key, int scan, int mods) {
+            if (minecraft.options.keyInventory.isActiveAndMatches(com.mojang.blaze3d.platform.InputConstants.getKey(key, scan)))
+                return super.keyPressed(key, scan, mods);
             int i = "ACGT".indexOf(Character.toUpperCase((char) key));
             if (i >= 0 && key < 128) {
                 call(i);
@@ -128,19 +145,14 @@ public final class LabScreens {
         @Override
         protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
             super.renderLabels(g, mouseX, mouseY);
-            int seed = menu.data(2);
-            if (seed != seenSeed) {
-                seenSeed = seed;
-                calls.clear();
-            }
+            EntityType<?> species = syncStrand();
             var stack = menu.slots.get(0).getItem();
-            EntityType<?> species = GeneticsItems.species(stack);
             if (species == null) {
                 prompt(g, "gui.headinajar.sequencer.insert", 20, 0x404040);
                 return;
             }
             // the strand: called bases solid, the next one blinking, the rest dim
-            int[] bases = LabMachines.Sequencer.bases(seed);
+            int[] bases = LabMachines.Sequencer.bases(seenSeed);
             for (int i = 0; i < bases.length; i++) {
                 int x = INFO_X + i * 7, y = 20;
                 boolean done = i < calls.size(), next = i == calls.size();
@@ -162,7 +174,9 @@ public final class LabScreens {
                 y += 9;
                 if (y > 48) break;
             }
-            if (menu.data(3) == 1) g.drawString(font, Component.translatable("gui.headinajar.sequencer.reading"), 44, 48, 0x206020, false);
+            // Auto stays enabled while stalled. Only advertise a read while it is actually advancing.
+            if (menu.data(3) == 1 && menu.data(menu.statusIndex()) == MachineMenu.RUNNING)
+                drawFitted(g, Component.translatable("gui.headinajar.sequencer.reading"), 22, 20, 53, 0x206020);
         }
     }
 
@@ -188,7 +202,7 @@ public final class LabScreens {
             DEPARTMENTS = List.copyOf(d);
         }
 
-        private static final int ROW_Y = 16, ROW_H = 12, CHIP_X = 20, NAME_X = 47, NAME_W = 63;
+        private static final int ROW_Y = 15, ROW_H = 12, CHIP_X = 20, NAME_X = 47, NAME_W = 63;
         /** Each row's department (an index into {@link #DEPARTMENTS}), or -1 until the row has one. */
         private final int[] department = {-1, -1, -1};
         /** The department the title strip names, and until when (a press shows it for three seconds). */
@@ -341,8 +355,8 @@ public final class LabScreens {
                     g.blit(CHIPS, x, y, 16 * d, pt ? 16 : 0, 12, 12, 256, 32);
                 }
                 if (hovered == i) {
-                    g.fill(x - 1, y - 1, x + 13, y, 0xFFFFFFFF);
-                    g.fill(x - 1, y + 12, x + 13, y + 13, 0xFFFFFFFF);
+                    g.fill(x - 1, y, x + 13, y + 1, 0xFFFFFFFF);
+                    g.fill(x - 1, y + 11, x + 13, y + 12, 0xFFFFFFFF);
                     g.fill(x - 1, y, x, y + 12, 0xFFFFFFFF);
                     g.fill(x + 12, y, x + 13, y + 12, 0xFFFFFFFF);
                 }
@@ -379,15 +393,15 @@ public final class LabScreens {
             }
             int stability = menu.data(5), mutation = menu.data(6), load = menu.data(7);
             int colour = stability >= 60 ? 0x207020 : stability >= 30 ? 0x806010 : 0x902020;
-            g.drawString(font, Component.translatable("gui.headinajar.splicer.stability", stability), 127, 36, colour, false);
-            g.drawString(font, Component.translatable("gui.headinajar.splicer.mutation", mutation), 127, 44, colour, false);
+            drawFitted(g, Component.translatable("gui.headinajar.splicer.stability", stability), 127, 36, 43, colour);
+            drawFitted(g, Component.translatable("gui.headinajar.splicer.mutation", mutation), 127, 45, 43, colour);
             // the load against the lightest thing that can take it: a body (3), a host (6) or a Chimera's ports (8)
             var fits = com.coolfreeze23.headinajar.genetics.Genetics.Target.lightestFor(load);
             Component line = fits == null
                     ? Component.translatable("gui.headinajar.splicer.load_heavy", load, LabMachines.Splicer.MAX_LOAD)
                     : Component.translatable("gui.headinajar.splicer.load_fits", load, fits.loadCap,
                             Component.translatable("gui.headinajar.splicer.target." + fits.name().toLowerCase(java.util.Locale.ROOT)));
-            g.drawString(font, line, 34, 51, fits == null ? 0x902020 : 0x404040, false);
+            drawFitted(g, line, 20, ROW_Y + 3 * ROW_H, 104, fits == null ? 0x902020 : 0x404040);
         }
 
         @Override

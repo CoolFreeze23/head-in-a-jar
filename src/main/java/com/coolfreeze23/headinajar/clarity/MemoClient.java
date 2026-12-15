@@ -1,6 +1,8 @@
 package com.coolfreeze23.headinajar.clarity;
 
 import com.coolfreeze23.headinajar.Config;
+import com.coolfreeze23.headinajar.block.DoloresVoice;
+import com.coolfreeze23.headinajar.client.ChairVoiceClient;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.client.Minecraft;
@@ -41,7 +43,16 @@ public final class MemoClient {
             event.setCanceled(true);
             return;
         }
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(com.coolfreeze23.headinajar.fx.HouseSounds.MEMO_BEEP.get(), 1.0f, 0.8f));
+        // The short bilingual recording is "Thank you." The printed line carries the directions.
+        // Play it on the recipient's pager, never on somebody else's operating chair.
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && ChairVoiceClient.enabled() && event.getMessage().getSiblings().stream()
+                .anyMatch(part -> part.getContents() instanceof TranslatableContents t
+                        && t.getKey().equals(Memos.Memo.PILE_BASE.key()))) {
+            ChairVoiceClient.play(new DoloresVoice.Say(mc.player.blockPosition(), "start", DoloresVoice.BOTH));
+            return;
+        }
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(com.coolfreeze23.headinajar.fx.HouseSounds.MEMO_BEEP.get(), 1.0f, 0.8f));
     }
 
     private static boolean clashesTold;

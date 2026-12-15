@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.client.body;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.client.JarModel;
 import com.coolfreeze23.headinajar.client.JarRenderer;
 import com.coolfreeze23.headinajar.client.fx.Comfort;
 import com.coolfreeze23.headinajar.entity.HeadJarEntity;
@@ -18,6 +19,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -31,6 +33,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The jar's life support, readable by anyone who can see it, drawn inside the glass and on the lid only (the jar's
@@ -179,7 +182,8 @@ public final class JarLife {
         for (int h = 1; h <= LEVELS; h++) {
             MeshDefinition mesh = new MeshDefinition();
             // the same place on the jar's texture as its own fluid: the top row of the sides is the meniscus
-            mesh.getRoot().addOrReplaceChild("fluid", CubeListBuilder.create().texOffs(0, 46).addBox(-4.5f, 23 - h, -4.5f, 9, h, 9), PartPose.ZERO);
+            mesh.getRoot().addOrReplaceChild("fluid", CubeListBuilder.create().texOffs(0, 46)
+                    .addBox(-4.5f, 23 - h, -4.5f, 9, h, 9, JarModel.FLUID_FACES), PartPose.ZERO);
             levels[h] = LayerDefinition.create(mesh, 64, 64).bakeRoot().getChild("fluid");
         }
         MeshDefinition mesh = new MeshDefinition();
@@ -194,7 +198,9 @@ public final class JarLife {
     /** A 2 x 2 px lamp lying on the lid's top face (jar model space: the lid's top at y 11), front right of the valve. */
     private static ModelPart lamp(int v) {
         MeshDefinition mesh = new MeshDefinition();
-        mesh.getRoot().addOrReplaceChild("lamp", CubeListBuilder.create().texOffs(0, v).addBox(2.5f, 10.9f, -4.5f, 2, 0, 2), PartPose.ZERO);
+        // A zero-height decal would otherwise draw both painted faces at exactly the same depth.
+        mesh.getRoot().addOrReplaceChild("lamp", CubeListBuilder.create().texOffs(0, v)
+                .addBox(2.5f, 10.9f, -4.5f, 2, 0, 2, Set.of(Direction.DOWN)), PartPose.ZERO);
         return LayerDefinition.create(mesh, 16, 16).bakeRoot().getChild("lamp");
     }
 

@@ -51,6 +51,30 @@ None is needed. Each hook turns on only when its mod is there.
   Blazing Soul (L_Ender's Cataclysm's Ignis), Atomic Breath (OreSpawn's Godzilla). Creatures from Twilight Forest,
   Friends & Foes and OreSpawn also carry some vanilla genes.
 
+## Ponder
+
+**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Each of the mod’s **190 items** has its own opening lesson. Hover over the item in your inventory and hold **W** or the key shown in its tooltip. Lessons only open on request.
+
+- Use **Ponder’s arrows** to move between linked chapters. The timeline lets you replay a step.
+- Hover over the chapter count to see the route. Open **Recipe** where available and select a highlighted part to learn how to make it. Click the previous item's icon at bottom left to go back. **Esc** closes Ponder.
+- Select a **related item at the top right** to start its lesson.
+- Use the **category buttons on the left** to browse **nine departments**.
+
+The chapters include **eight full demonstrations**. Start with an item below and follow the arrows. Pausing for questions counts as paid training.
+
+| Start with | Full demonstration |
+| --- | --- |
+| Separation Chair | Put the Pile at the back, clear the tray and watch the power reach the chair. |
+| Relay Goggles | Load the four slots, sign Form 27-B and find your head. |
+| Head Satchel | Carry your jar or dock it in a powered Cradle. |
+| Manipulator Arm | Fit Wheels and an arm, charge up and drive to a chest. |
+| Staff Lanyard | Hire a pig, mark a route and send it on a delivery. |
+| Clipboard | Assign sorting, farming, survey and security work. Contract Sorting requires Vanilla Backport. |
+| Syringe | Turn a cow sample into a way to eat grass. |
+| Assembly Gantry | Fit the frame, legs and power supply for a Hopper. |
+
+The development JAR bundles Ponder and Flywheel. It needs NeoForge 21.1.206 or newer for Minecraft 1.21.1 and the usual GeckoLib dependency. No separate guide mod or Create installation is needed.
+
 ## Vanilla Backport (the supplier)
 
 Vanilla Backport brings creatures from newer Minecraft to 1.21.1 under

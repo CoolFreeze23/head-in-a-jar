@@ -47,7 +47,8 @@ public final class ArchiveRegistry {
 
     /** The twelve fragments, numbered, after the rest of the mod's items. */
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() != ModRegistry.TAB.get()) return;
-        for (int n = 1; n <= PreviousTenants.FRAGMENTS; n++) event.accept(FragmentItem.numbered(n));
+        CreativeCatalogue.personnelEntries(event, out -> {
+            for (int n = 1; n <= PreviousTenants.FRAGMENTS; n++) out.accept(FragmentItem.numbered(n));
+        });
     }
 }

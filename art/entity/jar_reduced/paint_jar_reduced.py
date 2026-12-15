@@ -13,7 +13,7 @@ jar_reduced.bbmodel). The look: the Life Support Jar cost-reduced, never to be t
 - The glass, the saline, the valve's copper hand-wheel and the status light are the Life Support Jar's own: their
   colours are read from textures/entity/jar.png, so the two jars hold the same glass and the same saline. The glass:
   a pale rim round each face, clear inside, a shine down its left; its top and bottom (flush with the lid and the base)
-  clear. The saline: a pale meniscus row on its sides, its top in diagonal ripples, its bottom (flush) clear.
+  clear. The saline: a pale meniscus row on its sides, its top rimmed with foam, its bottom (flush) clear.
 At our normal density: one texel to a pixel of the model.
 """
 import hashlib
@@ -77,7 +77,7 @@ def paint():
         elif f.side == 'down':
             f.fill('s1')
         else:
-            f.fill('s3')
+            f.rows(['s0 b3 t1 t0 s2 t0 t1 b2 s0'])
     # the lid: a dark field, a darker rim, the red stencil on top; its edge a step lighter, as the jar's lid edge is
     for f in S.faces('lid'):
         if f.side == 'up':
@@ -94,7 +94,7 @@ def paint():
         elif f.side == 'down':
             f.fill('s1')
         else:
-            f.fill('s4')
+            f.rows(['t0 b3 e4 e3 e3 e3 e2 b2 t0'])
     # the valve: the Life Support Jar's copper hand-wheel, lit on top
     for f in S.faces('valve'):
         f.fill(k('copper_lit') if f.side == 'up' else k('copper'))
@@ -119,7 +119,8 @@ def paint():
         f.col(f.W - 1, k('glass_rim'))
         f.row(0, k('glass_rim'))
         f.row(f.H - 1, k('glass_rim'))
-        f.col(1, k('glass_shine'), 2, 4)
+        f.put(1, 2, k('glass_shine'))
+        f.put(f.W - 2, f.H - 2, 't4@110')
         f.row(1, 'd2')
         if f.side == 'north':
             f.put(5, 1, 'd1')
@@ -130,7 +131,7 @@ def paint():
             continue                       # flush with the base: clear
         f.fill(k('saline'))
         if f.side == 'up':
-            f.by_world(lambda c, r, x, y, z: k('meniscus') if (c + r) % 5 == 0 else None)
+            f.by_world(lambda c, r, x, y, z: k('meniscus') if c in (0, f.W - 1) or r in (0, f.H - 1) else None)
         else:
             f.row(0, k('meniscus'))
     miss = S.missing(clear_ok=('glass', 'fluid'))

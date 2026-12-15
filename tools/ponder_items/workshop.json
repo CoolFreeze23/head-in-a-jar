@@ -1,0 +1,260 @@
+{
+  "surgical_steel_blend": {
+    "title": ["Mix your first batch of steel", "Prepare sua primeira mistura de aço"],
+    "links": ["surgical_steel_ingot", "neuro_copper_wire", "separation_chair"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:iron_ingot", "show", "Put one iron ingot and one bone meal in your inventory grid.", "Coloque um lingote de ferro e uma farinha de osso na grade do inventário."],
+      ["minecraft:crafting_table", "minecraft:charcoal", "feed", "Add one coal or charcoal. Any arrangement works.", "Junte um carvão mineral ou vegetal. A ordem não importa."],
+      ["minecraft:crafting_table", "surgical_steel_blend", "take", "Take the blend. Craft a spare blend with a book for a replacement handbook.", "Pegue a mistura. Combine uma porção extra com um livro para obter outro manual."],
+      ["minecraft:furnace", "surgical_steel_blend", "feed", "Smelt the blend in the top slot. Budget extra fuel for the bottom one.", "Funda a mistura no espaço de cima. Reserve combustível extra para o de baixo."]
+    ]
+  },
+  "surgical_steel_ingot": {
+    "title": ["Unlock the chair recipes", "Desbloqueie as receitas da cadeira"],
+    "links": ["surgical_steel_blend", "surgical_steel_block", "separation_chair"],
+    "steps": [
+      ["minecraft:furnace", "surgical_steel_blend", "feed", "One blend takes 10 seconds in a furnace or 5 in a blast furnace.", "Uma mistura leva 10 segundos na fornalha ou 5 no alto-forno."],
+      ["minecraft:furnace", "surgical_steel_ingot", "take", "Take the ingot to unlock the chair and its parts.", "Pegue o lingote para liberar a cadeira e suas peças."],
+      ["minecraft:crafting_table", "separation_chair", "show", "At a crafting table, show all recipes and search for 27-B.", "Na bancada de trabalho, exiba todas as receitas e procure por 27-B."],
+      ["minecraft:crafting_table", "surgical_steel_block", "success", "The chair takes 17 ingots, nine in one block. Smelt 24 for the full operation.", "A cadeira leva 17 lingotes, nove deles num bloco. Funda 24 para a operação completa."]
+    ]
+  },
+  "surgical_steel_block": {
+    "title": ["Press nine ingots into one block", "Comprima nove lingotes em um bloco"],
+    "links": ["surgical_steel_ingot", "excision_head", "separation_chair"],
+    "steps": [
+      ["minecraft:crafting_table", "surgical_steel_ingot", "feed", "Fill all nine squares with Surgical Steel Ingots.", "Preencha os nove espaços com Lingotes de Aço Cirúrgico."],
+      ["minecraft:crafting_table", "surgical_steel_block", "take", "Set one block aside for the chair. Keep the rest of your steel in ingots.", "Reserve um bloco para a cadeira. Guarde o restante do aço em lingotes."],
+      ["minecraft:crafting_table", "excision_head", "show", "For the Excision Head, put the block directly above the Lens.", "Para o Cabeçote de Excisão, ponha o bloco logo acima da Lente."],
+      ["minecraft:crafting_table", "surgical_steel_ingot", "take", "Made a spare? Put the block alone in your inventory grid to recover nine ingots.", "Fez um bloco a mais? Ponha só o bloco na grade do inventário para recuperar nove lingotes."]
+    ]
+  },
+  "neuro_copper_wire": {
+    "title": ["Wire the first workshop", "Faça os fios da primeira oficina"],
+    "links": ["galvanic_pile", "servo", "booth_console"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:redstone", "show", "Put redstone dust between two copper ingots in a row.", "Coloque pó de redstone entre dois lingotes de cobre na mesma linha."],
+      ["minecraft:crafting_table", "neuro_copper_wire", "take", "Take four wires. Make three batches for the first operation. One wire stays spare.", "Retire quatro fios. Faça três lotes para a primeira operação. Vai sobrar um fio."],
+      ["minecraft:crafting_table", "servo", "show", "Use one wire under each piston for the three Servos. Save three for the console.", "Use um fio sob cada pistão nos três Servos. Reserve três fios para o console."],
+      ["minecraft:crafting_table", "galvanic_pile", "show", "Put two in the Pile recipe. The camera and goggles need three more between them.", "Use dois na receita da Pilha. A câmera e os óculos juntos levam mais três."],
+      ["galvanic_pile", "separation_chair", "power", "The Pile feeds a chair touching its base. No loose wires on the floor, please.", "A Pilha alimenta a cadeira encostada na base. Nada de fios soltos no chão, por favor."]
+    ]
+  },
+  "lens": {
+    "title": ["Cut four lenses for the clinic", "Prepare quatro lentes para a clínica"],
+    "links": ["relay_goggles", "collar_cam", "excision_head"],
+    "steps": [
+      ["minecraft:barrel", "minecraft:amethyst_shard", "take", "Take four shards from a Field Office barrel or mine a full amethyst cluster.", "Pegue quatro fragmentos no barril de uma Filial ou minere um agregado de ametista."],
+      ["minecraft:crafting_table", "minecraft:glass", "show", "Place a shard between two full glass blocks in one row. Panes are too thin.", "Ponha um fragmento entre dois blocos de vidro na mesma linha. Vidraças são finas demais."],
+      ["minecraft:crafting_table", "lens", "take", "Make four Lenses. Save one for the Excision Head and one for the Collar Cam.", "Faça quatro Lentes. Reserve uma para o Cabeçote de Excisão e uma para a Câmera de Colar."],
+      ["minecraft:crafting_table", "relay_goggles", "show", "For Relay Goggles, flank a wire with the other two Lenses.", "Nos Óculos Retransmissores, ponha as duas Lentes restantes nas laterais de um fio."],
+      ["minecraft:crafting_table", "collar_cam", "success", "In the camera recipe, place the Lens directly above the Servo.", "Na receita da câmera, ponha a Lente logo acima do Servo."]
+    ]
+  },
+  "servo": {
+    "title": ["Build three Servos", "Monte três Servos"],
+    "links": ["neuro_copper_wire", "excision_head", "collar_cam"],
+    "steps": [
+      ["minecraft:crafting_table", "neuro_copper_wire", "show", "Put one Neuro-Copper Wire between two Surgical Steel Ingots in a row.", "Ponha um Fio de Neurocobre entre dois Lingotes de Aço Cirúrgico na mesma linha."],
+      ["minecraft:crafting_table", "minecraft:piston", "feed", "Add a regular piston directly above the wire. Leave its sides clear.", "Ponha um pistão comum logo acima do fio. Deixe os lados do pistão livres."],
+      ["minecraft:crafting_table", "servo", "take", "Make three Servos. One goes left of the Lens in the Excision Head.", "Faça três Servos. Um vai à esquerda da Lente no Cabeçote de Excisão."],
+      ["minecraft:crafting_table", "separation_chair", "show", "A second goes between the console and lever in the chair’s bottom row.", "Outro vai entre o console e a alavanca na última linha da receita da cadeira."],
+      ["minecraft:crafting_table", "collar_cam", "success", "Save the third for the middle of the Collar Cam. Your neck will need a view.", "Guarde o terceiro para o centro da Câmera de Colar. Seu pescoço vai querer ver."]
+    ]
+  },
+  "excision_head": {
+    "title": ["Assemble the cutting head", "Monte o cabeçote de corte"],
+    "links": ["surgical_steel_block", "lens", "replacement_blade", "servo"],
+    "steps": [
+      ["minecraft:crafting_table", "lens", "show", "Across the middle row, place a Servo, a Lens and shears, in that order.", "Na linha do meio, coloque um Servo, uma Lente e uma tesoura, nessa ordem."],
+      ["minecraft:crafting_table", "surgical_steel_block", "feed", "Center a Block of Surgical Steel above the Lens. A single ingot is too light.", "Ponha um Bloco de Aço Cirúrgico acima da Lente. Um lingote só é leve demais."],
+      ["minecraft:crafting_table", "minecraft:redstone_block", "feed", "Place a redstone block below the Lens. Keep the four corners empty.", "Coloque um bloco de redstone abaixo da Lente. Deixe os quatro cantos vazios."],
+      ["minecraft:crafting_table", "excision_head", "take", "Take the Excision Head. The chair needs three white wool blocks in all.", "Pegue o Cabeçote de Excisão. A cadeira leva três blocos de lã branca ao todo."],
+      ["minecraft:crafting_table", "separation_chair", "success", "Put the Head between two white wool blocks. The third goes under it.", "Ponha o Cabeçote entre duas lãs brancas. A terceira vai logo abaixo dele."]
+    ]
+  },
+  "booth_console": {
+    "title": ["Build the signing console", "Monte o console de assinatura"],
+    "links": ["neuro_copper_wire", "safety_placard", "separation_chair"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:glass_pane", "show", "Start the top row with a glass pane between two Neuro-Copper Wires.", "Na linha de cima, ponha uma vidraça entre dois Fios de Neurocobre."],
+      ["minecraft:crafting_table", "minecraft:repeater", "feed", "Below it, put a redstone repeater between two Surgical Steel Ingots.", "Logo abaixo, coloque um repetidor de redstone entre dois Lingotes de Aço Cirúrgico."],
+      ["minecraft:crafting_table", "neuro_copper_wire", "feed", "One last wire goes directly below the repeater. Leave both bottom corners empty.", "Um último fio vai logo abaixo do repetidor. Deixe livres os dois cantos de baixo."],
+      ["minecraft:crafting_table", "booth_console", "take", "Take the console. Keep a Servo and a lever handy for the chair.", "Pegue o console. Separe um Servo e uma alavanca para a cadeira."],
+      ["minecraft:crafting_table", "separation_chair", "success", "Start the chair’s bottom row with the console, then the Servo and the lever.", "Comece a última linha da cadeira pelo console, depois ponha o Servo e a alavanca."]
+    ]
+  },
+  "synapse_chip": {
+    "title": ["Move on to advanced electronics", "Avance para a eletrônica avançada"],
+    "links": ["neural_socket", "relay_goggles_mk2", "dna_sequencer"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:quartz", "show", "Save this for upgrades. Your first chair needs no Nether quartz.", "Deixe esta etapa para as melhorias. A primeira cadeira dispensa quartzo do Nether."],
+      ["minecraft:crafting_table", "neuro_copper_wire", "feed", "Lay a Neuro-Copper Wire between two pieces of Nether quartz.", "Ponha um Fio de Neurocobre entre duas unidades de quartzo do Nether."],
+      ["minecraft:crafting_table", "minecraft:lapis_lazuli", "feed", "Put lapis directly below the wire, with a gold ingot on each side.", "Ponha lápis-lazúli logo abaixo do fio, com um lingote de ouro de cada lado."],
+      ["minecraft:crafting_table", "synapse_chip", "take", "Take the chip and check the Mk II goggles recipe for a longer link.", "Pegue o chip e confira a receita dos óculos Mk II para ampliar o alcance."],
+      ["minecraft:crafting_table", "dna_sequencer", "show", "Building a lab? Center the chip in the DNA Sequencer recipe, below a Lens.", "Vai montar um laboratório? Ponha o chip no centro do Sequenciador de DNA, sob uma Lente."]
+    ]
+  },
+  "separation_chair": {
+    "title": ["Build your first chair", "Monte a primeira cadeira"],
+    "links": ["excision_head", "booth_console", "galvanic_pile", "servo"],
+    "steps": [
+      ["minecraft:crafting_table", "excision_head", "show", "Search 27-B. Put the Excision Head between two white wool blocks in the top row.", "Busque 27-B. Na linha de cima, ponha o Cabeçote de Excisão entre duas lãs brancas."],
+      ["minecraft:crafting_table", "surgical_steel_ingot", "feed", "Put white wool in the center with a Surgical Steel Ingot on either side.", "Ponha lã branca no centro com um Lingote de Aço Cirúrgico de cada lado."],
+      ["minecraft:crafting_table", "booth_console", "feed", "Finish the bottom row from left to right with the Booth Console, Servo and lever.", "Complete a última linha da esquerda para a direita com Console da Cabine, Servo e alavanca."],
+      ["galvanic_pile", "separation_chair", "show", "Face the Pile. Aim at the floor by its base. A tick by the bolt means contact.", "De frente para a Pilha, mire no chão junto à base. Um visto no raio confirma o contato."],
+      ["separation_chair", "life_support_jar", "success", "Place the chair. Facing the seat, leave room on your right for the tray.", "Coloque a cadeira. De frente para o assento, deixe espaço à sua direita para a bandeja."]
+    ]
+  },
+  "surgical_wrench": {
+    "title": ["Link a pair of Tesla Nodes", "Conecte dois Nós de Tesla"],
+    "links": ["tesla_node", "neuro_copper_wire", "galvanic_pile"],
+    "steps": [
+      ["minecraft:crafting_table", "neuro_copper_wire", "show", "Center a wire. Add Surgical Steel at top center, middle right and bottom left.", "No centro, um fio. Aço Cirúrgico acima dele, à direita dele e no canto inferior esquerdo."],
+      ["tesla_node", "surgical_wrench", "use", "Use the wrench on the node by your power source first. This one will send.", "Use a chave primeiro no nó junto à fonte de energia. Esse será o transmissor."],
+      ["tesla_node#2", "surgical_wrench", "use", "Use the same wrench on a second node within 16 blocks. Either half works.", "Use a mesma chave no segundo nó a até 16 blocos. Vale qualquer metade do nó."],
+      ["tesla_node#2", "tesla_node", "power", "Watch the spheres turn toward each other. An arc appears when power flows.", "Veja as esferas se virarem uma para a outra. Um arco surge quando a energia passa."],
+      ["tesla_node", "surgical_wrench", "sneak", "To unlink, sneak and use the wrench on the sender. The receiver can’t cancel it.", "Para desfazer, agache e use a chave no transmissor. O receptor não desfaz a conexão."]
+    ]
+  },
+  "replacement_blade": {
+    "title": ["Reset a worn blade", "Troque a lâmina gasta"],
+    "links": ["separation_chair", "self_righting_gyro", "collar_cam"],
+    "steps": [
+      ["separation_chair", "separation_chair", "show", "Over 80% wear? Repeat patients risk an upside-down view and 10% less cam range.", "Desgaste acima de 80%? Quem volta pode perder 10% de alcance e ver tudo de cabeça para baixo."],
+      ["minecraft:crafting_table", "minecraft:diamond", "feed", "Combine one diamond and two Surgical Steel Ingots in any order.", "Combine um diamante com dois Lingotes de Aço Cirúrgico em qualquer ordem."],
+      ["separation_chair", "replacement_blade", "use", "Wait for the chair to finish, then use the new blade on the chair itself.", "Espere a operação terminar e use a lâmina nova na própria cadeira."],
+      ["separation_chair", "replacement_blade", "success", "Wear returns to zero. If it was already zero, you keep the spare.", "O desgaste volta a zero. Se já estava em zero, a lâmina reserva continua com você."]
+    ]
+  },
+  "glass_patch": {
+    "title": ["Mend your jar before the next hit", "Conserte o pote antes do próximo golpe"],
+    "links": ["life_support_jar", "life_support_cradle", "head_satchel"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:glass_pane", "feed", "Combine a glass pane and a slimeball. The two inventory slots can be anywhere.", "Junte uma vidraça e uma bola de slime em quaisquer dois espaços da grade do inventário."],
+      ["@jar", "glass_patch", "use", "From your body, use a patch on your own head after setting it down.", "No corpo, ponha sua cabeça no chão e use um remendo nela."],
+      ["@jar", "glass_patch", "feed", "As a jar, open the Jar menu (J). Feed a patch to repair up to five glass points.", "Como pote, abra o Menu do pote (J). Um remendo no alimentador restaura até cinco pontos."],
+      ["life_support_cradle", "life_support_cradle", "success", "Out of patches? A powered Cradle repairs one glass point every ten seconds.", "Sem remendos? Um Berço com energia recupera um ponto de vidro a cada dez segundos."]
+    ]
+  },
+  "galvanic_pile": {
+    "title": ["Power a chair with rotten flesh", "Alimente a cadeira com carne podre"],
+    "links": ["neuro_copper_wire", "separation_chair", "leyden_jar"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:copper_ingot", "feed", "Fill both outer columns with copper ingots. Center rotten flesh or a spider eye.", "Encha as colunas externas de lingotes de cobre. No centro, carne podre ou olho de aranha."],
+      ["minecraft:crafting_table", "neuro_copper_wire", "feed", "Put a wire above and below the core. Fuel comes later.", "Ponha um fio acima e outro abaixo do núcleo. O combustível vem depois."],
+      ["galvanic_pile", "galvanic_pile", "show", "Leave two blocks of height. Set the chair against the lower half of the Pile.", "Deixe dois blocos de altura. Encoste a cadeira na metade de baixo da Pilha."],
+      ["galvanic_pile", "minecraft:rotten_flesh", "use", "Split off ten more rotten flesh and use them on the Pile. It takes all that fits.", "Separe mais dez carnes podres e use na Pilha. Ela aceita tudo o que couber."],
+      ["separation_chair", "separation_chair", "power", "With only the chair connected, its bar reaches 40,000 FE in about 100 seconds.", "Com só a cadeira ligada, a barra dela chega a 40.000 FE em cerca de 100 segundos."]
+    ]
+  },
+  "treadmill": {
+    "title": ["Put a host on the clock", "Ponha o hospedeiro para trabalhar"],
+    "links": ["surgical_saw", "embalming_fluid", "leyden_jar"],
+    "steps": [
+      ["treadmill", "treadmill", "show", "Place the belt like a bed. It needs two free floor spaces in a row.", "Coloque a esteira como uma cama. Ela precisa de dois espaços livres em linha no chão."],
+      ["treadmill", "leyden_jar", "show", "Put a Leyden Jar beside the end you clicked. The console marks the far end.", "Ponha uma Garrafa de Leyden ao lado da ponta onde clicou. O painel fica na outra ponta."],
+      ["@host", "life_support_jar", "move", "As a jar, ride a headless cow onto the belt. Staff with heads take the stairs.", "No pote, leve uma vaca sem cabeça à esteira. Quem tem cabeça usa a escada."],
+      ["treadmill", "treadmill", "power", "Stop on the belt. Sneak to dismount. A fresh cow earns 10 FE per tick on the job.", "Pare na esteira. Agache para descer. Uma vaca fresca em serviço gera 10 FE por tick."],
+      ["treadmill", "embalming_fluid", "warn", "Check the belt empty-handed. Embalm the host first to prevent double decay.", "Consulte a esteira com a mão vazia. Embalsame o corpo antes para evitar o desgaste em dobro."]
+    ]
+  },
+  "charging_dock": {
+    "title": ["Recharge a jar on the Dock", "Recarregue o pote na Base"],
+    "links": ["galvanic_pile", "head_satchel", "life_support_cradle"],
+    "steps": [
+      ["galvanic_pile", "minecraft:rotten_flesh", "use", "Fuel a Pile. Leave space beside its base for a two-block-tall Dock.", "Abasteça a Pilha. Ao lado da base, deixe dois blocos de altura para a Base de Recarga."],
+      ["charging_dock", "charging_dock", "power", "Set down the Dock. Use it with an empty hand to check its stored energy.", "Coloque a Base de Recarga. Use a mão vazia para consultar a energia armazenada."],
+      ["charging_dock", "head_satchel", "show", "Carrying your head? Use the Dock to set your head down on the plate.", "Está carregando a cabeça? Use a Base para deixar a cabeça sobre a plataforma."],
+      ["@jar", "life_support_jar", "move", "In jar form, stand on the plate. It delivers up to 500 FE per tick.", "Na forma de pote, suba na plataforma. Ela fornece até 500 FE por tick."],
+      ["charging_dock", "charging_dock", "success", "Watch the needle rise. The bell means full. Switch down early? Check the Pile.", "A agulha sobe. O sino avisa que a carga está completa. A chave baixou cedo? Confira a Pilha."]
+    ]
+  },
+  "saline_mixer": {
+    "title": ["Mix four bottles in one batch", "Prepare quatro frascos de uma vez"],
+    "links": ["galvanic_pile", "saline_bottle", "cranial_saline_bucket"],
+    "steps": [
+      ["saline_mixer", "saline_mixer", "show", "Allow two blocks of height. Place the Mixer against a fueled Pile’s base.", "Reserve dois blocos de altura para o Misturador e abasteça-o com uma Pilha ao lado."],
+      ["saline_mixer", "minecraft:water_bucket", "use", "Pour in one water bucket. Open the Mixer with an empty hand.", "Despeje um balde de água. Abra o Misturador com a mão vazia."],
+      ["saline_mixer", "minecraft:kelp", "feed", "Load sugar, kelp and redstone dust. Dried kelp works. Save seagrass for crafting.", "Ponha açúcar, alga fresca ou seca e pó de redstone. Guarde a erva marinha para a bancada."],
+      ["saline_mixer", "minecraft:glass_bottle", "feed", "Supply four glass bottles. A batch needs 2,000 FE and about ten seconds.", "Coloque quatro frascos de vidro. Uma leva consome 2.000 FE em cerca de dez segundos."],
+      ["saline_mixer", "saline_bottle", "take", "Look for the raised flag. Collect the four bottles for one chair operation.", "Fique de olho na bandeirinha. Quando subir, retire os quatro frascos para uma operação."]
+    ]
+  },
+  "cranial_saline_bucket": {
+    "title": ["Fill a Cradle from the Mixer", "Abasteça o Berço pelo Misturador"],
+    "links": ["saline_mixer", "life_support_cradle", "saline_bottle"],
+    "steps": [
+      ["saline_mixer", "minecraft:water_bucket", "use", "Add a water bucket to a powered Mixer. Supply sugar, kelp and redstone dust.", "Despeje um balde de água no Misturador com energia. Adicione açúcar, alga e pó de redstone."],
+      ["saline_mixer", "minecraft:glass_bottle", "warn", "Leave the bottle slot empty so a full batch of saline collects in the tank.", "Deixe o espaço de frascos vazio para acumular uma leva inteira de soro no tanque."],
+      ["saline_mixer", "minecraft:bucket", "use", "At 1,000 mB of saline, use the empty bucket on the Mixer to fill it.", "Ao chegar a 1.000 mB de soro, use o balde vazio no Misturador para enchê-lo."],
+      ["life_support_cradle", "cranial_saline_bucket", "use", "Use the full bucket on the Cradle. One bucket fills a quarter of its tank.", "Use o balde cheio no Berço. Um balde enche um quarto do tanque."],
+      ["life_support_cradle", "life_support_cradle", "success", "Watch the bag fill. Add power to refill a docked jar automatically.", "Veja a bolsa encher. Ligue o Berço à energia para reabastecer o pote acomodado."]
+    ]
+  },
+  "saline_bottle": {
+    "title": ["Bottle enough saline for one chair", "Faça soro para uma operação"],
+    "links": ["separation_chair", "suture_kit", "saline_mixer"],
+    "steps": [
+      ["minecraft:water_cauldron", "minecraft:glass_bottle", "use", "Use two glass bottles on water. Each water bottle starts a separate batch.", "Encha dois frascos de vidro com água. Cada um inicia uma receita separada."],
+      ["minecraft:crafting_table", "minecraft:kelp", "feed", "Combine one water bottle with sugar, redstone dust and kelp or seagrass.", "Combine um frasco de água com açúcar, pó de redstone e alga ou erva marinha."],
+      ["minecraft:crafting_table", "saline_bottle", "take", "Take two bottles of Cranial Saline. Repeat with the second water bottle.", "Retire dois frascos de Soro Craniano. Repita com o segundo frasco de água."],
+      ["separation_chair", "saline_bottle", "feed", "Load all four bottles below the Collar Cam. One thirsty patient, one operation.", "Ponha os quatro frascos sob a Câmera de Colar. Um paciente sedento, uma operação."],
+      ["minecraft:crafting_table", "suture_kit", "show", "For the trip home, make a third batch and use one bottle in a Suture Kit.", "Para a volta, faça uma terceira leva e use um frasco na receita do Kit de Sutura."]
+    ]
+  },
+  "nutrient_broth_bucket": {
+    "title": ["Put lunch on the payroll", "Inclua o almoço na folha de pagamento"],
+    "links": ["jarred_head", "cerebral_array", "employee_mount"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:beetroot_soup", "feed", "Combine beetroot soup, mushroom stew, a water bucket and sugar in any order.", "Misture sopa de beterraba, ensopado de cogumelos, um balde de água e açúcar em qualquer ordem."],
+      ["minecraft:crafting_table", "nutrient_broth_bucket", "take", "Take the broth. It feeds staff. Your own jar still takes saline.", "Pegue o caldo. Ele alimenta a equipe. Seu próprio pote continua precisando de soro."],
+      ["jarred_head", "nutrient_broth_bucket", "use", "Use the bucket on a trophy head’s plinth. The first lunch hires the head.", "Use o balde no pedestal de uma cabeça-troféu. O primeiro almoço contrata a cabeça."],
+      ["jarred_head", "minecraft:bucket", "take", "You get the bucket back. A full bowl lasts three in-game days at the usual rate.", "Você recebe o balde de volta. No ritmo normal, uma tigela cheia dura três dias de jogo."]
+    ]
+  },
+  "leyden_jar": {
+    "title": ["Bank power for the next shift", "Guarde energia para o próximo turno"],
+    "links": ["galvanic_pile", "charging_dock", "tesla_node"],
+    "steps": [
+      ["galvanic_pile", "minecraft:rotten_flesh", "use", "Feed the Pile before the next shift. You can store spare energy in a Leyden Jar.", "Abasteça a Pilha antes do próximo turno. Guarde a energia que sobrar na Garrafa de Leyden."],
+      ["leyden_jar", "leyden_jar", "show", "Leave two blocks of height beside the Pile and place the battery against its base.", "Reserve dois blocos de altura junto à Pilha e encoste a bateria na base dela."],
+      ["leyden_jar", "leyden_jar", "power", "The windows light up in stages. Use an empty hand to check the 250,000 FE reserve.", "As janelas acendem por etapas. Consulte com a mão vazia a reserva de até 250.000 FE."],
+      ["charging_dock", "charging_dock", "power", "A Dock against the battery’s base can charge jars after the fuel runs out.", "Uma Base de Recarga junto à bateria carrega potes mesmo depois de acabar o combustível."],
+      ["leyden_jar", "leyden_jar", "warn", "Leave each battery its own feed. One Leyden Jar never charges another.", "Dê a cada bateria uma fonte de energia. Uma Garrafa de Leyden nunca carrega outra."]
+    ]
+  },
+  "tesla_node": {
+    "title": ["Send energy across a gap", "Transmita energia à distância"],
+    "links": ["surgical_wrench", "galvanic_pile", "charging_dock"],
+    "steps": [
+      ["tesla_node", "tesla_node", "show", "Place the first Node beside the base of a fueled Galvanic Pile.", "Coloque o primeiro Nó junto à base de uma Pilha Galvânica abastecida."],
+      ["tesla_node#2", "tesla_node", "show", "Set the receiver within 16 blocks. Both Nodes need two blocks of height.", "Instale o receptor a até 16 blocos. Os dois Nós precisam de dois blocos de altura."],
+      ["tesla_node", "surgical_wrench", "use", "Use a Surgical Wrench on the Node by the Pile to choose the sender.", "Use a Chave Cirúrgica no Nó junto à Pilha para escolher o transmissor."],
+      ["tesla_node#2", "surgical_wrench", "use", "Click the receiver with the same wrench. The link loses 5% of the power sent.", "Use a mesma chave no receptor. A conexão perde 5% da energia enviada."],
+      ["charging_dock", "charging_dock", "power", "Place a Dock against the receiver’s base. Look for the arc while power flows.", "Encoste a Base de Recarga na base do receptor. Veja o arco enquanto a energia passa."]
+    ]
+  },
+  "safety_placard": {
+    "title": ["Post the company rules", "Afixe as normas da empresa"],
+    "links": ["surgical_steel_ingot", "treadmill", "separation_chair"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:black_dye", "show", "Put black dye above a Surgical Steel Ingot in the center column.", "Ponha corante preto sobre um Lingote de Aço Cirúrgico na coluna central."],
+      ["minecraft:crafting_table", "minecraft:yellow_dye", "feed", "Fill both sides of both rows with yellow dye. Take four placards.", "Complete os dois lados das duas fileiras com corante amarelo. Retire quatro placas."],
+      ["safety_placard", "safety_placard", "show", "Hang a placard on a solid wall where staff can see it.", "Pendure uma placa em uma parede sólida à vista da equipe."],
+      ["safety_placard", "safety_placard", "use", "Use the board empty-handed to cycle notices. Read them above your hotbar.", "Use a mão vazia na placa para mudar o aviso. Leia o texto acima da barra rápida."],
+      ["safety_placard", "safety_placard", "success", "Keep cycling to return to the first rule. Compliance remains voluntary.", "Continue até voltar à primeira norma. O cumprimento continua voluntário."]
+    ]
+  },
+  "oil_tap": {
+    "title": ["Draw an oil sample from a golem", "Colete óleo de um golem"],
+    "links": ["blood_sample", "centrifuge", "dna_fraction"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:bucket", "show", "Center a bucket. Put Surgical Steel Ingots at top left and bottom right.", "Ponha um balde no centro e Aço Cirúrgico nos cantos superior esquerdo e inferior direito."],
+      ["@iron_golem", "oil_tap", "use", "In your body, use the Oil Tap on a healthy iron golem. The draw does no damage.", "No seu corpo, use a Torneira de Óleo em um golem de ferro saudável. A coleta não causa dano."],
+      ["@iron_golem", "blood_sample", "take", "Hover over the Blood Sample and look for Golem Frame. Even oil goes to this lab.", "Confira a Amostra de Sangue. Procure o gene Estrutura de Golem. Até o óleo passa por aqui."],
+      ["centrifuge", "blood_sample", "feed", "Put the sample in a powered Centrifuge. Allow eight seconds for the spin.", "Ponha a amostra na Centrífuga com energia. Aguarde oito segundos de rotação."],
+      ["centrifuge", "dna_fraction", "take", "Collect the DNA Fraction and Plasma Vial. Read the fraction in a DNA Sequencer.", "Recolha a Fração de DNA e o Frasco de Plasma. Leia a fração no Sequenciador de DNA."]
+    ]
+  }
+}

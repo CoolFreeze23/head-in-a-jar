@@ -1,15 +1,9 @@
 {
   "criteria": {
     "sample": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "headinajar:event",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "headinajar:dna_fraction"
-            ]
-          }
-        ]
+        "event": "gene_read"
       }
     }
   },

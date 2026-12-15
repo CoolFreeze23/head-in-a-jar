@@ -18,8 +18,7 @@ Bones (7; everything else is baked):
     hour_hand    pivot (0, 11, -3);       rotation Z, keyed in `dial` (seeked to the day; 24-hour dial, noon up)
     minute_hand  pivot (0, 11, -4);       rotation Z, keyed in `minute` (seeked to the hour; jumps once a minute)
     card         pivot (-6, 9.5, 1);      position X, keyed in `punch` (the time card out, in, shown and kept)
-    lever        pivot (-7.5, 13.5, 3);   rotation X, keyed in `punch` (-26 = down; at -30 the grip would touch the
-                                          throat)
+    lever        pivot (-7.5, 13.5, 3);   rotation X, keyed in `punch` (-23 = down, just clear of the throat)
     bell         pivot (-4, 17, 1);       rotation X and Z, keyed in `punch` (a shiver) and `ding` (a ring)
     plunger      pivot (-4, 19, 1);       child of bell; position Y, keyed in `punch` and `ding`
     strike_card  pivot (-4, 17, -6);      child of bell; HIDDEN in 0.7.0 (the renderer hides it; 0.7.2 shows it),

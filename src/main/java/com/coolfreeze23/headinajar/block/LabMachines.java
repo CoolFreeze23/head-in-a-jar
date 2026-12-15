@@ -488,7 +488,9 @@ public final class LabMachines {
                     right = Math.min(BASES, right + 1);
                 }
                 // a read by hand is filed in the caller's name (0.8.2; an auto-read stays the machine's)
-                read(player.serverLevel(), 0.5f + 0.5f * right / BASES, player.getGameProfile().getName());
+                if (read(player.serverLevel(), 0.5f + 0.5f * right / BASES, player.getGameProfile().getName())) {
+                    com.coolfreeze23.headinajar.Advance.grant(player, "gene_read");
+                }
                 tell(player, Component.translatable("message.headinajar.called", right, BASES));
                 return true;
             }

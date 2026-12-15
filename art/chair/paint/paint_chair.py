@@ -8,7 +8,11 @@ texture manifest as `painted`). No randomness: every pixel comes from a rule wri
     python -I art/chair/paint/paint_chair.py --debug DIR     # face-orientation test sheet (not for the mod)
 
 It reads the cubes, sizes and box-UV offsets from `art/chair/separation_chair.bbmodel` (read only) and the colours
-from `art/palette.json` (set A, the default; B and C come from `tex.py swap`).
+from `art/palette.json` (house set D).
+
+The brass strip separates the dark plinth from the petrol vinyl. Ivory
+ceramic and a copper cap frame the open centre. The signal and warning yellow remain
+functional colours. Geometry, the scan line and all twelve lamp pixels keep their UVs.
 
 Box-UV conventions used here (checked against the baked block model the integrator exported, and on renders):
 side faces (east, north, west, south) are seen from outside with column 0 on the viewer's left and row 0 at the top;
@@ -232,78 +236,80 @@ def brushed_column(f, light, dark, streaks=(), bands=()):
 # ------------------------------------------------------------------------------------------ the parts
 
 def paint_base():
-    # rubber feet: matte, the top step only along the upper edge
     for n in ('foot_fl', 'foot_fr', 'foot_bl', 'foot_br'):
-        for f in faces(n, SIDES):
-            f.fill('r1')
+        plain(n, 'r1', SIDES)
         plain(n, 'r2', ('up',))
-        plain(n, 'r0', ('down',))
+        plain(n, 'r0')
+    Face('foot_fl', 'north').put(1, 0, 'r3')   # wear on one exposed toe
 
-    # plinth: company steel (darker and bluer than iron); the 1 px edge lit at its left end, dark at its right
+    # The frame is painted steel. The raised front lip wears through to bare metal near the footrest.
     for f in faces('plinth', SIDES):
         f.fill('s2')
-        f.put(0, 0, 's3')
-        f.put(1, 0, 's3')
-        f.put(f.W - 1, 0, 's1')
+        f.row(0, 's3', 0, 3)
+        f.row(0, 's1', 11)
+    Face('plinth', 'north').row(0, 's4', 2, 4)
     put, xs, zs = top('plinth')
     for x in xs:
         for z in zs:
-            k = 's2'
+            k = 's0'     # contact shadow of the pedestal
             if z == -7 or x == -7:
                 k = 's3'
-            if z == 6 or x == 6:
+            elif z == -6 or x == -6:
+                k = 's2'
+            elif z >= 3 or x >= 5:
                 k = 's1'
             put(x, z, k)
-    for x in range(-5, 0):          # brushed streaks along the exposed margins
-        put(x, -6, 's3')
-    for z in range(-4, 1):
-        put(-6, z, 's3')
-    for (x, z) in ((-6, -6), (4, -6)):     # a pair of rivets at the front corners: lit head, shadow below-right
-        put(x, z, 's4')
-        put(x + 1, z + 1, 's1')
+    for x in (-6, 5):
+        put(x, -6, 's4')
+        put(x + 1, -5, 's0')
     plain('plinth', 's0')
+    plain('pedestal', 's0', SIDES + ('up', 'down'))
 
-    for f in faces('pedestal'):     # in shadow under the seat
-        f.fill('s1')
-
-    # seat trim: a 1 px brass band
     brass('seat_trim')
     plain('seat_trim', 'b1', ('up',))
+    for f in faces('seat_trim', SIDES):
+        f.put(0, 0, 'b2')
+        f.put(f.W - 1, 0, 'b1')
 
-    # seat cushion: rubber-black vinyl in three channels running front to back, piped along the front edge
+    # Upholstery. Two stitched channels continue from the inset pad down to the front piping.
+    # A short broken reflection follows the bolt of vinyl. Keep the darker rear half in the
+    # backrest's shadow, with the lip at the front of the cushion catching the overhead lamp.
     put, xs, zs = top('seat')
-    seams = (-3, 2)
     for x in xs:
         for z in zs:
-            k = 'r2'
-            if x in seams:
-                k = 'r1'
-            elif x - 1 in seams or x == -7:
-                k = 'r3'
-            if z == -7:
-                k = 'r3'
-            if z == 1:
-                k = 'r1'
+            k = 't1'
+            if x in (-7, -3, 2, 6) or z == 1:
+                k = 't0'
+            elif z == -7 or (x in (-6, -2, 3) and z in (-6, -5, -4)):
+                k = 't2'
             put(x, z, k)
+    for x, z in ((3, -7), (4, -7), (0, -6), (1, -6), (0, -5), (-1, -5)):
+        put(x, z, 't3' if z == -7 else 't2')
     for f in faces('seat', SIDES):
-        f.row(0, 'r3')
-        f.row(1, 'r2')
-        f.put(f.W - 1, 1, 'r1')
+        f.row(0, 't1')
+        f.row(1, 't0')
+    Face('seat', 'north').rows([
+        't1 t2 t2 t1 t0 t1 t2 t1 t1 t0 t1 t1 t1 t0',
+        't0 t0 t0 t0 r1 t0 t0 t0 t0 r1 t0 t0 t0 t0',
+    ])
     plain('seat', 'r1')
 
-    # footrest: a ribbed rubber footplate, ribs across the foot, stopping 1 px short of the ends
+    # Cast rubber footplate. Two worn ribs and a recessed channel between the brass end caps.
     put, xs, zs = top('footrest')
-    prof = {-8: 'r2', -9: 'r1', -10: 'r3', -11: 'r1', -12: 'r3'}
     for x in xs:
         for z in zs:
-            k = prof[z]
-            if x in (-7, 6) and z != -12:
-                k = 'r2'
+            k = {-8: 'r1', -9: 'r3', -10: 'r1', -11: 'r3', -12: 'r2'}[z]
+            if x in (-7, 6):
+                k = 's2'
+            elif x in (-6, 5):
+                k = 's0'
             put(x, z, k)
+    for x in (2, 3, -4):
+        put(x, -11, 's2')
     for f in faces('footrest', SIDES):
-        f.fill('r2')
-        f.put(0, 0, 'r3')
-        f.put(f.W - 1, 0, 'r1')
+        f.fill('s0')
+        f.put(0, 0, 'b3')
+        f.put(f.W - 1, 0, 'b2')
     plain('footrest', 'r0')
 
     block('footrest_strut', 's', 2, 3, 1)
@@ -312,114 +318,96 @@ def paint_base():
 
 
 def paint_backrest():
-    # front: an ivory enamel shell holding a black tuck-and-roll pad (horizontal rolls: lit top line, body, groove),
-    # set in: the pad's left column one step into shadow
-    f = Face('backrest', 'north')           # 14 x 12, col 0 at the patient's right (+X)
-    roll = {0: 'r3', 1: 'r2', 2: 'r1'}   # a lit roll top, the roll, its shadow seam
-    for r in range(12):
-        for c in range(14):
-            if r == 0:
-                k = 'e4'
-            elif r == 11:
-                k = 'e1'
-            elif c == 0:
-                k = 'e4'
-            elif c == 13:
-                k = 'e2'
-            elif r in (1, 10):
-                k = 'r1'                    # the pad tucked into the frame at top and bottom
-            else:
-                k = roll[(r - 2) % 3]
-            f.put(c, r, k)
-    f.put(0, 0, 'e5')
-    f.put(1, 0, 'e5')
+    # Face-on inset, 14 x 12. Three raised panels and two stitched channels
+    # pinched at their ends. Ivory piping stays narrow so the petrol field is visible from far away.
+    Face('backrest', 'north').rows([
+        'e4 e3 e3 e3 e3 e3 e3 e3 e3 e3 e3 e3 e3 e2',
+        'e4 e1 t0 t0 t0 t0 t0 t0 t0 t0 t0 t0 e1 e2',
+        'e4 t0 t2 t2 t2 t2 t2 t2 t2 t2 t2 t1 t0 e2',
+        'e4 t0 t2 t3 t1 t2 t2 t1 t2 t1 t2 t1 t0 e2',
+        'e4 t0 t2 t1 t1 t1 t1 t1 t1 t1 t1 t1 t0 e2',
+        'e3 t0 t1 t1 t0 t0 t1 t1 t1 t0 t0 t1 t0 e2',
+        'e3 t0 t1 t1 t0 t2 t1 t1 t1 t0 t2 t1 t0 e2',
+        'e3 t0 t2 t1 t1 t1 t1 t1 t1 t1 t1 t1 t0 e2',
+        'e3 t0 t1 t1 t0 t0 t1 t1 t1 t0 t0 t1 t0 e1',
+        'e3 t0 t1 t1 t0 t2 t1 t1 t1 t0 t2 t1 t0 e1',
+        'e2 t0 t0 t0 r1 t0 t0 t0 t0 r1 t0 t0 t0 e1',
+        'e1 r1 r1 r1 r1 r1 r1 r1 r1 r1 r1 r1 r1 e1',
+    ])
 
-    # back: the enamel shell (house casing: lit top and left, dark bottom and right) with the maker's plate
-    b = Face('backrest', 'south')           # 14 x 12, col 0 at -X; the blade spine covers cols 6-7, rows 0-3
-    for r in range(12):
-        for c in range(14):
-            k = 'e3'
-            if r == 0 or c == 0:
-                k = 'e4'
-            if c == 13:
-                k = 'e2'
-            if r == 11:
-                k = 'e1'
+    # The rear service hatch has a recessed nameplate. The spine occupies the top four
+    # rows. A diagonal brass mark echoes the stamp on the front of the hood.
+    b = Face('backrest', 'south')
+    b.fill('e3')
+    b.row(0, 'e2')
+    b.col(0, 'e4')
+    b.col(13, 'e2')
+    b.row(11, 'e1')
+    for c in (5, 8):
+        b.col(c, 'e2', 0, 4)
+    for r, row in enumerate((
+        'e2 e2 e2 e2 e2 e2 e2 e2 e2 e2',
+        'e2 b5 b4 b4 b4 b4 b4 b4 b3 e1',
+        'e2 b3 t0 t0 t0 b4 b4 t0 b2 e1',
+        'e2 b3 t0 t0 b3 b4 t0 t0 b2 e1',
+        'e2 b3 t0 b3 b3 t0 t0 t0 b2 e1',
+        'e2 b2 b1 b1 b1 b1 b1 b1 b1 e1',
+        'e4 e4 e4 e4 e4 e4 e4 e4 e4 e3',
+    ), start=4):
+        for c, k in enumerate(row.split(), start=2):
             b.put(c, r, k)
-    b.put(0, 0, 'e5')
-    b.put(1, 0, 'e5')
-    # Noggin & Sons plate: 10 x 5 brass, set in an e1 seam, two rivets, two engraved lines (the name and the small
-    # print). Letters were tried at 3x5 and read as a pixel-font sticker; at 16 px to a block a plate says "maker's
-    # plate" by its shape, and the name goes in the tooltip.
-    for r in range(4, 11):
-        for c in range(1, 13):
-            b.put(c, r, 'e1' if (r == 10 or c == 12) else 'e4')      # a lit panel the plate sits on
-    for r in range(5, 10):
-        for c in range(2, 12):
-            k = 'b3'
-            if r == 9 or c == 11:
-                k = 'b0'
-            elif r == 5 or c == 2:
-                k = 'b5'
-            b.put(c, r, k)
-    b.put(2, 9, 'b1')
-    b.put(11, 5, 'b1')
-    for c in (3, 10):                       # rivets: lit head, its shadow below-right (T18)
-        b.put(c, 6, 'b5')
-    b.put(4, 7, 'b1')
-    b.put(10, 7, 'b1')
-    for c in range(5, 9):
-        b.put(c, 7, 'b1')                   # the name, engraved
-    for c in range(6, 9):
-        b.put(c, 8, 'b2')                   # the small print
-
-    # sides: enamel, three bands darkening downward
     for side in ('east', 'west'):
-        s = Face('backrest', side)          # 3 x 12
-        for r in range(12):
-            band = 'e4' if r < 4 else ('e3' if r < 9 else 'e2')
-            for c in range(3):
-                s.put(c, r, band)
-        s.put(0 if side == 'west' else 2, 0, 'e5')
+        s = Face('backrest', side)
+        s.fill('e3')
+        s.row(0, 'e2')
+        s.col(0 if side == 'west' else 2, 'e4', 1, 6)
+        s.row(10, 'e2')
         s.row(11, 'e1')
     plain('backrest', 'e3', ('up',))
     plain('backrest', 'e1')
 
-    # brass cap along the top of the backrest
     brass('backrest_cap', top_too=False)
     put, xs, zs = top('backrest_cap')
     for x in xs:
         for z in zs:
             put(x, z, {2: 'b4', 3: 'b3', 4: 'b1'}[z])
-    put(6, 2, 'b2')
-    put(6, 3, 'b1')
-    for (x, z, k) in ((-4, 2, 'b5'), (-3, 2, 'b5'), (-5, 3, 'b4'), (-4, 3, 'b4')):
-        put(x, z, k)                        # one short diagonal polish band near the left end
+    for x, z in ((-4, 2), (-3, 2), (-5, 3), (-4, 3)):
+        put(x, z, 'b5' if z == 2 else 'b4')
 
-    # the spine behind the backrest (carries the blade hub)
+    # Copper saddle between the pad and the rear armature.
     for f in faces('spine', SIDES):
-        brushed_column(f, 's3', 's3', bands=((3, 's2', 's2'),))
-        f.row(0, 's4')
-    shade_top('spine', 's', 2, 3, 1)
-    plain('spine', 's1')
+        f.fill('c3')
+        f.row(0, 'c6')
+        f.row(3, 'c1')
+        f.row(4, 'b1')
+    shade_top('spine', 'c', 5, 7, 2)
+    plain('spine', 'b0')
 
 
 def paint_mast():
     for n in ('mast_foot', 'mast_bracket', 'post_bracket', 'rail_cap'):
         brass(n)
 
-    # the fixed mast: company steel, 27 px; lit left column, dark right column, placed streaks, darkening downward
+    # Petrol motor housing carries a bare steel sliding rail. Copper collar below the pivot,
+    # rubbed metal at its foot. Keep the collars away from the lift's exposed rack.
     for f in faces('mast', SIDES):
-        brushed_column(f, 's3', 's3',
-                       streaks=((0, 3, 9, 's4'), (1, 11, 16, 's2'), (0, 17, 21, 's2')),
-                       bands=((22, 's2', 's2'),))
-        f.row(0, 's4')
-        f.row(f.H - 1, 's1')
+        f.fill('t1')
+        f.row(0, 'b1')
+        f.row(1, 'c5')
+        f.row(2, 'c2')
+        f.row(3, 't0')
+        f.col(0, 't2', 4, 9)
+        f.col(1, 't0', 17, 22)
+        f.row(22, 'b1')
+        f.row(23, 'c5')
+        f.row(24, 'c2')
+        f.row(25, 's1')
+        f.row(26, 's0')
+    Face('mast', 'west').put(0, 21, 's3')
     shade_top('mast', 's', 3, 4, 2)
     plain('mast', 's1')
 
-    # the sliding rail: the same steel; on its front and back a rack set in a channel (right column): a steel.1
-    # floor with a lit tooth every third row
+    # The sliding rail has a recessed rack on its front and back.
     for f in faces('lift_rail', SIDES):
         brushed_column(f, 's3', 's3', streaks=((0, 2, 6, 's4'),), bands=((9, 's2', 's2'),))
         f.row(0, 's4')
@@ -440,18 +428,21 @@ def paint_hood():
     shade_top('beam', 'e', 4, 5, 3)
     plain('beam', 'e1')
 
-    # the dryer dome: one pressed enamel shell. Each side is a single plane with one feature, a row of vents, and a
-    # seam under the brim. (Bands, a chrome row and a front badge were tried; together they read as brickwork.)
-    for side in SIDES:
-        f = Face('dome', side)              # 12 x 3: one enamel plane, a vent row, a seam under the brim
-        f.row(0, 'e3')
-        f.row(1, 'e3')
-        f.row(2, 'e1')
-        f.put(0, 0, 'e4')
-        f.put(1, 0, 'e4')
-        for c0 in (2, 5, 8):                # three 2 px vent slots
-            f.put(c0, 1, 'e0')
-            f.put(c0 + 1, 1, 'e0')
+    # Ivory ceramic housing. A stamped petrol badge faces the patient and the
+    # exhaust slots turn the corners, leaving a continuous unbroken upper bevel.
+    for f in faces('dome', SIDES):
+        f.fill('e3')
+        f.row(0, 'e4')
+        f.row(2, 'e2')
+        f.row(0, 'e5', 1, 3)
+        f.put(f.W - 1, 1, 'e2')
+        for c in (2, 5, 8):
+            f.row(1, 's1', c, c + 2)
+    Face('dome', 'north').rows([
+        'e4 e5 e5 e4 t1 t1 t1 b4 e4 e4 e4 e3',
+        'e4 e3 e3 e3 t1 t0 b4 t0 e3 e3 e3 e2',
+        'e3 e2 e2 e2 t0 b3 t0 t0 e2 e2 e2 e1',
+    ])
     put, xs, zs = top('dome')
     for x in xs:
         for z in zs:
@@ -460,42 +451,43 @@ def paint_hood():
                 k = 'e5'
             if z == 5 or x == 5:
                 k = 'e3'
+            if (-4 <= x <= 4 and z == 4) or (-4 <= z <= 4 and x == 4):
+                k = 'e1'   # the raised copper cap casts its own shadow
             put(x, z, k)
     put, xs, zs = top('dome', 'down')
     for x in xs:
         for z in zs:
             put(x, z, 'e1' if (z in (-6, 5) or x in (-6, 5)) else 'r2')
-    for x in range(-1, 1):                  # four radial vent slots in the hood's throat
+    for x in (-1, 0):
         for z in (-5, -4, 3, 4):
             put(x, z, 'r0')
-    for z in range(-1, 1):
+    for z in (-1, 0):
         for x in (-5, -4, 3, 4):
             put(x, z, 'r0')
 
-    # the brass cap: the brass recipe, one diagonal polish band, a steel terminal (sparks) in a b1 ring
-    brass('dome_cap', top_too=False)
-    put, xs, zs = top('dome_cap')
-    for x in xs:
-        for z in zs:
-            k = 'b3'
-            if z == -4 or x == -4:
-                k = 'b5'
-            if z == 3 or x == 3:
-                k = 'b1'
-            put(x, z, k)
-    for (x, z) in ((-3, 0), (-2, -1), (-1, -2), (0, -3), (-3, 1), (-2, 0), (-1, -1), (0, -2), (1, -3)):
-        put(x, z, 'b4')                     # the polish band, 2 px wide, across the upper left
-    put(0, 0, 's4')                         # the spark terminal: a small steel boss
-    put(1, 0, 's3')
-    put(0, 1, 's3')
-    put(1, 1, 's1')
+    # The cap is copper folded under a brass flange. The dark middle beneath
+    # the sparking terminal reads as a socket even on a high-angle inventory view.
+    for f in faces('dome_cap', SIDES):
+        f.rows(['c5 c7 c6 c4 c4 c4 c3 c2'])
+    Face('dome_cap', 'up').rows([
+        'b2 b2 b2 b2 b2 b2 b2 b2',
+        'b2 c1 c1 c1 c1 c1 c3 b3',
+        'b2 c1 c4 b0 b0 c4 c5 b3',
+        'b2 c1 b0 s2 s3 b0 c5 b3',
+        'b2 c1 b0 s3 s5 b0 c6 b3',
+        'b2 c1 c5 b0 b0 c6 c6 b3',
+        'b2 c4 c5 c5 c6 c7 c7 b4',
+        'b3 b3 b3 b3 b3 b4 b5 b4',
+    ])
+    plain('dome_cap', 'b1')
 
-    # rods behind the head: lit left column, dark right column
+    # The exposed steel rods each end in a brass ferrule.
     for n in ('rod_l', 'rod_r'):
         for f in faces(n, SIDES):
             brushed_column(f, 's3', 's3', streaks=((0, 1, 4, 's4'),), bands=((6, 's2', 's2'),))
-            f.row(0, 's4')
-            f.row(f.H - 1, 's1')
+            f.row(0, 's1')
+            f.row(f.H - 2, 'b3')
+            f.row(f.H - 1, 'b1')
         shade_top(n, 's', 3, 4, 2)
         plain(n, 's1')
 
@@ -554,11 +546,14 @@ def paint_hood():
 
 
 def paint_barrier():
-    # post: company steel over a black kick band, so the yellow-and-black arm is the one striped thing on this side
+    # post: petrol enamel over a black kick band, so the yellow-and-black arm is the one striped thing on this side
     for f in faces('barrier_post', SIDES):
-        brushed_column(f, 's3', 's3', streaks=((0, 2, 6, 's4'),), bands=((7, 's2', 's2'),))
+        brushed_column(f, 't1', 't1', streaks=((0, 2, 6, 't2'),), bands=((7, 't0', 't0'),))
         f.row(0, 's4')
-        f.rows(['-'] * 10 + ['r2 r2', 'r1 r1'])
+        f.row(1, 's2')
+        f.row(9, 'c4')
+        f.row(10, 'r2')
+        f.row(11, 'r1')
     shade_top('barrier_post', 's', 3, 4, 2)
     plain('barrier_post', 'r0')
 
@@ -566,12 +561,13 @@ def paint_barrier():
     shade_top('post_foot', 's', 2, 3, 1)
     plain('post_foot', 's1')
 
-    # the signal backboard: matte black, lit along its top
+    # the signal backboard: matte black with steel visors. Keep copper away from the amber lens.
     for f in faces('lamp_plate', SIDES):
         f.fill('r0')
         if f.side == 'north':
             for r in (0, 3, 6):
-                f.row(r, 'r3')              # a lit visor lip over each lens
+                f.row(r, 's1')
+                f.put(0, r, 's2')
             f.row(9, 'r1')
         else:
             f.row(0, 'r3')
@@ -600,7 +596,7 @@ def paint_barrier():
     shade_top('barrier_hub', 's', 3, 4, 2)
     plain('barrier_hub', 's1')
     for f in faces('counterweight', SIDES):
-        f.rows(['s4 s4 s3', 's2 s2 s1', 's2 s2 s1', 's1 s1 s0'])
+        f.rows(['s3 s3 s2', 't1 t1 t0', 't1 t1 t0', 's1 s1 s0'])
     shade_top('counterweight', 's', 2, 3, 1)
     plain('counterweight', 's0')
 
@@ -634,7 +630,7 @@ def paint_curtain():
         2: {'c': 'e4', 'f': 'e3', 't': 'e2'},
         3: {'c': 'e4', 'f': 'e3', 't': 'e2'},
         4: {'c': 'e4', 'f': 'e3', 't': 'e2'},
-        5: {'c': 'e3', 'f': 'e2', 't': 'e1'},    # the hem
+        5: {'c': 't2', 'f': 't1', 't': 't0'},    # woven petrol selvedge
     }
     for side in ('east', 'west'):
         f = Face('curtain', side)           # 6 x 8; east: col 0 at the rail; west: col 5 at the rail

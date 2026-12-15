@@ -161,10 +161,10 @@ def cubes():
         # two amber reflectors on the tin's back, above the key
         C('tail_lens_l', [-4.5, 8.75, 8.5], [-2.5, 9.75, 9.5], 'lens', 'body'),
         C('tail_lens_r', [2.5, 8.75, 8.5], [4.5, 9.75, 9.5], 'lens', 'body'),
-        C('tail_lit_l', [-4.5, 8.75, 8.5], [-2.5, 9.75, 9.5], 'lamp_a', 'lamp_tail', inflate=0.25),
-        C('tail_lit_r', [2.5, 8.75, 8.5], [4.5, 9.75, 9.5], 'lamp_a', 'lamp_tail', inflate=0.25),
+        C('tail_lit_l', [-4.5, 8.75, 8.5], [-2.5, 9.75, 9.5], 'lamp_a', 'lamp_tail', inflate=0.125),
+        C('tail_lit_r', [2.5, 8.75, 8.5], [4.5, 9.75, 9.5], 'lamp_a', 'lamp_tail', inflate=0.125),
         # ---- the face: a dark visor across the front with four lamp eyes in a row (two big, two small) ----
-        C('visor', [-4.5, 7, -10], [4.5, 10, -9], 'dsteel', 'sensor'),
+        C('visor', [-4.5, 6.9375, -10], [4.5, 9.9375, -9], 'dsteel', 'sensor'),
         C('eye_lens_a', [-3.5, 8, -10.5], [-2.5, 9, -9.5], 'lens', 'sensor'),
         C('eye_lens_b', [-2, 7.5, -10.5], [0, 9.5, -9.5], 'lens', 'sensor'),
         C('eye_lens_c', [0.5, 7.5, -10.5], [2.5, 9.5, -9.5], 'lens', 'sensor'),
@@ -175,7 +175,7 @@ def cubes():
         C('eye_lit_d', [3, 8, -10.5], [4, 9, -9.5], 'lamp_g', 'lamp_core', inflate=0.25),
         # ---- the glue nozzle under the chin: a dark gland, a brass nozzle ----
         C('gland', [-1.5, 4.5, -10], [1.5, 6.5, -8], 'dsteel', 'launcher'),
-        C('nozzle', [-0.5, 5, -11.5], [0.5, 6, -9.5], 'brass', 'launcher'),
+        C('nozzle', [-0.5, 5.0625, -11.5625], [0.5, 6.0625, -9.5625], 'brass', 'launcher'),
         # ---- stand-in jar (never exported) ----
         C('standin_jar_base', [-7, J, -7], [7, J + 1, 7], 'standm', 'standin_jar'),
         C('standin_jar_glass', [-6.5, J + 1, -6.5], [6.5, J + 13, 6.5], 'standj', 'standin_jar'),
@@ -195,7 +195,9 @@ def cubes():
             c.append(C('%s_%s' % (name, cn), [px + xs[0], Y + ys[0], zs[0]], [px + xs[1], Y + ys[1], zs[1]], mat,
                        parent + cn))
         leg('hip', (-1.5, 1.5), (-1.5, 1.5), (pz - 1.5, pz + 1.5), 'dsteel', 'hip_')
-        leg('femur', (-1, 1), (-1, 1), (kz + 1, pz - 1), 'brass', 'leg_')
+        # Stagger the two bars across each hinge so folded knees never share a side plane.
+        dx = SIDE[cn] * 0.0625
+        leg('femur', (dx - 1, dx + 1), (-1, 1), (kz + 1, pz - 1), 'brass', 'leg_')
         leg('knee', (-1.5, 1.5), (-1, 1), (kz - 1, kz + 1), 'enamel', 'shin_')
         leg('tibia', (-1, 1), (-1, 1), (kz - TIBIA + 2, kz - 1), 'steel', 'shin_')
         leg('point', (-0.5, 0.5), (-0.5, 0.5), (kz - TIBIA, kz - TIBIA + 2), 'rubber', 'shin_')

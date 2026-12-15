@@ -8,6 +8,7 @@ import com.coolfreeze23.headinajar.mecha.ModuleArt;
 import com.coolfreeze23.headinajar.mecha.ModuleMotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -398,9 +399,13 @@ final class ModuleLayer {
     private static void draw(GeoRenderer<MechaEntity> renderer, PoseStack pose, MechaEntity m, Fit fit, float partialTick, int light, int overlay,
                              MultiBufferSource buffers) {
         Loaded l = fit.loaded();
-        double now = m.level().getGameTime() + partialTick;
+        // The lesson's flight samples use entity ticks, even while the player's level is paused.
+        // Its platform and the live camera also occupy different coordinate systems.
+        boolean lessonFlight = (fit.module() == MechaModule.GLIDER_WINGS || fit.module() == MechaModule.ROCKET_PACK)
+                && m.level() instanceof PonderLevel;
+        double now = (lessonFlight ? m.tickCount : m.level().getGameTime()) + partialTick;
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        boolean far = m.distanceToSqr(cam) > ModuleMotion.NEAR * ModuleMotion.NEAR;
+        boolean far = !lessonFlight && m.distanceToSqr(cam) > ModuleMotion.NEAR * ModuleMotion.NEAR;
         ModuleMotion.Pose p = ModuleMotion.pose(m, fit.slot(), fit.module(), now, m.view.still || far);
         l.pose(p.clip(), p.tick());
         // the first three modules keep their own hand-worked motion

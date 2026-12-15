@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.form.Form;
+import com.coolfreeze23.headinajar.form.FormEvents;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -244,7 +245,7 @@ public final class HeadCarry {
         float walk = Mth.lerp(partialTick, player.walkDistO, player.walkDist);
         float amount = Mth.clamp(Mth.lerp(partialTick, player.oBob, player.bob) * 6, 0, 1);
         // camera (the Collar Cam) to the jar's base, in blocks: held a little further out and lower than in third person
-        float eye = player.getEyeHeight();
+        float eye = FormEvents.carryEyeHeight(player);
         float baseY = 1.5f - FRONT_Y / 16f - eye - 0.04f;
         float baseZ = FRONT_Z / 16f - 0.55f;
         pose.pushPose();

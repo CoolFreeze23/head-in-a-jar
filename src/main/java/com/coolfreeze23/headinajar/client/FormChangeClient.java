@@ -37,13 +37,19 @@ public final class FormChangeClient {
     private FormChangeClient() {
     }
 
+    static void reset() {
+        lastForm = null;
+        lastVehicle = null;
+        boardLine = null;
+        boardTicks = 0;
+        HELD.clear();
+    }
+
     @SubscribeEvent
     public static void tick(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
-            lastForm = null;
-            lastVehicle = null;
-            HELD.clear();
+            reset();
             return;
         }
         Form form = mc.player.getData(ModRegistry.JAR_STATE).form();

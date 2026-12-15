@@ -2,13 +2,17 @@
 
 # Conquistas
 
-Abra **Progressos** (**L** por padrão) e procure **Dia de Integração** pelo ícone da Mistura de Aço Cirúrgico. Passe o cursor sobre um ícone para ver a próxima etapa. A empresa concede a primeira conquista por chegar com a cabeça no lugar.
+**Prévia.** Os seis caminhos dividem uma única aba, **Dia de Integração**, na tela de **Progressos** do Minecraft (**L** por padrão). O [guia da 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/pt-BR/advancements.md) mostra as seis abas separadas da versão estável.
+
+**Quando a aba aparece?** Pegue uma Mistura de Aço Cirúrgico, atenda ao [telefone de uma filial](book.md#filiais-fechadas) ou colha uma amostra de vaca. Procure o ícone da mistura e passe o cursor sobre cada etapa. No modo Sobrevivência, os lingotes de ferro continuam mostrando a dica da mistura até você liberar a receita da Cadeira de Separação. Só de chegar, você ganha um manual. A folha de pagamento exige mais provas.
+
+**Marque uma meta.** Segure **Shift** e clique em um ícone de **Dia de Integração**. Ao reabrir a aba, a tela se centraliza nessa meta. Repita o gesto no mesmo ícone para desmarcar ou em outro para mudar a meta. A marcação fica neste dispositivo, uma por jogador em cada mundo ou servidor.
 
 [Dia de Integração](#dia-de-integração) · [Vida no Pote](#vida-no-pote) · [Recursos Humanos](#recursos-humanos) · [Pesquisa](#pesquisa) · [Divisão de Mechas](#divisão-de-mechas) · [Sede da Empresa](#sede-da-empresa)
 
 **Comece com um lingote.** Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote de aço. Mesmo sem o manual, você pode seguir os ícones. Para repor o manual, junte um livro e outra mistura antes de fundi-la.
 
-1. Na **bancada**, mostre todas as receitas e procure **27-B** para ver a cadeira. Procure **Cabeçote de Excisão**, **Console da Cabine** e **Servo**, um por vez. Veja a [lista de compras](first-week.md#lista-de-compras-para-uma-operação) para conferir as quantidades.
+1. Na **bancada**, mostre todas as receitas e procure **27-B** para ver a cadeira e seis receitas de componentes. A cadeira usa dois Servos, já contando o do Cabeçote de Excisão. Reserve o terceiro para a Câmera de Colar. Veja a [lista de compras](first-week.md#lista-de-compras-para-uma-operação) para conferir as quantidades.
 2. Pegue o Pote de Suporte Vital, os Óculos Retransmissores Mk I e a Câmera de Colar. **Bagagem de Mão** registra cada peça, mesmo em visitas diferentes. Reserve **quatro frascos de soro** à parte.
 3. Reserve uma unidade extra de combustível para fazer a Pilha Galvânica. Separe dez carnes podres (40.000 FE) ou catorze peixes crus (42.000 FE) e abasteça a Pilha. Ela aceita tudo que couber.
 4. De frente para a Pilha, coloque a cadeira no chão, bem em frente à base da Pilha. Deixe livres a esquerda de quem se senta, a frente e o espaço acima da cadeira. Na configuração padrão, acompanhe a barra de energia da cadeira até chegar a **40.000 FE**.
@@ -16,9 +20,9 @@ Abra **Progressos** (**L** por padrão) e procure **Dia de Integração** pelo �
 
 **Atalho opcional.** Procure a placa de pote âmbar em campos ou matas. Abra o barril para achar quatro fragmentos de ametista na Filial ou duas bolas de slime no Quiosque de Devoluções.
 
-O mod básico tem **93 conquistas** nas seis abas. O **Vanilla Backport** acrescenta 24 com a marca **VB**, chegando a **117**. O **Brazil Legends** acrescenta **Mula-sem-cabeça** quando a criatura está presente. Com as duas integrações, são **118** no total, incluindo 19 secretas recolhidas sob as respectivas abas.
+O mod básico tem **94 conquistas**. O **Vanilla Backport** acrescenta 24 com a marca **VB**, chegando a **118**. O **Brazil Legends** acrescenta **Mula-sem-cabeça** quando a criatura está presente. Com as duas integrações, são **119** no total.
 
-A coluna **Origem** mostra de qual ícone sai a linha na tela. Você pode ganhar uma conquista antes da anterior. Por exemplo, basta pegar uma Seringa para abrir a aba Pesquisa antes da cirurgia.
+A coluna **Origem** mostra de qual ícone sai a linha na tela. Você pode ganhar uma conquista antes da anterior. Cada carreira parte de **Vagas Abertas** quando você faz o primeiro serviço, mesmo antes da cirurgia. O progresso obtido pelas regras antigas continua valendo.
 
 ## Dia de Integração
 
@@ -26,22 +30,32 @@ Sente-se e carregue a bandeja quando a [cadeira](chair.md) estiver pronta. Visit
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Dia de Integração** | — | Entre no mundo. No primeiro instante, você já está na folha de pagamento. |
-| **Material de Escritório** | Dia de Integração | Pegue um item de óptica (fragmento de ametista ou Lente) e um de vedação (bola de slime, favo de mel, Pote de Suporte Vital ou Kit de Sutura). Vale em qualquer ordem. |
+| **Dia de Integração** | — | Pegue um destes itens — Mistura de Aço Cirúrgico, Lingote de Aço Cirúrgico, Lente, Pote de Suporte Vital, Pilha Galvânica, Cadeira de Separação, Soro Craniano, Câmera de Colar ou Óculos Retransmissores. |
 | **Nervos de Aço** | Dia de Integração | Pegue um Lingote de Aço Cirúrgico para liberar as receitas da cadeira. |
-| **Mantenha-se Hidratado** | Dia de Integração | Pegue um frasco de Soro Craniano. Junte um frasco de água, açúcar, redstone e alga ou erva marinha. Faça a receita duas vezes para obter quatro frascos. |
+| **Material de Escritório** | Nervos de Aço | Pegue uma **Lente** e um item de vedação em qualquer ordem. Valem bola de slime, favo de mel, Pote de Suporte Vital ou Kit de Sutura. Se já registrou a vedação, ela continua valendo. Para fazer a Lente, ponha um fragmento de ametista entre dois blocos de vidro. |
+| **Mantenha-se Hidratado** | Nervos de Aço | Pegue um frasco de Soro Craniano. Junte um frasco de água, açúcar, redstone e alga ou erva marinha. Faça a receita duas vezes para obter quatro frascos. |
 | **Bagagem de Mão** | Mantenha-se Hidratado | Pegue um Pote de Suporte Vital, Óculos Retransmissores Mk I e uma Câmera de Colar. Cada peça conta em separado. Reserve os quatro soros para a cadeira. |
 | **Política de Devolução** | Bagagem de Mão | Pegue um Kit de Sutura. Junte soro extra, linha, uma pepita de ferro e uma bola de slime ou favo de mel. Leve o kit para a cirurgia. |
 | **Economia de Carne** | Nervos de Aço | Abasteça a Pilha Galvânica à mão com carne podre, olho de aranha, carne crua ou peixe cru. |
 | **Sente-se** | Economia de Carne | Encoste a Cadeira de Separação na base de uma Pilha com combustível ou carga. Também vale abastecer a Pilha já encostada na cadeira. |
-| **Assinado em Três Vias** | Sente-se | Sente-se na cadeira carregada, com a bandeja completa. Segure **Assinar** por dois segundos no Formulário 27-B. |
-| **Cabeça Fresca** | Assinado em Três Vias | Conclua a operação. Procure o pote à esquerda ou no Berço próximo. A aba **Vida no Pote** abre junto. |
-| **Corte de Gastos** | Cabeça Fresca | Passe por um corte malfeito. O RH registra o incidente por conta própria. |
-| **Vagas Abertas** | Nervos de Aço | Pegue um Crachá de Funcionário, uma Seringa ou uma Serra Cirúrgica, ou coloque ou abra um Pórtico de Montagem. Basta uma dessas ações. |
-| **Encerramos as atividades** | Dia de Integração | Numa [filial fechada](book.md#filiais-fechadas), seja o primeiro a abrir o barril, escove o cascalho ou aperte o botão da frente. O botão funciona para cada visitante. |
+| **Assinado em Três Vias** | Sente-se | Sente-se na cadeira carregada, com a bandeja completa. Pressione **Segure e assine** por dois segundos no Formulário 27-B. |
+| **Cabeça Fresca** | Assinado em Três Vias | Conclua a operação. Procure o pote à esquerda ou no Berço próximo. Você também ganha **Vida no Pote**. |
+| **Corte de Gastos** | Cabeça Fresca | Passe por um corte malfeito. A primeira separação tem garantia, mesmo com a lâmina gasta. O RH registra os incidentes seguintes. |
+| **Vagas Abertas** | Nervos de Aço | Contrate um funcionário, colha uma amostra, leia DNA manualmente, monte um mecha, entre em um ou ponha uma cabeça no pote para trabalhar. Basta um desses serviços. |
+| **Número de Matrícula** | Vagas Abertas | Consiga a primeira matrícula de uma criatura. Colha uma amostra de um animal sem registro ou contrate-o com o Crachá. |
+| **Encerramos as atividades** | Material de Escritório | Numa [filial fechada](book.md#filiais-fechadas), seja o primeiro a abrir o barril, escove o cascalho ou aperte o botão da frente. O botão funciona para cada visitante. |
 | **Mudança de endereço** | Encerramos as atividades | Escove você mesmo o cascalho suspeito da filial até sair o estandarte. Sua chance de achar fichas nas ruínas da trilha dobra. |
 | **Arte Rupestre** | Mudança de endereço | Aperte o botão da frente na [Filial ou no quiosque](book.md#filiais-fechadas). Basta uma ligação inédita da DORIS, antiga responsável pelo arquivo. Na Filial, aperte de novo para ouvir outra ficha. Também vale achar uma ficha nas ruínas da trilha ou ler uma emprestada. |
 | **Arquivo Morto** | Arte Rupestre | Arquive as 12 [fichas](book.md#arquivos-e-capítulos-extras) diferentes da DORIS para receber a **Via dos liquidantes**, com 14 páginas. Agache e use uma ficha arquivada para rever o desfecho. |
+
+<details>
+<summary>Ver uma conquista secreta</summary>
+
+| Conquista | Origem | Como conseguir |
+| --- | --- | --- |
+| **Treinamento Remunerado** | Encerramos as atividades | Use a [Maquete de Treinamento](book.md#filiais-fechadas) de uma Filial para receber uma pista e mostre o material certo para ver uma breve demonstração. Você fica com o item e recebe um aumento imaginário. |
+
+</details>
 
 **Faltam fichas no arquivo?** Nas ruínas da trilha, você acha uma em até 20 escovações bem-sucedidas ou dez escavações com um farejador hospedeiro. Com **Mudança de endereço**, o limite cai para dez escovações ou cinco escavações. Cada escavação vale duas escovações. Pode alternar os métodos.
 
@@ -53,7 +67,7 @@ Aperte **Trocar** (**Home** por padrão) para ir ao pote, mesmo enquanto carrega
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Vida no Pote** | — | Conclua a operação. Esta aba abre junto com **Cabeça Fresca**, sem um segundo aviso. |
+| **Vida no Pote** | Cabeça Fresca | Conclua a operação. Você ganha esta conquista junto com **Cabeça Fresca**, sem um segundo aviso. |
 | **Montagem Necessária** | Vida no Pote | Passe para o pote e instale um [módulo](modules.md) na fileira de cima do Menu do pote. |
 | **Mãos à Obra** | Montagem Necessária | Instale um Braço Manipulador. Ele precisa de carga para funcionar. |
 | **De Cabeça Erguida** | Despesas de Viagem | Use uma Haste de Periscópio com a Câmera de Colar instalada. Para melhorar uma câmera avulsa, segure-a na mão secundária. |
@@ -95,7 +109,7 @@ Coloque seu Relógio de Ponto a até 16 blocos de um porco adulto. Contrate-o co
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Recursos Humanos** | — | Pegue um Crachá de Funcionário ou um Relógio de Ponto, ou contrate um funcionário. |
+| **Recursos Humanos** | Vagas Abertas | Contrate um funcionário com um Crachá de Funcionário. |
 | **Recursos Não Humanos** | Recursos Humanos | Contrate o primeiro funcionário com o Crachá de Funcionário. Um porco adulto é um bom candidato. |
 | **Batendo o Ponto** | Recursos Não Humanos | Deixe a frente do Relógio de Ponto livre e espere um funcionário bater o ponto no início do turno. |
 | **Por Escrito** | Batendo o Ponto | Use a [Prancheta](workforce.md#a-prancheta-e-os-cartões-de-tarefa) no Relógio de Ponto. Use-a em um baú para Coleta e agache-se ao usar em outro para Entrega. Use a Prancheta no ar, escolha Transporte e imprima com papel. Entregue o Cartão de Tarefa a um funcionário. |
@@ -139,9 +153,9 @@ Use uma Seringa numa vaca e processe a amostra numa Centrífuga com energia. O [
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Pesquisa** | — | Pegue uma Seringa, uma Centrífuga, uma Amostra de Sangue ou uma Fração de DNA. Qualquer uma delas abre a aba. |
-| **Coleta de Amostras** | Pesquisa | Pegue uma Amostra de Sangue. Uma Centrífuga com energia separa o DNA do plasma. |
-| **Letras Miúdas** | Coleta de Amostras | Pegue uma Fração de DNA. Para a próxima etapa, leia frações da mesma espécie no Sequenciador até um gene atingir 30%. |
+| **Pesquisa** | Vagas Abertas | Colha uma amostra ou conclua uma leitura manual de DNA. |
+| **Coleta de Amostras** | Pesquisa | Use uma Seringa para colher uma amostra pessoalmente. Uma Centrífuga com energia separa o DNA do plasma. |
+| **Letras Miúdas** | Coleta de Amostras | Leia uma Fração de DNA no Sequenciador identificando as bases manualmente. A leitura automática avança a pesquisa, mas não vale para esta conquista. |
 | **Emenda Perfeita** | Letras Miúdas | Fique a até 16 blocos do Emendador de Genes enquanto ele termina um soro da sua biblioteca. Leve Biogel e um frasco de vidro. |
 | **Mutação Garantida** | Emenda Perfeita | Sofra uma mutação provocada por um soro. Confira a dica primeiro. Abaixo de 60 de estabilidade, há risco de mutação na aplicação. |
 | **Sinergia!** | Emenda Perfeita | Injete um soro com um par sinérgico. Experimente **Escalada de Aranha** e **Bolsa de Veneno**, obtidas de aranhas das cavernas. |
@@ -151,7 +165,6 @@ Use uma Seringa numa vaca e processe a amostra numa Centrífuga com energia. O [
 | **Sede de Sangue** | Coleta de Amostras | Colha 10 amostras pessoalmente. Procure várias vacas ou volte à mesma cabeça em dias diferentes. |
 | **Banco de Sangue** | Sede de Sangue | Use uma Seringa na mesma cabeça sobre o pedestal em sete dias diferentes. Uma amostra por dia. |
 | **Censo Completo** | Sede de Sangue | Confira no Cadastro de Pessoal quais amostras faltam. Colha as 77 espécies registradas. Os Recém-Chegados têm lista própria. |
-| **Número de Matrícula** | Pesquisa | Consiga a primeira matrícula de uma criatura. Colha uma amostra de um animal sem registro ou contrate-o com o Crachá. |
 | **Datado a Carbono** | Pesquisa | Escove cascalho suspeito nas ruínas da trilha em busca de uma Amostra Fossilizada. Processe-a na Centrífuga. Os membros da equipe que estiverem online também ganham a conquista. |
 | **Antes dos Registros** | Número de Matrícula | Escove a areia de uma ruína de oceano quente. Choque o ovo de farejador escavado na área do seu Relógio de Ponto. |
 
@@ -173,7 +186,7 @@ Pegue uma estrutura para liberar ferramentas e um núcleo de energia para libera
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Divisão de Mechas** | — | Coloque ou abra um Pórtico de Montagem. |
+| **Divisão de Mechas** | Vagas Abertas | Monte um mecha ou entre em um. Colocar ou abrir um Pórtico de Montagem só libera receitas. |
 | **Subindo na Carreira** | Divisão de Mechas | Monte um mecha no Pórtico. Comece com a Estrutura do Saltador e as Pernas Hidráulicas. |
 | **Sala da Diretoria** | Subindo na Carreira | Como pote, use seu mecha para entrar no cockpit. Segure Agachar e Menu do pote juntos para sair. |
 | **Pesada É a Cabeça** | Subindo na Carreira | Pilote um Colosso ou um Executivo. |
@@ -197,7 +210,7 @@ Ponha uma [cabeça no pote](heads.md) sobre um bloco e leve o almoço. Para reun
 
 | Conquista | Origem | Como conseguir |
 | --- | --- | --- |
-| **Sede da Empresa** | — | Pegue uma Serra Cirúrgica ou uma Cabeça no Pote. |
+| **Sede da Empresa** | Vagas Abertas | Ponha uma Cabeça no Pote sobre um bloco ou instale-a em uma estação. |
 | **Caça-Talentos** | Sede da Empresa | Use a Serra Cirúrgica com um pote vazio na outra mão. Colete cabeças de 25 espécies diferentes do registro. As fichas sigilosas ficam de fora. |
 | **Funcionário do Mês** | Sede da Empresa | Coloque um Suporte de Funcionário numa máquina. Use um aldeão no pote no suporte para preencher a vaga. |
 | **Faixa Salarial** | Funcionário do Mês | Pague em mãos uma cabeça no pote já instalada. Tente trigo para uma vaca ou cenoura para um porco. Aldeões só negociam. |
@@ -224,7 +237,7 @@ Ponha uma [cabeça no pote](heads.md) sobre um bloco e leve o almoço. Para reun
 
 </details>
 
-As 12 fichas do arquivo liberam [páginas do apêndice](book.md#arquivos-e-capítulos-extras) no Patchouli. Essas páginas e as liberações automáticas de receitas ficam fora das seis abas e da contagem. Você mantém o progresso dos mundos antigos.
+As 12 fichas do arquivo liberam [páginas do apêndice](book.md#arquivos-e-capítulos-extras) no Patchouli. Essas páginas e as liberações automáticas de receitas ficam fora da contagem de conquistas. Você mantém o progresso dos mundos antigos.
 
 ---
 

@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.network;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.module.Telekinesis;
@@ -11,6 +12,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -321,10 +323,12 @@ public final class Network {
         if (me.level().getEntity(msg.entityId()) instanceof Player target) {
             JarState state = target.getData(ModRegistry.JAR_STATE);
             boolean changedForm = state.form() != msg.state().form();
+            // A Periscope Stalk can be fitted without changing form or pose.
+            boolean changedCollar = state.form() == Form.LINKED && !ItemStack.matches(state.collar(), msg.state().collar());
             if (changedForm && target == me) com.coolfreeze23.headinajar.client.fx.SwapFx.formChanging(state.form(), msg.state().form());
             state.copyFrom(msg.state());
             state.takeDirty(true);
-            if (changedForm) target.refreshDimensions();
+            if (changedForm || changedCollar) target.refreshDimensions();
         }
     }
 

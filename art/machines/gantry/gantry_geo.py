@@ -170,7 +170,9 @@ def model():
     m.bone('swivel', [ax, SWIVEL_Y, az], rot=[0, pose['swivel'], 0])
     m.box('swivel_drum', [4, 15, 4], [9, 16, 9], 'brass', 'swivel', part='swivel')
     m.box('cheek_l', [4, 16, 4], [5, 20, 9], 'brass', 'swivel', part='swivel')
-    m.box('cheek_r', [8, 16, 4], [9, 20, 9], 'brass', 'swivel', part='swivel')
+    # Set the outer plate into the drum so its top clears the turning deck.
+    gap = 1 / 16
+    m.box('cheek_r', [8 + gap, 16 - gap, 4 + gap], [9 + gap, 20 - gap, 9 + gap], 'brass', 'swivel', part='swivel')
 
     # upper arm (keyed pitch). Enamel bar 3x3, the shoulder pin at y 18, the elbow pin at y 36 in a brass knuckle; the
     # copper spring 2x8x2 on two 1 px stand-offs on the arm's side that faces the front at rest (local +X): in the
@@ -205,7 +207,9 @@ def model():
     m.box('fore_rod_lo', [2.5, 35.5, 5.5], [4.5, 57.5, 7.5], 'steel', 'fore', part='fore_rod_lo')
     m.box('fore_sleeve_lo', [2, 35, 5], [5, 35 + EXT1, 8], 'steel', 'fore', part='fore_sleeve_lo')
     m.bone('fore_t1', [ax, ey, az], 'fore')
-    m.box('fore_bar', [2, 35, 5], [5, 59, 8], 'enamel', 'fore_t1', part='fore')
+    # Offset the bar away from the swivel cheek. The folded tools and stamp
+    # otherwise share side planes with the bar and lamp as the wrist turns.
+    m.box('fore_bar', [2 - gap, 35, 5], [5 - gap, 59, 8], 'enamel', 'fore_t1', part='fore')
     m.box('fore_cable', [3, 40, 8], [4, 57, 9], 'rubber', 'fore_t1', part='fore_cable')
     m.bone('fore_t2', [ax, ey, az], 'fore_t1')
     m.box('fore_rod_hi', [2.5, 36, 5.5], [4.5, 60, 7.5], 'steel', 'fore_t2', part='fore_rod_hi')
@@ -218,7 +222,7 @@ def model():
     m.bone('head', [hx, hy, az], 'fore_t2', rot=[pose['head'], 0, 0])
     m.box('shade', [1, hy - 2.5, 4], [6, hy + 2.5, 9], 'brass', 'head', part='shade')
     m.box('shade_back', [2, hy - 1.5, 9], [5, hy + 1.5, 10], 'dsteel', 'head', part='shade_back')
-    m.box('head_lens', [2, hy + 1, 3], [5, hy + 2, 4], 'lens', 'head', part='head_lens')
+    m.box('head_lens', [2 + gap, hy + 1, 3], [5 + gap, hy + 2, 4], 'lens', 'head', part='head_lens')
 
     # the four tools, retracted (inside the shade, fronts 1 px in at z 5); each clip slides the one in use out by
     # posZ -5 (its tip to z 0: TOOL px from the head pivot)

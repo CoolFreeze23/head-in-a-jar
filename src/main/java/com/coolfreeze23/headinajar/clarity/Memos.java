@@ -42,7 +42,7 @@ public final class Memos {
         HEAD_DRYING("separation/when_it_goes_wrong"),
         FIRST_HOST("staffing/riding"),
         MECHA_BUILT("mecha/piloting"),
-        WELCOME("orientation/welcome"),
+        WELCOME("orientation/welcome"), // Retain the saved bit for older worlds. The handbook now carries the introduction.
         STAFF_NUMBER("staffing/personnel"),
         UNPAID_DAWN("staffing/pay"),
         FIRST_HEAD_PLACED("staffing/desk"),
@@ -130,7 +130,9 @@ public final class Memos {
         /** The three old cases are separate from the 77-species census. */
         SEALED_FILES("research/fossil_record"),
         FIRST_STEEL("orientation/shopping_list"),
-        LOST_HANDBOOK("orientation/welcome");
+        LOST_HANDBOOK("orientation/welcome"),
+        /** Last available bit. Keep the earlier memo indices stable for old saves. */
+        PILE_BASE("");
 
         public final String entry;
 
@@ -163,18 +165,31 @@ public final class Memos {
     private Memos() {
     }
 
-    /** A player can fit an arm or recharge before the one-minute queue releases the advice. */
+    /** Check the same conditions at the first opportunity and again after the pager's one-minute delay. */
+    private static boolean relevant(ServerPlayer player, JarState state, Memo memo) {
+        return switch (memo) {
+            case NO_HANDS -> state.form() == Form.JAR && !state.fitted(ModuleType.MANIPULATOR_ARM);
+            case CHARGE_LOW -> state.form().isJarred() && state.charge() * 4 < state.chargeCapacity();
+            case HEAD_LEFT, HEAD_DRYING -> state.form() == Form.LINKED && !state.carryingHead()
+                    && state.headAt() != JarState.HEAD_UNKNOWN && (memo == Memo.HEAD_LEFT
+                    || state.headAt() == JarState.HEAD_PLACED && state.saline() * 4 < state.maxSaline());
+            case FIRST_HOST, SNIFFER_HOST -> state.form() == Form.HOSTED && player.getVehicle() != null
+                    && Hosts.isHost(player.getVehicle()) && !Hosts.data(player.getVehicle()).shell
+                    && (memo == Memo.FIRST_HOST || player.getVehicle().getType() == net.minecraft.world.entity.EntityType.SNIFFER);
+            case MECHA_BUILT -> state.form() != Form.PILOT && !earned(player, "boarded");
+            default -> true;
+        };
+    }
+
+    /** Dropped advice stays eligible the next time the problem arises. */
     static boolean resolved(ServerPlayer player, Memo memo) {
         JarState state = player.getData(ModRegistry.JAR_STATE);
         return switch (memo) {
             case LOST_HANDBOOK -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
-                    || !Handbook.newEmployee(player) || earned(player, "steel") || Handbook.carries(player);
-            case FIRST_STEEL -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
+                    || !Handbook.newEmployee(player) || !earned(player, "root") || earned(player, "steel") || Handbook.carries(player);
+            case FIRST_STEEL, PILE_BASE -> !player.gameMode.getGameModeForPlayer().isSurvival() || state.form() != Form.BODY
                     || earned(player, "chair") || earned(player, "signed") || earned(player, "separated");
-            case NO_HANDS -> state.fitted(ModuleType.MANIPULATOR_ARM);
-            case CHARGE_LOW -> state.charge() * 4 >= state.chargeCapacity();
-            case HEAD_LEFT, HEAD_DRYING -> state.form() == Form.BODY || state.carryingHead();
-            default -> false;
+            default -> !relevant(player, state, memo);
         };
     }
 
@@ -186,37 +201,30 @@ public final class Memos {
     }
 
     static void check(ServerPlayer player, JarState state, boolean justAssembled) {
-        Form form = state.form();
-        if (form == Form.JAR && !state.fitted(ModuleType.MANIPULATOR_ARM)) {
+        if (relevant(player, state, Memo.NO_HANDS)) {
             send(player, Memo.NO_HANDS, Component.keybind("key.headinajar.jar_menu"),
                     Component.translatable("item.headinajar.manipulator_arm"));
         }
-        if (form == Form.LINKED && !state.carryingHead() && state.headAt() != JarState.HEAD_UNKNOWN) {
+        if (relevant(player, state, Memo.HEAD_LEFT)) {
             send(player, Memo.HEAD_LEFT, Component.translatable("item.headinajar.head_satchel"), Component.keybind("key.headinajar.swap"));
-            if (state.headAt() == JarState.HEAD_PLACED && state.saline() * 4 < state.maxSaline()) {
+            if (relevant(player, state, Memo.HEAD_DRYING)) {
                 send(player, Memo.HEAD_DRYING, Component.translatable("item.headinajar.saline_bottle"),
                         Component.translatable("item.headinajar.head_satchel"));
             }
         }
-        // a new employee: handed the first-day handbook with no history here, still whole, no steel made yet (a veteran
-        // of an upgraded world, or a player who already had the book, is never welcomed as new)
-        if (form == Form.BODY && Handbook.newEmployee(player)) {
-            var steel = player.server.getAdvancements().get(HeadInAJar.id("steel"));
-            if (steel != null && !player.getAdvancements().getOrStartProgress(steel).isDone()) send(player, Memo.WELCOME);
-        }
-        if (form.isJarred() && state.charge() * 4 < state.chargeCapacity()) {
+        if (relevant(player, state, Memo.CHARGE_LOW)) {
             send(player, Memo.CHARGE_LOW, Component.translatable("block.headinajar.charging_dock"),
                     Component.translatable("block.headinajar.life_support_cradle"));
         }
         // the Gantry has just built this player's first mecha (seen as its advancement being earned since the last look)
-        if (justAssembled) {
+        if (justAssembled && relevant(player, state, Memo.MECHA_BUILT)) {
             send(player, Memo.MECHA_BUILT, Component.keybind("key.headinajar.swap"), Component.keybind("key.sneak"),
                     Component.keybind("key.headinajar.jar_menu"));
         }
-        if (form == Form.HOSTED && player.getVehicle() != null && Hosts.isHost(player.getVehicle()) && !Hosts.data(player.getVehicle()).shell) {
+        if (relevant(player, state, Memo.FIRST_HOST)) {
             send(player, Memo.FIRST_HOST, Component.keybind("key.headinajar.ability"), Component.keybind("key.sneak"));
             // 0.8.1: the first ride on a sniffer, an endangered species
-            if (player.getVehicle().getType() == net.minecraft.world.entity.EntityType.SNIFFER) send(player, Memo.SNIFFER_HOST);
+            if (relevant(player, state, Memo.SNIFFER_HOST)) send(player, Memo.SNIFFER_HOST);
         }
     }
 
@@ -226,13 +234,19 @@ public final class Memos {
         return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
-    /** One optional invitation, naming only projects that still have a first step for this player. */
+    /** Only the first successful hand feed counts. A chair in place already explains the connection. */
+    public static void firstPileFeed(ServerPlayer player) {
+        if (!sent(player, Memo.PILE_BASE) && !resolved(player, Memo.PILE_BASE)) send(player, Memo.PILE_BASE);
+    }
+
+    /** One optional invitation. Keep the actual projects behind a deliberate hover. */
     static void offerJobs(ServerPlayer player) {
         List<Component> jobs = new ArrayList<>();
         if (Workforce.enabled() && !earned(player, "non_human_resources") && !sent(player, Memo.FIRST_HIRE)) {
             jobs.add(Lines.of("memo.headinajar.job.hire", Component.translatable("item.headinajar.staff_lanyard")));
         }
-        if (!earned(player, "apology_to_the_cow") && !earned(player, "out_for_blood") && !earned(player, "spliced")) {
+        if (!earned(player, "apology_to_the_cow") && !earned(player, "out_for_blood") && !earned(player, "spliced")
+                && !earned(player, "first_sample") && !earned(player, "gene_read")) {
             jobs.add(Lines.of("memo.headinajar.job.sample", Component.translatable("item.headinajar.syringe"),
                     Component.translatable("block.headinajar.centrifuge")));
         }
@@ -242,10 +256,13 @@ public final class Memos {
         if (jobs.isEmpty()) return;
         MutableComponent choices = Component.empty();
         for (int i = 0; i < jobs.size(); i++) {
-            if (i > 0) choices.append(" ");
+            if (i > 0) choices.append("\n\n");
             choices.append(jobs.get(i));
         }
-        send(player, Memo.NEXT_JOBS, choices);
+        Component openings = Lines.of("memo.headinajar.openings", Component.keybind("key.chat"))
+                .withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true)
+                        .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, choices)));
+        send(player, Memo.NEXT_JOBS, openings);
     }
 
     /** The saved int that holds a memo's bit. */

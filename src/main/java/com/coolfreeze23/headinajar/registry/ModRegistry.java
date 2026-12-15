@@ -69,7 +69,7 @@ public final class ModRegistry {
             RECIPE_SERIALIZERS.register("entangle", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.coolfreeze23.headinajar.item.EntangleRecipe::new));
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HeadInAJar.MOD_ID);
 
-    /** Creative tab order. */
+    /** Items eligible for the Creative tab. CreativeCatalogue also uses this as a fallback for new entries. */
     private static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
 
     public static final Supplier<AttachmentType<com.coolfreeze23.headinajar.host.HostData>> HOST_DATA = ATTACHMENTS.register("host",
@@ -91,6 +91,10 @@ public final class ModRegistry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops();
     }
 
+    // Salvageable desk model in abandoned branches. No block item or functioning machine to take home.
+    public static final DeferredBlock<com.coolfreeze23.headinajar.heritage.TrainingModelBlock> TRAINING_MODEL =
+            BLOCKS.register("training_model", () -> new com.coolfreeze23.headinajar.heritage.TrainingModelBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.65f).sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredBlock<Block> SURGICAL_STEEL_BLOCK = BLOCKS.register("surgical_steel_block", () -> new Block(steel().strength(5.0f, 6.0f)));
     public static final DeferredBlock<SeparationChairBlock> SEPARATION_CHAIR = BLOCKS.register("separation_chair",
             () -> new SeparationChairBlock(steel().noOcclusion().explosionResistance(1200f)));
@@ -188,7 +192,7 @@ public final class ModRegistry {
         return item;
     }
 
-    /** An item registered elsewhere (WorkRegistry) joins the creative tab here, in the order it was registered. */
+    /** An item registered elsewhere (WorkRegistry) joins the Creative tab here. */
     static <T extends Item> DeferredItem<T> tabbed(DeferredItem<T> item) {
         TAB_ORDER.add(item);
         return item;
@@ -491,10 +495,7 @@ public final class ModRegistry {
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.headinajar"))
             .icon(() -> new ItemStack(LIFE_SUPPORT_JAR.get()))
-            .displayItems((params, out) -> {
-                for (DeferredItem<? extends Item> item : TAB_ORDER) out.accept(item.get());
-                for (ModFluids.Set fluid : ModFluids.ALL) out.accept(fluid.bucket.get());
-            })
+            .displayItems((params, out) -> CreativeCatalogue.fill(out, TAB_ORDER))
             .build());
 
     public static ModuleItem module(ModuleType type) {
@@ -517,6 +518,7 @@ public final class ModRegistry {
         ENTITIES.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
+        CreativeCatalogue.registerDepartments();
         TABS.register(bus);
         ATTACHMENTS.register(bus);
         RECIPE_SERIALIZERS.register(bus);

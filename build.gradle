@@ -21,6 +21,14 @@ repositories {
             includeGroup('software.bernie.geckolib')
         }
     }
+    maven {
+        name = 'Create'
+        url = 'https://maven.createmod.net/'
+        content {
+            includeGroup 'net.createmod.ponder'
+            includeGroup 'dev.engine-room.flywheel'
+        }
+    }
     // the optional integrations, compiled against only (from each project's developer instructions)
     maven {
         name = 'BlameJared' // JEI and Patchouli
@@ -134,6 +142,22 @@ neoForge {
 dependencies {
     // required: animated machines, mecha and shells
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // Use the same artifact identities as Create. NeoForge loads a single compatible copy
+    // when another mod includes these libraries. Their original MIT notices stay inside.
+    jarJar(implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}") {
+        transitive = false
+        version {
+            strictly "[${ponder_version}+mc${minecraft_version},2.0)"
+            prefer "${ponder_version}+mc${minecraft_version}"
+        }
+    })
+    jarJar(runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}") {
+        transitive = false
+        version {
+            strictly "[${flywheel_version},2.0)"
+            prefer flywheel_version
+        }
+    })
     // optional integrations (compat/): compiled against only, never shipped or required; each hook loads only when its
     // mod is present
     [
@@ -188,6 +212,7 @@ tasks.withType(ProcessResources).configureEach {
             mod_authors            : mod_authors,
             mod_description        : mod_description,
             geckolib_version_range : geckolib_version_range,
+            ponder_version         : ponder_version,
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/neoforge.mods.toml']) {

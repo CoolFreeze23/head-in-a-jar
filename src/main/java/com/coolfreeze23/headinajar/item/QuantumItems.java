@@ -103,6 +103,7 @@ public final class QuantumItems {
             }
             if (collar == state.collar() && player instanceof ServerPlayer sp) {
                 state.setCollar(collar);
+                if (upgrade == Upgrade.PERISCOPE_STALK && state.form() == Form.LINKED) sp.refreshDimensions();
                 Network.sync(sp);
             }
             stack.shrink(1);

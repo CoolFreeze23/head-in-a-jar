@@ -20,15 +20,15 @@ pose as everyone else on the first frame:
     0      the time card stands out of the slot (3 px out of the throat: the worker holds it there)
     0-3    the card goes in (easeInQuad, it meets its stop on 3), a 0.3 px bounce back on 4, home on 5
     2-3    the lever lifts 4 degrees (the wind-up)
-    3-6    the lever comes down 26 degrees (easeInExpo): it strikes on tick 6, the stamp of the punch-in sound
+    3-6    the lever comes down to -23 degrees (easeInExpo): it strikes on tick 6, the stamp of the punch-in sound
            (`time_clock/punch_in.ogg`: its stamp is 303 ms in, so the server starts the sound on the clip's tick 0)
     6-9    the bell's plunger dips 0.5 px and comes up: the clock's own tap (round 2: a shiver of the whole bell read
            as the roof jumping, so the bell stays still in `punch`)
-    7      the lever rebounds 3 degrees, back down on 8, held to 9 (at -30 the grip would touch the throat)
+    7      the lever rebounds 3 degrees, back down on 8, held to 9 (the grip reaches the throat at -23.3)
     9-14   the lever goes home (easeInOutSine) with a 1 degree settle
     10-13  the stamped card comes back out 4 px (easeOutCubic), 1 px past the throat: the worker sees it
     16-20  the card goes back in (easeInQuad): the company keeps it on file
-`ding` (8 ticks), a late arrival: the plunger goes down 1 px (easeInQuad, 2 ticks: the strike, the bell sound's hit on
+`ding` (8 ticks), a late arrival: the plunger goes down 7/8 px (easeInQuad, 2 ticks: the strike, the bell sound's hit on
 tick 2) and up by 4; the bell rocks +-5, -4, +3, -1.5, 0 degrees about its base, each beat 1-2 ticks (easeInOutSine).
 
 Keyed bones: card (position X), lever (rotation X), bell (rotation X, Z; `ding` only), plunger (position Y); the hands (rotation
@@ -89,17 +89,17 @@ PUNCH = {'length': 20, 'loop': 'once',
              'card': {'position': [k(0, P(x=OUT)), k(3, P(), 'easeInQuad'), k(4, P(x=-0.3), 'easeOutQuad'),
                                    k(5, P(), 'easeInQuad'), k(10, P()), k(13, P(x=-4), 'easeOutCubic'), k(16, P(x=-4)),
                                    k(20, P(), 'easeInQuad')]},
-             'lever': {'rotation': [k(0, R()), k(2, R()), k(3, R(x=4), 'easeOutQuad'), k(6, R(x=-26), 'easeInExpo'),
-                                    k(7, R(x=-23), 'easeOutQuad'), k(8, R(x=-26), 'easeInQuad'), k(9, R(x=-26)),
+             'lever': {'rotation': [k(0, R()), k(2, R()), k(3, R(x=4), 'easeOutQuad'), k(6, R(x=-23), 'easeInExpo'),
+                                    k(7, R(x=-20), 'easeOutQuad'), k(8, R(x=-23), 'easeInQuad'), k(9, R(x=-23)),
                                     k(13, R(x=1), 'easeInOutSine'), k(14, R(), 'easeInOutSine')]},
              'plunger': {'position': [k(0, P()), k(6, P()), k(7, P(y=-0.5), 'easeInQuad'), k(9, P(), 'easeOutQuad')]}},
          'effects': [(0, 'sound', 'headinajar:time_clock.punch_in|0.0|1.0', None)]}
 
 DING = {'length': 8, 'loop': 'once',
         'bones': {
-            'plunger': {'position': [k(0, P()), k(2, P(y=-1), 'easeInQuad'), k(4, P(), 'easeOutQuad')]},
+            'plunger': {'position': [k(0, P()), k(2, P(y=-0.875), 'easeInQuad'), k(4, P(), 'easeOutQuad')]},
             'bell': {'rotation': [k(0, R()), k(2, R()), k(3, R(x=2, z=5), 'easeOutQuad'), k(4, R(x=-1.5, z=-4), 'easeInOutSine'),
-                                  k(5, R(x=1, z=3), 'easeInOutSine'), k(7, R(z=-1.5), 'easeInOutSine'),
+                                  k(5, R(x=1, z=3), 'easeInOutSine'), k(7, R(x=-0.5, z=-1.5), 'easeInOutSine'),
                                   k(8, R(), 'easeInOutSine')]}}}
 
 CLIPS = [('idle', IDLE), ('punch', PUNCH), ('ding', DING), ('dial', DIAL), ('minute', MINUTE)]

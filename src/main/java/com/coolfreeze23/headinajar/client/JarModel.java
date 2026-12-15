@@ -9,6 +9,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.Direction;
+
+import java.util.EnumSet;
+import java.util.Set;
 
 /**
  * The life-support jar in model space (y down, the ground at y = 24, 16 units to a block).
@@ -18,6 +22,15 @@ public final class JarModel {
     public static final ModelLayerLocation JAR = new ModelLayerLocation(HeadInAJar.id("jar"), "main");
     public static final ModelLayerLocation HEAD = new ModelLayerLocation(HeadInAJar.id("jar"), "head");
     public static final ModelLayerLocation STUMP = new ModelLayerLocation(HeadInAJar.id("neck_stump"), "main");
+
+    // The steel plates close the glass. Leave the mouth open when a host lifts the lid.
+    private static final Set<Direction> GLASS_FACES = Set.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST);
+    // Model Y increases toward the base, so DOWN is the meniscus and UP would overlap the plate.
+    public static final Set<Direction> FLUID_FACES = Set.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN);
+    // Each fitting sits flush against a glass wall. Draw the wall once, without a coplanar inner face.
+    private static final Set<Direction> RIGHT_PIPE = EnumSet.complementOf(EnumSet.of(Direction.WEST));
+    private static final Set<Direction> LEFT_PIPE = EnumSet.complementOf(EnumSet.of(Direction.EAST));
+    private static final Set<Direction> STATUS_LIGHT = EnumSet.complementOf(EnumSet.of(Direction.NORTH));
 
     /** Neck pivot height of the head inside the jar, in model units. */
     public static final float NECK_Y = 22.0f;
@@ -49,15 +62,15 @@ public final class JarModel {
                 .texOffs(0, 0).addBox(-5.5f, 23.0f, -5.5f, 11, 1, 11)        // base plate
                 .texOffs(0, 12).addBox(-5.5f, 11.0f, -5.5f, 11, 1, 11)       // lid
                 .texOffs(44, 0).addBox(-1.5f, 9.5f, -1.5f, 3, 2, 3)          // valve
-                .texOffs(44, 5).addBox(5.0f, 15.0f, -0.5f, 1, 6, 1)          // side pipe, right
-                .texOffs(52, 5).addBox(-6.0f, 15.0f, -0.5f, 1, 6, 1)         // side pipe, left
-                .texOffs(44, 14).addBox(-1.0f, 22.0f, 5.0f, 2, 1, 1),        // status light
+                .texOffs(44, 5).addBox(5.0f, 15.0f, -0.5f, 1, 6, 1, RIGHT_PIPE)
+                .texOffs(52, 5).addBox(-6.0f, 15.0f, -0.5f, 1, 6, 1, LEFT_PIPE)
+                .texOffs(44, 14).addBox(-1.0f, 22.0f, 5.0f, 2, 1, 1, STATUS_LIGHT),
                 PartPose.ZERO);
         root.addOrReplaceChild("fluid", CubeListBuilder.create()
-                .texOffs(0, 46).addBox(-4.5f, 16.5f, -4.5f, 9, 6.5f, 9),
+                .texOffs(0, 46).addBox(-4.5f, 16.5f, -4.5f, 9, 6.5f, 9, FLUID_FACES),
                 PartPose.ZERO);
         root.addOrReplaceChild("glass", CubeListBuilder.create()
-                .texOffs(0, 24).addBox(-5.0f, 12.0f, -5.0f, 10, 11, 10),
+                .texOffs(0, 24).addBox(-5.0f, 12.0f, -5.0f, 10, 11, 10, GLASS_FACES),
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -79,15 +92,15 @@ public final class JarModel {
                 .texOffs(0, 0).addBox(-4.5f, 23.0f, -4.5f, 9, 1, 9)          // base plate (steel)
                 .texOffs(0, 12).addBox(-4.5f, 15.0f, -4.5f, 9, 1, 9)         // lid (the stencilled 60% on top)
                 .texOffs(44, 0).addBox(-1.0f, 14.0f, -1.0f, 2, 1, 2)          // valve
-                .texOffs(44, 5).addBox(4.0f, 18.0f, -0.5f, 1, 4, 1)           // side pipe, right
-                .texOffs(52, 5).addBox(-5.0f, 18.0f, -0.5f, 1, 4, 1)          // side pipe, left
-                .texOffs(44, 14).addBox(-1.0f, 22.0f, 4.0f, 2, 1, 1),         // status light
+                .texOffs(44, 5).addBox(4.0f, 18.0f, -0.5f, 1, 4, 1, RIGHT_PIPE)
+                .texOffs(52, 5).addBox(-5.0f, 18.0f, -0.5f, 1, 4, 1, LEFT_PIPE)
+                .texOffs(44, 14).addBox(-1.0f, 22.0f, 4.0f, 2, 1, 1, STATUS_LIGHT),
                 PartPose.ZERO);
         root.addOrReplaceChild("fluid", CubeListBuilder.create()
-                .texOffs(0, 46).addBox(-3.5f, REDUCED_SALINE_TOP, -3.5f, 7, 23 - REDUCED_SALINE_TOP, 7),
+                .texOffs(0, 46).addBox(-3.5f, REDUCED_SALINE_TOP, -3.5f, 7, 23 - REDUCED_SALINE_TOP, 7, FLUID_FACES),
                 PartPose.ZERO);
         root.addOrReplaceChild("glass", CubeListBuilder.create()
-                .texOffs(0, 24).addBox(-4.0f, 16.0f, -4.0f, 8, 7, 8),
+                .texOffs(0, 24).addBox(-4.0f, 16.0f, -4.0f, 8, 7, 8, GLASS_FACES),
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -121,10 +134,10 @@ public final class JarModel {
                 .texOffs(160, 8).addBox(-g - 1, top, -g - 1, 1, n + 2, 1),            // post, front right
                 PartPose.ZERO);
         root.addOrReplaceChild("fluid", CubeListBuilder.create()
-                .texOffs(0, 151).addBox(-n / 2f, top + 1, -n / 2f, n, n + 1, n),
+                .texOffs(0, 151).addBox(-n / 2f, top + 1, -n / 2f, n, n + 1, n, FLUID_FACES),
                 PartPose.ZERO);
         root.addOrReplaceChild("glass", CubeListBuilder.create()
-                .texOffs(0, 82).addBox(-g, top, -g, n + 2, n + 2, n + 2),
+                .texOffs(0, 82).addBox(-g, top, -g, n + 2, n + 2, n + 2, GLASS_FACES),
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 256, 256);
     }

@@ -82,6 +82,30 @@ public class MobilityGameTests {
     }
 
     @GameTest(template = "platform")
+    public static void boardingAndUnfittingResetTheDrivePoseBeforeSync(GameTestHelper h) {
+        ServerPlayer p = jar(h);
+        JarState state = FormActions.state(p);
+        var rover = h.spawn(ModRegistry.ROVER.get(), FLOOR.east());
+        FormActions.drive(p);
+        h.assertTrue(state.tipped() && FormActions.mountHost(p, rover), "tipped jar could not board");
+        h.assertFalse(state.tipped(), "first hosted pose still rolls the camera");
+        FormActions.leaveHost(p);
+        var wheels = new ItemStack(ModRegistry.module(ModuleType.WHEELS));
+        state.setModule(0, wheels);
+        FormActions.drive(p);
+        h.assertTrue(state.wheels(), "setup did not deploy wheels");
+        var menu = new JarMenu(1, p.getInventory());
+        ItemStack removed = menu.getSlot(0).remove(1);
+        h.assertTrue(!removed.isEmpty() && !state.wheels(), "removed wheels stayed deployed");
+        menu.getSlot(0).set(removed);
+        h.assertFalse(state.wheels(), "refitting wheels started the drive");
+        FormActions.drive(p);
+        h.assertTrue(state.wheels() && FormActions.mountHost(p, rover), "wheeled jar could not board");
+        h.assertFalse(state.wheels(), "first hosted pose still has wheels down");
+        done(h, p);
+    }
+
+    @GameTest(template = "platform")
     public static void compactJarIsHeadSized(GameTestHelper h) {
         ServerPlayer p = h.makeMockServerPlayerInLevel();
         p.setGameMode(GameType.SURVIVAL);

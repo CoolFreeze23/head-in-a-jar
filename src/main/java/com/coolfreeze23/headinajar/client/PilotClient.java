@@ -25,6 +25,12 @@ public final class PilotClient {
     private PilotClient() {
     }
 
+    static void reset() {
+        sentArms = ejectHold = 0;
+        sentFor = -1;
+        wasJumping = false;
+    }
+
     public static MechaEntity mecha() {
         var player = Minecraft.getInstance().player;
         if (player == null || player.getData(ModRegistry.JAR_STATE).form() != Form.PILOT) return null;
@@ -37,7 +43,10 @@ public final class PilotClient {
         if (m == null || mc.screen != null) {
             if (sentArms != 0) PacketDistributor.sendToServer(new Network.ArmInput(sentArms = 0));
             ejectHold = 0;
-            if (m == null) sentFor = -1;
+            if (m == null) {
+                sentFor = -1;
+                wasJumping = false;
+            }
             return;
         }
         // a Whistle in hand: the buttons are the Whistle's, not the arms' (WhistleClient)

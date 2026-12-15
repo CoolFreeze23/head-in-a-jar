@@ -77,10 +77,12 @@ def spools(m):
         z = SPOOL_Z
         m.bone(n, [x, 24, z], code=('rotation',))
         # v2: plain square flanges (v1's cut corners read as a frilly crown). A turning flange's corner reaches 2.83 px
-        # from the pin: spool_1 reaches x -6.83, still clear of the handwheel (x <= -7); only one spool turns at a time
-        m.box(n + '_flange_lo', [x - 2, 24, z - 2], [x + 2, 25, z + 2], 'brass', n, part=n)
-        m.box(n + '_thread', [x - 1, 25, z - 1], [x + 1, 28, z + 1], tm, n, part=n)
-        m.box(n + '_flange_hi', [x - 2, 28, z - 2], [x + 2, 29, z + 2], 'brass', n, part=n)
+        # from the pin: spool_1 reaches x -6.83, still clear of the handwheel (x <= -7).
+        # Adjacent spools can turn together. Stagger the centre spool's flange faces.
+        y = 24 + (1 / 16 if i == 2 else 0)
+        m.box(n + '_flange_lo', [x - 2, y, z - 2], [x + 2, y + 1, z + 2], 'brass', n, part=n)
+        m.box(n + '_thread', [x - 1, y + 1, z - 1], [x + 1, y + 4, z + 1], tm, n, part=n)
+        m.box(n + '_flange_hi', [x - 2, y + 4, z - 2], [x + 2, y + 5, z + 2], 'brass', n, part=n)
         m.locator('spool_%d' % i, [x, 27, z - 2], None)
 
 

@@ -27,6 +27,8 @@ public class HeadSatchelItem extends Item {
 
     /** Show the reverse action right when the jar leaves the world. Respect remapped controls. */
     public static void packed(ServerPlayer player) {
+        // Picking up a placed jar and undocking one both count, even if it goes straight into a new cradle.
+        com.coolfreeze23.headinajar.Advance.grant(player, "head_carried");
         player.displayClientMessage(Component.translatable("message.headinajar.satchel_pickup",
                 Component.translatable("item.headinajar.head_satchel"), Component.keybind("key.sneak"),
                 Component.keybind("key.use")), true);
@@ -50,6 +52,9 @@ public class HeadSatchelItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.headinajar.head_satchel.how").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.headinajar.help.satchel.pickup", Component.keybind("key.use"))
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.headinajar.help.satchel.place", Component.keybind("key.sneak"), Component.keybind("key.use"))
+                .withStyle(ChatFormatting.GRAY));
     }
 }

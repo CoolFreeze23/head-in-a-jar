@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -218,6 +219,33 @@ public class TimeClockGameTests {
             h.assertTrue(below.extractItem(0, 1, true).isEmpty(), "automation can take wages out of the drawer");
             p.getServer().getPlayerList().remove(p);
         });
+    }
+
+    @GameTest(template = "platform32")
+    public static void onlyAnOpenPayDrawerParticipatesInInventoryTransfers(GameTestHelper h) {
+        ServerPlayer p = boss(h);
+        p.moveTo(Vec3.atBottomCenterOf(h.absolutePos(CLOCK.west(2))));
+        TimeClockBlockEntity c = clock(h, CLOCK, p, -1);
+        c.drawer().insertItem(0, new ItemStack(Items.WHEAT, 5), false);
+        TimeClockMenu menu = new TimeClockMenu(1, p.getInventory(), c);
+        int hotbar = TimeClockMenu.INV_END - 9;
+        p.getInventory().setItem(0, new ItemStack(Items.WHEAT, 2));
+        menu.clicked(hotbar, 0, ClickType.PICKUP, p);
+        menu.clicked(hotbar, 0, ClickType.PICKUP_ALL, p);
+        h.assertTrue(menu.getCarried().getCount() == 2 && c.drawer().getStackInSlot(0).getCount() == 5,
+                "double-clicking in the roster collected the workers' pay");
+        menu.clicked(hotbar, 0, ClickType.PICKUP, p);
+        h.assertTrue(menu.clickMenuButton(p, TimeClockMenu.TAB + TimeClockMenu.DRAWER), "could not open drawer");
+        var chunk = h.getLevel().getChunkAt(c.getBlockPos());
+        chunk.setUnsaved(false);
+        menu.quickMoveStack(p, hotbar);
+        h.assertTrue(chunk.isUnsaved() && c.drawer().getStackInSlot(0).getCount() == 7, "wage top-up was not saved");
+        p.getInventory().setItem(0, new ItemStack(Items.WHEAT, 1));
+        menu.clicked(hotbar, 0, ClickType.PICKUP, p);
+        menu.clicked(hotbar, 0, ClickType.PICKUP_ALL, p);
+        h.assertTrue(menu.getCarried().getCount() == 8 && c.drawer().getStackInSlot(0).isEmpty(),
+                "double-clicking with the drawer open missed the wages");
+        done(h, p);
     }
 
     @GameTest(template = "platform32")

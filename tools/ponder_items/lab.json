@@ -1,0 +1,180 @@
+{
+  "syringe": {
+    "title": ["Take your first sample", "Colete a primeira amostra"],
+    "links": ["blood_sample", "centrifuge", "precision_syringe"],
+    "steps": [
+      ["minecraft:crafting_table", "surgical_steel_ingot", "show", "Stack an iron nugget, glass and a Surgical Steel Ingot vertically, in that order.", "Na vertical, ponha uma pepita de ferro, vidro e um Lingote de Aço Cirúrgico, nessa ordem."],
+      ["@cow", "syringe", "use", "In your body, use the Syringe on a healthy cow. One draw costs her half a heart.", "No seu corpo, use a Seringa numa vaca saudável. Ela perde meio coração por coleta."],
+      ["@cow", "blood_sample", "take", "Hover over the sample. A healthy cow usually scores 30 to 60 for quality.", "Passe o cursor sobre a amostra. Uma vaca saudável costuma render qualidade de 30 a 60."],
+      ["centrifuge", "blood_sample", "feed", "Put the sample in a powered Centrifuge. That gets you DNA and plasma.", "Coloque a amostra numa Centrífuga com energia para obter DNA e plasma."]
+    ]
+  },
+  "precision_syringe": {
+    "title": ["Collect better blood without a sting", "Melhore a coleta sem machucar"],
+    "links": ["centrifuge", "syringe", "leviathan_needle"],
+    "steps": [
+      ["minecraft:crafting_table", "lens", "show", "Put a Lens between two gold nuggets and a Syringe directly below the Lens.", "Ponha uma Lente entre duas pepitas de ouro e uma Seringa logo abaixo da Lente."],
+      ["@cow", "precision_syringe", "use", "Use the upgrade on a healthy cow. The donor keeps every heart.", "Use a Seringa de Precisão numa vaca saudável. A doadora mantém todos os corações."],
+      ["@cow", "blood_sample", "take", "Expect quality 60 to 90 at full health. Wounds lower the score.", "Com a vida cheia, a qualidade vai de 60 a 90. Ferimentos reduzem a nota."],
+      ["centrifuge", "blood_sample", "feed", "Spin it for DNA. Better quality means more progress per read in the Sequencer.", "Centrifugue a amostra para obter DNA. Quanto maior a qualidade, mais rende cada leitura."]
+    ]
+  },
+  "leviathan_needle": {
+    "title": ["Get past thick hide", "Perfure couro grosso"],
+    "links": ["centrifuge", "precision_syringe", "marrow_drill"],
+    "steps": [
+      ["@warden", "precision_syringe", "warn", "Even a Precision Syringe can't pierce a Warden's hide.", "Nem a Seringa de Precisão atravessa o couro do Warden."],
+      ["minecraft:crafting_table", "minecraft:netherite_scrap", "show", "Put the Precision Syringe between two netherite scraps in one row.", "Na mesma linha, ponha a Seringa de Precisão entre dois fragmentos de netherita."],
+      ["@warden", "leviathan_needle", "use", "Use the Leviathan Needle on the Warden. It stings. Plan your exit.", "Use a Agulha Leviatã no Warden. A picada dói. Planeje a saída."],
+      ["centrifuge", "blood_sample", "feed", "Spin for Sonic Boom DNA. At load 6, this gene needs a host or a mecha.", "Centrifugue para obter DNA de Estrondo Sônico. Com peso 6, o gene exige hospedeiro ou mecha."]
+    ]
+  },
+  "marrow_drill": {
+    "title": ["Read the bones", "Leia os ossos"],
+    "links": ["blood_sample", "servo", "ecto_trap"],
+    "steps": [
+      ["@skeleton", "syringe", "warn", "A regular Syringe comes up empty on skeletons. This department collects marrow.", "A Seringa comum sai vazia de um esqueleto. Este setor coleta medula."],
+      ["minecraft:crafting_table", "servo", "show", "Put Surgical Steel Ingots above and beside a Servo. Add Neuro-Copper Wire below.", "Ponha Aço Cirúrgico em cima e dos lados de um Servo. Acrescente Fio de Neurocobre embaixo."],
+      ["@skeleton", "marrow_drill", "use", "Use the Marrow Drill on a skeleton. It can also sample the Wither.", "Use a Broca de Medula num esqueleto. Ela também coleta amostras do Wither."],
+      ["centrifuge", "blood_sample", "feed", "Spin the skeleton's sample, then sequence its DNA for Bowstring Arms.", "Centrifugue a amostra do esqueleto e sequencie o DNA para estudar Braço de Arqueiro."]
+    ]
+  },
+  "ecto_trap": {
+    "title": ["Collect ecto without a scratch", "Colete ecto sem ferir"],
+    "links": ["blood_sample", "marrow_drill", "oil_tap"],
+    "steps": [
+      ["minecraft:crafting_table", "minecraft:soul_lantern", "show", "Set a Surgical Steel Ingot over a soul lantern. Flank both with glass.", "Ponha um Lingote de Aço Cirúrgico sobre uma lanterna das almas. Cerque os lados com vidro."],
+      ["@allay", "ecto_trap", "use", "Use the Ecto Trap on an allay. It keeps all its health.", "Use a Armadilha de Ecto num allay. Ele não perde vida na coleta."],
+      ["@allay", "blood_sample", "take", "Hover over the Blood Sample for Fetch. This gene needs an off hand.", "Passe o cursor na Amostra de Sangue para ver Leva e Traz. O gene exige mão secundária."],
+      ["centrifuge", "blood_sample", "feed", "Spin it like any other sample. The trap also works on snow golems and vexes.", "Centrifugue a amostra como de costume. A armadilha também serve para golens de neve e vexes."]
+    ]
+  },
+  "blood_sample": {
+    "title": ["Check the label before you spin", "Leia o rótulo antes de centrifugar"],
+    "links": ["centrifuge", "syringe", "leech_jar"],
+    "steps": [
+      ["@cow", "syringe", "use", "Take a sample while the cow is healthy. Injury and poison lower quality.", "Colete de uma vaca saudável. Ferimentos e veneno reduzem a qualidade."],
+      ["@cow", "blood_sample", "show", "Hover to see the genes and how many Auto reads like this one reach Draft (30%).", "Passe o cursor para ver os genes e quantas leituras no Auto levam ao Rascunho (30%)."],
+      ["centrifuge", "blood_sample", "feed", "Feed the sample to the Centrifuge first. The Sequencer takes only DNA Fractions.", "Ponha a amostra na Centrífuga primeiro. O Sequenciador só recebe Frações de DNA."],
+      ["centrifuge", "dna_fraction", "take", "Take the matching DNA Fraction. Keep the plasma too. You'll need it for gel.", "Retire a Fração de DNA da mesma espécie. Guarde o plasma também para fazer Biogel."]
+    ]
+  },
+  "dna_fraction": {
+    "title": ["Turn one cow gene into a Draft", "Faça um Rascunho de gene bovino"],
+    "links": ["dna_sequencer", "centrifuge", "gene_splicer"],
+    "steps": [
+      ["centrifuge", "dna_fraction", "take", "Spin blood or a fossil for DNA. For Ruminant Gut, use a cow sample.", "Centrifugue sangue ou um fóssil para obter DNA. Para Pança Ruminante, use uma amostra de vaca."],
+      ["dna_sequencer", "dna_fraction", "feed", "Put it in the powered Sequencer and press Auto. Each read spends one fraction.", "Coloque no Sequenciador com energia e aperte Auto. Cada leitura consome uma fração."],
+      ["dna_sequencer", "dna_fraction", "show", "At quality 50, each cow fraction adds 7.5% to Ruminant Gut. Four reach 30%.", "Com qualidade 50, cada fração de vaca soma 7,5% a Pança Ruminante. Com quatro, chega a 30%."],
+      ["gene_splicer", "gene_splicer", "success", "Draft gives half strength. Keep reading. At 60% you get ¾ strength, at 100% full strength.", "O Rascunho dá meia potência. Continue lendo. Aos 60%, sobe para ¾. Aos 100%, potência total."]
+    ]
+  },
+  "plasma_vial": {
+    "title": ["Save the second output", "Guarde o segundo produto"],
+    "links": ["bio_gel", "gene_wash", "centrifuge"],
+    "steps": [
+      ["centrifuge", "blood_sample", "feed", "Spin two Blood Samples. Fossils give you empty bottles instead of plasma.", "Centrifugue duas Amostras de Sangue. Fósseis devolvem frascos vazios no lugar de plasma."],
+      ["centrifuge", "plasma_vial", "take", "Each sample gives one Plasma Vial alongside its DNA. Empty both outputs.", "Cada amostra rende um Frasco de Plasma junto com o DNA. Esvazie as duas saídas."],
+      ["minecraft:crafting_table", "bio_gel", "show", "Place a slimeball between the vials for two Bio-Gels.", "Ponha uma bola de slime entre os frascos para fazer dois Biogéis."],
+      ["minecraft:crafting_table", "gene_wash", "show", "For two Gene Washes, put a glass bottle between the vials and milk above it.", "Para duas Lavagens Genéticas, ponha um frasco entre os de plasma e um balde de leite acima."]
+    ]
+  },
+  "bio_gel": {
+    "title": ["Prepare the Splicer's gel", "Prepare o gel do Emendador"],
+    "links": ["gene_splicer", "plasma_vial", "serum_cassette"],
+    "steps": [
+      ["centrifuge", "plasma_vial", "take", "Save two Plasma Vials from the Centrifuge. Any two blood donors will do.", "Guarde dois Frascos de Plasma da Centrífuga. O sangue pode vir de doadores diferentes."],
+      ["minecraft:crafting_table", "bio_gel", "take", "In one row, put a slimeball between the vials. That makes two Bio-Gels.", "Numa só linha, ponha uma bola de slime entre os frascos. A receita rende dois Biogéis."],
+      ["gene_splicer", "bio_gel", "feed", "Put one gel in the second slot. The first slot is for an optional catalyst.", "Ponha um Biogel no segundo espaço. O primeiro é para um catalisador opcional."],
+      ["gene_splicer", "minecraft:glass_bottle", "feed", "Put a glass bottle in slot three. Choose a Draft gene and press Splice.", "Ponha um frasco de vidro no terceiro espaço. Escolha um gene em Rascunho e aperte Emendar."],
+      ["gene_splicer", "serum_cassette", "take", "Take the cassette from the output. A second splice waits until that slot is clear.", "Retire o cartucho da saída. A próxima emenda só começa quando esse espaço estiver livre."]
+    ]
+  },
+  "serum_cassette": {
+    "title": ["Match the serum to its target", "Escolha um alvo para o soro"],
+    "links": ["injection_rig", "gene_splicer", "mecha_bio_integration_port"],
+    "steps": [
+      ["@host", "serum_cassette", "show", "Hover to check load and mutation risk. Incompatible blood can also reject a serum.", "Passe o cursor para ver peso e risco de mutação. Sangue incompatível pode rejeitar o soro."],
+      ["@host", "serum_cassette", "use", "Use it directly on a headless host. Each host takes one serum up to load 6.", "Use o cartucho direto no hospedeiro sem cabeça. Cada um recebe um soro de peso até 6."],
+      ["injection_rig", "serum_cassette", "feed", "For yourself, use the Rig. Your body holds two serums, each up to load 3.", "Para você, use a Estação. Seu corpo comporta dois soros, cada um com peso até 3."],
+      ["@mech", "mecha_bio_integration_port", "show", "No free Gene Port? Fit one in a torso slot at the Gantry.", "Sem Porta Genética livre? Instale uma no torso do mecha pelo Pórtico."],
+      ["@mech", "serum_cassette", "use", "Use the cassette on your mecha. Each port takes one serum up to load 8.", "Use o cartucho no seu mecha. Cada porta aceita um soro de peso até 8."]
+    ]
+  },
+  "gene_wash": {
+    "title": ["Clear a full set of genes", "Remova todos os genes"],
+    "links": ["plasma_vial", "injection_rig", "serum_cassette"],
+    "steps": [
+      ["minecraft:crafting_table", "plasma_vial", "show", "Place a glass bottle between two Plasma Vials. Put a milk bucket above the bottle.", "Ponha um frasco de vidro entre dois Frascos de Plasma e um balde de leite acima do frasco."],
+      ["minecraft:crafting_table", "gene_wash", "take", "Take both doses. One clears all genes and mutations, including useful ones.", "Pegue as duas doses. Uma remove todos os genes e mutações do seu corpo, inclusive os úteis."],
+      ["@jar", "gene_wash", "warn", "In a jar? Return to your body or link up first. The lid has no straw.", "Está no pote? Volte ao corpo ou restabeleça o vínculo. A tampa não tem canudo."],
+      ["@player", "gene_wash", "use", "Hold Use to drink. Both serum slots are now free for new genes.", "Segure Usar para beber. Os dois espaços de soro ficam livres para novos genes."]
+    ]
+  },
+  "centrifuge": {
+    "title": ["Spin blood into DNA and plasma", "Separe DNA e plasma"],
+    "links": ["dna_fraction", "plasma_vial", "blood_sample"],
+    "steps": [
+      ["centrifuge", "centrifuge", "show", "Leave two blocks of height for the Centrifuge. It can run a single sample.", "Reserve dois blocos de altura para a Centrífuga. Uma única amostra já basta."],
+      ["centrifuge", "galvanic_pile", "power", "Power the base with an adjacent Galvanic Pile. One spin needs 3,040 FE.", "Encoste uma Pilha Galvânica na base. Cada ciclo com sangue consome 3.040 FE."],
+      ["centrifuge", "blood_sample", "feed", "Load a Blood Sample and wait eight seconds. Some wobble is in the budget.", "Coloque uma Amostra de Sangue e espere oito segundos. O orçamento prevê certa trepidação."],
+      ["centrifuge", "plasma_vial", "take", "Take the plasma for Bio-Gel. If the next spin stalls, clear both output slots.", "Retire o plasma para fazer Biogel. Se o próximo ciclo parar, esvazie as duas saídas."],
+      ["dna_sequencer", "dna_fraction", "feed", "Move the DNA Fraction to the Sequencer. Press Auto to start your first read.", "Transfira a Fração de DNA para o Sequenciador. Aperte Auto para iniciar a primeira leitura."]
+    ]
+  },
+  "dna_sequencer": {
+    "title": ["Read DNA by hand or on Auto", "Leia DNA à mão ou no automático"],
+    "links": ["gene_splicer", "dna_fraction", "cortex_coprocessor"],
+    "steps": [
+      ["dna_sequencer", "dna_sequencer", "power", "Allow two blocks of height and 4,000 FE per read. Open the Sequencer.", "Reserve dois blocos de altura e 4.000 FE por leitura. Abra o Sequenciador."],
+      ["dna_sequencer", "dna_fraction", "feed", "Load a DNA Fraction. Press Auto to read one every ten seconds at 60% accuracy.", "Insira uma Fração de DNA. Aperte Auto para ler uma a cada dez segundos com 60% de precisão."],
+      ["dna_sequencer", "dna_fraction", "show", "Press Auto again to stop. Load a new fraction and call all 12 letters by hand.", "Aperte Auto de novo para parar. Para ler à mão, insira uma fração e siga as 12 letras."],
+      ["dna_sequencer", "cortex_coprocessor", "show", "Press A, C, G or T in order. A charged jar with a Cortex Coprocessor forgives one slip.", "Digite A, C, G ou T em ordem. Um pote com carga e Coprocessador Cortical perdoa um erro."],
+      ["gene_splicer", "gene_splicer", "success", "Repeat until a gene reaches 30%. It now appears in the Splicer for your team.", "Repita até um gene chegar a 30%. Ele passa a aparecer no Emendador para toda a equipe."]
+    ]
+  },
+  "gene_splicer": {
+    "title": ["Splice your first serum", "Emende seu primeiro soro"],
+    "links": ["serum_cassette", "bio_gel", "dna_sequencer"],
+    "steps": [
+      ["dna_sequencer", "dna_fraction", "show", "Read a gene to 30% in the Sequencer. Try Ruminant Gut from a cow.", "Leia um gene até 30% no Sequenciador. Experimente Pança Ruminante, da vaca."],
+      ["gene_splicer", "gene_splicer", "show", "Use the first row’s badge to find Livestock. Pick Ruminant Gut with the arrows.", "No selo da primeira linha, escolha Pecuária. Selecione Pança Ruminante com as setas."],
+      ["gene_splicer", "bio_gel", "feed", "Put Bio-Gel in slot two and a glass bottle in slot three.", "Ponha Biogel no segundo espaço e um frasco de vidro no terceiro."],
+      ["gene_splicer", "minecraft:amethyst_shard", "feed", "Below 60 stability, mutations can occur. An amethyst shard in slot one adds 10.", "Abaixo de 60 há risco de mutação. Um fragmento de ametista no espaço 1 dá +10 de estabilidade."],
+      ["gene_splicer", "serum_cassette", "take", "Press Splice. With 20,400 FE, your cassette is ready in one minute.", "Aperte Emendar. Com 20.400 FE, o cartucho fica pronto em um minuto."]
+    ]
+  },
+  "injection_rig": {
+    "title": ["Give your body a new trait", "Dê uma nova habilidade ao corpo"],
+    "links": ["gene_wash", "serum_cassette", "gene_splicer"],
+    "steps": [
+      ["injection_rig", "injection_rig", "power", "Leave two blocks of height. Charge the Rig to at least 5,000 FE.", "Reserve dois blocos de altura. Carregue a Estação com pelo menos 5.000 FE."],
+      ["injection_rig", "serum_cassette", "feed", "Insert a cassette with load 3 or less. Your body holds up to two serums.", "Insira um cartucho de peso 3 ou menos. Seu corpo comporta até dois soros."],
+      ["@player", "serum_cassette", "show", "Use the Rig in your own body or while linked. Press Inject on its screen.", "Abra a Estação no seu corpo ou vinculado a ele. Clique em Injetar no painel."],
+      ["@player", "injection_rig", "warn", "Hold still for 1.5 seconds. Moving over one block cancels the shot at no cost.", "Fique parado por 1,5 segundo. Andar mais de um bloco cancela a injeção sem gastar nada."],
+      ["injection_rig", "minecraft:glass_bottle", "take", "Read the result. Rejected? You lose the serum but get the bottle back.", "Leia o resultado. Se houver rejeição, você perde o soro e recebe o frasco de volta."]
+    ]
+  },
+  "leech_jar": {
+    "title": ["Automate a blood bank", "Automatize o banco de sangue"],
+    "links": ["centrifuge", "blood_sample", "jarred_head"],
+    "steps": [
+      ["leech_jar", "leech_jar", "show", "Set the Leech Jar in a pen with two blocks of height. It needs no power.", "Coloque o Pote de Sanguessugas num curral com dois blocos de altura. Dispensa energia."],
+      ["@cow", "minecraft:wheat", "move", "Lead a cow right up to the jar. The leech turns to face its next appointment.", "Guie uma vaca até encostar no pote. A sanguessuga se vira para a próxima consulta."],
+      ["leech_jar", "blood_sample", "show", "Every 30 seconds it takes up to a quarter heart. It stops at nine vials.", "A cada 30 segundos, coleta até um quarto de coração. O pote para aos nove frascos."],
+      ["leech_jar", "minecraft:hopper", "show", "Use the jar to take all samples, or place a hopper below for automatic pickup.", "Use o pote para recolher as amostras ou ponha um funil embaixo para automatizar a coleta."],
+      ["centrifuge", "blood_sample", "feed", "Send them to the Centrifuge. Low-quality DNA takes more reads to reach Draft.", "Leve as amostras à Centrífuga. DNA de baixa qualidade exige mais leituras até o Rascunho."]
+    ]
+  },
+  "fossilised_sample": {
+    "title": ["Identify an ancient donor", "Identifique um doador antigo"],
+    "links": ["centrifuge", "dna_sequencer", "body_printer"],
+    "steps": [
+      ["minecraft:suspicious_sand", "minecraft:brush", "use", "Brush suspicious sand at desert wells. Each find has a 1 in 15 fossil chance.", "Escove areia suspeita num poço do deserto. Cada achado tem 1 chance em 15 de trazer um fóssil."],
+      ["minecraft:suspicious_sand", "fossilised_sample", "take", "Look beside the usual find for a vial. The site is on the label. The donor isn't.", "Procure um frasco junto do achado normal. O rótulo indica o local. O doador é um mistério."],
+      ["centrifuge", "fossilised_sample", "feed", "Spin the fossil for 12 seconds with 3,000 FE. Its species depends on the site.", "Centrifugue o fóssil por 12 segundos com 3.000 FE. A espécie depende do local da coleta."],
+      ["centrifuge", "dna_fraction", "take", "Check the DNA Fraction for a name. You also get the empty bottle back.", "Veja o nome na Fração de DNA. Você também recebe o frasco vazio de volta."],
+      ["dna_sequencer", "dna_fraction", "feed", "Read this fraction in the Sequencer. The Body Printer refuses fossil DNA.", "Leia essa fração no Sequenciador. A Impressora de Corpos recusa DNA fóssil."]
+    ]
+  }
+}

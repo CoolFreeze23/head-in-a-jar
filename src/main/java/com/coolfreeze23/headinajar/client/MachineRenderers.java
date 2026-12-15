@@ -6,10 +6,13 @@ import com.coolfreeze23.headinajar.block.LabMachines;
 import com.coolfreeze23.headinajar.block.SalineMixerBlockEntity;
 import com.coolfreeze23.headinajar.machine.KitMachine;
 import com.coolfreeze23.headinajar.machine.MachineKit;
+import com.coolfreeze23.headinajar.machine.MachineTopBlock;
+import com.coolfreeze23.headinajar.machine.TallMachine;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -182,6 +185,12 @@ public class MachineRenderers {
         @Override
         public void render(T machine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             if ((debugOff & 2) != 0 || shadowPass()) return;
+            // Ponder owns the camera and rebuilds its own sections. There is no live chunk to
+            // take the resting pose, and the player's coordinates have no meaning on the plate.
+            if (machine.getLevel() instanceof PonderLevel) {
+                super.render(machine, partialTick, pose, buffers, light, overlay);
+                return;
+            }
             double now = MachineAnimations.now(machine);
             boolean awake = awake(machine, now);
             if (machine.getLevel() != null && (debugOff & 64) == 0) {
@@ -189,16 +198,27 @@ public class MachineRenderers {
                 MachineKit kit = machine.kit();
                 long frame = RestBake.frame();
                 boolean resting = !awake || still(machine);
+                // The Jammer shares the masts' block class, but its entire rotor belongs to the base.
+                boolean split = false;
+                if (resting && machine.getBlockState().getBlock() instanceof TallMachine tall && tall.hasTop()) {
+                    split = true;
+                    // A top may be waiting for room in an old world. Keep drawing the complete pose
+                    // until both cells can receive it, and drop a stale bake if that changes.
+                    var upper = machine.getLevel().getBlockState(machine.getBlockPos().above());
+                    resting = upper.is(ModRegistry.MACHINE_TOP.get())
+                            && upper.getValue(MachineTopBlock.MACHINE) == tall.topKind()
+                            && upper.getValue(MachineTopBlock.FACING) == facing(machine);
+                }
                 RestBake.Baked baked = kit.restBake instanceof RestBake.Baked b ? b : null;
                 if (resting) {
                     long time = machine.getLevel().getGameTime();
                     if (baked == null) {
-                        kit.restBake = capture(machine, frame, time);
+                        kit.restBake = capture(machine, frame, time, split);
                         RestBake.remesh(machine.getLevel(), machine.getBlockPos());
                     } else if (baked.shown(frame)) {
                         if (time - baked.checkedAt() >= 20) {
                             // a still pose can change without a clip (a tint, a hidden cube): bake again if it did
-                            RestBake.Baked again = baked.again(capture(machine, baked.frame(), time));
+                            RestBake.Baked again = baked.again(capture(machine, baked.frame(), time, split));
                             kit.restBake = again;
                             if (again.signature() != baked.signature()) RestBake.remesh(machine.getLevel(), machine.getBlockPos());
                         }
@@ -221,7 +241,7 @@ public class MachineRenderers {
 
         /** The pose this renderer would draw now, still, drawn into quads of the block's own space. */
         @SuppressWarnings("unchecked")
-        private RestBake.Baked capture(T machine, long frame, long time) {
+        private RestBake.Baked capture(T machine, long frame, long time, boolean split) {
             RestBake.Capture capture = new RestBake.Capture();
             PoseStack pose = new PoseStack();
             BakedGeoModel model = getGeoModel().getBakedModel(getGeoModel().getModelResource(machine));
@@ -236,9 +256,7 @@ public class MachineRenderers {
             for (GeoBone bone : model.topLevelBones()) {
                 renderRecursively(pose, machine, bone, null, null, capture, false, 0, 0, OverlayTexture.NO_OVERLAY, -1);
             }
-            // a machine of one cell keeps all of it in its own cell (nothing above to hand the top to)
-            return capture.bake(AtlasConsumer.sprite(getGeoModel().getTextureResource(machine)), frame, time,
-                    machine.getBlockState().getBlock() instanceof com.coolfreeze23.headinajar.machine.TallMachine);
+            return capture.bake(AtlasConsumer.sprite(getGeoModel().getTextureResource(machine)), frame, time, split);
         }
 
         /** A machine whose pose the chunk draws: only its contents, in the model's space. */
@@ -257,7 +275,8 @@ public class MachineRenderers {
             super.postRender(pose, machine, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
             if (isReRender || buffers == null || (debugOff & 1) != 0) return;
             var camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-            if (machine.getBlockPos().getCenter().distanceToSqr(camera) > contentDistance() * contentDistance()) return;
+            if (!(machine.getLevel() instanceof PonderLevel)
+                    && machine.getBlockPos().getCenter().distanceToSqr(camera) > contentDistance() * contentDistance()) return;
             // inside a machine its own cell's light is dark: take the brighter of its cell and the one in front
             int front = machine.getLevel() == null ? light : LevelRenderer.getLightColor(machine.getLevel(), machine.getBlockPos().relative(facing(machine)));
             contents(machine, pose, buffers, Math.max(light, front), partialTick);

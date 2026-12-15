@@ -39,10 +39,18 @@ public class FirstShiftGameTests {
         return p;
     }
 
+    private static void startOrientation(ServerPlayer player) {
+        player.getInventory().add(new ItemStack(ModRegistry.SURGICAL_STEEL_BLEND.get()));
+        player.inventoryMenu.broadcastChanges();
+    }
+
     @GameTest(template = "platform")
     public static void aRealDeathGivesDirectionsOnlyOnce(GameTestHelper h) {
         ServerPlayer p = recruit(h);
         try {
+            Handbook.respawned(new PlayerEvent.PlayerRespawnEvent(p, false));
+            h.assertFalse(Memos.sent(p, LOST), "A death before Orientation Day started a tutorial");
+            startOrientation(p);
             Handbook.respawned(new PlayerEvent.PlayerRespawnEvent(p, true));
             h.assertFalse(Memos.sent(p, LOST), "End return is not a death");
             p.setItemInHand(InteractionHand.OFF_HAND, Handbook.copy(p.server));
@@ -63,6 +71,7 @@ public class FirstShiftGameTests {
         ServerPlayer first = recruit(h);
         ServerPlayer second = recruit(h);
         try {
+            startOrientation(first);
             // A previously issued book and the last memo bit used by the preceding build.
             var saved = first.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
             saved.putInt("headinajar_memos", 0x80000001);
@@ -88,6 +97,7 @@ public class FirstShiftGameTests {
         for (boolean book : new boolean[]{true, false}) {
             ServerPlayer p = recruit(h);
             try {
+                startOrientation(p);
                 Memos.send(p, Memos.Memo.WELCOME);
                 Memos.afterDeath(p);
                 h.assertValueEqual(MemoQueue.waiting(p, LOST), 1, "Recovery should respect memo spacing");

@@ -36,7 +36,7 @@ public class JarMenu extends AbstractContainerMenu {
         super(ModRegistry.JAR_MENU.get(), id);
         this.player = inventory.player;
         this.state = player.getData(ModRegistry.JAR_STATE);
-        Container modules = new ModuleContainer(state);
+        Container modules = new ModuleContainer();
         for (int i = 0; i < JarState.MAX_SLOTS; i++) {
             addSlot(new ModuleSlot(modules, i, MODULE_X + i * 18, MODULE_Y));
         }
@@ -190,12 +190,7 @@ public class JarMenu extends AbstractContainerMenu {
     }
 
     /** The fitted modules, read and written straight through to the player's jar. */
-    private static class ModuleContainer implements Container {
-        private final JarState state;
-
-        ModuleContainer(JarState state) {
-            this.state = state;
-        }
+    private class ModuleContainer implements Container {
 
         @Override
         public int getContainerSize() {
@@ -228,6 +223,14 @@ public class JarMenu extends AbstractContainerMenu {
         @Override
         public void setItem(int slot, ItemStack stack) {
             state.setModule(slot, stack);
+            // Credit a successful fitting even if the player swaps it out before the next Guideposts tick.
+            if (player instanceof ServerPlayer server && state.form().isJarred() && slot < state.slots()
+                    && state.module(slot).getItem() instanceof ModuleItem module) {
+                com.coolfreeze23.headinajar.Advance.grant(server, "first_module");
+                if (module.type() == com.coolfreeze23.headinajar.module.ModuleType.MANIPULATOR_ARM) {
+                    com.coolfreeze23.headinajar.Advance.grant(server, "armed");
+                }
+            }
         }
 
         @Override

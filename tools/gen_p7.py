@@ -208,7 +208,7 @@ ENTRIES = [
 ]
 
 LANG7 = [
-    ('key.headinajar.drive', 'Jar wheels / tip over', 'Rodinhas / tombar o pote'),
+    ('key.headinajar.drive', 'Drive (jar wheels, tip, mecha)', 'Rodinhas, tombar o pote ou pilotar mecha'),
     ('message.headinajar.wheels_down', 'Wheels down', 'Rodinhas abaixadas'),
     ('message.headinajar.wheels_up', 'Wheels up', 'Rodinhas recolhidas'),
     ('message.headinajar.tipped', 'You tip the jar over. Roll, very slowly. The same key again sits you up.',

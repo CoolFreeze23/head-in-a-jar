@@ -18,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +42,12 @@ public class CareerPathsGameTests {
         if (line.getContents() instanceof TranslatableContents text) {
             keys.add(text.getKey());
             for (Object arg : text.getArgs()) if (arg instanceof Component part) keys(part, keys);
+        }
+        HoverEvent hover = line.getStyle().getHoverEvent();
+        if (hover != null && hover.getValue(HoverEvent.Action.SHOW_TEXT) != null) {
+            keys.add("hover:begin");
+            keys(hover.getValue(HoverEvent.Action.SHOW_TEXT), keys);
+            keys.add("hover:end");
         }
         for (Component sibling : line.getSiblings()) keys(sibling, keys);
     }
@@ -83,6 +90,15 @@ public class CareerPathsGameTests {
             state.setRollTicks(0);
             Guideposts.check(p);
             var line = chat(p);
+            // Advancement chat contains its own hover text. Inspect the invitation alone.
+            int invitation = line.indexOf("memo.headinajar.openings");
+            h.assertTrue(invitation >= 0, "Missing overtime invitation");
+            var details = line.subList(invitation, line.size());
+            int begin = details.indexOf("hover:begin"), end = details.indexOf("hover:end");
+            for (String job : List.of("memo.headinajar.job.sample", "memo.headinajar.job.gantry")) {
+                h.assertTrue(begin >= 0 && details.indexOf(job) > begin && details.lastIndexOf(job) < end,
+                        "Overtime assignments must only appear on hover " + details);
+            }
             h.assertTrue(line.contains(JOBS.key()) && line.contains("memo.headinajar.from")
                     && line.contains("item.headinajar.syringe") && line.contains("block.headinajar.centrifuge")
                     && line.contains("block.headinajar.assembly_gantry") && !line.contains("memo.headinajar.job.hire"),

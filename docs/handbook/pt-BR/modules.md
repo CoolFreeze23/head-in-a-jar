@@ -132,7 +132,7 @@ Lingote de Cobre entre eles.
 
 ## Hélice
 
-A **Hélice** faz o pote voar. Fabrique com 4 Penas nos cantos, 2 Lingotes de Ferro, uma Lingote de Cobre no meio e um
+A **Hélice** faz o pote voar. Fabrique com 4 Penas nos cantos, 3 Lingotes de Ferro, um Lingote de Cobre no meio e um
 Redstone embaixo.
 
 Um pote sozinho não anda, mas com uma Hélice ele pode **Pular**. Aperte **Pular** duas vezes rápido para decolar e voe
@@ -149,7 +149,7 @@ Todas as receitas são com formato, na bancada de trabalho. "Precisa de alguma c
 | Módulo | O que faz | Receita |
 | --- | --- | --- |
 | **Molas Saltadoras**<br>**Tecla** andar | o pote vai pulando sempre que você anda, a 60% da velocidade<br>**Custo** 100 FE por pulo | Pistão em cima, Lingote de Ferro, Lingote de Cobre, Lingote de Ferro no meio, Bola de Slime embaixo |
-| **Hélice**<br>**Tecla** **Pular** | voo (**Pular** duas vezes)<br>**Custo** 25 FE por tick voando | 4 Penas, 2 Lingotes de Ferro, Lingote de Cobre, Redstone |
+| **Hélice**<br>**Tecla** **Pular** | voo (**Pular** duas vezes)<br>**Custo** 25 FE por tick voando | 4 Penas, 3 Lingotes de Ferro, Lingote de Cobre, Redstone |
 | **Rodinhas**<br>**Tecla** **Rodinhas** | anda à metade da velocidade de caminhada<br>**Custo** 10 FE por tick em movimento | 2 Pepitas de Ferro, 2 Corantes Pretos, Lingote de Cobre |
 | **Pernas de Aranha**<br>**Tecla** andar | anda a 80% da velocidade e sobe blocos inteiros<br>**Custo** precisa de alguma carga | 4 Linhas, 2 Lingotes de Aço Cirúrgico, Servo |
 | **Ventosas**<br>**Tecla** andar, **Agachar** | ande contra uma parede para escalá-la; **Agachar** para ficar grudado; sem dano de queda enquanto estiver nela. Precisa de pernas, molas ou rodinhas para chegar à parede<br>**Custo** precisa de alguma carga | 2 Bolas de Slime, Lingote de Cobre, Lingote de Aço Cirúrgico |

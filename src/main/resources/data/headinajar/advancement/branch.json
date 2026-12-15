@@ -1,5 +1,5 @@
 {
-  "parent": "headinajar:root",
+  "parent": "headinajar:stockroom",
   "criteria": {
     "field_office": {
       "trigger": "minecraft:player_generates_container_loot",
