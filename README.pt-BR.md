@@ -1,4 +1,6 @@
-[![Head in a Jar — Perca a cabeça. Mantenha o emprego.](docs/images/cover-pt.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
+[![Head in a Jar — um golem de cobre cumprimenta Steve dentro do pote. Conheça o mod.](docs/images/art/head-in-a-jar.jpg)](https://coolfreeze23.github.io/head-in-a-jar/?lang=pt)
+
+**Perca a cabeça. Mantenha o emprego.** · Minecraft Java 1.21.1 · NeoForge
 
 **[Baixar a versão 0.8.5 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar)** · [Importar um perfil pronto para jogar (.mrpack)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Versão e somas de verificação](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
 
@@ -57,6 +59,10 @@ Procure sua cabeça na bandeja à esquerda. Se havia um Berço de Suporte Vital 
 </details>
 
 ## O que você quer fazer?
+
+| [Mechas](docs/handbook/pt-BR/mecha.md) | [Genética](docs/handbook/pt-BR/genetics.md) | [Equipe](docs/handbook/pt-BR/workforce.md) |
+| :---: | :---: | :---: |
+| [![O Colossus em movimento nas montanhas](docs/images/art/mecha.jpg)](docs/handbook/pt-BR/mecha.md) | [![Alex examina uma amostra no laboratório](docs/images/art/genetics.jpg)](docs/handbook/pt-BR/genetics.md) | [![Um zumbi, um esqueleto e uma vaca com crachás](docs/images/art/workforce.jpg)](docs/handbook/pt-BR/workforce.md) |
 
 | Quero… | Comece por aqui |
 | --- | --- |

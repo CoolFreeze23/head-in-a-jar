@@ -1,4 +1,6 @@
-[![Head in a Jar — Lose your head. Keep your job.](docs/images/cover-en.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
+[![Head in a Jar — a copper golem greets Steve in his jar. Explore the mod.](docs/images/art/head-in-a-jar.jpg)](https://coolfreeze23.github.io/head-in-a-jar/)
+
+**Lose your head. Keep your job.** · Minecraft Java 1.21.1 · NeoForge
 
 **[Download 0.8.5 (.jar)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.jar)** · [Import a ready-to-play profile (.mrpack)](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.5/head-in-a-jar-0.8.5.mrpack) · [Release and checksums](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)
 
@@ -57,6 +59,10 @@ Look on the tray to your left. If an empty Life Support Cradle was within three 
 </details>
 
 ## What do you want to do?
+
+| [Mecha](docs/handbook/en/mecha.md) | [Genetics](docs/handbook/en/genetics.md) | [Workforce](docs/handbook/en/workforce.md) |
+| :---: | :---: | :---: |
+| [![A Colossus strides through the mountains](docs/images/art/mecha.jpg)](docs/handbook/en/mecha.md) | [![Alex inspects a glowing sample in the lab](docs/images/art/genetics.jpg)](docs/handbook/en/genetics.md) | [![A zombie, a skeleton and a cow wear employee badges](docs/images/art/workforce.jpg)](docs/handbook/en/workforce.md) |
 
 | I want to… | Start here |
 | --- | --- |
