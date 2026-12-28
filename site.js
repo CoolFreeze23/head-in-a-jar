@@ -331,6 +331,7 @@ function applyMotion(){
   document.documentElement.classList.toggle('motion-off',off);
   observeIdle();
   observeFieldMotion();
+  observeOfficeMotion();
   if(off)$('#workbench')?.classList.remove('turning','seating');
   const btn=$('.lab-motion');
   if(!btn)return;
@@ -351,12 +352,12 @@ document.addEventListener('click',e=>{
   const n=Number(b.dataset.jump);
   if($('#filter').value){$('#filter').value='';directory();}
   selectDepartment(n);
-  const id=['workbench','mecha'][n]||'departments';
+  const id=['workbench','mecha',...offices.map(o=>o.id)][n]||'departments';
   if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
   routedURL=location.href;
   const section=$('#'+id);
   section.scrollIntoView({behavior:motionEnabled()?'smooth':'instant'});
-  const landing=n===0?'[data-slot][aria-pressed=true]':n===1?'[data-field-watch]':'[data-dept][aria-selected=true]';
+  const landing=n===0?'[data-slot][aria-pressed=true]':n===1?'[data-field-watch]':'.annex-desk [data-operate]';
   $(landing,section)?.focus({preventScroll:true});
 });
 
@@ -720,6 +721,277 @@ document.addEventListener('pointerup',e=>{
   fieldSelect(fieldIndex-Math.sign(dx));
 });
 
+// Four pages of the handbook. The in-page demonstrations are local to this tab.
+const offices=[
+  {id:'staff',title:['We’re hiring','Vagas abertas'],dept:2,scene:'staff',frames:28,
+   description:['Pick a recruit and issue a lanyard. This position comes with a head.','Escolha alguém e entregue um crachá. Desta vez, a cabeça fica no lugar.'],
+   alt:['A zombie and a skeleton bump fists while a cow looks on. All three wear staff badges.','Um zumbi e um esqueleto batem os punhos sob o olhar de uma vaca. Os três usam crachá.']},
+  {id:'gene-lab',title:['Borrow a gene','Pegue um gene'],dept:3,scene:'genetics',frames:30,
+   description:['One cow. One syringe. Enjoy your lunch a second time.','Uma vaca e uma seringa. Já pensou em almoçar a mesma comida duas vezes?'],
+   alt:['A technician raises a green vial next to a turning helix. The DNA Sequencer reads four bases.','A técnica ergue um frasco verde junto à hélice. O Sequenciador de DNA lê quatro bases.']},
+  {id:'machines',title:['Sort it out','Cada coisa em seu lugar'],dept:4,scene:'machines',frames:28,
+   description:['One copper nugget a day buys a sorting service. Set the chests up and mail a lanyard.','Por uma pepita de cobre ao dia, o golem faz a triagem. Prepare os baús e envie um crachá.'],
+   alt:['One copper golem presents a barrel. Another points to a sorting chest as the lid moves.','Um golem de cobre mostra um barril. O outro aponta para o baú de triagem enquanto a tampa se mexe.']},
+  {id:'airships',title:['Fly to work','Vá de ghast'],dept:5,scene:'airships',frames:36,
+   description:['Put your jar on a happy ghast. Your body can catch the next flight.','Prenda seu pote a um ghast feliz. Seu corpo pode pegar o próximo voo.'],
+   alt:['A happy ghast carries a swinging load over the valley while a Kite banks alongside.','Um ghast feliz cruza o vale com a carga balançando. Uma Pipa vira ao lado dele.']}
+];
+const recruits=[
+  {name:['Zombie','Zumbi'],x:16,y:84,clip:'lanyard_hire',
+   tip:['Hostile applicants need half health or less before they’ll accept a Staff Lanyard.','Candidatos hostis só aceitam o Crachá de Funcionário com metade da vida ou menos.'],
+   result:['Hired. Issue a Hard Hat for the day shift. Sunburn is a little more serious here.','Contratado. Entregue um Capacete de Obra para o turno do dia. Aqui queimadura de sol é coisa séria.']},
+  {name:['Skeleton','Esqueleto'],x:48,y:77,clip:'dusk_queue',
+   tip:['Get this applicant down to half health. A night shift saves on hard hats.','Reduza a vida desse candidato à metade. O turno da noite economiza capacetes.'],
+   result:['Hired. Put a job card in the Time Clock. At dusk the night shift lines up.','Contratado. Ponha um cartão de função no Relógio de Ponto. A fila do turno da noite começa ao anoitecer.']},
+  {name:['Cow','Vaca'],x:76,y:88,clip:'detail_of_six',
+   tip:['No combat required. Just use a Staff Lanyard. References available on the milk carton.','Sem combate. Basta usar o crachá. As referências estão na caixa de leite.'],
+   result:['Hired. Use a Clipboard to assign work. At 1,000 tasks she’s up for Team Lead.','Contratada. Use a Prancheta para atribuir tarefas. Com 1.000 tarefas, ela já pode virar líder de equipe.']}
+];
+const assay=[
+  ['syringe','cow_gene',['Take a sample','Coletar amostra'],['Use a syringe on a cow. The donor survives the paperwork.','Use uma seringa na vaca. A doadora sobrevive à papelada.'],31,50],
+  ['blood_sample','centrifuge',['Spin the sample','Centrifugar'],['Blood Sample collected. Spin it in the Centrifuge to separate out a DNA Fraction.','Amostra de Sangue coletada. Use a Centrífuga para separar uma Fração de DNA.'],39,75],
+  ['dna_fraction','cow_gene',['Read the DNA','Ler o DNA'],['Feed the fraction into the DNA Sequencer. Calling the bases yourself improves the read.','Ponha a fração no Sequenciador de DNA. Identificar as bases à mão melhora a leitura.'],70,38],
+  ['bio_gel','gene_splicer',['Splice the gene','Combinar o gene'],['Ruminant Gut is on file. Add gel and a bottle at the Gene Splicer to make the serum.','Pança Ruminante no arquivo. Ponha gel e uma garrafa no Emendador de Genes para fazer o soro.'],88,58],
+  ['serum_cassette','gene_splicer',['Start again','Recomeçar'],['Use the Injection Rig on yourself. You’ll feel fuller. You’ll also moo when hurt.','Use a Estação de Injeção em você. Dá saciedade. Também faz você mugir ao levar dano.'],31,38]
+];
+const bins=[
+  [['Matching','Mesmo item'],['One chest holds lanyards. Another is empty. Send a lanyard to test which chest gets priority.','Um baú já tem crachás. O outro está vazio. Envie um crachá para testar a prioridade.'],['Filed with the other lanyards. The empty chest remains gloriously empty.','Guardado com os outros crachás. O baú vazio continua gloriosamente vazio.'],'copper-contract-sorting',13,58],
+  [['Empty','Vazio'],['No chest holds lanyards. One chest is empty.','Nenhum baú tem crachás. Sobrou um baú vazio.'],['Filed in the empty chest. It’s the lanyard department now.','Guardado no baú vazio. Agora é o departamento de crachás.'],'copper-contract-sorting',62,81],
+  [['All full','Lotados'],['Every chest is full. Management insists you try anyway.','Todos os baús estão lotados. A diretoria insiste que você tente mesmo assim.'],['Returned to sender. The shrug is included in the daily rate.','Devolvido ao remetente. Dar de ombros já está incluído na diária.'],'copper-shrug',48,66]
+];
+const flights=[
+  [['Pilot','Piloto'],['Buckle in','Embarcar'],['Harness an adult happy ghast. The front seat is for your jar.','Equipe um ghast feliz adulto com arreios. O assento da frente é para o seu pote.'],['Look to steer. Jump to climb. Sneak to step out onto the roof.','Olhe para onde quer ir. Pule para subir. Agache para sair no teto.'],'rideshare_booster','company-airship',72,44],
+  [['Body','Corpo'],['Call the Courier','Chamar entregador'],['Forgot your body? Leave a seat free and call the Courier mid-flight.','Esqueceu o corpo? Deixe um assento livre e chame o Entregador em pleno voo.'],['Body delivered to the spare seat. On a full flight, delivery waits until landing.','Corpo entregue no assento livre. Se o voo estiver lotado, a entrega espera até o pouso.'],'courier_seat','company-airship',41,24],
+  [['Freight','Carga'],['Send freight','Despachar'],['Issue a Hauling card. Mark two chests. Budget one snowball a day.','Entregue um cartão de transporte. Marque dois baús. Reserve uma bola de neve por dia.'],['Cargo airborne. The net shows up to four stacks. Standing on your pilot stops the delivery.','Carga no ar. A rede mostra até quatro pilhas. Ficar em cima do piloto interrompe a entrega.'],'haul_over_wall','air-freight',62,86],
+  [['Kite','Pipa'],['Land the Kite','Pousar a Pipa'],['Bring a Kite in over a hovering happy ghast. The runway has opinions.','Aproxime a Pipa por cima de um ghast feliz parado no ar. A pista tem personalidade.'],['Cleared to land on the roof. Please thank the runway.','Pouso liberado no teto. Agradeça à pista, por favor.'],'kite_deck','company-airship',14,57]
+];
+const deskState={hire:0,team:new Set(),step:0,bin:0,sorted:false,flight:0,aloft:false};
+const officeFile=(o,suffix)=>'m/office/'+o.scene+suffix;
+function officeTour(){
+  return offices.map((o,i)=>`
+    <section class="annex annex-${o.scene}" id="${o.id}" aria-labelledby="${o.id}-title">
+      <div class="annex-page">
+        <div class="annex-heading">
+          <div class="annex-over"><span>${colTitle(o.dept)}</span> ${say(...tour[o.dept].tab)}</div>
+          <h2 id="${o.id}-title">${say(...o.title)}<i>.</i></h2>
+          <p>${say(...o.description)}</p>
+        </div>
+        <div class="annex-print">
+          <div class="annex-ink">
+            <img width="1440" height="${i===1?792:720}" fetchpriority="low" decoding="async" alt="${say(...o.alt)}" src="${officeFile(o,'.webp')}">
+          </div>
+          <div class="annex-notes"></div>
+          <div class="annex-seal" aria-hidden="true"></div>
+        </div>
+        <div class="annex-desk">
+          <div class="annex-tools" role="group" aria-label="${[say('Applicants','Candidatos'),say('Lab procedure','Etapas da análise'),say('Chest contents','Conteúdo dos baús'),say('Flight plan','Plano de voo')][i]}"></div>
+          <div class="annex-reply" role="status" aria-atomic="true"></div>
+          <div class="annex-acts">
+            <button type="button" data-operate="${i}"></button>
+            <button type="button" data-office-watch="${i}">${icon('play',18)} ${say('Watch in game','Ver no jogo')}</button>
+          </div>
+        </div>
+        <div class="annex-footer">
+          <a class="annex-manual"></a>
+          <span>${i>=2?say('Requires Vanilla Backport + Platform','Requer Vanilla Backport + Platform'):''}</span>
+          <a href="#${offices[i+1]?.id||'departments'}">${i===3?say('All features','Todos os recursos'):say(...tour[o.dept+1].tab)} ${icon('down',17)}</a>
+        </div>
+      </div>
+    </section>`).join('');
+}
+function deskUpdate(i,animate=false){
+  const o=offices[i],root=$('#'+o.id),d=deskState;
+  const pin=(x,y,key,label,active,face,action=false)=>`<button type="button" class="annex-pin" style="left:${x}%;top:${y}%" ${action?`data-operate="${i}"`:`data-option="${key}" aria-pressed="${active}"`} aria-label="${esc(label)}" title="${esc(label)}"><span class="${face==='✓'?'on-payroll':''}">${face}</span></button>`;
+  const choose=(key,text,active,mark='')=>`<button type="button" data-option="${key}" aria-pressed="${active}">${mark}${text}</button>`;
+  let options,pins,status,button,stamp='',guide,link,clip,item;
+  if(i===0){
+    const who=recruits[d.hire],on=d.team.has(d.hire);
+    options=recruits.map((r,j)=>choose(j,say(...r.name),j===d.hire,d.team.has(j)?'✓ ':'')).join('');
+    status=say(...(on?who.result:who.tip));
+    button=on?say('Undo hire','Desfazer'):say('Issue lanyard','Dar crachá');
+    pins=recruits.map((r,j)=>pin(r.x,r.y,j,say(...r.name)+(j===d.hire?' · '+button:''),j===d.hire,d.team.has(j)?'✓':String(j+1),j===d.hire)).join('');
+    if(on)stamp=say('On payroll','Na folha');
+    guide=say('Staff handbook','Guia da equipe');link='workforce';clip=who.clip;item='staff_lanyard';
+  }else if(i===1){
+    const stage=assay[d.step];
+    const labels=[['Sample','Coleta'],['Centrifuge','Centrífuga'],['DNA Sequencer','Sequenciador de DNA'],['Gene Splicer','Emendador de Genes'],['Serum ready','Soro pronto']];
+    options=assay.map(([file,,names],j)=>`<button type="button" aria-label="${say(...labels[j])+(j===d.step?' · '+say(...names):'')}" ${j===d.step?'aria-current="step"':''} data-option="${j}" ${j>d.step?'disabled':''}><img src="m/office/${file}.png" alt="" width="28" height="28">${j<d.step?'<b aria-hidden="true">✓</b>':''}</button>`).join('');
+    const progress=say('Step ','Etapa ')+(d.step+1)+say(' of ',' de ')+assay.length;
+    status=progress+' · '+say(...labels[d.step])+'\n'+say(...stage[3]);
+    button=say(...stage[2]);
+    pins=pin(stage[4],stage[5],0,button,true,icon(d.step===4?'left':'plus',19),true);
+    if(d.step===4)stamp=say('Ruminant Gut','Pança Ruminante');
+    guide=say('Genetics guide','Guia de genética');link='genetics';clip=stage[1];item=stage[0];
+  }else if(i===2){
+    const tray=bins[d.bin];
+    options=bins.map(([name],j)=>choose(j,say(...name),j===d.bin)).join('');
+    status=say(...tray[d.sorted?2:1]);button=d.sorted?say('Reset delivery','Reiniciar entrega'):say('Send lanyard','Enviar crachá');
+    pins=pin(d.sorted?tray[4]:48,d.sorted?tray[5]:66,0,button,true,`<img alt="" width="26" height="26" src="m/items/staff_lanyard.png">`,true);
+    if(d.sorted)stamp=d.bin===2?say('Returned','Devolvido'):say('Filed','Arquivado');
+    guide=say('Copper workforce','Equipe de cobre');link='copper-workforce';clip=tray[3];item='staff_lanyard';
+  }else{
+    const trip=flights[d.flight];
+    options=flights.map(([name],j)=>choose(j,say(...name),j===d.flight)).join('');
+    const [x,y]=trip.slice(6);
+    const trail=d.aloft?`<svg class="annex-route" aria-hidden="true" viewBox="0 0 1000 500"><path d="M995 425Q860 518 810 404T ${x*10} ${y*5}"/><path d="M995 425Q860 518 810 404T ${x*10} ${y*5}"/></svg>`:'';
+    status=say(...trip[d.aloft?3:2]);button=d.aloft?say('Back to gate','Voltar ao portão'):say(...trip[1]);
+    pins=trail+flights.map((f,j)=>pin(f[6],f[7],j,say(...f[0])+(j===d.flight?' · '+button:''),j===d.flight,j===d.flight?icon(d.aloft?'left':'arrow',16):'+',j===d.flight)).join('');
+    if(d.aloft)stamp=say('Cleared','Autorizado');
+    guide=d.flight===2?say('Air freight','Frete aéreo'):say('Flight manual','Manual de voo');link=trip[5];clip=trip[4];item='propeller';
+  }
+  root.dataset.clip=clip;
+  const action=$('.annex-desk [data-operate]',root);
+  action.innerHTML=`<img alt="" width="25" height="25" src="m/${i===1?'office':'items'}/${item}.png">${button}`;
+  root.dataset.choice=[d.hire,d.step,d.bin,d.flight][i];
+  root.classList.toggle('annex-done',!!stamp);
+  const control=$('.annex-tools',root);
+  if(control.innerHTML!==options)control.innerHTML=options;
+  const where=$('.annex-notes',root);
+  const prior=i===2&&animate?$('.annex-pin',where)?.getBoundingClientRect():null;
+  where.innerHTML=pins;
+  const seal=$('.annex-seal',root);
+  seal.textContent=stamp;
+  const manual=$('.annex-manual',root);
+  manual.href='#'+link;
+  manual.innerHTML=guide+' '+icon('link',15);
+  $('.annex-reply',root).textContent=status;
+  if(animate&&motionEnabled()&&seal.animate){
+    if(stamp)seal.animate([{opacity:0,transform:'scale(1.7) rotate(-16deg)'},{opacity:1,transform:'scale(.94) rotate(-6deg)'},{transform:'rotate(-6deg)'}],{duration:290,delay:i===2?300:0,fill:'backwards'});
+    if(i===2&&prior&&d.sorted){
+      const parcel=$('.annex-pin',where),now=parcel.getBoundingClientRect();
+      const dx=prior.x-now.x,dy=prior.y-now.y;
+      parcel.animate([{translate:dx+'px '+dy+'px'},{translate:(dx/2)+'px '+(dy/2-55)+'px'},{translate:'0px 0px'}],{duration:430,easing:'ease-in-out'});
+    }
+  }
+}
+document.addEventListener('click',e=>{
+  const target=e.target.closest('.annex button');
+  if(!target)return;
+  const root=target.closest('.annex');
+  const i=offices.findIndex(o=>o.id===root.id);
+  const d=deskState;
+  const key=Number(target.dataset.option);
+  const isPin=target.matches('.annex-pin');
+  if('officeWatch' in target.dataset){
+    viewerTrigger=`[data-office-watch="${i}"]`;
+    const set=[recruits.map(x=>x.clip),assay.map(x=>x[1]),bins.map(x=>x[3]),flights.map(x=>x[4])][i];
+    watch([...new Set([root.dataset.clip,...set])]);
+    return;
+  }
+  if('operate' in target.dataset||i===1&&key===d.step){
+    if(i===0)d.team.has(d.hire)?d.team.delete(d.hire):d.team.add(d.hire);
+    if(i===1)d.step=(d.step+1)%assay.length;
+    if(i===2)d.sorted=!d.sorted;
+    if(i===3)d.aloft=!d.aloft;
+  }else if(Number.isInteger(key)){
+    if(i===0)d.hire=key;
+    if(i===1&&key<d.step)d.step=key;
+    if(i===2){d.bin=key;d.sorted=false;}
+    if(i===3){d.flight=key;d.aloft=false;}
+  }
+  deskUpdate(i,true);
+  if(!target.isConnected){
+    const focus=isPin?'.annex-pin[data-operate]':`.annex-tools [data-option="${key}"]`;
+    $(focus,root)?.focus({preventScroll:true});
+  }
+});
+
+// A Cycles camera pass supplies a matte for each pose. Only the part of
+// the scene above the printed horizon needs a mask. The lab gets a little
+// extra headroom for the helix that continues above the original camera.
+const annexActive=new Map();
+let annexObserver;
+function stopOffice(o){
+  const active=annexActive.get(o);
+  if(!active)return;
+  annexActive.delete(o);
+  const {film,canvas,timer}=active;
+  clearTimeout(timer);
+  if(!film)return;
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+  canvas.remove();
+}
+function playOffice(o,box){
+  if(annexActive.has(o)||!fieldCanMove())return;
+  const job={};
+  annexActive.set(o,job);
+  const current=()=>annexActive.get(o)===job&&box.isConnected;
+  job.timer=setTimeout(async()=>{
+    if(!current()||!fieldCanMove())return;
+    const film=job.film=document.createElement('video');
+    const canvas=job.canvas=document.createElement('canvas');
+    const crown=o.scene==='genetics'?72:0;
+    canvas.width=1440;canvas.height=720+crown;
+    canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext('2d');
+    const sheet=new Image();
+    const fail=()=>{if(current())stopOffice(o);};
+    if(!ctx)return fail();
+    film.muted=film.defaultMuted=film.loop=film.playsInline=true;
+    film.disablePictureInPicture=true;
+    film.onerror=fail;
+    sheet.src=officeFile(o,'-poses.webp');
+    film.src=officeFile(o,'.mp4');
+    try{
+      await sheet.decode();
+      if(!current())return;
+      // Each cell has two transparent pixels of padding to keep adjacent poses out of the filter.
+      const w=sheet.naturalWidth/4-4,h=sheet.naturalHeight/Math.ceil(o.frames/4)-4;
+      const rise=h*crown/(180+crown);
+      let last=-1;
+      function draw(time){
+        if(!current()||film.readyState<2)return;
+        const frame=Math.min(o.frames-1,Math.max(0,Math.round(time*12)));
+        if(frame===last)return;
+        last=frame;
+        const x=(frame%4)*(w+4)+2,y=Math.floor(frame/4)*(h+4)+2;
+        ctx.clearRect(0,0,1440,720+crown);
+        ctx.drawImage(film,0,crown,1440,720);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0,crown,1440,180);
+        ctx.clip();
+        ctx.globalCompositeOperation='destination-in';
+        ctx.drawImage(sheet,x,y+rise,w,h-rise,0,crown,1440,180);
+        ctx.restore();
+        if(crown)ctx.drawImage(sheet,x,y,w,rise,0,0,1440,crown);
+        if(!canvas.isConnected)box.append(canvas);
+      }
+      const next=(_,metadata)=>{
+        if(!current())return;
+        try{draw(metadata?.mediaTime??Math.floor(film.currentTime*12)/12);}catch{return fail();}
+        if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(next);
+        else requestAnimationFrame(next);
+      };
+      await film.play();
+      if(current())next();
+    }catch{fail();}
+  },155);
+}
+function observeOfficeMotion(){
+  annexObserver?.disconnect();
+  annexObserver=null;
+  for(const o of offices)stopOffice(o);
+  if(!fieldCanMove()||!window.IntersectionObserver)return;
+  const observer=annexObserver=new IntersectionObserver(entries=>{
+    if(annexObserver!==observer)return;
+    for(const {target,isIntersecting,intersectionRatio} of entries){
+      const o=offices.find(d=>d.id===target.closest('.annex')?.id);
+      if(!o)continue;
+      if(isIntersecting&&intersectionRatio>=.15)playOffice(o,target);
+      else stopOffice(o);
+    }
+  },{threshold:[0,.15]});
+  $$('.annex-ink').forEach(el=>annexObserver.observe(el));
+}
+document.addEventListener('visibilitychange',observeOfficeMotion);
+navigator.connection?.addEventListener?.('change',observeOfficeMotion);
+window.addEventListener('pagehide',()=>offices.forEach(stopOffice));
+window.addEventListener('pageshow',e=>{if(e.persisted)observeOfficeMotion();});
+for(const modal of [viewer,sheet])new MutationObserver(observeOfficeMotion).observe(modal,{attributes:true,attributeFilter:['open']});
+
 function render() {
   stopPreview();
   document.documentElement.lang = say('en','pt-BR');
@@ -730,6 +1002,7 @@ function render() {
     ${coverHero()}
     ${workbench()}
     ${fieldTrip()}
+    ${officeTour()}
     <section id="departments" class="section wrap">
       <div class="section-head">
         <div>${label(say('Department tour','Visita aos departamentos'))}<h2>${say('Explore the mod','Conheça o mod')}</h2></div>
@@ -768,6 +1041,7 @@ function render() {
   gallery();
   memo(0);
   updateNav();
+  offices.forEach((_,i)=>deskUpdate(i));
   fitBench(benchIndex,benchOn,false,false);
   applyMotion();
 }
@@ -828,7 +1102,7 @@ function selectDepartment(n,focus=false) {
   stage.onpointerleave=stage.onfocusout=clear;
   stage.innerHTML=`<div class="plate">
     <div class="artwork">
-      <img class="illustration-print" alt="" width="1280" height="640" src="m/dept${department}.webp?v=062">
+      <img class="illustration-print" alt="" width="1280" height="${department===3?704:640}" src="${department===3?'m/office/lab-print.webp':`m/dept${department}.webp?v=062`}" >
       <img class="prop" alt="" width="96" height="96" src="m/items/${scene.prop}.png">
       <button class="play-scene" data-play="${scene.film}"><span>${icon('play',18)}</span>${say(...scene.watch)}</button>
       ${scene.pins.map(([x,y,j])=>`<a class="callout ${x>50?'from-right':''}" style="left:${x}%;top:${y}%" href="#${group.ids[j]}">${icon('plus',16)}<span>${t(topics.get(group.ids[j]).title)}</span></a>`).join('')}
@@ -838,6 +1112,10 @@ function selectDepartment(n,focus=false) {
     ${label(colTitle(department)+(department===5?' &nbsp; / &nbsp; Vanilla Backport':''))}
     <h3>${t(group.name)}</h3>
     <p>${say(...scene.pitch)}</p>
+    <button class="brief-visit" type="button" data-jump="${department}">${say(...[
+      ['Try the workbench','Usar a bancada'],['Pilot a mech','Pilotar um mecha'],['Meet the recruits','Conhecer a equipe'],
+      ['Visit the lab','Ir ao laboratório'],['Try sorting mail','Testar a triagem'],['Board an airship','Embarcar no dirigível']
+    ][department])} ${icon('up',17)}</button>
     <ul>${group.ids.map(id=>`<li><a href="#${id}">${t(topics.get(id).title)}${icon('arrow',18)}</a></li>`).join('')}</ul>
   </div>`;
 }
@@ -1240,12 +1518,12 @@ viewer.addEventListener('close',()=>{
 
 function updateNav(){
   const hash=location.hash.slice(1);
-  const current=sheet.open?(topics.has(hash)?'departments':hash):['top','workbench','mecha','departments','first-week','footage'].filter(id=>$('#'+id)?.getBoundingClientRect().top<=150).pop()||'top';
+  const current=sheet.open?(topics.has(hash)?'departments':hash):['top','workbench','mecha','staff','gene-lab','machines','airships','departments','first-week','footage'].filter(id=>$('#'+id)?.getBoundingClientRect().top<=150).pop()||'top';
 
   const mast=$('#masthead');
   if(mast.dataset.chapter!==current)mast.dataset.chapter=current;
   for(const link of $$('#nav a')) {
-    if(link.hash==='#'+(['workbench','mecha'].includes(current)?'departments':current))link.setAttribute('aria-current','location');
+    if(link.hash==='#'+(['workbench','mecha','staff','gene-lab','machines','airships'].includes(current)?'departments':current))link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }

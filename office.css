@@ -1,0 +1,144 @@
+/* Department spreads. The paper, underprint and the isolated subject are
+   separate layers. Shadows follow the film alpha, including inside the helix. */
+.annex{position:relative;isolation:isolate;background:var(--leaf);color:var(--pen);--spot:var(--accent)}
+.annex:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--office-stock);mix-blend-mode:multiply}
+.annex-staff{--pen:#082f20;--leaf:#fff1dd;--accent:#b62d0c;--inked:#ffd452;--slip:#ffaf19;--tint:#ffdec6;--seal:#c3320c}
+.annex-genetics{--pen:#ffedf9;--leaf:radial-gradient(ellipse at 28% 68%,#49206c,transparent 63%),#1e0d33;--accent:#a7ffd3;--inked:#260937;--slip:#f261c6;--tint:#3b2052;--seal:#6cf3a5}
+.annex-machines{--pen:#441c12;--leaf:#ffdb94;--accent:#8f2b12;--inked:#ffedbd;--slip:#e96532;--tint:#f4c57f;--seal:#b6320e}
+.annex-airships{--pen:#102654;--leaf:linear-gradient(170deg,#acdff6,#dcf6ff 62%,#fdf1db);--accent:#213987;--inked:#fff8de;--slip:#ff9262;--tint:#fff5d9;--seal:#c03913}
+#masthead[data-chapter=gene-lab]{--office-ink:#ffecfc;--office-paper:#221035;--office-red:#adffd9}
+#masthead[data-chapter=gene-lab] .office-download{color:#1d1134}
+#masthead[data-chapter=machines]{--office-ink:#441c12;--office-paper:#ffdb94;--office-red:#8f2b12}
+#masthead[data-chapter=airships]{--office-ink:#102654;--office-paper:#acdff6;--office-red:#213987}
+.annex-page{
+  width:min(92%,1720px);margin:auto;display:grid;grid-template-columns:39% 57%;column-gap:4%;align-content:center;
+  grid-template-areas:"head plate" "desk plate" "foot foot";padding:clamp(52px,5.7vw,115px) 0 clamp(21px,2.2vw,41px)
+}
+.annex-genetics .annex-page,.annex-airships .annex-page{grid-template-columns:57% 39%;grid-template-areas:"plate head" "plate desk" "foot foot"}
+.annex-heading{grid-area:head}
+.annex-over{display:flex;align-items:center;gap:1.05em;font:500 clamp(13px,1.08vw,20px)/1.2 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.annex-over span{border-right:1px solid;padding-right:1em}
+.annex-heading h2{margin:.28em 0 .21em;font-size:clamp(55px,6.5vw,123px);font-weight:900;letter-spacing:-.056em;line-height:.9;text-wrap:balance}
+.annex-heading h2 i{font-style:normal;color:var(--accent)}
+.annex-heading p{font-size:clamp(18px,1.64vw,30px);font-weight:685;line-height:1.2;letter-spacing:-.03em;max-width:31em;text-wrap:pretty}
+:lang(pt) .annex-heading h2{font-size:clamp(53px,5.6vw,107px)}
+.annex-desk{grid-area:desk;align-self:start;min-width:0;margin-top:clamp(22px,2.25vw,44px)}
+.annex-print{grid-area:plate;align-self:center;position:relative;aspect-ratio:2;isolation:isolate;transform:rotate(-2deg);margin-bottom:7%;width:100%}
+.annex-genetics .annex-print,.annex-airships .annex-print{transform:rotate(2deg)}
+.annex-print:before,.annex-print:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.annex-print:before{background:var(--slip);inset:23% -.6% -2.5% 2%;transform:rotate(5deg);box-shadow:1px 7px 0 #190b3450}
+.annex-genetics .annex-print:before,.annex-airships .annex-print:before{transform:rotate(-5deg);inset-inline:-.6% 2%}
+.annex-print:after{inset:100% -.3% -1% .4%;background:#110e25}
+.annex-ink,.annex-ink img,.annex-ink canvas,.annex-notes{position:absolute;inset:0;width:100%;height:100%}
+.annex-ink{filter:drop-shadow(0 .19vw .11vw #140b274a)}
+.annex-ink:has(canvas) img{opacity:0}
+.annex-genetics .annex-ink img,.annex-genetics .annex-ink canvas{top:-10%;height:110%}
+.annex-pin{position:absolute;width:46px;height:46px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;color:#161029}
+.annex-pin span{display:grid;place-items:center;background:#fff6de;border:2px solid #150c24;border-radius:50%;font:500 16px/1 var(--mono);box-shadow:0 2px 0 #150c24,0 0 0 4px #fffb;color:inherit;width:31px;height:31px;transition:scale .2s,background .2s}
+.annex-pin:is(:hover,:focus-visible,[aria-pressed=true],[data-operate]) span{scale:1.14;background:#ffd954;box-shadow:0 2px #150c24,0 0 0 4px #ffda6c88}
+.annex-genetics .annex-pin span{background:#a7ffd3}
+.annex-machines .annex-pin span{border-radius:4px;transform:rotate(8deg);width:40px;height:40px}
+.annex-pin img,.annex-tools img,.annex-acts img{image-rendering:pixelated}
+.annex-seal{font:500 clamp(17px,1.7vw,33px)/1.06 var(--mono);text-transform:uppercase;position:absolute;right:4%;bottom:-6%;transform:rotate(-6deg);background:#fff5dc var(--office-stock);background-blend-mode:multiply;color:var(--seal);border:.13em solid;padding:.23em .45em;box-shadow:0 0 0 .16em #fff5dc,0 .33em 0 #12052965;pointer-events:none}
+.annex-genetics .annex-seal{color:#44205c}
+.annex-seal:empty{display:none}
+.annex-tools{display:flex;align-items:center;gap:1px;border-block:1.5px solid var(--pen)}
+.annex-tools button{display:flex;align-items:center;justify-content:center;flex:1 0 auto;gap:5px;min-height:clamp(44px,3.7vw,70px);padding:4px 6px;font-size:clamp(15px,1.25vw,24px);font-weight:755;letter-spacing:-.02em;position:relative}
+.annex-tools button:not(:first-child):before{content:"";position:absolute;left:-1px;height:45%;border-left:1px solid;opacity:.32}
+.annex-tools button:hover{background:var(--tint)}
+.annex-tools button[aria-pressed=true],.annex-tools button[aria-current=step]{color:var(--inked);background:var(--pen)}
+.annex-tools button[aria-pressed=true]:before,.annex-tools button[aria-pressed=true]+button:before{display:none}
+.annex-tools b{color:var(--accent)}
+.annex-reply{margin:1em 0;min-height:4.05em;font-size:clamp(16px,1.23vw,23px);letter-spacing:-.005em;line-height:1.35;font-weight:550;text-wrap:pretty}
+.annex-acts,.annex-acts button,.annex-footer,.annex-footer a{display:flex;align-items:center}
+.annex-acts{flex-wrap:wrap;column-gap:clamp(16px,1.6vw,31px);row-gap:10px}
+.annex-acts button,.annex-footer a{min-height:44px;gap:.56em;font-size:clamp(15px,1.27vw,23px);font-weight:735;line-height:1.1;letter-spacing:-.021em;justify-content:center}
+.annex-acts [data-operate]{border-radius:3px;box-shadow:.16em .19em 0 var(--pen);background:var(--accent);color:#fff6e1;padding:.72em .99em;transition:translate .16s,box-shadow .16s}
+.annex-genetics .annex-acts [data-operate]{color:#210d35;box-shadow:.16em .19em 0 #f261c6}
+.annex-acts [data-operate]:hover{translate:0 -2px}
+.annex-acts [data-operate]:active{box-shadow:none;translate:2px 3px}
+.annex-acts [data-office-watch] svg{width:1.61em;height:1.61em;border-radius:50%;border:2px solid;padding:.22em}
+.annex-acts [data-office-watch]:hover,.annex-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.annex-footer{grid-area:foot;justify-content:space-between;border-top:2px solid var(--pen);margin-top:clamp(32px,3.6vw,70px);padding-top:.66em}
+.annex-footer a{font-size:clamp(15px,1.13vw,21px)}
+.annex-footer span{font:500 clamp(12px,1vw,18px)/1.25 var(--mono);text-align:center}
+@media (max-width:1100px) and (min-width:851px){
+  .annex-page{grid-template-columns:42% 54%}
+  .annex-genetics .annex-page,.annex-airships .annex-page{grid-template-columns:54% 42%}
+  .annex-acts{column-gap:12px}
+  .annex-acts button{font-size:14px}
+  .annex-acts [data-operate]{padding-inline:9px}
+}
+@media(max-width:850px){
+  .annex .annex-page{grid-template-columns:1fr;grid-template-areas:"head" "plate" "desk" "foot";max-width:660px;width:89%;padding:38px 0 15px}
+  .annex-over{font-size:13px}
+  .annex .annex-heading h2{font-size:clamp(42px,10.2vw,74px);line-height:.97;margin:.35em 0 .24em}
+  .annex-heading p{font-size:clamp(17px,4.6vw,23px);line-height:1.23}
+  .annex-print{margin:2% 0 7%}
+  .annex-genetics .annex-print{margin-top:8%}
+  .annex-pin span{width:24px;height:24px;font-size:13px;border-width:1.5px}
+  .annex-machines .annex-pin span{width:32px;height:32px}
+  .annex-pin img{width:22px;height:22px}
+  .annex-desk{margin-top:16px}
+  .annex-reply{min-height:4.05em;margin:.8em 0}
+  .annex-acts{gap:10px 5vw}
+  .annex-acts button{font-size:15px}
+  .annex-footer{margin-top:26px;flex-wrap:wrap}
+  .annex-footer span:not(:empty){order:-1;width:100%;text-align:left;margin:0 0 4px}
+  .annex-ink{filter:drop-shadow(0 2px 1px #140b274a)}
+  .annex-footer a{font-size:14px}
+}
+@media(max-width:425px){
+  .annex-acts{gap:9px 3vw}
+  .annex-acts button,.annex-tools button{font-size:14px}
+  .annex-acts [data-operate]{padding-inline:10px}
+  .annex-acts img{width:22px;height:22px}
+  .annex-acts [data-office-watch] svg{width:1.43em;height:1.43em}
+  .annex-footer a{font-size:13px;gap:4px}
+}
+@media(max-width:365px){
+  .annex-acts button{font-size:13px;gap:5px}
+  .annex-tools button{font-size:13px}
+  .annex-acts img{display:none}
+  .annex-footer a{font-size:12px}
+}
+.motion-off .annex *{transition:none!important}
+
+.brief-visit{display:inline-flex;align-items:center;justify-content:center;gap:.55em;margin:12px 0 -6px;min-height:42px;padding:8px 13px;background:#d2eddf;color:#035848;border:1px solid #035848;font-weight:730;letter-spacing:-.02em}
+.brief-visit:hover{background:#035848;color:white}
+.annex-staff .annex-seal{right:26%;bottom:-7%}
+.annex-staff .annex-pin span{font-size:0}
+.annex-staff .annex-pin span:before{content:"";height:2px;width:12px;background:currentColor;position:absolute}
+.annex-staff .annex-pin span:after{content:"";height:12px;width:2px;background:currentColor;position:absolute}
+.annex-staff .annex-pin:has(.on-payroll) span:before,.annex-staff .annex-pin:has(.on-payroll) span:after{display:none}
+.annex-staff .annex-pin .on-payroll{font-size:16px;background:#b4ffb6}
+.annex-staff .annex-pin[data-operate] span:not(.on-payroll):before{display:none}
+.annex-staff .annex-pin[data-operate] span:not(.on-payroll):after{background:url(m/items/staff_lanyard.png) center/contain no-repeat;width:75%;height:75%;image-rendering:pixelated}
+.annex-genetics .annex-reply{white-space:pre-line;min-height:5.4em;margin-top:.75em}
+.annex-genetics .annex-reply::first-line{color:var(--accent);font:500 .86em/1.8 var(--mono);text-transform:uppercase}
+.annex-genetics .annex-tools button:not([aria-current]) img{background:#d7b9dd;border-radius:2px;padding:2px}
+.annex-genetics .annex-tools button[disabled]{opacity:.83}
+.annex-genetics .annex-tools button:enabled{cursor:pointer}
+.annex-route{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.annex-route path{fill:none;stroke:#161646;stroke-width:9}
+.annex-route path+path{stroke:#fff5ca;stroke-width:5;stroke-dasharray:12 11;animation:flight-trace 2s linear infinite}
+@keyframes flight-trace{to{stroke-dashoffset:92}}
+.annex-genetics .annex-tools button:not([disabled]):not([aria-current]){background:#401f56}
+.annex-genetics .annex-tools button:enabled:hover{box-shadow:inset 0 -4px #ec5fbf}
+.annex-genetics .annex-tools button[aria-current] img{scale:1.1}
+.annex-genetics .annex-pin[data-operate] span{background:var(--accent);box-shadow:0 0 0 4px #b0ffdf80}
+.annex-genetics .annex-pin:hover span{background:#f491f3}
+.annex-genetics .annex-seal{font-size:clamp(14px,1.3vw,27px)}
+.annex-machines .annex-pin[data-operate]:hover span{background:white}
+.annex-airships .annex-pin[data-operate] svg{transform:rotate(-35deg)}
+.annex-airships .annex-seal{bottom:3%;right:0}
+.annex-airships[data-choice="2"] .annex-seal{left:5%;right:auto}
+.annex-pin span{position:relative}
+@media(max-width:850px){
+  .annex-staff .annex-seal{right:27%;bottom:-9%;font-size:15px}
+  .annex-airships .annex-seal{font-size:15px}
+  .annex-tools button img{width:24px;height:24px}
+  .annex-staff .annex-pin span:before{width:10px}
+  .annex-staff .annex-pin span:after{height:10px}
+}
+.motion-off .annex-route path{animation:none}
