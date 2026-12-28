@@ -55,51 +55,461 @@ const action = () => `<a class="btn primary" href="#download">${icon('download',
 const latest = () => say('Orientation Day','Dia de Integração');
 const colTitle = (n) => say('Dept.','Depto.')+' '+pad(n+1);
 
+// The masthead and handbook cover share the same registration line and paper stock.
+function coverHeader(){
+  const links=[
+    ['top',say('Overview','Início')], ['departments',say('Departments','Departamentos')],
+    ['first-week',say('First week','Primeira semana')], ['footage',say('Footage','Galeria')],
+    ['updates',say('What’s new','Novidades')]
+  ];
+  return `<a class="skip" href="#main">${say('Skip to content','Pular para o conteúdo')}</a>
+    <div class="wrap bar office-bar">
+      <a class="brand office-brand" href="#top">
+        <svg viewBox="0 0 32 36" width="34" height="38" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M4 0h24v6h-2v2h4v3h2v22h-3v3H3v-3H0V11h2V8h4V6H4zm3 2v2h18V2zm2 4v2h14V6zM5 10v3H3v18h2v2h22v-2h2V13h-2v-3z"/>
+          <path fill-rule="evenodd" d="M6 16h20v14H6zm6 3v2h-2v4h2v2h8v-2h2v-4h-2v-2zm1 2h2v2h-2zm4 0h2v2h-2zM7 12h16v2H7z"/>
+        </svg>Noggin &amp; Sons
+      </a>
+      <nav id="nav" aria-label="${say('Main navigation','Navegação principal')}">
+        ${links.map(([id,title])=>`<a href="#${id}">${title}</a>`).join('')}
+        <a class="mobile-download" href="#download">${say('Download','Baixar')}</a>
+        <a class="mobile-repo" href="${repo}">GitHub ${icon('link',15)}</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="lab-motion" aria-label="${say('Pause animations','Pausar animações')}">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
+        </button>
+        <div class="languages">
+          <button class="lang" aria-label="${say('Language, English','Idioma, português')}" aria-controls="langs" aria-expanded="false">${say('EN','PT')}${icon('down',14)}</button>
+          <div id="langs" hidden><button data-lang="en" lang="en" aria-pressed="${lang==='en'}">English</button><button lang="pt-BR" data-lang="pt" aria-pressed="${lang==='pt'}">Português (BR)</button></div>
+        </div>
+        <a class="office-download" href="#download">${say('Download','Baixar')} ${icon('download',19)}</a>
+        <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',24)}</button>
+      </div>
+    </div>`;
+}
+
+function coverHero(){
+  return `<section class="intro handbook" id="top" aria-labelledby="handbook-title">
+    <div class="cover-page">
+      <div class="cover-print">
+        <div class="cover-kicker">${say('Employee handbook','Manual do funcionário')} <span>/</span> Minecraft 1.21.1 · NeoForge</div>
+        <h1 id="handbook-title"><span>Head in</span> <span>a Jar<i aria-hidden="true"></i></span></h1>
+        <p class="cover-claim">${say('Lose your head. Keep your job.','Perca a cabeça. Mantenha o emprego.')}</p>
+      </div>
+      <div class="cover-buttons">
+        <a href="#download" class="cover-download">${say('Download mod','Baixar mod')}</a>
+        <button class="cover-watch" data-play="operation"><span>${icon('play',26)}</span>${say('Watch gameplay','Ver em ação')}</button>
+      </div>
+      <div class="cover-product">
+        <div class="cover-rays"></div><div class="cover-shadow"></div>
+        <img class="cover-jar" src="m/bench/cover.webp" width="1200" height="1200" fetchpriority="high" alt="${say('A player&rsquo;s head floating in a Life Support Jar','A cabeça de um jogador flutuando num pote de suporte vital')}">
+        <a class="cover-fit" href="#workbench">
+          <span>${say('Workbench','Bancada')} ${icon('arrow',19)}</span>
+        </a>
+        <span class="cover-stamp">${say('Approved','Aprovado')}</span>
+        <a class="cover-guide" href="#jars-and-gear">
+          <svg viewBox="0 0 100 105" aria-hidden="true" fill="none">
+            <path d="M6 98 72 5h28" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="6" cy="98" r="6" fill="currentColor" stroke="#fff2da" stroke-width="2"/>
+          </svg>
+          <span>${say('Life support jar','Pote de suporte vital')}</span>
+        </a>
+      </div>
+    </div>
+    <nav class="cover-strip" aria-label="${say('Jump to a department','Ir para um departamento')}">
+      <div>${tour.map(({icon,tab},i)=>`<button data-jump="${i}"><img src="m/bench/ico-${icon==='hard_hat'?'staff_lanyard':icon}.webp" width="80" height="80" alt=""><span>${say(...tab)}</span></button>`).join('')}</div>
+    </nav>
+  </section>`;
+}
+
+// Equipment demonstrations. Each position is a separate, verified example.
+const benchItems=[
+  {id:'wheels',icon:'wheels',name:['Wheels','Rodinhas'],clip:'wheels',
+   desc:['Half walking speed. Twice the paperwork.','Metade da velocidade. O dobro da papelada.'],
+   watch:['Watch it roll','Ver em movimento'],action:['Fit wheels','Instalar rodinhas'],undo:['Lift the jar','Erguer o pote'],
+   result:['Press Drive to roll. Four wheels, no knees.','Use a tecla das rodinhas pra andar. Quatro rodas, zero joelhos.']},
+  {id:'telekinesis',icon:'telekinesis',name:['Telekinesis','Telecinese'],clip:'telekinesis',
+   desc:['Use Ability to grab a block. Attack returns it. At speed.','Use Habilidade para pegar um bloco. Ataque devolve. Com força.'],
+   watch:['Watch the throw','Ver o arremesso'],action:['Throw block','Arremessar bloco'],undo:['Grab a block','Pegar um bloco'],
+   result:['The block has been transferred. The wall was not notified.','O bloco foi transferido. A parede não foi avisada.']},
+  {id:'laser',icon:'lacrimal_laser',name:['Lacrimal Laser','Laser Lacrimal'],clip:'laser',
+   desc:['Press Secondary to fire twin beams of tears.','Use a ação secundária para disparar dois feixes de lágrimas.'],
+   watch:['Watch it fire','Ver os disparos'],action:['Test laser','Testar laser'],undo:['Dry eyes','Secar os olhos'],
+   result:['Two hearts per shot. A perfectly healthy way to vent.','Dois corações por disparo. É bom pôr tudo pra fora.']},
+  {id:'goggles',icon:'relay_goggles',name:['Relay Goggles','Óculos Retransmissores'],clip:'head_in_the_clouds',
+   desc:['The chair fits these for you. Your head gets the view from your body.','A cadeira coloca os óculos em você. Sua cabeça vê o que o corpo vê.'],
+   watch:['Watch the signal dip','Ver o sinal cair'],action:['Check range','Ver alcance'],undo:['Close readout','Fechar visor'],
+   result:['Mk I reaches 48 blocks. Mk II reaches 160. Mk III reaches 640.','Mk I alcança 48 blocos. Mk II, 160. Mk III, 640.']},
+  {id:'bare',icon:'life_support_jar',name:['No wheels','Sem rodinhas'],clip:'roll',
+   desc:['Press Drive anyway. We admire your initiative.','Aperte a tecla das rodinhas mesmo assim. Admiramos a iniciativa.'],
+   watch:['Watch it tip','Ver o tombo'],action:['Tip the jar','Tombar o pote'],undo:['Set upright','Pôr de pé'],
+   result:['You can still roll. Allow extra time for hills.','Ainda dá para rolar. Saia mais cedo se tiver ladeira.']}
+];
+let benchIndex=0,benchOn=false,benchSound=false;
+const benchEffects={
+  wheels:['wheels_up','wheels_down'],telekinesis:['tk_grab','tk_throw'],
+  laser:['clink','laser_fire'],goggles:['clink','goggles'],bare:['clink','tip_over']
+};
+const tipStrip=new Image();
+const benchPlayer=new Audio();
+benchPlayer.volume=.45;
+function playEffect(key){
+  benchPlayer.pause();
+  if(!benchSound||document.hidden||viewer.open)return;
+  benchPlayer.src='m/bench/'+key+'.mp3';
+  benchPlayer.play().catch(()=>{ /* Visual feedback also works without audio. */ });
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)benchPlayer.pause();});
+window.addEventListener('pagehide',()=>benchPlayer.pause());
+function benchPicture(key){return 'm/bench/'+key+'.webp';}
+function workbench(){
+  return `<section id="workbench" aria-labelledby="bench-title">
+    <div class="bench-shell">
+      <div class="bench-heading"><div class="bench-dept">${colTitle(0)} <i>/</i> ${t(groups[0].name)}</div>
+        <h2 id="bench-title">${say('Pick your <br>upgrades.','Escolha suas <br>melhorias.')}</h2>
+        <p>${say('Try one at a time. Legs sold separately.','Teste um por vez. Pernas vendidas à parte.')}</p>
+      </div>
+      <div class="bench-specimen">
+        <div class="bench-lift">
+          <div class="contact"></div>
+          <div class="bench-glow"></div>
+          <div class="bench-machine" aria-hidden="true">
+            <div class="bench-tank">
+              ${['bare','rest','wheels','laser','telekinesis','copper','goggles'].map(id=>`<img class="render-${id}" src="${benchPicture(id)}" alt="" width="1200" height="1200" loading="lazy" decoding="async">`).join('')}
+              <span class="bench-fluid">${[0,1,2,3,4,5,6,7].map(i=>`<i style="--i:${i}"></i>`).join('')}</span>
+              <div class="turn-strip"></div>
+              <div class="link-rings"></div>
+            </div>
+            <div class="rails"></div>
+            <img class="bench-wheels" src="${benchPicture('trolley')}" alt="" width="1200" height="1200" loading="lazy">
+          </div>
+          <button type="button" class="fit-part" aria-controls="fit-info"><span>${icon('plus',23)}</span><i></i><b></b></button>
+        </div>
+      </div>
+      <div class="bench-options">
+        <div class="slots" role="group" aria-label="${say('Try equipment','Experimentar equipamentos')}">
+          ${benchItems.map(({icon,name},i)=>`<button type="button" draggable="true" data-slot="${i}" aria-label="${say(...name)}" aria-controls="fit-info" title="${say(...name)}">
+            <img draggable="false" alt="" width="88" height="88" loading="lazy" src="${benchPicture('ico-'+icon)}"></button>`).join('')}
+        </div>
+        <div id="fit-info" aria-live="polite" aria-atomic="true"></div>
+        <div class="bench-links"><button type="button" data-demo></button>
+          <a class="module-guide" href="#jar-modules"></a>
+        </div>
+      </div>
+      <div class="bench-pager">
+        <button class="bench-sound" type="button" aria-pressed="${benchSound}" aria-label="${say('Workbench sound effects','Efeitos sonoros da bancada')}">
+          ${icon('speaker',19)}${say('SFX','Som')}
+        </button>
+        <button data-cycle="-1" aria-label="${say('Previous sample','Amostra anterior')}">${icon('arrow',25)}</button>
+        <span></span>
+        <button data-cycle="1" aria-label="${say('Next sample','Próxima amostra')}">${icon('arrow',25)}</button>
+      </div>
+    </div>
+  </section>`;
+}
+function fitBench(index,on=false,focus=false,userInput=true){
+  benchIndex=(index+benchItems.length)%benchItems.length;
+  benchOn=on;
+  const eq=benchItems[benchIndex], root=$('#workbench');
+  const same=root.dataset.gear===eq.id;
+  const tip=userInput&&same&&tipStrip.naturalWidth>0&&eq.id==='bare'&&on!==root.classList.contains('attached')&&motionEnabled();
+  root.classList.remove('turning');
+  if(tip){
+    void root.offsetWidth;
+    root.classList.add('turning');
+  }
+  if(userInput)playEffect(same||on||eq.id==='telekinesis'?benchEffects[eq.id][+on]:'clink');
+  if(eq.id==='bare'&&motionEnabled()&&!tipStrip.src)tipStrip.src=benchPicture('tip');
+  root.dataset.gear=eq.id;
+  root.classList.toggle('attached',on);
+  for(const b of $$('[data-slot]',root))b.setAttribute('aria-pressed',Number(b.dataset.slot)===benchIndex);
+  const pin=$('.fit-part',root);
+  $('b',pin).textContent=say(...(on?eq.undo:eq.action));
+  pin.setAttribute('aria-pressed',String(on));
+  $('#fit-info',root).innerHTML=`<h3>${say(...eq.name)}</h3><p>${say(...(on?eq.result:eq.desc))}</p>`;
+  $('[data-demo]',root).innerHTML=icon('play',21)+say(...eq.watch);
+  const guide=$('.module-guide',root), gear=['goggles','bare'].includes(eq.id);
+  guide.href=gear?'#jars-and-gear':'#jar-modules';
+  guide.innerHTML=(gear?say('Jar guide','Guia de potes'):say('Module guide','Guia de módulos'))+icon('link',16);
+  updateBenchSound();
+  $('.bench-pager span',root).textContent=pad(benchIndex+1)+' / '+pad(benchItems.length);
+  if(focus)$('[data-slot][aria-pressed=true]',root).focus({preventScroll:true});
+}
+function updateBenchSound(){
+  const audio=$('.bench-sound');
+  audio.title=benchSound?say('Mute workbench','Silenciar bancada'):say('Play workbench sounds','Ativar sons da bancada');
+  audio.setAttribute('aria-pressed',String(benchSound));
+}
+document.addEventListener('click',event=>{
+  if(event.target.closest('.bench-machine')){
+    if(!skipBenchTap)fitBench(benchIndex,!benchOn);
+    return;
+  }
+  const b=event.target.closest('#workbench button');
+  if(!b)return;
+  if(b.matches('.bench-sound')){
+    benchSound=!benchSound;
+    updateBenchSound();
+    playEffect('clink');
+    return;
+  }
+  if(b.dataset.slot!=null){
+    const n=Number(b.dataset.slot);
+    fitBench(n,n===benchIndex?!benchOn:false);
+  }
+  if(b.matches('.fit-part'))fitBench(benchIndex,!benchOn);
+  if(b.dataset.cycle)fitBench(benchIndex+Number(b.dataset.cycle));
+  if(b.matches('[data-demo]')){
+    viewerTrigger='#workbench [data-demo]';
+    watch(benchItems.map(eq=>eq.clip),benchIndex);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(!e.target.matches('[data-slot]')||e.altKey||e.metaKey||e.ctrlKey)return;
+  const index={ArrowLeft:benchIndex-1,ArrowRight:benchIndex+1,Home:0,End:benchItems.length-1}[e.key];
+  if(index==null)return;
+  e.preventDefault();fitBench(index,false,true);
+});
+
+// Drag a part onto the jar on desktop, or swipe the jar to browse on touch.
+let draggedSlot=null,swipeStart=null,skipBenchTap=false;
+document.addEventListener('dragstart',e=>{
+  const b=e.target.closest('[data-slot]');
+  if(!b)return;
+  draggedSlot=Number(b.dataset.slot);
+  e.dataTransfer.effectAllowed='copy';
+  e.dataTransfer.setData('application/x-jar-slot',String(draggedSlot));
+  $('#workbench').classList.add('choosing');
+});
+function stopFitting(){
+  draggedSlot=null;
+  $('#workbench')?.classList.remove('choosing');
+}
+document.addEventListener('dragend',stopFitting);
+document.addEventListener('dragover',e=>{
+  if(draggedSlot===null||!e.target.closest('.bench-specimen'))return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect='copy';
+});
+document.addEventListener('drop',e=>{
+  if(draggedSlot===null||!e.target.closest('.bench-specimen'))return;
+  e.preventDefault();
+  fitBench(draggedSlot,draggedSlot===0);
+  stopFitting();
+});
+document.addEventListener('pointerdown',e=>{
+  skipBenchTap=false;
+  swipeStart=e.isPrimary&&e.pointerType!=='mouse'&&e.target.closest('.bench-machine')?e:null;
+});
+document.addEventListener('pointercancel',()=>{swipeStart=null;});
+document.addEventListener('pointerup',e=>{
+  if(e.pointerId!==swipeStart?.pointerId)return;
+  const dx=e.clientX-swipeStart.clientX,dy=e.clientY-swipeStart.clientY;
+  swipeStart=null;
+  if(Math.abs(dx)<Math.max(42,Math.abs(dy)*1.35))return;
+  skipBenchTap=true;
+  fitBench(benchIndex-Math.sign(dx));
+});
+document.addEventListener('animationend',e=>{
+  if(e.animationName==='bench-turn')e.target.closest('#workbench')?.classList.remove('turning');
+});
+
+let freeze=false;
+try{freeze=localStorage.getItem('headinajar-motion')==='off';}catch{}
+function applyMotion(){
+  const off=freeze||prefersStill.matches;
+  document.documentElement.classList.toggle('motion-off',off);
+  if(off)$('#workbench')?.classList.remove('turning');
+  const btn=$('.lab-motion');
+  if(!btn)return;
+  btn.hidden=prefersStill.matches;
+  btn.title=freeze?say('Play animations','Ativar animações'):say('Pause animations','Pausar animações');
+  btn.setAttribute('aria-label',btn.title);
+  btn.innerHTML=freeze?icon('play',18):'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>';
+}
+prefersStill.addEventListener('change',applyMotion);
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lab-motion')){
+    freeze=!freeze;
+    try{localStorage.setItem('headinajar-motion',freeze?'off':'on');}catch{}
+    applyMotion();
+  }
+  const b=e.target.closest('[data-jump]');
+  if(!b)return;
+  const n=Number(b.dataset.jump);
+  if($('#filter').value){$('#filter').value='';directory();}
+  selectDepartment(n);
+  const id=['workbench','mecha'][n]||'departments';
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  routedURL=location.href;
+  const section=$('#'+id);
+  section.scrollIntoView({behavior:motionEnabled()?'smooth':'instant'});
+  const landing=n===0?'[data-slot][aria-pressed=true]':n===1?'[data-field-watch]':'[data-dept][aria-selected=true]';
+  $(landing,section)?.focus({preventScroll:true});
+});
+
+// The field test uses the same frame order and movies as the Mecha handbook.
+const fieldFrames=catalog.frames;
+let fieldIndex=fieldFrames.findIndex(frame=>frame.id==='colossus');
+
+// Two lines of sign lettering. Keeping the translated headline in the DOM
+// preserves text search and accessible names at every responsive width.
+function fieldSign(){
+  const shape={
+    T:[78,'M0 0H78V25H53V100H25V25H0Z'],
+    A:[87,'M0 100V84L25 0H62L87 84V100H58L54 80H33L29 100ZM37 59H50L44 29H43Z'],
+    a:[74,'M1 45V37L16 22H59L74 37V100H48V92L40 100H14L0 86V64L14 50H47V46L43 42H31L28 45ZM27 71V77L31 81H42L47 76V67H31Z'],
+    k:[79,'M0 0H28V51L48 22H78L52 59L79 100H47L28 68V100H0Z'],
+    e:[76,'M0 38L16 22H60L76 38V68H28V75L33 80H44L48 76V74H76V84L60 100H16L0 84ZM28 52H48V46L43 41H33L28 46Z'],
+    t:[54,'M9 6H37V22H54V44H37V73L42 78H54V100H23L9 86V44H0V22H9Z'],
+    h:[76,'M0 0H28V30L36 22H60L76 38V100H48V50L43 45H34L28 51V100H0Z'],
+    c:[74,'M0 38L16 22H58L74 38V55H46V49L42 45H32L28 49V73L32 77H42L46 73V67H74V84L58 100H16L0 84Z'],
+    o:[76,'M0 38L16 22H60L76 38V84L60 100H16L0 84ZM28 49V73L33 78H43L48 73V49L43 44H33Z'],
+    n:[76,'M0 22H28V30L36 22H60L76 38V100H48V50L43 45H34L28 51V100H0Z'],
+    r:[54,'M0 22H28V34L40 22H54V49H36L28 57V100H0Z'],
+    l:[28,'M0 0H28V100H0Z'],
+    s:[73,'M1 36L15 22H58L72 36V46H45V44L42 41H31L28 44V47L31 50H59L73 64V86L59 100H14L0 86V76H27V78L30 81H42L45 78V74L42 71H15L1 57Z'],
+    u:[76,'M0 22H28V72L33 77H42L48 71V22H76V100H48V92L40 100H16L0 84Z'],
+    m:[114,'M0 22H27V30L35 22H51L59 30L67 22H99L114 37V100H87V50L82 45H75L70 50V100H44V50L39 45H32L27 50V100H0Z'],
+    '.':[26,'M0 74H26V100H0Z'],
+    ' ':[25,'']
+  };
+  const rows=say(['Take the','controls.'],['Assuma o','controle.']);
+  let width=0;
+  const sign=rows.map((row,i)=>{
+    let x=0;
+    const letters=[...row].map(letter=>{
+      const [size,path]=shape[letter];
+      const start=x;
+      x+=size+5;
+      return path?`<path transform="translate(${start} ${i*110})" d="${path}"/>`:'';
+    });
+    width=Math.max(width,x-5);
+    return letters.join('');
+  });
+  return `<span>${rows.join(' ')}</span><svg viewBox="0 0 ${width} 210" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${sign.join('')}</svg>`;
+}
+
+function fieldHeading(frame){
+  const copy={
+    colossus:['One jar. Eight ways to stomp.','Um pote. Oito jeitos de pisar fundo.'],
+    hopper:['Leap up to nine blocks. Mind the ceiling.','Salte até nove blocos. Cuidado com o teto.'],
+    bulwark:['Lift a cow. File a flight plan.','Erga uma vaca. Registre o plano de voo.'],
+    executive:['The company jingle. At your command.','O jingle da empresa ao toque de um botão.'],
+    wheelhouse:['Two passengers. No legs. Right of way.','Dois passageiros. Zero pernas. Preferência na via.'],
+    skitter:['Climb walls. Swing to work.','Escale paredes. Vá ao trabalho se balançando.'],
+    kite:['Fly a sheep to work. Window seat included.','Leve uma ovelha nas garras. Janela garantida.'],
+    chimera:['Borrow a gene. Return it in sixty seconds.','Pegue um gene emprestado. Devolva em um minuto.']
+  };
+  const title=frame.id==='colossus'?fieldSign():t(frame.name)+'.';
+  const watchLabel=frame.id==='colossus'?say('Watch the Colossus','Ver o Colosso'):say('Watch in action','Ver em ação');
+  return `<div class="field-copy">
+    <span class="field-kicker">02 / 06 <b>${t(groups[1].name)}</b></span>
+    <div>
+      <h2 id="field-title">${title}</h2>
+      <p>${say(...copy[frame.id])}</p>
+    </div>
+    <div class="field-actions">
+      <button data-field-watch>${icon('play',22)}${watchLabel}</button>
+      <a href="#mecha-frames">${say('See all frames','Ver os 8 modelos')} ${icon('link',19)}</a>
+    </div>
+  </div>`;
+}
+
+function fieldPhoto(frame){
+  if(frame.id==='colossus')return '';
+  return `<button class="field-photo" data-field-watch aria-label="${say('Play with sound','Ver com som')} · ${t(frame.name)}">
+    <img src="${poster(frame.media)}" alt="${t(media[frame.media].alt)}">
+    <span>${t(frame.move)}<i>${icon('play',22)}</i></span>
+  </button>`;
+}
+
+function fieldNeighbor(n){
+  const prev=n<0;
+  const name=read(fieldFrames[(fieldIndex+n+fieldFrames.length)%fieldFrames.length].name);
+  const label=prev?say('Previous frame','Modelo anterior'):say('Next frame','Próximo modelo');
+  return {name, label:label+' · '+name};
+}
+function fieldSwitch(n){
+  const {name,label}=fieldNeighbor(n);
+  return `<button class="field-step" data-field-step="${n}" aria-label="${esc(label)}">
+    ${icon('arrow',24)}<span>${esc(name)}</span>
+  </button>`;
+}
+
+function fieldTrip(){
+  const active=fieldFrames[fieldIndex];
+  return `<section id="mecha" aria-label="${t(groups[1].name)}" data-frame="${active.id}">
+    <div class="field-stage" id="field-panel" role="tabpanel" aria-labelledby="mech-${fieldIndex}">
+      <div class="field-landscape" aria-hidden="true">
+        <img class="field-sky" loading="lazy" width="2480" height="1350" src="m/bench/valley.webp" alt="">
+        <div class="field-grit"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="field-text" aria-live="polite" aria-atomic="true">${fieldHeading(active)}</div>
+      <div class="field-evidence">${fieldPhoto(active)}</div>
+    </div>
+    <div class="field-nav">
+      ${fieldSwitch(-1)}
+      <div class="field-track" role="tablist" aria-label="${say('Mecha frames','Modelos de mecha')}" style="--position:${fieldIndex/(fieldFrames.length-1)*100}%">
+        ${fieldFrames.map((f,i)=>`<button role="tab" data-mech="${i}" id="mech-${i}" aria-controls="field-panel" aria-selected="${i===fieldIndex}" tabindex="${i===fieldIndex?0:-1}">
+          <span>${t(f.name)}</span></button>`).join('')}
+      </div>
+      ${fieldSwitch(1)}
+    </div>
+  </section>`;
+}
+
+function fieldSelect(next,focus=false){
+  fieldIndex=(next+fieldFrames.length)%fieldFrames.length;
+  const frame=fieldFrames[fieldIndex], section=$('#mecha');
+  const tabs=$$('[data-mech]',section);
+  section.dataset.frame=frame.id;
+  $('.field-stage',section).setAttribute('aria-labelledby','mech-'+fieldIndex);
+  $('.field-text',section).innerHTML=fieldHeading(frame);
+  $('.field-evidence',section).innerHTML=fieldPhoto(frame);
+  $('.field-track',section).style.setProperty('--position',fieldIndex/(tabs.length-1)*100+'%');
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',String(i===fieldIndex));
+    tab.tabIndex=i===fieldIndex?0:-1;
+  });
+  for(const step of $$('[data-field-step]',section)){
+    const {name,label}=fieldNeighbor(Number(step.dataset.fieldStep));
+    $('span',step).textContent=name;
+    step.setAttribute('aria-label',label);
+  }
+  if(focus)tabs[fieldIndex].focus({preventScroll:true});
+}
+
+document.addEventListener('click',e=>{
+  const trigger=e.target.closest('#mecha button');
+  if(!trigger)return;
+  const d=trigger.dataset;
+  if('mech' in d)fieldSelect(+d.mech);
+  if('fieldStep' in d)fieldSelect(fieldIndex+Number(d.fieldStep));
+  if('fieldWatch' in d){
+    viewerTrigger=trigger.matches('.field-photo')?'#mecha .field-photo':'#mecha .field-actions button';
+    watch(fieldFrames.map(f=>f.media),fieldIndex);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(!e.target.matches('#mecha [data-mech]') || e.altKey || e.ctrlKey || e.metaKey)return;
+  const i={ArrowLeft:fieldIndex-1,ArrowRight:fieldIndex+1,Home:0,End:fieldFrames.length-1}[e.key];
+  if(i===undefined)return;
+  e.preventDefault();
+  fieldSelect(i,true);
+});
+
 function render() {
   stopPreview();
   document.documentElement.lang = say('en','pt-BR');
   document.title = 'Head in a Jar — Noggin & Sons';
   $('meta[name="description"]').content = say('Lose your head. Keep your job. A Minecraft mod for NeoForge 1.21.1.','Perca a cabeça. Mantenha o emprego. Um mod de Minecraft para NeoForge 1.21.1.');
-  const links = [
-    ['top',say('Overview','Início')],['departments',say('Features','Recursos')],
-    ['updates',say('What’s new','Novidades')],['first-week',say('Getting started','Primeiros passos')],['footage',say('Footage','Galeria')]
-  ];
-  $('#masthead').innerHTML = `<a class="skip" href="#main">${say('Skip to content','Pular para o conteúdo')}</a>
-    <div class="wrap bar">${brand()}
-      <nav id="nav" aria-label="${say('Main navigation','Navegação principal')}">
-        ${links.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}
-        <a class="mobile-download" href="#download">${say('Download','Baixar')}</a>
-      </nav>
-      <div class="tools">
-        <div class="languages">
-          <button class="lang" aria-label="${say('Language, English','Idioma, português')}" aria-controls="langs" aria-expanded="false">${icon('globe',18)}${say('EN','PT')}${icon('down',14)}</button>
-          <div id="langs" hidden><button data-lang="en" lang="en" aria-pressed="${lang==='en'}">English</button><button lang="pt-BR" data-lang="pt" aria-pressed="${lang==='pt'}">Português (BR)</button></div>
-        </div>
-        <a class="github" aria-label="GitHub" href="${repo}">${icon('git',21)}<span>GitHub</span>${icon('link',15)}</a>
-        <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',24)}</button>
-      </div>
-    </div>`;
-  $('#main').innerHTML = `
-    <section class="intro" id="top">
-      <div class="wrap"><div class="lead">
-        ${label('Minecraft 1.21.1 <b>·</b> NeoForge')}
-        <h1><picture>
-          <source media="(max-width:900px)" srcset="m/banner-062.webp" width="1560" height="665">
-          <img src="m/wordmark-062.webp" width="820" height="733" alt="Head in a Jar" fetchpriority="high">
-        </picture></h1>
-        <h2>${say('<span>Lose your head.</span> <em>Keep your job.</em>','<span>Perca a cabeça.</span> <em>Mantenha o emprego.</em>')}</h2>
-        <p>${say('Live in a jar, borrow a mob’s body, pilot a mecha, and put your colleagues on the payroll. All it takes is a signature on Form 27-B.','Viva num pote, pegue o corpo de um mob emprestado, pilote um mecha e contrate seus colegas. Basta assinar o Formulário 27-B.')}</p>
-        <div class="actions">${action()}<button class="btn outline" data-play="operation"><span class="play">${icon('play',18)}</span>${say('Watch gameplay','Ver em ação')}</button></div>
-      </div></div>
-    </section>
-    <a class="bulletin" href="#updates">
-      <div class="wrap">
-        <span class="edition">${icon('memo',21)}${say('Latest update','Última atualização')}</span>
-        <b>v${version}</b><strong>${latest()}</strong>
-        <span class="joke">${say('The branches are closed. The phones still work.','As filiais fecharam. Os telefones ainda funcionam.')}</span>
-        <span class="read-more"><span>${say('Read the memo','Ler o memorando')}</span>${icon('arrow',21)}</span>
-      </div>
-    </a>
+  $('#masthead').innerHTML=coverHeader();
+  $('#main').innerHTML=`
+    ${coverHero()}
+    ${workbench()}
+    ${fieldTrip()}
     <section id="departments" class="section wrap">
       <div class="section-head">
         <div>${label(say('Department tour','Visita aos departamentos'))}<h2>${say('Explore the mod','Conheça o mod')}</h2></div>
@@ -138,7 +548,8 @@ function render() {
   gallery();
   memo(0);
   updateNav();
-  window.refreshLab?.();
+  fitBench(benchIndex,benchOn,false,false);
+  applyMotion();
 }
 
 // The walk-through opens the same articles and clips as search and deep links.
@@ -561,6 +972,7 @@ function showStill(pos,state){
 
 let playlist=[], playing=0, viewerTrigger;
 function watch(keys,index=0,state) {
+  benchPlayer.pause();
   stopPreview();
   playlist=keys;
   playing=(index+keys.length)%keys.length;
@@ -608,9 +1020,12 @@ viewer.addEventListener('close',()=>{
 
 function updateNav(){
   const hash=location.hash.slice(1);
-  const current=sheet.open?(topics.has(hash)?'departments':hash):['top','departments','first-week','footage'].filter(id=>$('#'+id)?.getBoundingClientRect().top<=150).pop()||'top';
+  const current=sheet.open?(topics.has(hash)?'departments':hash):['top','workbench','mecha','departments','first-week','footage'].filter(id=>$('#'+id)?.getBoundingClientRect().top<=150).pop()||'top';
+
+  const mast=$('#masthead');
+  if(mast.dataset.chapter!==current)mast.dataset.chapter=current;
   for(const link of $$('#nav a')) {
-    if(link.hash==='#'+current)link.setAttribute('aria-current','location');
+    if(link.hash==='#'+(['workbench','mecha'].includes(current)?'departments':current))link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }

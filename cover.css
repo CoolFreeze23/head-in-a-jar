@@ -1,0 +1,205 @@
+/* Noggin & Sons • the employee handbook */
+:root{
+  --office-ink:#052b1b;
+  --office-paper:#fff1dd;
+  --office-red:#c6360d;
+  --office-page:min(100%,1830px,max(90%,161svh));
+  --office-stock:url("data:image/svg+xml,%3Csvg viewBox='0 0 172 172' width='172' height='172' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.59' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.25' filter='url(%23s)' d='M0 0h172v172H0z'/%3E%3C/svg%3E");
+  --bar:clamp(66px,4.8vw,82px)
+}
+#masthead,.intro.handbook{color:var(--office-ink);background:var(--office-paper) var(--office-stock);background-blend-mode:multiply}
+#masthead{border:0;isolation:isolate}
+#masthead:after{content:"";position:absolute;left:1.5%;right:1.5%;bottom:0;height:2px;background:var(--office-ink)}
+#masthead .office-bar{width:var(--office-page);padding-inline:2.75%;min-height:var(--bar);gap:14px}
+#masthead .office-brand{color:inherit;font-weight:870;letter-spacing:-.059em;font-size:clamp(22px,2.35vw,40px);line-height:1;gap:.38em}
+.office-brand svg{width:1.2em;height:1.37em}
+.office-bar #nav{gap:clamp(15px,2.25vw,46px)}
+.office-bar #nav a{font-size:clamp(15px,1.31vw,23px);font-weight:665;letter-spacing:-.018em;color:inherit;line-height:var(--bar)}
+.office-bar #nav a:hover,.office-bar #nav a[aria-current],.office-bar .lang:hover,.office-bar .lab-motion:hover{color:var(--office-red)}
+.office-bar #nav a[aria-current]:after{background:currentColor;bottom:0}
+.office-bar #nav :is(.mobile-repo,[href="#top"]){display:none}
+.office-bar .lang,.office-bar .lab-motion{color:inherit;font:500 clamp(16px,1.35vw,22px)/1 var(--mono);justify-content:center;min-height:44px;min-width:44px}
+.office-bar .lab-motion{display:grid;place-items:center}
+.office-bar .lang{margin-inline:.22em 1.15em;gap:4px}
+.office-bar .office-download{background:var(--office-ink);color:var(--office-paper);display:flex;gap:.45em;font:500 clamp(16px,1.25vw,22px)/1.1 var(--mono);align-items:center;min-height:44px;padding:.62em .96em}
+.office-download svg{width:1em;height:1em}
+.office-bar .office-download:hover{background:var(--office-red);color:#fff}
+@media(prefers-reduced-motion:reduce){.office-bar .lab-motion{display:none}}
+/* Text stays live, including in Portuguese. Scale it against the same sheet as the render. */
+.intro.handbook{display:block;min-height:0}
+.intro.handbook:before{content:none}
+.cover-page{container-type:inline-size;display:grid;grid-template-columns:43.4% 56.6%;grid-template-rows:auto auto;align-content:center;position:relative;width:var(--office-page);margin:auto;aspect-ratio:2.2}
+.cover-print,.cover-buttons{grid-column:1;margin-left:6.4%;position:relative;z-index:1}
+.cover-kicker{font:500 1.17cqw/1.25 var(--mono);letter-spacing:.039em;text-transform:uppercase;white-space:nowrap}
+.cover-kicker span{margin-inline:.38em}
+#handbook-title{margin:2.55cqw 0 1.68cqw -.046em;font:900 14.38cqw/.742 Archivo,sans-serif;letter-spacing:-.024em;word-spacing:.048em;color:#052513;-webkit-text-stroke:.027em}
+#handbook-title span{display:block;transform-origin:left center;white-space:nowrap}
+#handbook-title span:first-child{transform:scaleX(.708)}
+#handbook-title span:last-child{transform:translateX(.022em) scaleX(.819)}
+#handbook-title i{display:inline-block;vertical-align:baseline;margin-left:.125em;width:.222em;height:.20em;background:var(--office-red)}
+.cover-claim{font:500 2.03cqw/1.22 var(--mono);letter-spacing:-.006em;white-space:nowrap}
+.cover-buttons{display:flex;align-items:center;gap:2.4cqw;margin-top:2.1cqw}
+.cover-download{display:flex;align-items:center;background:var(--office-red);color:#fff8ea;font-size:2.06cqw;font-weight:810;line-height:1.1;padding:.51em 1.02em;box-shadow:.21em .21em #83260d;border-radius:2px;transition:translate .2s,box-shadow .2s,background .2s}
+.cover-download:hover{background:#d23f15;translate:-2px -2px;box-shadow:.26em .26em #83260d}
+.cover-download:active{translate:.17em .17em;box-shadow:.04em .04em #83260d}
+.cover-watch{display:flex;align-items:center;gap:1.05cqw;font:500 1.47cqw/1.12 var(--mono);white-space:nowrap}
+.cover-watch span{display:grid;place-items:center;width:2.23em;height:2.23em;border:.124em solid var(--office-ink);border-radius:50%;transition:background .18s,color .18s,transform .18s}
+.cover-watch svg{height:1.18em;width:1.18em;margin-left:.11em}
+.cover-watch:hover span{transform:scale(1.07);background:var(--office-ink);color:var(--office-paper)}
+:lang(pt) .cover-kicker{font-size:1.09cqw}
+:lang(pt) .cover-claim{font-size:1.82cqw}
+/* Product plate. Keep the foot of the jar registered to the printed shadow. */
+.cover-product{position:absolute;inset:0 0 0 43.4%;isolation:isolate;container-type:inline-size}
+.cover-rays{position:absolute;inset:15% 6.6% 21% .4%;overflow:hidden;z-index:-1;background:#ffb11b}
+.cover-rays:before,.cover-rays:after{content:"";position:absolute;inset:0}
+.cover-rays:before{background:repeating-conic-gradient(from -6deg at 43% 54%,#ffcc5e 0deg 8deg,#ffac0e 8.12deg 17.9deg,#ffcc5e 18deg)}
+.cover-rays:after{background:radial-gradient(circle,#fff0ba99 .68px,transparent .93px) 0 0/3px 3px,var(--office-stock);mix-blend-mode:screen;opacity:.72}
+.cover-shadow{position:absolute;bottom:4.8%;left:9%;width:87%;height:11%;background:#432d1a var(--office-stock);clip-path:polygon(0 11%,21% 3%,55% 0,100% 37%,91% 100%,43% 95%,18% 55%);mix-blend-mode:multiply;opacity:.84}
+.cover-jar{position:absolute;width:82%;height:auto;left:-.5%;bottom:0;pointer-events:none;filter:drop-shadow(0 .45cqw .3cqw #321b1136)}
+.cover-stamp{position:absolute;right:1.4%;top:31%;font:900 6.25cqw/1 Archivo,sans-serif;text-transform:uppercase;color:#bd2609;letter-spacing:-.039em;border:.113em solid currentColor;padding:.095em .14em;border-radius:.23em;transform:rotate(-12deg) scaleX(.745);transform-origin:right center;mix-blend-mode:multiply;pointer-events:none;mask-image:url("data:image/svg+xml,%3Csvg width='155' height='90' viewBox='0 0 155 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46 .67' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -1.44'/%3E%3C/filter%3E%3Cpath d='M0 0h155v90H0z' filter='url(%23i)'/%3E%3C/svg%3E")}
+.cover-guide{display:flex;align-items:flex-start;position:absolute;top:4.3%;right:7.8%;gap:.5em;font:500 1.82cqw/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--office-ink)}
+.cover-guide svg{margin-top:.17em;width:11.3cqw;height:auto;overflow:visible;transition:transform .24s;transform-origin:top right}
+.cover-guide span{padding:0 0 .3em}
+.cover-guide:hover,.cover-guide:focus-visible{color:#9c2908}
+.cover-guide:hover span,.cover-guide:focus-visible span{text-decoration:underline;text-underline-offset:.22em}
+.cover-guide:hover svg{transform:scale(1.03)}
+.cover-guide circle{transform-origin:6px 98px}
+:lang(pt) .cover-guide{font-size:1.67cqw;right:5.8%}
+/* Six shortcuts printed on the back of the handbook spine. */
+.cover-strip{background:#04331f var(--office-stock);color:var(--office-paper);background-blend-mode:multiply}
+.cover-strip>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:var(--office-page);margin:auto;container-type:inline-size}
+.cover-strip button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;min-height:12.16cqw;position:relative;transition:background .2s,color .2s;font:500 1.68cqw/1.1 var(--mono);letter-spacing:.02em}
+.cover-strip img{width:6.55cqw;height:auto;filter:drop-shadow(1px 3px #00150b80);transition:transform .26s cubic-bezier(.19,.89,.23,1.46)}
+.cover-strip button+button:before{content:"";position:absolute;left:0;width:1px;height:57%;background:#fff1ddc4}
+.cover-strip button:is(:hover,:focus-visible){background:#fff2dc0b;color:#ffd362;outline-offset:-5px}
+.cover-strip button:is(:hover,:focus-visible) img{transform:translateY(-6%) scale(1.065) rotate(-4deg)}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .cover-stamp{animation:approved .39s .42s cubic-bezier(.31,1,.51,1) backwards}
+  html:not(.motion-off) .cover-guide circle{animation:inspect-lid 4.5s ease-out infinite}
+  html:not(.motion-off) .cover-rays:before{animation:turn-sheet 19s ease-in-out infinite alternate}
+}
+@keyframes approved{0%{opacity:0;scale:1.75}45%{opacity:1;scale:.94}70%{scale:1.04}100%{scale:1}}
+@keyframes inspect-lid{0%,66%,96%,100%{scale:1}78%{scale:1.4}}
+@keyframes turn-sheet{from{transform:scale(1.1) rotate(-1.7deg)}to{transform:scale(1.1) rotate(1.7deg)}}
+@media(max-width:1070px){
+  .office-bar #nav{gap:15px}
+  .office-bar .lang{margin-inline:0 .42em}
+  .office-bar .office-download{font-size:15px;padding-inline:.72em}
+  .cover-page{aspect-ratio:2.06}
+  .cover-kicker{font-size:1.24cqw;letter-spacing:.022em}
+  .cover-jar{bottom:3.6%}
+  .cover-rays{top:17%}
+  .cover-shadow{bottom:8%}
+  .cover-guide{top:8%}
+  .cover-claim{font-size:2.11cqw}
+  .cover-download,.cover-watch{min-height:44px}
+  .cover-watch{font-size:1.52cqw}
+  .cover-strip button{min-height:13.5cqw;font-size:max(15px,1.77cqw)}
+  .cover-strip img{width:6.7cqw}
+}
+@media(max-width:960px){
+  :root{--bar:62px;--office-page:100%}
+  .office-bar #nav{background:var(--office-paper);border-top:0}
+  .office-bar #nav a,.office-bar #nav :is(.mobile-repo,[href="#top"]){display:flex;align-items:center;gap:8px;line-height:46px;font-size:18px;border-bottom:1px solid #07251526}
+  .office-bar #nav a:last-child{border-bottom:0}
+  .office-bar #nav .mobile-download{color:var(--office-red)}
+  .office-bar .hamburger{margin-left:5px}
+  .office-bar .office-download{min-height:38px}
+  .office-bar .lang{margin-inline:5px 15px}
+  .office-bar .office-brand{font-size:25px}
+  .cover-page{aspect-ratio:2.01}
+  .cover-kicker{font-size:1.26cqw}
+  :lang(pt) .cover-kicker{font-size:1.15cqw;letter-spacing:0}
+  #handbook-title{margin-top:2.96cqw;margin-bottom:2.18cqw}
+  .cover-claim{font-size:2.13cqw}
+  .cover-buttons{margin-top:2.54cqw}
+  .cover-download{font-size:2.12cqw}
+  .cover-guide{font-size:2.12cqw}
+  .cover-shadow{bottom:8%}
+}
+@media(max-width:720px){
+  :root{--bar:60px}
+  #masthead .office-bar{padding-inline:4%;gap:0}
+  #masthead:after{left:3%;right:3%}
+  .office-bar .lang{margin-inline:1px 5px}
+  .office-bar .hamburger{margin:0 -8px 0 5px}
+  .cover-page{width:min(100%,536px);aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:4cqw;padding:27px 0 35px}
+  .cover-print,.cover-buttons{margin:0}
+  .cover-print{text-align:center}
+  .cover-kicker,:lang(pt) .cover-kicker{font-size:2.92cqw;letter-spacing:.014em}
+  :lang(pt) .cover-kicker{font-size:2.75cqw}
+  #handbook-title{margin:4.7cqw 0 3.4cqw;font-size:18.66cqw;transform:scaleX(.706);white-space:nowrap;line-height:.87;letter-spacing:-.025em;word-spacing:.075em}
+  #handbook-title span:first-child,#handbook-title span:last-child{display:inline;transform:none}
+  #handbook-title i{margin-left:.148em;width:.24em}
+  .cover-claim{font-size:4.56cqw}
+  :lang(pt) .cover-claim{font-size:4.12cqw}
+  .cover-product{position:relative;inset:auto;width:98%;aspect-ratio:1.295}
+  .cover-jar{bottom:-1.5%;left:3.25%;width:84%}
+  .cover-shadow{bottom:4%;left:12%;width:83%}
+  .cover-rays{inset:14.5% 4.1% 19% 4.1%}
+  .cover-stamp{font-size:6.1cqw;right:0;top:32%}
+  .cover-guide,:lang(pt) .cover-guide{top:1%;right:5%;font-size:2.68cqw}
+  :lang(pt) .cover-guide{font-size:2.43cqw}
+  .cover-guide svg{width:12.3cqw}
+  .cover-buttons{order:1;justify-content:center;gap:6cqw}
+  .cover-download{font-size:4.5cqw;padding:.72em .88em}
+  .cover-watch{font-size:3.38cqw;gap:1.86cqw}
+  .cover-strip>div{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:10px;row-gap:3px}
+  .cover-strip button{min-height:clamp(80px,22cqw,108px);gap:1.52cqw;font-size:clamp(14px,3.8cqw,18px)}
+  .cover-strip button:nth-child(4):before{display:none}
+  .cover-strip img{width:clamp(40px,11.2cqw,58px)}
+}
+@media(max-width:540px){
+  .office-bar .office-download{display:none}
+  .office-bar .lang{margin-right:0}
+  .office-bar .hamburger{margin-left:1px}
+  .cover-page{padding-top:23px;padding-bottom:29px}
+}
+@media(max-width:370px){
+  #masthead .office-brand{font-size:18px}
+  .office-bar .lang{font-size:14px;gap:2px;min-width:38px}
+  .office-bar .lab-motion{min-width:36px}
+}
+@media(prefers-reduced-motion:reduce){.cover-strip button:is(:hover,:focus-visible) img{transform:none}}
+
+/* The jar itself takes the player to the bench. Its upper label opens the equipment guide. */
+.cover-fit{position:absolute;inset:24% 6.6% 7% 5%}
+.cover-fit:before{content:"";position:absolute;inset:-18% 40% 100% 0}
+.cover-fit:focus-visible{outline:none}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .cover-fit:after{
+    content:"";position:absolute;left:10.5%;top:67%;width:.96cqw;aspect-ratio:1;
+    border:1px solid #b7ffff;background:#6dfffb55;box-shadow:1.5cqw 1.3cqw 0 -.23cqw #bbfffe;
+    animation:cover-fizz 6s linear infinite
+  }
+}
+@keyframes cover-fizz{
+  from{opacity:0;transform:translateY(2cqw)}
+  10%,57%{opacity:.78}
+  43%{transform:translate(-.75cqw,-12cqw)}
+  81%,to{opacity:0;transform:translate(.36cqw,-22cqw)}
+}
+.cover-fit span{display:flex;align-items:center;position:absolute;right:2.5%;bottom:24%;gap:.5em;background:var(--office-paper);border:.11em solid currentColor;box-shadow:.15em .15em var(--office-ink);padding:.44em .67em;font:500 2.15cqw/1.2 var(--mono);white-space:nowrap;transition:translate .18s}
+.cover-fit svg{height:1.05em;width:1.05em;transition:transform .18s}
+.cover-fit:is(:hover,:focus-visible) span{border-color:var(--office-ink);color:white;background:var(--office-ink);translate:0 -2px}
+.cover-fit:is(:hover,:focus-visible) svg{transform:translateX(.11em)}
+.cover-fit:focus-visible span{outline:3px solid #138eff;outline-offset:4px}
+@media(max-width:960px){.cover-fit span{font-size:2.58cqw}}
+@media(max-width:720px){
+  .cover-stamp{transform:rotate(-12deg) scaleX(.68)}
+  .cover-fit{inset:21% 4.1% 7% 8%}
+  .cover-fit span{font-size:max(11px,3cqw);right:-1.5%;bottom:20%}
+}
+
+/* The binding follows the ink and paper of the current spread. */
+#masthead{transition:color .22s,background-color .22s}
+#masthead[data-chapter=workbench]{
+  --office-ink:#fff6e7;--office-red:#ffbc26;--office-paper:#061719;
+  background-image:none
+}
+#masthead[data-chapter=workbench]:after{background:#ffffff38;height:1px}
+#masthead[data-chapter=workbench] .office-download{background:#ffbc26}
+#masthead[data-chapter=workbench] .office-download:hover{background:#ffdb78;color:#061719}
+#masthead[data-chapter=mecha]{--office-ink:#17154e;--office-red:#302da2}
+#masthead[data-chapter=mecha]:after{background:#211e7259;height:1px}
+#masthead[data-chapter=workbench] #nav a{border-bottom-color:#ffffff2d}
