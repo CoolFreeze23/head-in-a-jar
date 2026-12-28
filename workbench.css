@@ -55,7 +55,8 @@
 .bench-tank{transform:translateY(3%);transition:transform .58s cubic-bezier(.22,.94,.29,1);transform-origin:50% 65%}
 .bench-tank img{opacity:0;transition:opacity .22s ease}
 [data-gear=wheels] .bench-tank{transform:translateY(-14.5%)}
-[data-gear=wheels].attached .bench-tank{transform:translateY(5.2%)}
+[data-gear=wheels].attached .bench-tank{transform:none}
+.render-wheels{transform:translateY(5.2%)}
 [data-gear=wheels] .render-bare,[data-gear=bare]:not(.attached) .render-bare,[data-gear=bare].attached .render-rest,[data-gear=goggles] .render-goggles,
 [data-gear=telekinesis]:not(.attached) .render-telekinesis,[data-gear=telekinesis].attached .render-bare,
 [data-gear=laser].attached .render-laser,[data-gear=laser]:not(.attached) .render-bare{opacity:1}
@@ -72,7 +73,7 @@
 #workbench:not([data-gear=wheels]) .contact{transform:translateY(-24%)}
 .bench-glow{inset:15% -16% 12%;background:radial-gradient(ellipse,#00c6cf45,transparent 65%);filter:blur(8px)}
 .turn-strip{position:absolute;inset:0;background:no-repeat 0 0/1100% 100%;opacity:0}
-html:not(.motion-off) [data-gear=bare] .turn-strip{background-image:url(m/bench/tip.webp)}
+html:not(.motion-off) [data-gear=bare] .turn-strip{background-image:url(m/bench/tip.webp?v=alpine3)}
 [data-gear=bare] .bench-tank img{transition:none}
 [data-gear=bare].attached .bench-fluid,.turning .bench-fluid,.turning .bench-tank img{visibility:hidden}
 .turning .turn-strip{animation:bench-turn .58s steps(10,end) both}
@@ -104,6 +105,34 @@ html:not(.motion-off) [data-gear=bare] .turn-strip{background-image:url(m/bench/
 @keyframes filament{to{opacity:.64}}
 @keyframes float-up{0%,100%{opacity:0;translate:0 0}13%,78%{opacity:.84}88%,100%{opacity:0;translate:0 -17cqw}}
 @keyframes punch{30%{translate:-2% 1%}}
+/* The still remains the fallback even if a particular movement cannot load. */
+canvas[data-loop]{display:none;position:absolute;pointer-events:none;visibility:hidden}
+canvas[data-loop].rolling{visibility:visible}
+.bench-wheels img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .cover-jar [data-loop=cover],
+  html:not(.motion-off) [data-gear=wheels] [data-loop=bare],
+  html:not(.motion-off) [data-gear=goggles] [data-loop=goggles],
+  html:not(.motion-off) [data-gear=bare]:not(.attached,.turning) [data-loop=bare],
+  html:not(.motion-off) [data-gear=laser]:not(.attached) [data-loop=bare],
+  html:not(.motion-off) [data-gear=telekinesis].attached [data-loop=bare],
+  html:not(.motion-off) [data-gear=wheels].attached [data-loop=wheels],
+  html:not(.motion-off) [data-gear=wheels] [data-loop=trolley]{display:block}
+  [data-loop=bare],[data-loop=goggles]{left:17%;top:22%;width:57%;height:54%}
+  :is([data-loop=bare],[data-loop=goggles],[data-loop=cover]){
+    mask-image:linear-gradient(transparent,black 5% 95%,transparent),linear-gradient(90deg,transparent,black 6% 94%,transparent);
+    mask-composite:intersect
+  }
+  [data-loop=wheels],[data-loop=trolley]{left:0;width:100%;height:40%}
+  [data-loop=wheels]{top:65.2%}
+  .seating [data-loop=wheels]{animation:seat .55s steps(1,end)}
+  [data-loop=trolley]{top:63%}
+  .bench-wheels:has(.rolling) img{visibility:hidden}
+  [data-gear=wheels].attached .bench-tank:has([data-loop=wheels].rolling) .render-wheels{clip-path:inset(0 0 39% 0)}
+  [data-gear=laser].attached .arc{position:absolute;left:91.7%;top:30%;width:18%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,#b6ffffad,transparent 65%);animation:arc-flare 1.35s ease-in-out infinite alternate}
+}
+@keyframes seat{0%{opacity:0}100%{opacity:1}}
+@keyframes arc-flare{0%{opacity:.68;scale:.86}100%{opacity:1;scale:1.33}}
 @keyframes toss{0%{opacity:1}30%{opacity:1}100%{opacity:0;transform:translate(25%,-19%)}}
 @keyframes signal{0%{transform:scale(.6);opacity:0}40%{opacity:1}100%{transform:scale(1.3) translateY(-14%);opacity:0}}
 

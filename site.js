@@ -103,7 +103,9 @@ function coverHero(){
       </div>
       <div class="cover-product">
         <div class="cover-rays"></div><div class="cover-shadow"></div>
-        <img class="cover-jar" src="m/bench/cover.webp" width="1200" height="1200" fetchpriority="high" alt="${say('A player&rsquo;s head floating in a Life Support Jar','A cabeça de um jogador flutuando num pote de suporte vital')}">
+        <div class="cover-jar"><img src="m/bench/cover.webp?v=alpine3" width="1200" height="1200" fetchpriority="high" alt="${say('A player&rsquo;s head floating in a Life Support Jar','A cabeça de um jogador flutuando num pote de suporte vital')}">
+          <canvas aria-hidden="true" data-loop="cover"></canvas>
+        </div>
         <a class="cover-fit" href="#workbench">
           <span>${say('Workbench','Bancada')} ${icon('arrow',19)}</span>
         </a>
@@ -162,7 +164,7 @@ function playEffect(key){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)benchPlayer.pause();});
 window.addEventListener('pagehide',()=>benchPlayer.pause());
-function benchPicture(key){return 'm/bench/'+key+'.webp';}
+function benchPicture(key){return 'm/bench/'+key+'.webp'+(key.startsWith('ico-')||key.startsWith('loop-')?'':'?v=alpine3');}
 function workbench(){
   return `<section id="workbench" aria-labelledby="bench-title">
     <div class="bench-shell">
@@ -177,12 +179,16 @@ function workbench(){
           <div class="bench-machine" aria-hidden="true">
             <div class="bench-tank">
               ${['bare','rest','wheels','laser','telekinesis','copper','goggles'].map(id=>`<img class="render-${id}" src="${benchPicture(id)}" alt="" width="1200" height="1200" loading="lazy" decoding="async">`).join('')}
+              <canvas data-loop="wheels"></canvas>
+              <canvas data-loop="bare"></canvas>
+              <canvas data-loop="goggles"></canvas>
+              <span class="arc"></span>
               <span class="bench-fluid">${[0,1,2,3,4,5,6,7].map(i=>`<i style="--i:${i}"></i>`).join('')}</span>
               <div class="turn-strip"></div>
               <div class="link-rings"></div>
             </div>
             <div class="rails"></div>
-            <img class="bench-wheels" src="${benchPicture('trolley')}" alt="" width="1200" height="1200" loading="lazy">
+            <div class="bench-wheels"><img src="${benchPicture('trolley')}" alt="" width="1200" height="1200" loading="lazy"><canvas data-loop="trolley"></canvas></div>
           </div>
           <button type="button" class="fit-part" aria-controls="fit-info"><span>${icon('plus',23)}</span><i></i><b></b></button>
         </div>
@@ -223,6 +229,7 @@ function fitBench(index,on=false,focus=false,userInput=true){
   if(eq.id==='bare'&&motionEnabled()&&!tipStrip.src)tipStrip.src=benchPicture('tip');
   root.dataset.gear=eq.id;
   root.classList.toggle('attached',on);
+  root.classList.toggle('seating',userInput&&motionEnabled()&&eq.id==='wheels'&&on);
   for(const b of $$('[data-slot]',root))b.setAttribute('aria-pressed',Number(b.dataset.slot)===benchIndex);
   const pin=$('.fit-part',root);
   $('b',pin).textContent=say(...(on?eq.undo:eq.action));
@@ -234,6 +241,7 @@ function fitBench(index,on=false,focus=false,userInput=true){
   guide.innerHTML=(gear?say('Jar guide','Guia de potes'):say('Module guide','Guia de módulos'))+icon('link',16);
   updateBenchSound();
   $('.bench-pager span',root).textContent=pad(benchIndex+1)+' / '+pad(benchItems.length);
+  refreshIdle();
   if(focus)$('[data-slot][aria-pressed=true]',root).focus({preventScroll:true});
 }
 function updateBenchSound(){
@@ -312,6 +320,7 @@ document.addEventListener('pointerup',e=>{
   fitBench(benchIndex-Math.sign(dx));
 });
 document.addEventListener('animationend',e=>{
+  if(e.animationName==='seat')e.target.closest('#workbench')?.classList.remove('seating');
   if(e.animationName==='bench-turn')e.target.closest('#workbench')?.classList.remove('turning');
 });
 
@@ -320,7 +329,8 @@ try{freeze=localStorage.getItem('headinajar-motion')==='off';}catch{}
 function applyMotion(){
   const off=freeze||prefersStill.matches;
   document.documentElement.classList.toggle('motion-off',off);
-  if(off)$('#workbench')?.classList.remove('turning');
+  observeIdle();
+  if(off)$('#workbench')?.classList.remove('turning','seating');
   const btn=$('.lab-motion');
   if(!btn)return;
   btn.hidden=prefersStill.matches;
@@ -349,13 +359,76 @@ document.addEventListener('click',e=>{
   $(landing,section)?.focus({preventScroll:true});
 });
 
+// Blender renders the moving regions only. Keep the full-resolution still
+// behind each one, including while sheets decode or motion is paused.
+const idlePlates=new Map();
+let idleObserver;
+function stopIdle(){
+  idleObserver?.disconnect();
+  for(const plate of idlePlates.values())clearInterval(plate.clock);
+  idlePlates.clear();
+  for(const el of $$('canvas[data-loop]'))el.classList.remove('rolling');
+}
+function refreshIdle(){
+  if(document.hidden||!motionEnabled()||navigator.connection?.saveData)return stopIdle();
+  for(const [el,plate] of idlePlates){
+    const stored=el.dataset.loop==='trolley'&&el.closest('.attached');
+    const visible=!stored&&plate.visible&&!viewer.open&&!sheet.open&&getComputedStyle(el).display!=='none';
+    if(!visible){
+      clearInterval(plate.clock);
+      plate.clock=null;
+      continue;
+    }
+    if(!plate.image){
+      const image=plate.image=new Image();
+      image.decoding='async';
+      image.onload=()=>{if(el.isConnected&&idlePlates.get(el)===plate)refreshIdle();};
+      image.src=benchPicture('loop-'+el.dataset.loop);
+    }
+    const image=plate.image;
+    if(plate.clock||!image.naturalWidth)continue;
+    const w=el.width=image.naturalWidth/4,h=el.height=image.naturalHeight/4;
+    const ctx=el.getContext('2d');
+    if(!ctx)continue;
+    ctx.globalCompositeOperation='copy';
+    // The return trip omits the two end frames so the loop never stalls.
+    function draw(){
+      const i=15-Math.abs(15-plate.frame);
+      ctx.drawImage(image,(i%4)*w,Math.floor(i/4)*h,w,h,0,0,w,h);
+      plate.frame=(plate.frame+1)%30;
+    }
+    draw();
+    el.classList.add('rolling');
+    plate.clock=setInterval(draw,el.dataset.loop==='cover'?118:100);
+  }
+}
+function observeIdle(){
+  stopIdle();
+  if(!motionEnabled()||!window.IntersectionObserver||navigator.connection?.saveData)return;
+  idleObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const plate=idlePlates.get(entry.target);
+      if(plate)plate.visible=entry.isIntersecting;
+    }
+    refreshIdle();
+  });
+  for(const el of $$('canvas[data-loop]')){
+    idlePlates.set(el,{frame:7});
+    idleObserver.observe(el);
+  }
+}
+document.addEventListener('visibilitychange',()=>document.hidden?stopIdle():observeIdle());
+window.addEventListener('pagehide',stopIdle);
+window.addEventListener('pageshow',e=>{if(e.persisted)observeIdle();});
+for(const dialog of [viewer,sheet])new MutationObserver(refreshIdle).observe(dialog,{attributes:true,attributeFilter:['open']});
+
 // The field test uses the same frame order and movies as the Mecha handbook.
 const fieldFrames=catalog.frames;
 let fieldIndex=fieldFrames.findIndex(frame=>frame.id==='colossus');
 
-// Two lines of sign lettering. Keeping the translated headline in the DOM
+// Hand-cut sign lettering. Keeping the translated headline in the DOM
 // preserves text search and accessible names at every responsive width.
-function fieldSign(){
+function fieldSign(frame){
   const shape={
     T:[78,'M0 0H78V25H53V100H25V25H0Z'],
     A:[87,'M0 100V84L25 0H62L87 84V100H58L54 80H33L29 100ZM37 59H50L44 29H43Z'],
@@ -372,10 +445,31 @@ function fieldSign(){
     s:[73,'M1 36L15 22H58L72 36V46H45V44L42 41H31L28 44V47L31 50H59L73 64V86L59 100H14L0 86V76H27V78L30 81H42L45 78V74L42 71H15L1 57Z'],
     u:[76,'M0 22H28V72L33 77H42L48 71V22H76V100H48V92L40 100H16L0 84Z'],
     m:[114,'M0 22H27V30L35 22H51L59 30L67 22H99L114 37V100H87V50L82 45H75L70 50V100H44V50L39 45H32L27 50V100H0Z'],
+    H:[85,'M0 0H29V37H56V0H85V100H56V62H29V100H0Z'],
+    B:[85,'M0 0H66L82 16V39L72 49L85 61V83L68 100H0ZM29 22V39H50L54 35V26L50 22ZM29 60V78H52L56 74V64L52 60Z'],
+    C:[84,'M0 18L18 0H66L84 18V40H55V30L50 25H34L29 30V70L34 75H50L55 70V60H84V82L66 100H18L0 82Z'],
+    E:[77,'M0 0H77V24H29V38H70V61H29V76H77V100H0Z'],
+    K:[89,'M0 0H29V37L55 0H88L53 46L89 100H54L29 60V100H0Z'],
+    P:[82,'M0 0H65L82 17V54L65 71H29V100H0ZM29 24V47H49L54 42V29L49 24Z'],
+    Q:[88,'M0 18L18 0H68L86 18V80L79 87L91 99L74 116L58 100H18L0 82ZM29 30V70L34 75H52L57 70V30L52 25H34Z'],
+    R:[86,'M0 0H66L82 16V49L69 62L86 100H54L40 68H29V100H0ZM29 24V45H49L54 40V29L49 24Z'],
+    S:[82,'M0 17L17 0H64L81 17V32H53V27L49 23H32L28 27V34L32 38H65L82 55V83L65 100H17L0 83V67H28V73L32 77H50L54 73V65L50 61H17L0 44Z'],
+    W:[126,'M0 0H29L37 63L49 0H78L89 63L97 0H126L105 100H74L63 47L52 100H21Z'],
+    b:[76,'M0 0H28V30L36 22H60L76 38V84L60 100H36L28 92V100H0ZM28 50V72L33 77H43L48 72V50L43 45H33Z'],
+    d:[76,'M0 38L16 22H40L48 30V0H76V100H48V92L40 100H16L0 84ZM28 50V72L33 77H43L48 72V50L43 45H33Z'],
+    i:[28,'M0 0H28V17H0ZM0 22H28V100H0Z'],
+    j:[39,'M11 0H39V17H11ZM11 22H39V108L25 122H0V100H7L11 96Z'],
+    p:[76,'M0 22H28V30L36 22H60L76 38V84L60 100H36L28 92V122H0ZM28 50V72L33 77H43L48 72V50L43 45H33Z'],
+    v:[80,'M0 22H28L40 73L52 22H80L57 100H23Z'],
+    w:[113,'M0 22H27L34 67L43 22H70L79 67L86 22H113L94 100H65L56 61L48 100H19Z'],
+    x:[80,'M0 22H31L40 41L49 22H80L56 59L80 100H49L40 79L31 100H0L24 60Z'],
     '.':[26,'M0 74H26V100H0Z'],
     ' ':[25,'']
   };
-  const rows=say(['Take the','controls.'],['Assuma o','controle.']);
+  const rows=frame.id==='colossus'?say(['Take the','controls.'],['Assuma o','controle.']):
+    frame.id==='wheelhouse'&&lang==='pt'?['Casa sobre','Rodas.']:[read(frame.name)+'.'];
+  const height=100+(rows.length-1)*110+(/[pjQ]/.test(rows.at(-1))?22:0);
+  if(rows.some(row=>[...row].some(c=>!shape[c])))return t(frame.name)+'.';
   let width=0;
   const sign=rows.map((row,i)=>{
     let x=0;
@@ -388,7 +482,7 @@ function fieldSign(){
     width=Math.max(width,x-5);
     return letters.join('');
   });
-  return `<span>${rows.join(' ')}</span><svg viewBox="0 0 ${width} 210" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${sign.join('')}</svg>`;
+  return `<span>${rows.join(' ')}</span><svg viewBox="0 0 ${width} ${height}" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${sign.join('')}</svg>`;
 }
 
 function fieldHeading(frame){
@@ -402,12 +496,11 @@ function fieldHeading(frame){
     kite:['Fly a sheep to work. Window seat included.','Leve uma ovelha nas garras. Janela garantida.'],
     chimera:['Borrow a gene. Return it in sixty seconds.','Pegue um gene emprestado. Devolva em um minuto.']
   };
-  const title=frame.id==='colossus'?fieldSign():t(frame.name)+'.';
   const watchLabel=frame.id==='colossus'?say('Watch the Colossus','Ver o Colosso'):say('Watch in action','Ver em ação');
   return `<div class="field-copy">
     <span class="field-kicker">02 / 06 <b>${t(groups[1].name)}</b></span>
     <div>
-      <h2 id="field-title">${title}</h2>
+      <h2 id="field-title">${fieldSign(frame)}</h2>
       <p>${say(...copy[frame.id])}</p>
     </div>
     <div class="field-actions">
@@ -417,13 +510,52 @@ function fieldHeading(frame){
   </div>`;
 }
 
-function fieldPhoto(frame){
-  if(frame.id==='colossus')return '';
-  return `<button class="field-photo" data-field-watch aria-label="${say('Play with sound','Ver com som')} · ${t(frame.name)}">
-    <img src="${poster(frame.media)}" alt="${t(media[frame.media].alt)}">
-    <span>${t(frame.move)}<i>${icon('play',22)}</i></span>
-  </button>`;
+function fieldSource(frame){
+  return 'm/bench/valley'+(frame.id==='colossus'?'':'-'+frame.id)+'.webp';
 }
+const fieldPlayLabel=frame=>say('Play with sound','Ver com som')+' · '+read(frame.name);
+
+// Keep one plate visible. Only the latest selection can replace it, after
+// decoding. An interrupted load falls back to the matching gameplay still.
+let fieldRequest;
+function fieldLoad(section,frame){
+  const panel=$('#field-panel',section), target=$('.field-photo',section);
+  const current=$('.field-sky',section);
+  const src=fieldSource(frame);
+  clearTimeout(fieldRequest);
+  fieldRequest=null;
+  const busy=current.getAttribute('src')!==src;
+  target.setAttribute('aria-label',fieldPlayLabel(frame));
+  target.disabled=busy;
+  panel.setAttribute('aria-busy',String(busy));
+  if(!busy)return;
+  const request=fieldRequest=setTimeout(async()=>{
+    const image=new Image(2480,1350);
+    image.className='field-sky';
+    image.alt='';
+    image.src=src;
+    try{await image.decode();}
+    catch{
+      if(request!==fieldRequest||!section.isConnected)return;
+      image.classList.add('field-still');
+      image.src=poster(frame.media);
+      try{await image.decode();}catch{image.hidden=true;}
+    }
+    if(request!==fieldRequest||!section.isConnected)return;
+    current.replaceWith(image);
+    target.disabled=false;
+    panel.setAttribute('aria-busy','false');
+  },55);
+}
+document.addEventListener('error',e=>{
+  const image=e.target;
+  if(!image.matches?.('.field-sky')||!image.isConnected)return;
+  if(image.classList.contains('field-still'))image.hidden=true;
+  else{
+    image.classList.add('field-still');
+    image.src=poster(fieldFrames[fieldIndex].media);
+  }
+},true);
 
 function fieldNeighbor(n){
   const prev=n<0;
@@ -443,11 +575,11 @@ function fieldTrip(){
   return `<section id="mecha" aria-label="${t(groups[1].name)}" data-frame="${active.id}">
     <div class="field-stage" id="field-panel" role="tabpanel" aria-labelledby="mech-${fieldIndex}">
       <div class="field-landscape" aria-hidden="true">
-        <img class="field-sky" loading="lazy" width="2480" height="1350" src="m/bench/valley.webp" alt="">
+        <img class="field-sky" loading="lazy" width="2480" height="1350" src="${fieldSource(active)}" alt="">
         <div class="field-grit"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="field-text" aria-live="polite" aria-atomic="true">${fieldHeading(active)}</div>
-      <div class="field-evidence">${fieldPhoto(active)}</div>
+      <button type="button" class="field-photo" data-field-watch aria-label="${esc(fieldPlayLabel(active))}"></button>
     </div>
     <div class="field-nav">
       ${fieldSwitch(-1)}
@@ -461,13 +593,15 @@ function fieldTrip(){
 }
 
 function fieldSelect(next,focus=false){
-  fieldIndex=(next+fieldFrames.length)%fieldFrames.length;
+  const index=(next+fieldFrames.length)%fieldFrames.length;
+  if(index===fieldIndex&&!$('.field-still'))return;
+  fieldIndex=index;
   const frame=fieldFrames[fieldIndex], section=$('#mecha');
   const tabs=$$('[data-mech]',section);
   section.dataset.frame=frame.id;
   $('.field-stage',section).setAttribute('aria-labelledby','mech-'+fieldIndex);
   $('.field-text',section).innerHTML=fieldHeading(frame);
-  $('.field-evidence',section).innerHTML=fieldPhoto(frame);
+  fieldLoad(section,frame);
   $('.field-track',section).style.setProperty('--position',fieldIndex/(tabs.length-1)*100+'%');
   tabs.forEach((tab,i)=>{
     tab.setAttribute('aria-selected',String(i===fieldIndex));
@@ -488,16 +622,33 @@ document.addEventListener('click',e=>{
   if('mech' in d)fieldSelect(+d.mech);
   if('fieldStep' in d)fieldSelect(fieldIndex+Number(d.fieldStep));
   if('fieldWatch' in d){
+    if(trigger.matches('.field-photo')&&fieldSwiped&&e.detail)return;
     viewerTrigger=trigger.matches('.field-photo')?'#mecha .field-photo':'#mecha .field-actions button';
     watch(fieldFrames.map(f=>f.media),fieldIndex);
   }
 });
 document.addEventListener('keydown',e=>{
-  if(!e.target.matches('#mecha [data-mech]') || e.altKey || e.ctrlKey || e.metaKey)return;
+  if(!e.target.matches('#mecha button') || e.altKey || e.ctrlKey || e.metaKey)return;
   const i={ArrowLeft:fieldIndex-1,ArrowRight:fieldIndex+1,Home:0,End:fieldFrames.length-1}[e.key];
   if(i===undefined)return;
   e.preventDefault();
-  fieldSelect(i,true);
+  fieldSelect(i,!e.target.matches('[data-field-step]'));
+});
+
+// Horizontal browsing over the picture leaves vertical scrolling to the browser.
+let fieldTouch=null,fieldSwiped=false;
+document.addEventListener('pointerdown',e=>{
+  fieldSwiped=false;
+  fieldTouch=e.isPrimary&&e.pointerType!=='mouse'&&e.target.closest('#mecha .field-photo')?e:null;
+});
+document.addEventListener('pointercancel',()=>{fieldTouch=null;});
+document.addEventListener('pointerup',e=>{
+  if(e.pointerId!==fieldTouch?.pointerId)return;
+  const dx=e.clientX-fieldTouch.clientX,dy=e.clientY-fieldTouch.clientY;
+  fieldTouch=null;
+  if(Math.abs(dx)<Math.max(42,Math.abs(dy)*1.35))return;
+  fieldSwiped=true;
+  fieldSelect(fieldIndex-Math.sign(dx));
 });
 
 function render() {

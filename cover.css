@@ -32,7 +32,7 @@
 .cover-print,.cover-buttons{grid-column:1;margin-left:6.4%;position:relative;z-index:1}
 .cover-kicker{font:500 1.17cqw/1.25 var(--mono);letter-spacing:.039em;text-transform:uppercase;white-space:nowrap}
 .cover-kicker span{margin-inline:.38em}
-#handbook-title{margin:2.55cqw 0 1.68cqw -.046em;font:900 14.38cqw/.742 Archivo,sans-serif;letter-spacing:-.024em;word-spacing:.048em;color:#052513;-webkit-text-stroke:.027em}
+#handbook-title{margin:2.55cqw 0 1.68cqw -.046em;font:900 14.38cqw/.797 Archivo,sans-serif;letter-spacing:-.024em;word-spacing:.048em;color:#052513;-webkit-text-stroke:.027em}
 #handbook-title span{display:block;transform-origin:left center;white-space:nowrap}
 #handbook-title span:first-child{transform:scaleX(.708)}
 #handbook-title span:last-child{transform:translateX(.022em) scaleX(.819)}
@@ -56,6 +56,8 @@
 .cover-rays:after{background:radial-gradient(circle,#fff0ba99 .68px,transparent .93px) 0 0/3px 3px,var(--office-stock);mix-blend-mode:screen;opacity:.72}
 .cover-shadow{position:absolute;bottom:4.8%;left:9%;width:87%;height:11%;background:#432d1a var(--office-stock);clip-path:polygon(0 11%,21% 3%,55% 0,100% 37%,91% 100%,43% 95%,18% 55%);mix-blend-mode:multiply;opacity:.84}
 .cover-jar{position:absolute;width:82%;height:auto;left:-.5%;bottom:0;pointer-events:none;filter:drop-shadow(0 .45cqw .3cqw #321b1136)}
+.cover-jar img{width:100%;height:auto;display:block}
+.cover-jar [data-loop=cover]{left:17%;top:24%;width:52%;height:58%}
 .cover-stamp{position:absolute;right:1.4%;top:31%;font:900 6.25cqw/1 Archivo,sans-serif;text-transform:uppercase;color:#bd2609;letter-spacing:-.039em;border:.113em solid currentColor;padding:.095em .14em;border-radius:.23em;transform:rotate(-12deg) scaleX(.745);transform-origin:right center;mix-blend-mode:multiply;pointer-events:none;mask-image:url("data:image/svg+xml,%3Csvg width='155' height='90' viewBox='0 0 155 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46 .67' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -1.44'/%3E%3C/filter%3E%3Cpath d='M0 0h155v90H0z' filter='url(%23i)'/%3E%3C/svg%3E")}
 .cover-guide{display:flex;align-items:flex-start;position:absolute;top:4.3%;right:7.8%;gap:.5em;font:500 1.82cqw/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--office-ink)}
 .cover-guide svg{margin-top:.17em;width:11.3cqw;height:auto;overflow:visible;transition:transform .24s;transform-origin:top right}
