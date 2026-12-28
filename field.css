@@ -2,7 +2,9 @@
 #mecha{--navy:#111437;--stamp:#211e72;--stock:var(--office-paper,#fff5de);isolation:isolate;position:relative;background:#aad9ff;color:var(--navy)}
 .field-stage{position:relative;isolation:isolate;z-index:1;aspect-ratio:2480/1350}
 .field-landscape{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.field-sky{width:100%;height:100%;object-fit:cover}
+.field-sky,.field-idle{width:100%;height:100%;object-fit:cover}
+.field-idle{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .14s ease-out}
+.field-idle.playing{opacity:1}
 .field-landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#b8e0ff66 15%,transparent 40%);transition:opacity .32s}
 .field-text{display:contents}
 .field-copy{position:absolute;left:3.15%;top:9.7%;width:38.5%}
@@ -67,10 +69,11 @@
   .field-nav{grid-template-columns:23% minmax(0,1fr) 23%}
 }
 @media(max-width:790px){
+  .field-copy h2 svg g{transform:translateX(var(--offset,0))}
   .field-stage{display:flex;flex-direction:column;aspect-ratio:auto;background:linear-gradient(#87beff,#b5ddff 48%)}
   .field-landscape{position:relative;order:2;aspect-ratio:2480/1350}
   .field-landscape:after{mask-image:linear-gradient(transparent,#000 18%)}
-  .field-landscape:before{content:"";position:absolute;inset:0 0 85%;background:linear-gradient(#b5ddff,transparent)}
+  .field-landscape:before{content:"";position:absolute;z-index:1;inset:0 0 85%;background:linear-gradient(#b5ddff,transparent)}
   .field-copy{position:relative;top:auto;left:auto;width:100%;transform:none;padding:32px 5% 18px;order:1;text-align:center}
   .field-copy h2{width:min(76vw,360px);margin:14px auto 12px;min-height:min(28vw,132px);justify-content:center}
   .field-copy h2 svg{height:min(19vw,90px)}
@@ -93,7 +96,7 @@
 @media(max-width:600px){
   .field-landscape,.field-photo{aspect-ratio:1.3}
   .field-landscape{overflow:clip;overflow-clip-margin:10px}
-  .field-sky{object-position:right center}
+  .field-sky,.field-idle{object-position:right center}
   .field-grit{left:auto;width:141.31%}
 }
 @media(max-width:400px){
@@ -115,5 +118,5 @@
 
 @media(min-width:1081px){
   .field-stage{width:100%;max-height:clamp(51.8vw,100svh - var(--bar) - clamp(68px,4.8vw,104px),54.44vw)}
-  .field-sky{object-position:center 38%}
+  .field-sky,.field-idle{object-position:center 38%}
 }

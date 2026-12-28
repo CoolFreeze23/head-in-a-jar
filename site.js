@@ -330,6 +330,7 @@ function applyMotion(){
   const off=freeze||prefersStill.matches;
   document.documentElement.classList.toggle('motion-off',off);
   observeIdle();
+  observeFieldMotion();
   if(off)$('#workbench')?.classList.remove('turning','seating');
   const btn=$('.lab-motion');
   if(!btn)return;
@@ -480,9 +481,9 @@ function fieldSign(frame){
       return path?`<path transform="translate(${start} ${i*110})" d="${path}"/>`:'';
     });
     width=Math.max(width,x-5);
-    return letters.join('');
+    return {art:letters.join(''),width:x-5};
   });
-  return `<span>${rows.join(' ')}</span><svg viewBox="0 0 ${width} ${height}" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${sign.join('')}</svg>`;
+  return `<span>${rows.join(' ')}</span><svg viewBox="0 0 ${width} ${height}" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${sign.map(line=>`<g style="--offset:${(width-line.width)*.5}px">${line.art}</g>`).join('')}</svg>`;
 }
 
 function fieldHeading(frame){
@@ -515,6 +516,72 @@ function fieldSource(frame){
 }
 const fieldPlayLabel=frame=>say('Play with sound','Ver com som')+' · '+read(frame.name);
 
+// A still always backs the idle loop. Let rapid tab changes settle before
+// opening a decoder, and release it whenever the art is out of view.
+let fieldObserver,fieldTimer,fieldVideo;
+function stopFieldLoop(){
+  clearTimeout(fieldTimer);
+  const video=fieldVideo;
+  if(!video)return;
+  fieldVideo=null;
+  video.onplaying=video.onpause=video.onerror=null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.remove();
+}
+function fieldCanMove(){
+  return motionEnabled()&&!navigator.connection?.saveData&&!document.hidden&&!viewer.open&&!sheet.open;
+}
+function playFieldLoop(image,id){
+  if(!image.isConnected||!fieldCanMove())return;
+  const video=fieldVideo=document.createElement('video');
+  video.className='field-idle';
+  video.muted=video.defaultMuted=video.loop=video.playsInline=true;
+  video.disablePictureInPicture=true;
+  const reveal=()=>{
+    if(video===fieldVideo&&!video.paused&&video.readyState>=2)video.classList.add('playing');
+  };
+  const failed=()=>{if(video===fieldVideo)stopFieldLoop();};
+  video.onpause=video.onerror=failed;
+  video.onplaying=()=>{
+    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);
+    else video.addEventListener('timeupdate',reveal,{once:true});
+  };
+  image.after(video);
+  video.src='m/bench/idle-'+id+'.mp4';
+  video.play().catch(failed);
+}
+function stopFieldMotion(){
+  fieldObserver?.disconnect();
+  fieldObserver=null;
+  stopFieldLoop();
+}
+function observeFieldMotion(){
+  stopFieldMotion();
+  if(!window.IntersectionObserver||!fieldCanMove())return;
+  const image=$('#field-panel:not([aria-busy=true]) .field-sky:not(.field-still)');
+  if(!image?.naturalWidth)return;
+  const id=fieldFrames[fieldIndex].id;
+  const observer=fieldObserver=new IntersectionObserver(entries=>{
+    if(observer!==fieldObserver)return;
+    stopFieldLoop();
+    if(entries.at(-1).intersectionRatio>=.05)fieldTimer=setTimeout(()=>playFieldLoop(image,id),260);
+  },{threshold:.05});
+  observer.observe(image);
+}
+document.addEventListener('load',e=>{
+  if(e.target.matches?.('.field-sky')&&e.target.isConnected)observeFieldMotion();
+},true);
+document.addEventListener('visibilitychange',observeFieldMotion);
+window.addEventListener('pagehide',stopFieldMotion);
+window.addEventListener('pageshow',e=>{if(e.persisted)observeFieldMotion();});
+navigator.connection?.addEventListener?.('change',()=>{
+  if(navigator.connection.saveData||!fieldObserver)observeFieldMotion();
+});
+const fieldDialogs=new MutationObserver(observeFieldMotion);
+for(const dialog of [viewer,sheet])fieldDialogs.observe(dialog,{attributes:true,attributeFilter:['open']});
+
 // Keep one plate visible. Only the latest selection can replace it, after
 // decoding. An interrupted load falls back to the matching gameplay still.
 let fieldRequest;
@@ -528,6 +595,7 @@ function fieldLoad(section,frame){
   target.setAttribute('aria-label',fieldPlayLabel(frame));
   target.disabled=busy;
   panel.setAttribute('aria-busy',String(busy));
+  observeFieldMotion();
   if(!busy)return;
   const request=fieldRequest=setTimeout(async()=>{
     const image=new Image(2480,1350);
@@ -545,6 +613,7 @@ function fieldLoad(section,frame){
     current.replaceWith(image);
     target.disabled=false;
     panel.setAttribute('aria-busy','false');
+    observeFieldMotion();
   },55);
 }
 document.addEventListener('error',e=>{
