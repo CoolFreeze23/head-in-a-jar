@@ -56,6 +56,7 @@ const latest = () => say('Orientation Day','Dia de Integração');
 const colTitle = (n) => say('Dept.','Depto.')+' '+pad(n+1);
 
 function render() {
+  stopPreview();
   document.documentElement.lang = say('en','pt-BR');
   document.title = 'Head in a Jar — Noggin & Sons';
   $('meta[name="description"]').content = say('Lose your head. Keep your job. A Minecraft mod for NeoForge 1.21.1.','Perca a cabeça. Mantenha o emprego. Um mod de Minecraft para NeoForge 1.21.1.');
@@ -101,7 +102,7 @@ function render() {
     </a>
     <section id="departments" class="section wrap">
       <div class="section-head">
-        <div>${label(say('Department directory','Diretório de departamentos'))}<h2>${say('Explore the mod','Conheça o mod')}</h2></div>
+        <div>${label(say('Department tour','Visita aos departamentos'))}<h2>${say('Explore the mod','Conheça o mod')}</h2></div>
         <label class="search">${icon('search')}<input id="filter" type="search" autocomplete="off" placeholder="${say('Search features…','Buscar recursos…')}" aria-label="${say('Search features','Buscar recursos')}"><kbd>/</kbd></label>
       </div>
       <div id="matches" role="status"></div>
@@ -114,7 +115,9 @@ function render() {
         <label class="picker"><select id="reel" aria-label="${say('Filter footage','Filtrar galeria')}">
           <option value="all">${say('All footage','Toda a galeria')}</option>
           <option value="new">${say('Latest updates','Novidades')}</option>
-          <option value="sound">${say('With sound','Com som')}</option>
+          <option value="sound">${say('Videos','Vídeos')}</option>
+          <option value="voiced">${say('With dialogue','Com diálogos')}</option>
+          <option value="still">${say('Screenshots','Capturas de tela')}</option>
           ${groups.map((g,n)=>`<option value="${n}">${t(g.name)}</option>`).join('')}
         </select>${icon('down',16)}</label>
       </div>
@@ -135,12 +138,113 @@ function render() {
   gallery();
   memo(0);
   updateNav();
+  window.refreshLab?.();
 }
+
+// The walk-through opens the same articles and clips as search and deep links.
+const tour = [
+  {tab:['Jars','Potes'], icon:'life_support_jar', prop:'surgical_saw', film:'operation',
+   watch:['Watch the operation','Ver a cirurgia'],
+   pitch:['Sign Form 27-B and wake up in a jar. Your body can still go to work. You’ll be driving it remotely.',
+          'Assine o Formulário 27-B e acorde num pote. Seu corpo ainda pode ir trabalhar. Você vai controlá-lo à distância.'],
+   pins:[[30,31,0],[74,56,2]]},
+  {tab:['Mecha','Mechas'], icon:'colossus_frame', prop:'mecha_hydraulic_fist', film:'colossus_siege',
+   watch:['Deploy the Colossus','Ver o Colosso em ação'],
+   pitch:['Borrow a mob’s body or build your own. All eight mecha take the same pilot. Please keep the lid on.',
+          'Pegue o corpo de um mob emprestado ou construa o seu. Os oito mechas aceitam o mesmo piloto. Mantenha a tampa fechada.'],
+   pins:[[48,41,3],[77,51,4]]},
+  {tab:['Staff','Equipe'], icon:'hard_hat', prop:'staff_lanyard', film:'lanyard_hire',
+   watch:['Hire a colleague','Contratar um colega'],
+   pitch:['Hand a mob a lanyard and put it to work. Good employees earn promotions. Unpaid employees have other plans.',
+          'Dê um crachá a um mob e ponha-o para trabalhar. Quem se destaca ganha uma promoção. Quem não recebe tem outros planos.'],
+   pins:[[18,47,0],[76,72,2]]},
+  {tab:['Genetics','Genética'], icon:'dna_fraction', prop:'plasma_vial', film:'gene_splicer',
+   watch:['Splice a gene','Combinar genes'],
+   pitch:['Take a sample, spin it down and borrow a trait from another species. The lab calls this professional development.',
+          'Colete uma amostra, centrifugue e pegue uma característica de outra espécie. O laboratório chama isso de capacitação profissional.'],
+   pins:[[29,40,1],[83,63,3]]},
+  {tab:['Machines','Máquinas'], icon:'servo', prop:'neuro_copper_wire', film:'hero',
+   watch:['Visit the mailroom','Ver a triagem'],
+   pitch:['Power the office with meat and put a head in charge of security. With Vanilla Backport, copper golems can even sort the mail.',
+          'Gere energia com carne e deixe uma cabeça no comando da segurança. Com o Vanilla Backport, golens de cobre até separam a correspondência.'],
+   pins:[[28,47,2],[76,46,3]]},
+  {tab:['Airships','Dirigíveis'], icon:'propeller', prop:'ghast_tear_tag', film:'rideshare_booster',
+   watch:['Take the front seat','Viajar na frente'],
+   pitch:['Raise a happy ghast, buckle in your jar and fly freight over the walls. Your body gets its own seat.',
+          'Crie um ghast feliz, prenda seu pote e voe com a carga por cima das muralhas. Seu corpo ganha um assento próprio.'],
+   pins:[[23,46,1],[63,48,0]]}
+];
+let department=0;
+function selectDepartment(n,focus=false) {
+  department=(n+groups.length)%groups.length;
+  const group=groups[department], scene=tour[department];
+  const tabs=$$('[data-dept]');
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',String(i===department));
+    tab.tabIndex=i===department?0:-1;
+  });
+  if(focus)tabs[department].focus({preventScroll:true});
+  const stage=$('#showcase');
+  stage.setAttribute('aria-labelledby','dept-'+department);
+  stage.dataset.scene=department;
+  // Let the picture and the topic list light up together, including keyboard focus.
+  const highlight=event=>{
+    const link=event.target.closest('a');
+    for(const a of $$('a',stage))a.classList.toggle('highlighted',!!link && link.hash===a.hash);
+  };
+  const clear=()=>$$('.highlighted',stage).forEach(a=>a.classList.remove('highlighted'));
+  stage.onpointerover=stage.onfocusin=highlight;
+  stage.onpointerleave=stage.onfocusout=clear;
+  stage.innerHTML=`<div class="plate">
+    <div class="artwork">
+      <img class="illustration-print" alt="" width="1280" height="640" src="m/dept${department}.webp?v=062">
+      <img class="prop" alt="" width="96" height="96" src="m/items/${scene.prop}.png">
+      <button class="play-scene" data-play="${scene.film}"><span>${icon('play',18)}</span>${say(...scene.watch)}</button>
+      ${scene.pins.map(([x,y,j])=>`<a class="callout ${x>50?'from-right':''}" style="left:${x}%;top:${y}%" href="#${group.ids[j]}">${icon('plus',16)}<span>${t(topics.get(group.ids[j]).title)}</span></a>`).join('')}
+    </div>
+  </div>
+  <div class="brief">
+    ${label(colTitle(department)+(department===5?' &nbsp; / &nbsp; Vanilla Backport':''))}
+    <h3>${t(group.name)}</h3>
+    <p>${say(...scene.pitch)}</p>
+    <ul>${group.ids.map(id=>`<li><a href="#${id}">${t(topics.get(id).title)}${icon('arrow',18)}</a></li>`).join('')}</ul>
+  </div>`;
+}
+function tourHome(){
+  return `<div class="department-tabs" role="tablist" aria-label="${say('Departments','Departamentos')}">
+    ${tour.map((d,i)=>`<button role="tab" id="dept-${i}" aria-controls="showcase" data-dept="${i}">
+      <img alt="" width="36" height="36" src="m/items/${d.icon}.png">
+      <span>${say(...d.tab)}</span></button>`).join('')}
+    </div>
+    <div id="showcase" role="tabpanel"></div>`;
+}
+document.addEventListener('keydown',event=>{
+  const tab=event.target.closest('[data-dept]');
+  if(!tab)return;
+  const move={ArrowLeft:department-1,ArrowRight:department+1,Home:0,End:groups.length-1};
+  if(matchMedia('(max-width:640px)').matches){
+    move.ArrowDown=department+3;
+    move.ArrowUp=department-3;
+  }
+  if(Object.hasOwn(move,event.key)){
+    event.preventDefault();
+    selectDepartment(move[event.key],true);
+  }
+});
+
 
 function directory() {
   const term = words($('#filter').value.trim());
+  const list=$('.directory');
+  list.classList.toggle('touring',!term);
+  if(!term){
+    $('#matches').replaceChildren();
+    list.innerHTML=tourHome();
+    selectDepartment(department);
+    return;
+  }
   let count=0;
-  $('.directory').innerHTML = groups.map((group,i) => {
+  list.innerHTML = groups.map((group,i) => {
     const matches = group.ids.filter(id => {
       const item = topics.get(id);
       const titles = [id,item.version,group.name.en,group.name.pt,item.title.en,item.title.pt];
@@ -168,36 +272,94 @@ function directory() {
 }
 
 function orientation(){
-  return `<section id="first-week" class="section onboarding"><div class="wrap">
-    ${label(say('Getting started','Primeiros passos'))}
-    <h2>${say('Your first week at Head Office','Sua primeira semana na Sede')}</h2>
-    <div class="week">
-      <div class="agenda">${catalog.days.map((d,i)=>`<button data-day="${i}" aria-controls="day">
-        <span>${say('Day','Dia')} ${d.day}</span>${t(d.title)}${icon('right',18)}</button>`).join('')}</div>
-      <div id="day" aria-live="polite"></div>
-    </div></div>
+  const more=[
+    say('Find amethyst at a Field Office','Onde achar ametista numa Filial'),
+    say('How to power the chair','Como ligar a cadeira'),
+    say('Compare jars and gear','Compare potes e equipamentos'),
+    say('How the chair works','Como funciona a cadeira'),
+    say('How to stay connected','Como manter a conexão'),
+    say('Get your body back','Recupere seu corpo'),
+    say('How to ride a host','Como montar num hospedeiro')
+  ];
+  const tracks='M0 38h115l50 50h180l28 -28h106 M0 50h110l50 50h96l38 38h185 M0 268h90l42 -42h105l35 -35h207 M0 284h96l44 -44h116l34 -34h189';
+  return `<section id="first-week" class="section onboarding" aria-labelledby="week-title">
+    <svg class="week-circuit" aria-hidden="true" viewBox="0 0 480 320" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="${tracks}"/><path class="week-pulse" d="${tracks}"/>
+      <g fill="currentColor"><circle cx="115" cy="38" r="4"/><circle cx="160" cy="100" r="4"/>
+        <circle cx="90" cy="268" r="4"/><circle cx="140" cy="240" r="4"/></g>
+    </svg>
+    <div class="wrap week-layout">
+      <div class="week-intro">
+        ${label(say('Getting started','Primeiros passos'))}
+        <h2 id="week-title">${say('Your first week','Sua primeira semana')}</h2>
+        <div class="week-track" role="group" aria-labelledby="week-title">
+          ${catalog.days.map((d,i)=>`<button data-day="${i}" aria-controls="day" aria-label="${say('Day','Dia')} ${d.day} · ${t(d.title)}" title="${t(d.title)}"><span>${pad(d.day)}</span></button>`).join('')}
+        </div>
+      </div>
+      <div id="day" aria-live="polite" aria-atomic="true">
+        <div class="week-notes">${catalog.days.map((d,i)=>`<article aria-hidden="true">
+          <h3><span>${say('Day','Dia')} ${pad(d.day)}</span>${t(d.title)}</h3>
+          <p>${t(d.text)}</p>
+          <a href="#${syllabus[i][1]}">${more[i]} ${icon('link',17)}</a>
+        </article>`).join('')}</div>
+        <div class="week-film"></div>
+      </div>
+      <div class="week-controls">
+        <button data-shift="-1" aria-controls="day" aria-label="${say('Previous day','Dia anterior')}">${icon('left',21)}</button>
+        <button data-shift="1" aria-controls="day">${say('Next day','Próximo dia')} ${icon('arrow',20)}</button>
+      </div>
+    </div>
   </section>`;
 }
 
 const syllabus = [
-  ['field_office','closed-branches'],['galvanic_pile','facilities'],['chair','jars-and-gear'],
-  ['operation','separation-chair'],['carry_hug','living-headless'],['body_printer','living-headless'],['ride','hostile-takeover']
+  ['field_office','closed-branches','Field Office','Filial'],
+  ['galvanic_pile','facilities','Galvanic Pile','Pilha Galvânica'],
+  ['chair','jars-and-gear','Separation Chair','Cadeira de Separação'],
+  ['operation','separation-chair','The operation','A operação'],
+  ['carry_hug','living-headless','Head Satchel','Bolsa de Cabeça'],
+  ['body_printer','living-headless','Body Printer','Impressora de Corpos'],
+  ['ride','hostile-takeover','Riding a host','Montando num hospedeiro']
 ];
 
 function day(i) {
-  const d=catalog.days[i];
-  const [key,id]=syllabus[i];
-  $$('[data-day]').forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
-  $('#day').innerHTML=`<button class="day-art" data-play="${key}" aria-label="${t(media[key].caption)}">
-    <img loading="lazy" src="${poster(key)}" alt="${t(media[key].alt)}">
-    <span>${icon(media[key].still?'expand':'play',26)}</span></button>
-    <div class="day-copy"><strong>${say('Day','Dia')} ${i+1} · ${t(d.title)}</strong><p>${t(d.text)}</p>
-    <a href="#${id}">${t(topics.get(id).title)} ${icon('arrow',18)}</a></div>`;
+  const [key,,en,pt]=syllabus[i];
+  const still=media[key].still, title=say(en,pt);
+  const view=still?say('Enlarge','Ampliar'):say('Play with sound','Ver com som');
+  const steps=$$('[data-day]');
+  steps.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+  const next=$('[data-shift="1"]'), last=i===steps.length-1;
+  next.innerHTML=(last?say('Back to day one','Voltar ao dia 1'):say('Next day','Próximo dia'))+icon('arrow',20);
+  $$('.week-notes article').forEach((el,n)=>el.setAttribute('aria-hidden',i!==n));
+  $('.week-film').innerHTML=`<button class="day-art" data-play="${key}" aria-label="${view} · ${title}" aria-describedby="day-image">
+    <span class="week-shot"><img id="day-image" loading="lazy" src="${poster(key)}" alt="${t(media[key].alt)}"></span>
+    <span class="week-name">${title}<b>${icon(still?'expand':'play',18)}${view}</b></span>
+  </button>`;
 }
 
-const poster = key => media[key].still ? 'm/img/'+key+'.png' : 'm/'+(media[key].sound?'sound':'poster')+'/'+key+'.jpg';
+// Reuse the numbered buttons so a tap, arrow key or step control follows the same path.
+document.addEventListener('click',event=>{
+  const shift=event.target.closest('#first-week [data-shift]');
+  if(!shift)return;
+  const steps=$$('[data-day]');
+  const i=steps.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  steps[(i+Number(shift.dataset.shift)+steps.length)%steps.length].click();
+});
+document.addEventListener('keydown',event=>{
+  if(!event.target.matches('#first-week [data-day]') || event.altKey || event.metaKey || event.ctrlKey)return;
+  const steps=$$('[data-day]'), n=steps.indexOf(event.target);
+  const i=({ArrowRight:n+1,ArrowLeft:n-1,Home:0,End:steps.length-1})[event.key];
+  if(i===undefined)return;
+  event.preventDefault();
+  const target=steps[(i+steps.length)%steps.length];
+  target.focus({preventScroll:true});
+  target.click();
+});
+
+
+const poster = key => media[key].still ? 'm/img/'+key+'.png' : 'm/'+(media[key].loop?'poster':'sound')+'/'+key+'.jpg';
 const soundPath = key => 'm/sound/'+(media[key].voiced && lang==='pt'?'pt-BR/':'')+key;
-const source = key => media[key].sound ? soundPath(key)+'.mp4?v=sound1' : 'm/loop/'+key+'.mp4';
+const source = key => media[key].loop ? 'm/loop/'+key+'.mp4?v=tour1' : soundPath(key)+'.mp4?v=sound1';
 const recentFilms = catalog.topics.filter(isRecent).flatMap(x=>x.media);
 const picks = ['operation','botch','hero','colossus_siege','rideshare_booster','tank_self','handshake','headless_chicken','gene_splicer','secondment_climb'];
 const archive = [...new Set([...picks,...allKeys])];
@@ -206,19 +368,64 @@ let memoIndex=0;
 let galleryPage=0;
 const step = 6;
 
+// Loading all 131 videos on the home page is expensive, especially on mobile.
+const canPreview=matchMedia('(hover:hover) and (pointer:fine)');
+const motionEnabled=()=>!prefersStill.matches&&!document.documentElement.classList.contains('motion-off');
+let trailer;
+function stopPreview(){
+  if(!trailer)return;
+  clearTimeout(trailer.timer);
+  if(trailer.video){
+    trailer.video.pause();
+    trailer.video.removeAttribute('src');
+    trailer.video.load();
+    trailer.video.remove();
+    trailer.progress.remove();
+  }
+  trailer=null;
+}
+document.addEventListener('pointerover',e=>{
+  const b=e.target.closest('[data-film]');
+  if(!b || b===trailer?.tile || media[b.dataset.film].still || !canPreview.matches || !motionEnabled() || navigator.connection?.saveData)return;
+  stopPreview();
+  trailer={tile:b,timer:setTimeout(()=>{
+    if(!b.matches(':hover') || viewer.open || sheet.open || !motionEnabled())return stopPreview();
+    const video=trailer.video=document.createElement('video');
+    const progress=trailer.progress=document.createElement('i');
+    progress.className='sensor';
+    progress.style.transform='scaleX(0)';
+    video.loop=video.muted=video.playsInline=true;
+    video.setAttribute('aria-hidden','true');
+    video.poster=poster(b.dataset.film);
+    video.src=source(b.dataset.film);
+    video.ontimeupdate=()=>{if(video.duration)progress.style.transform=`scaleX(${video.currentTime/video.duration})`;};
+    $('.preview',b).append(video,progress);
+    video.play().catch(()=>{if(trailer?.video===video)stopPreview();});
+  },230)};
+});
+document.addEventListener('pointerout',e=>{
+  if(trailer && !trailer.tile.contains(e.relatedTarget))stopPreview();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();});
+prefersStill.addEventListener('change',stopPreview);
+
+
 function gallery(page=0, focus=false) {
+  stopPreview();
   const filter=$('#reel').value;
-  reel = archive.filter(k=>filter==='all' || (filter==='sound' && media[k].sound) ||
+  reel = archive.filter(k=>filter==='all' || (['sound','voiced','still'].includes(filter) && media[k][filter]) ||
     (filter==='new' && recentFilms.includes(k)) || String(media[k].group)===filter);
   galleryPage=page;
   const pages=Math.ceil(reel.length/step);
   const start=step*page;
   $('.gallery').innerHTML=reel.slice(start,start+step).map(key=>{
     const item=media[key];
-    return `<button class="tile" data-film="${key}">
-      <span class="preview"><img loading="lazy" src="${poster(key)}" alt="${t(item.alt)}">
-      <span>${icon(item.still?'photo':item.sound?'speaker':'play',18)}</span></span>
-      <b>${t(groups[item.group].name)}</b><span>${t(item.caption)}</span></button>`;
+    const time=item.still?'':`<time datetime="PT${item.duration}S">${Math.floor(item.duration/60)}:${pad(item.duration%60)}</time>`;
+    const kind=item.still?say('Screenshot','Captura de tela'):say('Play with sound','Ver com som');
+    return `<button class="tile" data-film="${key}" aria-label="${t(item.title)} · ${kind}">
+      <span class="preview"><img loading="lazy" src="${poster(key)}" alt="">
+      ${time}<span>${icon(item.still?'photo':'play',18)}</span></span>
+      <b>${t(groups[item.group].name)}</b><span>${t(item.title)}</span></button>`;
   }).join('');
   $('.paging').innerHTML=`<span role="status">${start+1}–${Math.min(start+step,reel.length)} ${say('of','de')} ${reel.length}</span>
     <div class="pager"><button data-page="-1" ${page===0?'disabled':''} aria-label="${say('Previous page','Página anterior')}">${icon('left')}</button>
@@ -319,7 +526,7 @@ function topic(item) {
 function figure(key,enlarged=false,state){
   const item=media[key], alt=t(item.alt||item.caption);
   if(item.still)return `<img src="${poster(key)}" alt="${alt}">`;
-  const autoplay=!state && (enlarged || (!viewer.open && !prefersStill.matches));
+  const autoplay=!state && (enlarged || (!viewer.open && motionEnabled()));
   const captions=item.voiced ? `<track kind="captions" srclang="${say('en','pt-BR')}" label="${say('English','Português (BR)')}" src="${soundPath(key)}.vtt?v=sound1">` : '';
   return `<video controls playsinline loop preload="metadata" ${item.sound&&enlarged?'':'muted'} ${autoplay?'autoplay':''} aria-label="${alt}" src="${source(key)}" poster="${poster(key)}">${captions}</video>`;
 }
@@ -354,6 +561,7 @@ function showStill(pos,state){
 
 let playlist=[], playing=0, viewerTrigger;
 function watch(keys,index=0,state) {
+  stopPreview();
   playlist=keys;
   playing=(index+keys.length)%keys.length;
   const key=keys[playing];
@@ -425,6 +633,7 @@ function route(scroll=true) {
   if(viewer.open)closeViewer();
   pauseVideo(sheet);
   if (item || id==='download' || id==='updates') {
+    stopPreview();
     if(!sheet.open) {
       originURL=history.state?.from || (location.pathname+location.search);
       sheet.showModal();
@@ -515,10 +724,10 @@ document.addEventListener('click',event=>{
     return;
   }
   if(d.lang)return translate(d.lang);
+  if(d.dept!==undefined)return selectDepartment(+d.dept);
   if('clear' in d){$('#filter').value=''; directory();$('#filter').focus();}
   if(d.day){
     day(+d.day);
-    if(matchMedia('(max-width: 800px)').matches)$('#day').scrollIntoView({block:'nearest'});
   }
   if(d.memo)memo(memoIndex+Number(d.memo));
   if(d.page)gallery(galleryPage+Number(d.page),true);
@@ -531,8 +740,10 @@ document.addEventListener('click',event=>{
     watch(currentTopic.media,currentImage);
   }
   if(d.play){
-    viewerTrigger=b.closest('#day')?'.day-art':'.intro [data-play]';
-    watch(d.play==='operation'?picks:[d.play,...picks.filter(k=>k!==d.play)]);
+    const scene=b.matches('.play-scene');
+    viewerTrigger=scene?'.play-scene':b.closest('#day')?'.day-art':'.intro [data-play]';
+    const other=scene?archive.filter(k=>media[k].group===department && !media[k].still):picks;
+    watch([d.play,...other.filter(k=>k!==d.play)]);
   }
   if(d.film){
     viewerTrigger=`[data-film="${d.film}"]`;

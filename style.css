@@ -68,7 +68,7 @@ img{display:block;max-width:100%}
 }
 .lead{padding:clamp(26px,2.6vw,50px) 0;position:relative;width:43%;text-align:center}
 .lead .actions,.lead .eyebrow{justify-content:center}
-.eyebrow,.edition,.issue,.cover span,.version,blockquote span,.memoline #quotation>span,.tile b,.agenda button span{
+.eyebrow,.edition,.issue,.cover span,.version,blockquote span,.memoline #quotation>span,.tile b{
   display:flex;align-items:center;gap:11px;font:500 13px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1.35px
 }
 .eyebrow{color:var(--teal)}
@@ -85,7 +85,7 @@ noscript .intro:before{content:none}
 .lead h2>*{display:inline-block}
 .lead h2 em{font-style:normal;color:var(--mint)}
 .lead p,.end p{font-size:clamp(17px,1.36vw,21px);font-weight:420;line-height:1.53;max-width:min(95%,27em);color:#e0e9e6;text-wrap:balance;margin-top:15px}
-.actions,.btn,.text-link,.return a,.day-copy a{display:flex;align-items:center;gap:10px}
+.actions,.btn,.text-link,.return a{display:flex;align-items:center;gap:10px}
 .actions{gap:16px;margin-top:32px;flex-wrap:wrap}
 .btn{min-height:54px;justify-content:center;padding:0 24px;font-size:17px;line-height:1.25;font-weight:760;letter-spacing:-.25px;white-space:nowrap;border-radius:4px;transition:background .18s,transform .18s;position:relative}
 .primary{color:#151c1a;background:var(--gold);box-shadow:inset 0 2px 0 #ffe397,0 4px #b46a16}
@@ -139,31 +139,19 @@ noscript .intro:before{content:none}
 .topics li{border-top:1px solid #e2e4db}
 .topics li a{color:var(--body);font-size:16px;font-weight:520;line-height:1.35;min-height:44px;padding:10px 0}
 .topics li svg{color:#62746d}
-.topics a:hover,.day-copy a:hover{color:var(--teal)}
+.topics a:hover{color:var(--teal)}
 .topics h3 a:hover svg{transform:translate(2px,-2px)}
 .topics small,.update-row small{font-size:11px;background:#d2f6e8;color:#075b4b;text-transform:uppercase;padding:4px 6px;vertical-align:2px;margin-left:5px}
 
 /* Employee orientation */
-.onboarding{background:#103335;color:var(--paper)}
-.week{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:start;gap:clamp(32px,6vw,92px);margin-top:38px}
-.agenda{display:grid;border-top:1px solid #defff633}
-.agenda button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;min-height:clamp(56px,4.8vw,76px);padding:12px 16px;text-align:left;border-bottom:1px solid #defff633;font-weight:680;font-size:clamp(17px,1.4vw,21px);line-height:1.22;letter-spacing:-.025em}
-.agenda button span{color:#a5c9c2;letter-spacing:.5px;white-space:nowrap}
-.agenda button svg{color:#9ebdb7}
-.agenda button:hover{background:#ffffff0d}
-.agenda button[aria-pressed=true]{background:var(--mint);color:var(--dark);border-color:transparent;border-radius:4px}
-.agenda button[aria-pressed=true] :is(span,svg){color:#094d45}
-.day-art,.preview,.screen{position:relative;display:block;width:100%;border-radius:6px;background:#081516;overflow:hidden}
-.day-art{aspect-ratio:2.07}
-.day-art img,.preview img,.stills img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.day-art span,.preview span,.enlarge{position:absolute;display:grid;place-items:center;border-radius:4px;color:white;background:#071515e0;transition:background .18s,color .18s}
-.day-art span{width:52px;height:52px;left:calc(50% - 26px);top:calc(50% - 26px);border-radius:50%;border:2px solid #ffffffb3}
-.day-art:hover span,.tile:hover .preview span,.enlarge:hover{background:var(--mint);color:var(--dark);border-color:transparent}
-.day-art:hover img,.tile:hover img{transform:scale(1.035)}
-.day-copy strong{display:block;margin:23px 0 9px;font-size:clamp(22px,1.9vw,28px);font-weight:770;letter-spacing:-.035em}
-.day-copy p{font-size:clamp(17px,1.32vw,20px);line-height:1.5;color:#d2e5df;max-width:56ch;text-wrap:pretty}
-.day-copy a{width:fit-content;color:var(--mint);font-size:16px;line-height:1.35;font-weight:720;margin-top:14px;min-height:32px}
-.onboarding .day-copy a:hover{color:white}
+
+.preview,.screen{position:relative;display:block;width:100%;border-radius:6px;background:#081516;overflow:hidden}
+
+.preview img,.stills img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.preview span,.enlarge{position:absolute;display:grid;place-items:center;border-radius:4px;color:white;background:#071515e0;transition:background .18s,color .18s}
+
+.tile:hover .preview span,.enlarge:hover{background:var(--mint);color:var(--dark);border-color:transparent}
+.tile:hover img{transform:scale(1.035)}
 
 /* Gameplay archive */
 .picker{min-width:min(100%,240px)}
@@ -207,7 +195,7 @@ dialog::backdrop{background:#021211bf}
 .lede{margin-top:14px;font-size:clamp(17px,1.4vw,20px)}
 .text-link,.return a,.optional a{font-size:16px;line-height:1.35;color:var(--teal);font-weight:690}
 .text-link,.return a{width:fit-content;min-height:40px}
-.text-link:hover,.return a:hover,.optional a:hover,.day-copy a:hover{ text-decoration:underline;text-underline-offset:4px}
+.text-link:hover,.return a:hover,.optional a:hover{ text-decoration:underline;text-underline-offset:4px}
 .paper>.text-link{margin-top:25px}
 .siblings{display:flex;gap:4px 8px;flex-wrap:wrap;margin:-6px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .siblings a{display:flex;align-items:center;padding:8px 12px;min-height:38px;border-radius:4px;font-weight:620;color:#425b55;font-size:15px;line-height:1.35}
@@ -285,9 +273,7 @@ blockquote span{font-size:12px;color:var(--teal);margin-bottom:9px}
 
 /* Adapt to narrow and short displays */
 @media(max-width:1080px){
-  .week{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px}
-  .agenda button{gap:12px;padding-inline:12px}
-  .day-art{aspect-ratio:16/9}
+
   .end{align-items:flex-start;flex-direction:column;gap:26px}
   .end .actions{justify-content:flex-start}
   footer small{max-width:24ch}
@@ -297,15 +283,7 @@ blockquote span{font-size:12px;color:var(--teal);margin-bottom:9px}
 }
 @media(max-width:920px){
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .week{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:26px}
-  .agenda{grid-template-columns:repeat(4,minmax(0,1fr));border:0;gap:8px}
-  .agenda button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#ffffff0c;font-size:15px;min-height:76px;padding:12px;border:1px solid #defff62e;border-radius:4px}
-  .agenda button span{font-size:11px}
-  .agenda button svg{display:none}
-  #day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:22px}
-  .day-copy strong{margin-top:0}
-  .day-copy p{font-size:16px}
-  .day-copy a{margin-top:8px}
+
   footer .bar{gap:18px}
   .reading{column-gap:24px}
   .paper h2{font-size:33px}
@@ -339,11 +317,7 @@ blockquote span{font-size:12px;color:var(--teal);margin-bottom:9px}
   .picker{width:min(100%,320px)}
 }
 @media(max-width:640px){
-  .agenda{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .agenda button{min-height:65px;gap:4px;padding:9px 11px}
-  .agenda button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:44px}
-  #day{display:block}
-  .day-copy strong{margin-top:18px}
+
   .picker{width:100%}
   .gallery{grid-template-columns:minmax(0,1fr)}
   .tile b{margin:14px 0 5px}

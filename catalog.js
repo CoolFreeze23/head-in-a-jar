@@ -1459,7 +1459,12 @@ const catalog = {
         "pt": "Um paciente na Cadeira de Separação numa clínica azulejada: a barreira desce, o capuz escaneia, a lâmina corta e a garra leva a cabeça até o pote na bandeja"
       },
       "sound": true,
-      "voiced": true
+      "voiced": true,
+      "title": {
+        "en": "The operation",
+        "pt": "A operação"
+      },
+      "duration": 15
     },
     "chair": {
       "caption": {
@@ -1471,7 +1476,11 @@ const catalog = {
         "en": "The Separation Chair after an operation: the barrier up, the seat empty, and the patient's head in its jar on the tray to the left as the patient sits, its lid lamp green",
         "pt": "A Cadeira de Separação depois de uma operação: a barreira erguida, o assento vazio e a cabeça do paciente no pote, na bandeja à esquerda de quem senta, com a lâmpada da tampa acesa em verde"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Separation Chair",
+        "pt": "A Cadeira de Separação"
+      }
     },
     "botch": {
       "caption": {
@@ -1484,7 +1493,12 @@ const catalog = {
         "pt": "A Cadeira de Separação com a lâmina gasta erra o corte, e a cabeça acaba de cabeça para baixo no pote"
       },
       "sound": true,
-      "voiced": true
+      "voiced": true,
+      "title": {
+        "en": "When surgery goes wrong",
+        "pt": "Quando a cirurgia dá errado"
+      },
+      "duration": 16
     },
     "memo": {
       "caption": {
@@ -1496,7 +1510,11 @@ const catalog = {
         "en": "Close in front of a jar, its headless body standing behind it with its arms over the lid; a memo from DOLORES in chat saying jars have no hands and where a Manipulator Arm comes from, its lines sitting above the jar's glass, saline and charge bars",
         "pt": "De perto, na frente de um pote, com o corpo sem cabeça dele em pé atrás, os braços sobre a tampa; um memorando da DOLORES no chat dizendo que potes não têm mãos e de onde vem um Braço Manipulador, com as linhas acima das barras de vidro, soro e carga do pote"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "A memo from DOLORES",
+        "pt": "Um memorando da DOLORES"
+      }
     },
     "handbook": {
       "caption": {
@@ -1508,7 +1526,11 @@ const catalog = {
         "en": "The Employee Handbook, second edition, open in Patchouli on its landing page: the welcome text and the chapter icons",
         "pt": "O Manual do Funcionário, segunda edição, aberto no Patchouli na página inicial: o texto de boas-vindas e os ícones dos capítulos"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Employee Handbook",
+        "pt": "O Manual do Funcionário"
+      }
     },
     "carry_hug": {
       "caption": {
@@ -1519,7 +1541,14 @@ const catalog = {
       "alt": {
         "en": "A headless player walks towards the camera hugging a jar with a head in it, a hand on each side",
         "pt": "Um jogador sem cabeça anda em direção à câmera abraçando um pote com uma cabeça dentro, uma mão de cada lado"
-      }
+      },
+      "title": {
+        "en": "Hug your own head",
+        "pt": "Abrace a própria cabeça"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "commute_bystander": {
       "caption": {
@@ -1530,7 +1559,14 @@ const catalog = {
       "alt": {
         "en": "A headless body beside its jar: it powers down and clasps its hands behind its back as the mind leaves, then a teal ring flashes round it as the mind comes back and it shakes awake",
         "pt": "Um corpo sem cabeça ao lado do seu pote: ele desliga e cruza as mãos atrás das costas quando a mente sai, depois um anel verde-azulado pisca em volta dele quando a mente volta e ele desperta com um tremor"
-      }
+      },
+      "title": {
+        "en": "Body swap from the outside",
+        "pt": "A troca vista de fora"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "body_waiting": {
       "caption": {
@@ -1541,7 +1577,14 @@ const catalog = {
       "alt": {
         "en": "A headless body waiting at attention with its hands behind its back, patting its pockets, sitting down cross-legged, and waving at its jar",
         "pt": "Um corpo sem cabeça esperando em posição de sentido com as mãos atrás das costas, apalpando os bolsos, sentando de pernas cruzadas e acenando para o seu pote"
-      }
+      },
+      "title": {
+        "en": "While your body waits",
+        "pt": "Enquanto seu corpo espera"
+      },
+      "duration": 15,
+      "loop": true,
+      "sound": true
     },
     "corpse": {
       "caption": {
@@ -1552,7 +1595,14 @@ const catalog = {
       "alt": {
         "en": "Seen from the side, a headless body flinches, sits down hard as its knees go and tips onto its back",
         "pt": "Visto de lado, um corpo sem cabeça estremece, senta com força quando os joelhos cedem e tomba de costas"
-      }
+      },
+      "title": {
+        "en": "When a linked body dies",
+        "pt": "Quando o corpo conectado morre"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "body_printer": {
       "caption": {
@@ -1564,7 +1614,12 @@ const catalog = {
         "en": "The Body Printer finishing a print: the booth door opens and a new body steps out",
         "pt": "A Impressora de Corpos terminando uma impressão: a porta da cabine abre e um corpo novo sai"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Print a spare body",
+        "pt": "Imprima um corpo reserva"
+      },
+      "duration": 19
     },
     "jars": {
       "caption": {
@@ -1576,7 +1631,11 @@ const catalog = {
         "en": "Left, a Life Support Jar riding a headless cow, its saline full and its brass collar round the base; right, a Compact Jar, head-sized, riding a headless husk",
         "pt": "À esquerda, um Pote de Suporte Vital montado numa vaca sem cabeça, com o soro cheio e o colar de latão em volta da base; à direita, um Pote Compacto, do tamanho de uma cabeça, montado num zumbi-múmia sem cabeça"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Two jar sizes on hosts",
+        "pt": "Dois tamanhos de pote"
+      }
     },
     "jar_levels": {
       "caption": {
@@ -1587,7 +1646,14 @@ const catalog = {
       "alt": {
         "en": "Three heads set down side by side on the grass: a nearly dry jar whose lid lamp pulses amber, a half-full one and a full one, both with green lamps",
         "pt": "Três cabeças pousadas lado a lado na grama: um pote quase seco cuja lâmpada na tampa pulsa em âmbar, um meio cheio e um cheio, ambos com lâmpadas verdes"
-      }
+      },
+      "title": {
+        "en": "Saline and low battery",
+        "pt": "Soro e bateria fraca"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "hud": {
       "caption": {
@@ -1599,7 +1665,11 @@ const catalog = {
         "en": "The HUD at GUI scale 3 while riding an enderman: the host panel at the top left; by the hotbar the enderman's two rows of hearts and under them the jar's three marked bars with their numbers, glass 10/10, charge 17%; no hearts or armour row of the jar's own",
         "pt": "O HUD na escala de interface 3, montado num enderman: o painel do hospedeiro no alto à esquerda; junto à barra de atalhos, as duas fileiras de corações do enderman e, abaixo delas, as três barras marcadas do pote com seus números, vidro 10/10, carga 17%; nenhuma fileira de corações ou de armadura do próprio pote"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The enderman cockpit",
+        "pt": "No comando de um enderman"
+      }
     },
     "safety_placard": {
       "caption": {
@@ -1610,7 +1680,14 @@ const catalog = {
       "alt": {
         "en": "A Safety Placard on a stone-brick wall used fourteen times, a notice a second: from \"HEADS MUST BE SECURED AT ALL TIMES\" through \"DOLORES IS LISTENING\" to the two new ones, \"QUIET FLOOR: THE WARDEN IS WORKING\" and \"PLEASE DO NOT TAP THE GLASS\"",
         "pt": "Uma Placa de Segurança numa parede de tijolos de pedra usada catorze vezes, um aviso por segundo: de \"CABEÇAS DEVEM FICAR PRESAS SEMPRE\" passando por \"DOLORES ESTÁ OUVINDO\" até os dois novos, \"SILÊNCIO: WARDEN TRABALHANDO\" e \"FAVOR NÃO BATER NO VIDRO\""
-      }
+      },
+      "title": {
+        "en": "Change the safety notice",
+        "pt": "Troque o aviso de segurança"
+      },
+      "duration": 14,
+      "loop": true,
+      "sound": true
     },
     "galvanic_pile": {
       "caption": {
@@ -1621,7 +1698,14 @@ const catalog = {
       "alt": {
         "en": "A Galvanic Pile at work: the press screw turning a quarter at a time, sparks at the terminals, the lamp pulsing amber",
         "pt": "Uma Pilha Galvânica trabalhando: o parafuso da prensa girando um quarto de volta por vez, faíscas nos terminais, a lâmpada pulsando em âmbar"
-      }
+      },
+      "title": {
+        "en": "Power from rotten flesh",
+        "pt": "Energia da carne podre"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "charging_dock": {
       "caption": {
@@ -1632,7 +1716,14 @@ const catalog = {
       "alt": {
         "en": "A head in its jar on a Charging Dock: the knife switch closes and the dial needle climbs",
         "pt": "Uma cabeça no pote sobre uma Base de Recarga: a chave-faca fecha e o ponteiro do mostrador sobe"
-      }
+      },
+      "title": {
+        "en": "Recharge your jar",
+        "pt": "Recarregue o pote"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "tesla_node": {
       "caption": {
@@ -1643,7 +1734,14 @@ const catalog = {
       "alt": {
         "en": "Two linked Tesla Nodes facing each other, a crackling arc running between their balls",
         "pt": "Dois Nós de Tesla ligados, um de frente para o outro, um arco crepitante correndo entre as esferas"
-      }
+      },
+      "title": {
+        "en": "Link two Tesla Nodes",
+        "pt": "Conecte dois Nós de Tesla"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "life_support_cradle": {
       "caption": {
@@ -1654,7 +1752,14 @@ const catalog = {
       "alt": {
         "en": "A head docked in a Life Support Cradle: the blanket laid over it and the bellows on the back rising",
         "pt": "Uma cabeça acomodada num Berço de Suporte Vital: o cobertor estendido sobre ela e o fole nas costas subindo"
-      }
+      },
+      "title": {
+        "en": "Tuck your head in",
+        "pt": "Ponha a cabeça no Berço"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "wheels": {
       "caption": {
@@ -1666,7 +1771,12 @@ const catalog = {
         "en": "A jar on four little wheels drives towards the camera across a stone yard",
         "pt": "Um pote sobre quatro rodinhas vem em direção à câmera por um pátio de pedra"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "A jar on wheels",
+        "pt": "Um pote sobre rodinhas"
+      },
+      "duration": 11
     },
     "telekinesis": {
       "caption": {
@@ -1678,7 +1788,12 @@ const catalog = {
         "en": "A jar lifts a cow on a glowing line, swings it round and throws it out of shot",
         "pt": "Um pote ergue uma vaca numa linha brilhante, gira com ela e a arremessa para fora do quadro"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Throw with telekinesis",
+        "pt": "Arremesse com telecinese"
+      },
+      "duration": 12
     },
     "laser": {
       "caption": {
@@ -1690,7 +1805,12 @@ const catalog = {
         "en": "A jar weeps a beam at a pig, which flashes red at each hit",
         "pt": "Um pote chora um feixe num porco, que pisca em vermelho a cada acerto"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The Lacrimal Laser",
+        "pt": "O Laser Lacrimal"
+      },
+      "duration": 12
     },
     "roll": {
       "caption": {
@@ -1701,7 +1821,14 @@ const catalog = {
       "alt": {
         "en": "A jar lying on its side rolls slowly across the grass",
         "pt": "Um pote deitado de lado rola devagar pela grama"
-      }
+      },
+      "title": {
+        "en": "Rolling without wheels",
+        "pt": "Rolando sem rodinhas"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "cork": {
       "caption": {
@@ -1713,7 +1840,12 @@ const catalog = {
         "en": "Close on a weakened cow as the Surgical Saw takes its head off: the head pops up out of the neck and turns over",
         "pt": "De perto, uma vaca enfraquecida perde a cabeça para a Serra Cirúrgica: a cabeça salta do pescoço e dá uma cambalhota"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The Surgical Saw",
+        "pt": "A Serra Cirúrgica"
+      },
+      "duration": 12
     },
     "hosts": {
       "caption": {
@@ -1725,7 +1857,11 @@ const catalog = {
         "en": "A cow, an enderman and a creeper with differently fitted jar supports.",
         "pt": "Uma vaca, um enderman e um creeper com suportes diferentes para os potes."
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Under new management",
+        "pt": "Sob nova direção"
+      }
     },
     "seat": {
       "caption": {
@@ -1736,7 +1872,14 @@ const catalog = {
       "alt": {
         "en": "A jar climbs onto a headless cow's neck: the cow braces under it and a brass collar twists home round the jar's base",
         "pt": "Um pote sobe no pescoço de uma vaca sem cabeça: a vaca firma as pernas sob ele e um colar de latão gira até travar em volta da base do pote"
-      }
+      },
+      "title": {
+        "en": "Boarding a cow",
+        "pt": "Embarcando numa vaca"
+      },
+      "duration": 2,
+      "loop": true,
+      "sound": true
     },
     "company_gym": {
       "caption": {
@@ -1747,7 +1890,14 @@ const catalog = {
       "alt": {
         "en": "The company gym: a headless cow, chicken, horse and spider walk in place on Treadmills in a row against a brick wall, under two Safety Placards showing \"A HEALTHY BODY IS A PRODUCTIVE BODY\"",
         "pt": "A academia da empresa: uma vaca, uma galinha, um cavalo e uma aranha sem cabeça caminham sem sair do lugar em Esteiras enfileiradas junto a uma parede de tijolos, sob duas Placas de Segurança com \"CORPO SAUDÁVEL, CORPO PRODUTIVO\""
-      }
+      },
+      "title": {
+        "en": "The company gym",
+        "pt": "A academia da empresa"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "fly": {
       "caption": {
@@ -1758,7 +1908,14 @@ const catalog = {
       "alt": {
         "en": "Seen from the side, a jar riding a headless bat climbs past a row of log posts, flies on, then sinks to the grass and sits there as the bat flies off",
         "pt": "Visto de lado, um pote montado num morcego sem cabeça sobe passando por uma fileira de postes de tronco, segue voando, depois desce até a grama e fica lá sentado enquanto o morcego vai embora voando"
-      }
+      },
+      "title": {
+        "en": "Flying your host",
+        "pt": "Em voo com o hospedeiro"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "spider_walker_climb": {
       "caption": {
@@ -1770,7 +1927,12 @@ const catalog = {
         "en": "A jar in a Spider Walker walks up to a stone-brick wall and climbs straight up it",
         "pt": "Um pote num Andador Aranha caminha até um muro de tijolos de pedra e sobe direto por ele"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Spider Walker wall climb",
+        "pt": "O Andador Aranha escala o muro"
+      },
+      "duration": 10
     },
     "rover_sprint": {
       "caption": {
@@ -1781,7 +1943,14 @@ const catalog = {
       "alt": {
         "en": "From behind and to one side, a jar on a Rover drives off down a stone road past a row of log posts",
         "pt": "De trás e de lado, um pote num Rover sai dirigindo por uma estrada de pedra, passando por uma fileira de postes de tronco"
-      }
+      },
+      "title": {
+        "en": "The Rover sprints",
+        "pt": "A disparada do Rover"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "lunk_toss": {
       "caption": {
@@ -1792,7 +1961,14 @@ const catalog = {
       "alt": {
         "en": "From behind, a jar in a Lunk lifts a pig overhead in its fists and throws it high into the air",
         "pt": "De trás, um pote num Brutamontes ergue um porco acima da cabeça com os punhos e o joga bem alto no ar"
-      }
+      },
+      "title": {
+        "en": "The Lunk toss",
+        "pt": "O arremesso do Brutamontes"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "heads_rung": {
       "caption": {
@@ -1804,7 +1980,12 @@ const catalog = {
         "en": "Walking along a row of jarred mob heads and ringing each one; their lines and HR's translations appear on screen",
         "pt": "Passando por uma fileira de cabeças no pote e tocando cada uma; as falas e as traduções do RH aparecem na tela"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "HR translates five heads",
+        "pt": "O RH traduz cinco cabeças"
+      },
+      "duration": 16
     },
     "jarred_head": {
       "caption": {
@@ -1815,7 +1996,14 @@ const catalog = {
       "alt": {
         "en": "A placed jarred villager head in its jar turning to follow a player who walks past behind it, comes round beside it and rings it; it answers over the jar: \"Hrm. Is that a jar?\"",
         "pt": "Uma cabeça de aldeão colocada, no seu pote, girando para acompanhar um jogador que passa atrás dela, dá a volta até ficar ao lado e toca a campainha; ela responde sobre o pote: \"Hrm. Isso é um pote?\""
-      }
+      },
+      "title": {
+        "en": "A villager is watching",
+        "pt": "Um aldeão de olho em você"
+      },
+      "duration": 12,
+      "loop": true,
+      "sound": true
     },
     "ghast_tear": {
       "caption": {
@@ -1826,7 +2014,14 @@ const catalog = {
       "alt": {
         "en": "A fed ghast head in its jar at dawn: \"The Grief Counsellor has produced a tear. Nothing personal.\" appears over the jar, a Ghast Tear drops down the front of the plinth to its foot by the bowl, green sparkles of the dawn's pay rise, and the subtitles read \"Ghast head weeps\" and \"Pay clinks into tray\"",
         "pt": "Uma cabeça de ghast alimentada no pote, ao amanhecer: \"O Apoio ao Luto produziu uma lágrima. Não é pessoal.\" aparece sobre o pote, uma Lágrima de Ghast desce pela frente do pedestal até o pé dele, junto à tigela, sobem os brilhos verdes do pagamento do amanhecer, e as legendas dizem \"Cabeça de ghast chora\" e \"Pagamento tilinta na bandeja\""
-      }
+      },
+      "title": {
+        "en": "A ghast’s first tear",
+        "pt": "A primeira lágrima do ghast"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "slime_executive": {
       "caption": {
@@ -1838,7 +2033,11 @@ const catalog = {
         "en": "A size-4 slime sawn whole into an Executive Life Support Jar and set down on its plinth: the green cube floats in the middle of the saline, its face to you, the plinth's empty bowl and spoon at its front corner",
         "pt": "Um slime de tamanho 4 serrado inteiro para dentro de um Pote de Suporte Vital Executivo e colocado no pedestal: o cubo verde flutua no meio do soro, de frente para você, com a tigela vazia e a colher do pedestal no canto da frente"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "A slime in an Executive Jar",
+        "pt": "Um slime no Pote Executivo"
+      }
     },
     "turret_pedestal": {
       "caption": {
@@ -1850,7 +2049,12 @@ const catalog = {
         "en": "A Turret Pedestal with a blaze head in its jar swings round and fires at a zombie",
         "pt": "Um Pedestal de Torreta com uma cabeça de blaze no pote gira e atira num zumbi"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "A blaze on guard duty",
+        "pt": "Um blaze de plantão"
+      },
+      "duration": 13
     },
     "lookout": {
       "caption": {
@@ -1861,7 +2065,14 @@ const catalog = {
       "alt": {
         "en": "Two Turret Pedestals with a Galvanic Pile between them, a comparator and a redstone lamp behind the left one: a zombie walks in from far off, the cow Lookout says \"Moo! Intruder at the canteen.\" over its jar, the zombie glows and the lamp lights; the skeleton head beside it shoots until the zombie falls, and the lamp goes out",
         "pt": "Dois Pedestais de Torreta com uma Pilha Galvânica entre eles, um comparador e uma lâmpada de redstone atrás do da esquerda: um zumbi chega de longe, o Vigia vaca diz \"Muu! Intruso na cantina.\" sobre o pote, o zumbi brilha e a lâmpada acende; a cabeça de esqueleto ao lado atira até o zumbi cair, e a lâmpada apaga"
-      }
+      },
+      "title": {
+        "en": "A cow sounds the alarm",
+        "pt": "Uma vaca dá o alarme"
+      },
+      "duration": 11,
+      "loop": true,
+      "sound": true
     },
     "cerebral_array": {
       "caption": {
@@ -1872,7 +2083,14 @@ const catalog = {
       "alt": {
         "en": "A Cerebral Array with its rack of nine heads (a pig's and a creeper's among them) in their small jars, the gavel on top lifting and dropping",
         "pt": "Uma Matriz Cerebral com seu rack de nove cabeças (entre elas a de um porco e a de um creeper) em potinhos, o martelo no topo subindo e descendo"
-      }
+      },
+      "title": {
+        "en": "The Cerebral Array",
+        "pt": "A Matriz Cerebral"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "employee_mount": {
       "caption": {
@@ -1883,7 +2101,14 @@ const catalog = {
       "alt": {
         "en": "An Employee Mount seen from its own side: payday, an emerald on the tray with green sparkles",
         "pt": "Um Suporte de Funcionário visto de lado: dia de pagamento, uma esmeralda na bandeja com brilhos verdes"
-      }
+      },
+      "title": {
+        "en": "One emerald on payday",
+        "pt": "Uma esmeralda de salário"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "neural_socket": {
       "caption": {
@@ -1894,21 +2119,42 @@ const catalog = {
       "alt": {
         "en": "A jar plugged into a Neural Socket: the channel bars on its sides and bands light and change as its outputs are set",
         "pt": "Um pote conectado a um Soquete Neural: as barras de canal nas laterais e as faixas acendem e mudam conforme as saídas são ajustadas"
-      }
+      },
+      "title": {
+        "en": "Plug into the Neural Socket",
+        "pt": "Conecte o pote ao Soquete Neural"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "shelf_leave": {
       "caption": {
         "en": "A day of shelf leave.",
         "pt": "Um dia de folga na prateleira."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "A day of shelf leave",
+        "pt": "Folga na prateleira"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "tin": {
       "caption": {
         "en": "The donation tin.",
         "pt": "A lata de doações."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "The donation tin",
+        "pt": "A lata de doações"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "gantry_build": {
       "caption": {
@@ -1920,7 +2166,12 @@ const catalog = {
         "en": "A Bulwark assembling itself on the Assembly Gantry while the arm welds",
         "pt": "Um Baluarte se montando no Pórtico de Montagem enquanto o braço solda"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Assembling a Bulwark",
+        "pt": "Montagem do Baluarte"
+      },
+      "duration": 15
     },
     "golden_parachute": {
       "caption": {
@@ -1931,7 +2182,14 @@ const catalog = {
       "alt": {
         "en": "From the side, a Hopper takes a last hit and flashes red; the jar is fired up out of its hoop, a gold canopy opens over it, and it drifts down to land beside the empty machine",
         "pt": "De lado, um Saltador leva um último golpe e pisca em vermelho; o pote é disparado para cima para fora do aro, um dossel dourado se abre sobre ele, e ele desce flutuando até pousar ao lado da máquina vazia"
-      }
+      },
+      "title": {
+        "en": "The Golden Parachute",
+        "pt": "O Paraquedas Dourado"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "plasma_lance": {
       "caption": {
@@ -1942,7 +2200,14 @@ const catalog = {
       "alt": {
         "en": "From behind and to one side, a Hopper raises its arm and a thin copper beam runs from the lance's tip to a cow, which catches fire; the beam cuts out and the cow burns on",
         "pt": "Por trás e de lado, um Saltador ergue o braço e um feixe fino de cobre vai da ponta da lança até uma vaca, que pega fogo; o feixe se apaga e a vaca continua queimando"
-      }
+      },
+      "title": {
+        "en": "Firing the Plasma Lance",
+        "pt": "Disparo da Lança de Plasma"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "limp": {
       "caption": {
@@ -1953,7 +2218,14 @@ const catalog = {
       "alt": {
         "en": "From the front, a Bulwark dented along its left flank limps towards you, its left boot dragging and its left arm hanging",
         "pt": "Pela frente, um Baluarte amassado ao longo do flanco esquerdo vem mancando na sua direção, arrastando a bota esquerda e com o braço esquerdo caído"
-      }
+      },
+      "title": {
+        "en": "A mecha with a limp",
+        "pt": "Um mecha mancando"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "mecha_row": {
       "caption": {
@@ -1965,7 +2237,11 @@ const catalog = {
         "en": "All eleven standing on the grass in three ranks, fronts to the camera: at the back the Executive, Colossus and Wheelhouse; in the middle the Kite, Skitter, Chimera and Bulwark; in front the Spider Walker, Rover, Lunk and Hopper",
         "pt": "Os onze de pé na grama em três fileiras, de frente para a câmera: atrás o Executivo, o Colosso e a Casa sobre Rodas; no meio a Pipa, o Rastejador, a Quimera e o Baluarte; na frente o Andador Aranha, o Rover, o Brutamontes e o Saltador"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The annual mecha photo",
+        "pt": "A foto anual dos mechas"
+      }
     },
     "cow_gene": {
       "caption": {
@@ -1977,7 +2253,12 @@ const catalog = {
         "en": "A syringe jabbed into a cow beside the genetics machines: an advancement toast and a memo from DOLORES appear",
         "pt": "Uma seringa espetada numa vaca ao lado das máquinas de genética: aparecem um aviso de conquista e um memorando da DOLORES"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Decoding a cow",
+        "pt": "Decifrando uma vaca"
+      },
+      "duration": 13
     },
     "leech_jar": {
       "caption": {
@@ -1988,7 +2269,14 @@ const catalog = {
       "alt": {
         "en": "A Leech Jar seen from the front, a cow behind it flashing red as a sample is drawn, the crank turning",
         "pt": "Um Pote de Sanguessugas visto de frente, com uma vaca atrás piscando em vermelho enquanto uma amostra é tirada e a manivela girando"
-      }
+      },
+      "title": {
+        "en": "The Leech Jar",
+        "pt": "O Pote de Sanguessugas"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "centrifuge": {
       "caption": {
@@ -2000,7 +2288,12 @@ const catalog = {
         "en": "The Centrifuge spins four samples up; with two taken out it starts to wobble",
         "pt": "A Centrífuga gira quatro amostras; quando duas são retiradas, ela começa a balançar"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "From blood to DNA",
+        "pt": "Do sangue ao DNA"
+      },
+      "duration": 16
     },
     "gene_splicer": {
       "caption": {
@@ -2012,7 +2305,12 @@ const catalog = {
         "en": "Close on the Gene Splicer in the clinic as a splice runs from the start",
         "pt": "De perto, o Emendador de Genes na clínica fazendo uma emenda do começo ao fim"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Splicing genes",
+        "pt": "Emendando genes"
+      },
+      "duration": 15
     },
     "staff_directory": {
       "caption": {
@@ -2023,7 +2321,14 @@ const catalog = {
       "alt": {
         "en": "The DNA Sequencer's Directory tab: \"Staff Directory, 2 of 77 on file\", rows of spawn eggs under Livestock, Field Office, Logistics, Security and Night Shift, the sampled cow and pig undimmed with their stamps; pointing at the blank Mooshroom and Sheep cells shows where they live, the jar they want, their blood, the tool and their genes at 0% read; scrolled down, the blank Stray cell says \"Found near: snowy plains, ice spikes and frozen places. Any jar. Marrow Drill, not a syringe.\"",
         "pt": "A aba Cadastro de Pessoal do Sequenciador de DNA: \"Cadastro de Pessoal, 2 de 77 cadastrados\", fileiras de ovos geradores sob Pecuária, Trabalho de Campo, Logística, Segurança e Turno da Noite, com a vaca e o porco já amostrados sem esmaecer e com seus carimbos; apontar para as células em branco da Mooshroom e da Ovelha mostra onde vivem, o pote que pedem, o sangue, a ferramenta e os genes com 0% lido; mais abaixo, a célula em branco do Errante diz \"Onde achar: planícies nevadas, picos de gelo e o gelo. Qualquer pote. Broca de Medula, não seringa.\""
-      }
+      },
+      "title": {
+        "en": "The Staff Directory",
+        "pt": "O Cadastro de Pessoal"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "detail_of_six": {
       "caption": {
@@ -2034,7 +2339,14 @@ const catalog = {
       "alt": {
         "en": "At sunset a player walks backwards across a field while a detail of six keeps close in front of them, each wearing a teal staff badge: a zombie in a yellow Hard Hat named Ernest, two spiders, a skeleton, a wolf and a cat",
         "pt": "Ao pôr do sol, um jogador anda de costas por um campo enquanto uma equipe de seis o acompanha de perto, à frente dele, cada um com um crachá de funcionário azul-petróleo: um zumbi de Capacete de Obra amarelo chamado Ernest, duas aranhas, um esqueleto, um lobo e um gato"
-      }
+      },
+      "title": {
+        "en": "Six employees head home",
+        "pt": "Seis funcionários voltam para casa"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "lanyard_hire": {
       "caption": {
@@ -2046,7 +2358,12 @@ const catalog = {
         "en": "At dusk, a zombie is struck twice, given a Staff Lanyard, and walks to the Time Clock",
         "pt": "Ao entardecer, um zumbi leva dois golpes, recebe um Crachá de Funcionário e caminha até o Relógio de Ponto"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Hiring with a lanyard",
+        "pt": "Contratação com crachá"
+      },
+      "duration": 19
     },
     "dusk_queue": {
       "caption": {
@@ -2058,7 +2375,12 @@ const catalog = {
         "en": "At dusk, lanyarded zombies queue at the Time Clock and punch in one by one",
         "pt": "Ao entardecer, zumbis de crachá fazem fila no Relógio de Ponto e batem o ponto um a um"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The night shift clocks in",
+        "pt": "O turno da noite bate ponto"
+      },
+      "duration": 18
     },
     "secondment_climb": {
       "caption": {
@@ -2070,7 +2392,12 @@ const catalog = {
         "en": "A headless spider with a skeleton head in a jar on its collar climbs a stone-brick wall",
         "pt": "Uma aranha sem cabeça com uma cabeça de esqueleto no pote na coleira escala um muro de tijolos de pedra"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "A skeleton on spider legs",
+        "pt": "Um esqueleto com pernas de aranha"
+      },
+      "duration": 13
     },
     "redundancy_package": {
       "caption": {
@@ -2082,56 +2409,110 @@ const catalog = {
         "en": "A seconded host falls from a ledge; the jar floats down under a small gold canopy and lands as a placed jarred head",
         "pt": "Um hospedeiro destacado cai de uma beirada; o pote desce sob um pequeno dossel dourado e pousa como uma cabeça no pote"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "A soft landing after dismissal",
+        "pt": "Demitido de paraquedas"
+      },
+      "duration": 10
     },
     "hero": {
       "caption": {
         "en": "The Mailroom at sunset. One employee has already become a statue.",
         "pt": "Fim de tarde na Sala de Correspondência. Um funcionário já virou estátua."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Sunset in the Mailroom",
+        "pt": "A Sala de Correspondência à tarde"
+      },
+      "duration": 13,
+      "loop": true,
+      "sound": true
     },
     "copper-contract-sorting": {
       "caption": {
         "en": "A copper golem sorts a delivery by hand. Both hands, in fact.",
         "pt": "Um golem de cobre separa a entrega à mão. Com as duas, na verdade."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "A copper golem sorts mail",
+        "pt": "Um golem separa encomendas"
+      },
+      "duration": 10,
+      "loop": true,
+      "sound": true
     },
     "copper-shrug": {
       "caption": {
         "en": "Every chest is full. The gold goes back to the sender.",
         "pt": "Não há baú para o ouro. A remessa volta ao remetente."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Return to sender",
+        "pt": "De volta ao remetente"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "clerk_files": {
       "caption": {
         "en": "The Records Clerk files a block without leaving the jar.",
         "pt": "O Arquivista arquiva um bloco sem sair do pote."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Filing blocks from a jar",
+        "pt": "O Arquivista em seu pote"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "patina": {
       "caption": {
         "en": "Four days without an injury. Four shades greener.",
         "pt": "Quatro dias sem acidentes. Quatro tons a mais de verde."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Four shades of copper",
+        "pt": "Quatro tons de cobre"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "golem_hard_hat": {
       "caption": {
         "en": "An antenna needs a hole in the Hard Hat.",
         "pt": "A antena exige um furo no capacete."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "A hard hat for an antenna",
+        "pt": "Um capacete com furo para a antena"
+      },
+      "duration": 12,
+      "loop": true,
+      "sound": true
     },
     "golem_blinks": {
       "caption": {
         "en": "A moment of reflection.",
         "pt": "Um momento de reflexão."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "A copper golem blinks",
+        "pt": "Um golem de cobre pisca"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "golem_row_day_night": {
       "caption": {
@@ -2139,84 +2520,165 @@ const catalog = {
         "pt": "O turno da noite."
       },
       "group": 4,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Golems on the night shift",
+        "pt": "Golems no turno da noite"
+      }
     },
     "fair_wax": {
       "caption": {
         "en": "A new union member presents its first demand. Wax.",
         "pt": "Um novo sindicalizado apresenta sua primeira reivindicação. Cera."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "The union demands wax",
+        "pt": "O sindicato exige cera"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "wellness_bolt": {
       "caption": {
         "en": "A lightning strike takes a little green off the team.",
         "pt": "Um raio tira um pouco do verde da equipe."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Lightning removes the patina",
+        "pt": "Um raio remove a pátina"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "copper-retirement": {
       "caption": {
         "en": "A copper golem retires on the spot.",
         "pt": "Um golem de cobre se aposenta ali mesmo."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "A golem retires on the spot",
+        "pt": "Aposentadoria instantânea"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "copper-recall": {
       "caption": {
         "en": "An axe brings the retiree back with its old grade intact.",
         "pt": "O aposentado volta ao cargo de antes com uma ajudinha do machado."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Back to work by axe",
+        "pt": "De volta à ativa com um machado"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "copper_week_dressing": {
       "caption": {
         "en": "The mascot declares a celebration. Bunting follows.",
         "pt": "O mascote decreta uma festa. Surgem as bandeirinhas."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "Copper Week decorations",
+        "pt": "Bandeirinhas da Semana do Cobre"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "copper-pension": {
       "caption": {
-        "en": "A pension payment.",
-        "pt": "Um pagamento de aposentadoria."
+        "en": "A retired copper golem would like a word about its missing pension.",
+        "pt": "Um golem de cobre aposentado quer saber por que a aposentadoria não caiu na conta."
       },
-      "group": 4
+      "group": 4,
+      "title": {
+        "en": "The pension question",
+        "pt": "A questão da aposentadoria"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "tank_self": {
       "caption": {
         "en": "A volunteer leaves the Downsizing Tank considerably smaller.",
         "pt": "Um voluntário sai bem menor do Tanque de Enxugamento."
       },
-      "group": 0
+      "group": 0,
+      "title": {
+        "en": "Volunteer for downsizing",
+        "pt": "Seja voluntário no Enxugamento"
+      },
+      "duration": 16,
+      "loop": true,
+      "sound": true
     },
     "rehydration_head": {
       "caption": {
         "en": "Four stages in the Cradle restore the missing 40%.",
         "pt": "Quatro etapas no Berço devolvem os 40% que faltavam."
       },
-      "group": 0
+      "group": 0,
+      "title": {
+        "en": "Getting your head back to size",
+        "pt": "A cabeça volta ao tamanho normal"
+      },
+      "duration": 20,
+      "loop": true,
+      "sound": true
     },
     "overflow_bell": {
       "caption": {
         "en": "The ravager gets the largest bell. The chicken gets a jar.",
         "pt": "O devastador ganha a maior campânula. A galinha ganha um pote."
       },
-      "group": 0
+      "group": 0,
+      "title": {
+        "en": "A bell for a ravager",
+        "pt": "Uma campânula para o devastador"
+      },
+      "duration": 2,
+      "loop": true,
+      "sound": true
     },
     "cerebral_array_jury": {
       "caption": {
         "en": "A full Board votes from nine full-size jars.",
         "pt": "O Conselho em peso vota em nove potes de tamanho real."
       },
-      "group": 0
+      "group": 0,
+      "title": {
+        "en": "Nine jars vote",
+        "pt": "Nove potes votam"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "employee_mount_cubicle": {
       "caption": {
         "en": "A villager files a complaint by telephone.",
         "pt": "Um aldeão registra uma queixa por telefone."
       },
-      "group": 0
+      "group": 0,
+      "title": {
+        "en": "A villager calls to complain",
+        "pt": "Um aldeão liga para reclamar"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "heads_1to1": {
       "caption": {
@@ -2224,7 +2686,11 @@ const catalog = {
         "pt": "Cabeças em tamanho natural."
       },
       "group": 0,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Life-size heads",
+        "pt": "Cabeças em tamanho natural"
+      }
     },
     "reduced_jar": {
       "caption": {
@@ -2232,189 +2698,375 @@ const catalog = {
         "pt": "O Pote Reduzido em serviço."
       },
       "group": 0,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Reduced Jar",
+        "pt": "O Pote Reduzido"
+      }
     },
     "bat_after_turn": {
       "caption": {
         "en": "The Sonar Dome keeps the jar level through a turn.",
         "pt": "A Cúpula Sonar mantém o pote nivelado na curva."
       },
-      "group": 1
+      "group": 1,
+      "title": {
+        "en": "A bat takes a turn",
+        "pt": "Um morcego faz a curva"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "horse_tq_after": {
       "caption": {
         "en": "A horse takes the new leather yoke for a walk.",
         "pt": "Um cavalo sai para passear com a canga nova de couro."
       },
-      "group": 1
+      "group": 1,
+      "title": {
+        "en": "The horse’s leather yoke",
+        "pt": "A canga de couro do cavalo"
+      },
+      "duration": 1,
+      "loop": true,
+      "sound": true
     },
     "before_after_cat": {
       "caption": {
         "en": "A cat trades the full-size yoke for a low tray.",
         "pt": "O gato troca a canga grande por uma bandeja baixa."
       },
-      "group": 1
+      "group": 1,
+      "title": {
+        "en": "A better fit for cats",
+        "pt": "Uma bandeja sob medida para gatos"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "after_phantom_fly": {
       "caption": {
         "en": "A phantom banks with the jar between its wings.",
         "pt": "Um phantom faz a curva com o pote entre as asas."
       },
-      "group": 1
+      "group": 1,
+      "title": {
+        "en": "Between a phantom’s wings",
+        "pt": "Entre as asas de um phantom"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "haul_over_wall": {
       "caption": {
         "en": "Air Freight takes the short route between two chests.",
         "pt": "O Frete Aéreo pega o atalho entre dois baús."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Air freight over the wall",
+        "pt": "Frete aéreo por cima do muro"
+      },
+      "duration": 9,
+      "loop": true,
+      "sound": true
     },
     "rideshare_booster": {
       "caption": {
         "en": "A booster seat buckles a jar into the front row.",
         "pt": "A cadeirinha prende o pote no banco da frente."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A booster seat for jars",
+        "pt": "Uma cadeirinha para potes"
+      },
+      "duration": 2,
+      "loop": true,
+      "sound": true
     },
     "courier_seat": {
       "caption": {
         "en": "The Courier delivers a body above the clouds.",
         "pt": "O Entregador traz um corpo acima das nuvens."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Body delivery above the clouds",
+        "pt": "Entrega de corpo acima das nuvens"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "kite_deck": {
       "caption": {
         "en": "A Kite touches down on the flight deck.",
         "pt": "Uma Pipa pousa no convés de voo."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "The Kite lands on deck",
+        "pt": "A Pipa pousa no convés"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "payday_catch": {
       "caption": {
         "en": "A snow golem delivers the daily wage by air.",
         "pt": "Um golem de neve paga o salário por via aérea."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Payday by air",
+        "pt": "Salário por via aérea"
+      },
+      "duration": 2,
+      "loop": true,
+      "sound": true
     },
     "barge_lift": {
       "caption": {
         "en": "A boat gets a lift.",
         "pt": "Um barco pega carona."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A boat takes flight",
+        "pt": "Um barco pega carona"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "cradle_stages": {
       "caption": {
         "en": "A ghastling emerges after four stages of rehydration.",
         "pt": "Um ghastling sai do Berço após quatro etapas de reidratação."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A ghastling is born",
+        "pt": "Nasce um ghastling"
+      },
+      "duration": 9,
+      "loop": true,
+      "sound": true
     },
     "graduate_follow": {
       "caption": {
         "en": "A trainee shadows a farmer on the job.",
         "pt": "Um aprendiz acompanha um agricultor no trabalho."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A trainee shadows a farmer",
+        "pt": "Um aprendiz segue o agricultor"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "visitor_hours": {
       "caption": {
         "en": "The entire row of jars turns to watch a visitor.",
         "pt": "A fileira inteira de potes se vira para acompanhar a visita."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Visiting hours",
+        "pt": "Horário de visitas"
+      },
+      "duration": 11,
+      "loop": true,
+      "sound": true
     },
     "uniform-allowance": {
       "caption": {
         "en": "A zombie receives a full iron uniform in three instalments.",
         "pt": "Um zumbi recebe o uniforme completo de ferro em três parcelas."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "Iron armor in three payments",
+        "pt": "Armadura de ferro em três parcelas"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "golem_payroll": {
       "caption": {
         "en": "A snow golem clocks in with eight snowballs for Payroll.",
         "pt": "Um golem de neve bate ponto com oito bolas de neve para o Financeiro."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "Eight snowballs for Payroll",
+        "pt": "Oito bolas de neve no Financeiro"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "tethered_post": {
       "caption": {
         "en": "A cow reports to its new manager.",
         "pt": "Uma vaca se apresenta ao novo gerente."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "A cow meets the manager",
+        "pt": "Uma vaca conhece o gerente"
+      },
+      "duration": 13,
+      "loop": true,
+      "sound": true
     },
     "head_in_the_clouds": {
       "caption": {
         "en": "The signal dips while the linked body flies through a cloud.",
         "pt": "O sinal cai enquanto o corpo vinculado atravessa uma nuvem."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "Losing signal in the clouds",
+        "pt": "Sinal fraco nas nuvens"
+      },
+      "duration": 10,
+      "loop": true,
+      "sound": true
     },
     "placard_copper_notices": {
       "caption": {
         "en": "The latest safety notices cover wax and pensions.",
         "pt": "As novas normas de segurança tratam de cera e pensões."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "Wax and pension notices",
+        "pt": "Avisos sobre cera e aposentadoria"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "fossil_brush": {
       "caption": {
         "en": "A brush turns up a fossil alongside the usual find.",
         "pt": "O pincel revela um fóssil junto com o achado de sempre."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Brushing for fossils",
+        "pt": "À procura de fósseis com o pincel"
+      },
+      "duration": 11,
+      "loop": true,
+      "sound": true
     },
     "mirror_image": {
       "caption": {
         "en": "Two copies of a Chimera draw the zombies away.",
         "pt": "Duas cópias de uma Quimera distraem os zumbis."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Chimera decoys",
+        "pt": "As cópias da Quimera"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "zombie_sort": {
       "caption": {
         "en": "A zombie files coal and logs by picture.",
         "pt": "Um zumbi separa carvão e troncos pelas figuras."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "A zombie sorts by picture",
+        "pt": "Um zumbi separa itens por figura"
+      },
+      "duration": 12,
+      "loop": true,
+      "sound": true
     },
     "staff_zero": {
       "caption": {
         "en": "Staff No. 0000 starts work experience.",
         "pt": "O funcionário nº 0000 começa como Jovem Aprendiz."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Employee number 0000",
+        "pt": "Funcionário número 0000"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "family_photo": {
       "caption": {
         "en": "A cow checks the family photo on the desk.",
         "pt": "Uma vaca confere a foto de família na mesa."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "A cow checks the family photo",
+        "pt": "Uma vaca confere a foto de família"
+      },
+      "duration": 9,
+      "loop": true,
+      "sound": true
     },
     "scent": {
       "caption": {
         "en": "Scent outlines buried finds for the rider.",
         "pt": "O Faro destaca achados enterrados para quem está montado."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Sniffing out buried treasure",
+        "pt": "Farejando tesouros enterrados"
+      },
+      "duration": 12,
+      "loop": true,
+      "sound": true
     },
     "sniffer_turret": {
       "caption": {
         "en": "An invisible zombie lights up behind a wall.",
         "pt": "Um zumbi invisível brilha atrás da parede."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Spotting an invisible zombie",
+        "pt": "Um zumbi invisível à vista"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "truffle_root": {
       "caption": {
         "en": "A pig and a sniffer share one Survey card.",
         "pt": "Um porco e um farejador dividem um cartão de Garimpo."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "A pig and a sniffer dig together",
+        "pt": "Porco e farejador no garimpo"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "new_arrivals_jars": {
       "caption": {
@@ -2422,7 +3074,11 @@ const catalog = {
         "pt": "Os oito recém-chegados posam para a foto do crachá."
       },
       "group": 3,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Eight new staff photos",
+        "pt": "Oito novas fotos de crachá"
+      }
     },
     "new_arrivals_hosts": {
       "caption": {
@@ -2430,91 +3086,179 @@ const catalog = {
         "pt": "Cinco hospedeiros novos desfilam com a mesma cabeça de zumbi."
       },
       "group": 3,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Five hosts share a zombie head",
+        "pt": "Cinco corpos e uma cabeça de zumbi"
+      }
     },
     "copper_hauler": {
       "caption": {
         "en": "Trevor moves stock from a copper chest to a shelf.",
         "pt": "Trevor leva mercadorias do baú de cobre para a estante."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Trevor stocks the shelf",
+        "pt": "Trevor abastece a estante"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "unseating": {
       "caption": {
         "en": "A rider and a cow part company mid-gallop.",
         "pt": "O passageiro se despede da vaca em pleno galope."
       },
-      "group": 3
+      "group": 3,
+      "title": {
+        "en": "Dismounting at full gallop",
+        "pt": "Desembarque a galope"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "promotion": {
       "caption": {
         "en": "A cow accepts a Board position in front of the team.",
         "pt": "Uma vaca aceita uma vaga no Conselho diante da equipe."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "A cow joins the Board",
+        "pt": "Uma vaca entra para o Conselho"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "strike": {
       "caption": {
         "en": "The Union Rep asks for warmer broth.",
         "pt": "O representante sindical pede caldo mais quente."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "On strike for warmer broth",
+        "pt": "Em greve por caldo mais quente"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "spider_walker_legs": {
       "caption": {
         "en": "The Spider Walker tries the same wall before and after its upgrade.",
         "pt": "O Andador Aranha testa a mesma parede antes e depois da melhoria."
       },
-      "group": 2
+      "group": 2,
+      "title": {
+        "en": "The Spider Walker upgrade",
+        "pt": "A melhoria do Andador Aranha"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "net_below": {
       "caption": {
         "en": "A view from below the cargo net.",
         "pt": "A rede de carga vista de baixo."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Under the cargo net",
+        "pt": "Debaixo da rede de carga"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "team_lead_tie": {
       "caption": {
         "en": "The Team Lead’s tie is cleared for takeoff.",
         "pt": "A gravata do líder tem autorização para decolar."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A tie cleared for takeoff",
+        "pt": "Gravata liberada para decolagem"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "night_band": {
       "caption": {
         "en": "Reflective bands identify employees at night.",
         "pt": "Faixas refletivas identificam os funcionários à noite."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Reflective bands at night",
+        "pt": "Faixas refletivas à noite"
+      },
+      "duration": 7,
+      "loop": true,
+      "sound": true
     },
     "entourage_shades": {
       "caption": {
         "en": "The Executive and its entourage.",
         "pt": "O Executivo e sua comitiva."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "The Executive’s entourage",
+        "pt": "A comitiva do Executivo"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "cho_cure": {
       "caption": {
         "en": "The Chief Happiness Officer resolves a grievance with a snowball.",
         "pt": "O Diretor de Felicidade resolve uma queixa com uma bola de neve."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "Solving grievances with snowballs",
+        "pt": "Bolas de neve resolvem queixas"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "tear_tracks": {
       "caption": {
         "en": "A grievance on file.",
         "pt": "Uma queixa registrada."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "A grievance on file",
+        "pt": "Uma queixa registrada"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "counsellor_joy": {
       "caption": {
         "en": "The Grief Counsellor meets a graduate.",
         "pt": "O conselheiro de luto conhece um formando."
       },
-      "group": 5
+      "group": 5,
+      "title": {
+        "en": "The counsellor meets a graduate",
+        "pt": "O conselheiro conhece um formando"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "hopper_pogo": {
       "caption": {
@@ -2526,7 +3270,12 @@ const catalog = {
         "en": "A Hopper crouches on its springs and leaps high into the air",
         "pt": "Um Saltador se agacha nas molas e salta alto no ar"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The Hopper leaps",
+        "pt": "O salto do Saltador"
+      },
+      "duration": 13
     },
     "bulwark_lift": {
       "caption": {
@@ -2537,7 +3286,14 @@ const catalog = {
       "alt": {
         "en": "From behind, a Bulwark lifts a cow overhead between its fists, walks on with it and throws it",
         "pt": "Por trás, um Baluarte ergue uma vaca acima da cabeça entre os punhos, segue andando com ela e a arremessa"
-      }
+      },
+      "title": {
+        "en": "The Bulwark lifts and throws",
+        "pt": "O Baluarte ergue e arremessa"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "colossus_siege": {
       "caption": {
@@ -2549,7 +3305,12 @@ const catalog = {
         "en": "A Colossus kneels into Siege and stands up again",
         "pt": "Um Colosso se ajoelha em Cerco e se levanta de novo"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The Colossus enters Siege",
+        "pt": "O Colosso entra em modo Cerco"
+      },
+      "duration": 14
     },
     "executive_jingle": {
       "caption": {
@@ -2560,7 +3321,14 @@ const catalog = {
       "alt": {
         "en": "From behind, an Executive plays its premium jingle, tugging at its lapels, the Gene Port vials beside its cockpit",
         "pt": "Por trás, um Executivo toca o jingle premium ajeitando a lapela, com os frascos da Porta Genética ao lado da cabine"
-      }
+      },
+      "title": {
+        "en": "The Executive’s premium jingle",
+        "pt": "O jingle premium do Executivo"
+      },
+      "duration": 2,
+      "loop": true,
+      "sound": true
     },
     "wheelhouse_rush_hour": {
       "caption": {
@@ -2571,7 +3339,14 @@ const catalog = {
       "alt": {
         "en": "From behind, a Wheelhouse drives down a stone road with backfires popping, knocks a cow aside off its buffer beam and runs on",
         "pt": "Por trás, uma Casa sobre Rodas desce uma estrada de pedra com o escapamento estourando, tira uma vaca do caminho com o para-choque e segue em frente"
-      }
+      },
+      "title": {
+        "en": "Wheelhouse at rush hour",
+        "pt": "Casa sobre Rodas na hora do rush"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "skitter_dragline": {
       "caption": {
@@ -2582,7 +3357,14 @@ const catalog = {
       "alt": {
         "en": "From behind, a Skitter fires its striped safety line at a stone beam overhead, reels itself up and hangs under it",
         "pt": "Por trás, um Rastejador dispara a linha de segurança listrada numa viga de pedra acima, se recolhe até ela e fica pendurado embaixo"
-      }
+      },
+      "title": {
+        "en": "The Skitter’s dragline",
+        "pt": "A Linha de Içar do Rastejador"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "kite_talon_lift": {
       "caption": {
@@ -2593,7 +3375,14 @@ const catalog = {
       "alt": {
         "en": "From the side, a Kite beats its wings and lifts off beside a sheep, takes it up under its hips in its talons, and sets it down again a little further on",
         "pt": "De lado, uma Pipa bate as asas e decola ao lado de uma ovelha, a leva sob o quadril nas garras e a deixa no chão de novo um pouco mais adiante"
-      }
+      },
+      "title": {
+        "en": "The Kite’s talon lift",
+        "pt": "A Pipa agarra em pleno voo"
+      },
+      "duration": 6,
+      "loop": true,
+      "sound": true
     },
     "chimera_graft": {
       "caption": {
@@ -2604,7 +3393,14 @@ const catalog = {
       "alt": {
         "en": "From the side, a Chimera punches a chicken, which flashes red, then raises its arm to its face and gulps",
         "pt": "De lado, uma Quimera soca uma galinha, que pisca em vermelho, depois leva o braço ao rosto e engole"
-      }
+      },
+      "title": {
+        "en": "The Chimera’s graft",
+        "pt": "O enxerto da Quimera"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "commute": {
       "caption": {
@@ -2615,7 +3411,14 @@ const catalog = {
       "alt": {
         "en": "From the doer's eyes: the body's view of its jar breaks into static as a teal band sweeps down into the jar's low view of the grass; then back, the band sweeping up and the body's view of the jar settling in",
         "pt": "Pelos olhos de quem troca: a visão do corpo, olhando para o pote, se desfaz em estática enquanto uma faixa verde-azulada desce até a visão baixa do pote, rente à grama; depois, de volta, a faixa sobe e a visão do corpo olhando para o pote se assenta"
-      }
+      },
+      "title": {
+        "en": "From body to jar and back",
+        "pt": "Do corpo ao pote e de volta"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "linked": {
       "caption": {
@@ -2627,7 +3430,11 @@ const catalog = {
         "en": "A headless body seen from behind, its head set down a few blocks off; at the top the link bar reads LINK 100%, HEAD 9 m, with the PLACED box beside it, and a memo from DOLORES in chat",
         "pt": "Um corpo sem cabeça visto de costas, com a cabeça pousada a alguns blocos dali; no alto, a barra de conexão mostra LINK 100%, HEAD 9 m, com a caixa PLACED ao lado, e um memorando de DOLORES no chat"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The headless body link",
+        "pt": "A conexão com o corpo sem cabeça"
+      }
     },
     "print_to_order": {
       "caption": {
@@ -2638,7 +3445,14 @@ const catalog = {
       "alt": {
         "en": "The Body Printer at the end of a cow print: the cow's shape stands in the booth behind the glass door, the door swings open, the headless cow host walks out onto the doorstep, shakes itself in a spray of white droplets and stands; the lamp on top turns from amber to green",
         "pt": "A Impressora de Corpos no fim da impressão de uma vaca: a forma da vaca está na cabine, atrás da porta de vidro; a porta se abre, a vaca hospedeira sem cabeça sai para a soleira, se sacode num borrifo de gotas brancas e fica parada; a lâmpada no topo passa de âmbar para verde"
-      }
+      },
+      "title": {
+        "en": "Print a cow from DNA",
+        "pt": "Imprima uma vaca a partir do DNA"
+      },
+      "duration": 8,
+      "loop": true,
+      "sound": true
     },
     "machine_row": {
       "caption": {
@@ -2650,7 +3464,11 @@ const catalog = {
         "en": "The company machines standing in a row by day, the Separation Chair nearest, the rest running away into the distance",
         "pt": "As máquinas da empresa enfileiradas de dia, a Cadeira de Separação mais perto, as outras sumindo ao longe"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The machine lineup",
+        "pt": "As máquinas da empresa"
+      }
     },
     "saline_mixer": {
       "caption": {
@@ -2661,7 +3479,14 @@ const catalog = {
       "alt": {
         "en": "A Saline Mixer at work, the canister caps lifting and saline bubbling in the tank",
         "pt": "Um Misturador de Soro trabalhando, as tampas das latas subindo e o soro borbulhando no tanque"
-      }
+      },
+      "title": {
+        "en": "Mixing saline",
+        "pt": "Misturando soro"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "relay_mast": {
       "caption": {
@@ -2672,7 +3497,14 @@ const catalog = {
       "alt": {
         "en": "A Relay Mast turning its dish round",
         "pt": "Um Mastro Retransmissor girando a antena"
-      }
+      },
+      "title": {
+        "en": "The Relay Mast tracks a link",
+        "pt": "O Mastro Retransmissor gira"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "tipped_jar": {
       "caption": {
@@ -2684,7 +3516,11 @@ const catalog = {
         "en": "A jar lying on its side on the grass, seen from two blocks off and a little above, its lid towards you; on screen the line \"You tip the jar over. Roll, very slowly. Press V again to sit up.\" above the jar's bars",
         "pt": "Um pote deitado de lado na grama, visto a dois blocos de distância e um pouco de cima, com a tampa virada para você; na tela, a frase \"Você tomba o pote. Role, bem devagar. Aperte V de novo para se endireitar.\" acima das barras do pote"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "A jar on its side",
+        "pt": "Um pote tombado"
+      }
     },
     "ride": {
       "caption": {
@@ -2696,7 +3532,12 @@ const catalog = {
         "en": "Riding a headless cow through the stone yard, walking and turning",
         "pt": "Montado numa vaca sem cabeça pelo pátio de pedra, andando e virando"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "Steering a host",
+        "pt": "Guiando um hospedeiro"
+      },
+      "duration": 11
     },
     "handshake": {
       "caption": {
@@ -2708,7 +3549,12 @@ const catalog = {
         "en": "From behind, a jar climbs onto a headless enderman and passes the three rings of the Neural Handshake",
         "pt": "Por trás, um pote sobe num enderman sem cabeça e passa pelos três anéis do Aperto de Mão Neural"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "The Neural Handshake",
+        "pt": "O Aperto de Mão Neural"
+      },
+      "duration": 13
     },
     "headless_chicken": {
       "caption": {
@@ -2720,7 +3566,12 @@ const catalog = {
         "en": "Following a headless chicken at chicken height as it runs and flaps through a farmyard",
         "pt": "Seguindo uma galinha sem cabeça na altura dela enquanto ela corre e se debate pelo terreiro"
       },
-      "sound": true
+      "sound": true,
+      "title": {
+        "en": "A headless chicken",
+        "pt": "Uma galinha sem cabeça"
+      },
+      "duration": 17
     },
     "jade_staff": {
       "caption": {
@@ -2731,7 +3582,14 @@ const catalog = {
       "alt": {
         "en": "Turning from the grass onto a placed cow head in its jar: Jade shows \"Jarred Head\", \"Title: Canteen Supervisor\", \"No. 0001 · Livestock · Dev's staff\", \"Bessie (Cow)\", \"Morale: Content\", \"Lunch: 0 mB\" and \"Not on lunch. It looks at you.\" to its employer",
         "pt": "Virando da grama para uma cabeça de vaca colocada no pote: o Jade mostra ao empregador \"Cabeça no Pote\", \"Cargo: Supervisora da Cantina\", \"Nº 0001 · Pecuária · equipe de Dev\", \"Mimosa (Vaca)\", \"Moral: Satisfeito\", \"Almoço: 0 mB\" e \"Sem almoço. Só olha para você.\""
-      }
+      },
+      "title": {
+        "en": "Staff files in Jade",
+        "pt": "Fichas de pessoal no Jade"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "badges_teams": {
       "caption": {
@@ -2742,7 +3600,14 @@ const catalog = {
       "alt": {
         "en": "From 10 blocks, two players' staff side by side: on the left a Turret Pedestal and two paid plinth heads (bowls at their front corners) wearing blue badges, on the right two more and a Turret wearing red ones",
         "pt": "A 10 blocos, os funcionários de dois jogadores lado a lado: à esquerda um Pedestal de Torreta e duas cabeças pagas em pedestais (com as tigelas nos cantos da frente) usando crachás azuis, à direita mais duas e uma Torreta usando crachás vermelhos"
-      }
+      },
+      "title": {
+        "en": "Red and blue staff badges",
+        "pt": "Crachás vermelhos e azuis"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "gantry_colossus": {
       "caption": {
@@ -2753,7 +3618,14 @@ const catalog = {
       "alt": {
         "en": "From the front-right, a Colossus builds itself on the Assembly Gantry; the arm's upper arm and forearm slide out on steel as thick as the arm until its head stands at the Colossus's chest and shoulders, welding each part home as it lands; then the turntable turns the frame round for its last shoulder module and the arm folds back",
         "pt": "Pela frente e à direita, um Colosso se monta sozinho no Pórtico de Montagem; o braço e o antebraço do braço do Pórtico deslizam para fora sobre aço tão grosso quanto o braço até a cabeça chegar ao peito e aos ombros do Colosso, soldando cada peça no lugar à medida que ela chega; depois o prato giratório vira a estrutura para o último módulo de ombro e o braço se dobra de volta"
-      }
+      },
+      "title": {
+        "en": "Assembling a Colossus",
+        "pt": "Montagem do Colosso"
+      },
+      "duration": 15,
+      "loop": true,
+      "sound": true
     },
     "gantry": {
       "caption": {
@@ -2765,7 +3637,11 @@ const catalog = {
         "en": "The Assembly Gantry screen: a Bulwark frame, its modules in the slots, the Assemble, Take apart and Repair buttons, 775/800 kg and the Stride slider",
         "pt": "A tela do Pórtico de Montagem: uma estrutura de Baluarte, seus módulos nos espaços, os botões Montar, Desmontar e Reparar, 775/800 kg e o controle de Passada"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Assembly Gantry controls",
+        "pt": "Controles do Pórtico de Montagem"
+      }
     },
     "full_loadout": {
       "caption": {
@@ -2776,7 +3652,14 @@ const catalog = {
       "alt": {
         "en": "From behind and to one side, a Bulwark with every slot filled walks off and swings an arm up",
         "pt": "Por trás e de lado, um Baluarte com todos os espaços ocupados sai andando e ergue um braço"
-      }
+      },
+      "title": {
+        "en": "A fully equipped Bulwark",
+        "pt": "Um Baluarte totalmente equipado"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "dna_sequencer": {
       "caption": {
@@ -2787,7 +3670,14 @@ const catalog = {
       "alt": {
         "en": "A DNA Sequencer ringing up bases: keys pressed one by one and the call flag changing colour",
         "pt": "Um Sequenciador de DNA registrando bases: teclas apertadas uma a uma e a bandeira de chamada mudando de cor"
-      }
+      },
+      "title": {
+        "en": "Automatic DNA sequencing",
+        "pt": "Leitura automática de DNA"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "injection_rig": {
       "caption": {
@@ -2798,7 +3688,14 @@ const catalog = {
       "alt": {
         "en": "An Injection Rig swinging its syringe arm out and back",
         "pt": "Uma Estação de Injeção estendendo o braço da seringa e recolhendo de volta"
-      }
+      },
+      "title": {
+        "en": "The Injection Rig",
+        "pt": "A Estação de Injeção"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "splicer_departments": {
       "caption": {
@@ -2809,7 +3706,14 @@ const catalog = {
       "alt": {
         "en": "A Gene Splicer's screen: the first row's department chip pressed again and again, the pointer resting on it; the title strip names each department with the start of its line (\"Field Office: Out of the office...\", \"Logistics: Things go where...\", \"Legal: Fangs, contracts...\", \"Sales: Hrm.\", \"Marine Division: Our offshore...\"), the chip's letters and colour change, the row picks that department's first gene (Bamboo Diet, Ender Blink, Golem Frame, Phantom Membrane, Spider Climb, Wither Ward, Phase, Hero's Blood, Dolphin Grace, Creeper Gland, Sonic Boom), and a note under the chip says \"Press for the next department; the other button goes back.\"",
         "pt": "A tela de um Emendador de Genes: o selo de departamento da primeira fileira apertado várias vezes, com o ponteiro parado sobre ele; a faixa do título nomeia cada departamento com o começo da sua frase (\"Trabalho de Campo: Fora do escritório...\", \"Logística: As coisas vão aonde...\", \"Jurídico: Presas, contratos...\", \"Vendas: Hrm.\", \"Divisão Marítima: Nossa filial...\"), as letras e a cor do selo mudam, a fileira escolhe o primeiro gene daquele departamento (Dieta de Bambu, Piscar do Ender, Estrutura de Golem, Membrana de Phantom, Escalada de Aranha, Guarda Wither, Atravessar, Sangue de Herói, Graça do Golfinho, Glândula de Creeper, Estrondo Sônico), e uma nota sob o selo diz \"Aperte para o próximo departamento; o outro botão volta.\""
-      }
+      },
+      "title": {
+        "en": "Genes by department",
+        "pt": "Genes por departamento"
+      },
+      "duration": 12,
+      "loop": true,
+      "sound": true
     },
     "body_locker": {
       "caption": {
@@ -2820,7 +3724,14 @@ const catalog = {
       "alt": {
         "en": "A Body Locker letting a headless body step out in front of it",
         "pt": "Um Armário de Corpos deixando um corpo sem cabeça sair à frente dele"
-      }
+      },
+      "title": {
+        "en": "Check out a body",
+        "pt": "Retire um corpo do armário"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "carry_back": {
       "caption": {
@@ -2831,7 +3742,14 @@ const catalog = {
       "alt": {
         "en": "Seen from the front, a headless player holding a stick walks along with the jar on their back, its glass showing past the shoulders",
         "pt": "Visto de frente, um jogador sem cabeça segurando um graveto anda com o pote nas costas, o vidro aparecendo por cima dos ombros"
-      }
+      },
+      "title": {
+        "en": "A jar on your back",
+        "pt": "Um pote nas costas"
+      },
+      "duration": 3,
+      "loop": true,
+      "sound": true
     },
     "carry_first_person": {
       "caption": {
@@ -2843,7 +3761,11 @@ const catalog = {
         "en": "First person while carrying with an empty hand: an arm on each side of the jar, your own head inside it, low in front of the camera above the hotbar",
         "pt": "Primeira pessoa, carregando com a mão vazia: um braço de cada lado do pote, sua própria cabeça dentro, baixo, na frente da câmera, acima da barra de atalhos"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Carrying your head in first person",
+        "pt": "Com a cabeça nas mãos"
+      }
     },
     "jade": {
       "caption": {
@@ -2855,7 +3777,11 @@ const catalog = {
         "en": "Two views with Jade: a headless enderman host with its freshness, sync and abilities; and your own set-down head with its saline and glass, the link bar under the box",
         "pt": "Duas vistas com o Jade: um enderman hospedeiro sem cabeça com frescor, sincronia e habilidades; e a sua própria cabeça pousada com o soro e o vidro, e a barra de conexão abaixo da caixa"
       },
-      "still": true
+      "still": true,
+      "title": {
+        "en": "Host and jar stats in Jade",
+        "pt": "Hospedeiro e pote no Jade"
+      }
     },
     "leyden_jar": {
       "caption": {
@@ -2866,7 +3792,14 @@ const catalog = {
       "alt": {
         "en": "A Leyden Jar beside a Galvanic Pile, the charge cells in its windows lighting as it fills",
         "pt": "Uma Garrafa de Leyden ao lado de uma Pilha Galvânica, as células de carga nas janelas acendendo conforme ela enche"
-      }
+      },
+      "title": {
+        "en": "Charging a Leyden Jar",
+        "pt": "Carregando a Garrafa de Leyden"
+      },
+      "duration": 4,
+      "loop": true,
+      "sound": true
     },
     "relay_mast_mk2": {
       "caption": {
@@ -2877,7 +3810,14 @@ const catalog = {
       "alt": {
         "en": "A Relay Mast Mk II turning its dish round on its tripod",
         "pt": "Um Mastro Retransmissor Mk II girando a antena sobre o tripé"
-      }
+      },
+      "title": {
+        "en": "The Relay Mast Mk II",
+        "pt": "O Mastro Retransmissor Mk II"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "signal_jammer": {
       "caption": {
@@ -2888,7 +3828,14 @@ const catalog = {
       "alt": {
         "en": "A powered Signal Jammer, its turbine spinning on top",
         "pt": "Um Bloqueador de Sinal com energia, a turbina girando em cima"
-      }
+      },
+      "title": {
+        "en": "The Signal Jammer",
+        "pt": "O Bloqueador de Sinal"
+      },
+      "duration": 5,
+      "loop": true,
+      "sound": true
     },
     "field_office": {
       "caption": {
@@ -2900,7 +3847,11 @@ const catalog = {
         "pt": "Uma Filial com o pote âmbar sobre a porta e um sino no balcão."
       },
       "group": 3,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Field Office",
+        "pt": "A Filial"
+      }
     },
     "returns_kiosk": {
       "caption": {
@@ -2912,7 +3863,11 @@ const catalog = {
         "pt": "Um Quiosque de Devoluções no campo. O botão da frente ainda funciona."
       },
       "group": 3,
-      "still": true
+      "still": true,
+      "title": {
+        "en": "The Returns Kiosk",
+        "pt": "O Quiosque de Devoluções"
+      }
     }
   },
   "frames": [

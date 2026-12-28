@@ -1,0 +1,151 @@
+/* A second exposure over the approved laboratory painting. The outer frame
+   matches the poster bounds. The inner one recreates background-size:cover. */
+.lab-scene {
+  position:absolute; inset:0; max-width:1830px; margin:auto;
+  container-type:size; pointer-events:none; overflow:hidden;
+}
+.lab-world {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:max(100cqw, 234.4322cqh); aspect-ratio:2560 / 1092;
+  container-type:size;
+}
+.lab-world > div, .lab-world i {position:absolute}
+.lab-motion {
+  position:absolute; bottom:clamp(12px,1.5vw,28px); right:clamp(16px,2vw,36px);
+  width:40px; height:40px; display:grid; place-items:center; pointer-events:auto;
+  background:#03131dda; border:1px solid #bcf7ed80; border-radius:4px;
+  color:#effffa; transition:color .2s,background .2s,border-color .2s;
+}
+.lab-motion:hover,.lab-motion:focus-visible {color:var(--mint); background:#0a2126; border-color:currentColor}
+.lab-motion:active {transform:translateY(1px)}
+.lab-motion:before {content:""; position:absolute; width:44px; height:44px}
+
+@media(width > 900px) {
+  .intro .lead {z-index:1}
+  /* Keep the pixel lettering crisp when tilted by compositing at 2x. */
+  .intro h1 {position:relative; aspect-ratio:820 / 733}
+  .intro h1 picture {
+    display:block; position:absolute; inset:-50%; scale:.5;
+    transform:perspective(1800px) translate(calc(12px * var(--look-x,0)), calc(8px * var(--look-y,0)))
+      rotateX(calc(-3deg * var(--look-y,0))) rotateY(calc(5deg * var(--look-x,0)));
+    transition:transform .7s cubic-bezier(.18,.8,.23,1);
+  }
+  .intro h1 picture:after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    mask:url(m/wordmark-062.webp) center / contain no-repeat;
+    background:linear-gradient(112deg,transparent 42%,#fff8d930 48%,#fffbe958 50%,transparent 51% 52%,#e7ffff44 52% 53%,transparent 56%) 105% 0 / 260% 100%;
+  }
+  .intro h1 picture:hover:after {animation:lab-polish .95s ease-out}
+}
+@keyframes lab-polish {to {background-position:0 0}}
+
+/* The clipped shaft follows the slats in the upper-left window. */
+.lab-beams {
+  left:20.8%; top:0; width:28%; height:45%; transform-origin:10% 0;
+  background:linear-gradient(39deg,transparent 33%,#78fffb26 34% 40%,transparent 40% 42%,#abfffa59 42% 43%,#bffff62e 44% 48%,transparent 48% 50%,#6affeb33 50% 56%,transparent 57%);
+  mask-image:linear-gradient(135deg,#000 5%,transparent 81%);
+  clip-path:polygon(0 0,18% 0,100% 90%,85% 100%,0 16%);
+  animation:lab-shaft 7s ease-in-out infinite alternate;
+}
+@keyframes lab-shaft {from {opacity:.24; transform:rotate(-2deg)} to {opacity:.86; transform:rotate(2deg)}}
+.lab-lantern {
+  left:85.2%; top:1.5%; width:20%; height:47%;
+  background:radial-gradient(#ffed9a8a 5%,#ff9d294d 25%,transparent 70%);
+  animation:lab-ember 4.3s ease-in-out infinite alternate;
+}
+.lab-golem {
+  left:47.5%; top:31%; width:15%; height:35%;
+  background:radial-gradient(#fff8b966 1%,#ffb23f50 19%,transparent 66%);
+  animation:lab-ember 4.9s -1.1s ease-in-out infinite alternate;
+}
+@keyframes lab-ember {
+  0%,51%,100% {opacity:.36}
+  20%,59%,85% {opacity:.76}
+  31%,72% {opacity:.5}
+  37%,95% {opacity:.9}
+}
+.lab-tank {
+  left:55%; top:62%; width:33%; height:30%;
+  background:radial-gradient(ellipse,#bcfff8a6 1%,#2ef5ee70 18%,transparent 69%);
+  animation:lab-current 3.4s ease-in-out infinite alternate;
+}
+@keyframes lab-current {from {opacity:.32; transform:scaleX(.77)} to {opacity:.76; transform:scaleX(1.05)}}
+.lab-glass {
+  left:59.7%; top:24%; width:24.3%; height:57.6%;
+  clip-path:polygon(0 0,100% 8%,100% 100%,0 93%); overflow:hidden;
+  mask-image:linear-gradient(transparent,#000 19%,#0004 60%,#000 93%);
+}
+.lab-glass:before,.lab-glass:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(133deg,transparent 35%,#cdfffb45 48%,transparent 48% 50%,#d7ffff59 50% 52%,transparent 52%);
+  transform:translateX(-100%);
+}
+.lab-glass:before {animation:lab-reflection 12s -2s ease-in-out infinite}
+@keyframes lab-reflection {0%,68% {transform:translateX(-100%)} 95%,100% {transform:translateX(100%)}}
+.lab-near .lab-glass:after {animation:lab-reflection 4.5s -3.06s ease-out forwards}
+.lab-spark {
+  left:58.35%; top:74.4%; width:2.6%; aspect-ratio:1;
+  background:#f2fffd;
+  clip-path:polygon(45% 0,55% 0,55% 34%,66% 34%,66% 45%,100% 45%,100% 55%,66% 55%,66% 66%,55% 66%,55% 100%,45% 100%,45% 66%,34% 66%,34% 55%,0 55%,0 45%,34% 45%,34% 34%,45% 34%);
+  animation:lab-sparkle 7.2s -1s steps(6) infinite;
+}
+@keyframes lab-sparkle {0%,20%,33%,100% {transform:scale(0)} 25% {transform:scale(1)}}
+
+.lab-air,.lab-dust {inset:0}
+.lab-air i {
+  aspect-ratio:1; color:#aaffef; border:clamp(.7px,.07cqw,2px) solid;
+  box-shadow:0 0 .23cqw #38f1f8b5,inset .09cqw .09cqw #a3fffe8c;
+  animation:lab-rise linear infinite;
+}
+.lab-air i:nth-child(even) {--drift:-1; color:#54fcf4}
+@keyframes lab-rise {
+  0% {opacity:0; transform:translateY(0) scale(.42)}
+  14% {opacity:.6}
+  33% {transform:translate(calc(-.32cqw * var(--drift,1)),-13cqh) scale(.8) skewY(3deg)}
+  64% {opacity:.8; transform:translate(calc(.23cqw * var(--drift,1)),-25cqh) scale(.95) skewY(2deg)}
+  84%,100% {opacity:0; transform:translateY(-33cqh) scale(1.15)}
+}
+.lab-dust {
+  transform:translate(calc(-1cqw * var(--look-x,0)),calc(-1.3cqh * var(--look-y,0)));
+  transition:transform 1s ease-out;
+}
+.lab-dust i {
+  aspect-ratio:1; color:#89fff1; background:currentColor;
+  box-shadow:0 0 .28cqw currentColor;
+  animation:lab-drift ease-in-out infinite;
+}
+.lab-dust i:nth-child(n+9) {color:#ffce75; --gust:-1}
+@keyframes lab-drift {
+  0%,100% {opacity:0}
+  35% {opacity:.7}
+  65% {opacity:.3}
+  100% {transform:translate(calc(1.7cqw * var(--gust,1)),calc(9cqh * var(--gust,1)))}
+}
+
+@media(min-width:1830px) {
+  .lab-world {mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+}
+@media(max-width:900px) {
+  .lab-scene {
+    bottom:auto; left:50%; right:auto; transform:translateX(-50%);
+    width:100vw; aspect-ratio:1560 / 665; z-index:1;
+  }
+  .lab-motion {bottom:1.4vw; right:1.6vw; width:34px; height:34px}
+  .lab-motion svg {width:16px}
+  .lab-beams {display:none}
+}
+@media(max-width:600px) {
+  .lab-motion {bottom:1vw; right:1.5vw; width:30px; height:30px}
+  .lab-motion:focus-visible {outline-offset:0}
+  .lab-air i:nth-child(3n),.lab-dust i:nth-child(odd) {display:none}
+}
+:is(.lab-asleep,.motion-off,body:has(dialog[open])) .lab-world *,
+:is(.lab-asleep,.motion-off,body:has(dialog[open])) .lab-glass:before,
+:is(.lab-asleep,.motion-off,body:has(dialog[open])) .lab-glass:after {animation-play-state:paused}
+.motion-off .lab-world {visibility:hidden}
+.motion-off .intro h1 picture, .motion-off .lab-dust {transition:none; transform:none}
+.motion-off .intro h1 picture:after {animation:none}
+@media(prefers-reduced-motion:reduce) {
+  .lab-scene {display:none}
+  .intro h1 picture {transform:none}
+}
