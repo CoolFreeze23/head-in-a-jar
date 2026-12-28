@@ -83,8 +83,11 @@ function render() {
     <section class="intro" id="top">
       <div class="wrap"><div class="lead">
         ${label('Minecraft 1.21.1 <b>·</b> NeoForge')}
-        <h1><img src="m/title.svg" alt="Head in a Jar" width="897" height="157"></h1>
-        <h2>${say('Lose your head. <em>Keep your job.</em>','Perca a cabeça. <em>Mantenha o emprego.</em>')}</h2>
+        <h1><picture>
+          <source media="(max-width:900px)" srcset="m/banner-062.webp" width="1560" height="665">
+          <img src="m/wordmark-062.webp" width="820" height="733" alt="Head in a Jar" fetchpriority="high">
+        </picture></h1>
+        <h2>${say('<span>Lose your head.</span> <em>Keep your job.</em>','<span>Perca a cabeça.</span> <em>Mantenha o emprego.</em>')}</h2>
         <p>${say('Live in a jar, borrow a mob’s body, pilot a mecha, and put your colleagues on the payroll. All it takes is a signature on Form 27-B.','Viva num pote, pegue o corpo de um mob emprestado, pilote um mecha e contrate seus colegas. Basta assinar o Formulário 27-B.')}</p>
         <div class="actions">${action()}<button class="btn outline" data-play="operation"><span class="play">${icon('play',18)}</span>${say('Watch gameplay','Ver em ação')}</button></div>
       </div></div>
@@ -150,7 +153,8 @@ function directory() {
     if (!matches.length) return '';
     count+=matches.length;
     return `<article class="department">
-      <a href="#${matches[0]}" class="cover" aria-label="${t(group.name)}" style="--image:url(m/dept${i}.webp)">
+      <a href="#${matches[0]}" class="cover" aria-label="${t(group.name)}">
+        <img src="m/dept${i}.webp?v=062" width="1280" height="640" alt="" loading="lazy">
         <span>${colTitle(i)}</span>
       </a>
       <div class="topics"><h3><a href="#${matches[0]}">${t(group.name)} ${icon('link',22)}</a></h3>
