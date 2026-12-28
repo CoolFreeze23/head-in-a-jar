@@ -16,10 +16,9 @@ const isRecent = item => [version,'0.8.4','0.8.3'].includes(item.version);
 const sheet = $('#sheet');
 const viewer = $('#viewer');
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
-let lang = navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+let lang = navigator.language;
 try { lang = localStorage.getItem('headinajar-lang') || lang; } catch {}
-const param = new URLSearchParams(location.search).get('lang');
-if (param) lang = param.startsWith('pt') ? 'pt' : 'en';
+lang = (new URLSearchParams(location.search).get('lang') || lang).toLowerCase().startsWith('pt') ? 'pt' : 'en';
 const say = (en, pt) => lang === 'pt' ? pt : en;
 const esc = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const read = x => typeof x === 'string' ? x : x?.[lang] || x?.en || '';
@@ -197,9 +196,10 @@ function day(i) {
 }
 
 const poster = key => media[key].still ? 'm/img/'+key+'.png' : 'm/'+(media[key].sound?'sound':'poster')+'/'+key+'.jpg';
-const source = key => 'm/'+(media[key].sound?'sound':'loop')+'/'+key+'.mp4';
+const soundPath = key => 'm/sound/'+(media[key].voiced && lang==='pt'?'pt-BR/':'')+key;
+const source = key => media[key].sound ? soundPath(key)+'.mp4?v=sound1' : 'm/loop/'+key+'.mp4';
 const recentFilms = catalog.topics.filter(isRecent).flatMap(x=>x.media);
-const picks = ['operation','hero','colossus_siege','rideshare_booster','tank_self','handshake','headless_chicken','gene_splicer','secondment_climb'];
+const picks = ['operation','botch','hero','colossus_siege','rideshare_booster','tank_self','handshake','headless_chicken','gene_splicer','secondment_climb'];
 const archive = [...new Set([...picks,...allKeys])];
 let reel = archive;
 let memoIndex=0;
@@ -316,38 +316,87 @@ function topic(item) {
     </div>`;
 }
 
-function figure(key,autoplay=false){
+function figure(key,enlarged=false,state){
   const item=media[key], alt=t(item.alt||item.caption);
   if(item.still)return `<img src="${poster(key)}" alt="${alt}">`;
-  return `<video controls playsinline loop preload="metadata" ${item.sound&&autoplay?'':'muted'} ${autoplay || !prefersStill.matches?'autoplay':''} aria-label="${alt}" src="${source(key)}" poster="${poster(key)}"></video>`;
+  const autoplay=!state && (enlarged || (!viewer.open && !prefersStill.matches));
+  const captions=item.voiced ? `<track kind="captions" srclang="${say('en','pt-BR')}" label="${say('English','Português (BR)')}" src="${soundPath(key)}.vtt?v=sound1">` : '';
+  return `<video controls playsinline loop preload="metadata" ${item.sound&&enlarged?'':'muted'} ${autoplay?'autoplay':''} aria-label="${alt}" src="${source(key)}" poster="${poster(key)}">${captions}</video>`;
 }
-function showStill(pos){
+function pauseVideo(root){
+  const video=$('video',root);
+  if(!video)return;
+  const {currentTime,paused,muted,volume,playbackRate}=video;
+  video.autoplay=false;
+  video.pause();
+  return {currentTime,paused,muted,volume,playbackRate,captions:video.textTracks[0]?.mode};
+}
+function restoreVideo(root,state){
+  const video=$('video',root);
+  if(!state || !video)return;
+  video.muted=state.muted;
+  video.volume=state.volume;
+  video.defaultPlaybackRate=video.playbackRate=state.playbackRate;
+  video.currentTime=state.currentTime;
+  if(state.captions && video.textTracks[0])video.textTracks[0].mode=state.captions;
+  // Request playback during the language button's user gesture. A blocked play leaves native controls available.
+  if(!state.paused && (root===viewer || !viewer.open))video.play().catch(()=>{});
+}
+function showStill(pos,state){
   currentImage=pos;
   const key=currentTopic.media[pos];
-  $('#stage').innerHTML=`<div class="screen">${figure(key)}<button class="enlarge" aria-label="${say('Enlarge','Ampliar')}">${icon('expand',18)}</button></div>
+  pauseVideo(sheet);
+  $('#stage').innerHTML=`<div class="screen">${figure(key,false,state)}<button class="enlarge" aria-label="${say('Enlarge','Ampliar')}">${icon('expand',18)}</button></div>
     <div class="caption">${t(media[key].caption)}</div>`;
+  restoreVideo(sheet,state);
   $$('[data-still]',sheet).forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.still)===pos));
 }
 
-let playlist=[], playing=0;
-function watch(keys,index=0) {
+let playlist=[], playing=0, viewerTrigger;
+function watch(keys,index=0,state) {
   playlist=keys;
   playing=(index+keys.length)%keys.length;
   const key=keys[playing];
-  $('#stage video')?.pause();
-  if(!viewer.open) {
-    viewer.innerHTML=`<div class="sheet-top"><span>${label(say('In-game footage','Cenas do jogo'))}</span>${dismiss()}</div>
+  pauseVideo(sheet);
+  pauseVideo(viewer);
+  if(!viewer.open || state) {
+    viewer.innerHTML=`<div class="sheet-top"><span class="film-title"></span>${dismiss()}</div>
       <div class="screen"></div>
       <div class="film-bar"><div id="viewer-caption" aria-live="polite"></div>
       <div class="pager"><button data-skip="-1" aria-label="${say('Previous','Anterior')}">${icon('left')}</button><span></span>
       <button data-skip="1" aria-label="${say('Next','Próximo')}">${icon('right')}</button></div></div>`;
-    viewer.showModal();
+    if(!viewer.open)viewer.showModal();
   }
-  $('.screen',viewer).innerHTML=figure(key,true);
+  $('.film-title',viewer).innerHTML=label(media[key].sound ? say('Sound preview','Prévia do áudio') : say('In-game footage','Cenas do jogo'));
+  const toggle=$('.audio-languages',viewer);
+  if(media[key].voiced && !toggle){
+    $('.close',viewer).insertAdjacentHTML('beforebegin',`<div class="audio-languages" role="group" aria-label="${say('Audio and site language','Idioma do áudio e do site')}">
+      ${icon('speaker',18)}
+      <button data-lang="en" lang="en" aria-label="English" aria-pressed="${lang==='en'}">EN</button>
+      <button data-lang="pt" lang="pt-BR" aria-label="Português do Brasil" aria-pressed="${lang==='pt'}">PT-BR</button>
+    </div>`);
+  }else if(!media[key].voiced && toggle){
+    if(toggle.contains(document.activeElement))$('.close',viewer).focus({preventScroll:true});
+    toggle.remove();
+  }
+  $('.screen',viewer).innerHTML=figure(key,true,state);
+  restoreVideo(viewer,state);
   $('#viewer-caption').textContent=read(media[key].caption);
   $('.pager span',viewer).textContent=`${playing+1} / ${keys.length}`;
 }
-viewer.addEventListener('close',()=>{viewer.replaceChildren();});
+function closeViewer(){
+  pauseVideo(viewer);
+  viewer.close();
+}
+viewer.addEventListener('cancel',event=>{event.preventDefault();closeViewer();});
+viewer.addEventListener('close',()=>{
+  if(viewer.open)return;
+  pauseVideo(viewer);
+  viewer.replaceChildren();
+  // Changing languages replaces the original trigger, so the dialog cannot restore focus to it.
+  if(viewerTrigger && document.activeElement===document.body)$(viewerTrigger)?.focus({preventScroll:true});
+  viewerTrigger=null;
+});
 
 function updateNav(){
   const hash=location.hash.slice(1);
@@ -368,10 +417,13 @@ function menus(name) {
 }
 
 let originURL=location.pathname+location.search;
+let routedURL;
 function route(scroll=true) {
+  routedURL=location.href;
   const id=location.hash.slice(1);
   const item=topics.get(id);
-  if(viewer.open)viewer.close();
+  if(viewer.open)closeViewer();
+  pauseVideo(sheet);
   if (item || id==='download' || id==='updates') {
     if(!sheet.open) {
       originURL=history.state?.from || (location.pathname+location.search);
@@ -395,8 +447,17 @@ function closeSheet(){
   route(false);
 }
 
+function withLanguage(href){
+  const url=new URL(href,location.href);
+  url.searchParams.set('lang',lang);
+  return url.pathname+url.search+url.hash;
+}
 function translate(newLanguage){
-  const active=location.hash;
+  if(viewer.open && newLanguage===lang)return;
+  const player=viewer.open && pauseVideo(viewer);
+  const item=sheet.open && topics.get(location.hash.slice(1));
+  const image=currentImage, scroll=sheet.scrollTop;
+  const stage=item && pauseVideo(sheet);
   const current=$('#filter').value;
   const dayIdx=Number($('[data-day][aria-pressed="true"]').dataset.day);
   const filter=$('#reel').value;
@@ -407,9 +468,9 @@ function translate(newLanguage){
   const offset=top-(nearest?.offsetTop||0);
   lang=newLanguage;
   try{localStorage.setItem('headinajar-lang',lang);}catch{}
-  const url=new URL(location.href);
-  url.searchParams.set('lang',lang);
-  history.replaceState(null,'',url);
+  history.replaceState(history.state,'',withLanguage(location.href));
+  routedURL=location.href;
+  if(sheet.open)originURL=withLanguage(originURL);
   render();
   $('#filter').value=current;
   directory();
@@ -417,8 +478,16 @@ function translate(newLanguage){
   $('#reel').value=filter;
   gallery(page);
   memo(lastMemo);
-  if(active)route(false);
-  $('.lang').focus({preventScroll:true});
+  // Rebuild the translated topic in place. Routing again would dismiss the viewer and reset the slide.
+  if(item){
+    sheet.innerHTML=topic(item);
+    showStill(image,stage);
+    sheet.scrollTop=scroll;
+  }
+  if(player){
+    watch(playlist,playing,player);
+    $('[data-lang][aria-pressed="true"]',viewer).focus({preventScroll:true});
+  }else $('.lang').focus({preventScroll:true});
   window.scrollTo({top:(document.getElementById(nearest?.id)?.offsetTop||0)+offset,behavior:'instant'});
 }
 
@@ -427,7 +496,7 @@ document.addEventListener('click',event=>{
   if(event.target===viewer || event.target===sheet){
     const {left,right,top,bottom}=event.target.getBoundingClientRect();
     if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom)
-      event.target===viewer?viewer.close():closeSheet();
+      event.target===viewer?closeViewer():closeSheet();
     return;
   }
   if(b?.matches('.lang'))return menus($('#langs').hidden?'language':'');
@@ -445,7 +514,7 @@ document.addEventListener('click',event=>{
     route();
     return;
   }
-  if(d.lang)translate(d.lang);
+  if(d.lang)return translate(d.lang);
   if('clear' in d){$('#filter').value=''; directory();$('#filter').focus();}
   if(d.day){
     day(+d.day);
@@ -457,11 +526,20 @@ document.addEventListener('click',event=>{
     showStill(+d.still);
     if(b.closest('.frames') && matchMedia('(max-width: 800px)').matches)$('#stage').scrollIntoView({block:'center'});
   }
-  if(b.matches('.enlarge'))watch(currentTopic.media,currentImage);
-  if(d.play)watch(d.play==='operation'?picks:[d.play,...picks.filter(k=>k!==d.play)]);
-  if(d.film)watch(reel,reel.indexOf(d.film));
+  if(b.matches('.enlarge')){
+    viewerTrigger='.enlarge';
+    watch(currentTopic.media,currentImage);
+  }
+  if(d.play){
+    viewerTrigger=b.closest('#day')?'.day-art':'.intro [data-play]';
+    watch(d.play==='operation'?picks:[d.play,...picks.filter(k=>k!==d.play)]);
+  }
+  if(d.film){
+    viewerTrigger=`[data-film="${d.film}"]`;
+    watch(reel,reel.indexOf(d.film));
+  }
   if(d.skip)watch(playlist,playing+Number(d.skip));
-  if('dismiss' in d)viewer.open?viewer.close():closeSheet();
+  if('dismiss' in d)viewer.open?closeViewer():closeSheet();
 });
 document.addEventListener('input',e=>{if(e.target.id==='filter')directory();});
 document.addEventListener('change',e=>{if(e.target.id==='reel')gallery();});
@@ -483,7 +561,18 @@ document.addEventListener('keydown',e=>{
   }
 });
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeSheet();});
-window.addEventListener('hashchange',()=>route(!sheet.open || location.hash!==new URL(originURL,location.href).hash));
+// Changing the query while a dialog is open can make Back fire popstate without hashchange.
+function historyRoute(){
+  if(routedURL===location.href)return;
+  const origin=new URL(originURL,location.href);
+  const returning=sheet.open && location.hash===origin.hash;
+  // Back may restore the language from before the viewer was opened.
+  if(returning && origin.searchParams.get('lang')===lang && location.search!==origin.search)
+    history.replaceState(history.state,'',withLanguage(location.href));
+  route(!returning);
+}
+window.addEventListener('popstate',historyRoute);
+window.addEventListener('hashchange',historyRoute);
 window.addEventListener('scroll',updateNav,{passive:true});
 render();
 route();

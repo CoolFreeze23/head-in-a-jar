@@ -135,6 +135,7 @@ const catalog = {
       },
       "media": [
         "chair",
+        "operation",
         "botch",
         "memo",
         "handbook"
@@ -1457,7 +1458,8 @@ const catalog = {
         "en": "A patient in the Separation Chair in a tiled clinic: the barrier drops, the hood scans, the blade cuts and the claw carries the head into the jar on the tray",
         "pt": "Um paciente na Cadeira de Separação numa clínica azulejada: a barreira desce, o capuz escaneia, a lâmina corta e a garra leva a cabeça até o pote na bandeja"
       },
-      "sound": true
+      "sound": true,
+      "voiced": true
     },
     "chair": {
       "caption": {
@@ -1481,7 +1483,8 @@ const catalog = {
         "en": "The Separation Chair with a worn blade fumbles the cut, and the head ends up upside down in its jar",
         "pt": "A Cadeira de Separação com a lâmina gasta erra o corte, e a cabeça acaba de cabeça para baixo no pote"
       },
-      "sound": true
+      "sound": true,
+      "voiced": true
     },
     "memo": {
       "caption": {
