@@ -524,7 +524,116 @@ function fieldHeading(frame){
 function fieldSource(frame){
   return 'm/bench/valley'+(frame.id==='colossus'?'':'-'+frame.id)+'.webp';
 }
-const fieldPlayLabel=frame=>say('Play with sound','Ver com som')+' · '+read(frame.name);
+// Click the illustrated chassis to test its Drive ability. The separate
+// gameplay button keeps the actual, narrated game footage available.
+const fieldAbilities={
+  colossus:['Enter Siege','Ativar Cerco'],
+  executive:['Premium Jingle','Jingle premium'],
+  hopper:['Pogo Protocol','Protocolo Pogo'],
+  wheelhouse:['Rush Hour','Hora do Rush'],
+  bulwark:['Toss the cow','Lançar a vaca'],
+  skitter:['Fire dragline','Disparar linha'],
+  kite:['Lift the sheep','Erguer a ovelha'],
+  chimera:['Graft a gene','Enxertar gene']
+};
+const fieldPlayLabel=frame=>read(frame.name)+' · '+say(...fieldAbilities[frame.id]);
+function fieldBadge(frame){
+  return `<span class="field-trigger" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+      <path d="M6 2h3v8h1V7h2v3h1V8h2v3h1V9h2v6h-2v3H7v-2H5v-2H3v-3h2v1h1z"/>
+      <path d="M2 1h2v2H2zm-2 4h4v2H0zm11-2h2V1h-2z"/>
+    </svg><span>${esc(say(...fieldAbilities[frame.id]))}</span>
+  </span>`;
+}
+let fieldAction,fieldSound=false;
+function fieldSpeaker(){
+  return `<button class="field-audio" type="button" data-field-sound aria-pressed="${fieldSound}"
+    aria-label="${say('Mech sound effects','Efeitos sonoros dos mechas')}">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M1 7h4l6-5v16l-6-5H1z"/>
+      <path class="speaker-mute" d="m13 7 1.4-1.4L17 8.2l2-2 1.2 1.4-2 2.2 2 2.2-1.4 1.4-2-2-2.4 2.4-1.4-1.4 2.5-2.6z"/>
+      <path class="speaker-wave" d="M13 6q4 4 0 8m3-11q6 7 0 14" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    </svg>${say('SFX','Som')}</button>`;
+}
+function clearAbility(){
+  const take=fieldAction;
+  fieldAction=null;
+  if(!take)return;
+  clearTimeout(take.timer);
+  if(take.video){
+    const v=take.video;
+    v.onplaying=v.onerror=v.onended=null;
+    v.pause();
+    v.removeAttribute('src');
+    v.load();
+    v.remove();
+  }
+  take.still?.remove();
+  delete take.section.dataset.ability;
+}
+function playAbility(){
+  const section=$('#mecha');
+  const target=$('.field-photo',section);
+  if(target.disabled||document.hidden||viewer.open||sheet.open)return;
+  const id=section.dataset.frame;
+  if(fieldAction){
+    // A repeat tap rewinds only the existing take, never a second decoder.
+    const v=fieldAction.video;
+    if(v&&v.currentTime>.28&&!v.seeking&&!v.ended)v.currentTime=0;
+    return;
+  }
+  const take=fieldAction={section};
+  const current=()=>take===fieldAction&&section.isConnected&&section.dataset.frame===id;
+  const file='m/bench/move-'+id;
+  const stage=$('.field-landscape',section);
+  section.dataset.ability='loading';
+  function finish(){
+    if(!current())return;
+    clearAbility();
+    observeFieldMotion();
+  }
+  async function peak(){
+    if(!current()||take.still)return;
+    clearTimeout(take.timer);
+    if(take.video){
+      const v=take.video;
+      take.video=null;
+      v.onplaying=v.onerror=v.onended=null;
+      v.pause();v.removeAttribute('src');v.load();v.remove();
+    }
+    const pose=take.still=new Image();
+    pose.className='field-peak';
+    pose.alt='';
+    pose.src=file+'.webp';
+    take.timer=setTimeout(finish,6000);
+    try{await pose.decode();}catch{return finish();}
+    if(!current())return;
+    clearTimeout(take.timer);
+    stopFieldLoop();
+    stage.append(pose);
+    section.dataset.ability='still';
+    take.timer=setTimeout(finish,1500);
+  }
+  if(!fieldCanMove())return peak();
+  const v=take.video=document.createElement('video');
+  v.className='field-move';
+  v.playsInline=true;
+  v.muted=v.defaultMuted=!fieldSound;
+  v.disablePictureInPicture=true;
+  v.onended=finish;
+  v.onerror=peak;
+  v.onplaying=()=>{
+    if(!current()||take.video!==v)return;
+    clearTimeout(take.timer);
+    section.dataset.ability='playing';
+    stopFieldLoop();
+    take.timer=setTimeout(finish,7000);
+  };
+  stage.append(v);
+  take.timer=setTimeout(peak,7000);
+  v.src=file+'.mp4';
+  v.play().catch(peak);
+}
 
 // A still always backs the idle loop. Let rapid tab changes settle before
 // opening a decoder, and release it whenever the art is out of view.
@@ -544,7 +653,7 @@ function fieldCanMove(){
   return motionEnabled()&&!navigator.connection?.saveData&&!document.hidden&&!viewer.open&&!sheet.open;
 }
 function playFieldLoop(image,id){
-  if(!image.isConnected||!fieldCanMove())return;
+  if(!image.isConnected||!fieldCanMove()||fieldAction)return;
   const video=fieldVideo=document.createElement('video');
   video.className='field-idle';
   video.muted=video.defaultMuted=video.loop=video.playsInline=true;
@@ -563,12 +672,15 @@ function playFieldLoop(image,id){
   video.play().catch(failed);
 }
 function stopFieldMotion(){
+  clearAbility();
   fieldObserver?.disconnect();
   fieldObserver=null;
   stopFieldLoop();
 }
 function observeFieldMotion(){
   stopFieldMotion();
+  const audio=$('#mecha .field-audio');
+  if(audio)audio.hidden=!motionEnabled()||!!navigator.connection?.saveData;
   if(!window.IntersectionObserver||!fieldCanMove())return;
   const image=$('#field-panel:not([aria-busy=true]) .field-sky:not(.field-still)');
   if(!image?.naturalWidth)return;
@@ -576,7 +688,8 @@ function observeFieldMotion(){
   const observer=fieldObserver=new IntersectionObserver(entries=>{
     if(observer!==fieldObserver)return;
     stopFieldLoop();
-    if(entries.at(-1).intersectionRatio>=.05)fieldTimer=setTimeout(()=>playFieldLoop(image,id),260);
+    if(entries.at(-1).intersectionRatio<.05){clearAbility();return;}
+    if(!fieldAction)fieldTimer=setTimeout(()=>playFieldLoop(image,id),260);
   },{threshold:.05});
   observer.observe(image);
 }
@@ -603,6 +716,7 @@ function fieldLoad(section,frame){
   fieldRequest=null;
   const busy=current.getAttribute('src')!==src;
   target.setAttribute('aria-label',fieldPlayLabel(frame));
+  target.innerHTML=fieldBadge(frame);
   target.disabled=busy;
   panel.setAttribute('aria-busy',String(busy));
   observeFieldMotion();
@@ -658,7 +772,8 @@ function fieldTrip(){
         <div class="field-grit"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="field-text" aria-live="polite" aria-atomic="true">${fieldHeading(active)}</div>
-      <button type="button" class="field-photo" data-field-watch aria-label="${esc(fieldPlayLabel(active))}"></button>
+      <button type="button" class="field-photo" aria-label="${esc(fieldPlayLabel(active))}">${fieldBadge(active)}</button>
+      ${fieldSpeaker()}
     </div>
     <div class="field-nav">
       ${fieldSwitch(-1)}
@@ -700,9 +815,19 @@ document.addEventListener('click',e=>{
   const d=trigger.dataset;
   if('mech' in d)fieldSelect(+d.mech);
   if('fieldStep' in d)fieldSelect(fieldIndex+Number(d.fieldStep));
+  if('fieldSound' in d){
+    fieldSound=!fieldSound;
+    trigger.setAttribute('aria-pressed',String(fieldSound));
+    if(fieldAction?.video)fieldAction.video.muted=!fieldSound;
+    else if(fieldSound)playAbility();
+    return;
+  }
+  if(trigger.matches('.field-photo')){
+    if(!fieldSwiped||!e.detail)playAbility();
+    return;
+  }
   if('fieldWatch' in d){
-    if(trigger.matches('.field-photo')&&fieldSwiped&&e.detail)return;
-    viewerTrigger=trigger.matches('.field-photo')?'#mecha .field-photo':'#mecha .field-actions button';
+    viewerTrigger='#mecha .field-actions button';
     watch(fieldFrames.map(f=>f.media),fieldIndex);
   }
 });
@@ -2112,7 +2237,7 @@ const step = 6;
 
 // Loading all 131 videos on the home page is expensive, especially on mobile.
 const canPreview=matchMedia('(hover:hover) and (pointer:fine)');
-const motionEnabled=()=>!prefersStill.matches&&!document.documentElement.classList.contains('motion-off');
+const motionEnabled=()=>!document.documentElement.classList.contains('motion-off');
 let trailer;
 function stopPreview(){
   if(!trailer)return;
