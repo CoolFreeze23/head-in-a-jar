@@ -135,6 +135,8 @@ Ponder shows where the parts go. The **Assembly Gantry** itself now tells you wh
 
 ![The player’s head is visible inside the Hopper’s cockpit above the Gantry, with the Separation Chair beside it.](docs/images/paid-training/inside-hopper.png)
 
+![The Hopper cockpit opens for its pilot. The next Ponder step shows which two keys to hold to get out.](docs/images/paid-training/boarding.gif)
+
 *Your company vehicle seats one employee from the neck up.*
 
 ### Workshop and camera fixes

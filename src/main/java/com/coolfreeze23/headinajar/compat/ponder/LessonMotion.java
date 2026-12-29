@@ -202,8 +202,8 @@ final class LessonMotion {
                         // Set the leading edge onto the plate as the step finishes.
                         double approach = switch (item) {
                             case "charging_dock" -> .16;
-                            case "spider_legs" -> .05;
-                            default -> .03; // The cow has a wider stance than the jar.
+                            // The cow advances 0.075 blocks as it rises onto the belt.
+                            default -> .05;
                         };
                         double across = tick < stepTicks ? approach * rise
                                 : approach + (1 - approach) * progress(tick - stepTicks, duration - stepTicks);
