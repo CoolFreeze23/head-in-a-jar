@@ -3,7 +3,7 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const repo = 'https://github.com/CoolFreeze23/head-in-a-jar';
-const version = '0.8.5';
+const version = '0.8.6';
 const releases = repo + '/releases/tag/v' + version;
 const asset = repo + '/releases/download/v' + version + '/head-in-a-jar-' + version + '.jar';
 const profile = asset.replace(/\.jar$/, '.mrpack');
@@ -12,7 +12,13 @@ const groups = catalog.departments;
 const media = catalog.media;
 const allKeys = Object.keys(media);
 const groupOf = id => groups.findIndex(group => group.ids.includes(id));
-const isRecent = item => [version,'0.8.4','0.8.3'].includes(item.version);
+const bulletins = [
+  {version, day:29, title:{en:'Paid Training',pt:'Treinamento Remunerado'}},
+  {version:'0.8.5', day:13, title:{en:'Orientation Day',pt:'Dia de Integração'}},
+  {version:'0.8.4', day:6, title:{en:'The Copper Workforce',pt:'A Força de Trabalho de Cobre'}},
+  {version:'0.8.3', day:5, title:{en:'The Company Airship',pt:'O Dirigível da Empresa'}}
+];
+const isRecent = item => bulletins.some(b => b.version === item.version);
 const sheet = $('#sheet');
 const viewer = $('#viewer');
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,7 +58,7 @@ function icon(key, size = 20) {
 const brand = () => `<a class="brand" href="#top"><img src="m/mark.svg" width="34" height="37" alt="">Noggin &amp; Sons<sup>™</sup></a>`;
 const label = text => `<span class="eyebrow"><i aria-hidden="true"></i>${text}</span>`;
 const action = () => `<a class="btn primary" href="#download">${icon('download',21)}${say('Download mod','Baixar mod')}</a>`;
-const latest = () => say('Orientation Day','Dia de Integração');
+const latest = () => t(bulletins[0].title);
 const colTitle = (n) => say('Dept.','Depto.')+' '+pad(n+1);
 
 // Start and length in milliseconds. Each slice is an original Head in a Jar effect.
@@ -2515,10 +2521,13 @@ function updates(){
   return `${sheetTop(say('Internal bulletin','Boletim interno'))}
     <div class="paper"><h2 id="sheet-title">${say('What’s new','Novidades')}</h2>
     <p class="lede">${say('The minutes have been cleared for circulation. Please initial each page.','As atas foram liberadas para circulação. Rubrique todas as páginas.')}</p>
-    ${[version,'0.8.4','0.8.3'].map((v,i)=>`<section class="release">
-      <span class="issue">v${v} &nbsp; / &nbsp; ${[say('13 Dec 2026','13 dez 2026'),say('6 Dec 2026','6 dez 2026'),say('5 Dec 2026','5 dez 2026')][i]}</span>
-      <h3>${[latest(),say('The Copper Workforce','A Força de Trabalho de Cobre'),say('The Company Airship','O Dirigível da Empresa')][i]}</h3>
-      ${i===0?`<p>${say('Take your first steel ingot and search 27-B at a crafting table. Advancements now guide you through your first operation. The handbook is optional. The signature is still required.','Pegue o primeiro lingote de aço e busque 27-B na bancada. Os progressos agora guiam você pela primeira operação. O manual é opcional. A assinatura continua obrigatória.')}</p>
+    ${bulletins.map(({version:v,day,title})=>`<section class="release">
+      <span class="issue">v${v} &nbsp; / &nbsp; ${day} ${say('Dec','dez')} 2026</span>
+      <h3>${t(title)}</h3>
+      ${v==='0.8.6'?`<p>${say('Hover over any of the mod’s 190 items in your inventory and hold <strong>W</strong> for a Ponder lesson. Try the Separation Chair, open Recipe and click the Servo to see how to build it.','Passe o cursor sobre qualquer um dos 190 itens do mod no inventário e segure <strong>W</strong> para abrir uma aula do Ponder. Comece pela Cadeira de Separação, abra Receita e clique no Servo para ver como montá-lo.')}</p>
+      <p>${say('The workshop has new sounds and 12 illustrated screens. Listen for the welder on the Assembly Gantry and watch the stirrer turn in the Saline Mixer.','A oficina ganhou novos sons e 12 telas ilustradas. Ouça a solda no Pórtico de Montagem e veja o agitador girar no Misturador de Soro.')}</p>
+      <a class="text-link" href="${releases}">${say('Get Paid Training on GitHub','Baixar a versão 0.8.6 no GitHub')} ${icon('link',18)}</a>`:''}
+      ${v==='0.8.5'?`<p>${say('Take your first steel ingot and search 27-B at a crafting table. Advancements now guide you through your first operation. The handbook is optional. The signature is still required.','Pegue o primeiro lingote de aço e busque 27-B na bancada. Os progressos agora guiam você pela primeira operação. O manual é opcional. A assinatura continua obrigatória.')}</p>
       <p>${say('The recipe book now puts water in the saline recipe. The Pile warns you before taking a stack. Jar fittings, carried swaps and the signing screen have also had a tune-up.','O livro de receitas agora coloca água na receita do soro. A Pilha avisa antes de aceitar uma pilha inteira. Também revisamos os suportes dos potes, a troca de controle com o pote na bolsa e a tela de assinatura.')}</p>`:''}
       ${catalog.topics.filter(x=>x.version===v).map(x=>`<a class="update-row" href="#${x.id}">
         <img src="${poster(x.media[0])}" alt=""><div><strong>${t(x.title)}</strong>${x.optional?'<small>Vanilla Backport</small>':''}<p>${t(x.lede)}</p></div>${icon('right',19)}
@@ -2530,10 +2539,11 @@ function updates(){
 function disclosure(){
   return `<details class="site-disclosure">
     <summary>${say('Contains AI-generated content','Contém conteúdo gerado por IA')}</summary>
-    <p>${say('Generative AI contributed to code, visuals, animation, writing, translation and this site. DOLORES speaks with a synthetic voice in English and Brazilian Portuguese.','A IA generativa contribuiu para o código, a arte, as animações, os textos, a tradução e este site. A DOLORES usa uma voz sintética em inglês e português do Brasil.')}
+    <p>${say('We used generative AI for code, artwork, animation, writing, translation and this site. We used VoxCPM2 to generate DOLORES’s voice in English and Brazilian Portuguese.','Usamos IA generativa no código, na arte, nas animações, nos textos, na tradução e neste site. Geramos a voz da DOLORES em inglês e português do Brasil com o VoxCPM2.')}
     <a href="${repo}/blob/main/tools/voice/README.md">${say('Voice credits','Créditos da voz')} ${icon('link',14)}</a></p>
-    <p>${say('Some demos preview effects made with OpenAI Sound. The mix differs from the 0.8.5 download.','Algumas demonstrações incluem uma prévia de efeitos feitos com o OpenAI Sound. A mixagem é diferente da versão 0.8.5 disponível para download.')}
-    <a href="m/sound/credits.txt">${say('Sound credits','Créditos de som')} ${icon('link',14)}</a></p>
+    <p>${say('The mod and the demos on this site combine effects made with OpenAI Sound, recordings and our own synthesized sounds.','No mod e nas demonstrações deste site, combinamos efeitos criados com o OpenAI Sound, gravações e sons sintetizados por nós.')}
+    <a href="${repo}/blob/main/tools/snd/README.md">${say('Mod sound credits','Créditos de som do mod')} ${icon('link',14)}</a> ·
+    <a href="m/sound/credits.txt">${say('Site sound credits','Créditos de som do site')} ${icon('link',14)}</a></p>
   </details>`;
 }
 function download(){
@@ -2548,17 +2558,18 @@ function download(){
         <a class="text-link" href="${releases}">${say('View on GitHub','Ver no GitHub')} ${icon('link',17)}</a>
       </div>
       <h3>${say('Starting fresh?','Vai começar do zero?')}</h3>
-      <p>${say('Import the .mrpack into a compatible launcher for Minecraft Java 1.21.1 with NeoForge 21.1.265 and GeckoLib 4.9.3. Create a world with structures enabled to find the closed branches.','Importe o .mrpack em um inicializador compatível para jogar Minecraft Java 1.21.1 com NeoForge 21.1.265 e GeckoLib 4.9.3. Crie um mundo com estruturas ativadas para encontrar as filiais fechadas.')}</p>
+      <p>${say('Import the .mrpack into a compatible launcher for Minecraft Java 1.21.1 with NeoForge 21.1.262 and GeckoLib 4.9.3. Create a world with structures enabled to find the closed branches.','Importe o .mrpack em um inicializador compatível para jogar Minecraft Java 1.21.1 com NeoForge 21.1.262 e GeckoLib 4.9.3. Crie um mundo com estruturas ativadas para encontrar as filiais fechadas.')}</p>
+      <p>${say('Ponder and Flywheel come with Head in a Jar. Create is optional.','O Ponder e o Flywheel já vêm no Head in a Jar. O Create é opcional.')}</p>
       <h3>${say('Installing the JAR manually','Instalação manual do JAR')}</h3>
       <ol class="facts">
-        <li>${say('Use Minecraft Java 1.21.1 with NeoForge 21.1.200 or newer and Java 21.','Use Minecraft Java 1.21.1 com NeoForge 21.1.200 ou superior e Java 21.')}</li>
+        <li>${say('Use Minecraft Java 1.21.1 with NeoForge 21.1.206 or newer and Java 21.','Use Minecraft Java 1.21.1 com NeoForge 21.1.206 ou superior e Java 21.')}</li>
         <li>${say('Install GeckoLib 4.9.3 or a later 4.x release for NeoForge 1.21.1. GeckoLib 5 is incompatible.','Instale GeckoLib 4.9.3 ou uma versão 4.x mais recente para NeoForge 1.21.1. GeckoLib 5 é incompatível.')}</li>
         <li>${say('Place both JARs in the mods folder. For multiplayer, install them on the client and server. Back up an existing world before updating.','Coloque os dois arquivos JAR na pasta mods. Para multijogador, instale no cliente e no servidor. Faça uma cópia do mundo antes de atualizar.')}</li>
       </ol>
       <details><summary>${say('Optional integrations','Integrações opcionais')} ${icon('plus')}</summary>
         ${catalog.mods.map(m=>`<p><strong>${t(m.name)}</strong> ${t(m.text)}</p>`).join('')}</details>
       <details><summary>${say('Advancements & server commands','Progressos e comandos do servidor')} ${icon('plus')}</summary>
-        <p>${say('Open Advancements and hover over the icons in Orientation Day. The base mod has 93 advancements. Vanilla Backport adds 24.','Abra os progressos e passe o cursor sobre os ícones em Dia de Integração. O mod básico tem 93 progressos. O Vanilla Backport acrescenta 24.')}</p>
+        <p>${say('Open Advancements and Shift-click an icon in Orientation Day to bookmark your next goal. The base mod has 94 advancements. Vanilla Backport adds 24 and Brazil Legends adds one.','Abra os progressos e segure Shift ao clicar em um ícone de Dia de Integração para marcar sua próxima meta. O mod básico tem 94 progressos. O Vanilla Backport acrescenta 24 e o Brazil Legends acrescenta mais um.')}</p>
         <p>${say('Use /headoffice status to check your own file. Operators can check a player’s status, restore a loaded body and manage staff. See the handbook for the full command list.','Use /headoffice status para consultar sua ficha. Operadores podem verificar a situação de um jogador, restaurar um corpo carregado e gerenciar a equipe. Veja a lista completa de comandos no manual.')}</p></details>
       <details><summary>${say('Language & accessibility','Idioma e acessibilidade')} ${icon('plus')}</summary>
         <p>${say('The handbook, voice lines and subtitles are available in English and Brazilian Portuguese. Rebind your controls in Minecraft. In client settings you can reduce flashing and static, mute DOLORES or turn off her memos.','O manual, a voz e as legendas estão disponíveis em inglês e português do Brasil. Mude as teclas no Minecraft. Nas configurações do cliente, reduza os flashes e a estática, silencie DOLORES ou desative os memorandos.')}</p></details>

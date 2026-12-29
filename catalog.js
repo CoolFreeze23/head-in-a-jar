@@ -142,8 +142,8 @@ const catalog = {
       ],
       "facts": [
         {
-          "en": "Collect Surgical Steel to unlock the chair. At a crafting table, show all recipes and search 27-B. Clear the search before looking up the Excision Head or Booth Console.",
-          "pt": "Pegue o Aço Cirúrgico para liberar a cadeira. Na bancada, mostre todas as receitas e busque 27-B. Limpe a busca antes de procurar o Cabeçote de Excisão ou o Console da Cabine."
+          "en": "Take a Surgical Steel Ingot from the furnace. At a crafting table, show all recipes and search 27-B to find the chair and six component recipes.",
+          "pt": "Retire um Lingote de Aço Cirúrgico da fornalha. Na bancada, mostre todas as receitas e busque 27-B para encontrar a receita da cadeira e as de seis componentes."
         },
         {
           "en": "Bring one jar, a pair of Relay Goggles, a Collar Cam, four bottles of Cranial Saline and 40,000 FE.",
