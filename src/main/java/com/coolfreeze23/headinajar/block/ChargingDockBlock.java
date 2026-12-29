@@ -14,7 +14,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -36,8 +35,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A low plate that charges, at 500 FE/t from FE fed into it, a jar standing on it or its owner's head set down on it.
- * It says when it starts, when the jar is full and when it has nothing to give, and sparks while it charges.
+ * Transfers up to 500 FE per tick to a jar or a placed head on the plate. The dock signals when charging starts,
+ * the battery fills or the supply runs out.
  */
 public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze23.headinajar.machine.TallMachine {
     public static final MapCodec<ChargingDockBlock> CODEC = simpleCodec(ChargingDockBlock::new);
@@ -159,7 +158,7 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
                     0, dock.energy.getMaxEnergyStored(), Component.translatable("block.headinajar.galvanic_pile"));
             return net.minecraft.world.InteractionResult.CONSUME;
         }
-        player.displayClientMessage(Component.translatable(stored > 0 ? "message.headinajar.dock_status" : "message.headinajar.dock_empty",
+        player.displayClientMessage(Component.translatable("message.headinajar.dock_status",
                 stored, dock.energy.getMaxEnergyStored(), Component.translatable("block.headinajar.galvanic_pile")), true);
         return net.minecraft.world.InteractionResult.CONSUME;
     }
@@ -320,7 +319,7 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
                     if (f >= 1 || switchState == FULL && f >= 0.95f) switchState = FULL;
                     else switchState = energy.getEnergyStored() > 0 ? SHUT : LOW;
                     int percent = Math.round(100 * Math.min(1, f));
-                    // the needle's reading: sent on a change of 3 % or more, at most every 10 ticks
+                    // Report arrival and full charge immediately. Otherwise wait at least 10 ticks and 3 percentage points.
                     if (charge < 0 || Math.abs(percent - charge) >= 3 && level.getGameTime() - chargeSentAt >= 10 || percent == 100 && charge != 100) {
                         charge = percent;
                         chargeSentAt = level.getGameTime();
@@ -372,9 +371,7 @@ public class ChargingDockBlock extends BaseEntityBlock implements com.coolfreeze
 
         @Override
         public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            CompoundTag tag = kit.syncTag();
-            tag.putBoolean("Synced", true);
-            return tag;
+            return kit.nonEmptySyncTag();
         }
 
         @Override

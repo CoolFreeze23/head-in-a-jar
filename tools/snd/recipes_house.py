@@ -19,7 +19,7 @@ file are seconds; one tick is 50 ms. Takes differ by construction (per-take tabl
 """
 import numpy as np
 from nsynth import *
-from recipes_body import soft_square, chirp_sine
+from recipes_body import soft_square
 from recipes_machines3 import voice
 
 T = TICK

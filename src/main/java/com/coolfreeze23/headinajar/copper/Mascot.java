@@ -22,7 +22,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -53,8 +52,11 @@ public final class Mascot {
     public static final float CRUNCH_PACE = 1.1f, WELLNESS_PACE = 0.9f;
     public static final int CRUNCH_MORALE = -2, WELLNESS_MORALE = 2, EMPLOYEE_MORALE = 5, PASSED_OVER_MORALE = -1;
 
-    /** Each clock's week as read today: {day, week}. A cache of what the statue holds. */
-    private static final Map<GlobalPos, long[]> WEEKS = new HashMap<>();
+    /** A cached reading of -1 means the site had no Mascot that day. */
+    private record Reading(long day, int week) {
+    }
+
+    private static final Map<GlobalPos, Reading> WEEKS = new HashMap<>();
     /** Tests: each reading, "x y z week", newest last. */
     public static final List<String> HISTORY = new ArrayList<>();
 
@@ -89,13 +91,13 @@ public final class Mascot {
         GlobalPos site = c.site();
         int before = weekOn(site, day - 1);
         if (statue == null) {
-            WEEKS.put(site, new long[]{day, -1});
+            WEEKS.put(site, new Reading(day, -1));
             return;
         }
         int week = Copper.pose(statue.getBlockState());
         MascotFile m = StatueFiles.mascot(statue);
         StatueFiles.setMascot(statue, (m == null ? MascotFile.NONE : m).read(week, day, c.getBlockPos()));
-        WEEKS.put(site, new long[]{day, week});
+        WEEKS.put(site, new Reading(day, week));
         BlockPos p = statue.getBlockPos();
         HISTORY.add(p.getX() + " " + p.getY() + " " + p.getZ() + " " + week);
         if (HISTORY.size() > 256) HISTORY.remove(0);
@@ -110,8 +112,8 @@ public final class Mascot {
 
     /** The week a site had on {@code day} as last read, or -1 (none, or not known). */
     private static int weekOn(GlobalPos site, long day) {
-        long[] w = WEEKS.get(site);
-        return w != null && w[0] == day ? (int) w[1] : -1;
+        Reading reading = WEEKS.get(site);
+        return reading != null && reading.day() == day ? reading.week() : -1;
     }
 
     /** A clock's week today: the pose index its Mascot was read in at today's dawn, or -1 (no Mascot, or not yet read). */
@@ -119,21 +121,14 @@ public final class Mascot {
         if (!(c.getLevel() instanceof ServerLevel level) || !Copper.present()) return -1;
         long day = Staff.day(level);
         GlobalPos site = c.site();
-        long[] w = WEEKS.get(site);
-        if (w != null && w[0] == day) return (int) w[1];
+        Reading reading = WEEKS.get(site);
+        if (reading != null && reading.day() == day) return reading.week();
         // not read in this session (the server started again since): the statue keeps what it was read as
         BlockEntity statue = find(level, c.getBlockPos());
         MascotFile m = StatueFiles.mascot(statue);
         int week = m == null ? -1 : m.weekFor(c.getBlockPos(), day);
-        if (week >= 0 || c.lastDawn >= day) WEEKS.put(site, new long[]{day, week});
+        if (week >= 0 || c.lastDawn >= day) WEEKS.put(site, new Reading(day, week));
         return week;
-    }
-
-    @Nullable
-    private static TimeClockBlockEntity clockOf(Mob mob) {
-        WorkerData d = Workforce.data(mob);
-        if (d == null || d.clock == null || !(mob.level() instanceof ServerLevel level)) return null;
-        return Sites.clock(level, d.clock);
     }
 
     // --- the week's rules (one call each in the shared code) -------------------------------------------------------------
@@ -141,20 +136,20 @@ public final class Mascot {
     /** A worker's pace this week: 1.1 in Crunch Week, 0.9 in Wellness Week, else 1 (Jobs' pace). */
     public static float speed(Mob mob) {
         if (!Copper.present()) return 1f;
-        long[] w = mob.level() instanceof ServerLevel level ? weekCached(mob, level) : null;
-        int week = w == null ? -1 : (int) w[1];
+        Reading reading = mob.level() instanceof ServerLevel level ? weekCached(mob, level) : null;
+        int week = reading == null ? -1 : reading.week();
         return week == Copper.RUNNING ? CRUNCH_PACE : week == Copper.SITTING ? WELLNESS_PACE : 1f;
     }
 
     /** The cached week of a worker's site today (read once from the clock if not yet known), or null. */
     @Nullable
-    private static long[] weekCached(Mob mob, ServerLevel level) {
+    private static Reading weekCached(Mob mob, ServerLevel level) {
         WorkerData d = Workforce.data(mob);
         if (d == null || d.clock == null) return null;
         long day = Staff.day(level);
-        long[] w = WEEKS.get(d.clock);
-        if (w != null && w[0] == day) return w;
-        TimeClockBlockEntity c = clockOf(mob);
+        Reading reading = WEEKS.get(d.clock);
+        if (reading != null && reading.day() == day) return reading;
+        TimeClockBlockEntity c = Sites.clock(level, d.clock);
         if (c == null) return null;
         week(c);
         return WEEKS.get(d.clock);
@@ -221,13 +216,13 @@ public final class Mascot {
         List<Mob> eligible = new ArrayList<>();
         Mob striker = null;
         for (UUID id : c.roster()) {
-            Entity e = level.getEntity(id);
-            StaffFile f = e instanceof Mob m ? Staff.of(m) : null;
+            if (!(level.getEntity(id) instanceof Mob mob)) continue;
+            StaffFile f = Staff.of(mob);
             if (f == null || !f.staff()) continue;
-            if (SiteState.striker.test((Mob) e)) {
-                if (striker == null) striker = (Mob) e;
+            if (SiteState.striker.test(mob)) {
+                if (striker == null) striker = mob;
             } else {
-                eligible.add((Mob) e);
+                eligible.add(mob);
             }
         }
         if (eligible.isEmpty()) {

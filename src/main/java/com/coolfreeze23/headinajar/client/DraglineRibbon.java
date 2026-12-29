@@ -14,9 +14,8 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 /**
- * The Dragline drawn as the company's hi-vis safety line: a flat ribbon, banded warning yellow and black, from the line
- * gun's muzzle ({@code fx_line} as the model was last drawn) to the anchor, lit by the blocks along it as a lead is. A
- * line under tension is straight; a slack one (the machine walking, the line trailing) sags a little.
+ * Draws the striped Dragline from the last rendered muzzle to its anchor. Sample block lighting along
+ * the ribbon and let slack cable sag.
  */
 final class DraglineRibbon {
     private static final int SEGMENTS = 24;
@@ -49,10 +48,10 @@ final class DraglineRibbon {
                 float f = i / (float) SEGMENTS;
                 Vec3 p = a.add(d.scale(f)).subtract(0, sag * 4 * f * (1 - f), 0);
                 boolean yellow = (i / 2) % 2 == 0;
-                float r = yellow ? 0.98f : 0.12f, g = yellow ? 0.80f : 0.11f, bl = yellow ? 0.10f : 0.10f;
+                float r = yellow ? 0.98f : 0.12f, g = yellow ? 0.80f : 0.11f;
                 int light = LightTexture.pack((int) Mth.lerp(f, b0, b1), (int) Mth.lerp(f, s0, s1));
-                out.addVertex(matrix, (float) (p.x + across.x), (float) (p.y + across.y), (float) (p.z + across.z)).setColor(r, g, bl, 1).setLight(light);
-                out.addVertex(matrix, (float) (p.x - across.x), (float) (p.y - across.y), (float) (p.z - across.z)).setColor(r, g, bl, 1).setLight(light);
+                out.addVertex(matrix, (float) (p.x + across.x), (float) (p.y + across.y), (float) (p.z + across.z)).setColor(r, g, 0.10f, 1).setLight(light);
+                out.addVertex(matrix, (float) (p.x - across.x), (float) (p.y - across.y), (float) (p.z - across.z)).setColor(r, g, 0.10f, 1).setLight(light);
             }
         }
     }

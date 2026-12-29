@@ -19,10 +19,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * What an animated walker (the Hopper, and the moments every animated frame shares) does on the server beyond the shared mecha logic: the Pogo Protocol on the drive
- * key, the contact moments its clips are authored to (launch, landing, vent blast, collapse, the build's modules
- * clunking home, the boot's all-clear), and the Golden Parachute's eject. The moments are synced on the entity so every
- * client's clip lands on the same tick.
+ * Runs the Pogo Protocol and shared animation events on the server. Sync the event times on the entity so
+ * clients agree on launch, landing, venting, assembly, ejection and collapse.
  */
 public final class Hopper {
     /** Ticks of crouch to a full charge (the crouch clip's length). */
@@ -36,8 +34,6 @@ public final class Hopper {
 
     private Hopper() {
     }
-
-    // --- the Pogo Protocol ---------------------------------------------------------------------------------------
 
     /** Why a pogo can't start now, or null: venting, no legs, in the air, a flat battery, no headroom. */
     public static String refusal(MechaEntity m) {
@@ -108,8 +104,6 @@ public final class Hopper {
         float r = yaw * Mth.DEG_TO_RAD;
         return new Vec3(-Mth.sin(r) * h, vy, Mth.cos(r) * h);
     }
-
-    // --- every server tick ---------------------------------------------------------------------------------------
 
     public static void serverTick(MechaEntity m) {
         ServerLevel level = m.serverLevel();

@@ -6,18 +6,12 @@ import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 /** The usual placed head, owned and ticked entirely by the scene. The anchor is the underside of the jar. */
 final class JarDemo {
     private JarDemo() {
-    }
-
-    static double ease(double t) {
-        t = Mth.clamp(t, 0, 1);
-        return t * t * (3 - 2 * t);
     }
 
     /** Use the same packed fluid, charge and intact glass as a player's placed jar. */

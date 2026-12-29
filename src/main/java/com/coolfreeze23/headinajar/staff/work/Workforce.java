@@ -2,23 +2,32 @@ package com.coolfreeze23.headinajar.staff.work;
 
 import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.airship.AirFreight;
+import com.coolfreeze23.headinajar.airship.Graduates;
+import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.mind.MobMotor;
 import com.coolfreeze23.headinajar.mixin.MobAccessor;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
+import com.coolfreeze23.headinajar.staff.Promotion;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffBlocks;
 import com.coolfreeze23.headinajar.staff.StaffFile;
 import com.coolfreeze23.headinajar.staff.StaffShake;
+import com.coolfreeze23.headinajar.staff.Strikes;
+import com.coolfreeze23.headinajar.staff.work.jobs.Jobs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
@@ -39,9 +48,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * The workforce: living creatures hired with a Staff Lanyard. Who is a worker and what it holds ({@link WorkerData}),
@@ -71,8 +82,10 @@ public final class Workforce {
     /** Operators' mandatory break ({@code /headoffice staff pause}); kept in world data by the command. */
     public static volatile boolean paused;
 
-    /** First presses of Let go waiting for the second: player -> (worker, game time). */
-    private static final Map<UUID, Map.Entry<UUID, Long>> CONFIRM = new HashMap<>();
+    private record FirstPress(UUID worker, long tick) {}
+
+    /** Players waiting to confirm Let go. */
+    private static final Map<UUID, FirstPress> CONFIRM = new HashMap<>();
 
     private Workforce() {
     }
@@ -119,15 +132,17 @@ public final class Workforce {
     static void reconcileCard(Mob mob, WorkerData d) {
         if (d.card.isEmpty() || d.clock == null || !(mob.level() instanceof ServerLevel level)) return;
         Order.Card card = Order.card(d.card);
-        if (card == null || card.order().clock().isEmpty() || card.order().clock().get().equals(d.clock)) return;
-        var former = Sites.clock(level, card.order().clock().get());
+        if (card == null) return;
+        GlobalPos previous = card.order().clock().orElse(null);
+        if (previous == null || previous.equals(d.clock)) return;
+        var former = Sites.clock(level, previous);
         ItemStack order = d.card;
         if (former == null || !d.employer.equals(former.owner()) || !former.returnCard(order)) {
             mob.spawnAtLocation(order);
         }
         d.card = ItemStack.EMPTY;
         if (d.state == WorkerData.State.ON_JOB) {
-            com.coolfreeze23.headinajar.staff.work.jobs.Jobs.end(mob, d);
+            Jobs.end(mob, d);
             d.dropTask();
             d.state = WorkerData.State.TO_CLOCK;
         }
@@ -178,9 +193,9 @@ public final class Workforce {
             if (WorkerIndex.get(level.getServer()).takeCollapse(mob.getUUID())) {
                 StaffFile f = Staff.of(mob);
                 if (f != null && f.staff()) {
-                    f.morale = com.coolfreeze23.headinajar.staff.Strikes.COLLAPSED_MORALE;
+                    f.morale = Strikes.COLLAPSED_MORALE;
                     if (f.morale >= com.coolfreeze23.headinajar.staff.Band.DISENGAGED_AT) f.lowDawns = 0;
-                    mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+                    mob.setData(ModRegistry.STAFF, f);
                     if (d.state != WorkerData.State.DETAIL) Picket.backToWork(mob, d);
                 }
             }
@@ -189,19 +204,15 @@ public final class Workforce {
             LetGo.tick(mob, d);
             return;
         }
-        if (paused || !enabled()) {
-            if (!MobMotor.idle(mob) || Movers.moving(mob)) WorkerPaths.stop(mob);
-            return;
-        }
-        // a Promotion to the Board: the candidate and the staff watching stand still, their heads the ceremony's
-        if (com.coolfreeze23.headinajar.staff.Promotion.holds(mob)) {
+        // The candidate and spectators also stand still during a Promotion to the Board.
+        if (paused || !enabled() || Promotion.holds(mob)) {
             if (!MobMotor.idle(mob) || Movers.moving(mob)) WorkerPaths.stop(mob);
             return;
         }
         // a strike or a grievance runs the worker this tick in place of its work
         if (com.coolfreeze23.headinajar.staff.SiteState.held(mob, d)) return;
         // 0.8.3: a happy ghast holds still while someone stands on it
-        if (com.coolfreeze23.headinajar.airship.AirFreight.holdsStill(mob, d)) return;
+        if (AirFreight.holdsStill(mob, d)) return;
         if ((mob.tickCount & 31) == 0) keepRange(mob);
         MobMotor.tick(mob);
         Movers.tick(mob);
@@ -244,7 +255,7 @@ public final class Workforce {
         // one voice for a chorus: a colleague of the same clock is still showing the same line, so this one keeps
         // quiet for the round (the line stays its status)
         if (d.clock != null) {
-            String chorus = d.clock + " " + key + " " + java.util.Arrays.toString(args);
+            String chorus = d.clock + " " + key + " " + Arrays.toString(args);
             Long said = CHORUS.get(chorus);
             if (said != null && now - said >= 0 && now - said < CHORUS_TICKS) return false;
             if (CHORUS.size() > 512) CHORUS.clear();
@@ -258,14 +269,14 @@ public final class Workforce {
     /** How long a stop line said by one worker silences the same line from its clock's other staff: while it shows. */
     public static final int CHORUS_TICKS = SAY_SHOW;
     /** The last time each clock's staff said each line (clock, key and arguments), for {@link #say}. */
-    private static final java.util.Map<String, Long> CHORUS = new java.util.HashMap<>();
+    private static final Map<String, Long> CHORUS = new HashMap<>();
 
     /** A line over a worker, now, with no limit (the brain's own lines go through {@link #say}). */
     public static void sayNow(Mob mob, Component line) {
-        if (!(mob.level() instanceof ServerLevel)) return;
+        if (!(mob.level() instanceof ServerLevel level)) return;
         WorkerNet.Say say = new WorkerNet.Say(mob.getId(), line);
-        for (ServerPlayer p : ((ServerLevel) mob.level()).getPlayers(p -> p.distanceToSqr(mob) < 48 * 48)) {
-            if (p.connection != null && p.connection.hasChannel(WorkerNet.Say.TYPE)) PacketDistributor.sendToPlayer(p, say);
+        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(mob) < 48 * 48)) {
+            if (WorkerNet.hears(p)) PacketDistributor.sendToPlayer(p, say);
         }
     }
 
@@ -279,7 +290,7 @@ public final class Workforce {
         WorkTable.Spec spec = WorkTable.of(mob);
         if (mob.isBaby()) return new Object[]{"lanyard.baby"};
         // 0.8.3: interviews are held on the ground
-        String ridden = com.coolfreeze23.headinajar.airship.AirFreight.hireRefusal(mob);
+        String ridden = AirFreight.hireRefusal(mob);
         if (ridden != null) return new Object[]{ridden};
         // 0.8.0, the new arrivals (by id, so a game without them never asks): a creaking bound to a heart answers to the
         // heart; a mount with a creature riding it (a jockey) already works for its rider
@@ -311,7 +322,7 @@ public final class Workforce {
         if (!Movers.canMove(mob, spec)) return new Object[]{"lanyard.unknown", mob.getType().getDescription()};
         // 0.7.2: new staff won't cross the picket line
         // (0.8.4: a copper golem on a striking site may be hired: the union demands it)
-        if (com.coolfreeze23.headinajar.staff.Strikes.hireRefused(player, mob) && !com.coolfreeze23.headinajar.copper.Scab.mayCross(mob)) return new Object[]{"strike.hire"};
+        if (Strikes.hireRefused(player, mob) && !com.coolfreeze23.headinajar.copper.Scab.mayCross(mob)) return new Object[]{"strike.hire"};
         int max = Config.get(Config.MAX_PER_PLAYER, 24);
         int have = WorkerIndex.get(player.server).count(player.getUUID());
         if (have >= max) return new Object[]{"lanyard.headcount", have};
@@ -323,7 +334,7 @@ public final class Workforce {
      * creature itself saves it; read from the record, not asked of the creature's class).
      */
     public static boolean heartBound(Mob mob) {
-        if (!"minecraft:creaking".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString())) return false;
+        if (!"minecraft:creaking".equals(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString())) return false;
         return mob.saveWithoutId(new net.minecraft.nbt.CompoundTag()).contains("home_pos");
     }
 
@@ -339,7 +350,7 @@ public final class Workforce {
     public static boolean useLanyard(ServerPlayer player, ItemStack lanyard, Entity target) {
         Object[] no = refusal(player, target);
         if (no != null) {
-            Object[] args = java.util.Arrays.copyOfRange(no, 1, no.length);
+            Object[] args = Arrays.copyOfRange(no, 1, no.length);
             Refusals.deny(player, target instanceof Mob m ? StaffShake.at(m) : com.coolfreeze23.headinajar.feedback.Refuser.at(target), (String) no[0], args);
             WorkerLooks.refused(player, target);
             return false;
@@ -354,8 +365,8 @@ public final class Workforce {
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
         // Hiring can beat the 100-tick nursery poll. Finish the graduate record before generic grading.
-        if (!mob.isBaby() && mob.getPersistentData().contains(com.coolfreeze23.headinajar.airship.Graduates.TAG)) {
-            com.coolfreeze23.headinajar.airship.Graduates.grewUp(level, mob);
+        if (!mob.isBaby() && mob.getPersistentData().contains(Graduates.TAG)) {
+            Graduates.grewUp(level, mob);
         }
         StaffFile f = Staff.register(mob, player, "hired", true);
         boolean fresh = false;
@@ -368,7 +379,7 @@ public final class Workforce {
             }
             f.paidThrough = Math.max(f.paidThrough, day);
             f.lastDawn = Math.max(f.lastDawn, day);
-            mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+            mob.setData(ModRegistry.STAFF, f);
         }
         WorkerData d = new WorkerData();
         d.employer = player.getUUID();
@@ -392,21 +403,21 @@ public final class Workforce {
         }
         keepRange(mob);
         WorkerIndex.get(player.server).seen(player.getUUID(), mob.getUUID(), f == null ? 0 : f.number,
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString(), WorkerIndex.at(mob));
+                BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString(), WorkerIndex.at(mob));
         level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), WorkSounds.LANYARD_ON.get(), SoundSource.NEUTRAL, 1, 1);
         WorkerLooks.hired(mob);
         com.coolfreeze23.headinajar.genetics.Directory.file(player, mob.getType(), com.coolfreeze23.headinajar.genetics.Directory.Stamp.HIRED);
         com.coolfreeze23.headinajar.Advance.grant(player, "non_human_resources");
-        com.coolfreeze23.headinajar.clarity.Memos.send(player, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_HIRE);
+        Memos.send(player, Memos.Memo.FIRST_HIRE);
         // 0.8.3: the first happy ghast on staff
-        com.coolfreeze23.headinajar.airship.AirFreight.hired(player, mob);
+        AirFreight.hired(player, mob);
         player.displayClientMessage(Component.translatable("message.headinajar.lanyard.hired", name(mob)), true);
         // 0.8.1: a creature the Talent Scout pointed out joins in better spirits
         com.coolfreeze23.headinajar.sniffer.TalentScout.hired(player, mob, f, fresh);
         // 0.8.2: hatched on site and hired within a day of growing up, it joins as an Associate
         com.coolfreeze23.headinajar.heritage.Hatchery.hired(level, mob, f, fresh);
         // 0.8.3: a graduate that shadowed a worker keeps the job it learned (the Graduate Scheme)
-        com.coolfreeze23.headinajar.airship.Graduates.hired(player, mob, f, fresh);
+        Graduates.hired(player, mob, f, fresh);
         // 0.8.4: a copper golem's Home Desk, its memo and Automation Is Coming (the Mailroom)
         com.coolfreeze23.headinajar.copper.Mailroom.hired(player, mob);
         d.status = "staff.headinajar.status.awaiting";
@@ -440,10 +451,10 @@ public final class Workforce {
                 f.paidThrough = Math.max(f.paidThrough, d.hiredDay);
                 f.lastDawn = Math.max(f.lastDawn, d.hiredDay);
             }
-            mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+            mob.setData(ModRegistry.STAFF, f);
         }
         WorkerIndex.get(level.getServer()).seen(employer, mob.getUUID(), f == null ? 0 : f.number,
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString(), WorkerIndex.at(mob));
+                BuiltInRegistries.ENTITY_TYPE.getKey(type).toString(), WorkerIndex.at(mob));
         d.status = "staff.headinajar.status.awaiting";
         WorkerLooks.changed(mob);
         return d;
@@ -457,14 +468,7 @@ public final class Workforce {
     public static void discharge(Mob mob) {
         WorkerData d = data(mob);
         if (d == null || !(mob.level() instanceof ServerLevel level)) return;
-        setDown(mob, d);
-        if (!d.card.isEmpty()) {
-            ItemStack card = d.card;
-            d.card = ItemStack.EMPTY;
-            if (!Sites.returnCard(level, d.clock, card)) mob.spawnAtLocation(card);
-        }
-        Sites.leave(level, d.clock, mob.getUUID());
-        WorkerIndex.get(level.getServer()).remove(d.employer, mob.getUUID());
+        clearAssignment(level, mob, d, mob::spawnAtLocation);
         Detail.depart(mob, d);
         d.dropTask();
         release(mob);
@@ -529,7 +533,7 @@ public final class Workforce {
             return true;
         }
         // 0.7.2: not during industrial action
-        if (com.coolfreeze23.headinajar.staff.Strikes.clockOf(mob) != null) {
+        if (Strikes.clockOf(mob) != null) {
             Refusals.deny(player, StaffShake.at(mob), "strike.let_go");
             return true;
         }
@@ -539,13 +543,13 @@ public final class Workforce {
             return true;
         }
         long now = player.serverLevel().getGameTime();
-        Map.Entry<UUID, Long> first = CONFIRM.get(player.getUUID());
-        if (first != null && first.getKey().equals(mob.getUUID()) && now - first.getValue() <= CONFIRM_TICKS) {
+        FirstPress first = CONFIRM.get(player.getUUID());
+        if (first != null && first.worker().equals(mob.getUUID()) && now - first.tick() <= CONFIRM_TICKS) {
             CONFIRM.remove(player.getUUID());
             letGo(player, mob);
             return true;
         }
-        CONFIRM.put(player.getUUID(), Map.entry(mob.getUUID(), now));
+        CONFIRM.put(player.getUUID(), new FirstPress(mob.getUUID(), now));
         player.displayClientMessage(Component.translatable("message.headinajar.let_go.confirm", name(mob)), true);
         player.serverLevel().playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1, 0.8f);
         return true;
@@ -562,28 +566,21 @@ public final class Workforce {
         // the badge comes off: the lanyard and Form 45-S to the employer, the Hard Hat with them
         give(to, new ItemStack(WorkRegistry.STAFF_LANYARD.get()));
         give(to, WorkRegistry.separationNotice(mob));
-        ItemStack head = mob.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+        ItemStack head = mob.getItemBySlot(EquipmentSlot.HEAD);
         if (head.is(WorkRegistry.HARD_HAT.get())) {
             give(to, head.copy());
-            mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+            mob.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         }
         // 0.8.4: the uniform it was issued comes back too (the Uniform Allowance)
         Uniforms.letGo(to, mob);
-        setDown(mob, d);
-        if (!d.card.isEmpty()) {
-            ItemStack card = d.card;
-            d.card = ItemStack.EMPTY;
-            if (!Sites.returnCard(level, d.clock, card)) give(to, card);
-        }
-        Sites.leave(level, d.clock, mob.getUUID());
-        WorkerIndex.get(level.getServer()).remove(d.employer, mob.getUUID());
+        clearAssignment(level, mob, d, card -> give(to, card));
         // the file: left, restructuring, and the Exit Interview
         StaffFile f = Staff.of(mob);
         if (f != null) {
             long day = Staff.day(level);
             f.left = new StaffFile.Left(day, why);
             f.note("left", day, why);
-            mob.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+            mob.setData(ModRegistry.STAFF, f);
             com.coolfreeze23.headinajar.staff.StaffEvents.exitInterview(level, mob, f, why, false);
         }
         to.displayClientMessage(Component.translatable("message.headinajar.let_go.lanyard", name(mob)), true);
@@ -601,9 +598,21 @@ public final class Workforce {
         LetGo.start(level, mob, d);
     }
 
+    /** Drop the carry, return the personal card to its rack if possible, then remove both roster entries. */
+    private static void clearAssignment(ServerLevel level, Mob mob, WorkerData d, Consumer<ItemStack> unreturnedCard) {
+        setDown(mob, d);
+        if (!d.card.isEmpty()) {
+            ItemStack card = d.card;
+            d.card = ItemStack.EMPTY;
+            if (!Sites.returnCard(level, d.clock, card)) unreturnedCard.accept(card);
+        }
+        Sites.leave(level, d.clock, mob.getUUID());
+        WorkerIndex.get(level.getServer()).remove(d.employer, mob.getUUID());
+    }
+
     /** Sets down what a worker carries, its tool and its pocket, at its feet. */
     public static void setDown(Mob mob, WorkerData d) {
-        com.coolfreeze23.headinajar.staff.work.jobs.Jobs.hideCarry(mob, d); // jobs: a fox's mouth, an allay's hand, an enderman's barrel
+        Jobs.hideCarry(mob, d); // jobs: a fox's mouth, an allay's hand, an enderman's barrel
         for (ItemStack s : d.carried) if (!s.isEmpty()) mob.spawnAtLocation(s);
         d.carried.clear();
         if (!d.tool.isEmpty()) mob.spawnAtLocation(d.tool);

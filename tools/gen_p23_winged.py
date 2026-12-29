@@ -24,13 +24,13 @@ CHUTE = 'golden_parachute'
 CHUTE_ART = os.path.join(mecha.ROOT, 'art', 'entity', CHUTE, f'{CHUTE}.bbmodel')
 
 REFUSALS = {
-    'mecha.talon.nothing': ('Nothing below to pick up. Fly low over it.', 'Nada embaixo para apanhar. Voe baixo sobre ele.'),
+    'mecha.talon.nothing': ('Nothing below to pick up. Fly low over your target.', 'Nada para pegar lá embaixo. Voe baixo sobre o alvo.'),
     'mecha.talon.grounded': ('Talons work from the air. Take off first.', 'As garras trabalham no ar. Decole antes.'),
     'mecha.talon.too_heavy': ('%s is over the airmail limit. Try something sheep-sized.',
                               '%s passa do limite aéreo. Tente algo do porte de uma ovelha.'),
     'mecha.talon.boss': ('%s is not airmail. Find another parcel.', '%s não é correio aéreo. Procure outra encomenda.'),
     'mecha.talon.exempt': ('%s is exempt from handling. Find another parcel.', '%s está isento de manuseio. Procure outra encomenda.'),
-    'mecha.talon.occupied': ('%s is riding or ridden. Unload it first.', '%s está montado ou com carona. Desembarque antes.'),
+    'mecha.talon.occupied': ('%s has a mount or a rider. Have them dismount first.', '%s tem montaria ou passageiro. Todos no chão primeiro.'),
     'mecha.talon.no_power': ('Not enough charge to grab. Recharge at the %s.', 'Carga insuficiente para agarrar. Recarregue no %s.'),
     'mecha.talon.venting': ('Venting heat. The talons wait for it to cool.', 'Expelindo calor. As garras esperam esfriar.'),
     'mecha.talon.busy': ('The talons are busy. Wait for them to finish.', 'As garras estão ocupadas. Espere terminarem.'),

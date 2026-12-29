@@ -163,7 +163,7 @@ public record Order(Optional<GlobalPos> clock, String job, List<Stop> stops, Lis
             else if (s.filter().isEmpty()) open.add(s);
         }
         if (!named.isEmpty()) return named;
-        List<Stop> out = new ArrayList<>(sorting ? rest : open);
+        List<Stop> out = sorting ? rest : open;
         out.addAll(sorting ? open : rest);
         return out;
     }

@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The kit machines' running particles: the few things that say "working" from ten blocks off, where a pixel of moving
- * part can't. A few a second per machine, none beyond 32 blocks, the flashes none under the photosensitive option.
+ * Adds Galvanic Pile and Saline Mixer particles within 32 blocks. Suppress flashes in photosensitive
+ * mode.
  */
 public final class MachineFx {
     private static final double RANGE = 32;
@@ -24,7 +24,7 @@ public final class MachineFx {
     public static void pileSpark(BlockEntity pile) {
         Level level = pile.getLevel();
         if (level == null || !near(pile) || LinkHud.photosensitive()) return;
-        Vec3 a = MachineKeyframes.world(pile, new Vec3(-1, 27, -5)), b = MachineKeyframes.world(pile, new Vec3(1, 27, -5));
+        Vec3 a = MachineKeyframes.locator(pile, "term_a"), b = MachineKeyframes.locator(pile, "term_b");
         Vec3 mid = a.lerp(b, 0.5);
         level.addParticle(ParticleTypes.END_ROD, mid.x, mid.y, mid.z, 0, 0.015, 0);
         level.addParticle(ParticleTypes.END_ROD, mid.x, mid.y + 0.04, mid.z, (level.random.nextDouble() - 0.5) * 0.02, 0.03, (level.random.nextDouble() - 0.5) * 0.02);
@@ -56,7 +56,7 @@ public final class MachineFx {
     public static void mixerDrip(BlockEntity mixer, boolean stream) {
         Level level = mixer.getLevel();
         if (level == null || !near(mixer)) return;
-        Vec3 p = MachineKeyframes.world(mixer, new Vec3(-2, 9, -3.5));
+        Vec3 p = MachineKeyframes.locator(mixer, "spout");
         ParticleOptions type = stream ? ParticleTypes.FALLING_WATER : ParticleTypes.DRIPPING_WATER;
         level.addParticle(type, p.x, p.y, p.z, 0, 0, 0);
     }

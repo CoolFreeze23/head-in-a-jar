@@ -8,11 +8,13 @@ Run these playtests on a local copy of Head in a Jar for Minecraft Java 1.21.1. 
 
 | Session | Give the tester | Evidence required |
 | --- | --- | --- |
-| Survival | Normal survival, standard initial inventory and all in-game help | Within 30 minutes, take a Surgical Steel ingot, find the Separation Chair recipe, explain how to get its next parts. |
+| Survival | Normal survival, standard initial inventory and all in-game help | Within 30 minutes, take a Surgical Steel ingot, find the Separation Chair recipe and explain how to get the next parts. |
 | No handbook | Identical opening, written and Patchouli handbooks closed | Same milestones. Advancements, recipes, tooltips and the world remain available. |
 | Workshop | A separate survival world with two chests of raw materials and ordinary tools | Within 20 minutes, sign, separate, change control, fit a module and demonstrate what it does. |
 
-Keep this page away from the testers. Run three new players with separate memories. The two survival worlds use the same seed, preset, time and initial spawn. Spawn radius returns to ten before play. The workshop uses a flat daylight scene with mob spawning disabled. It tests understanding and interaction, so exclude its times from survival estimates.
+Give each session to a different first-time player. Send only the neutral tester brief so the milestones stay a surprise.
+
+Match the seed, preset, time and starting position in the two survival worlds. Reset the spawn radius to ten before play. Keep workshop times separate. The flat, daylight workshop has mob spawning disabled so players can focus on the controls.
 
 ### Split the work
 
@@ -152,7 +154,7 @@ Run [ponder-qc.txt](ponder-qc.txt) as the smoke script with `-Dheadinajar.smoke.
 - In the report, check both `PONDER SCAN` and `PONDER MOTION SCAN`. The first checks native routes. The second replays movement one tick at a time. Inspect the raw trajectories for physical contact, heading and a zero stride after each stop. A wheel-supported jar rides above its bare collision box.
 - The rest uses `ponderstage ITEM SCENE STEP OFFSET` to seek from a zero-based step, then `pondergrab SCENE` to verify the active chapter and capture a frame. This gives one image per item and tour for visual review. Keep this separate from held-W coverage.
 - For every caption, run `python tools/playtest/ponder_all.py path/to/new-scenario.txt` after regenerating the guide. Run that scenario with the same client settings. Match each `pondergrab SCENE NUMBER` to a unique `qc_SCENE_NUMBER.png` and check the end marker. These are sampled stills. Use the moving sequences to check foot contact and timing.
-- Hover the chapter count to check the active page, titles and bound navigation keys. The walkthrough follows the first Related icon from Dispatch into Staff Lanyard. Check both the screen and the matching `PONDER OPEN` line.
+- Hover over the chapter count to check the active page, titles and bound navigation keys. The walkthrough follows the first Related icon from Dispatch into Staff Lanyard. Check both the screen and the matching `PONDER OPEN` line.
 - Review the six pig strips and Spider Walker at normal speed and frame by frame. Watch the snout at both barrels, the load on the back, the whistle icon during Follow, and the feet through the wall transition. The recorder runs concurrently with the script, so keep the waits following each `frames` command.
 
 ### Recipe navigation regression

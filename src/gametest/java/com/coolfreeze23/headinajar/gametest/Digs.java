@@ -11,21 +11,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
- * 0.8.2: archaeology for tests. A suspicious block filled from a vanilla archaeology table (as worldgen fills it), or
- * holding a given find, and a brushing done the way a player's brush does it (ten strokes, ten ticks apart).
+ * Archaeology fixtures use vanilla loot tables and a fixed seed. Brush strokes are ten game ticks apart.
  */
 final class Digs {
     private Digs() {
     }
 
-    /** Suspicious sand or gravel at {@code at} (relative), filled from {@code minecraft:archaeology/<table>}. */
+    /**
+     * Place suspicious sand or gravel at a relative position and assign the vanilla archaeology loot table.
+     */
     static BrushableBlockEntity site(GameTestHelper h, BlockPos at, Block block, String table) {
         h.setBlock(at, block);
         BrushableBlockEntity be = (BrushableBlockEntity) h.getBlockEntity(at);
-        be.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("archaeology/" + table)), 12345L);
+        var id = ResourceLocation.withDefaultNamespace("archaeology/" + table);
+        be.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, id), 12345L);
         be.setChanged();
         return be;
     }
@@ -39,26 +40,26 @@ final class Digs {
     }
 
     /**
-     * Brushes the block at {@code at} (relative) to the end, from above, by {@code player}: returns whether it completed
-     * (the block turned to plain sand or gravel). Done at once, with brush times ten ticks apart, as vanilla counts them.
+     * Brush from above until the block clears or ten strokes have run. All calls happen in one test tick.
+     * Their timestamps advance by ten ticks per stroke to satisfy the vanilla brush cooldown.
      */
     static boolean brushOut(GameTestHelper h, BlockPos at, Player player) {
         if (!(h.getBlockEntity(at) instanceof BrushableBlockEntity be)) return false;
-        long t = h.getLevel().getGameTime();
+        long firstStroke = h.getLevel().getGameTime();
         for (int i = 0; i < 10; i++) {
-            if (be.brush(t + 10L * i, player, Direction.UP)) return true;
+            if (be.brush(firstStroke + 10L * i, player, Direction.UP)) return true;
         }
         return false;
     }
 
-    /** Whether a suspicious block still stands at {@code at} with its find in it (a table not yet rolled, or an item). */
+    /** A find is intact if the block still holds the item or its unrolled loot table. */
     static boolean intact(GameTestHelper h, BlockPos at) {
         if (!(h.getBlockEntity(at) instanceof BrushableBlockEntity be)) return false;
         if (!be.getItem().isEmpty()) return true;
         return be.saveWithoutMetadata(h.getLevel().registryAccess()).contains("LootTable");
     }
 
-    /** The find a block holds now (empty while its table is not rolled). */
+    /** Return the current find, or an empty stack if the table has yet to roll. */
     static ItemStack held(GameTestHelper h, BlockPos at) {
         return h.getBlockEntity(at) instanceof BrushableBlockEntity be ? be.getItem() : ItemStack.EMPTY;
     }

@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Attack while holding the whistle. Fighters go for your target.$(br2)Cats, wolves, parrots and foxes keep you company instead.$(br2)No detail follows you through portals.",
+      "text": "Attack while holding the whistle. Fighters go for your target.$(br2)Cats, wolves, parrots and foxes keep you company instead.$(br2)Your crew stays behind when you cross a portal.",
       "title": "Point and send"
     },
     {

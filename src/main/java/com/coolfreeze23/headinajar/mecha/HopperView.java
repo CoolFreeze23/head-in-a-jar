@@ -4,9 +4,8 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import net.minecraft.util.Mth;
 
 /**
- * What a client works out for itself about an animated mecha it draws, frame by frame: how fast it really moves, how
- * far into its walk it is, when it left the ground and landed, how fast its body turns, when an arm button went down
- * and up. Everything else the clips need is synced state on the entity. Plain arithmetic, no client classes.
+ * Tracks measured speed, gait phase, ground contact, turn rate and arm input edges between frames. Other clip
+ * inputs come from the synced entity. Keep this calculation independent of client classes.
  */
 public final class HopperView {
     /** The Hopper's walk design speed, blocks a tick, and its limp's (each frame's are in {@link MechaRig}). */
@@ -100,17 +99,19 @@ public final class HopperView {
         double dt = Double.isNaN(lastNow) ? 0 : Mth.clamp(now - lastNow, 0, 5);
         lastNow = now;
         lastDt = dt;
-        double measured = Math.sqrt(Mth.square(m.getX() - m.xo) + Mth.square(m.getZ() - m.zo));
-        speed += (measured - speed) * (1 - Math.exp(-dt * 10 / 20.0));
+        double dx = m.getX() - m.xo, dz = m.getZ() - m.zo;
+        double measured = Math.sqrt(Mth.square(dx) + Mth.square(dz));
+        double smoothing = 1 - Math.exp(-dt * 10 / 20.0);
+        speed += (measured - speed) * smoothing;
         if (speed < 1e-4) speed = 0;
         MechaRig rig = HopperAnimation.rig(m);
         // the phase wraps at a whole number of every walk's cycles, so switching walks or carrying never jumps the feet
-        walkPhase = (walkPhase + dt * Mth.clamp(speed / rig.walkDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
-        limpPhase = (limpPhase + dt * Mth.clamp(speed / rig.limpDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
+        walkPhase = MechaRig.Clip.advance(walkPhase, dt, speed, rig.walkDesign);
+        limpPhase = MechaRig.Clip.advance(limpPhase, dt, speed, rig.limpDesign);
         float yawRad = m.yBodyRot * Mth.DEG_TO_RAD;
-        double along = (m.getX() - m.xo) * -Mth.sin(yawRad) + (m.getZ() - m.zo) * Mth.cos(yawRad);
-        forward += (along - forward) * (1 - Math.exp(-dt * 10 / 20.0));
-        if (rig.backDesign > 0) backPhase = (backPhase + dt * Mth.clamp(speed / rig.backDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
+        double along = dx * -Mth.sin(yawRad) + dz * Mth.cos(yawRad);
+        forward += (along - forward) * smoothing;
+        if (rig.backDesign > 0) backPhase = MechaRig.Clip.advance(backPhase, dt, speed, rig.backDesign);
         if (rig.climbs) climb.advance(dt, rig.climbDesign);
         if (rig.wheels != null) {
             boolean drifting = HopperAnimation.drifting(m, wheels);
@@ -120,7 +121,7 @@ public final class HopperView {
         if (lastSpeed > WALKING && speed <= WALKING) stopLean = 1;
         stopLean = (float) Math.max(0, stopLean - dt / 8);
         lastSpeed = speed;
-        if (rig.flies()) fly(m, rig, now, dt);
+        if (rig.flies()) fly(m, now, dt, smoothing);
         long tick = (long) Math.floor(now);
         if (tick != lastTick) {
             lastTick = tick;
@@ -155,9 +156,9 @@ public final class HopperView {
      * within two blocks while coming down), and the roll (2.5 x the turn rate, at most 30 degrees) and pitch (60 x the
      * sink rate, -20 to 15) on the whole machine in flight, chased at k 8.
      */
-    private void fly(MechaEntity m, MechaRig rig, double now, double dt) {
+    private void fly(MechaEntity m, double now, double dt, double smoothing) {
         double measuredY = m.getY() - m.yo;
-        vy += (measuredY - vy) * (1 - Math.exp(-dt * 10 / 20.0));
+        vy += (measuredY - vy) * smoothing;
         double rate = Mth.clamp(0.7 + 0.6 * (vy / 0.12) + 0.3 * (speed / MechaFrame.FLIGHT_SPEED), 0.5, 1.8);
         flapRate += (rate - flapRate) * (1 - Math.exp(-dt * 6 / 20.0));
         flapPhase = (flapPhase + dt * flapRate) % MechaRig.PHASE_WRAP;

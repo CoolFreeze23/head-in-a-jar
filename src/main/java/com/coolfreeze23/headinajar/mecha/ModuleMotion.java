@@ -9,14 +9,11 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Map;
 
 /**
- * Which of its own clips a fitted module plays, at which tick, and whether its working lights are on, chosen every
- * frame from what every client already has: the arm buttons (the synced arm byte), the battery, heat and vent, the hit
- * time, the module's last one-off action ({@link MechaEntity#actAt}), the machine's motion as this client measures it
- * ({@link HopperView}), and whether anyone is aboard. Never a one-shot trigger a late arrival would miss. Pure
- * arithmetic: the drawing is the client's ({@code client/ModuleLayer}).
- * <p>
- * A machine drawn as parked, or beyond {@link #NEAR} blocks, shows every module at rest: its {@code idle} clip where it
- * has one (a folded shield, a closed hatch, a flame out), else its model as built.
+ * Computes module clips and working lights from synced state and {@link HopperView} motion. Use {@link
+ * MechaEntity#actAt} for one-off actions so a late observer can seek to the current tick.
+ *
+ * <p>Parked frames and frames beyond {@link #NEAR} blocks use the idle clip when present, otherwise the base
+ * model.
  */
 public final class ModuleMotion {
     /** Module motion is drawn within this many blocks of the camera; farther, modules hold their rest pose. */
@@ -85,14 +82,12 @@ public final class ModuleMotion {
         return switch (module.slot) {
             case ARM -> arm(m, s, slot - frame.firstIndex(MechaModule.Slot.ARM), module, now);
             case LEGS -> legs(m, s, slot, module, now, piloted, powered, v);
-            case BACK -> back(m, s, slot, module, now, powered, v);
+            case BACK -> back(m, s, slot, module, now, v);
             case CORE -> powered ? at("sustain", now, false) : rest(module);
-            case TORSO -> torso(m, s, slot, module, now, piloted, powered);
+            case TORSO -> torso(m, module, now, powered);
             case SENSOR -> sensor(m, s, slot, module, now, powered);
         };
     }
-
-    // --- arms ---------------------------------------------------------------------------------------------------
 
     /** The arm button's state for this side, kept per machine: the last press (never forgotten) and the release. */
     private static boolean held(MechaEntity m, State s, int side, double now) {
@@ -113,8 +108,7 @@ public final class ModuleMotion {
             // the drill's bit is spun by the renderer from its working speed, coasting down after
             case DRILL -> rest(module);
             case CHAINSAW, HARVESTER -> held ? at("spin", t, false) : rest(module);
-            case TRACTOR_BEAM -> held ? at("sustain", t, true) : rest(module);
-            case FLAMETHROWER, WELDING_TORCH -> held ? at("sustain", t, true) : rest(module);
+            case TRACTOR_BEAM, FLAMETHROWER, WELDING_TORCH -> held ? at("sustain", t, true) : rest(module);
             case RIVET_GUN -> repeat(module, "recoil", s, side, held, now);
             case EXCAVATOR_SCOOP -> repeat(module, "strike", s, side, held, now);
             case HYDRAULIC_FIST, HEMO_SYRINGE -> {
@@ -216,8 +210,6 @@ public final class ModuleMotion {
         return 1 - (t - out - 2) / reel;
     }
 
-    // --- the rest -----------------------------------------------------------------------------------------------
-
     /**
      * A module that comes out while {@code on} and goes away again: {@code deploy} from the moment it turned on (then
      * {@code loop}, or the deploy's last frame), {@code retract} from the moment it turned off (or the deploy run
@@ -268,10 +260,11 @@ public final class ModuleMotion {
         return back < deploy ? at("deploy", deploy - back, false) : rest(module);
     }
 
-    /** The frame's step length in ticks (half its walk cycle), for dressings that move once a step. */
-    private static double step(MechaEntity m) {
+    /** Progress through one step (half a walk cycle), for modules that move once per step. */
+    private static double stepProgress(MechaEntity m, double phase) {
         MechaRig rig = MechaRig.of(m.frame());
-        return rig == null ? 12 : rig.walk(m.heldId() >= 0).length() / 2.0;
+        double step = rig == null ? 12 : rig.walk(m.heldId() >= 0).length() / 2.0;
+        return (phase % step) / step;
     }
 
     private static boolean walking(HopperView v) {
@@ -282,20 +275,20 @@ public final class ModuleMotion {
         double phase = v.walkPhase();
         return switch (module) {
             // once a step, the ram strokes and the damper rides its rod
-            case HYDRAULIC_LEGS -> walking(v) ? at("pump", (phase % step(m)) / step(m) * len(module, "pump"), false) : rest(module);
+            case HYDRAULIC_LEGS -> walking(v) ? at("pump", stepProgress(m, phase) * len(module, "pump"), false) : rest(module);
             case SPRING_HEELS -> once(module, "burst", now - v.jumpAt);
             case ANCHOR_CLAMPS -> toggle(module, s, slot, piloted && m.getFirstPassenger().isShiftKeyDown(), now, null, 0, false);
             case AQUA_FINS -> piloted ? at("idle", now * (m.isInWater() ? 2 : 1), false) : rest(module);
             case SPRINT_SERVOS, LAVA_TREADS -> walking(v) ? at("spin", phase, false) : rest(module);
             case STILTS -> toggle(module, s, slot, piloted, now, null, 0, false);
             case ARACHNID_LEGS -> toggle(module, s, slot, piloted, now, walking(v) || m.horizontalCollision ? "sustain" : null,
-                    (phase % step(m)) / step(m) * len(module, "sustain"), false);
+                    stepProgress(m, phase) * len(module, "sustain"), false);
             case HOVER_SKIRT -> toggle(module, s, slot, powered, now, "spin", now, powered);
             default -> rest(module);
         };
     }
 
-    private static Pose back(MechaEntity m, State s, int slot, MechaModule module, double now, boolean powered, HopperView v) {
+    private static Pose back(MechaEntity m, State s, int slot, MechaModule module, double now, HopperView v) {
         boolean rising = !m.onGround() && m.getY() > m.yo + 0.01;
         return switch (module) {
             // the jets' pods and pilot lamps are worked by the renderer from the burst event
@@ -332,7 +325,7 @@ public final class ModuleMotion {
         };
     }
 
-    private static Pose torso(MechaEntity m, State s, int slot, MechaModule module, double now, boolean piloted, boolean powered) {
+    private static Pose torso(MechaEntity m, MechaModule module, double now, boolean powered) {
         long hit = m.hitAt();
         double sinceHit = hit < 0 ? 1e9 : now - hit / 2;
         return switch (module) {

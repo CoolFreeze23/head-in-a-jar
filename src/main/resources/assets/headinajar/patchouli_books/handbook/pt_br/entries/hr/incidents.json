@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Com menos de 10%% de vida no mecha, o Paraquedas Dourado ejeta o piloto.$(br2)Perda total ejeta, fere o vidro e salva uns 50%% dos módulos.$(br2)$(l)Agora$() Use um Remendo de Vidro.",
+      "text": "Com menos de 10%% de vida no mecha, o Paraquedas Dourado ejeta o piloto.$(br2)Na perda total, há ejeção e dano ao vidro. Restam uns 50%% dos módulos.$(br)$(l)Reparo$()$(br)Use um Remendo de Vidro.",
       "title": "0311 · Perda total"
     },
     {

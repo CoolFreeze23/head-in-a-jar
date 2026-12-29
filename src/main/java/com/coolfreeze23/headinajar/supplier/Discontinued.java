@@ -137,14 +137,16 @@ public final class Discontinued {
     }
 
     /**
-     * Sends the memo listing this employer's seconded staff, if any, and clears them from the register. Waits (and keeps
-     * them) while another memo has the reader's minute, so the list is never lost in a queue at logout.
+     * Lists the employer's missing staff and hosts. Leave their names in the register until the memo can go out
+     * immediately, so logging out with another memo on screen cannot lose the list.
      */
     public static boolean tell(ServerPlayer player) {
         if (player instanceof net.neoforged.neoforge.common.util.FakePlayer) return false;
         file(player.server);
-        if (Register.get(player.server).waiting(player.getUUID()) == 0 || !Memos.canSendNow(player)) return false;
-        List<String> lines = Register.get(player.server).release(player.getUUID());
+        Register register = Register.get(player.server);
+        UUID employer = player.getUUID();
+        if (register.waiting(employer) == 0 || !Memos.canSendNow(player)) return false;
+        List<String> lines = register.release(employer);
         if (lines.isEmpty()) return false;
         MutableComponent list = Component.empty();
         int shown = Math.min(lines.size(), MAX_NAMES);
@@ -179,15 +181,15 @@ public final class Discontinued {
 
         /** The lines waiting for an employer, removed. */
         public List<String> release(UUID employer) {
-            List<String> l = waiting.remove(employer);
-            if (l != null) setDirty();
-            return l == null ? List.of() : l;
+            List<String> lines = waiting.remove(employer);
+            if (lines == null) return List.of();
+            setDirty();
+            return lines;
         }
 
-        /** How many wait for an employer (tests). */
+        /** How many lines are waiting for this employer. */
         public int waiting(UUID employer) {
-            List<String> l = waiting.get(employer);
-            return l == null ? 0 : l.size();
+            return waiting.getOrDefault(employer, List.of()).size();
         }
 
         @Override

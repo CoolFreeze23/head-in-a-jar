@@ -51,7 +51,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -59,27 +58,18 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * 0.8.2, the Fossil Record (2.8): one completed brushing in 15 at one of the six archaeology sites gives a Fossilised
- * Sample beside the find (never at a block with no site); the site's table of creatures, and the zombie horse only
- * where the supplier's Mounts of Mayhem id is not registered; the Centrifuge's 12 s, 3,000 FE spin; reading a fossil
- * fraction files a [REDACTED] cell by hand and earns Off the Books; the Printer and the syringe refuse; Big Boned and
- * Mirror Image on a host and a mecha; and nothing an older world had changes by a number.
+ * Fossilised Samples can drop alongside ordinary archaeology finds. Check site-specific species, the
+ * optional Mounts of Mayhem marker, Centrifuge costs, [REDACTED] entries and the fossil genes.
+ * A Centrifuge from an older world still has to process blood at its original cost and speed.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FossilRecordGameTests {
     private static final BlockPos AT = new BlockPos(3, 2, 3);
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
 
     private static List<ItemEntity> dropped(GameTestHelper h, BlockPos at) {
         return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(at).above()).inflate(0.5));
@@ -101,7 +91,7 @@ public class FossilRecordGameTests {
         return f;
     }
 
-    // --- the find ----------------------------------------------------------------------------------------------------
+    // The find
 
     /** The rule: one in 15 for a fossil, one in 20 for a rare creature, by the level's random (30,000 seeded rolls). */
     @GameTest(template = "platform")
@@ -142,7 +132,7 @@ public class FossilRecordGameTests {
         h.assertTrue(FossilRecord.site(fossil) == Excavation.Site.DESERT_WELL, "the fossil's site: " + FossilRecord.site(fossil));
         h.assertValueEqual(FossilRecord.finder(fossil), GeneArchive.key(p), "the fossil's finder");
         h.assertTrue(Memos.told(p, Memos.Memo.FOSSIL) == 1, "no memo for the first fossil");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** A miss gives only the find; a block with no site (placed by hand, or emptied before 0.8.2) or another table never gives one. */
@@ -179,7 +169,7 @@ public class FossilRecordGameTests {
         return tag;
     }
 
-    // --- the species ---------------------------------------------------------------------------------------------
+    // The species
 
     /** Each site's table: everything a fossil gives is the site's; the rare ones turn up; the trail ruins' team rule. */
     @GameTest(template = "platform")
@@ -242,7 +232,7 @@ public class FossilRecordGameTests {
         h.succeed();
     }
 
-    // --- the spin ------------------------------------------------------------------------------------------------
+    // Centrifuge processing
 
     /** 12 s and 3,000 FE: a fossil fraction of quality 30 to 50 of a site's creature, the glass back, Carbon Dated for its team. */
     @GameTest(template = "platform", timeoutTicks = 60)
@@ -270,8 +260,8 @@ public class FossilRecordGameTests {
                 "a desert fossil gave " + GeneticsItems.species(dna));
         h.assertTrue(c.items().getStackInSlot(2).is(Items.GLASS_BOTTLE) && c.items().getStackInSlot(0).isEmpty(), "no glass back, or the fossil is still in");
         h.assertValueEqual(c.energy().getEnergyStored(), 10_000 - FossilRecord.SPIN_FE, "energy left");
-        h.assertTrue(SawTableGameTests.earned(h, p, FossilRecord.CARBON_DATED), "no Carbon Dated for the finder's team");
-        SawTableGameTests.done(h, p);
+        h.assertTrue(TestPlayers.earned(h, p, FossilRecord.CARBON_DATED), "no Carbon Dated for the finder's team");
+        TestPlayers.done(h, p);
     }
 
     /** An old world's Centrifuge (no fossil, no pending fraction saved) spins blood exactly as before: 8 s, 19 FE a tick. */
@@ -288,7 +278,7 @@ public class FossilRecordGameTests {
         ItemStack dna = c.items().getStackInSlot(1);
         h.assertTrue(GeneticsItems.species(dna) == EntityType.COW && GeneticsItems.quality(dna) == 64 && !FossilRecord.fossil(dna), "the cow's fraction changed: " + dna);
         h.assertValueEqual(c.energy().getEnergyStored(), 10_000 - LabMachines.Centrifuge.TICKS * LabMachines.Centrifuge.FE_PER_TICK, "energy left");
-        // the gene ordinals the Splicer syncs: the old ones never move, the fossil genes come last
+        // The Splicer syncs ordinals. Keep both fossil genes immediately after Fetch.
         h.assertValueEqual(Gene.FETCH.ordinal(), 88, "Fetch's ordinal");
         h.assertValueEqual(Gene.BIG_BONED.ordinal(), 89, "Big Boned's ordinal");
         h.assertValueEqual(Gene.MIRROR_IMAGE.ordinal(), 90, "Mirror Image's ordinal");
@@ -306,11 +296,11 @@ public class FossilRecordGameTests {
         }
         ItemStack fraction = FossilRecord.spin(FossilRecord.sample(Excavation.Site.TRAIL_RUINS, p), server, key, second());
         h.assertTrue(fraction != null && GeneticsItems.species(fraction) == EntityType.WOLF, "the team's one unsampled land creature was not chosen: " + fraction);
-        h.assertValueEqual(GeneticsItems.quality(fraction), 31, "quality");
-        SawTableGameTests.done(h, p);
+        h.assertValueEqual(GeneticsItems.quality(fraction), 31, "Quality of the team's wolf fraction from trail ruins");
+        TestPlayers.done(h, p);
     }
 
-    // --- reading and refusing ----------------------------------------------------------------------------------------
+    // Reading fossil fractions and refusing invalid samples
 
     /** Read by hand, a giant's fossil fraction files its [REDACTED] cell in the caller's name, earns Off the Books, and brings the memo. */
     @GameTest(template = "platform")
@@ -325,10 +315,10 @@ public class FossilRecordGameTests {
         Directory.Book book = Directory.get(h.getLevel().getServer()).book(GeneArchive.key(p));
         h.assertTrue(book.has(Directory.Stamp.SAMPLED, FossilRecord.GIANT), "the giant was not filed");
         h.assertValueEqual(book.filedBy().get(FossilRecord.GIANT), p.getGameProfile().getName(), "who filed the giant");
-        h.assertTrue(SawTableGameTests.earned(h, p, "off_the_books"), "no Off the Books for a [REDACTED] cell");
+        h.assertTrue(TestPlayers.earned(h, p, "off_the_books"), "no Off the Books for a [REDACTED] cell");
         h.assertTrue(GeneArchive.get(h.getLevel().getServer()).readout(GeneArchive.key(p), Gene.BIG_BONED) > 0, "Big Boned was not read");
         h.assertTrue(Memos.told(p, Memos.Memo.BIG_BONED) == 1, "no memo for the first giant");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** The Body Printer will not print a fossil fraction; the same creature's ordinary fraction is not refused for it. */
@@ -365,11 +355,11 @@ public class FossilRecordGameTests {
             p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             syringe.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
             h.assertValueEqual(Refusals.lastDelivered(p), "gene.syringe_air", "the syringe alone still says what it is for");
-            SawTableGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 
-    // --- the genes -----------------------------------------------------------------------------------------------
+    // The genes
 
     private static Serum serum(Gene gene) {
         return new Serum(List.of(new Serum.Entry(gene, 1f)), 100);
@@ -421,7 +411,7 @@ public class FossilRecordGameTests {
         GeneEffects.tick(m);
         h.assertTrue(Math.abs(m.getAttributeValue(Attributes.MAX_HEALTH) - (mHealth + GeneNumbers.BIG_BONED_HEALTH)) < 1e-4, "a mecha's health in full");
         h.assertTrue(Math.abs(MechaLogic.riddenSpeed(m) - pace * (1 + GeneNumbers.BIG_BONED_SLOW)) < 1e-4, "a mecha's pace " + MechaLogic.riddenSpeed(m) + " from " + pace);
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** Mirror Image on a host: two images, the hostile after its rider turns on them, a newcomer too; 12 s cooldown; gone in 5 s. */
@@ -452,7 +442,7 @@ public class FossilRecordGameTests {
             h.assertTrue(h.getLevel().getEntitiesOfClass(MirrorImage.class, new AABB(h.absolutePos(FLOOR)).inflate(12)).isEmpty(), "an image entity is left");
             zombie.discard();
             late.discard();
-            SawTableGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 

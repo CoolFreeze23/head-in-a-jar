@@ -5,10 +5,9 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * The mix of the mod's looping sounds, decided once a tick from what every machine, jar and link wants heard: identical
- * loops near each other are grouped into one (a room of ten Centrifuges is one whine, a little louder, not ten), and at
- * most {@link #MAX_AUDIBLE} groups are heard, the loudest-and-nearest first; the rest are faded out. Pure arithmetic with
- * no client classes, so the client's loop player ({@code client.fx.SoundLoops}) and the tests use the same rule.
+ * Group similar loops once per tick. The client fades out all but {@link #MAX_AUDIBLE} groups,
+ * ranked by volume and distance from the listener. Keep the mix independent of client classes
+ * so tests and {@code client.fx.SoundLoops} use the same rules.
  */
 public final class LoopMix {
     public static final int MAX_AUDIBLE = 6;
@@ -81,10 +80,19 @@ public final class LoopMix {
             return (float) (pitchSum / count);
         }
 
-        double distanceTo(double x, double y, double z) {
+        private double distanceSquared(double x, double y, double z) {
             if (relative) return 0;
             double dx = x() - x, dy = y() - y, dz = z() - z;
-            return Math.sqrt(dx * dx + dy * dy + dz * dz);
+            return dx * dx + dy * dy + dz * dz;
+        }
+
+        double distanceTo(double x, double y, double z) {
+            return Math.sqrt(distanceSquared(x, y, z));
+        }
+
+        private boolean accepts(Want source, int pitchBucket) {
+            return sound.equals(source.sound) && bucket == pitchBucket && relative == source.relative
+                    && distanceSquared(source.x, source.y, source.z) < GROUP_RADIUS * GROUP_RADIUS;
         }
 
         /** Loudness times nearness: what decides which six are heard. */
@@ -104,18 +112,20 @@ public final class LoopMix {
         List<Group> groups = new ArrayList<>();
         for (Want w : wants) {
             if (w.volume <= 0) continue;
-            int b = bucket(w.pitch);
-            Group into = null;
-            for (Group g : groups) {
-                if (!g.sound.equals(w.sound) || g.bucket != b || g.relative != w.relative) continue;
-                double dx = g.x() - w.x, dy = g.y() - w.y, dz = g.z() - w.z;
-                if (w.relative || dx * dx + dy * dy + dz * dz < GROUP_RADIUS * GROUP_RADIUS) {
-                    into = g;
+            int pitchBucket = bucket(w.pitch);
+            Group match = null;
+            // Join the first matching group. Each new source updates its centre for the next search.
+            for (Group group : groups) {
+                if (group.accepts(w, pitchBucket)) {
+                    match = group;
                     break;
                 }
             }
-            if (into == null) groups.add(into = new Group(w.sound, b, w.relative));
-            into.add(w);
+            if (match == null) {
+                match = new Group(w.sound, pitchBucket, w.relative);
+                groups.add(match);
+            }
+            match.add(w);
         }
         groups.sort((a, c) -> Double.compare(c.priority(ex, ey, ez), a.priority(ex, ey, ez)));
         for (int i = 0; i < groups.size(); i++) groups.get(i).audible = i < MAX_AUDIBLE;

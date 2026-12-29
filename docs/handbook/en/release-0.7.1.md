@@ -4,8 +4,7 @@
 
 [New](#new) · [Fixed](#fixed) · [Updating](#updating)
 
-Put a jarred head on a headless body with the Secondment Collar, and the head drives the body as a member of your
-staff: the head brings the skills, the body brings the hardware.
+Fit a Secondment Collar to a headless body, then attach a Jarred Head. The new employee brings the head’s skills to work in the borrowed body.
 
 ## New
 

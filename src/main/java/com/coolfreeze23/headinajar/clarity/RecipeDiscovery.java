@@ -41,11 +41,6 @@ public final class RecipeDiscovery {
             "speaker_grille", "spider_legs", "suction_cups", "water_jet", "wheels",
             "body_recall_beacon", "cortex_coprocessor", "hub_antenna", "life_sign_monitor");
 
-    private static boolean earned(ServerPlayer player, String name) {
-        var holder = player.server.getAdvancements().get(HeadInAJar.id(name));
-        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
-    }
-
     // The gantry and its plating are workshop recipes. Building one must never require already having placed it.
     private static boolean available(String id, boolean steel, boolean separated, boolean gantry) {
         if (START.contains(id)) return true;
@@ -74,7 +69,7 @@ public final class RecipeDiscovery {
     public static void sync(OnDatapackSyncEvent event) {
         event.getRelevantPlayers().forEach(player -> {
             // A returning jar owner may have completed Head Start before the controls tab existed.
-            if (earned(player, "separated") && !earned(player, "jar_life")) {
+            if (AdvancementGuide.earned(player, "separated") && !AdvancementGuide.earned(player, "jar_life")) {
                 var tab = player.server.getAdvancements().get(HeadInAJar.id("jar_life"));
                 if (tab != null) player.getAdvancements().award(tab, "done");
             }
@@ -134,10 +129,10 @@ public final class RecipeDiscovery {
     }
 
     private static void discover(ServerPlayer player, boolean initialSync) {
-        boolean separated = earned(player, "separated") || FormActions.state(player).form() != Form.BODY;
-        boolean assembled = earned(player, "assembled");
-        boolean gantry = assembled || earned(player, "gantry") || earned(player, "workshop/gantry");
-        boolean steel = separated || gantry || earned(player, "steel");
+        boolean separated = AdvancementGuide.earned(player, "separated") || FormActions.state(player).form() != Form.BODY;
+        boolean assembled = AdvancementGuide.earned(player, "assembled");
+        boolean gantry = assembled || AdvancementGuide.earned(player, "gantry") || AdvancementGuide.earned(player, "workshop/gantry");
+        boolean steel = separated || gantry || AdvancementGuide.earned(player, "steel");
         var pending = new HashSet<ResourceLocation>();
         var learned = new HashSet<ResourceLocation>();
         workshops(player, separated, assembled, pending, learned);

@@ -44,14 +44,14 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The rules that keep a living worker a worker: everything vanilla still runs outside the mob's own AI (picking up and
- * breaking, teleporting, burning, converting, choosing targets, trampling, dropping) answered for staff, and the death
- * of a worker (everything it held dropped once, the Exit Interview, the colleagues' grief).
+ * Handle events that still reach employees while their vanilla AI is idle, including
+ * targeting, trampling and conversion. On death, drop carried items once, record the
+ * Exit Interview and apply the morale loss to nearby colleagues.
  */
 public final class WorkRules {
     /** How close to its own clock a worker stands under the awning (no sun, no rain). */
     public static final int AWNING = 2;
-    /** A death is felt by the dead worker's colleagues this close, this much (rel60's morale). */
+    /** Radius in blocks and morale change for colleagues who lose a co-worker. */
     public static final int GRIEF_RANGE = 16, GRIEF = -5;
     /** A player's Hard Hat takes a third off a falling block's blow, after vanilla's helmet quarter: half in all. */
     public static final float PLAYER_HAT = 0.667f;
@@ -198,13 +198,13 @@ public final class WorkRules {
         }
     }
 
-    /** The dead worker's leavings join its drops (or, when another rule cancels the drops, fall where it died). */
     /** A nonstandard kill may bypass the ordinary LivingDropsEvent altogether. */
     public static void finishDeath(LivingEntity dead) {
         List<ItemStack> out = LEAVINGS.remove(dead);
         if (out != null) for (ItemStack s : out) dead.spawnAtLocation(s);
     }
 
+    /** The dead worker's leavings join its drops (or, when another rule cancels the drops, fall where it died). */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void drops(LivingDropsEvent event) {
         List<ItemStack> out = LEAVINGS.remove(event.getEntity());

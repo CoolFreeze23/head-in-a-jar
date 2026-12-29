@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * The Nudge: what a bare jar (no Manipulator Arm) is told when it reaches for something. The line depends on what it
- * reached for. Shared by the client, which cancels most of these clicks before they are sent, and the server.
+ * Choose the hint for a jar without a Manipulator Arm. Most clicks stop at the client,
+ * so both sides need the same rules for distinguishing pickup, use and attack.
  */
 public final class Nudge {
     public static final String USE = "jar.no_arm.use", CONTAINER = "jar.no_arm.container", CREATURE = "jar.no_arm.creature",
@@ -28,7 +28,7 @@ public final class Nudge {
     private Nudge() {
     }
 
-    /** The reason for a bare jar using ({@code attack} false) or attacking what this hit result points at. */
+    /** Classify the target of a use or attack. A miss defaults to the general use hint. */
     public static String reason(Level level, HitResult hit, boolean attack) {
         if (hit instanceof EntityHitResult e) return forEntity(e.getEntity(), attack);
         if (hit instanceof BlockHitResult b && hit.getType() == HitResult.Type.BLOCK) return forBlock(level, b.getBlockPos(), b.getLocation(), attack);

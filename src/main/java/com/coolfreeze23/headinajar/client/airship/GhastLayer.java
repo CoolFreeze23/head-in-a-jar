@@ -31,9 +31,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The company ghast's looks, drawn on the happy ghast's own renderer (added by type in {@link GhastLooks}). The worn
- * looks are drawn in the model's {@code body} part, so they follow its harness squeeze; the renderer draws the model
- * 4x, and that is undone here, so the looks' models are in our own pixels (art/entity/ghast_looks/ghast_frame.py).
+ * Draws the company ghast's fittings in its body frame so they follow the harness. Undo the renderer's
+ * 4x scale before applying offsets from {@code art/entity/ghast_looks/ghast_frame.py}.
  */
 public class GhastLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final StaffFit.Frame BODY = new StaffFit.Frame(new StaffFit.Bone("root", "body"), new float[3], new float[3]);
@@ -65,9 +64,9 @@ public class GhastLayer<T extends LivingEntity, M extends EntityModel<T>> extend
         boolean staff = look != null && com.coolfreeze23.headinajar.airship.CompanyLooks.wearsBand(ghast, look.colour);
         int overlay = LivingEntityRenderer.getOverlayCoords(ghast, 0);
         if (s != null) tears(pose, buffers, light, overlay, s, pt);
-        boolean shades = s != null && GhastMotion.shades(GhastLooks.since(s.jingleAt, pt), s.jingleLength) != null;
+        float[] shadePose = s == null ? null : GhastMotion.shades(GhastLooks.since(s.jingleAt, pt), s.jingleLength);
         boolean net = look != null && com.coolfreeze23.headinajar.airship.CompanyLooks.slingsNet(ghast, look.colour, look.has(WorkerNet.CARRYING));
-        if (staff || shades || net) {
+        if (staff || shadePose != null || net) {
             pose.pushPose();
             if (StaffFit.enter(pose, getParentModel(), BODY)) {
                 pose.scale(0.25f, 0.25f, 0.25f);
@@ -77,7 +76,7 @@ public class GhastLayer<T extends LivingEntity, M extends EntityModel<T>> extend
                 if (staff && WorkerNet.grade(look.bits) == com.coolfreeze23.headinajar.staff.Grades.TEAM_LEAD && !look.has(WorkerNet.NOTICE)) {
                     tie(pose, buffers, light, overlay, ghast, s == null ? GhastLooks.state(ghast) : s, pt);
                 }
-                if (shades) shades(pose, buffers, light, s, pt);
+                if (shadePose != null) shades(pose, buffers, light, shadePose);
                 if (net) net(pose, buffers, light, ghast, s == null ? GhastLooks.state(ghast) : s, pt);
             }
             pose.popPose();
@@ -139,9 +138,8 @@ public class GhastLayer<T extends LivingEntity, M extends EntityModel<T>> extend
 
     // --- the Executive Shades ---------------------------------------------------------------------------------------
 
-    private static void shades(PoseStack pose, MultiBufferSource buffers, int light, GhastLooks.State s, float pt) {
-        float[] at = GhastMotion.shades(GhastLooks.since(s.jingleAt, pt), s.jingleLength);
-        if (at == null || at[1] <= 0.01f) return;
+    private static void shades(PoseStack pose, MultiBufferSource buffers, int light, float[] at) {
+        if (at[1] <= 0.01f) return;
         pose.pushPose();
         pose.translate(0, at[0] / 16f, 0);
         SHADES.draw(pose, buffers.getBuffer(RenderType.entityTranslucent(SHADES_TEX)), light, OverlayTexture.NO_OVERLAY, GeoPiece.white(at[1]), null, null);

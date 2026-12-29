@@ -31,9 +31,9 @@ public final class WorkerPaths {
     public enum Result {
         /** It is on its way (or already there). */
         WALKING,
-        /** Not this time: its last request was too recent; ask again next think. */
+        /** Planning is deferred. Ask again on the next worker update. */
         WAIT,
-        /** No path inside the box (or the spot is not loaded). */
+        /** The path failed, the stop is unloaded or the tether puts it out of reach. */
         FAILED
     }
 
@@ -47,8 +47,8 @@ public final class WorkerPaths {
     }
 
     /**
-     * Asks for the worker to go to {@code to} at {@code speed} (times its species' walk), every node inside {@code box}
-     * (null: anywhere). {@code urgent} rations it to one a think instead of one a {@link #PATH_TICKS} (combat).
+     * Keep the path inside {@code box} when supplied. Combat may request a path once per
+     * worker update. Other requests must wait {@link #PATH_TICKS} ticks between attempts.
      */
     public static Result go(Mob mob, WorkerData d, BlockPos to, double speed, AABB box, boolean urgent) {
         Level level = mob.level();
@@ -59,18 +59,16 @@ public final class WorkerPaths {
             d.pathFails = 0;
         }
         if (!loaded(level, to)) {
-            // fix 15: never read (so never load) a stop away in a chunk that is not there: skipped this trip
+            // Skip the stop before reading any blocks there. Workers must never load distant chunks.
             unloaded++;
-            giveUp(mob, d, urgent);
+            giveUp(mob, d, urgent, "cant_get_there");
             return Result.FAILED;
         }
-        // 0.8.3, the Tethered Post: tied to a fence knot inside its site, it works within reach of the knot
+        // Apply the tether to the destination and the entire path.
         BlockPos knot = Tether.knot(mob, d);
         if (knot != null) {
             if (!Tether.reaches(knot, to)) {
-                boolean was = givenUp(d);
-                d.pathFails = RETRIES + 1;
-                if (!was && !urgent) Workforce.say(mob, "tethered");
+                giveUp(mob, d, urgent, "tethered");
                 return Result.FAILED;
             }
             box = Tether.clip(knot, box);
@@ -108,10 +106,10 @@ public final class WorkerPaths {
         return true;
     }
 
-    private static void giveUp(Mob mob, WorkerData d, boolean urgent) {
+    private static void giveUp(Mob mob, WorkerData d, boolean urgent, String reason) {
         boolean was = givenUp(d);
         d.pathFails = RETRIES + 1;
-        if (!was && !urgent) Workforce.say(mob, "cant_get_there");
+        if (!was && !urgent) Workforce.say(mob, reason);
     }
 
     /** Whether it has run out of tries for its current stop. */

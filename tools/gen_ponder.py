@@ -228,6 +228,8 @@ def run(en, pt, res):
 
     translate('related', 'Related', 'Ver também')
     translate('recipe', 'Recipe', 'Receita')
+    en[prefix + 'recipe_for'] = 'Recipe for %s'
+    pt[prefix + 'recipe_for'] = 'Receita de %s'
     translate('parts', 'Click a highlighted part to see its lesson.', 'Clique numa peça destacada para ver a lição.')
     translate('ingredients', 'Point at an ingredient to see its name.', 'Passe o cursor sobre um ingrediente para ver o nome.')
     # Unlike scene text these two labels take real Component arguments.
@@ -280,7 +282,8 @@ def run(en, pt, res):
             for focus, stack, cue, english, portuguese in steps:
                 assert cue in CUES and stack and english and portuguese, (item, cue)
                 x, z = positions[focus]
-                actions.append(dict(focus=focus, x=x, z=z, icon=stack, cue=cue, text=english))
+                actions.append(dict(focus=focus, x=x, z=z, icon=stack, cue=cue, text=english,
+                                    readingLength=max(len(english), len(portuguese))))
             write('item_' + item, blocks, [entry['title']] + [s[3:] for s in steps], trim)
             pages = itinerary(dept, item, links)
             assert len(set([item, *pages])) == len(pages) + 1, item

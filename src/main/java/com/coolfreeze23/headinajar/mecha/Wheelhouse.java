@@ -15,12 +15,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Wheelhouse's Rush Hour, on the drive key: a press winds it up (the RIGHT OF WAY flag snaps up, the exhaust flaps
- * blow open, the buffer beam runs out), the boost comes on at the wind-up clip's tick 12 and lasts 80 ticks, and while
- * it runs at speed the buffer knocks aside whatever stands in front of it. Then the beam winds back in, and the tug
- * cools down before it will assert right of way again. A press it can't honour (off-road, a flat battery, venting,
- * cooling down) is answered by the refusal clip, its sound and a line, never by nothing. Server-authoritative: the
- * moment is synced on the entity, so the pilot's client (which moves it) and every watcher agree. Nothing is saved.
+ * Rush Hour starts on the wind-up clip's contact tick. The buffer pushes targets aside during the boost, then
+ * retracts for cooldown. The server syncs the start time to the pilot and observers for this session.
  */
 public final class Wheelhouse {
     /** Kinds of the synced moment: the boost's wind-up, a refused press. */
@@ -47,7 +43,8 @@ public final class Wheelhouse {
     }
 
     static boolean rushes(MechaEntity m) {
-        return MechaRig.of(m.frame()) != null && MechaRig.of(m.frame()).verb == MechaRig.Verb.RUSH;
+        MechaRig rig = MechaRig.of(m.frame());
+        return rig != null && rig.verb == MechaRig.Verb.RUSH;
     }
 
     /** Ticks since the last boost was pressed, or -1 (none, or the last press was refused). */

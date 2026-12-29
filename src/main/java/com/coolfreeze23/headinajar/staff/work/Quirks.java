@@ -364,8 +364,7 @@ public final class Quirks {
             if (cat.position().subtract(top).horizontalDistanceSqr() < 2.25) {
                 // beside it: a hop up, as a cat does (and up it goes after a few tries, as cats do)
                 MobMotor.halt(cat);
-                if (++q.hops > 3) cat.moveTo(top.x, top.y, top.z, cat.getYRot(), cat.getXRot());
-                else cat.getMoveControl().setWantedPosition(top.x, top.y, top.z, 1.0);
+                hopOntoChest(cat, q, top);
                 return "cat_sits";
             }
             BlockPos beside = beside(level, cat, q.chest);
@@ -373,8 +372,7 @@ public final class Quirks {
                 // the path has brought it beside the chest (as near as a path goes): the last stretch to the chest's top
                 // by its own move control, a few thinks at most, then the hop up
                 WorkerPaths.stop(cat);
-                if (++q.hops > 3) cat.moveTo(top.x, top.y, top.z, cat.getYRot(), cat.getXRot());
-                else cat.getMoveControl().setWantedPosition(top.x, top.y, top.z, 1.0);
+                hopOntoChest(cat, q, top);
                 return "cat_sits";
             }
             if (MobMotor.idle(cat)) {
@@ -396,6 +394,11 @@ public final class Quirks {
         q.hops = 0;
         q.sitUntil = now + 400; // the time it has to get there
         return "cat_sits";
+    }
+
+    private static void hopOntoChest(Cat cat, QuirkState q, Vec3 top) {
+        if (++q.hops > 3) cat.moveTo(top.x, top.y, top.z, cat.getYRot(), cat.getXRot());
+        else cat.getMoveControl().setWantedPosition(top.x, top.y, top.z, 1.0);
     }
 
     private static void getUp(Cat cat, QuirkState q, long now) {
@@ -715,19 +718,7 @@ public final class Quirks {
 
     /** One item into what a worker carries: merged, or a new stack (six at most), within its carry limit in items. */
     static boolean intoTheCarry(WorkerData d, WorkTable.Spec spec, ItemStack one) {
-        int items = 0;
-        for (ItemStack s : d.carried) items += s.getCount();
-        if (items + one.getCount() > spec.carryLimit(one.getMaxStackSize())) return false;
-        for (ItemStack s : d.carried) {
-            if (ItemStack.isSameItemSameComponents(s, one) && s.getCount() + one.getCount() <= s.getMaxStackSize()) {
-                s.grow(one.getCount());
-                return true;
-            }
-        }
-        d.carried.removeIf(ItemStack::isEmpty);
-        if (d.carried.size() >= WorkerData.MAX_CARRIED) return false;
-        d.carried.add(one);
-        return true;
+        return d.tryCarry(spec, one);
     }
 
     // --- the dolphin ------------------------------------------------------------------------------------------------

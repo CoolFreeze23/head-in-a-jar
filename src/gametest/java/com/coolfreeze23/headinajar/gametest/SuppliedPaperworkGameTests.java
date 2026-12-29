@@ -32,6 +32,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
  * 0.8.3's paperwork and placards with the supplier's creatures: the induction notices in the cycle, the Board's airship
  * motions on the floor, the Treadmill's line for a happy ghast. 0.8.4's: the copper notices after the induction ones,
@@ -49,14 +52,6 @@ public class SuppliedPaperworkGameTests {
         if (Supplier.delivered().size() == Supplier.NEW_ARRIVALS.size()) event.register(SuppliedPaperworkGameTests.class);
     }
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
-
     private static EntityType<?> happyGhast() {
         return Airship.happyGhastType().orElseThrow(() -> new GameTestAssertException("no happy ghast"));
     }
@@ -69,7 +64,7 @@ public class SuppliedPaperworkGameTests {
         BlockPos at = FLOOR;
         h.setBlock(at.north(), Blocks.STONE);
         h.setBlock(at, SafetyPlacardBlock.withNotice(ModRegistry.SAFETY_PLACARD.get().defaultBlockState().setValue(SafetyPlacardBlock.FACING, Direction.SOUTH), 23));
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(2));
         BlockPos abs = h.absolutePos(at);
         StringBuilder seen = new StringBuilder();
         for (int i = 0; i < 7; i++) {
@@ -92,7 +87,7 @@ public class SuppliedPaperworkGameTests {
         h.assertValueEqual(a.kit().eventParam(CerebralArrayBlockEntity.EV_VOTE) >> 8, 10, "the motion the cards were told");
         h.assertValueEqual(Language.getInstance().getOrDefault("array.headinajar.motion.airship"), "a company airship", "the motion's line");
         h.runAfterDelay(15, () -> {
-            h.assertValueEqual(a.lastVote(), "array.headinajar.vote", "the vote's line");
+            h.assertValueEqual(a.lastVote(), "array.headinajar.vote", "vote message for the airship motion");
             h.succeed();
         });
     }
@@ -123,7 +118,7 @@ public class SuppliedPaperworkGameTests {
         kept.getPersistentData().putString("headinajar_test", "kept");
         a.callVote(h.getLevel(), 5, 14);
         h.runAfterDelay(15, () -> {
-            h.assertValueEqual(a.lastVote(), "array.headinajar.vote", "the vote's line");
+            h.assertValueEqual(a.lastVote(), "array.headinajar.vote", "vote message for the chairman motion");
             h.assertValueEqual(com.coolfreeze23.headinajar.copper.CopperPaperwork.lastChairman, com.coolfreeze23.headinajar.copper.CopperPaperwork.TURNED, "the chairman's line");
             h.assertValueEqual(com.coolfreeze23.headinajar.copper.CopperPaperwork.lastStatue, h.absolutePos(near), "the statue found");
             BlockState turned = h.getBlockState(near);
@@ -156,7 +151,8 @@ public class SuppliedPaperworkGameTests {
         h.assertTrue(said.contains("complaint.headinajar.minecraft.copper_golem.chair") && said.contains("complaint.headinajar.minecraft.copper_golem.union"),
                 "the golem's own words: " + said);
         h.assertTrue(said.stream().noneMatch(k -> k.endsWith(".automation")), "the golem complained about automation: " + said);
-        h.assertValueEqual(Language.getInstance().getOrDefault("complaint.headinajar.minecraft.copper_golem.union"), "I am talking to the union. It is mostly cows.", "the line");
+        h.assertValueEqual(Language.getInstance().getOrDefault("complaint.headinajar.minecraft.copper_golem.union"), "I am talking to the union. It is mostly cows.",
+                "copper golem's union complaint");
         g.discard();
         h.succeed();
     }
@@ -167,13 +163,13 @@ public class SuppliedPaperworkGameTests {
         TreadmillRate row = TreadmillRate.of(happyGhast());
         h.assertTrue(row != null && row.refuse().orElse("").equals("happy_ghast"), "the happy ghast's belt row: " + row);
         h.assertValueEqual(Language.getInstance().getOrDefault("refusal.headinajar.treadmill.happy_ghast"),
-                "Happy ghasts do not do cardio either. They are already happy.", "the line");
+                "Happy ghasts do not do cardio either. They are already happy.", "Treadmill refusal for a happy ghast");
         BlockState state = ModRegistry.TREADMILL.get().defaultBlockState().setValue(TreadmillBlock.FACING, Direction.NORTH);
         BlockPos foot = new BlockPos(7, 2, 9);
         h.setBlock(foot, state);
         h.setBlock(foot.north(), state.setValue(TreadmillBlock.PART, TreadmillBlock.Part.HEAD));
         TreadmillBlockEntity belt = (TreadmillBlockEntity) h.getBlockEntity(foot);
-        ServerPlayer p = player(h, new BlockPos(7, 2, 13));
+        ServerPlayer p = protectedPlayer(h, new BlockPos(7, 2, 13));
         Vec3 seam = belt.seam();
         Entity e = happyGhast().create(h.getLevel());
         if (!(e instanceof Mob mob)) throw new GameTestAssertException("a happy ghast is not a mob");

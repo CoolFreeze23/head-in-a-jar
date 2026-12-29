@@ -15,9 +15,8 @@ import org.joml.Vector3f;
 import java.util.List;
 
 /**
- * 0.8.4, the statues' and the furniture's looks: the numbers under them (the looks themselves are proven on boards and
- * films). They run without the supplier: where a look goes is plain arithmetic on the statue's pose and the shelf's
- * slots, and a Records Clerk's stage is read from its record whoever wrote it.
+ * Statue poses, shelf slots and Records Clerk oxidation stages are computed from pose and record data
+ * without the supplier. In-game captures cover their appearance separately.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -96,7 +95,7 @@ public class CopperLooksGameTests {
         CompoundTag odd = new CompoundTag();
         odd.putString("weather_state", "verdigris");
         h.assertTrue(LookFrames.stage(odd) == 0 && LookFrames.stage(new CompoundTag()) == 0 && LookFrames.stage(null) == 0,
-                "an unknown or empty record is not unaffected");
+                "Unknown, empty and missing records should use oxidation stage zero");
         ResourceLocation unaffected = ResourceLocation.withDefaultNamespace("textures/entity/copper_golem/copper_golem.png");
         List<ResourceLocation> two = LookFrames.stageTextures(unaffected, 2);
         h.assertTrue(two.contains(ResourceLocation.withDefaultNamespace("textures/entity/copper_golem/copper_golem_weathered.png"))

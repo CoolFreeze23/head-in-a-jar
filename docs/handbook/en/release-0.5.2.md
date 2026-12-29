@@ -4,8 +4,7 @@
 
 [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Dents read plainly on every mecha and now on the Utility Shells too, the Gantry's arm is finished, and the Surgical
-Saw gives you a fair chance to stop at half health.
+Dents are easier to spot on every mecha, and Utility Shells dent too. The Gantry arm is complete. The Surgical Saw gives you a chance to stop at half health.
 
 ## Changed
 
@@ -36,7 +35,7 @@ Saw gives you a fair chance to stop at half health.
 ## Updating
 
 - Worlds from 0.5.1 load as they are.
-- 0.5.1 and 0.5.2 still connect to each other, either way round; a 0.5.1 game sees the shells clean.
+- Clients and servers on 0.5.1 and 0.5.2 can connect in either direction. Players on 0.5.1 see shells without dents.
 
 <details><summary>Full details</summary>
 

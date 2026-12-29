@@ -3,7 +3,7 @@ package com.coolfreeze23.headinajar.client.body;
 import com.coolfreeze23.headinajar.client.fx.FxManager;
 import com.coolfreeze23.headinajar.fx.Fx;
 
-/** The client side of the head-and-body memos: hands each to the part of the wave that draws it. */
+/** Dispatches head, body and gene effects to their client handlers. */
 public final class BodyFx {
     public static void handle(Fx fx) {
         switch (fx.kind()) {

@@ -24,10 +24,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Plays DOLORES's lines on this client: in this client's language, muffled for the patient during the operation, one
- * line at a time per chair (a new line stops the one still playing), in the Voice category, and not at all with the
- * voice option off (the text is shown either way). While she speaks, the chair's motors, hisses, ticks, glugs and
- * sparks play quieter under her; the cut, the latches, the clamp and the ding never do.
+ * Play one localized DOLORES line per chair on the Voice channel. The patient hears muffled operation lines.
+ * Only nearby effects in {@link DoloresVoice#DUCK} get quieter. Disabling voice leaves the text visible.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class ChairVoiceClient {
@@ -82,22 +80,23 @@ public final class ChairVoiceClient {
         return false;
     }
 
-    /** The chair's own sounds that should sit under her voice play quieter while she speaks. */
-    /** The dev client logs every chair and voice sound it starts, with the game time (the record a muted run leaves). */
+    /** Keep a timed record of chair and voice events even on muted smoke runs. */
     private static final boolean LOG = Boolean.getBoolean("headinajar.smoke");
 
     @SubscribeEvent
     public static void duck(PlaySoundEvent event) {
         SoundInstance sound = event.getSound();
-        if (sound != null && LOG && Minecraft.getInstance().level != null && sound.getLocation().getNamespace().equals(HeadInAJar.MOD_ID)
-                && (sound.getLocation().getPath().startsWith("chair.") || sound.getLocation().getPath().startsWith("dolores."))) {
-            boolean ducked = !SPEAKING.isEmpty() && DoloresVoice.DUCK.contains(sound.getLocation().getPath()) && speakingNear(sound.getX(), sound.getY(), sound.getZ());
-            HeadInAJar.LOGGER.info("CHAIRSOUND {} {} {}{}", Minecraft.getInstance().level.getGameTime(), sound.getLocation(), sound.getSource().getName(), ducked ? " ducked" : "");
-        }
-        if (sound == null || SPEAKING.isEmpty()) return;
+        if (sound == null || (SPEAKING.isEmpty() && !LOG)) return;
         ResourceLocation id = sound.getLocation();
-        if (!id.getNamespace().equals(HeadInAJar.MOD_ID) || !DoloresVoice.DUCK.contains(id.getPath())) return;
-        if (speakingNear(sound.getX(), sound.getY(), sound.getZ())) {
+        if (!id.getNamespace().equals(HeadInAJar.MOD_ID)) return;
+        String path = id.getPath();
+        boolean ducked = !SPEAKING.isEmpty() && DoloresVoice.DUCK.contains(path)
+                && speakingNear(sound.getX(), sound.getY(), sound.getZ());
+        if (LOG && Minecraft.getInstance().level != null && (path.startsWith("chair.") || path.startsWith("dolores."))) {
+            HeadInAJar.LOGGER.info("CHAIRSOUND {} {} {}{}", Minecraft.getInstance().level.getGameTime(),
+                    id, sound.getSource().getName(), ducked ? " ducked" : "");
+        }
+        if (ducked) {
             event.setSound(new Ducked(sound, (float) Math.pow(10, DoloresVoice.duckDb / 20)));
         }
     }

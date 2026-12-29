@@ -14,12 +14,12 @@ ART = os.path.join(HERE, '..', 'art', 'machines', 'gantry')
 NAME, BLOCK = 'gantry', 'assembly_gantry'
 
 LINES = {
-    'refusal.headinajar.gantry.busy': ('The Gantry is at work. Wait for its arm to stand off.',
-                                       'O pórtico está trabalhando. Espere o braço se afastar.'),
-    'refusal.headinajar.gantry.pad_blocked': ('Something blocks the space over the pad. Clear it for the frame.',
-                                              'Algo ocupa o espaço sobre a plataforma. Libere para a estrutura.'),
-    'refusal.headinajar.gantry.pad_walled': ("The frame's head would be in the blocks beside the pad. Clear them.",
-                                             'A cabeça da estrutura ficaria nos blocos ao lado da plataforma. Libere-os.'),
+    'refusal.headinajar.gantry.busy': ('Gantry busy. Wait for the arm to retract.',
+                                       'Pórtico ocupado. Espere o braço recuar.'),
+    'refusal.headinajar.gantry.pad_blocked': ('Clear the blocks above the pad so the frame can stand.',
+                                              'Libere os blocos acima da plataforma para o mecha ficar em pé.'),
+    'refusal.headinajar.gantry.pad_walled': ("Clear the blocks beside the pad at head height.",
+                                             'Libere as laterais da plataforma na altura da cabeça do mecha.'),
     'refusal.headinajar.gantry.nothing_to_repair': ('Nothing to repair: the hull and the battery are full.',
                                                     'Nada a reparar: casco e bateria estão cheios.'),
     'refusal.headinajar.gantry.no_plating': ('No Mecha Plating to mend the hull. Put some in its slot.',

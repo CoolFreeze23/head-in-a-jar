@@ -29,7 +29,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.function.BiFunction;
@@ -98,10 +100,10 @@ public class MachineBlock<T extends BlockEntity> extends BaseEntityBlock {
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) return ItemInteractionResult.sidedSuccess(level.isClientSide);
         // a Saline Bottle pours its 250 mB into a tank that takes saline (the Body Printer)
         if (stack.is(com.coolfreeze23.headinajar.registry.ModRegistry.SALINE_BOTTLE.get())) {
-            var bottle = new net.neoforged.neoforge.fluids.FluidStack(com.coolfreeze23.headinajar.registry.ModFluids.SALINE.source.get(), BOTTLE_MB);
-            if (tank.fill(bottle, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE) == BOTTLE_MB) {
+            var bottle = salineBottle();
+            if (tank.fill(bottle, FluidAction.SIMULATE) == BOTTLE_MB) {
                 if (!level.isClientSide) {
-                    tank.fill(bottle, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                    tank.fill(bottle, FluidAction.EXECUTE);
                     if (!player.getAbilities().instabuild) {
                         stack.shrink(1);
                         com.coolfreeze23.headinajar.form.FormActions.give((ServerPlayer) player, new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
@@ -112,11 +114,10 @@ public class MachineBlock<T extends BlockEntity> extends BaseEntityBlock {
             }
         }
         // a bucket or bottle of something this tank doesn't take: say so instead of opening the menu
-        var held = FluidUtil.getFluidContained(stack);
-        if (held.isPresent() && !held.get().isEmpty() || stack.is(com.coolfreeze23.headinajar.registry.ModRegistry.SALINE_BOTTLE.get())) {
+        var held = FluidUtil.getFluidContained(stack).filter(fluid -> !fluid.isEmpty());
+        if (held.isPresent() || stack.is(com.coolfreeze23.headinajar.registry.ModRegistry.SALINE_BOTTLE.get())) {
             if (!level.isClientSide) {
-                var fluid = held.isPresent() && !held.get().isEmpty() ? held.get()
-                        : new net.neoforged.neoforge.fluids.FluidStack(com.coolfreeze23.headinajar.registry.ModFluids.SALINE.source.get(), BOTTLE_MB);
+                var fluid = held.orElseGet(MachineBlock::salineBottle);
                 boolean takes = false;
                 for (int i = 0; i < tank.getTanks(); i++) takes |= tank.isFluidValid(i, fluid);
                 com.coolfreeze23.headinajar.feedback.Refusals.deny((ServerPlayer) player, com.coolfreeze23.headinajar.feedback.Refuser.at(level.getBlockEntity(pos)),
@@ -129,6 +130,10 @@ public class MachineBlock<T extends BlockEntity> extends BaseEntityBlock {
 
     /** What a Saline Bottle holds. */
     public static final int BOTTLE_MB = 250;
+
+    private static FluidStack salineBottle() {
+        return new FluidStack(com.coolfreeze23.headinajar.registry.ModFluids.SALINE.source.get(), BOTTLE_MB);
+    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

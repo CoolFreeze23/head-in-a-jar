@@ -14,9 +14,9 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Data: 0 energy/10, 1 saline mB, 2 progress, 3 stall reason; then what the Template slot would print: 4 the species'
- * raw id (-1 none), 5 its class (0 none, 1 tiny, 2 small, 3 medium), 6 the template's quality, 7 specimen printing not
- * licensed here (1), 8 the catalogue's refusal ({@code PrintCatalogue.REASONS}, 0 none). Button 0 prints.
+ * The first four data slots carry energy in tens of FE, saline in mB, progress and the stall reason. Slots 4
+ * through 8 describe the template preview using {@link #SPECIES}, {@link #SIZE}, {@link #QUALITY}, {@link #LOCKED}
+ * and {@link #REASON}. Species -1 means no model. Button 0 starts printing.
  */
 public class BodyPrinterMenu extends MachineMenu {
     public static final int[][] SLOTS = {{30, 20}, {48, 20}, {30, 40}, {48, 40}, {96, 42}};
@@ -28,7 +28,7 @@ public class BodyPrinterMenu extends MachineMenu {
 
     private BodyPrinterMenu(int id, Inventory inventory, ContainerData data, BlockPos pos) {
         // the client's copy of the slots takes what the printer's do, so a refused click is not shown going in
-        this(id, inventory, new ItemStackHandler(5) {
+        this(id, inventory, new ItemStackHandler(SLOTS.length) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
                 return switch (slot) {

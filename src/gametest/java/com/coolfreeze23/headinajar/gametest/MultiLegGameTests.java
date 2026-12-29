@@ -41,7 +41,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -55,30 +54,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The multi-leg skeleton: the Skitter (the Dragline on the drive key, pressed and held through the drive payload's
- * handler; its clips from what a client measures, a wall climbed by real blocks) and the Spider Walker (its web through
- * the ability key's handler, landing with the spit; its dud; getting on and off by the jar's own paths). Old saves of both
- * load.
+ * Check the Skitter's Dragline and the Spider Walker's web through their input handlers.
+ * Both machines also have tests for clip selection, wall movement and old saves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MultiLegGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 4);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static ItemStack module(MechaModule m) {
         ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));

@@ -289,18 +289,17 @@ public final class DeskDressing {
 
     /** Office Plants round a spot: the best plant (a torchflower or any other), and a dead bush. */
     static void plants(Level level, BlockPos pos, Set<Row> rows) {
-        boolean[] found = new boolean[3];
+        EnumSet<Row> found = EnumSet.noneOf(Row.class);
         any(level, pos, PLANT_REACH, (p, s) -> {
             if (!potted(s)) return false;
-            if (s.is(DEAD)) found[2] = true;
-            else if (s.is(ANCIENT)) found[0] = true;
+            if (s.is(DEAD)) found.add(Row.DEAD);
+            else if (s.is(ANCIENT)) found.add(Row.ANCIENT);
             // an open eyeblossom is management, not decor (it watches: Row.WATCHED); a closed one is a plant
-            else if (!s.is(WATCHING)) found[1] = true;
-            return found[0] && found[2];
+            else if (!s.is(WATCHING)) found.add(Row.PLANT);
+            return found.contains(Row.ANCIENT) && found.contains(Row.DEAD);
         });
-        if (found[0]) rows.add(Row.ANCIENT);
-        else if (found[1]) rows.add(Row.PLANT);
-        if (found[2]) rows.add(Row.DEAD);
+        if (found.contains(Row.ANCIENT)) found.remove(Row.PLANT);
+        rows.addAll(found);
     }
 
     /** Raw or potent sulfur round a spot: it smells of eggs, or of home to a sulfur cube. */
@@ -492,7 +491,9 @@ public final class DeskDressing {
 
     private static boolean recent(Object o, Level level) {
         Long t = OPEN.get(o);
-        return t != null && level != null && level.getGameTime() - t >= 0 && level.getGameTime() - t <= SAMPLE_TICKS + 20;
+        if (t == null || level == null) return false;
+        long age = level.getGameTime() - t;
+        return age >= 0 && age <= SAMPLE_TICKS + 20;
     }
 
     /** A fed head's timed desk work under an open eyeblossom: {@link #WATCHED_SPEED} times as fast (1 otherwise). */

@@ -3,7 +3,6 @@ package com.coolfreeze23.headinajar.genetics;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.fx.Fx;
-import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -88,14 +87,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import static com.coolfreeze23.headinajar.genetics.GeneEffects.carries;
+
 /**
- * The 0.6.2 genes of the hostile creatures (the night shift, accounts, legal, the witch, the endermite, the
- * silverfish): undeath, sun, rehabilitation, gold, rampages, bows and arrows, the seabed, snow, doors, potions, pearls
- * and stone. Numbers in {@link GeneNumbers}. What no event reaches is changed by the mixins in {@code mixin.genes},
- * each of which asks a method here (one attachment read for anyone who carries no genes).
+ * Traits inherited from hostile creatures. The mixins in {@code mixin.genes} delegate here
+ * for behaviour that events cannot intercept. See {@link GeneNumbers} for tuning.
  * <p>
- * A benefit's size is scaled as every gene's is (70% in bodies and hosts, full in mecha, times the gene's strength);
- * costs, how long an effect lasts and the bow and crossbow draw times are not.
+ * Scale benefits by gene strength and carrier. Costs, durations and weapon draw times
+ * are independent of the carrier's scale.
  */
 public final class HostileGenes {
     /** Rampage tells the carrier's client it is on a streak (it cannot sneak): entityA = the body, arg = ticks left. */
@@ -105,8 +104,17 @@ public final class HostileGenes {
     /** Rehabilitated: the game time until which this player's discount is suspended (they hit a villager). */
     static final String REHAB_SUSPENDED = "headinajar_rehab_suspended";
 
-    /** Rampage: per attacker, {last hit's game time, hits in the streak}. Server only. */
-    private static final Map<Entity, long[]> STREAKS = new WeakHashMap<>();
+    /** Server-side Rampage state per attacker. */
+    private static final class Streak {
+        long lastHit;
+        long hits;
+
+        boolean expired(long now) {
+            return now - lastHit > GeneNumbers.RAMPAGE_WINDOW;
+        }
+    }
+
+    private static final Map<Entity, Streak> STREAKS = new WeakHashMap<>();
     /** Sun-Baked: ticks spent in water without a break. Server only. */
     private static final Map<Entity, int[]> SOAKED = new WeakHashMap<>();
     /** Snow Trail: the block the body last stood in. Server only. */
@@ -135,10 +143,6 @@ public final class HostileGenes {
 
     // --- shared ------------------------------------------------------------------------------------------------------
 
-    private static boolean carries(Entity e) {
-        return e instanceof LivingEntity && e.hasData(ModRegistry.GENES) && !e.getData(ModRegistry.GENES).isEmpty();
-    }
-
     /** Whether {@code e} carries {@code g} and its genes are working (one attachment read for anyone with no genes). */
     static boolean has(Entity e, Gene g) {
         return carries(e) && GeneEffects.has((LivingEntity) e, g);
@@ -161,16 +165,7 @@ public final class HostileGenes {
 
     /** Whether a gene pair sits in one serum of this body (a pair works per strand: Herbalist). */
     static boolean sameSerum(LivingEntity e, Gene a, Gene b) {
-        if (!carries(e) || !GeneEffects.active(e)) return false;
-        for (Serum serum : Genetics.genes(e).serums) {
-            boolean hasA = false, hasB = false;
-            for (Serum.Entry entry : serum.genes()) {
-                if (entry.gene() == a) hasA = true;
-                if (entry.gene() == b) hasB = true;
-            }
-            if (hasA && hasB) return true;
-        }
-        return false;
+        return carries(e) && GeneEffects.active(e) && GeneActives.sameSerum(e, a, b);
     }
 
     private static boolean is(Holder<MobEffect> effect, Holder<MobEffect> other) {
@@ -262,10 +257,10 @@ public final class HostileGenes {
             }
         }
         // Rampage: a streak ends after three quiet seconds; while it lasts you cannot sneak
-        long[] streak = STREAKS.get(e);
+        Streak streak = STREAKS.get(e);
         if (streak != null) {
-            if (now - streak[0] > GeneNumbers.RAMPAGE_WINDOW) STREAKS.remove(e);
-            else if (streak[1] >= 2 && e instanceof Player p && p.isShiftKeyDown()) p.setShiftKeyDown(false);
+            if (streak.expired(now)) STREAKS.remove(e);
+            else if (streak.hits >= 2 && e instanceof Player p && p.isShiftKeyDown()) p.setShiftKeyDown(false);
         }
         // Snow Trail: snow where a snow golem would leave it; you melt in hot places, the Nether and the rain
         if (GeneEffects.has(e, Gene.SNOW_TRAIL)) snowTrail(e, level);
@@ -376,12 +371,12 @@ public final class HostileGenes {
 
     /** Rampage: the bonus of this hit (before scaling) and the streak it makes (once per melee hit). */
     private static float rampage(LivingEntity attacker, long now) {
-        long[] streak = STREAKS.get(attacker);
-        if (streak == null || now - streak[0] > GeneNumbers.RAMPAGE_WINDOW) streak = new long[]{now, 0};
-        streak[0] = now;
-        streak[1]++;
+        Streak streak = STREAKS.get(attacker);
+        if (streak == null || streak.expired(now)) streak = new Streak();
+        streak.lastHit = now;
+        streak.hits++;
         STREAKS.put(attacker, streak);
-        float bonus = Math.min(GeneNumbers.RAMPAGE_MAX, streak[1] - 1);
+        float bonus = Math.min(GeneNumbers.RAMPAGE_MAX, streak.hits - 1);
         if (bonus > 0) {
             puff(attacker, ParticleTypes.ANGRY_VILLAGER, 1);
             if (attacker.level() instanceof ServerLevel level) {
@@ -392,8 +387,8 @@ public final class HostileGenes {
     }
 
     private static boolean onStreak(LivingEntity e, long now) {
-        long[] streak = STREAKS.get(e);
-        return streak != null && streak[1] >= 2 && now - streak[0] <= GeneNumbers.RAMPAGE_WINDOW;
+        Streak streak = STREAKS.get(e);
+        return streak != null && streak.hits >= 2 && !streak.expired(now);
     }
 
     /** Zombies, husks, drowned and zombie villagers (not zombified piglins: Gilded Rot's business). */
@@ -484,7 +479,7 @@ public final class HostileGenes {
                     if (GeneEffects.has(attacker, Gene.BRUTE_STRENGTH)) extra += scaled(attacker, Gene.BRUTE_STRENGTH, GeneNumbers.BRUTE_AXE);
                     if (GeneEffects.has(attacker, Gene.BREAKING_AND_ENTERING)) extra += scaled(attacker, Gene.BREAKING_AND_ENTERING, GeneNumbers.BREAKING_AXE);
                 }
-                if ((hand.is(Items.GOLDEN_SWORD) || hand.is(Items.GOLDEN_AXE)) && victim.getType().is(EntityTypeTags.UNDEAD) && GeneEffects.has(attacker, Gene.GILDED_ROT)) {
+                if (keepsGoldEdge(hand, victim, attacker)) {
                     extra += scaled(attacker, Gene.GILDED_ROT, GeneNumbers.GILDED_DAMAGE);
                 }
                 if (extra > 0) event.setAmount(event.getAmount() + extra);

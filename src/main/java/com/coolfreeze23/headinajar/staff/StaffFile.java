@@ -25,8 +25,8 @@ public final class StaffFile {
     /** Longest given name, in characters. */
     public static final int NAME = 16;
     /**
-     * 0.8.2: Staff No. 0000, the first sniffer hatched from an excavated egg in a world. Not 0 (that is "no file"), and
-     * never reached by the register's counter: it is printed "0000" ({@code Staff.number}) and ranks before No. 0001.
+     * Reserve Staff No. 0000 for the world's first on-site hatch from an excavated sniffer egg.
+     * Store a sentinel because zero means no file. No. 0000 outranks No. 0001 in seniority.
      */
     public static final int ZERO = Integer.MAX_VALUE;
 
@@ -176,15 +176,14 @@ public final class StaffFile {
         f.employer = employer.orElse(null);
         f.employerName = employerName;
         f.joined = joined;
-        f.history.addAll(history);
-        while (f.history.size() > HISTORY) f.history.remove(0);
+        f.history.addAll(history.subList(Math.max(0, history.size() - HISTORY), history.size()));
         f.left = left.orElse(null);
         f.morale = morale;
         f.paidThrough = paidThrough;
         f.lowDawns = lowDawns;
         f.lastDawn = lastDawn;
         f.tasks = tasks;
-        f.career = career.orElseGet(Career::new);
+        f.career = career.orElse(f.career);
         return f;
     }
 
@@ -219,7 +218,7 @@ public final class StaffFile {
     }
 
     public CompoundTag save() {
-        Tag tag = CODEC.encodeStart(NbtOps.INSTANCE, this).result().orElse(new CompoundTag());
+        Tag tag = CODEC.encodeStart(NbtOps.INSTANCE, this).result().orElse(null);
         return tag instanceof CompoundTag c ? c : new CompoundTag();
     }
 

@@ -40,10 +40,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The Assembly Gantry in the client: its clips (chosen from the synced job, the pad, the screen and the refusal), its
- * weld sparks and arcs at the plan's points, its renderer (the turntable and the reel by code, the frame item on the
- * deck, the first modules on the tray, the head lamp lit at each weld, the charge lead from the reel to the frame),
- * and the yaw a frame is drawn at while the turntable carries it.
+ * Animates the Assembly Gantry from the synced job, pad, screen and refusal state. Keep the frame's yaw
+ * aligned with the turntable. Draw welds and lamp flashes at the plan's contact points and route the
+ * charge lead from the reel to the frame.
  */
 public final class GantryClient {
     private GantryClient() {
@@ -59,11 +58,12 @@ public final class GantryClient {
 
     /** The clip a job plays, or null. */
     static String jobClip(AssemblyGantryBlockEntity g) {
-        if (g.jobFrame() == null) return null;
+        MechaFrame frame = g.jobFrame();
+        if (frame == null) return null;
         return switch (g.job()) {
-            case AssemblyGantryBlockEntity.JOB_BUILD -> "build_" + id(g.jobFrame());
-            case AssemblyGantryBlockEntity.JOB_DISASSEMBLE -> "disassemble_" + id(g.jobFrame());
-            case AssemblyGantryBlockEntity.JOB_REPAIR -> "repair_" + id(g.jobFrame());
+            case AssemblyGantryBlockEntity.JOB_BUILD -> "build_" + id(frame);
+            case AssemblyGantryBlockEntity.JOB_DISASSEMBLE -> "disassemble_" + id(frame);
+            case AssemblyGantryBlockEntity.JOB_REPAIR -> "repair_" + id(frame);
             default -> null;
         };
     }
@@ -118,7 +118,7 @@ public final class GantryClient {
 
     /** A weld's sparks at its contact; an arc jumping from the welder to a socket out of its reach; a puff at the deck. */
     static void particle(ParticleKeyframeEvent<AssemblyGantryBlockEntity> event) {
-        if (event.getAnimationTick() - event.getKeyframeData().getStartTick() > 2) return;
+        if (MachineKeyframes.late(event)) return;
         AssemblyGantryBlockEntity g = event.getAnimatable();
         Level level = g.getLevel();
         if (level == null) return;
@@ -255,7 +255,7 @@ public final class GantryClient {
         }
 
         static KitController<?> controller(AssemblyGantryBlockEntity g, String name) {
-            return g.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get(name) instanceof KitController<?> k ? k : null;
+            return MachineAnimations.controller(g, name);
         }
 
         @Override
@@ -410,9 +410,9 @@ public final class GantryClient {
             if (!g.loaded() && g.job() == AssemblyGantryBlockEntity.JOB_NONE && g.shownFrame() != Items.AIR) {
                 flat(pose, buffers, light, new ItemStack(g.shownFrame()), 0, 20.05, 0, 0.5f);
             }
-            double[] tray = {-4, 0, 4};
             for (int i = 0; i < 3; i++) {
-                if (g.shownModule(i) != Items.AIR) item(pose, buffers, light, g, new ItemStack(g.shownModule(i)), tray[i], 15, -7, 0.25f, 0, 0);
+                var module = g.shownModule(i);
+                if (module != Items.AIR) item(pose, buffers, light, g, new ItemStack(module), (i - 1) * 4, 15, -7, 0.25f, 0, 0);
             }
             boolean lead = g.charging() && g.loaded() || g.job() == AssemblyGantryBlockEntity.JOB_REPAIR;
             if (lead) {

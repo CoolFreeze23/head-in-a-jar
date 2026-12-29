@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)1$() Put each striker's back pay in the Pay Drawer. One wage per missed dawn, up to 7.$(br2)$(l)2$() Use a cake on the Rep. Everyone returns at 50 morale.$(br2)Cake alone gets eaten anyway.",
+      "text": "$(l)1$() Stock the Pay Drawer. Each striker needs one wage per missed dawn, up to 7.$(br2)$(l)2$() Gather all strikers. Give the Rep a cake. Morale resets to 50.$(br2)Short on pay? The Rep keeps the cake.",
       "title": "Pay first"
     },
     {

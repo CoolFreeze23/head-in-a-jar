@@ -261,16 +261,16 @@ public class SeparationChairRenderer extends GeoBlockRenderer<SeparationChairBlo
         }
     }
 
-    /**
-     * The Life Support Jar exactly as {@link JarRenderer} draws it (same boxes, same texture, same sizes), split so the
-     * lid can open on its hinge and the saline can rise.
-     */
+    /** The chair draws a separate lid so it can swing on its hinge as the saline rises. */
     static final class Jars {
-        private static ModelPart body, lid, fluid, glass;
-        /** 0.8.4: the Reduced Jar's own boxes (JarModel.reduced), split the same way. */
-        private static ModelPart rBody, rLid, rFluid, rGlass;
+        private record Parts(ModelPart body, ModelPart lid, ModelPart fluid, ModelPart glass) {
+            static Parts from(ModelPart split, ModelPart jar) {
+                return new Parts(split.getChild("body"), split.getChild("lid"), jar.getChild("fluid"), jar.getChild("glass"));
+            }
+        }
 
-        /** The jar's own boxes (JarModel.jar), with the lid and valve as a part of their own. */
+        private static Parts regular, reduced;
+
         private static void bake() {
             MeshDefinition mesh = new MeshDefinition();
             PartDefinition root = mesh.getRoot();
@@ -284,10 +284,8 @@ public class SeparationChairRenderer extends GeoBlockRenderer<SeparationChairBlo
                     .texOffs(44, 0).addBox(-1.5f, 9.5f, -1.5f, 3, 2, 3), PartPose.ZERO);
             ModelPart jar = Minecraft.getInstance().getEntityModels().bakeLayer(JarModel.JAR);
             ModelPart split = LayerDefinition.create(mesh, 64, 64).bakeRoot();
-            body = split.getChild("body");
-            lid = split.getChild("lid");
-            fluid = jar.getChild("fluid");
-            glass = jar.getChild("glass");
+            regular = Parts.from(split, jar);
+
             MeshDefinition small = new MeshDefinition();
             small.getRoot().addOrReplaceChild("body", CubeListBuilder.create()
                     .texOffs(0, 0).addBox(-4.5f, 23.0f, -4.5f, 9, 1, 9)
@@ -297,23 +295,19 @@ public class SeparationChairRenderer extends GeoBlockRenderer<SeparationChairBlo
             small.getRoot().addOrReplaceChild("lid", CubeListBuilder.create()
                     .texOffs(0, 12).addBox(-4.5f, 15.0f, -4.5f, 9, 1, 9)
                     .texOffs(44, 0).addBox(-1.0f, 14.0f, -1.0f, 2, 1, 2), PartPose.ZERO);
-            ModelPart reduced = Minecraft.getInstance().getEntityModels().bakeLayer(JarModel.REDUCED);
+            ModelPart smallJar = Minecraft.getInstance().getEntityModels().bakeLayer(JarModel.REDUCED);
             ModelPart smallSplit = LayerDefinition.create(small, 64, 64).bakeRoot();
-            rBody = smallSplit.getChild("body");
-            rLid = smallSplit.getChild("lid");
-            rFluid = reduced.getChild("fluid");
-            rGlass = reduced.getChild("glass");
+            reduced = Parts.from(smallSplit, smallJar);
         }
 
         static void draw(PoseStack pose, MultiBufferSource buffers, int light, View v, float lidRot) {
-            if (body == null) bake();
+            if (regular == null) bake();
             boolean small = v.jarKind() == SeparationChairBlockEntity.JAR_REDUCED;
             JarRenderer.Shape shape = small ? JarRenderer.REDUCED : JarRenderer.shape(v.jarKind() == SeparationChairBlockEntity.JAR_COMPACT);
-            ModelPart body = small ? rBody : Jars.body, lid = small ? rLid : Jars.lid, fluid = small ? rFluid : Jars.fluid, glass = small ? rGlass : Jars.glass;
-            net.minecraft.resources.ResourceLocation tex = small ? JarRenderer.REDUCED_TEXTURE : JarRenderer.TEXTURE;
+            Parts parts = small ? reduced : regular;
+            ResourceLocation tex = small ? JarRenderer.REDUCED_TEXTURE : JarRenderer.TEXTURE;
             int overlay = OverlayTexture.NO_OVERLAY;
             // the lid's hinge: the jar's far top edge (its lid's left edge, seen from the front), at the lid's underside
-            // (0.8.4: the Reduced Jar's lid is 9 px across, its underside at 16)
             float hingeX = (small ? -4.5f : -5.5f) * shape.wide(), hingeY = (small ? 8f : 12f) * shape.tall();
             if (lidRot != 0) {
                 pose.pushPose();
@@ -321,13 +315,13 @@ public class SeparationChairRenderer extends GeoBlockRenderer<SeparationChairBlo
                 pose.mulPose(Axis.ZP.rotation(lidRot));
                 pose.translate(-hingeX / 16f, -hingeY / 16f, 0);
                 model(pose, shape);
-                lid.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
+                parts.lid().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
                 pose.popPose();
                 pose.popPose();
             }
             model(pose, shape);
-            body.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
-            if (lidRot == 0) lid.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
+            parts.body().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
+            if (lidRot == 0) parts.lid().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
             pose.popPose();
             if (v.headInJar()) {
                 // where the jar holds its head: neck at shape.neck() in model units, so the centre 4 px above it
@@ -342,21 +336,17 @@ public class SeparationChairRenderer extends GeoBlockRenderer<SeparationChairBlo
                 pose.translate(0, 23f / 16f, 0);
                 pose.scale(1, v.fill(), 1);
                 pose.translate(0, -23f / 16f, 0);
-                fluid.render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay, 0xFFFFFFFF);
+                parts.fluid().render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay, 0xFFFFFFFF);
                 pose.popPose();
             }
-            glass.render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay);
+            parts.glass().render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay);
             pose.popPose();
         }
 
         /** Into the jar's model space (y down, base underside at 24), scaled to the jar's size about its base. */
         private static void model(PoseStack pose, JarRenderer.Shape shape) {
-            pose.pushPose();
-            pose.scale(-1.0f, -1.0f, 1.0f);
-            pose.translate(0.0f, -1.501f, 0.0f);
-            pose.translate(0, 1.5f, 0);
-            pose.scale(shape.wide(), shape.tall(), shape.wide());
-            pose.translate(0, -1.5f, 0);
+            JarRenderer.pushModelSpace(pose);
+            JarRenderer.scaleFromBase(pose, shape.wide(), shape.tall());
         }
     }
 }

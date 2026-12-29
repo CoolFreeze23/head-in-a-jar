@@ -8,8 +8,7 @@ Comece pela Pilha Galvânica. Prepare a recarga, a produção de soro e um Berç
 
 ![As máquinas da empresa enfileiradas de dia, a Cadeira de Separação mais perto, as outras sumindo ao longe](../../images/machine_row.png)
 
-Toda máquina da Noggin & Sons agora é uma máquina de verdade: peças que se mexem quando ela trabalha, sons próprios
-(todos com legenda) e uma **lâmpada** na frente que diz como ela está indo.
+Confira a **lâmpada** na frente da máquina da Noggin & Sons para saber o que ela está fazendo. Observe as peças em movimento ou ative as legendas para identificar cada máquina pelo som.
 
 | Lâmpada | Significa |
 |---|---|
@@ -62,7 +61,7 @@ viradas para o norte. Tudo o que elas guardavam é mantido.
 
 De frente para a Pilha, coloque a [cadeira](chair.md#do-que-ela-precisa) no chão, bem em frente à base da Pilha. Deixe espaço à esquerda de quem se senta para a bandeja. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia.
 
-**Na prévia**, mire no chão com a cadeira na mão. Uma marca ao lado do raio confirma o contato com a Pilha. Um X vermelho indica um bloco que precisa ser removido.
+Mire no chão com a cadeira na mão. Uma marca ao lado do raio confirma o contato com a Pilha. Um X vermelho indica um bloco que precisa ser removido.
 
 - Ela queima 20 FE por tick para o próprio estoque de 50.000 FE e divide a energia igualmente, até 1.000 FE por tick
   para cada uma, entre as máquinas encostadas na sua metade de baixo. **Usar** com a mão vazia mostra a carga e o
@@ -191,6 +190,7 @@ refrigerante de lanchonete.
 - Guarda 4.000 mB de água, 4.000 mB de soro e 20.000 FE (até 1.000 FE por tick). **Usar** abre a tela dele. **Usar**
   um balde de água nele despeja a água; um balde vazio tira 1.000 mB de soro. Frascos de vidro no espaço de frascos
   enchem com 250 mB cada. Canos colocam água e tiram soro.
+- Passe o cursor sobre um medidor para conferir a quantidade e a capacidade. Quando o painel indicar **Frasco no alto à direita**, coloque os frascos vazios ali. Retire os cheios à direita.
 - Misturando, as tampas das latas de açúcar, alga e redstone sobem uma de cada vez e soltam uma dose, a pá gira e o
   soro borbulha. Engarrafando, a torneira é puxada e o soro escorre para o frasco. Uma bandeira sobe quando há frascos
   prontos. O tanque e o visor de água mostram o quanto estão cheios.

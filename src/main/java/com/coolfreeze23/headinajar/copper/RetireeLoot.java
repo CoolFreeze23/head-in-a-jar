@@ -14,11 +14,8 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
 /**
- * The statue's files go with it (4.6, 4.7). A copper golem statue's own loot table copies only its custom name onto the
- * item it drops (26.2's and the supplier's alike), so a retiree's file and a Mascot's would be lost to a pickaxe. This
- * global loot modifier copies them from the block entity onto the statue's item as it drops, however it is broken (by
- * hand, by a blast); placing the item puts them back on the new block entity, as the game does any component a block
- * entity does not use itself. It looks only at drops of a statue block that has a file; everything else passes through.
+ * Statue loot normally preserves only the custom name. Copy any retiree and Mascot records from the block entity
+ * onto the matching statue drop so they survive breaking and re-placement. Other drops pass through unchanged.
  */
 public final class RetireeLoot extends LootModifier {
     public static final MapCodec<RetireeLoot> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).apply(i, RetireeLoot::new));

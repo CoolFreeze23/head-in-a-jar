@@ -8,15 +8,9 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * What pipes, hoppers and other automation see of a machine's slots. One rule for every machine:
- * <ul>
- * <li>an input slot is filled from the top and the sides, takes only what that slot takes, and can't be emptied by
- * automation (the machine uses it up);</li>
- * <li>an output slot is emptied from the bottom (and the sides), and nothing can be put into it;</li>
- * <li>a head slot (and anything else marked {@link Role#HAND}) is the player's alone: automation neither sees into it
- * nor takes from it.</li>
- * </ul>
- * A query with no side (Jade, a probe) sees inputs as inputs and outputs as outputs.
+ * Automation can fill input slots from above or the sides and empty output slots from below or the sides. A query
+ * with no direction allows both operations on their respective slots. Slots marked {@link Role#HAND} appear empty
+ * to automation and reject both operations.
  */
 public final class MachineItems implements IItemHandler {
     public enum Role {
@@ -50,6 +44,13 @@ public final class MachineItems implements IItemHandler {
         return out;
     }
 
+    /** How many pieces to draw for a stack on the pile or in the mixer. */
+    static int visibleCount(int count) {
+        if (count <= 0) return 0;
+        if (count == 1) return 1;
+        return count <= 8 ? 2 : 3;
+    }
+
     private Role role(int slot) {
         return slot >= 0 && slot < roles.length ? roles[slot] : Role.HAND;
     }
@@ -64,9 +65,13 @@ public final class MachineItems implements IItemHandler {
         return role(slot) == Role.HAND ? ItemStack.EMPTY : items.getStackInSlot(slot);
     }
 
+    private boolean acceptsInput(int slot) {
+        return role(slot) == Role.INPUT && side != Direction.DOWN;
+    }
+
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (role(slot) != Role.INPUT || side == Direction.DOWN) return stack;
+        if (!acceptsInput(slot)) return stack;
         return items.insertItem(slot, stack, simulate);
     }
 
@@ -83,7 +88,7 @@ public final class MachineItems implements IItemHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return role(slot) == Role.INPUT && side != Direction.DOWN && items.isItemValid(slot, stack);
+        return acceptsInput(slot) && items.isItemValid(slot, stack);
     }
 
     /**

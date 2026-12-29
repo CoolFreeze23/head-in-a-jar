@@ -25,12 +25,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The Hard Hat: a leather helmet's armour that never wears out (it has no durability: a zombie in the sun would
- * otherwise wear it away by the hour). <b>Use</b> it on a member of staff to put it on: any helmet it wore comes to you,
- * and the first time Health and Safety thanks you. Undead staff wearing one may work the Day shift and do not burn;
- * staff wearing one take no harm from falling blocks, a player wearing one half ({@code WorkRules.damage}). Only a Hard
- * Hat counts for staff: any other helmet offered to staff is refused ("Policy 4.1: hard hats, not helmets."), and a hat
- * offered to anyone who is not staff is refused too. Worn by a player in a jar, it sits on a Hat Mount as any helmet does.
+ * Equips staff and returns the previous helmet. The Hard Hat has no durability so sunlight cannot wear it out
+ * on undead staff. Staff protection requires this item. Player jars can wear one on a Hat Mount.
  */
 public class HardHatItem extends ArmorItem {
     /** Saved on the worker: it has been issued a Hard Hat before (the thanks are said once). */

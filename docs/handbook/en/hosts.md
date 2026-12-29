@@ -15,14 +15,9 @@ are the someone.
 
 The **Surgical Saw** takes the head off a weakened creature. It has 200 uses.
 
-- **Recipe** (shaped): a Diamond in the bottom left corner, a Servo in the centre, and a Surgical Steel Ingot to the right
-  of the Servo and another in the top right corner. That is 2 Surgical Steel Ingots, 1 Servo, 1 Diamond.
-- **Use** it on a creature at **half its health or less**. You need hands: a body or a linked body. Above half: "Too
-  lively. Wear it down to half its health or less first." Every plain weapon, a fist to a diamond sword or axe, leaves
-  a cow, pig, sheep, villager, skeleton or zombie there for at least one hit before the hit that kills it (a stone
-  sword takes a cow 10, 5, dead: saw after the first hit). Only a stone, iron or diamond axe kills a sheep outright.
-- **The saw's table** is read before anything spins up. Whatever it refuses costs nothing (no use, no jar): the line,
-  the refusal sound, and the creature shakes its head once (a villager shakes its own).
+- **Craft the saw.** Put a diamond in the bottom left, a Servo in the centre and two Surgical Steel Ingots in the top and middle slots of the right column.
+- **Stop at half health.** As a body or linked body, press **Use** on a creature with **half its health or less**. On a cow with 10 health, a normal full-strength hit from a stone sword leaves 5. Switch to the saw immediately. A strong axe can kill a sheep in one hit.
+- **Refused?** The saw checks before it spins. Listen for the refusal and watch for a shake of the head. You keep the jar and the saw loses no durability. Above half health, the message reads “Too lively. Wear it down to half its health or less first.”
 
 | Creature | What the saw says |
 |---|---|
@@ -105,10 +100,7 @@ that flies off is the creature's own model head; under such a pack it may be the
 <img src="../../images/horse_tq_before.gif" width="420" alt="0.8.3: a hosted horse walking, seen from three-quarters: the jar sits on a flat collar over where its head was">
 <img src="../../images/horse_tq_after.gif" width="420" alt="0.8.4: the same walk: the jar rides a riveted leather and brass yoke up the horse&#x27;s neck and nods with it">
 
-A host no longer wears your jar on a stock collar at a fixed point over its neck. Since 0.8.4 each species is fitted by
-its own department, and the jar rides the part of the body it is fitted to: it nods with a horse's neck, leans with a
-zombie's body, pitches with a phantom's flight and rides a squid's mantle as it swims. The head in the jar is always its
-own size, on every body: the fitting is made to the creature, never the jar. The animals were not consulted.
+Each department builds a fitting for its species. Your head stays the same size. The jar nods with a horse’s neck, leans with a zombie’s body, pitches with a phantom in flight and rides a squid’s mantle as it swims. The animals were not consulted.
 
 | Department | Bodies | Fitting (as Jade names it) |
 |---|---|---|

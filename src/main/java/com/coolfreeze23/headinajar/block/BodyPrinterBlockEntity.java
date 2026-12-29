@@ -75,14 +75,8 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
     private final ItemStackHandler items = new ItemStackHandler(5) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return switch (slot) {
-                case 0 -> stack.is(Items.ROTTEN_FLESH);
-                case 1 -> stack.is(Items.BONE_BLOCK);
-                case 2 -> stack.is(Items.REDSTONE_BLOCK);
-                case 3 -> stack.is(Items.SLIME_BALL);
-                case TEMPLATE -> takesTemplate(stack, PrintCatalogue.licensed());
-                default -> false;
-            };
+            if (slot == TEMPLATE) return takesTemplate(stack, PrintCatalogue.licensed());
+            return slot >= 0 && slot < MATERIALS.length && stack.is(MATERIALS[slot]);
         }
 
         @Override
@@ -381,9 +375,8 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     /**
-     * The Print button. With the Template slot empty, only a decapitated player can order a body, and only with
-     * everything loaded (as it always was). With a template, the model is checked first (the catalogue's refusals, then
-     * a dry doorstep for a marine model), then the scaled materials, saline and power; anyone may press it.
+     * Without a template, only players in jar form can order a body. With a template, any player can order a host.
+     * Check the model and its water requirements before checking the scaled costs.
      */
     public boolean start(ServerPlayer player) {
         var refuser = com.coolfreeze23.headinajar.feedback.Refuser.at(this);
@@ -403,9 +396,9 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         PrintCatalogue.Size size = v == null ? null : v.size();
         for (int i = 0; i < NEED.length; i++) {
             int need = size == null ? NEED[i] : size.of(NEED[i]);
-            int short_ = need - items.getStackInSlot(i).getCount();
-            if (short_ > 0) {
-                return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, refuser, "printer.missing", short_, Component.translatable(MATERIALS[i].getDescriptionId()));
+            int missing = need - items.getStackInSlot(i).getCount();
+            if (missing > 0) {
+                return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, refuser, "printer.missing", missing, Component.translatable(MATERIALS[i].getDescriptionId()));
             }
         }
         int salineNeed = size == null ? SALINE : size.of(SALINE), energyNeed = size == null ? ENERGY : size.of(ENERGY);
@@ -413,7 +406,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
             return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, refuser, "printer.no_saline", salineNeed - saline.getFluidAmount(),
                     Component.translatable("fluid_type.headinajar.cranial_saline"));
         }
-        // as the chair: nothing is taken until the whole print's power is stored, so a print never stalls half done
+        // Require the full energy budget before taking any ingredients.
         if (energy.getEnergyStored() < energyNeed) {
             return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, refuser, "printer.no_power", energyNeed / 1000, energy.getEnergyStored() / 1000,
                     Component.translatable("block.headinajar.galvanic_pile"));
@@ -451,7 +444,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BodyPrinterBlockEntity printer) {
         if (!printer.printing()) return;
-        // a print with nobody to print it for (its progress set by hand, say) is no print: the vat goes back to idle
+        // A job without a recipient cannot deliver. Reset it to idle.
         if (printer.client == null) {
             printer.progress = -1;
             printer.clearJob();
@@ -588,13 +581,17 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
             com.coolfreeze23.headinajar.clarity.Memos.send(owner, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_SPECIES_PRINT);
             com.coolfreeze23.headinajar.Advance.grant(owner, "made_to_order");
         }
-        level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), SoundSource.BLOCKS, 1, 1);
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y + 1, at.z, 20, 0.3, 0.6, 0.3, 0.02);
+        deliveryEffects(level, at);
         justPrinted = mob.getUUID();
         progress = -1;
         client = null;
         clearJob();
         setChanged();
+    }
+
+    private void deliveryEffects(ServerLevel level, Vec3 at) {
+        level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), SoundSource.BLOCKS, 1, 1);
+        level.sendParticles(ParticleTypes.POOF, at.x, at.y + 1, at.z, 20, 0.3, 0.6, 0.3, 0.02);
     }
 
     private void print(ServerLevel level, ServerPlayer owner) {
@@ -613,8 +610,7 @@ public class BodyPrinterBlockEntity extends BlockEntity implements MenuProvider,
         // Whatever carries the head now (a host, a mecha, a socket), the new body is the one to go back to.
         FormActions.state(owner).setBody(body.getUUID());
         owner.displayClientMessage(Component.translatable("message.headinajar.printed"), false);
-        level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE.get(), SoundSource.BLOCKS, 1, 1);
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y + 1, at.z, 20, 0.3, 0.6, 0.3, 0.02);
+        deliveryEffects(level, at);
         progress = -1;
         client = null;
         setChanged();

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Use o cadáver$() para abrir. Sua equipe e quem você autorizar têm acesso.$(br)/headoffice trust add$(br2)Morreu o corpo ligado? Você acorda no pote. Itens e armadura ficam no cadáver. Nada o fere."
+      "text": "$(l)Use o cadáver$() para abrir. Sua equipe e quem você autorizar têm acesso.$(br)/headoffice trust add Steve$(br2)Morreu o corpo ligado? Você acorda no pote. Itens e armadura ficam no cadáver. Nada o fere."
     },
     {
       "type": "patchouli:text",

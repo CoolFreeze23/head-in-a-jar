@@ -92,7 +92,7 @@ def model():
     # Every louvre: an opening y 5-12 cut 2 px deep to the dark core, one enamel slat y 8-9 set 1 px back: two dark
     # bars 3 px tall each.
     m.box('core', [-5, 4, -5], [5, 14, 5], 'dsteel', part='body')   # from 4: clear of the plinth's sides
-    Y0, Y1, OY0, OY1, SL = 3, 14, 5, 12, (8, 9)
+    Y0, Y1, OY0, OY1 = 3, 14, 5, 12
 
     def slab(face, u_lo, u_hi, o_lo, o_hi, plane_out, plane_in):
         """One side's slab (u along the face, the face's outer plane, its inner plane) with an opening o_lo..o_hi."""

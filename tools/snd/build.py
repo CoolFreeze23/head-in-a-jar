@@ -1,14 +1,8 @@
-"""Rebuild every Head in a Jar sound made by the recipes in this folder, and the events.json hand-off.
+"""Build the original sound recipes and their event table.
 
-    python tools/snd/build.py                    # every sound, then events.json
-    python tools/snd/build.py chair.cut ...      # only these events (events.json is still rewritten in full)
-    python tools/snd/build.py --family chair     # only the events whose id starts with chair.
-    python tools/snd/build.py --help             # this text; builds nothing
-
-Each take is made from its recipe with seed = 1000 x take + crc32(event id) % 1000, finished to its loudness class
-and encoded bit-exact, so a rebuild gives the same bytes. Files go under
-src/main/resources/assets/headinajar/sounds/<family>/<name>_<take>.ogg. The nine older files in that folder belong to
-tools/make_sounds.py and are never touched here.
+For caption changes, use --events-only and then run python tools/gen_data.py.
+Rendering a recipe overwrites its Workshop mix in the game assets.
+See tools/snd/README.md for the premix and the final render steps.
 """
 import argparse
 import json
@@ -39,9 +33,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SOUNDS_DIR = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'headinajar', 'sounds')
 EVENTS_JSON = os.path.join(HERE, 'events.json')
 
-# The machine line, the effect kit and the head and body first, then the mecha line: the Bulwark, the heavy frames,
-# the Wheelhouse, the Chimera, the Lunk, the Kite and the parachute before the Hopper's shared set; then the house
-# family, the jar getting about, and the link's static with the socket's switchboard.
+# Keep the recipe order stable for events.json.
 ALL = (recipes_feedback.SOUNDS + recipes_jar.SOUNDS + recipes_chair.SOUNDS + recipes_machines.SOUNDS + recipes_machines2.SOUNDS
        + recipes_machines3.SOUNDS + recipes_machines4.SOUNDS + recipes_machines5.SOUNDS + recipes_gantry.SOUNDS + recipes_fx.SOUNDS + recipes_body.SOUNDS
        + recipes_bulwark.SOUNDS + recipes_heavy.SOUNDS + recipes_wheelhouse.SOUNDS + recipes_chimera.SOUNDS + recipes_lunk.SOUNDS
@@ -129,14 +121,14 @@ def write_events():
     text = json.dumps(doc, indent=2, ensure_ascii=False) + '\n'
     check_text(text)
     with open(EVENTS_JSON, 'wb') as fh:
-        fh.write(text.encode('utf-8'))  # real UTF-8, no BOM: read it with encoding='utf-8', not the system code page
+        fh.write(text.encode('utf-8'))
     with open(EVENTS_JSON, 'rb') as fh:
         assert json.loads(fh.read().decode('utf-8')) == doc, 'events.json does not read back as written'
     print('wrote', os.path.relpath(EVENTS_JSON, ROOT), len(events), 'events')
 
 
 # Text that went through a wrong decode (UTF-8 bytes read as Latin-1 or Windows-1252) shows these.
-MOJIBAKE = ('Ã', 'Â', 'â€', '�')
+MOJIBAKE = ('Ã', 'Â', 'â€', '\ufffd')
 
 
 def check_text(text):
@@ -159,9 +151,15 @@ def check_recipes():
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('ids', nargs='*', help='event ids to build (default: all)')
-    ap.add_argument('--family', help='build only the events whose id starts with FAMILY. (for example chair)')
+    ap.add_argument('--family', help='render one family of events, e.g. chair')
+    ap.add_argument('--events-only', action='store_true', help='refresh events.json without writing any audio')
     a = ap.parse_args(argv)
+    if a.events_only and (a.ids or a.family):
+        ap.error('--events-only updates the full table. Omit event IDs and --family.')
     check_recipes()
+    if a.events_only:
+        write_events()
+        return
     known = {s['id'] for s in ALL}
     for i in a.ids:
         if i not in known:

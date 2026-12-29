@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.menu;
 
 import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.item.JobCardItem;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
 import com.coolfreeze23.headinajar.staff.work.ClockNet;
 import com.coolfreeze23.headinajar.staff.work.Order;
@@ -28,19 +29,11 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import java.util.UUID;
 
 /**
- * The Time Clock's screen (176 x 222): four tabs along the top, changed by {@link #clickMenuButton} (no payload of its
- * own): the Roster (rows sent by {@link ClockNet}; Rename through {@code WorkerNet.Text}, Recall), the Job Rack (8
- * slots, only this site's cards), the Pay Drawer (9 slots) and the Shifts (Day, Night or Redstone per worker). The rack
- * and drawer slots are live only on their own tab; the player's inventory is below on every tab.
- * <p>
- * The fifth tab, the Broth (0.7.1), shows the clock's Broth tank and each seconded head's canister on the roster, from
- * the menu's data ({@link #brothData}: the tank's mB, then a canister per roster place, mB + 1, or 0 for a worker that
- * is not a seated secondee or not here).
- * <p>
- * Buttons: {@link #TAB} + tab (0-4). Orders for one worker (Recall, a shift) come as {@code ClockNet.ClockOrder} by the
- * worker's UUID, a rename as {@code WorkerNet.Text} by its entity id, so a roster that changes under the screen never
- * sends an order to the wrong worker.
- * the shift's ordinal, acts on the picked row. Every id stays under 128.
+ * The Time Clock has five tabs. Only the selected Job Rack or Pay Drawer exposes its slots.
+ * The Broth tab reads the tank amount and each canister amount plus one from {@link #brothData}.
+ * A zero canister entry means no seated secondee at that roster position.
+ * Tab buttons use {@link #TAB} plus the tab index. Worker orders use a UUID and rename requests use
+ * an entity id so roster changes cannot redirect an action to another worker.
  */
 public class TimeClockMenu extends AbstractContainerMenu {
     public static final int ROSTER = 0, RACK = 1, DRAWER = 2, SHIFTS = 3, BROTH = 4, TABS = 5;
@@ -184,7 +177,7 @@ public class TimeClockMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player p, int id) {
-        if (!(p instanceof ServerPlayer sp) || clock == null || !clock.trusts(p)) return false;
+        if (!(p instanceof ServerPlayer) || clock == null || !clock.trusts(p)) return false;
         if (id >= TAB && id < TAB + TABS) {
             tab.set(id - TAB);
             return true;
@@ -192,7 +185,7 @@ public class TimeClockMenu extends AbstractContainerMenu {
         return false;
     }
 
-    /** An order for one worker of this clock's (by UUID): Recall, or a shift. A worker not here is refused with its name. */
+    /** Recall, review, promote or assign a shift by worker UUID. Report absent workers by name. */
     public void order(ServerPlayer sp, int kind, UUID id, int arg) {
         if (clock == null || !clock.trusts(sp) || !clock.has(id)) return;
         Mob mob = worker(id);
@@ -260,13 +253,9 @@ public class TimeClockMenu extends AbstractContainerMenu {
 
     private void refuseCard(ServerPlayer sp, ItemStack stack) {
         Order.Card card = Order.card(stack);
-        if (card == null) {
-            Refusals.deny(sp, clock, "clock.rack_cards_only");
-            return;
-        }
-        BlockPos at = card.order().clock().map(g -> g.pos()).orElse(null);
+        BlockPos at = card == null ? null : card.order().clock().map(g -> g.pos()).orElse(null);
         if (at == null) Refusals.deny(sp, clock, "clock.rack_cards_only");
-        else Refusals.deny(sp, clock, "clock.card_elsewhere", at.getX() + ", " + at.getY() + ", " + at.getZ());
+        else Refusals.deny(sp, clock, "clock.card_elsewhere", JobCardItem.where(at));
     }
 
     @Override

@@ -94,7 +94,7 @@ SUBTITLES_FALLBACK = {
 PLACARD_NOTICES = 21
 PLACARD_SHIPPED = list(range(12)) + [16, 18]
 PLACARD_LINES = {
-    'placard.headinajar.16': ('QUIET FLOOR: THE WARDEN IS WORKING', 'SILÊNCIO: WARDEN TRABALHANDO'),
+    'placard.headinajar.16': ('QUIET FLOOR: THE WARDEN IS WORKING', 'SILÊNCIO: SENTINELA TRABALHANDO'),
     'placard.headinajar.18': ('PLEASE DO NOT TAP THE GLASS', 'FAVOR NÃO BATER NO VIDRO'),
 }
 
@@ -103,8 +103,8 @@ PLACARD_LINES = {
 # their additions never touch the same lines. The writer may move any of them into gen_p39_lines.
 MORE_SAMPLES = [       # the integrator: samples, the Splicer, memos
     ('gui.headinajar.splicer.tip.fits', 'Fits: %s', 'Cabe em: %s'),
-    ('gui.headinajar.splicer.chip_hint', '%s. Press for the next department; the other button goes back.',
-     '%s. Aperte para o próximo departamento; o outro botão volta.'),
+    ('gui.headinajar.splicer.chip_hint', '%s. Left button for next department, right for previous.',
+     '%s. Botão esquerdo avança um departamento. O direito volta.'),
     ('gui.headinajar.splicer.pair.synergy_plain', '%s (+10)', '%s (+10)'),
     ('gui.headinajar.splicer.pair.conflict_plain', '%s (-15)', '%s (-15)'),
 ]
@@ -129,7 +129,7 @@ MORE_GENTLE = [        # the gentler creatures' genes (GentleGenes)
     ('message.headinajar.gene.fetch_dance', 'The music is on. You dance instead. HR has no comment.',
      'A música tocou. Você dança em vez de bater. O RH não comenta.'),
     ('message.headinajar.gene.nose_found', 'Your nose found something. Facilities will want it planted.',
-     'Seu nariz achou alguma coisa. As Instalações vão querer plantar.'),
+     'Seu nariz achou algo. Instalações quer que você plante.'),
 ]
 MORE_HOSTILE = [       # the hostile creatures' genes (HostileGenes)
     ('refusal.headinajar.gene.brute_strength.barter', 'Piglins do not barter with brutes. Nobody does.',
@@ -154,7 +154,7 @@ MORE_ACTIVES = [        # the actives, Bulldoze, Weeping Glands (GeneActives)
 ]
 MORE_DIRECTORY = [     # the Staff Directory
     ('refusal.headinajar.lab.directory_carrying', 'Put that down first. The Directory is not a shelf.',
-     'Largue isso primeiro. O cadastro não é prateleira.'),
+     'Largue isso primeiro. O Cadastro de Pessoal não é prateleira.'),
     ('gui.headinajar.directory.title', 'Title: %s', 'Cargo: %s'),
 ]
 MORE_PRINTER = [       # the Body Printer's Template slot
@@ -172,7 +172,7 @@ OVERRIDES = {
     'gui.headinajar.printer.need': ('16 flesh, 8 bone blocks,\n4 redstone blocks, 8 slime',
                                     '16 carnes, 8 blocos de osso,\n4 de redstone, 8 de slime'),
     # 424 px with the rest of the frame: shortened
-    'refusal.headinajar.printer.poor': ('Too poor a fraction to print from (quality %s). Bring 40 or more.',
+    'refusal.headinajar.printer.poor': ('Fraction quality %s. Printing requires quality 40 or higher.',
                                         'Fração fraca demais para imprimir (qualidade %s). Mínimo: 40.'),
     # "Shift" reads as a key name to the text check
     'synergy.headinajar.glow_cells.cat_eyes.comment': ("Glows and sees. The night crew's favourite.",
@@ -389,7 +389,7 @@ DEPARTMENTS_INTRO = (
     'department, and the Splicer sorts them that way: a row\'s chip steps through the departments with a usable '
     'gene, the arrows through its genes. The cost is printed in grey on the cassette.',
     'Toda criatura natural carrega um gene agora: quarenta novos, oitenta e nove ao todo. Cada um pertence ao '
-    'departamento da criatura, e a Emendadora os ordena assim: o selo da fileira passa pelos departamentos com gene '
+    'departamento da criatura, e o Emendador os organiza assim: o selo da fileira passa pelos departamentos com gene '
     'utilizável, as setas pelos genes dele. O custo vem em cinza no cassete.')
 DEPARTMENTS_FIT = (
     'Each gene below is named with its load and its cost. Load 1 to 3 fits a body, a host and a mecha; load 4 only a '
@@ -403,7 +403,7 @@ DEPARTMENTS_FIT = (
 PAIRS_INTRO = (
     'A pair in one strand is named. A synergy adds 10 stability, a conflict takes 15. Point at Stab on the Splicer '
     'to read the strand\'s pairs. Most new pairs only fit a host or a Gene Port: a body\'s serum holds load 3.',
-    'Um par na mesma fita tem nome. Sinergia soma 10 de estabilidade; conflito tira 15. Aponte para Est na Emendadora '
+    'Um par na mesma fita tem nome. Sinergia soma 10 de estabilidade; conflito tira 15. Aponte para Est no Emendador '
     'para ler os pares da fita. Quase todo par novo só cabe em hospedeiro ou Porta Genética: o soro do corpo leva '
     'carga 3.')
 
@@ -413,15 +413,15 @@ DIRECTORY_PAGES = [
      'each with its spawn egg. A cell is stamped when your team $(l)samples$() the species, $(l)jars$() its head, '
      'or $(l)rides$() it as a host. Teammates share one Directory; alone, it is yours.',
      'Abra um $(item)Sequenciador de DNA$() e aperte a aba $(l)Cadastro$(): as 82 criaturas por departamento, cada '
-     'uma com seu ovo. A célula ganha carimbo quando a equipe $(l)colhe$() a espécie, $(l)põe a cabeça$() no pote ou '
-     'a $(l)monta$() como hospedeiro. Colegas de equipe dividem um Cadastro; sozinho, é seu.'),
+     'uma com seu ovo. A célula ganha carimbo quando a equipe $(l)colhe$() uma amostra da espécie, $(l)põe a cabeça$() no pote ou '
+     'a $(l)monta$() como hospedeiro. Um Cadastro por equipe. Só você? É seu.'),
     ('text',
      'Point at a cell for its blood, tool, genes and your reads, its title and the jar it needs; a blank cell gives '
      'a hint. Three are $(l)[REDACTED]$() until filed. 10 species stamped: a memo. 25 jarred: $(l)Headhunter$(). All '
      '77 species on the books sampled: $(l)Complete Census$().',
      'Aponte uma célula: sangue, ferramenta, genes e leituras, cargo e pote. Célula em branco dá uma pista. Três '
      'são $(l)[CONFIDENCIAL]$() até cadastradas. 10 espécies: um memorando. 25 em potes: $(l)Caça-Talentos$(). '
-     'As 77 espécies cadastradas colhidas: $(l)Censo Completo$().'),
+     'Amostras das 77 espécies cadastradas: $(l)Censo Completo$().'),
 ]
 
 PRINTER_PAGES = [
@@ -430,32 +430,31 @@ PRINTER_PAGES = [
      'host of its species, in 60 s, at the fraction\'s quality as freshness. Anyone may press Print; the presser is '
      'its employer. The fraction is used up. Printed hosts drop no loot when they die.',
      '$(l)Impressão sob encomenda:$() uma Fração de DNA de qualidade 40 ou mais no espaço $(l)Molde$() imprime um '
-     'hospedeiro sem cabeça da espécie, em 60 s, com o frescor da qualidade da fração. Qualquer um aperta Imprimir; '
-     'quem aperta é o empregador. A fração se gasta. Impresso não larga nada ao morrer.'),
+     'hospedeiro sem cabeça da espécie, em 60 s, com frescor igual à qualidade. Qualquer um pode imprimir; '
+     'quem imprime é o patrão. A fração se gasta. Ao morrer, ele não deixa itens.'),
     ('text',
      'The door is one block wide, two tall. $(l)Tiny$() (chicken, rabbit, frog, fish): a quarter of the materials. '
      '$(l)Small$() (pig, sheep, wolf, fox, cat): half. $(l)Medium$() (cow, villager, zombie, creeper, strider, llama, '
      'squid): a full print. Marine models need water at the doorstep. No bosses, golems, spirits or heads alone.',
      'A porta tem um bloco de largura e dois de altura. $(l)Miúdo$() (galinha, coelho, sapo, peixe): um quarto do '
      'material. $(l)Pequeno$() (porco, ovelha, lobo, raposa, gato): metade. $(l)Médio$() (vaca, aldeão, zumbi, '
-     'creeper, lavagante, lhama, lula): o inteiro. Marinhos pedem água na soleira. Nada de chefões, golens, '
+     'creeper, marchador, lhama, lula): custo total. Os marinhos exigem água na saída. Nada de chefões, golens, '
      'espíritos ou só cabeça.'),
 ]
 
 JEI_PRINTER = (
-    'Prints a new headless body for a head in a jar, in 60 seconds: 16 rotten flesh, 8 bone blocks, 4 redstone '
-    'blocks, 8 slime balls, 2,000 mB of saline and 200 kFE. With a DNA Fraction of quality 40 or better in the '
-    'Template slot it prints a host of that species instead, materials scaled by its size; anyone may press Print.',
-    'Imprime um novo corpo sem cabeça para uma cabeça no pote, em 60 segundos: 16 carnes podres, 8 blocos de osso, 4 '
-    'blocos de redstone, 8 bolas de slime, 2.000 mB de soro e 200 kFE. Com uma Fração de DNA de qualidade 40 ou mais '
-    'no espaço Molde, imprime um hospedeiro dessa espécie, com o material conforme o tamanho; qualquer um aperta '
-    'Imprimir.')
+    'Print a new headless body for a head in a jar in 60 seconds. Supply 16 rotten flesh, 8 bone blocks, 4 redstone '
+    'blocks, 8 slime balls, 2,000 mB of saline and 200 kFE. Put a DNA Fraction of quality 40 or higher in the '
+    'Template slot to print a host of that species instead. Material costs scale with its size. Anyone can press '
+    'Print for a host.',
+    'Imprima um corpo sem cabeça para uma cabeça no pote em 60 segundos. Use 16 carnes podres, 8 blocos de osso, 4 '
+    'blocos de redstone, 8 bolas de slime, 2.000 mB de soro e 200 kFE. Para imprimir um hospedeiro, coloque no espaço '
+    'Molde uma Fração de DNA da espécie desejada com qualidade 40 ou mais. A quantidade de material varia conforme o '
+    'tamanho do hospedeiro. Nesse caso, qualquer pessoa pode apertar Imprimir.')
 JEI_LINES = {
     'jei.headinajar.gene_splicer': (
-        'Splices up to three library genes (at least 30% read) into a Serum Cassette with Bio-Gel, a glass bottle and '
-        'an optional catalyst. Each row\'s chip picks a department, its arrows a gene of it.',
-        'Emenda até três genes da biblioteca (lidos 30% ou mais) num Cassete de Soro, com Biogel, uma garrafa e um '
-        'catalisador opcional. O selo de cada fileira escolhe o departamento; as setas, o gene.'),
+        'Combine up to three genes from your library, each at least 30% read, with Bio-Gel, a glass bottle and an optional catalyst to make a Serum Cassette. In each row, use the chip to select a department and the arrows to pick a gene.',
+        'Para fazer um Cartucho de Soro Genético, combine até três genes da biblioteca (cada um com pelo menos 30% de leitura), Biogel, um frasco de vidro e um catalisador opcional. Em cada linha, use o selo para escolher o departamento e as setas para escolher o gene.'),
 }
 
 

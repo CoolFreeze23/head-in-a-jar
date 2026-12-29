@@ -1,7 +1,7 @@
 # Head in a Jar v2: design (NeoForge 1.21.1, CrazyCraft 5.0)
 
-This document replaces `DESIGN.md` (v1) as the plan of record. v1 stays valid as the description of the code that
-exists today. Every number here is a starting value for tuning, not a measured value.
+This proposal followed the [original design](DESIGN.md). The numbers below were starting points for playtesting.
+The [player handbook](handbook/en/README.md) covers the features and controls available in game.
 
 **Conventions.** t = ticks (20 t = 1 s). FE = Forge Energy. mB = millibuckets. HU = heat units. kg = mecha mass.
 "Player walk" speed is the attribute value 0.1. Q = link quality (0 to 100). Tiers T0 to T5 are defined in section 5.
@@ -13,7 +13,7 @@ exists today. Every number here is a starting value for tuning, not a measured v
 
 ### 0.1 Name
 
-The mod id stays `headinajar` so v1 saves, configs and lang keys keep working. The display name changes.
+The proposal kept the mod ID `headinajar` to preserve v1 saves, configurations and translation keys. The table records the display names considered at the time. The released mod kept **Head in a Jar**.
 
 | Candidate | Why | Verdict |
 |---|---|---|
@@ -35,9 +35,9 @@ their blood, and bolt it all into a modular mecha that you pilot from a jar of b
 
 ### 0.3 Tone
 
-Deadpan corporate safety culture applied to obviously insane science. Nobody in the fiction thinks any of this is
-strange. The humour is in the paperwork, never in gore: there is no blood spray, no visible wound. Cuts happen behind
-frosted glass with a sound effect and a screen fade. The neck stump is a neat brass collar with a lens in it.
+Treat elective decapitation as routine office work. Everyone at Noggin & Sons takes the paperwork seriously.
+Keep the cut behind frosted glass, with a sound effect and a screen fade. Show a neat brass collar and a lens
+where the head was. No blood spray or visible wounds.
 
 The voice of the mod is **Dr. Cornelius Noggin**, founder of Noggin & Sons, who has been a head in a jar since "the
 incident of '62". He narrates the guide, signs every safety notice, and speaks through every machine's status line.
@@ -813,8 +813,8 @@ Necromancy lets you sew a body from parts. Head in a Jar adds one more head part
 - Minion veterancy (Necromancy #12) counts your kills while you pilot.
 - Necromancy's soul potency still caps the body's weight, so heavy Frankenbodies still need a strong soul.
 
-Note: Necromancy is not in the CrazyCraft 5.0 mods folder today (it is a private build). Everything in this section
-is a soft dependency and disappears cleanly without it.
+The private Necromancy build was absent from CrazyCraft 5.0 when this proposal was written. The design treats
+these features as optional and hides them when Necromancy is absent.
 
 ### 9.9 Utility Shells (v1 robot bodies)
 
@@ -1593,7 +1593,7 @@ compile-time dependency except where an API jar is noted.
 | Mod (installed) | Integration | Hook |
 |---|---|---|
 | **OreSpawn port** (the user's) | host data for the creatures in 9.5, genes in 12.8, titanium and uranium (if present in the port) as alternative plating and core fuel; OreSpawn's Ant Robot and Spider Robot kits as a recipe ingredient for the Skitter frame | data files with `mod_loaded`; item tags; ids checked against the port's registry |
-| **Necromancy** (the user's; private build, not in the mods folder today) | Minions as custom hosts (9.8); shared trait vocabulary (12.9); blood fluid via `#c:blood`; organs as fuel and ingredients; souls for the Necrotic Furnace and Ghost Core; Soul Reaper gene | Neural Socket Head part through Necromancy's `NecroMobRegistry`; a new `MinionPilot` hook in Necromancy; fluid tags |
+| **Necromancy** (the user's private build, absent from the pack at the time) | Minions as custom hosts (9.8); shared trait vocabulary (12.9); blood fluid via `#c:blood`; organs as fuel and ingredients; souls for the Necrotic Furnace and Ghost Core; Soul Reaper gene | Neural Socket Head part through Necromancy's `NecroMobRegistry`; a new `MinionPilot` hook in Necromancy; fluid tags |
 | **Curios** | Head Satchel (belt), Relay Goggles as a cosmetic for BODY form (head) | Curios slot tags and `ICurioItem` |
 | **JEI** | categories for every machine, the Booth, the Splicer (shows gene inputs), the Gantry (frame recipes) | `IModPlugin` |
 | **Jade** | link Q on bodies and heads, host freshness and sync, machine progress, staff, mecha HP/heat/power | `IWailaPlugin` |
@@ -1740,12 +1740,11 @@ mecha.
 
 ## 17. Localisation
 
-The mod ships native `en_us` and `pt_br`, written side by side from one source (`src/main/lang-src`), with a check
-tool that proves every key exists in both (the same approach as the Necromancy port). pt_br uses Minecraft's official
-Portuguese names for every vanilla creature and item, and the pack's names for modded ones. Jokes are adapted, not
-translated: DOLORES keeps her name; "Head Office" becomes "Cabeça no Pote"; puns that don't land in Portuguese get
-new Portuguese jokes (the Headless Mule advancement exists for exactly this audience). All machine "speech" is text,
-so there is no voice to localise.
+The plan called for writing `en_us` and `pt_br` side by side in `src/main/lang-src` and checking that each key appeared in both, following the Necromancy port. The Portuguese edition would use Minecraft’s names for vanilla items and creatures and the pack’s names for modded ones.
+
+Keep DOLORES’s name. Use “Cabeça no Pote” for “Head Office” and give Portuguese readers their own jokes where a pun falls flat. The Headless Mule advancement is for them.
+
+The proposal assumed that machines would communicate through text alone. The released mod also includes [spoken DOLORES lines](handbook/en/sounds.md) in both languages.
 
 ---
 

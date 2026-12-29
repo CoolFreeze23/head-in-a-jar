@@ -25,16 +25,16 @@ GENES = {
     'ruminant_gut': (
         'Ruminant Gut', 'Pança Ruminante',
         'Food fills a quarter more. Sneak and use grass, empty-handed, to graze. Wheat is lunch. A host on grass holds off rot.',
-        'Comida rende 25% a mais. De mão vazia, agache e use a grama para pastar. Trigo é almoço. Na grama, o hospedeiro não piora.',
+        'Comida rende 25% a mais. De mão vazia, agache e use a grama para pastar. Trigo é almoço. Na grama, o hospedeiro não apodrece.',
         'Cost: you moo when hurt.',
         'Custo: você muge quando se machuca.'),
     # Mooshroom
     'stew_glands': (
         'Stew Glands', 'Glândulas de Ensopado',
-        'Small flowers are food, with their stew effect, most for three times as long. Sneak and use a bowl: stew, every 5 min.',
-        'Flores pequenas viram comida, com o efeito do ensopado, em geral triplicado. Agache e use uma tigela: ensopado a cada 5 min.',
-        'Cost: stews fill half, and a wither rose withers you.',
-        'Custo: ensopado sustenta metade, e rosa de wither faz mal.'),
+        'Eat small flowers for their stew effects. Most last three times as long. Sneak and use a bowl for stew every 5 min.',
+        'Coma flores pequenas para obter o efeito do ensopado. A maioria dura o triplo do tempo. Agache e use uma tigela para obter ensopado a cada 5 min.',
+        'Cost: stews fill half as much. Wither roses inflict Wither.',
+        'Custo: ensopado sustenta metade. Rosa-do-wither dá Decomposição.'),
     # Pig
     'swine_appetite': (
         'Swine Appetite', 'Apetite Suíno',
@@ -59,29 +59,29 @@ GENES = {
     # Vex
     'phase': (
         'Phase', 'Atravessar',
-        'Active: dash 5 blocks along your look, through up to 2 blocks of wall, into open space. 6 s cooldown. Claims hold.',
+        'Active: dash 5 blocks where you aim, through up to 2 blocks into open space. Protected walls hold. 6 s cooldown.',
         'Ativo: avance 5 blocos para onde olha, por até 2 blocos de parede, até um espaço livre. Recarga de 6 s. Respeita terrenos protegidos.',
         'Cost: each phase takes 2 health from a host, 3% from a mecha.',
         'Custo: travessia tira 2 de vida do hospedeiro, 3% do mecha.'),
     # Panda
     'bamboo_diet': (
         'Bamboo Diet', 'Dieta de Bambu',
-        'Bamboo and sugar cane are food, eaten at once. Cake slices fill double.',
-        'Bambu e cana-de-açúcar viram comida, comidos na hora. Fatia de bolo sustenta o dobro.',
+        'Eat bamboo and sugar cane instantly. Cake slices fill you twice as much.',
+        'Coma bambu e cana-de-açúcar na hora. Cada fatia de bolo sustenta o dobro.',
         'Cost: you sit down to eat.',
         'Custo: você senta para comer.'),
     # Fox
     'snow_pounce': (
         'Snow Pounce', 'Bote na Neve',
-        'Active: leap to the block you look at within 8. Creatures where you land take 3, are knocked back and slowed. 4 s cooldown.',
-        'Ativo: salte até o bloco para onde olha, a até 8. Quem estiver onde você cai leva 3, é empurrado e fica lento. Recarga de 4 s.',
+        'Active: leap up to 8 blocks where you aim. On landing, deal 3 damage, knock creatures back and slow them. 4 s cooldown.',
+        'Ativo: salte até 8 blocos na direção da mira. Ao cair, cause 3 de dano, empurre e deixe as criaturas lentas. Recarga de 4 s.',
         'Cost: by day under open sky, the cooldown is 8 s.',
         'Custo: de dia a céu aberto, a recarga é de 8 s.'),
     # Bee
     'pollinator': (
         'Pollinator', 'Polinizador',
         'Crops and saplings you pass get a growth tick, each once a minute at most. Bees never anger at you. Honey fills 4 more.',
-        'Plantações e mudas no caminho crescem, cada uma até uma vez por minuto. Abelhas não se irritam com você. Mel sustenta 4 a mais.',
+        'Plantações e mudas no caminho têm uma chance extra de crescer, no máximo uma vez por minuto. Abelhas não se irritam com você. Mel sustenta 4 a mais.',
         'Cost: 20% slower in the rain.',
         'Custo: 20% mais lento na chuva.'),
     # Polar Bear
@@ -115,8 +115,8 @@ GENES = {
     # Frog
     'tongue': (
         'Tongue', 'Língua',
-        'Active: lick what you look at within 8. Items and creatures up to chicken size come to you; a small slime is eaten. 2 s cooldown.',
-        'Ativo: lamba o que olha, a até 8. Itens e bichos do tamanho de uma galinha vêm até você; slime pequeno é engolido. Recarga de 2 s.',
+        'Active: lick up to 8 blocks away. Pull in items and creatures up to chicken size. Small slimes get eaten. 2 s cooldown.',
+        'Ativo: lamba o alvo a até 8 blocos. Puxe itens e bichos de até o tamanho de uma galinha. Slimes pequenos viram comida. Recarga de 2 s.',
         'Cost: you croak when you jump.',
         'Custo: você coaxa quando pula.'),
     # Tadpole
@@ -129,15 +129,15 @@ GENES = {
     # Pufferfish
     'puffer': (
         'Puffer', 'Baiacu',
-        'A hostile within 2, or a melee hit, puffs you up for 3 s: 30% bigger, and what touches you is poisoned. Pufferfish is safe to eat.',
-        'Um hostil a até 2, ou um golpe corpo a corpo, infla você por 3 s: 30% maior, e quem encosta é envenenado. Comer baiacu não faz mal.',
+        'A hostile within 2 blocks or a melee hit puffs you up for 3 s. Grow 30% and poison anyone you touch. Pufferfish is safe to eat.',
+        'Um hostil a até 2 blocos ou um golpe corpo a corpo infla você por 3 s. Cresça 30% e envenene quem encostar. Pode comer baiacu.',
         'Cost: puffed, you are 30% slower and cannot sprint.',
         'Custo: inflado, você fica 30% mais lento e não corre.'),
     # Llama, Trader Llama
     'spit_gland': (
         'Spit Gland', 'Glândula de Cuspe',
-        'Active: spit at what you look at within 12: 1 damage, and a creature loses interest in you for 4 s, once in 12 s. 2 s cooldown.',
-        'Ativo: cuspa no que olha, a até 12: 1 de dano, e a criatura perde o interesse em você por 4 s, uma vez a cada 12 s. Recarga de 2 s.',
+        'Active: spit up to 12 blocks for 1 damage. A creature loses interest for 4 s, once every 12 s. 2 s cooldown.',
+        'Ativo: cuspa a até 12 blocos. Causa 1 de dano. A criatura perde o interesse por 4 s, uma vez a cada 12 s. Recarga de 2 s.',
         'Cost: stand in front of you for 5 s and get spat at.',
         'Custo: quem fica 5 s na sua frente leva cuspe.'),
     # Wandering Trader
@@ -145,13 +145,13 @@ GENES = {
         'Dusk Draught', 'Trago do Anoitecer',
         'At dusk you turn invisible for 60 s. At night, the first hostile to target you in 2 min makes you vanish for 8 s.',
         'Ao anoitecer você fica invisível por 60 s. À noite, o primeiro hostil que mirar em você em 2 min faz você sumir por 8 s.',
-        'Cost: at dawn you drink any milk you carry: every effect goes.',
-        'Custo: ao amanhecer, bebe o leite que levar: some todo efeito.'),
+        'Cost: at dawn you drink your milk and lose all effects.',
+        'Custo: ao amanhecer, bebe seu leite e perde todos os efeitos.'),
     # Zombie
     'undeath': (
         'Undeath', 'Morto-Vivo',
         'Harming heals you and Healing harms. Poison and Regeneration do nothing. Zombies, husks and drowned ignore you till you hit one.',
-        'Dano Instantâneo cura e Cura Instantânea fere. Veneno e Regeneração não fazem nada. Zumbis ignoram você até você bater num.',
+        'Dano Instantâneo cura e Cura Instantânea fere. Veneno e Regeneração falham. Zumbis, cascosos e afogados só reagem se você atingir um deles.',
         'Cost: bare-headed, daylight burns you. Smite hurts.',
         'Custo: sem nada na cabeça, o sol queima. Julgamento dói.'),
     # Husk
@@ -172,21 +172,21 @@ GENES = {
     'gilded_rot': (
         'Gilded Rot', 'Podridão Dourada',
         'Golden swords and axes do 3 more to the undead and lose no durability on them. A zombified piglin you hit fights you alone.',
-        'Espadas e machados de ouro dão 3 a mais em mortos-vivos e não se desgastam neles. Piglin zumbificado em que você bate briga sozinho.',
+        'Espadas e machados de ouro dão +3 de dano a mortos-vivos sem desgaste. Piglin zumbificado atingido não chama reforços.',
         'Cost: gold armour wears out twice as fast.',
         'Custo: armadura de ouro gasta duas vezes mais rápido.'),
     # Zoglin
     'rampage': (
         'Rampage', 'Fúria',
-        'Each melee hit within 3 s of the last does 1 more, up to 3 more. Three quiet seconds end the streak.',
-        'Cada golpe corpo a corpo até 3 s depois do anterior dá 1 a mais, até 3 a mais. Três segundos de calma encerram a sequência.',
+        'Each melee hit within 3 s of the last deals 1 extra damage, up to 3 extra. Three quiet seconds end the streak.',
+        'Cada golpe corpo a corpo até 3 s após o anterior dá mais 1 de dano, até 3 a mais. Três segundos de calma encerram a sequência.',
         'Cost: on a streak you take 15% more damage and cannot sneak.',
         'Custo: na sequência você leva 15% mais dano e não agacha.'),
     # Skeleton
     'bowstring_arms': (
         'Bowstring Arms', 'Braço de Arqueiro',
-        'A bow draws fully in 0.7 s instead of 1, and your arrows do 1 more.',
-        'O arco estica todo em 0,7 s em vez de 1, e suas flechas dão 1 a mais.',
+        'You fully draw a bow in 0.7 s instead of 1. Your arrows deal 1 extra damage.',
+        'Você arma o arco em 0,7 s em vez de 1. Suas flechas causam 1 de dano a mais.',
         'Cost: wild wolves hunt you.',
         'Custo: lobos selvagens caçam você.'),
     # Stray
@@ -194,8 +194,8 @@ GENES = {
         'Rime Arrows', 'Flechas de Geada',
         'Your arrows, from a bow or a crossbow, slow what they hit for 5 s.',
         'Suas flechas, de arco ou de besta, deixam lento o que acertam por 5 s.',
-        'Cost: fire burns you 20% harder.',
-        'Custo: o fogo queima você 20% mais.'),
+        'Cost: fire deals 20% more damage.',
+        'Custo: você sofre 20% mais dano de fogo.'),
     # Bogged
     'spore_arrows': (
         'Spore Arrows', 'Flechas de Esporos',
@@ -213,22 +213,22 @@ GENES = {
     # Snow Golem
     'snow_trail': (
         'Snow Trail', 'Rastro de Neve',
-        'You leave snow where you walk, wherever a snow golem would. Your snowballs do 2 and slow for 2 s.',
-        'Você deixa neve por onde anda, onde um golem de neve deixaria. Suas bolas de neve dão 2 e deixam lento por 2 s.',
+        'You leave snow wherever a snow golem would. Your snowballs deal 2 damage and slow targets for 2 s.',
+        'Você deixa neve por onde um golem de neve deixaria. Suas bolas de neve causam 2 de dano e deixam o alvo lento por 2 s.',
         'Cost: you melt in hot places, the Nether and the rain.',
         'Custo: você derrete no calor, no Nether e na chuva.'),
     # Piglin
     'gold_standard': (
         'Gold Standard', 'Padrão-Ouro',
-        'Piglins treat you as if you wore gold. Golden carrots and golden apples give half as much again.',
+        'Piglins treat you as if you wore gold. Golden carrots and golden apples give you 50% more.',
         'Piglins tratam você como se usasse ouro. Cenoura dourada e maçã dourada rendem 50% a mais.',
         'Cost: gold in sight on the ground slows you 10%.',
         'Custo: ouro à vista no chão deixa você 10% mais lento.'),
     # Piglin Brute
     'brute_strength': (
         'Brute Strength', 'Força Bruta',
-        'Axes do 3 more, and Weakness does nothing to you.',
-        'Machados dão 3 a mais, e Fraqueza não faz nada com você.',
+        'Axes deal 3 extra damage. Weakness has no effect on you.',
+        'Machados causam 3 de dano a mais. Fraqueza não afeta você.',
         'Cost: piglins attack you, gold or no gold, and never barter.',
         'Custo: piglins atacam você, com ouro ou sem, e nunca negociam.'),
     # Vindicator
@@ -243,15 +243,15 @@ GENES = {
         'Steady Aim', 'Mira Firme',
         'Crossbows load 40% faster. Bolts fly 25% faster, and so hit about a quarter harder.',
         'Bestas carregam 40% mais rápido. Os virotes voam 25% mais rápido, e por isso batem cerca de um quarto mais forte.',
-        'Cost: bows draw 20% slower.',
-        'Custo: o arco estica 20% mais devagar.'),
+        'Cost: drawing a bow is 20% slower.',
+        'Custo: você arma o arco 20% mais devagar.'),
     # Evoker
     'fang_line': (
         'Fang Line', 'Fileira de Presas',
-        'Active: a line of eight evoker fangs toward your aim within 12, 6 to each creature caught. Look down for a ring. 4 s cooldown.',
-        'Ativo: uma fileira de oito presas de invocador rumo à sua mira, a até 12, 6 em cada criatura pega. Olhe para baixo: um anel. Recarga de 4 s.',
+        'Active: fire eight evoker fangs in a line up to 12 blocks. Deal 6 damage per creature. Look down for a ring. 4 s cooldown.',
+        'Ativo: lance oito presas de invocador em linha por até 12 blocos. Dano de 6 por criatura. Olhe para baixo para formar um anel. Recarga de 4 s.',
         'Cost: blue sheep nearby turn red. Mecha: 15% of its heat limit.',
-        'Custo: ovelha azul vira vermelha. Mecha: 15% do limite de calor.'),
+        'Custo: ovelhas azuis perto ficam vermelhas. Mecha: 15% do limite de calor.'),
     # Witch
     'potion_tolerance': (
         'Potion Tolerance', 'Tolerância a Poções',
@@ -276,21 +276,21 @@ GENES = {
     # Endermite
     'pearl_digestion': (
         'Pearl Digestion', 'Digestão de Pérolas',
-        'An ender pearl you throw flies half as far again, does you no harm, and its cooldown is halved.',
-        'A pérola do Ender que você joga voa 50% mais longe, não machuca você, e a recarga cai pela metade.',
+        'Your ender pearls fly 50% farther, deal you no damage and take half as long to recharge.',
+        'Suas pérolas de Ender voam 50% mais longe, não ferem você e recarregam na metade do tempo.',
         'Cost: endermen attack you on sight.',
         'Custo: endermen atacam você assim que o veem.'),
     # Shulker
     'levitation_bolt': (
         'Levitation Bolt', 'Disparo Levitante',
-        'Active: a homing shulker bullet at what you aim at within 24: 4 damage and 3 s of Levitation. 3 s cooldown.',
-        'Ativo: um projétil teleguiado de shulker no que você mira, a até 24: 4 de dano e 3 s de Levitação. Recarga de 3 s.',
+        'Active: fire a homing shulker bullet up to 24 blocks. Deals 4 damage and 3 s of Levitation. 3 s cooldown.',
+        'Ativo: dispare um projétil teleguiado de shulker a até 24 blocos. Dano de 4 e 3 s de Levitação. Recarga de 3 s.',
         'Cost: a mecha takes 10% of its heat limit a shot.',
         'Custo: o mecha ganha 10% do limite de calor por disparo.'),
     # Silverfish
     'stone_lungs': (
         'Stone Lungs', 'Pulmões de Pedra',
-        'You never suffocate inside blocks. Stone, deepslate and cobblestone mine 20% faster.',
+        'You never suffocate inside blocks. You mine stone, deepslate and cobblestone 20% faster.',
         'Você nunca sufoca dentro de blocos. Pedra, ardósia e pedregulho quebram 20% mais rápido.',
         'Cost: one stone block in a hundred lets out a silverfish.',
         'Custo: um bloco de pedra em cem solta uma traça.'),
@@ -316,9 +316,9 @@ SYNERGIES = [
     ('spit_gland', 'dusk_draught', 'Caravan', 'Caravana',
      'Spits, vanishes, keeps walking.', 'Cospe, some e segue viagem.'),
     ('spit_gland', 'venom_sac', 'Spitting Cobra', 'Naja Cuspideira',
-     'And the spit poisons, 3 s.', 'E o cuspe envenena, 3 s.'),
+     'The spit also poisons its target for 3 s.', 'O cuspe ainda envenena o alvo por 3 s.'),
     ('mimicry', 'echolocation', 'Early Warning', 'Alarme Antecipado',
-     'Hears it coming, and says so.', 'Ouve chegando, e avisa.'),
+     'Hears it coming, and says so.', 'Ouve o perigo chegar e avisa.'),
     ('keen_nose', 'echolocation', 'Field Biologist', 'Biólogo de Campo',
      'Finds the specimen in the dark.', 'Acha o espécime no escuro.'),
     ('pollinator', 'stew_glands', 'Garden Centre', 'Floricultura',
@@ -326,7 +326,7 @@ SYNERGIES = [
     ('potion_tolerance', 'stew_glands', 'Herbalist', 'Raizeiro',
      'Suspicious stew counts as a potion.', 'Ensopado suspeito conta como poção.'),
     ('roll_up', 'turtle_shell', 'Hard Shell', 'Casca-Grossa',
-     'Two shells. Nothing gets in. Nothing gets done.', 'Dois cascos. Nada entra. Nada sai.'),
+     'Two shells. Nothing gets in. Nothing gets done.', 'Dois cascos. Nada entra. Ninguém trabalha.'),
     ('bowstring_arms', 'rime_arrows', 'Cold Shoulder', 'Dar um Gelo',
      'A fast arrow and a cold reception.', 'Flecha rápida, recepção fria.'),
     ('rampage', 'hoglin_tusks', 'Hog Wild', 'Javali Solto',
@@ -340,7 +340,7 @@ SYNERGIES = [
     ('levitation_bolt', 'breeze_updraft', 'Air Mail', 'Correio Aéreo',
      'Posted upward. No return address.', 'Postado para cima. Sem remetente.'),
     ('bulldoze', 'golem_frame', 'Demolition', 'Demolição',
-     'Facilities approves. Facilities is worried.', 'As Instalações aprovam. As Instalações estão preocupadas.'),
+     'Facilities approves. Facilities is worried.', 'O setor de Instalações aprova. O setor de Instalações está preocupado.'),
     ('fang_line', 'breaking_and_entering', 'Raid Leader', 'Chefe da Invasão',
      'Doors first, then the fangs.', 'Primeiro as portas, depois as presas.'),
     ('snow_pounce', 'cat_eyes', 'Night Prowler', 'Caçador Noturno',
@@ -370,7 +370,7 @@ CONFLICTS = [
     ('breaking_and_entering', 'heros_blood', 'Bad Blood', 'Conflito de Interesses',
      'The villager and the vindicator cannot share a strand.', 'O aldeão e o vindicador não dividem a fita.'),
     ('rehabilitated', 'breaking_and_entering', 'Relapse', 'Recaída',
-     'Recovery means no more doors.', 'Recuperação é nunca mais arrombar porta.'),
+     'Recovery means no more breaking down doors.', 'Recuperação é nunca mais arrombar porta.'),
     ('brute_strength', 'gold_standard', 'Class Struggle', 'Luta de Classes',
      'The brute despises the gold-grubber.', 'O bruto despreza o puxa-saco do ouro.'),
     ('spore_arrows', 'rime_arrows', 'Quiver Policy', 'Norma da Aljava',
@@ -421,32 +421,32 @@ PAIR_LINE = {
 HINTS = {
     # Livestock
     'cow': ('Found near: plains, meadows and most grass.', 'Any jar. Draw before anything else happens to it.',
-            'Onde achar: planícies, prados e quase todo pasto.', 'Qualquer pote. Colha antes de qualquer outra coisa.'),
+            'Onde achar: planícies, pradarias e quase todo pasto.', 'Qualquer pote. Colha antes de qualquer outra coisa.'),
     'mooshroom': ('Found near: mushroom fields, out at sea.', 'Any jar. Healthy specimens give the best blood.',
                   'Onde achar: campos de cogumelos, em alto-mar.', 'Qualquer pote. Espécime saudável dá o melhor sangue.'),
     'pig': ('Found near: plains, forests and meadows.', 'Any jar. Draw before lunch is discussed.',
-            'Onde achar: planícies, florestas e prados.', 'Qualquer pote. Colha antes de falar em almoço.'),
+            'Onde achar: planícies, florestas e pradarias.', 'Qualquer pote. Colha antes de falar em almoço.'),
     'sheep': ('Found near: plains, meadows and hills.', 'Any jar. Shearing does not spoil the blood.',
-              'Onde achar: planícies, prados e morros.', 'Qualquer pote. Tosquiar não estraga o sangue.'),
+              'Onde achar: planícies, pradarias e morros.', 'Qualquer pote. Tosquiar não estraga o sangue.'),
     'chicken': ('Found near: grassland, and under some zombies.', 'Any jar. It will not be missed.',
-                'Onde achar: pastos, e debaixo de alguns zumbis.', 'Qualquer pote. Ninguém vai sentir falta.'),
+                'Onde achar: pastos e debaixo de alguns zumbis.', 'Qualquer pote. Ninguém vai sentir falta.'),
     'goat': ('Found near: mountain peaks and snowy slopes.', 'Any jar. Mind the horns while you draw.',
              'Onde achar: picos e encostas nevadas.', 'Qualquer pote. Cuidado com os chifres na coleta.'),
     'rabbit': ('Found near: deserts, flower forests and snow.', 'Any jar. Catching it is the hard part.',
-               'Onde achar: desertos, florestas floridas e neve.', 'Qualquer pote. Difícil é pegar.'),
+               'Onde achar: desertos, florestas de flores e neve.', 'Qualquer pote. Difícil é pegar.'),
     # Field Office
     'fox': ('Found near: taiga and snowy taiga.', 'Any jar. Foxes nap by day. Draw during the nap.',
             'Onde achar: taigas, com ou sem neve.', 'Qualquer pote. Raposa cochila de dia. Colha no cochilo.'),
     'panda': ('Found near: jungles and bamboo jungles.', 'Any jar. It may sneeze on you. Carry on.',
               'Onde achar: selvas e bambuzais.', 'Qualquer pote. Pode espirrar em você. Prossiga.'),
     'bee': ('Found near: hives in plains, meadows and flowers.', 'Bring a jar, any jar: a bee is all head.',
-            'Onde achar: colmeias em planícies, prados e flores.', 'Traga um pote, qualquer um: abelha é só cabeça.'),
+            'Onde achar: colmeias em planícies, pradarias e entre flores.', 'Traga um pote, qualquer um: abelha é só cabeça.'),
     'parrot': ('Found near: jungles.', 'Any jar. It will repeat what you say about it.',
                'Onde achar: selvas.', 'Qualquer pote. Vai repetir o que você disser dele.'),
     'armadillo': ('Found near: savannas and badlands.', 'Any jar. It curls up if you rush it. Walk.',
                   'Onde achar: savanas e terras áridas.', 'Qualquer pote. Se correr, ele se fecha. Ande.'),
     'sniffer': ('Found near: warm ocean ruins, as an egg.', 'Reinforced jar or bigger. It is a large head.',
-                'Onde achar: ruínas no mar quente, como ovo.', 'Pote Reforçado ou maior. É uma cabeça grande.'),
+                'Onde achar: ruínas de oceano quente, em forma de ovo.', 'Pote Reforçado ou maior. É uma cabeça grande.'),
     'frog': ('Found near: swamps and mangrove swamps.', 'Any jar. Or grow one from a tadpole.',
              'Onde achar: pântanos e manguezais.', 'Qualquer pote. Ou crie um a partir de um girino.'),
     'tadpole': ('Found near: frogspawn, in swamps.', 'Bring a jar, any jar: a tadpole is mostly head.',
@@ -455,26 +455,26 @@ HINTS = {
     'horse': ('Found near: plains and savannas.', 'Any jar. A healthy horse bleeds best.',
               'Onde achar: planícies e savanas.', 'Qualquer pote. Cavalo saudável sangra melhor.'),
     'donkey': ('Found near: plains, savannas and meadows.', 'Any jar. It carries the rest of its things.',
-               'Onde achar: planícies, savanas e prados.', 'Qualquer pote. Ele leva o resto das coisas.'),
+               'Onde achar: planícies, savanas e pradarias.', 'Qualquer pote. Ele leva o resto das coisas.'),
     'mule': ('Found near: no biome. Breed a horse and a donkey.', 'Any jar. HR does not ask how.',
              'Onde achar: nenhum bioma. Cruze cavalo com burro.', 'Qualquer pote. O RH não pergunta como.'),
     'llama': ('Found near: savanna plateaus and windswept hills.', 'Any jar. It spits. Draw anyway.',
-              'Onde achar: platôs de savana e colinas ventosas.', 'Qualquer pote. Ela cospe. Colha assim mesmo.'),
+              'Onde achar: planaltos de savana e colinas das ventanias.', 'Qualquer pote. Ela cospe. Colha assim mesmo.'),
     'trader_llama': ('Found near: wandering traders, on a lead.', 'Any jar. Its employer will not notice.',
-                     'Onde achar: com vendedores ambulantes, na guia.', 'Qualquer pote. O patrão nem vai notar.'),
+                     'Onde achar: com mercadores ambulantes, na guia.', 'Qualquer pote. O patrão nem vai notar.'),
     'camel': ('Found near: desert villages.', 'Any jar. Two seats, one head.',
               'Onde achar: vilas do deserto.', 'Qualquer pote. Dois assentos, uma cabeça.'),
     'enderman': ('Found near: the End, warped forests and the dark.', 'Any jar. Do not look it in the eye.',
                  'Onde achar: o End, florestas distorcidas e o escuro.', 'Qualquer pote. Não olhe nos olhos dele.'),
     'endermite': ('Found near: thrown ender pearls, now and then.', 'Bring a jar, any jar: it is too small for a body.',
-                  'Onde achar: pérolas do Ender jogadas, às vezes.', 'Traga um pote, qualquer um: é pequeno demais para corpo.'),
+                  'Onde achar: às vezes, onde caem pérolas de Ender.', 'Traga um pote, qualquer um: é pequeno demais para corpo.'),
     'shulker': ('Found near: End cities.', 'Bring a jar, any jar: it already lives in a box.',
                 'Onde achar: cidades do End.', 'Traga um pote, qualquer um: já mora numa caixa.'),
     'allay': ('Found near: outposts and mansions, in cages.', 'Any jar. Ecto Trap, not a syringe.',
               'Onde achar: postos e mansões, em gaiolas.', 'Qualquer pote. Armadilha de Ecto, não seringa.'),
     # Security
     'iron_golem': ('Found near: villages. They make their own.', 'Any jar. Oil Tap, not a syringe.',
-                   'Onde achar: vilas. Elas fazem os próprios.', 'Qualquer pote. Torneira de Óleo, não seringa.'),
+                   'Onde achar: vilas. Os aldeões fazem os próprios golens.', 'Qualquer pote. Torneira de Óleo, não seringa.'),
     'wolf': ('Found near: forests, taiga, savannas and badlands.', 'Any jar. Not somebody else\'s dog.',
              'Onde achar: florestas, taigas, savanas e terras áridas.', 'Qualquer pote. Cachorro dos outros, não.'),
     'cat': ('Found near: villages and swamp huts.', 'Any jar. Strays only. Pets have owners.',
@@ -485,7 +485,7 @@ HINTS = {
                    'Onde achar: planícies nevadas, picos de gelo e mar gelado.', 'Qualquer pote. Deixe os filhotes fora disso.'),
     # Night Shift
     'zombie': ('Found near: anywhere dark, at night.', 'Any jar. Draw before sunrise: burning blood reads badly.',
-               'Onde achar: qualquer lugar escuro, à noite.', 'Qualquer pote. Colha antes do sol: sangue em chamas lê mal.'),
+               'Onde achar: qualquer lugar escuro, à noite.', 'Qualquer pote. Colha antes do sol. Sangue em chamas dá leitura ruim.'),
     'husk': ('Found near: deserts, at night.', 'Any jar. It does not burn, so draw at leisure.',
              'Onde achar: desertos, à noite.', 'Qualquer pote. Não pega fogo; colha sem pressa.'),
     'drowned': ('Found near: rivers and oceans, under the water.', 'Any jar. Bring your own air.',
@@ -501,7 +501,7 @@ HINTS = {
     'skeleton_horse': ('Found near: thunderstorms. Lightning leaves one.', 'Any jar. Marrow Drill. Its riders arrive first.',
                        'Onde achar: tempestades. O raio deixa um.', 'Qualquer pote. Broca de Medula. Os cavaleiros chegam antes.'),
     'phantom': ('Found near: the sky over anyone who has not slept.', 'Any jar. Stay up three nights; it comes to you.',
-                'Onde achar: o céu de quem não dorme.', 'Qualquer pote. Passe três noites acordado; ele vem até você.'),
+                'Onde achar: no céu acima de quem não dorme.', 'Qualquer pote. Passe três noites acordado; ele vem até você.'),
     'zombified_piglin': ('Found near: the Nether, in crowds.', 'Any jar. The needle stings, and the crowd notices.',
                          'Onde achar: o Nether, em bando.', 'Qualquer pote. A agulha arde, e o bando percebe.'),
     'zoglin': ('Found near: hoglins taken out of the Nether.', 'Reinforced jar or bigger. Big head, bad temper.',
@@ -512,11 +512,11 @@ HINTS = {
               'Onde achar: nenhum bioma que conste.', 'Qualquer pote, sabe-se lá como. Oficialmente, não existe.'),
     # Facilities
     'blaze': ('Found near: Nether fortresses.', 'Any jar. Draw between fireballs: hot blood reads badly.',
-              'Onde achar: fortalezas do Nether.', 'Qualquer pote. Colha fora da chama: sangue quente lê mal.'),
+              'Onde achar: fortalezas do Nether.', 'Qualquer pote. Colha entre disparos. Sangue quente dá leitura ruim.'),
     'magma_cube': ('Found near: the Nether, basalt deltas most of all.', 'Small: any jar. Medium: Reinforced. Big: Executive.',
                    'Onde achar: o Nether, mais nos deltas de basalto.', 'Pequeno: qualquer pote. Médio: Reforçado. Grande: Executivo.'),
     'slime': ('Found near: swamps at night, and deep in slime chunks.', 'Small: any jar. Medium: Reinforced. Big: Executive.',
-              'Onde achar: pântanos à noite, e no fundo de certas áreas.', 'Pequeno: qualquer pote. Médio: Reforçado. Grande: Executivo.'),
+              'Onde achar: pântanos à noite e o subsolo de chunks de slime.', 'Pequeno: qualquer pote. Médio: Reforçado. Grande: Executivo.'),
     'ghast': ('Found near: the Nether\'s open spaces.', 'Executive jar only. A ghast is mostly head.',
               'Onde achar: os espaços abertos do Nether.', 'Só Pote Executivo. Ghast é quase só cabeça.'),
     'strider': ('Found near: the Nether\'s lava seas.', 'Any jar. Draw it in the lava, where it is happy.',
@@ -535,7 +535,7 @@ HINTS = {
             'Onde achar: cavernas, no escuro.', 'Qualquer pote. Difícil é pegar.'),
     # Accounts
     'piglin': ('Found near: crimson forests and Nether wastes.', 'Any jar. Wear gold, or bring friends.',
-               'Onde achar: florestas carmesim e as planícies do Nether.', 'Qualquer pote. Use ouro, ou leve amigos.'),
+               'Onde achar: florestas carmesim e descampado do Nether.', 'Qualquer pote. Use ouro, ou leve amigos.'),
     'piglin_brute': ('Found near: bastion remnants.', 'Any jar. Bring friends. More friends.',
                      'Onde achar: ruínas de bastião.', 'Qualquer pote. Leve amigos. Mais amigos.'),
     'hoglin': ('Found near: crimson forests.', 'Reinforced jar or bigger. A large head, and a cross one.',
@@ -552,14 +552,14 @@ HINTS = {
     'illusioner': ('Found near: no biome on our books.', 'Any jar. Officially, it does not exist.',
                    'Onde achar: nenhum bioma que conste.', 'Qualquer pote. Oficialmente, ele não existe.'),
     'vex': ('Found near: evokers, briefly.', 'Bring a jar, any jar. Be quick: vexes expire.',
-            'Onde achar: perto de invocadores, por pouco tempo.', 'Traga um pote, qualquer um. Rápido: vex tem validade.'),
+            'Onde achar: perto de invocadores, por pouco tempo.', 'Traga um pote, qualquer um. Rápido: obsessor tem prazo de validade.'),
     'ravager': ('Found near: raids, ridden in.', 'Executive jar only. It is mostly head and opinion.',
                 'Onde achar: invasões, montado.', 'Só Pote Executivo. É quase só cabeça e opinião.'),
-    'witch': ('Found near: swamp huts, and anywhere at night.', 'Any jar. Let it drink its healing; it bleeds better.',
-              'Onde achar: cabanas do pântano, e qualquer lugar à noite.', 'Qualquer pote. Deixe beber a cura; sangra melhor.'),
+    'witch': ('Found near: swamp huts, and anywhere at night.', 'Any jar. Let it drink a healing potion first. It bleeds better.',
+              'Onde achar: cabanas do pântano, e qualquer lugar à noite.', 'Qualquer pote. Deixe que beba a poção de cura. Sangra melhor.'),
     # Sales
     'villager': ('Found near: villages.', 'Any jar. A Nitwit carries no genes. HR has checked twice.',
-                 'Onde achar: vilas.', 'Qualquer pote. Bobo não tem genes. O RH conferiu duas vezes.'),
+                 'Onde achar: vilas.', 'Qualquer pote. Palerma não tem genes. O RH conferiu duas vezes.'),
     'wandering_trader': ('Found near: wherever you are. It finds you.', 'Any jar. It has places to be. Draw quickly.',
                          'Onde achar: onde você estiver. Ele acha você.', 'Qualquer pote. Tem mais o que fazer. Colha rápido.'),
     # Marine Division
@@ -572,15 +572,15 @@ HINTS = {
     'salmon': ('Found near: rivers and cold oceans.', 'Any jar. Draw it in the water; air hurts it.',
                'Onde achar: rios e oceanos frios.', 'Qualquer pote. Colha na água; o ar machuca.'),
     'tropical_fish': ('Found near: warm oceans and lush caves.', 'Any jar. Draw it in the water; air hurts it.',
-                      'Onde achar: oceanos quentes e cavernas exuberantes.', 'Qualquer pote. Colha na água; o ar machuca.'),
-    'pufferfish': ('Found near: warm and lukewarm oceans.', 'Any jar. Draw it in the water, and not puffed.',
-                   'Onde achar: oceanos quentes e mornos.', 'Qualquer pote. Colha na água, e desinflado.'),
+                      'Onde achar: oceanos quentes e cavernas verdejantes.', 'Qualquer pote. Colha na água; o ar machuca.'),
+    'pufferfish': ('Found near: warm and lukewarm oceans.', 'Any jar. Draw in water while the fish is deflated.',
+                   'Onde achar: oceanos quentes e mornos.', 'Qualquer pote. Colha na água, com o baiacu desinflado.'),
     'dolphin': ('Found near: most oceans, but not the cold ones.', 'Any jar. Quick: it needs air as much as you.',
                 'Onde achar: quase todo oceano, menos os frios.', 'Qualquer pote. Rápido: ele precisa de ar como você.'),
     'turtle': ('Found near: beaches.', 'Any jar. Adults only. Hatchlings are children.',
                'Onde achar: praias.', 'Qualquer pote. Só adultas. Filhote é criança.'),
     'axolotl': ('Found near: lush caves, in the water.', 'Any jar. Keep it wet; a dry axolotl bleeds badly.',
-                'Onde achar: cavernas exuberantes, na água.', 'Qualquer pote. Mantenha molhado; axolote seco sangra mal.'),
+                'Onde achar: cavernas verdejantes, na água.', 'Qualquer pote. Mantenha molhado; axolote seco sangra mal.'),
     'guardian': ('Found near: ocean monuments.', 'Any jar. Draw it between beams.',
                  'Onde achar: monumentos oceânicos.', 'Qualquer pote. Colha entre um raio e outro.'),
     # Demolitions
@@ -590,12 +590,12 @@ HINTS = {
     'elder_guardian': ('Found near: ocean monuments, three to each.', 'Reinforced jar or bigger. Its hide needs the Leviathan Needle.',
                        'Onde achar: monumentos oceânicos, três em cada.', 'Pote Reforçado ou maior. O couro pede a Agulha Leviatã.'),
     'warden': ('Found near: the deep dark, if you are loud.', 'Reinforced jar or bigger. Leviathan Needle. Be quiet.',
-               'Onde achar: o abismo, se você fizer barulho.', 'Pote Reforçado ou maior. Agulha Leviatã. Silêncio.'),
+               'Onde achar: profundezas sombrias, se você fizer barulho.', 'Pote Reforçado ou maior. Agulha Leviatã. Silêncio.'),
     'wither': ('Found near: wherever somebody built one.', 'No jar: it is not for cutting. Marrow Drill for the sample.',
                'Onde achar: onde alguém tiver montado um.', 'Nenhum pote: não é para cortar. Amostra com Broca de Medula.'),
     # The Board
     'ender_dragon': ('Found near: the End, on its island.', 'No jar: a Board matter. Bottle its breath and spin that.',
-                     'Onde achar: o End, na ilha dele.', 'Nenhum pote: é com o Conselho. Centrifugue o bafo dele.'),
+                     'Onde achar: o End, na ilha dele.', 'Sem pote. É com o Conselho. Engarrafe o bafo e centrifugue.'),
 }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -619,8 +619,8 @@ PRINTER = [
     # refusals, in the order the printer reads them
     ('refusal.headinajar.printer.not_licensed', 'Specimen printing is not licensed on this server.',
      'A impressão de espécimes não tem licença neste servidor.'),
-    ('refusal.headinajar.printer.not_fraction', 'Templates are DNA Fractions. Spin a Blood Sample first.',
-     'Molde é Fração de DNA. Centrifugue uma Amostra de Sangue antes.'),
+    ('refusal.headinajar.printer.not_fraction', 'DNA Fractions are templates. Spin a Blood Sample first.',
+     'O molde é uma Fração de DNA. Centrifugue uma Amostra de Sangue.'),
     ('refusal.headinajar.printer.poor', 'This fraction is too poor to print from (quality %s). Bring 40 or better.',
      'Esta fração é fraca demais para imprimir (qualidade %s). Traga 40 ou mais.'),
     ('refusal.headinajar.printer.player', 'We print one body per employee. Yours is on file.',
@@ -649,8 +649,8 @@ PRINTER = [
     ('message.headinajar.printed_species', 'Your new %s is ready. It is a little damp.',
      'Seu pedido (%s) está pronto. Está um pouco úmido.'),
     ('staff.headinajar.history.printed', 'Printed day %s.', 'Impresso no dia %s.'),
-    ('jade.headinajar.printed', 'Printed', 'Sob encomenda'),
-    ('jade.headinajar.printed.no_loot', 'Printed. Drops nothing when it dies.', 'Sob encomenda. Não deixa nada ao morrer.'),
+    ('jade.headinajar.printed', 'Printed', 'Impresso'),
+    ('jade.headinajar.printed.no_loot', 'Printed. Drops nothing when it dies.', 'Impresso. Não deixa nada ao morrer.'),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -667,7 +667,7 @@ MEMOS = [
      'Seu cadastro está enchendo. O almoço é problema seu.'),
     ('memo.headinajar.census',
      'All 77 species on the books have been sampled. Head Office would like to know where you found the time.',
-     'As 77 espécies da lista já têm amostra. A Sede gostaria de saber de onde você tirou tempo.'),
+     'As 77 espécies da lista já têm amostra. A Matriz quer saber de onde você tirou tempo.'),
     ('memo.headinajar.first_species_print',
      'Your specimen is ready. Please do not print colleagues.',
      'Seu espécime está pronto. Favor não imprimir colegas.'),
@@ -713,7 +713,7 @@ GENE_LINES = [
      'Casco não calça bota. Foram para o seu bolso.'),
     ('message.headinajar.gene.silverfish', 'It\'s yours now. HR has opened a file.',
      'Agora é sua. O RH abriu uma ficha.'),
-    ('message.headinajar.gene.husk_water', 'Husks do not swim.', 'Quem é do deserto não nada.'),
+    ('message.headinajar.gene.husk_water', 'Husks do not swim.', 'Cascosos não nadam.'),
     ('item.headinajar.sample.nitwit', 'Carries no readable genes. HR has checked twice.',
      'Não carrega genes legíveis. O RH conferiu duas vezes.'),
     ('hud.headinajar.gene_no_key', 'No key: %s', 'Sem tecla: %s'),
@@ -738,7 +738,7 @@ DIRECTORY = [
     ('gui.headinajar.sequencer.tab.directory', 'Staff Directory', 'Cadastro de Pessoal'),
     ('gui.headinajar.directory.redacted', '[REDACTED]', '[SIGILOSO]'),
     ('gui.headinajar.directory.no_record', 'Head Office has no record of this creature.',
-     'A Sede não tem registro desta criatura.'),
+     'A Matriz não tem registro desta criatura.'),
     ('gui.headinajar.directory.filed', '%1$s: filed by %2$s', '%1$s: cadastrado por %2$s'),
     ('gui.headinajar.directory.other_firms', 'Other firms: %s', 'Terceirizadas: %s'),
     ('gui.headinajar.directory.closed', '(firm no longer trading)', '(firma fechou as portas)'),

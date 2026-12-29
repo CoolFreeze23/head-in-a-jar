@@ -16,7 +16,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** A Missile Pod micro-missile: climbs, then homes on its target; bursts without breaking blocks. */
+/** A Missile Pod round climbs, homes in on its target and bursts without damaging blocks. */
 public class MissileEntity extends Projectile implements ItemSupplier {
     private static final int LIFETIME = 100;
     private int targetId = -1;

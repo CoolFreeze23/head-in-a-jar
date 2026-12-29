@@ -7,7 +7,10 @@ import com.coolfreeze23.headinajar.machine.MachineKit;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.animation.AnimatableManager;
 
-/** The fourth batch's clips and code motion (the rules of {@link MachineAnimations}). */
+/**
+ * Controls the relay and jammer dishes, turret recoil and locker clips using the clock in
+ * {@link MachineAnimations}.
+ */
 public final class MachineAnimations4 {
     private MachineAnimations4() {
     }
@@ -92,7 +95,6 @@ public final class MachineAnimations4 {
         int kind = t.kit().eventParam(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity.EV_SHOT);
         if (kind == com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity.LUNGE && s >= 0 && s < 10) return (float) (s < 3 ? -20 * s / 3 : s < 4 ? -20 : -20 * (1 - eio((s - 4) / 6)));
         if (kind == com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity.NOD && s >= 0 && s < 12) return (float) (-8 * Math.sin(Math.PI * s / 6));
-        double r = t.kit().since(MachineKit.EV_REFUSE, now);
         return 0;
     }
 

@@ -427,7 +427,7 @@ SOUNDS = [
        play='Server, at the jar, on the tick the Wheels module deploys (replaces the piston extend at pitch 1.6). The four clacks are at 3, 103, 203, 303 ms, the settle puff at 322-345 ms. Random pitch 0.95-1.05.'),
     ev(id='jar.wheels_up', file='jar/wheels_up', fn=wheels_up, takes=3, target=-27.0, cls='servo (four clacks, clamp release)',
        kind=('servo', 0.40), fade_ms=20, hit_ms=3, ref=PISTON_IN, pitch=[0.95, 1.05],
-       subtitle_en='Jar wheels fold away', subtitle_pt='Rodas do pote recolhem',
+       subtitle_en='Jar wheels fold away', subtitle_pt='Rodas do pote se recolhem',
        play='Server, at the jar, on the tick the Wheels fold away. Clacks at 3, 103, 203, 303 ms (reverse order, 10 % higher than jar.wheels_down), the clamp release at 325-370 ms. Random pitch 0.95-1.05.'),
     ev(id='jar.drive', file='jar/drive', fn=drive, takes=1, target=-31.0, cls='motor loop (small), as played round',
        kind=('loop', DRIVE_L), fade_ms=0, hit_ms=None, ref=BEACON_AMBIENT, finish=loop_finish, loop=True,

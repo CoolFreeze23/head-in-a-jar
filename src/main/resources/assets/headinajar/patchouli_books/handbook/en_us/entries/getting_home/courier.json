@@ -11,7 +11,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_recall_beacon",
-      "text": "Equip it as a jar. Your body walks to you for 10 FE/t in loaded chunks of the same dimension. It stops before fire, lava or drops over 3 blocks."
+      "text": "Fit this module in your jar. Your body walks to you for 10 FE/t in loaded chunks of the same dimension. It stops at fire, lava or drops over 3 blocks."
     }
   ]
 }

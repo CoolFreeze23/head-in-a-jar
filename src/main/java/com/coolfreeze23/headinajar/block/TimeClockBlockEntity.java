@@ -15,7 +15,6 @@ import com.coolfreeze23.headinajar.staff.work.WorkSounds;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerIndex;
 import com.coolfreeze23.headinajar.staff.work.Shuttle;
-import com.coolfreeze23.headinajar.staff.work.WorkerLooks;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,13 +56,11 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A Time Clock's state: its owner, its roster of staff (UUIDs, at most {@code staff.maxPerClock}), the Job Rack (8 cards:
- * postings that stay in the rack; idle staff take the one with the fewest takers), the Pay Drawer (9 slots, filled by
- * hand or hopper, taken from at dawn), the arrivals list (staff the company shuttle is bringing home, as entity records,
- * set down beside the clock the next time it ticks), the queue at the punch (one worker at a time, 20 ticks each: the
- * card in, the lever down on tick 6 with the punch's sound, the bell for a late one), and who has punched in for which
- * shift. Its own tick runs the dawn (each worker on the roster takes its wage from the drawer), the lamp, the punch and
- * the arrivals; the workers' day itself is {@link Shifts}'.
+ * The Time Clock tracks its owner, roster and shift punches. Idle workers choose the least claimed posting in the
+ * eight-slot Job Rack. The nine-slot Pay Drawer accepts wages by hand or hopper for distribution at dawn.
+ * <p>The clock handles shuttle arrivals, payroll, the lamp and the punch queue. Workers punch one at a time for
+ * {@value #PUNCH_TICKS} ticks each. The bell rings for late arrivals. {@link Shifts} handles each worker's
+ * schedule.
  */
 public class TimeClockBlockEntity extends BlockEntity implements KitMachine, MenuProvider, software.bernie.geckolib.animatable.GeoBlockEntity {
     public static final int RACK = 8, DRAWER = 9;
@@ -252,20 +249,19 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         if (slot < 0 || from.equals(to)) return;
         roster.set(slot, to);
         if (punched.containsKey(from)) punched.put(to, punched.remove(from));
-        forget(from);
-        queue.removeIf(q -> q.id.equals(from));
-        if (punching != null && punching.id.equals(from)) punching = null;
+        clearWorker(from);
         com.coolfreeze23.headinajar.staff.Strikes.converted(this, from, to);
         setChanged();
     }
 
-    public void leave(UUID worker) {
-        takers.remove(worker);
-        punched.remove(worker);
-        overSince.remove(worker);
-        nextLook.remove(worker);
+    private void clearWorker(UUID worker) {
+        forget(worker);
         queue.removeIf(q -> q.id.equals(worker));
         if (punching != null && punching.id.equals(worker)) punching = null;
+    }
+
+    public void leave(UUID worker) {
+        clearWorker(worker);
         if (roster.remove(worker)) {
             com.coolfreeze23.headinajar.staff.Strikes.reconcile(this);
             setChanged();
@@ -399,8 +395,7 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
     public enum Punch { NONE, QUEUED, PUNCHING, DONE }
 
     public Punch punch(UUID worker, long stamp) {
-        Long p = punched.get(worker);
-        if (p != null && p == stamp) return Punch.DONE;
+        if (punchedFor(worker, stamp)) return Punch.DONE;
         if (punching != null && punching.id.equals(worker)) return Punch.PUNCHING;
         for (Queued q : queue) if (q.id.equals(worker)) return Punch.QUEUED;
         return Punch.NONE;
@@ -409,7 +404,6 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
     /** Joins the queue at the punch for the shift {@code stamp} ({@code late}: the bell rings for it). */
     public void queuePunch(UUID worker, long stamp, boolean late) {
         if (punch(worker, stamp) != Punch.NONE) return;
-        queue.removeIf(q -> q.id.equals(worker));
         queue.add(new Queued(worker, stamp, late));
     }
 
@@ -896,8 +890,9 @@ public class TimeClockBlockEntity extends BlockEntity implements KitMachine, Men
         for (Tag t : tag.getList("Roster", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             if (!c.hasUUID("Id")) continue;
-            roster.add(c.getUUID("Id"));
-            if (c.contains("Punched")) punched.put(c.getUUID("Id"), c.getLong("Punched"));
+            UUID id = c.getUUID("Id");
+            roster.add(id);
+            if (c.contains("Punched")) punched.put(id, c.getLong("Punched"));
         }
         if (tag.contains("Rack")) rack.deserializeNBT(registries, tag.getCompound("Rack"));
         if (tag.contains("Drawer")) drawer.deserializeNBT(registries, tag.getCompound("Drawer"));

@@ -40,8 +40,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A player's body standing where they left it: wearing their armour, with a Collar Cam on the neck if it came out
- * of the Separation Chair. When it "dies" it becomes a Corpse that holds the player's things until they come back.
+ * Keeps a player's armour, inventory and optional Collar Cam while the body is idle. On death, the corpse
+ * holds the inventory for recovery.
  */
 public class HeadlessBody extends LivingEntity {
     private static final EntityDataAccessor<Optional<UUID>> OWNER = SynchedEntityData.defineId(HeadlessBody.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -265,7 +265,8 @@ public class HeadlessBody extends LivingEntity {
         }
         if (form == Form.HOSTED || form == Form.PILOT || form == Form.SOCKET) {
             // the head has to be a plain jar again before it can go back on
-            return fail(Refusals.deny(server, "body.riding"));
+            Refusals.deny(server, "body.riding");
+            return InteractionResult.FAIL;
         }
         if (form == Form.JAR) {
             if (kit) {
@@ -284,10 +285,6 @@ public class HeadlessBody extends LivingEntity {
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
-    }
-
-    private static InteractionResult fail(boolean ignored) {
-        return InteractionResult.FAIL;
     }
 
     private boolean openBelongings(Player player) {
@@ -314,7 +311,7 @@ public class HeadlessBody extends LivingEntity {
 
     /**
      * A jar at its own corpse, hands or no hands: a Suture Kit on the jar or among the corpse's things is used, and the
-     * head goes back on. With no kit anywhere, the corpse's things open, so the parts for one can be taken out.
+     * head goes back on. Without a kit, open the inventory and offer emergency recovery on a separate sneak-use.
      */
     private InteractionResult selfService(ServerPlayer player, InteractionHand hand) {
         Inventory inv = player.getInventory();

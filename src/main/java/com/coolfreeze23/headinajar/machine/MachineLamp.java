@@ -5,8 +5,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
- * The Noggin Lamp every machine wears, as a blockstate (the lens is a baked part chosen by this property, so a lamp
- * change costs one chunk re-mesh and nothing per frame). Levels (a tank, a gauge) are blockstates too, 0 to 4.
+ * The baked Noggin Lamp lens follows the block state, so changing it rebuilds the mesh once. Gauges also use block
+ * states, with levels from 0 to 4.
  */
 public enum MachineLamp implements StringRepresentable {
     /** No power, nothing to do. */

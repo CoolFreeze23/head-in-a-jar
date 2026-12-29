@@ -21,7 +21,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 REFUSALS = {
     'mecha.dragline.nothing': ('Nothing to fix the line to within 24 blocks. Aim at a wall.',
-                               'Nada onde prender a linha a 24 blocos. Mire numa parede.'),
+                               'Nada onde prender a linha em até 24 blocos. Mire numa parede.'),
     'mecha.dragline.no_power': ('Not enough charge for the Dragline. Recharge at the %s.',
                                 'Carga insuficiente para a Linha de Içar. Recarregue no %s.'),
     'mecha.dragline.venting': ('Venting heat. The line gun waits for it to cool.',

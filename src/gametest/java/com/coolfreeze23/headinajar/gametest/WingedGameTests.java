@@ -33,7 +33,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -47,6 +46,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
  * The Kite on GeckoLib: its seat in the lantern, its flight clips from synced state, its takeoff, the Talon Lift on the
  * drive key (pressed through the drive payload's handler), and the Golden Parachute from its eject and the walkers'.
@@ -57,20 +59,6 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public class WingedGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static ItemStack module(MechaModule m) {
         ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));

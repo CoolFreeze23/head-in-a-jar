@@ -8,7 +8,6 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.host.Unseating;
-import com.coolfreeze23.headinajar.item.ClipboardItem;
 import com.coolfreeze23.headinajar.item.JobCardItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
@@ -42,10 +41,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -55,6 +52,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.List;
+
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.mark;
 
 /**
  * The plumbing with the supplier's own blocks and weapons (0.8.0): the copper chests and the shelf as containers staff
@@ -145,22 +144,7 @@ public class SuppliedPlumbingGameTests {
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
-        h.setBlock(CLOCK, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(CLOCK.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(CLOCK);
-        c.setOwner(owner);
-        return c;
-    }
-
-    private static boolean mark(GameTestHelper h, ServerPlayer p, ItemStack board, BlockPos rel, boolean sneak) {
-        BlockPos pos = h.absolutePos(rel);
-        p.setShiftKeyDown(sneak);
-        try {
-            return ClipboardItem.mark(p, h.getLevel(), board, pos, Direction.UP, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
-        } finally {
-            p.setShiftKeyDown(false);
-        }
+        return GameTestBlocks.clock(h, owner, CLOCK);
     }
 
     /** The Clipboard marks a copper chest and a shelf as stops, and refuses a copper golem statue. */
@@ -236,7 +220,7 @@ public class SuppliedPlumbingGameTests {
             cube.setItemSlot(slot, new ItemStack(swallowable));
             h.assertTrue(Equipment.swallowed(cube).is(swallowable), "the block in " + slot + " was not found");
         }
-        PlumbingGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     // --- 1.5 the Unseating Policy with a real spear --------------------------------------------------------------------
@@ -276,8 +260,8 @@ public class SuppliedPlumbingGameTests {
         q.stopRiding();
         h.assertTrue(q.getVehicle() == m && FormActions.state(q).form() == Form.PILOT, "the pilot was taken out");
         h.assertValueEqual(Unseating.lastSaid(q), "pilot", "the pilot's line");
-        h.assertTrue(cow.isAlive(), "the cow");
-        PlumbingGameTests.done(h, p, q);
+        h.assertTrue(cow.isAlive(), "the cow died during the spear hit");
+        TestPlayers.done(h, p, q);
     }
 
     /** A sword's hit is no lance: a dismount in the same tick is an ordinary one, as in 0.7.2. */
@@ -289,7 +273,7 @@ public class SuppliedPlumbingGameTests {
         p.hurt(z.damageSources().mobAttack(z), 1);
         p.stopRiding();
         h.assertTrue(p.getVehicle() == null && Unseating.lastSaid(p) == null, "a sword's hit was a lance's: " + Unseating.lastSaid(p));
-        PlumbingGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** An unseating hit that does no harm still knocks back first: with a spear being charged near, that is the lance. */
@@ -303,8 +287,8 @@ public class SuppliedPlumbingGameTests {
         p.knockback(0.4, 0, 1);
         p.stopRiding();
         h.assertTrue(p.getVehicle() == null, "the jar held on");
-        h.assertValueEqual(Unseating.lastSaid(p), "unseated", "the line");
-        PlumbingGameTests.done(h, p);
+        h.assertValueEqual(Unseating.lastSaid(p), "unseated", "unseating message after a charging spear's knockback");
+        TestPlayers.done(h, p);
     }
 
     /** A Socket's jar rides nothing: a charge at it gets the clamps' line. */
@@ -320,7 +304,7 @@ public class SuppliedPlumbingGameTests {
         p.hurt(z.damageSources().mobAttack(z), 1);
         h.assertValueEqual(Unseating.lastSaid(p), "socket", "the clamps' line");
         h.assertValueEqual(FormActions.state(p).form(), Form.SOCKET, "the jar came off the socket");
-        PlumbingGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /**
@@ -355,7 +339,7 @@ public class SuppliedPlumbingGameTests {
             p.setDeltaMovement(Vec3.ZERO);
             p.knockback(0.8, -1, 0);
             h.assertTrue(p.getDeltaMovement().lengthSqr() > 0.01, "an ordinary knock no longer moves a socket's jar");
-            PlumbingGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 
@@ -384,8 +368,8 @@ public class SuppliedPlumbingGameTests {
         });
         h.succeedWhen(() -> {
             h.assertTrue(p.getVehicle() == null, "still riding (zombie at " + z.position() + ", jar at " + p.position() + ")");
-            h.assertValueEqual(Unseating.lastSaid(p), "unseated", "the line");
-            h.assertTrue(cow.isAlive(), "the cow");
+            h.assertValueEqual(Unseating.lastSaid(p), "unseated", "unseating message after the zombie's spear charge");
+            h.assertTrue(cow.isAlive(), "the cow died during the zombie's spear charge");
             h.getLevel().getServer().getPlayerList().remove(p);
         });
     }
@@ -414,7 +398,7 @@ public class SuppliedPlumbingGameTests {
         p.hurt(z.damageSources().mobAttack(z), 1);
         p.stopRiding();
         h.assertTrue(p.getVehicle() == null, "the jar held");
-        h.assertValueEqual(Unseating.lastSaid(p), "unseated", "the line");
+        h.assertValueEqual(Unseating.lastSaid(p), "unseated", "unseating message when the spear hits the jar and its host");
         cow.hurt(z.damageSources().mobAttack(z), 5);
         h.assertTrue(cow.isAlive(), "the charge killed the cow its jar had just left");
         h.assertValueEqual(cow.getHealth(), health, "the cow's health in the tick its jar was taken");
@@ -436,7 +420,7 @@ public class SuppliedPlumbingGameTests {
             cow.invulnerableTime = 0;
             cow.hurt(z.damageSources().mobAttack(z), 0.5f);
             h.assertTrue(cow.getHealth() < now, "the first charge still passed over the body after its pass");
-            PlumbingGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 }

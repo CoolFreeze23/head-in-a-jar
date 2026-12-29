@@ -31,16 +31,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 0.8.2, the Previous Tenants (2.9): twelve numbered fragments of the records of Noggin &amp; Sons (Holdings) Ltd., in
- * liquidation, written by DORIS, the system before DOLORES. One time in 20 a brushing in trail ruins turns one up beside
- * the find, by hand (or by a jar's Manipulator Arm, which brushes with its pilot's hand); one time in 10 a sniffer host's
- * Dig inside a trail ruin does. Finding a branch standard doubles both chances for that excavator. Reading one (using it) files it for that reader alone: a bit in the part of their data
- * that survives death, and a hidden advancement per fragment that unlocks its page of the handbook's appendix, "A Short
- * History of the Company". Once the file is complete, sneak-use any record to retrieve the closing slip.
+ * DORIS left twelve numbered records in the trail ruins. Brushing and sniffer digs share
+ * a search counter for each unfinished archive. Finding a branch standard doubles the
+ * excavator's odds. Reading a fragment saves a bit across deaths and unlocks the reader's
+ * corresponding handbook page. Once the file is complete, sneak-use any record for the closing slip.
  */
 public final class PreviousTenants {
     public static final int FRAGMENTS = 12;
-    /** A trail-ruin brushing in this many gives a fragment; a sniffer host's dig in a trail ruin, one in this many. */
+    /** Base one-in-N chances for a brushing and a sniffer dig in trail ruins. */
     public static final int BRUSH_ODDS = 20, DIG_ODDS = 10;
     /** The kinds of find, for {@link Odds}. */
     public static final String KIND = "fragment", DIG_KIND = "fragment_dig";
@@ -133,7 +131,7 @@ public final class PreviousTenants {
     static List<Integer> unread(@Nullable Player finder) {
         List<Integer> numbers = new ArrayList<>();
         int filed = finder == null ? 0 : bits(finder);
-        for (int n = 1; n <= FRAGMENTS; n++) if ((filed & (1 << (n - 1))) == 0) numbers.add(n);
+        for (int n = 1; n <= FRAGMENTS; n++) if ((filed & fragmentBit(n)) == 0) numbers.add(n);
         if (finder == null || numbers.size() < 2) return numbers;
         var fresh = new ArrayList<>(numbers);
         var inventory = finder.getInventory();
@@ -177,8 +175,12 @@ public final class PreviousTenants {
         return kept(p).getInt(READ) & ((1 << FRAGMENTS) - 1);
     }
 
+    private static int fragmentBit(int number) {
+        return 1 << (number - 1);
+    }
+
     public static boolean has(Player p, int n) {
-        return n >= 1 && n <= FRAGMENTS && (bits(p) & (1 << (n - 1))) != 0;
+        return n >= 1 && n <= FRAGMENTS && (bits(p) & fragmentBit(n)) != 0;
     }
 
     public static int count(Player p) {
@@ -203,7 +205,7 @@ public final class PreviousTenants {
             return false;
         }
         CompoundTag kept = kept(reader);
-        kept.putInt(READ, kept.getInt(READ) | (1 << (n - 1)));
+        kept.putInt(READ, kept.getInt(READ) | fragmentBit(n));
         reader.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
         Advance.grant(reader, page(n));
         Advance.grant(reader, PRIOR_ART);

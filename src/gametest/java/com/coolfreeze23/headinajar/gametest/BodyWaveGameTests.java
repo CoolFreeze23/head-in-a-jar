@@ -17,7 +17,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -25,28 +24,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * The head and the body, through the paths a click takes ({@code interactOn}, {@code useItemOn}, the body taking
- * damage, a menu opening and closing, a dismount): each moment sends one memo that every watching client draws it
- * from, at the right creature, and the action under it is still instant.
+ * Each body interaction should act immediately and send one effect memo for the right creature.
+ * The tests trigger the interaction through use, damage, menu or dismount events.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BodyWaveGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
-        p.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        p.moveTo(v.x, v.y, v.z, 0, 0);
-        return p;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** The memos of {@code kind} since {@code since} about {@code entity} (as either of its two entities): tests run side by side. */
     private static List<Fx.Sent> memos(int kind, long since, net.minecraft.world.entity.Entity entity) {
@@ -63,7 +50,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theSawPopsAHeadWithOneMemo(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SURGICAL_SAW.get()));
         Cow cow = weak(h, EntityType.COW, FLOOR.east(1));
         long t0 = h.getLevel().getGameTime();
@@ -84,7 +71,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void aJarInTheOffHandCatchesTheHead(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SURGICAL_SAW.get()));
         p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()));
         Cow cow = weak(h, EntityType.COW, FLOOR.east(1));
@@ -98,12 +85,12 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void aJarSeatsAndLeavesWithOneMemoEach(GameTestHelper h) {
-        ServerPlayer cutter = player(h, FLOOR);
+        ServerPlayer cutter = TestPlayers.protectedPlayer(h, FLOOR);
         cutter.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SURGICAL_SAW.get()));
         Pig pig = weak(h, EntityType.PIG, FLOOR.east(2));
         cutter.interactOn(pig, InteractionHand.MAIN_HAND);
         cutter.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        ServerPlayer jar = player(h, FLOOR.west(2));
+        ServerPlayer jar = TestPlayers.protectedPlayer(h, FLOOR.west(2));
         FormActions.detach(jar, 3);
         long t0 = h.getLevel().getGameTime();
         jar.interactOn(pig, InteractionHand.MAIN_HAND);
@@ -125,7 +112,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void embalmingIsSeenOnce(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SURGICAL_SAW.get()));
         Pig pig = weak(h, EntityType.PIG, FLOOR.east(1));
         p.interactOn(pig, InteractionHand.MAIN_HAND);
@@ -140,7 +127,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void aSyringeDrawIsSeenInTheHand(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SYRINGE.get()));
         Pig pig = h.spawn(EntityType.PIG, FLOOR.east(1));
         pig.setNoAi(true);
@@ -154,7 +141,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theWrenchRatchetsOnANode(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.SURGICAL_WRENCH.get()));
         BlockPos node = FLOOR.east(2);
         h.setBlock(node, ModRegistry.TESLA_NODE.get());
@@ -168,7 +155,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void aPlacedHeadShowsItsOwnersSalineChargeAndGlass(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         FormActions.detach(p, 3);
         var state = FormActions.state(p);
         state.setCollar(new ItemStack(ModRegistry.COLLAR_CAM.get()));
@@ -193,7 +180,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 120)
     public static void aCrackedPlacedHeadShowsItsLevelAndLampOnly(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         FormActions.detach(p, 3);
         var state = FormActions.state(p);
         state.setCollar(new ItemStack(ModRegistry.COLLAR_CAM.get()));
@@ -238,7 +225,7 @@ public class BodyWaveGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void aBodyThatDiesLiesDownAndShowsWhenItIsOpened(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         FormActions.detach(p, 3);
         HeadlessBody body = h.getLevel().getEntitiesOfClass(HeadlessBody.class, p.getBoundingBox().inflate(3)).stream()
                 .filter(b -> p.getUUID().equals(b.ownerId())).findFirst().orElse(null);

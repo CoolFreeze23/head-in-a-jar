@@ -1,9 +1,11 @@
 package com.coolfreeze23.headinajar.staff;
 
+import com.coolfreeze23.headinajar.Config;
+
 /**
- * A member of staff's morale, as a word: Engaged 75 to 100, Content 40 to 74, Disengaged 15 to 39, and Grievance for
- * under 15 at two dawns running (0.7.2: Form 66-G is filed, and the band holds until morale is back to 40). A trophy has none. Sent to clients as its ordinal in a
- * byte ({@code "Band"}), so the order is never changed.
+ * Engaged begins at 75 morale and Content at 40. Below that, staff are Disengaged until two consecutive
+ * dawns under 15 open a Grievance. Form 66-G stays open until morale recovers to 40.
+ * Clients receive the ordinal in the {@code Band} byte. Keep the enum order stable.
  */
 public enum Band {
     NONE, ENGAGED, CONTENT, DISENGAGED, GRIEVANCE, TROPHY;
@@ -26,7 +28,7 @@ public enum Band {
     public static Band of(StaffFile file) {
         if (file == null) return NONE;
         if (!file.staff()) return TROPHY;
-        if (!com.coolfreeze23.headinajar.Config.get(com.coolfreeze23.headinajar.Config.MORALE, true)) return CONTENT;
+        if (!Config.get(Config.MORALE, true)) return CONTENT;
         // 0.7.2: Form 66-G is open until morale is back to 40, whatever the number says meanwhile
         if (file.career != null && file.career.grievance) return GRIEVANCE;
         return of(file.morale, file.lowDawns);

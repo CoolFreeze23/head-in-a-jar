@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Instale a cabeça no $(l:headinajar:research/turret)Pedestal de Torreta$(/l). Os 13 tipos de combate lutam. Os demais vigiam.$(br2)Hostil à vista a até 16 blocos? Ele brilha. A cabeça alerta a cada 5 s.$(br2)1 FE/t em vigia, 2 em alerta."
+      "text": "Instale a cabeça no $(l:headinajar:research/turret)Pedestal de Torreta$(/l). 13 tipos atacam. Os demais vigiam.$(br2)Hostil à vista a até 16 blocos? Ele brilha. A cabeça alerta a cada 5 s.$(br2)1 FE/t em vigia, 2 em alerta."
     },
     {
       "type": "patchouli:text",

@@ -27,6 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * The 0.5.1 fixes, each through the path the game takes: goggles handed back from an old Curios head slot to a creative
  * player, touched through the item's own pickup; a jar getting off a flier by sneak through the flier's own tick, with
@@ -44,11 +46,6 @@ public class ReleaseFiveOneGameTests {
         Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
         player.moveTo(v.x, v.y, v.z, 0, 0);
         return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static void fill(net.minecraft.world.Container c) {

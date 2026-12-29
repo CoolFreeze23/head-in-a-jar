@@ -9,7 +9,6 @@ import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.FormEvents;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
-import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.form.NeuroLink;
 import com.coolfreeze23.headinajar.item.QuantumItems;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -23,7 +22,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -32,29 +30,15 @@ import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Phase 1, Head Start: the Separation Chair, the neuro-link, swapping, and what happens when bodies die. */
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Chair operation, neuro-link quality, camera height, swapping and death in each player form. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HeadStartGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
 
     /** Separates the player the way the chair does, with the head placed at {@code headAt}. */
     private static void separate(GameTestHelper h, ServerPlayer p, BlockPos headAt) {
@@ -80,7 +64,7 @@ public class HeadStartGameTests {
         h.assertTrue(p.startRiding(seat, true), "could not sit");
     }
 
-    // --- the chair -------------------------------------------------------------------------------
+    // The chair
 
     @GameTest(template = "platform")
     public static void boothRefusesWithoutFullBuffer(GameTestHelper h) {
@@ -151,7 +135,7 @@ public class HeadStartGameTests {
         });
     }
 
-    // --- the link --------------------------------------------------------------------------------
+    // The link
 
     @GameTest(template = "platform")
     public static void linkedPlayerHasCollarEyeHeight(GameTestHelper h) {
@@ -204,9 +188,9 @@ public class HeadStartGameTests {
 
     @GameTest(template = "platform")
     public static void qualityFallsWithDistance(GameTestHelper h) {
-        h.assertTrue(NeuroLink.fromDistance(10, 48) == 100, "near");
+        h.assertTrue(NeuroLink.fromDistance(10, 48) == 100, "Link quality should be 100 at 10 blocks with a range of 48");
         h.assertTrue(NeuroLink.fromDistance(36, 48) == 50, "three quarters " + NeuroLink.fromDistance(36, 48));
-        h.assertTrue(NeuroLink.fromDistance(48, 48) == 0, "edge");
+        h.assertTrue(NeuroLink.fromDistance(48, 48) == 0, "Link quality should be zero at the 48-block range limit");
         ServerPlayer p = player(h, FLOOR);
         separate(h, p, FLOOR);
         Vec3 here = p.position();
@@ -266,7 +250,7 @@ public class HeadStartGameTests {
         done(h, p);
     }
 
-    // --- dying ------------------------------------------------------------------------------------
+    // Dying
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void bodyDeathMakesCorpseNotDeath(GameTestHelper h) {
@@ -279,7 +263,8 @@ public class HeadStartGameTests {
         h.assertTrue(state(p).form() == Form.JAR, "form " + state(p).form());
         h.assertFalse(p.getInventory().contains(new ItemStack(Items.DIAMOND)), "diamonds stayed with the jar");
         HeadlessBody corpse = (HeadlessBody) h.getLevel().getEntity(state(p).body());
-        h.assertTrue(corpse != null && corpse.isCorpse() && corpse.position().distanceTo(bodyAt) < 0.1, "no corpse");
+        h.assertTrue(corpse != null && corpse.isCorpse() && corpse.position().distanceTo(bodyAt) < 0.1,
+                "Expected a corpse at the body's last position");
         h.assertTrue(corpse.belongings().countItem(Items.DIAMOND) == 3, "corpse lacks the diamonds");
         h.assertFalse(FormActions.jarToLinked(p), "linked into a corpse");
         // the Suture Kit revives it

@@ -21,13 +21,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * A damaged frame's dents ({@link Wear}): its own sheet with the dent tiles of each side at that side's stage laid over
- * it (the tiles are {@code mecha/dents/<frame>.png}: the sheet's width, twelve sheets tall, side x 3 + stage - 1), made
- * once per frame and look the first time a machine shows it and kept as a texture of its own. Drawing a dented machine
- * then costs exactly what drawing a whole one does: the same model with a different sheet bound.
- * <p>
- * On the Gantry the dents go as the plates go on: the server mends at the press, and here the stages step down over the
- * repair pass the arm is seen making, from what was shown before it.
+ * Dent textures are cached per frame or shell and packed set of damage stages.
+ * Each source PNG stacks twelve tiles vertically, three stages per side.
+ * The gantry repairs health immediately, but its visible dents recede as the arm welds.
  */
 public final class MechaDents {
     /** Sheets made, by frame (or shell) and the four sides' stages packed ({@link Wear#packed}). */
@@ -39,11 +35,15 @@ public final class MechaDents {
     static long madeNanos;
 
     private static final class Shown {
-        int[] stages = new int[4];
+        int[] stages;
         int[] from;
         long job = Long.MIN_VALUE;
         /** When the health was first seen mended with no repair pass in sight yet (its block update may come a tick later). */
         double mendedAt = Double.NaN;
+
+        Shown(int[] stages) {
+            this.stages = stages;
+        }
     }
 
     private MechaDents() {
@@ -78,9 +78,7 @@ public final class MechaDents {
         Shown s = SHOWN.get(m);
         if (s == null) {
             if (Wear.packed(target) == 0) return target;
-            s = new Shown();
-            s.stages = target;
-            SHOWN.put(m, s);
+            SHOWN.put(m, new Shown(target));
             return target;
         }
         double now = m.level().getGameTime() + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
@@ -189,15 +187,17 @@ public final class MechaDents {
 
     /** For the harness: what a machine shows, and what the dented sheets cost to make. */
     public static String describe(com.coolfreeze23.headinajar.entity.ShellEntity s) {
-        int[] st = Wear.stages(s.hitBearings(), s.getHealth(), s.getMaxHealth());
-        return String.format(java.util.Locale.ROOT, "dents front %d right %d back %d left %d (health %.1f / %.1f, bearings %016x), %d sheets made in %.1f ms",
-                st[0], st[1], st[2], st[3], s.getHealth(), s.getMaxHealth(), s.hitBearings(), made, madeNanos / 1e6);
+        int[] stages = Wear.stages(s.hitBearings(), s.getHealth(), s.getMaxHealth());
+        return describe(stages, s.getHealth(), s.getMaxHealth(), s.hitBearings());
     }
 
     public static String describe(MechaEntity m) {
-        int[] s = shown(m);
+        return describe(shown(m), m.getHealth(), m.getMaxHealth(), m.hitBearings());
+    }
+
+    private static String describe(int[] stages, float health, float maxHealth, long bearings) {
         return String.format(java.util.Locale.ROOT, "dents front %d right %d back %d left %d (health %.1f / %.1f, bearings %016x), %d sheets made in %.1f ms",
-                s[0], s[1], s[2], s[3], m.getHealth(), m.getMaxHealth(), m.hitBearings(), made, madeNanos / 1e6);
+                stages[0], stages[1], stages[2], stages[3], health, maxHealth, bearings, made, madeNanos / 1e6);
     }
 
     static void clear() {
@@ -228,8 +228,9 @@ public final class MechaDents {
                     if (s != null) SOURCES.put(frame.id(), s);
                 }
                 for (var kind : com.coolfreeze23.headinajar.entity.ShellEntity.Kind.values()) {
-                    Source s = source(shellId(kind), HeadInAJar.id("textures/entity/shell/" + shellId(kind) + ".png"));
-                    if (s != null) SOURCES.put(shellId(kind), s);
+                    String id = shellId(kind);
+                    Source s = source(id, HeadInAJar.id("textures/entity/shell/" + id + ".png"));
+                    if (s != null) SOURCES.put(id, s);
                 }
             }));
         }

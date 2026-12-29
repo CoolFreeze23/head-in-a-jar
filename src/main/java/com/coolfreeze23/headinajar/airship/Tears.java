@@ -46,16 +46,12 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 0.8.3, Grief to Joy (3.4). Every Ghast Tear the company makes carries its donor ({@link TearDonor}): the Grief
- * Counsellor's dawn tear and a Weeping Glands tear. Eight of them crafted round soul sand make a dried ghast that
- * remembers the donor who gave most (its {@code custom_data.headinajar_donation}, and a lore line any game shows). The
- * placed block has no block entity, so its donation is kept in the level's storage by position
- * ({@code headinajar_dried_ghasts}), back on the item if it is broken, and read when the ghastling it hydrates into
- * appears there ({@link Graduates#born}). When that ghastling grows up, the Counsellor that cried it gets +15 and its
- * first happy line at its next dawn ({@link #dawn}), from a queue kept by staff number ({@code headinajar_grief_to_joy}),
- * since a head can be moved in the meantime.
- * <p>
- * The tears work without the supplier (they are vanilla's); the dried ghast exists only with it, keyed by id.
+ * Tracks the largest tear donation through crafting, placement, hydration and graduation. Crafted items carry
+ * {@code custom_data.headinajar_donation}. Dried ghasts have no block entity, so the level stores donations by
+ * position in {@code headinajar_dried_ghasts} and restores them on break.
+ *
+ * <p>At graduation, queue the Counsellor's morale bonus in {@code headinajar_grief_to_joy} by staff number.
+ * The head may move before {@link #dawn}. Only dried ghasts depend on the supplier.
  */
 public final class Tears {
     /** The donation on a dried ghast item's custom data. */
@@ -81,8 +77,6 @@ public final class Tears {
         NeoForge.EVENT_BUS.addListener(Tears::craftedBy);
     }
 
-    // --- the tears --------------------------------------------------------------------------------------------------
-
     /** A Grief Counsellor's tears at dawn: {@code count} of them, carrying the head (its number, name and mood). */
     public static ItemStack counsellor(JarredHeadBlockEntity head, @Nullable StaffFile f, int count) {
         ItemStack tears = new ItemStack(Items.GHAST_TEAR, count);
@@ -96,8 +90,6 @@ public final class Tears {
         StaffFile f = wearer instanceof Player ? null : Staff.of(wearer);
         return new TearDonor(TearDonor.GLANDS, f == null ? 0 : f.number, Component.literal(wearer.getName().getString()), false).onto(tear);
     }
-
-    // --- the dried ghast --------------------------------------------------------------------------------------------
 
     /**
      * What a dried ghast was made of: the donor who gave most of its tears (ties go to the first in the grid), how many
@@ -139,8 +131,9 @@ public final class Tears {
             TearDonor d = TearDonor.of(s);
             if (d == null) continue;
             if (d.sad()) sad++;
-            counts.merge(d.id(), 1, Integer::sum);
-            donors.putIfAbsent(d.id(), d);
+            String donorId = d.id();
+            counts.merge(donorId, 1, Integer::sum);
+            donors.putIfAbsent(donorId, d);
         }
         if (counts.isEmpty()) return null;
         String best = null;
@@ -230,8 +223,6 @@ public final class Tears {
         return Marks.of(level).remove(pos);
     }
 
-    // --- the Counsellor's joy ---------------------------------------------------------------------------------------
-
     /** A ghastling cried by Counsellor {@code number} has been born ({@code grown} false) or grown up: told at its dawn. */
     static void owed(ServerLevel level, int number, int ghast, boolean grown) {
         if (number <= 0) return;
@@ -273,8 +264,6 @@ public final class Tears {
     public static int owedTo(ServerLevel level, int number) {
         return Joy.of(level).waiting(number);
     }
-
-    // --- saved ------------------------------------------------------------------------------------------------------
 
     /** A placed dried ghast's mark: what it was made of (or null), and who placed it. */
     public record Mark(@Nullable Donation donation, UUID placer, String placerName) {

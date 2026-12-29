@@ -34,6 +34,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import static com.coolfreeze23.headinajar.genetics.GeneEffects.carries;
+
 /**
  * 0.8.4, the copper golem's genes (4.9), read from an Oil Tap sample of the golem.
  * <p>
@@ -41,7 +43,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Magnet; a mecha picks nothing up, so in a Gene Port it does nothing): a pickup tops up a stack already carried (vanilla's
  * own order: the selected slot, the off hand, then the inventory in order), and a new kind is filed into the first empty
  * pocket (slots 9-35) instead of an empty hotbar slot, while a pocket is free ("Filed."), so the hotbar stays for tools.
- * The cost: every pickup tinks ({@code gene.quirk.tink}, a small vanilla bell, quiet, the pitch a little varied).
+ * The cost: pickups tink at most once per tick ({@code gene.quirk.tink}, a small vanilla bell, quiet, the pitch a little varied).
  * <p>
  * <b>Patina</b> (defence, load 2; a body, a host or a mecha): a level for every {@value #DAY} ticks the carrier goes
  * unhurt while its genes work, up to {@value #MAX_LEVEL}; each level is 1 armour at the genes' usual strength (70% in a
@@ -74,10 +76,6 @@ public final class CopperGenes {
     private static final Map<Player, Long> TOLD = new WeakHashMap<>(), TINKED = new WeakHashMap<>();
 
     private CopperGenes() {
-    }
-
-    private static boolean carries(LivingEntity e) {
-        return e.hasData(ModRegistry.GENES) && !e.getData(ModRegistry.GENES).isEmpty();
     }
 
     // --- Patina ------------------------------------------------------------------------------------------------------
@@ -186,16 +184,17 @@ public final class CopperGenes {
         Integer empty = EMPTY_HOTBAR.remove(p);
         LivingEntity filer = empty == null ? null : filer(p);
         if (filer == null || !(p.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
         if (file(p.getInventory(), empty, event.getOriginalStack()) && p instanceof ServerPlayer server) {
             Long told = TOLD.get(p);
-            if (told == null || level.getGameTime() - told >= FILED_EVERY) {
-                TOLD.put(p, level.getGameTime());
+            if (told == null || now - told >= FILED_EVERY) {
+                TOLD.put(p, now);
                 server.displayClientMessage(Component.translatable("message.headinajar.filing_instinct.filed"), true);
             }
         }
         // the cost: a tink a pickup (one a tick, however many items rolled in at once)
-        Long tinked = TINKED.put(p, level.getGameTime());
-        if (tinked != null && tinked == level.getGameTime()) return;
+        Long tinked = TINKED.put(p, now);
+        if (tinked != null && tinked == now) return;
         float pitch = TINK_PITCH + level.random.nextFloat() * TINK_SPREAD;
         level.playSound(null, filer.getX(), filer.getY() + filer.getBbHeight() * 0.6, filer.getZ(), GeneSounds.TINK.get(), filer.getSoundSource(), TINK_VOLUME, pitch);
         TINKS.add(filer.getId());

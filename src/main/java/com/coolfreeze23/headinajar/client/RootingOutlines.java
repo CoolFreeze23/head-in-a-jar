@@ -26,9 +26,8 @@ import java.util.List;
 import java.util.OptionalDouble;
 
 /**
- * A pig host's Rooting, on its pilot's own client: the loaded blocks within the radius are read over four ticks (about
- * 9,000 a tick), and every root crop and mushroom found is outlined through the ground, breathing slowly, for ten
- * seconds. Only this client draws them: nobody else sees what the pig smelt.
+ * Draws discoveries through the ground for the pilot alone. Pig Rooting scans loaded blocks
+ * in four horizontal slices. Sniffer Scent supplies its finds immediately.
  */
 public final class RootingOutlines {
     /** Lines drawn over everything (no depth test), for what lies in the ground. */
@@ -43,7 +42,8 @@ public final class RootingOutlines {
                     .setCullState(RenderStateShard.NO_CULL)
                     .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
                     .createCompositeState(false));
-    /** At most this many finds are kept (the nearest rows first, as the scan goes). */
+    private static final int SCAN_TICKS = 4;
+    /** Keep finds in scan order up to this limit. */
     private static final int CAP = 256;
 
     private record Find(BlockPos pos, int rgb) {
@@ -52,7 +52,7 @@ public final class RootingOutlines {
     private static final List<Find> FINDS = new ArrayList<>();
     private static BlockPos centre;
     private static int radius, step = -1, ticksLeft, total;
-    /** 0.8.1: a sniffer host's Scent is showing (its finds, not a pig's roots). */
+    /** Sniffer finds and pig roots have different checks for removal. */
     private static boolean scent;
 
     private RootingOutlines() {
@@ -63,13 +63,17 @@ public final class RootingOutlines {
         NeoForge.EVENT_BUS.addListener(RootingOutlines::render);
     }
 
+    private static void prepareScan(net.minecraft.client.Minecraft mc, int requestedRadius) {
+        FINDS.clear();
+        centre = mc.player.blockPosition();
+        radius = Math.max(1, Math.min(requestedRadius, 32));
+    }
+
     /** The cue from the server: scan from where the pilot is now, and show what is found for {@code ticks}. */
     public static void start(int ticks, int r) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        FINDS.clear();
-        centre = mc.player.blockPosition();
-        radius = Math.max(1, Math.min(r, 32));
+        prepareScan(mc, r);
         step = 0;
         ticksLeft = ticks;
         total = ticks;
@@ -83,13 +87,11 @@ public final class RootingOutlines {
     public static void startScent(int ticks, int r) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        FINDS.clear();
-        centre = mc.player.blockPosition();
-        radius = Math.max(1, Math.min(r, 32));
+        prepareScan(mc, r);
         for (BlockPos p : com.coolfreeze23.headinajar.host.SnifferHost.finds(mc.level, centre, radius, CAP)) {
             FINDS.add(new Find(p, mc.level.getBlockState(p).is(Blocks.SNIFFER_EGG) ? 0x8FD05A : 0xF0D890));
         }
-        step = 4;
+        step = SCAN_TICKS;
         ticksLeft = ticks;
         total = ticks;
         scent = true;
@@ -118,8 +120,8 @@ public final class RootingOutlines {
         }
         if (ticksLeft <= 0) return;
         ticksLeft--;
-        if (step >= 0 && step < 4) {
-            int side = radius * 2 + 1, per = (side + 3) / 4;
+        if (step >= 0 && step < SCAN_TICKS) {
+            int side = radius * 2 + 1, per = (side + SCAN_TICKS - 1) / SCAN_TICKS;
             int y0 = centre.getY() - radius + step * per, y1 = Math.min(centre.getY() + radius, y0 + per - 1);
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
             for (int x = centre.getX() - radius; x <= centre.getX() + radius; x++) {
@@ -131,7 +133,7 @@ public final class RootingOutlines {
                     }
                 }
             }
-            if (++step == 4) {
+            if (++step == SCAN_TICKS) {
                 mc.player.displayClientMessage(FINDS.isEmpty() ? Component.translatable("message.headinajar.host.rooted_none", radius)
                         : Component.translatable("message.headinajar.host.rooted", FINDS.size()), true);
             }
@@ -166,8 +168,11 @@ public final class RootingOutlines {
         // outlines were hidden by the ground they are meant to show through. Every depth passes while they draw; then the
         // game's usual test (less or equal) is put back.
         com.mojang.blaze3d.systems.RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_ALWAYS);
-        buffers.endBatch(THROUGH);
-        com.mojang.blaze3d.systems.RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);
+        try {
+            buffers.endBatch(THROUGH);
+        } finally {
+            com.mojang.blaze3d.systems.RenderSystem.depthFunc(org.lwjgl.opengl.GL11.GL_LEQUAL);
+        }
     }
 
     private static void edges(VertexConsumer vc, PoseStack.Pose pose, Vec3 o, AABB b, float r, float g, float bl, float a) {

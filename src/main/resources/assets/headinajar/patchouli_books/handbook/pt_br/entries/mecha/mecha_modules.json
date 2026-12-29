@@ -10,12 +10,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Só na Pipa$()$(br)Calcanhares de Mola, Servos de Corrida, Barbatanas Aquáticas e Grampos de Ancoragem não andam.$(br2)A Pilha Galvânica Compacta gera 10 FE/t. O Banco de Capacitores guarda mais 500 kFE.",
+      "text": "$(l)Só na Pipa$()$(br)Calcanhares de Mola, Servos de Corrida, Barbatanas Aquáticas e Grampos de Ancoragem não substituem pernas.$(br2)A Pilha Galvânica Compacta gera 10 FE/t. O Banco de Capacitores guarda mais 500 kFE.",
       "title": "Pipa e núcleos"
     },
     {
       "type": "patchouli:text",
-      "text": "Dê combustível pela carga ao Núcleo de Combustão, Núcleo Biorreator ou Garrafa de Fusão.$(br2)Com energia, o $(l)Amplificador de Sinal$() estende o elo. O $(l)Bioscanner$() mostra vida e tipo sanguíneo do alvo.",
+      "text": "O Compartimento de Carga abastece o Núcleo de Combustão, o Núcleo Biorreator ou a Garrafa de Fusão.$(br2)Com energia, o $(l)Amplificador de Sinal$() estende o elo. O $(l)Bioscanner$() mostra vida e tipo sanguíneo do alvo.",
       "title": "Energia e dados"
     },
     {

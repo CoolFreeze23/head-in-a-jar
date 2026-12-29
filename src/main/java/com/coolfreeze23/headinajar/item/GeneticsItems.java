@@ -15,7 +15,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -39,8 +38,6 @@ import java.util.List;
 public final class GeneticsItems {
     private GeneticsItems() {
     }
-
-    // --- samples ---------------------------------------------------------------------------------
 
     public static ItemStack sample(Item item, EntityType<?> species, int quality) {
         ItemStack stack = new ItemStack(item);
@@ -104,8 +101,6 @@ public final class GeneticsItems {
         }
     }
 
-    // --- collecting --------------------------------------------------------------------------------
-
     /** A syringe or bloodless-collection tool: blood (or marrow, oil, ecto) from a living creature. */
     public static class SyringeItem extends Item {
         private final BloodType kind;
@@ -166,8 +161,7 @@ public final class GeneticsItems {
                 return InteractionResult.FAIL;
             }
             BloodType blood = BloodType.of(target);
-            boolean right = kind.draws(blood);
-            if (!right) {
+            if (!kind.draws(blood)) {
                 // a bloodless tool on another bloodless kind names the one tool that creature takes
                 Item takes = kind.bloodless && blood.bloodless ? toolFor(blood) : null;
                 player.displayClientMessage(takes != null ? Component.translatable("message.headinajar.other_bloodless_tool", takes.getDescription())
@@ -248,8 +242,6 @@ public final class GeneticsItems {
         }
     }
 
-    // --- serums ------------------------------------------------------------------------------------
-
     public static class SerumItem extends Item {
         public SerumItem(Properties properties) {
             super(properties);
@@ -309,12 +301,12 @@ public final class GeneticsItems {
 
         /** Used in the air: serums are never self-injected by hand. */
         @Override
-        public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player instanceof ServerPlayer server) {
                 com.coolfreeze23.headinajar.feedback.Refusals.deny(server, "gene.serum_self", Component.translatable("block.headinajar.injection_rig"));
             }
-            return net.minecraft.world.InteractionResultHolder.fail(stack);
+            return InteractionResultHolder.fail(stack);
         }
 
         public static void report(ServerPlayer player, Genetics.Result result) {

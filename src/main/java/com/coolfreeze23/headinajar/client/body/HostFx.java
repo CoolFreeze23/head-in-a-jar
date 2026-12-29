@@ -22,7 +22,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -45,15 +44,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Taking a body, seen from anywhere: the saw's cork (the creature holds still for three ticks, then its head pops out of
- * the neck and is gone in a sanitary puff, or arcs into the jar in the cutter's off hand); the body's first moment
- * headless (a four-legged one steps back and shakes like a wet dog, a two-armed one pats the air where its head was);
- * a jar seating on the neck (the body braces under it); sync arriving in quarters (a teal ring runs down the body);
- * and rot (posture sags as it turns, then flies, then a stumble), never on an embalmed one.
- * <p>
- * Whole-body motion goes through the pose stack around the creature's own renderer, so it survives any re-modelling
- * resource pack; the patting arms are set on the model's own arm parts after it has posed, and a pack that animates
- * those parts itself may override them (the rest still plays).
+ * Draws the cut, the head's flight, the body's reaction, collar seating, sync pulses and decay. Apply
+ * whole-body transforms around the original render call so replacement models inherit them. Arm gestures
+ * run after posing and can be overridden by packs that animate the same parts.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class HostFx {
@@ -157,16 +150,15 @@ public final class HostFx {
     public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
         var level = mc.level;
-        if (level == null || mc.isPaused()) {
-            if (level == null) {
-                CUTS.clear();
-                SEATED.clear();
-                UNSEATED.clear();
-                EMBALMED.clear();
-                LAST_SYNC.clear();
-            }
+        if (level == null) {
+            CUTS.clear();
+            SEATED.clear();
+            UNSEATED.clear();
+            EMBALMED.clear();
+            LAST_SYNC.clear();
             return;
         }
+        if (mc.isPaused()) return;
         long now = level.getGameTime();
         CUTS.values().removeIf(c -> now - c.at > 60);
         SEATED.values().removeIf(t -> now - t > 40);
@@ -185,7 +177,7 @@ public final class HostFx {
             int flies = data.freshness < 10 ? 3 : data.freshness < 25 ? 2 : 1;
             Vec3 neck = com.coolfreeze23.headinajar.body.BodyServer.neck(mob).add(0, 0.3, 0);
             for (int i = 0; i < flies; i++) fly(mob, neck, i, now);
-            // two flies, not a swarm: vanilla's bee hum, very high and very quiet
+            // Increase the hum slightly with each visible fly.
             SoundLoops.want(mob, com.coolfreeze23.headinajar.fx.HouseSounds.FLIES.get(), SoundSource.NEUTRAL, neck, 0.06f + 0.03f * flies, 1.9f);
         }
     }
@@ -238,9 +230,8 @@ public final class HostFx {
         if (cut != null && (!cut.intoJar || cut.bodyKept)) {
             float t = now - cut.at - POP + pt;
             boolean biped = event.getRenderer().getModel() instanceof HumanoidModel<?>;
-            if (t > 0 && t < 10) {
-                // it doesn't know yet: perfectly still
-            } else if (t >= 10 && !biped) {
+            // Both reactions start ten ticks after the head pops.
+            if (t >= 10 && !biped) {
                 // two small steps back, then a wet-dog shake: a whole-body roll, quick and damped
                 float s = Mth.clamp((t - 10) / 6f, 0, 1), r = Mth.clamp((t - 34) / 10f, 0, 1);
                 back = 0.14f * (s * s * (3 - 2 * s)) * (1 - r * r * (3 - 2 * r));

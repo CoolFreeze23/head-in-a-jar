@@ -8,6 +8,7 @@ import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.host.Hosts;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +24,7 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Jade: mecha power, heat and mass; host freshness and sync; whose body this is; genes carried; heads on the job. */
+/** Registers Jade readouts for mecha, hosts, bodies, genes and staff. */
 @WailaPlugin
 public class JadeCompat implements IWailaPlugin {
     static final ResourceLocation MECHA = HeadInAJar.id("mecha"), HOST = HeadInAJar.id("host"), BODY = HeadInAJar.id("body"),
@@ -177,11 +178,17 @@ public class JadeCompat implements IWailaPlugin {
         }
     }
 
+    private static void appendStaff(ITooltip tooltip, CompoundTag data) {
+        for (Component line : JadeStaffData.lines(data)) {
+            tooltip.add(line.copy().withStyle(ChatFormatting.GRAY));
+        }
+    }
+
     /** The staff line on a creature on file: "No. 0012 · Livestock · Steve's staff", and the name for those allowed. */
     static class StaffLine implements IEntityComponentProvider {
         @Override
         public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
-            for (Component line : JadeStaffData.lines(accessor.getServerData())) tooltip.add(line.copy().withStyle(ChatFormatting.GRAY));
+            appendStaff(tooltip, accessor.getServerData());
         }
 
         @Override
@@ -190,28 +197,25 @@ public class JadeCompat implements IWailaPlugin {
         }
     }
 
-    /**
-     * 0.8.3: "Applicant. Add water." on any dried ghast; a Cradle in Rehydration Therapy, its stage (or that it is dry).
-     * 0.8.4: a Downsizing Tank at work, its progress.
-     */
+    /** Show the next step for dried ghasts and cradles, or the progress of a running Downsizing Tank. */
     static class Applicants implements IBlockComponentProvider {
         static final ResourceLocation UID = HeadInAJar.id("applicants");
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             if (com.coolfreeze23.headinajar.airship.Airship.DRIED_GHAST.equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(accessor.getBlock()))) {
-                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.applicant").withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("jade.headinajar.applicant").withStyle(ChatFormatting.GRAY));
             } else if (accessor.getBlockEntity() instanceof com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity cradle && cradle.inTherapy()) {
-                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.therapy", cradle.therapyStage(),
+                tooltip.add(Component.translatable("jade.headinajar.cradle.therapy", cradle.therapyStage(),
                         com.coolfreeze23.headinajar.airship.Therapy.STAGES).withStyle(ChatFormatting.GRAY));
                 var state = accessor.getBlockState();
                 if (state.hasProperty(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) && state.getValue(com.coolfreeze23.headinajar.block.LifeSupportCradleBlock.SALINE) == 0) {
-                    tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.cradle.dry").withStyle(ChatFormatting.GRAY));
+                    tooltip.add(Component.translatable("jade.headinajar.cradle.dry").withStyle(ChatFormatting.GRAY));
                 }
             } else if (accessor.getBlockEntity() instanceof com.coolfreeze23.headinajar.block.DownsizingTank tank && tank.kit().running()) {
-                // 0.8.4: a Downsizing Tank at work says how far along it is, by the clock its gauge reads
+                // Use the same clock as the tank gauge.
                 int percent = Math.round(100 * tank.runShare(com.coolfreeze23.headinajar.client.MachineAnimations.now(tank)));
-                tooltip.add(net.minecraft.network.chat.Component.translatable("jade.headinajar.downsizing.progress", percent).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("jade.headinajar.downsizing.progress", percent).withStyle(ChatFormatting.GRAY));
             }
         }
 
@@ -225,7 +229,7 @@ public class JadeCompat implements IWailaPlugin {
     static class StaffBlockLine implements IBlockComponentProvider {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-            for (Component line : JadeStaffData.lines(accessor.getServerData())) tooltip.add(line.copy().withStyle(ChatFormatting.GRAY));
+            appendStaff(tooltip, accessor.getServerData());
         }
 
         @Override

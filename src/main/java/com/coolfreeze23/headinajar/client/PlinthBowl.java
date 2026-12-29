@@ -10,6 +10,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
@@ -23,13 +24,14 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 import java.io.Reader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * The plinth's bowl and spoon: baked block models (the shelf always, the bowl at its broth step 0-4, the spoon) drawn by
- * the plinth's renderer in the plinth model's own space, turned as the blockstate turns the plinth, and lit as the
- * plinth is (its light, and the level's shade for each face). The spoon taps
- * the bowl on the block event {@link JarredHeadBlockEntity#EV_SPOON}: a turn about X at its pivot, by the art's curve
- * ({@code assets/headinajar/heads/plinth_spoon.json}), read once each resource reload.
+ * Draws the plinth shelf, current broth level and spoon with the block's facing and face shading.
+ * {@link JarredHeadBlockEntity#EV_SPOON} starts the tap. Resource reloads replace its curve and pivot.
  */
 public final class PlinthBowl {
     static final ResourceLocation SHELF = HeadInAJar.id("block/plinth_bowl"), SPOON = HeadInAJar.id("block/plinth_spoon");
@@ -40,9 +42,12 @@ public final class PlinthBowl {
         for (int i = 0; i < BROTH.length; i++) BROTH[i] = HeadInAJar.id("block/plinth_broth_" + i);
     }
 
-    /** The tap: keys (tick, degrees, easing on the arriving key), the pivot (block px), its length (ticks). */
-    private static float[] keyT = {0}, keyD = {0};
-    private static String[] keyEase = {"linear"};
+    /** Easing belongs to the arriving key. */
+    private record TapKey(float tick, float degrees, String easing) {
+    }
+
+    private static final TapKey[] STILL = {new TapKey(0, 0, "linear")};
+    private static TapKey[] keys = STILL;
     private static float[] sampled;
     private static float sampleStep = 0.25f;
     private static float pivotX = 13.5f, pivotY = 10.121f, pivotZ = 1.621f, tapTicks = 6;
@@ -70,9 +75,7 @@ public final class PlinthBowl {
 
     /** Reads the tap curve (a missing or broken file leaves the spoon still). */
     static void load(ResourceManager resources) {
-        keyT = new float[]{0};
-        keyD = new float[]{0};
-        keyEase = new String[]{"linear"};
+        keys = STILL;
         sampled = null;
         var res = resources.getResource(CURVE);
         if (res.isEmpty()) return;
@@ -84,20 +87,13 @@ public final class PlinthBowl {
             pivotZ = pivot.get(2).getAsFloat();
             JsonArray tap = o.getAsJsonArray("tap");
             int n = tap == null ? 0 : tap.size();
-            float[] t = new float[n], d = new float[n];
-            String[] e = new String[n];
+            TapKey[] curve = new TapKey[n];
             for (int i = 0; i < n; i++) {
                 JsonArray k = tap.get(i).getAsJsonArray();
-                t[i] = k.get(0).getAsFloat();
-                d[i] = k.get(1).getAsFloat();
-                e[i] = k.size() > 2 ? k.get(2).getAsString() : "linear";
+                curve[i] = new TapKey(k.get(0).getAsFloat(), k.get(1).getAsFloat(), k.size() > 2 ? k.get(2).getAsString() : "linear");
             }
-            if (n > 0) {
-                keyT = t;
-                keyD = d;
-                keyEase = e;
-            }
-            tapTicks = o.has("tap_ticks") ? o.get("tap_ticks").getAsFloat() : n > 0 ? t[n - 1] : 0;
+            if (n > 0) keys = curve;
+            tapTicks = o.has("tap_ticks") ? o.get("tap_ticks").getAsFloat() : keys[keys.length - 1].tick();
             if (o.has("tap_sampled")) {
                 JsonArray s = o.getAsJsonArray("tap_sampled");
                 sampled = new float[s.size()];
@@ -112,16 +108,18 @@ public final class PlinthBowl {
     /** The spoon's turn (degrees about X) {@code t} ticks into its tap; 0 outside it. */
     static float tap(double t) {
         if (!(t > 0) || t >= tapTicks) return 0;
-        int n = keyT.length;
-        for (int i = 1; i < n; i++) {
-            if (t > keyT[i]) continue;
-            float span = keyT[i] - keyT[i - 1];
-            float u = span <= 0 ? 1 : (float) ((t - keyT[i - 1]) / span);
-            Float eased = ease(keyEase[i], u);
-            if (eased == null) return sampled(t);
-            return Mth.lerp(eased, keyD[i - 1], keyD[i]);
+        TapKey previous = keys[0];
+        for (int i = 1; i < keys.length; i++) {
+            TapKey next = keys[i];
+            if (t <= next.tick()) {
+                float span = next.tick() - previous.tick();
+                float u = span <= 0 ? 1 : (float) ((t - previous.tick()) / span);
+                Float eased = ease(next.easing(), u);
+                return eased == null ? sampled(t) : Mth.lerp(eased, previous.degrees(), next.degrees());
+            }
+            previous = next;
         }
-        return keyD[n - 1];
+        return previous.degrees();
     }
 
     /** The sampled curve (every quarter tick), for an easing this file does not know. */
@@ -151,23 +149,22 @@ public final class PlinthBowl {
         };
     }
 
-    /** Each model's quads (all faces), taken once per model bake (the model manager's model is checked by identity). */
-    private static final java.util.Map<ResourceLocation, Object[]> QUADS = new java.util.HashMap<>();
+    private record ModelQuads(BakedModel model, List<BakedQuad> quads) {
+    }
 
-    private static java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> quads(ResourceLocation id, net.minecraft.world.level.block.state.BlockState state) {
+    private static final Map<ResourceLocation, ModelQuads> QUADS = new HashMap<>();
+
+    /** A resource reload replaces the baked model. Collect its faces once per model identity. */
+    private static List<BakedQuad> quads(ResourceLocation id, net.minecraft.world.level.block.state.BlockState state) {
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(id));
-        Object[] known = QUADS.get(id);
-        if (known != null && known[0] == model) {
-            @SuppressWarnings("unchecked")
-            var list = (java.util.List<net.minecraft.client.renderer.block.model.BakedQuad>) known[1];
-            return list;
-        }
-        java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> list = new java.util.ArrayList<>();
+        ModelQuads known = QUADS.get(id);
+        if (known != null && known.model() == model) return known.quads();
+        List<BakedQuad> list = new ArrayList<>();
         for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
             list.addAll(model.getQuads(state, side, RANDOM, ModelData.EMPTY, RenderType.cutout()));
         }
         list.addAll(model.getQuads(state, null, RANDOM, ModelData.EMPTY, RenderType.cutout()));
-        QUADS.put(id, new Object[]{model, list});
+        QUADS.put(id, new ModelQuads(model, list));
         return list;
     }
 
@@ -198,7 +195,7 @@ public final class PlinthBowl {
         pose.popPose();
     }
 
-    private static void put(net.minecraft.world.level.BlockAndTintGetter level, java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> quads,
+    private static void put(net.minecraft.world.level.BlockAndTintGetter level, List<BakedQuad> quads,
                             PoseStack pose, com.mojang.blaze3d.vertex.VertexConsumer buffer, int light, int overlay) {
         var last = pose.last();
         for (var quad : quads) {

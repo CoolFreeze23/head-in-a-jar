@@ -5,6 +5,7 @@ import com.coolfreeze23.headinajar.host.HostData;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -31,12 +32,12 @@ public final class HostHud {
     public static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         float partial = delta.getGameTimeDeltaPartialTick(false);
-        if (mc.player == null || mc.options.hideGui) {
-            ClientHooks.render(g, partial);
-            return;
+        if (mc.player != null && !mc.options.hideGui) {
+            Entity vehicle = mc.player.getVehicle();
+            if (mc.player.getData(ModRegistry.JAR_STATE).form() == Form.HOSTED && vehicle != null && Hosts.isHost(vehicle)) {
+                panel(g, mc, vehicle);
+            }
         }
-        Entity vehicle = mc.player.getVehicle();
-        if (mc.player.getData(ModRegistry.JAR_STATE).form() == Form.HOSTED && vehicle != null && Hosts.isHost(vehicle)) panel(g, mc, vehicle);
         // the handshake's ring is laid out around this panel, so it comes after it
         ClientHooks.render(g, partial);
     }
@@ -57,16 +58,21 @@ public final class HostHud {
         // the sync it opens at
         var def = Hosts.definition(vehicle);
         boolean primary = def != null && def.primary().isPresent(), secondary = def != null && def.secondary().isPresent();
-        if (primary) HudStack.text(g, Component.translatable(sync >= 50 ? "hud.headinajar.clarity.ability_ready" : "hud.headinajar.clarity.ability_locked",
-                Component.keybind(ClientSetup.ABILITY.getName()), abilityName(def.primary().get()), 50), sync >= 50 ? 0x55FF77 : 0x808080);
-        if (secondary) HudStack.text(g, Component.translatable(sync >= 75 ? "hud.headinajar.clarity.ability_ready" : "hud.headinajar.clarity.ability_locked",
-                Component.keybind(ClientSetup.SECONDARY.getName()), secondName(def), 75), sync >= 75 ? 0x55FF77 : 0x808080);
+        if (primary) ability(g, ClientSetup.ABILITY, abilityName(def.primary().get()), sync, 50);
+        if (secondary) ability(g, ClientSetup.SECONDARY, secondName(def), sync, 75);
         if (!primary && !secondary) HudStack.text(g, Component.translatable("hud.headinajar.no_abilities"), 0x808080);
-        if (data.warming) HudStack.text(g, Component.translatable("hud.headinajar.warm_up_on"), 0xFFA040); // a strider's Warm Up (0.6.3)
+        if (data.warming) HudStack.text(g, Component.translatable("hud.headinajar.warm_up_on"), 0xFFA040);
         // a Utility Shell runs on the jar's charge: a flat jar can't move it
         if (data.shell && mc.player.getData(ModRegistry.JAR_STATE).charge() <= 0) {
             HudStack.text(g, Component.translatable("hud.headinajar.shell_flat", Component.translatable("block.headinajar.charging_dock"))
                     .withStyle(net.minecraft.ChatFormatting.YELLOW), 0xFFFFFF);
         }
+    }
+
+    private static void ability(GuiGraphics g, KeyMapping key, Component name, float sync, int required) {
+        boolean ready = sync >= required;
+        String label = ready ? "hud.headinajar.clarity.ability_ready" : "hud.headinajar.clarity.ability_locked";
+        HudStack.text(g, Component.translatable(label, Component.keybind(key.getName()), name, required),
+                ready ? 0x55FF77 : 0x808080);
     }
 }

@@ -35,7 +35,7 @@ final class GarageScene {
     static void garage(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("garage", "Assembling your first Hopper");
         scene.configureBasePlate(0, 0, 7);
-        scene.scaleSceneView(0.85f);
+        OrientationPonder.frame(scene, 0.85f);
         scene.showBasePlate();
         scene.idle(12);
 
@@ -64,7 +64,7 @@ final class GarageScene {
         scene.world().showSection(util.select().fromTo(pile, pile.above()), Direction.DOWN);
         scene.idle(10);
         scene.overlay().showText(overlayTicks(90)).pointAt(util.vector().centerOf(pile))
-                .text("Place a Galvanic Pile against the Gantry. Three rotten flesh yield 12,000 FE in 30 seconds.");
+                .text("Place a Galvanic Pile beside the Gantry. Feed it 3 rotten flesh for 12,000 FE in 30 s.");
         scene.overlay().showControls(util.vector().topOf(pile.above()), Pointing.DOWN, 50)
                 .rightClick().withItem(new ItemStack(Items.ROTTEN_FLESH, 3));
         scene.idle(20);
@@ -105,7 +105,7 @@ final class GarageScene {
 
         scene.addKeyframe();
         scene.overlay().showText(overlayTicks(82)).pointAt(tray)
-                .text("For 10 FE/t on the move, add a Galvanic Stack to the gold Core slot.");
+                .text("Fit a Galvanic Stack in the gold Core slot for 10 FE/t, even parked.");
         scene.addInstruction(s -> s.forEach(SlotRow.class, row -> row.highlight(3)));
         scene.idle(22);
         showTray(scene, gantry, MechaModule.HYDRAULIC_LEGS, MechaModule.GALVANIC_STACK);
@@ -127,11 +127,23 @@ final class GarageScene {
         scene.idle(12);
 
         // The Hopper and turntable run the same build plan at three times normal speed.
-        MechMotion.assemble(scene, deck);
+        var hopper = MechMotion.assemble(scene, deck);
         scene.idle(68);
         scene.world().modifyBlock(gantry, s -> s.setValue(MachineLamp.LAMP, MachineLamp.READY), false);
         scene.effects().indicateSuccess(gantry.above(2));
         scene.idle(18);
+        scene.addKeyframe();
+        Vec3 cockpit = deck.add(0, 2.1, 0);
+        scene.overlay().showText(overlayTicks(126)).pointAt(cockpit)
+                .text("As a jar or carrying your head, use the Hopper. Your head takes the pilot seat.");
+        scene.overlay().showControls(deck.add(-.65, 1.5, -1.38), Pointing.RIGHT, 22).rightClick();
+        scene.idle(26);
+        scene.world().modifyEntity(hopper, entity -> ((MechMotion) entity).board());
+        scene.idle(100);
+        scene.addKeyframe();
+        scene.overlay().showText(overlayTicks(110)).pointAt(cockpit).colored(PonderPalette.GREEN)
+                .text("To climb out, hold Sneak and Jar menu together until the bar fills.");
+        scene.idle(110);
         scene.markAsFinished();
     }
 

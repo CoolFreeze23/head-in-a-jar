@@ -512,7 +512,7 @@ SOUNDS = [
     # ---- the deck
     ev('turntable', fn=turntable, takes=2, target=-27.0, cls='servo class (bearing rumble and detent)',
        kind=('servo', 0.42), fade_ms=20, hit_ms=3, ref=PISTON_IN, pitch=[0.97, 1.03],
-       subtitle_en='Turntable turns', subtitle_pt='Plataforma giratória gira',
+       subtitle_en='Turntable turns', subtitle_pt='Plataforma começa a girar',
        clip_key='build, each turn (|0.6|1.0) and the presenting turn (|0.6|1.1); disassemble and repair key 2 (|0.6|1.0) -> volume 1.0, same pitches',
        play='Gantry clips build, disassemble and repair, on the deck, at the start of the turn: the clutch at 3 ms, the rumble over 0.40-0.45 s, the detent\'s clack at the end of the file\'s turn, the settle tick 60 ms on.' + KEY_NOTE),
     # ---- the inspection

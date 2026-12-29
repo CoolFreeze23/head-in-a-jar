@@ -21,24 +21,24 @@ LESSONS = {
         ('Show this to a real Pile. Charge the chair before sitting.', 'Alimente a Pilha de verdade. Carregue a cadeira antes de sentar.')),
     'canteen': (
         ('BREAK ROOM', 'Staff only.', 'Pigs welcome.', 'Try the model.'),
-        ('REFEITÓRIO', 'Só pessoal.', 'Porcos também.', 'Use a maquete.'),
+        ('REFEITÓRIO', 'Só funcionários.', 'Porcos também.', 'Use a maquete.'),
         ('The Time Clock needs staff. Show your Staff Lanyard.', 'O Relógio de Ponto pede pessoal. Mostre o Crachá.'),
-        ('Use it on an adult pig. Put one carrot per dawn in the Pay Drawer.', 'Use em um porco adulto. Deixe uma cenoura por dia na Gaveta de Pagamento.')),
+        ('Use it on an adult pig. Put one carrot per dawn in the Pay Drawer.', 'Use o crachá num porco adulto. Deixe uma cenoura por amanhecer na Gaveta de Pagamento.')),
     'research': (
         ('RESEARCH', 'One cow.', 'Zero milk.', 'Try the model.'),
         ('PESQUISA', 'Uma vaca.', 'Zero leite.', 'Use a maquete.'),
         ('A Centrifuge. Which tool takes a sample from a cow?', 'Uma Centrífuga. Que ferramenta coleta sangue da vaca?'),
-        ('Take a sample from a cow. Spin it in a powered Centrifuge.', 'Colete sangue de uma vaca. Ligue a Centrífuga e gire a amostra.')),
+        ('Take a sample from a cow. Spin it in a powered Centrifuge.', 'Colha sangue de uma vaca. Use a Centrífuga com energia.')),
     'garage': (
         ('GARAGE', 'Legs sold', 'separately.', 'Try the model.'),
-        ('OFICINA', 'Pernas à', 'parte.', 'Use a maquete.'),
+        ('GARAGEM', 'Pernas à', 'parte.', 'Use a maquete.'),
         ('An Assembly Gantry. Try a frame or a Servo.', 'Pórtico de Montagem. Tente uma estrutura ou Servo.'),
         ('Fit a frame and legs. Keep the assembly pad clear.', 'Instale estrutura e pernas. Deixe a plataforma livre.')),
     'containment': (
         ('CONTAINMENT', 'Body missing.', 'Case closed.', 'Try the model.'),
         ('CONTENÇÃO', 'Falta o corpo.', 'Caso fechado.', 'Use a maquete.'),
         ('The Cradle is empty. Show a Life Support Jar.', 'O Berço está vazio. Mostre um Pote de Suporte Vital.'),
-        ('Leave the Cradle as a jar. Use a headless mob to take control.', 'Saia do Berço como pote. Use uma criatura sem cabeça para pilotar.')),
+        ('Leave the Cradle as a jar. Use a headless mob to take control.', 'Saia do Berço no pote. Use uma criatura sem cabeça para assumir o controle.')),
 }
 
 

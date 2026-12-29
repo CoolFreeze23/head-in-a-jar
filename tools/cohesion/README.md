@@ -1,14 +1,12 @@
 # Cohesion walker
 
-The cohesion walker tries item-on-target pairs in the game with real clicks and records what happened. Each pair is
-one click: an item in the hand (or none), optionally an off-hand item, optionally sneaking, in one of the mod's forms
-(whole body, jar, linked body, hosted, pilot, socket), on one target (a block, a mob, a host, a shell, a mecha, a
-placed head, another player, the air). The walker exists to catch the worst kind of bug: a click a player would
-plausibly try that answers with nothing at all.
+Use this test to find clicks that leave players wondering whether anything happened. Each row tries one action
+with a particular body, item and target. A jar tapping a machine with an empty hand and a pilot tapping the
+same machine with a tool are two separate cases.
 
-It runs on the self-driving dev client (`tools/smoke.sh`). The action is always made through the real input path,
-by key binding (`key use`, `key attack`, `sneak`), so it means the same under rebound keys. Only the scene around it
-is built with set-up verbs and server commands.
+The development client (`tools/smoke.sh`) sets up the scene with server commands. It performs the action through
+the player's bindings (`key use`, `key attack` and `sneak`), including rebound keys. A row can set the off hand
+and sneaking state as well as the main hand.
 
 ## Files
 
@@ -47,15 +45,15 @@ cp -r run-smoke/smoke-out /d/cohesion-runs/walk-00      # keep each batch's repo
 cp build/smoke.log /d/cohesion-runs/walk-00/smoke.log   # optional: lets the collector attribute exceptions
 ```
 
-Each pair is on its own spot of a flat survival world, 24 blocks from its neighbours. A pair:
+The runner tests each pair on a separate patch of a flat survival world, 24 blocks from the next pair. It follows the same sequence each time.
 
-1. writes `PAIR <id> begin`;
-2. builds the scene and puts the player in the row's form;
-3. aims, puts the items in the hands, and records the state (`riding PRE-<id>`, `inspect me`);
-4. writes `PAIR <id> act`;
-5. makes the click;
-6. takes `screenshots/cw-<id>.png`;
-7. records the state again and writes `PAIR <id> end`.
+1. Write `PAIR <id> begin`.
+2. Build the scene and put the player in the form specified by the row.
+3. Aim, equip both hands and record the state (`riding PRE-<id>`, `inspect me`).
+4. Write `PAIR <id> act`.
+5. Click.
+6. Save `screenshots/cw-<id>.png`.
+7. Record the state again and write `PAIR <id> end`.
 
 The reset that follows kills the player (a real death puts every form back to a whole body, and the inventory is
 kept and then cleared), removes every entity on the spot, clears its blocks, and checks the form (`riding RESET-<id>`).
@@ -67,9 +65,8 @@ python tools/cohesion/collect.py /d/cohesion-runs/walk-01 /d/cohesion-runs/walk-
     --log /d/cohesion-runs/walk-01/smoke.log --previous OLD/cohesion-results.tsv
 ```
 
-`OUTDIR` gets `cohesion-results.tsv` (one row per pair), `cohesion-results.md` and `screenshots/`. The summary in
-the `.md` file has counts, the list of does-nothings, the mismatches with the prediction, and, with `--previous`,
-what was fixed, what regressed and what is new. `screenshots/` holds copies of the shots of pairs that did nothing,
+`OUTDIR` gets `cohesion-results.tsv` (one row per pair), `cohesion-results.md` and `screenshots/`. The Markdown report counts results, lists clicks with no effect and flags outcomes that differed from the prediction.
+With `--previous`, it also lists fixes, regressions and new cases. `screenshots/` holds copies of the shots of pairs that did nothing,
 glitched or differed from the prediction.
 
 Observed outcomes:

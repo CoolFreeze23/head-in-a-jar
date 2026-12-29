@@ -39,6 +39,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
  * 0.8.4, the heads with the supplier's copper and shelves: the Records Clerk (4.2) on a real copper golem's head files
  * from a copper chest, turns to look, counts what it is rung with, weathers, retires and is waxed and scraped; the
@@ -53,10 +55,6 @@ public class SuppliedCopperHeadsGameTests {
     @SubscribeEvent
     static void register(RegisterGameTestsEvent event) {
         if (Supplier.delivered().size() == Supplier.NEW_ARRIVALS.size()) event.register(SuppliedCopperHeadsGameTests.class);
-    }
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
     }
 
     private static ItemStack clerkItem(GameTestHelper h) {
@@ -148,7 +146,7 @@ public class SuppliedCopperHeadsGameTests {
     /** Fed, it files on its own at its desk's pace, and its employer has a paper trail. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 1400)
     public static void aFedClerkFilesOnItsOwn(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity head = clerk(h, FLOOR);
         use(h, p, head, new ItemStack(ModFluids.BROTH.bucket.get()));
         h.assertTrue(head.fed() && head.staff() != null && head.staff().staff(), "setup: the clerk was not fed and hired");
@@ -159,7 +157,7 @@ public class SuppliedCopperHeadsGameTests {
         h.succeedWhen(() -> {
             h.assertTrue(filed(head), "nothing filed yet");
             h.assertValueEqual(count(chest, Items.PAPER), 17, "paper in the chest");
-            h.assertTrue(SawTableGameTests.earned(h, p, "paper_trail"), "no Paper Trail");
+            h.assertTrue(TestPlayers.earned(h, p, "paper_trail"), "no Paper Trail");
             h.getLevel().getServer().getPlayerList().remove(p);
         });
     }
@@ -167,7 +165,7 @@ public class SuppliedCopperHeadsGameTests {
     /** Fed and rung with something in hand, it counts that item in the containers it touches; unfed, it only rings. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void aFedClerkCountsWhatItIsRungWith(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity head = clerk(h, FLOOR);
         use(h, p, head, new ItemStack(ModFluids.BROTH.bucket.get()));
         copperChest(h, FLOOR.west()).setItem(0, new ItemStack(Items.PAPER, 40));
@@ -180,7 +178,7 @@ public class SuppliedCopperHeadsGameTests {
         JarredHeadBlockEntity unfed = clerk(h, FLOOR.east(4));
         use(h, p, unfed, new ItemStack(Items.PAPER, 3));
         h.assertTrue(!said(unfed, "copper_golem.logged") && (said(unfed, "bell.1") || said(unfed, "bell.2")), "the unfed clerk's answer");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /**
@@ -190,7 +188,7 @@ public class SuppliedCopperHeadsGameTests {
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 120)
     public static void theClerkWeathersAndRetiresInPlace(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         long placedAt = level.getGameTime();
         JarredHeadBlockEntity head = clerk(h, FLOOR);
         use(h, p, head, new ItemStack(ModFluids.BROTH.bucket.get()));
@@ -218,7 +216,7 @@ public class SuppliedCopperHeadsGameTests {
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
             RecordsClerk.ring(level, head, p, true);
             h.assertTrue(!said(head, "copper_golem.logged") && (said(head, "bell.7") || said(head, "bell.8")), "a retired clerk's answer");
-            SawTableGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 
@@ -226,7 +224,7 @@ public class SuppliedCopperHeadsGameTests {
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void theClerkIsWaxedAndScraped(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity head = clerk(h, FLOOR);
         CompoundTag record = head.record();
         ItemStack comb = new ItemStack(Items.HONEYCOMB, 2);
@@ -255,7 +253,7 @@ public class SuppliedCopperHeadsGameTests {
         use(h, p, head, axe);
         h.assertValueEqual(RecordsClerk.stage(record), 1, "the stage scraped");
         h.assertTrue(said(head, "copper_golem.scraped"), "no line for the scrape");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     // --- 4.4 the Archive ---------------------------------------------------------------------------------------------
@@ -282,7 +280,7 @@ public class SuppliedCopperHeadsGameTests {
     /** Put on a shelf by hand, a head is on leave (marked, noted, the memo); taken down by hand, it is back. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 60)
     public static void aHeadOnAShelfIsOnLeaveAndBackInHand(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         ItemStack head = hiredCow(h, p, FLOOR.east(3));
         Container shelf = container(h, FLOOR, shelf());
         useShelf(h, p, FLOOR, head);
@@ -301,7 +299,7 @@ public class SuppliedCopperHeadsGameTests {
             h.assertFalse(Archive.onLeave(back), "the head in hand is still on leave");
             h.assertValueEqual(CopperHeadsGameTests.lastHistory(Staff.of(back)), "back", "its file's last line");
             h.assertValueEqual(Staff.of(back).lastDawn, Staff.day(h.getLevel()), "the dawns owed for the leave");
-            SawTableGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 
@@ -309,7 +307,7 @@ public class SuppliedCopperHeadsGameTests {
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void nineHeadsOnThreeShelvesIsExtendedLeave(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer p = player(h, FLOOR.south(4));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(4));
         Direction along = Copper.facing(shelf()).getClockWise();
         BlockPos first = FLOOR.relative(along, -3);
         for (int k = 0; k < 2; k++) {
@@ -318,20 +316,20 @@ public class SuppliedCopperHeadsGameTests {
         }
         Archive.look(level, h.absolutePos(first), p);
         h.assertValueEqual(Archive.chainHeads(level, h.absolutePos(first)), 6, "heads on two shelves");
-        h.assertFalse(SawTableGameTests.earned(h, p, "extended_leave"), "Extended Leave for six");
+        h.assertFalse(TestPlayers.earned(h, p, "extended_leave"), "Extended Leave for six");
         Container third = container(h, first.relative(along, 2), shelf());
         for (int i = 0; i < 3; i++) third.setItem(i, JarredHeadItem.of((Mob) EntityType.SHEEP.create(level)));
         Archive.look(level, h.absolutePos(first.relative(along, 1)), p);
         h.assertValueEqual(Archive.chainHeads(level, h.absolutePos(first)), 9, "heads on three shelves");
         h.assertTrue(Archive.onLeave(third.getItem(2)), "a head on the third shelf is not on leave");
-        h.assertTrue(SawTableGameTests.earned(h, p, "extended_leave"), "no Extended Leave for nine");
-        SawTableGameTests.done(h, p);
+        h.assertTrue(TestPlayers.earned(h, p, "extended_leave"), "no Extended Leave for nine");
+        TestPlayers.done(h, p);
     }
 
     /** Broth on a shelf with heads on it is refused before the shelf takes the bucket. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
     public static void noLunchOnTheArchiveShelf(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(3));
         Container shelf = container(h, FLOOR, shelf());
         shelf.setItem(0, JarredHeadItem.of((Mob) EntityType.COW.create(h.getLevel())));
         ItemStack bucket = new ItemStack(ModFluids.BROTH.bucket.get());
@@ -339,7 +337,7 @@ public class SuppliedCopperHeadsGameTests {
         h.assertValueEqual(Refusals.lastDelivered(p), "archive.no_lunch", "broth on the shelf");
         h.assertTrue(p.getMainHandItem().is(ModFluids.BROTH.bucket.get()), "the bucket left the hand");
         h.assertTrue(shelf.getItem(1).isEmpty() && shelf.getItem(2).isEmpty(), "the shelf took the bucket");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     // --- 4.19 the Petty Cash Tin -------------------------------------------------------------------------------------
@@ -351,8 +349,8 @@ public class SuppliedCopperHeadsGameTests {
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 60)
     public static void aFedPiglinHeadGuardsTheTin(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer boss = player(h, FLOOR.south(3));
-        ServerPlayer stranger = player(h, FLOOR.north(3));
+        ServerPlayer boss = protectedPlayer(h, FLOOR.south(3));
+        ServerPlayer stranger = protectedPlayer(h, FLOOR.north(3));
         JarredHeadBlockEntity head = CopperHeadsGameTests.hired(h, boss, FLOOR, JarredHeadItem.of((Mob) EntityType.PIGLIN.create(level)));
         h.assertTrue(head.fed() && head.staff() != null && boss.getUUID().equals(head.staff().employer), "setup: the piglin was not hired by the boss");
         BlockPos tin = FLOOR.east(4);
@@ -364,7 +362,7 @@ public class SuppliedCopperHeadsGameTests {
         h.assertValueEqual(PettyCash.logged(head), 1, "openings logged");
         h.assertTrue(stranger.hasEffect(MobEffects.GLOWING), "the stranger does not glow");
         h.assertTrue(said(head, "piglin.tin"), "the head did not shout");
-        h.assertTrue(SawTableGameTests.earned(h, stranger, "petty_cash"), "no Petty Cash");
+        h.assertTrue(TestPlayers.earned(h, stranger, "petty_cash"), "no Petty Cash");
 
         boss.gameMode.useItemOn(boss, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
         boss.closeContainer();
@@ -379,6 +377,6 @@ public class SuppliedCopperHeadsGameTests {
         CopperHeadsGameTests.useOn(h, boss, head.getBlockPos(), ItemStack.EMPTY);
         h.assertTrue(said(head, "piglin.tin_log"), "the head did not read its log");
         h.assertValueEqual(PettyCash.logged(head), 0, "openings left after the reading");
-        SawTableGameTests.done(h, boss, stranger);
+        TestPlayers.done(h, boss, stranger);
     }
 }

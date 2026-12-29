@@ -1024,7 +1024,10 @@ def use_frame(geo):
     """Point every clip at a frame: its geo module (rig numbers, bones) and its ANIM parameters over the Bulwark's.
     A walk whose timing differs from the Bulwark's gets the Bulwark's drop-and-catch curve resampled to its step
     (in Bulwark pixels; scale_positions sizes it with the rest)."""
-    g = globals()
+    global G, F, MODEL, SC, TOE, HEEL, STEP, CLAMP_OPEN, VENT_AXIS
+    global HOLD_TORSO, HOLD_ARM, HOLD_FORE, HOLD_IN, REACH, GRAB
+    global V_WALK, V_LIMP, REST_FOOT_T, BOB, BOB_B, WALK_N, WALK_STANCE, WALKB_N, WALKB_STANCE
+
     own = getattr(geo, 'ANIM', {})
     fr = dict(BULWARK_FRAME, **{kk: v for kk, v in own.items() if kk not in ('walk', 'walk_b', 'walk_c')})
     for wk in ('walk', 'walk_b', 'walk_c'):
@@ -1032,16 +1035,20 @@ def use_frame(geo):
         if 'bob' not in own.get(wk, {}):
             w['bob'] = resample(BULWARK_FRAME[wk]['bob'], w['n'] // 2)
         fr[wk] = w
-    g.update(G=geo, F=fr, MODEL=fr['model'], SC=fr['scale'], TOE=fr['toe'], HEEL=fr['heel'], STEP=fr['step'],
-             CLAMP_OPEN=fr['clamp_open'], VENT_AXIS=fr['vent_axis'], HOLD_TORSO=fr['hold_torso'],
-             REACH=dict(fr['reach']), GRAB=dict(fr['grab']))
-    g['HOLD_ARM'], g['HOLD_FORE'], g['HOLD_IN'] = fr['hold']
-    g['V_WALK'] = fr['speed'] * 2.16 * 16
-    g['V_LIMP'] = g['V_WALK'] * 0.3
-    g['REST_FOOT_T'] = (geo.REST_ANKLE[0], geo.REST_ANKLE[1], 0.0)
-    g['BOB'], g['BOB_B'] = fr['walk']['bob'], fr['walk_b']['bob']
-    g['WALK_N'], g['WALK_STANCE'] = fr['walk']['n'], fr['walk']['stance']
-    g['WALKB_N'], g['WALKB_STANCE'] = fr['walk_b']['n'], fr['walk_b']['stance']
+    # Bulwark and Colossus share the clip functions. Bind the rig and its derived values together.
+    G, F, MODEL, SC = geo, fr, fr['model'], fr['scale']
+    TOE, HEEL, STEP = fr['toe'], fr['heel'], fr['step']
+    CLAMP_OPEN, VENT_AXIS = fr['clamp_open'], fr['vent_axis']
+    HOLD_TORSO = fr['hold_torso']
+    HOLD_ARM, HOLD_FORE, HOLD_IN = fr['hold']
+    REACH, GRAB = dict(fr['reach']), dict(fr['grab'])
+    V_WALK = fr['speed'] * 2.16 * 16
+    V_LIMP = V_WALK * 0.3
+    REST_FOOT_T = (geo.REST_ANKLE[0], geo.REST_ANKLE[1], 0.0)
+    walk, alternate = fr['walk'], fr['walk_b']
+    BOB, BOB_B = walk['bob'], alternate['bob']
+    WALK_N, WALK_STANCE = walk['n'], walk['stance']
+    WALKB_N, WALKB_STANCE = alternate['n'], alternate['stance']
     return fr
 
 

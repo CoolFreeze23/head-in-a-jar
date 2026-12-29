@@ -89,7 +89,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
     private com.coolfreeze23.headinajar.staff.Band band = com.coolfreeze23.headinajar.staff.Band.NONE;
 
     // --- the desk (server; saved in "Desk", and kept in the item) ---------------------------------------------------
-    /** The bowl's broth (mB) and the eating carry (ticks toward the next mB). */
+    /** The bowl's broth (mB) and the eating carry (hundredths of a tick toward the next mB). */
     public int bowl, hunger;
     /** It has been on lunch (fed at least once): an empty bowl now means hungry. */
     public boolean lunch;
@@ -295,18 +295,22 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
         tag.put("Entity", entity.copy());
         com.coolfreeze23.headinajar.supplier.Records.put(tag, "Entity", entityStamp);
         if (lastRestock != 0) tag.putLong("LastRestock", lastRestock);
-        if (jar != null) tag.putString("Jar", jar);
-        if (glass >= 0) tag.putInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS, glass);
-        if (intake >= 0) tag.putInt(com.coolfreeze23.headinajar.form.BigHeads.KEY, intake);
-        if (staff != null) tag.put("Staff", staff.save());
-        // the bowl's broth, the day it last gave blood and its other days go with it: breaking a head is no fresh start
-        CompoundTag desk = writeDesk();
-        if (!desk.isEmpty()) tag.put("Desk", desk);
+        writeHeadDetails(tag);
         CustomData.set(DataComponents.CUSTOM_DATA, stack, tag);
         return stack;
     }
 
     // --- the desk's saved state ---------------------------------------------------------------------------------------
+
+    /** The block and the dropped item keep the same jar, staff file and daily limits. */
+    private void writeHeadDetails(CompoundTag tag) {
+        if (jar != null) tag.putString("Jar", jar);
+        if (glass >= 0) tag.putInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS, glass);
+        if (intake >= 0) tag.putInt(com.coolfreeze23.headinajar.form.BigHeads.KEY, intake);
+        if (staff != null) tag.put("Staff", staff.save());
+        CompoundTag desk = writeDesk();
+        if (!desk.isEmpty()) tag.put("Desk", desk);
+    }
 
     private CompoundTag writeDesk() {
         CompoundTag d = new CompoundTag();
@@ -702,13 +706,7 @@ public class JarredHeadBlockEntity extends BlockEntity implements com.coolfreeze
             com.coolfreeze23.headinajar.supplier.Records.stamp(tag, "Entity");
         }
         tag.putLong("LastRestock", lastRestock);
-        // written only once known, so an old head's save keeps exactly its old keys until it is registered
-        if (jar != null) tag.putString("Jar", jar);
-        if (glass >= 0) tag.putInt(com.coolfreeze23.headinajar.staff.second.Secondment.GLASS, glass);
-        if (intake >= 0) tag.putInt(com.coolfreeze23.headinajar.form.BigHeads.KEY, intake);
-        if (staff != null) tag.put("Staff", staff.save());
-        CompoundTag desk = writeDesk();
-        if (!desk.isEmpty()) tag.put("Desk", desk);
+        writeHeadDetails(tag);
         if (entityType() == EntityType.WARDEN) {
             VibrationSystem.Data.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), vibrationData)
                     .resultOrPartial(e -> { }).ifPresent(t -> tag.put("Listener", t));

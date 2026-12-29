@@ -80,6 +80,11 @@ final class StepOverlay extends PonderElementBase implements PonderOverlayElemen
                 recipe.assemble(input, level.registryAccess())};
     }
 
+    /** The last cell is the result, after either four hand slots or nine bench slots. */
+    static int gridSide(ItemStack[] grid) {
+        return grid.length == 5 ? 2 : 3;
+    }
+
     static ItemStack[] recipeGrid(String recipeId, String item, ItemStack required, ItemStack icon) {
         var level = Minecraft.getInstance().level;
         if (level == null) return null;
@@ -128,11 +133,12 @@ final class StepOverlay extends PonderElementBase implements PonderOverlayElemen
         pose.translate(0, 0, 420);
         if (gantry != null) gantry.render(screen, g, time);
         if (grid != null && screen.height >= 225) {
-            int side = grid.length == 5 ? 2 : 3;
+            int side = gridSide(grid);
             int size = side * 18;
-            float scale = screen.width < 450 ? .82f : 1f;
-            int x = Math.round(screen.width * .19f) - size / 2;
             int y = Math.max(113, screen.height / 2 - 25);
+            // Include the result slot when fitting above Ponder's bottom controls.
+            float scale = Math.min(screen.width < 450 ? .82f : 1f, (screen.height - 60f - y) / (size + 25));
+            int x = Math.round(screen.width * .19f - size * scale / 2);
             pose.pushPose();
             pose.translate(x, y, 0);
             pose.scale(scale, scale, 1);
@@ -154,8 +160,10 @@ final class StepOverlay extends PonderElementBase implements PonderOverlayElemen
             if (step.cue().equals("move")) {
                 // Keep icons clear of the entire path even while the camera turns.
                 x = Math.max(16, screen.width / 5 - 9);
-                y = Math.max(81, screen.height / 3 - 9);
+                y = screen.height / 3 - 9;
             }
+            // Leave the title and chapter count clear, including the item's seven-pixel entrance.
+            y = Math.max(81, y);
             if (!input || time < 33) slot(g, x, y, icon, time, output);
         }
         pose.popPose();

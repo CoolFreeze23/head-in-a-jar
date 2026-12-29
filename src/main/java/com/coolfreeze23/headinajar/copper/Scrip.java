@@ -18,7 +18,6 @@ import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +25,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -77,7 +75,7 @@ public final class Scrip {
 
     /** Whether the species is the copper golem, which is paid in copper either way. */
     static boolean golem(EntityType<?> type) {
-        return Copper.COPPER_GOLEM.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type));
+        return Copper.isGolemType(type);
     }
 
     /**
@@ -91,13 +89,13 @@ public final class Scrip {
         int run = run(level, f, day);
         if (golem(type)) {
             Workforce.sayNow(mob, Component.translatable("staff.headinajar.say.copper.scrip_golem"));
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("golem " + f.number);
+            if (HeadInAJar.TRACE) EVENTS.add("golem " + f.number);
         } else if (run >= STORE_RUN) {
             Workforce.sayNow(mob, HeadSpeak.framed(HeadSpeak.noise(type), Component.translatable("staff.headinajar.say.copper.scrip_store")));
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("store " + f.number);
+            if (HeadInAJar.TRACE) EVENTS.add("store " + f.number);
         } else {
             Workforce.sayNow(mob, Component.translatable("staff.headinajar.say.copper.scrip"));
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("paid " + f.number);
+            if (HeadInAJar.TRACE) EVENTS.add("paid " + f.number);
         }
         paid(level, Workforce.employer(mob), day);
         return true;
@@ -120,7 +118,7 @@ public final class Scrip {
         if (golem(type)) HeadSpeak.say(head, null, Component.translatable("staff.headinajar.say.copper.scrip_golem"), null);
         else if (run >= STORE_RUN) HeadSpeak.say(head, null, HeadSpeak.noise(type), Component.translatable("staff.headinajar.say.copper.scrip_store"));
         else HeadSpeak.say(head, null, Component.translatable("staff.headinajar.say.copper.scrip"), null);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add((golem(type) ? "golem head " : run >= STORE_RUN ? "store head " : "paid head ") + f.number);
+        if (HeadInAJar.TRACE) EVENTS.add((golem(type) ? "golem head " : run >= STORE_RUN ? "store head " : "paid head ") + f.number);
         paid(server, f.employer, day);
         return true;
     }
@@ -147,7 +145,11 @@ public final class Scrip {
     private static int run(ServerLevel level, StaffFile f, long day) {
         MailroomData m = MailroomData.of(level.getServer());
         MailroomData.Run was = m.scrip.get(f.number);
-        int run = was != null && was.day() == day - 1 ? was.run() + 1 : was != null && was.day() == day ? was.run() : 1;
+        int run = 1;
+        if (was != null) {
+            if (was.day() == day - 1) run = was.run() + 1;
+            else if (was.day() == day) run = was.run();
+        }
         m.scrip.put(f.number, new MailroomData.Run(day, run));
         m.setDirty();
         return run;
@@ -183,10 +185,10 @@ public final class Scrip {
         if (SiteState.rep.test(mob)) {
             Refusals.deny(player, StaffShake.at(mob), "copper.scrip_union");
             Advance.grant(player, "funny_money");
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("union");
+            if (HeadInAJar.TRACE) EVENTS.add("union");
         } else {
             Refusals.deny(player, StaffShake.at(mob), "copper.scrip_by_hand");
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("by hand");
+            if (HeadInAJar.TRACE) EVENTS.add("by hand");
         }
     }
 
@@ -201,6 +203,6 @@ public final class Scrip {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)) return;
         Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(head), "copper.scrip_by_hand");
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("by hand head");
+        if (HeadInAJar.TRACE) EVENTS.add("by hand head");
     }
 }

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Type /headoffice status to see your form, link and charge.$(br2)Check dimensions and coordinates for each part.$(li)Head in you, placed, docked or in the satchel.$(li)Body standing or a corpse."
+      "text": "Type /headoffice status to see your form, link and charge.$(br2)Check dimensions and coordinates for each part.$(li)Head attached, placed, docked or in the satchel.$(li)Body standing or a corpse."
     }
   ]
 }

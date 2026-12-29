@@ -59,13 +59,11 @@ public class FragmentItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         int n = number(stack);
-        if (player instanceof ServerPlayer server) {
-            if (n == 0) {
-                Refusals.deny(server, "fragment.blank");
-                return InteractionResultHolder.fail(stack);
-            }
-            PreviousTenants.read(server, n);
+        if (n == 0) {
+            if (player instanceof ServerPlayer server) Refusals.deny(server, "fragment.blank");
+            return InteractionResultHolder.fail(stack);
         }
-        return n == 0 ? InteractionResultHolder.fail(stack) : InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        if (player instanceof ServerPlayer server) PreviousTenants.read(server, n);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 }

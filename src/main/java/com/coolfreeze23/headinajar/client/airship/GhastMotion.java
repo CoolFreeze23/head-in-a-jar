@@ -3,9 +3,8 @@ package com.coolfreeze23.headinajar.client.airship;
 import net.minecraft.util.Mth;
 
 /**
- * How the company ghast's looks move. Every time is in ticks of client render time (game time plus the partial tick),
- * so nothing steps at 20 a second; each move is a curve of the time since its moment, eased by kind (style guide 2.3):
- * a fall into a contact eases in, a lift eases in and away, a rebound eases out, a sway is a damped spring.
+ * Samples ghast attachment motion at game time plus the partial tick. Falls accelerate into contact,
+ * lifts ease at both ends, and rebounds slow toward rest. Ties use a damped spring.
  */
 public final class GhastMotion {
     // --- the Executive Shades and the entourage's bob, from the jingle's start --------------------------------------
@@ -146,17 +145,7 @@ public final class GhastMotion {
 
     /** Steps the bag's spring ({@code s}: pitch, roll and their speeds, radians) by {@code dt} ticks toward the travel's lean. */
     static void swing(float[] s, float dt, float forward, float sideways) {
-        float tp = Mth.clamp(LEAN * forward, -PITCH_MAX, PITCH_MAX);
-        float tr = Mth.clamp(LEAN * sideways, -ROLL_MAX, ROLL_MAX);
-        float left = dt;
-        while (left > 1e-6f) {
-            float h = Math.min(MAX_STEP, left);
-            s[2] += (K * (tp - s[0]) - C * s[2]) * h;
-            s[3] += (K * (tr - s[1]) - C * s[3]) * h;
-            s[0] = Mth.clamp(s[0] + s[2] * h, -PITCH_MAX, PITCH_MAX);
-            s[1] = Mth.clamp(s[1] + s[3] * h, -ROLL_MAX, ROLL_MAX);
-            left -= h;
-        }
+        stepSpring(s, dt, forward, sideways, K, C, LEAN, PITCH_MAX, ROLL_MAX);
     }
 
     /**
@@ -167,15 +156,21 @@ public final class GhastMotion {
 
     /** Steps the tie's spring ({@code s}: pitch, roll, their speeds, radians) by {@code dt} ticks, as {@link #swing}. */
     static void swingTie(float[] s, float dt, float forward, float sideways) {
-        float tp = Mth.clamp(TIE_LEAN * forward, -TIE_PITCH, TIE_PITCH);
-        float tr = Mth.clamp(TIE_LEAN * sideways, -TIE_ROLL, TIE_ROLL);
+        stepSpring(s, dt, forward, sideways, TIE_K, TIE_C, TIE_LEAN, TIE_PITCH, TIE_ROLL);
+    }
+
+    /** The net and tie both store pitch, roll and their angular velocities in that order. */
+    private static void stepSpring(float[] s, float dt, float forward, float sideways, float stiffness, float damping,
+                                   float lean, float pitchLimit, float rollLimit) {
+        float targetPitch = Mth.clamp(lean * forward, -pitchLimit, pitchLimit);
+        float targetRoll = Mth.clamp(lean * sideways, -rollLimit, rollLimit);
         float left = dt;
         while (left > 1e-6f) {
             float h = Math.min(MAX_STEP, left);
-            s[2] += (TIE_K * (tp - s[0]) - TIE_C * s[2]) * h;
-            s[3] += (TIE_K * (tr - s[1]) - TIE_C * s[3]) * h;
-            s[0] = Mth.clamp(s[0] + s[2] * h, -TIE_PITCH, TIE_PITCH);
-            s[1] = Mth.clamp(s[1] + s[3] * h, -TIE_ROLL, TIE_ROLL);
+            s[2] += (stiffness * (targetPitch - s[0]) - damping * s[2]) * h;
+            s[3] += (stiffness * (targetRoll - s[1]) - damping * s[3]) * h;
+            s[0] = Mth.clamp(s[0] + s[2] * h, -pitchLimit, pitchLimit);
+            s[1] = Mth.clamp(s[1] + s[3] * h, -rollLimit, rollLimit);
             left -= h;
         }
     }

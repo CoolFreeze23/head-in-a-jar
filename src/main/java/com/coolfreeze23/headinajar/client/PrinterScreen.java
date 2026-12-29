@@ -5,7 +5,6 @@ import com.coolfreeze23.headinajar.block.BodyPrinterBlockEntity;
 import com.coolfreeze23.headinajar.block.PrintCatalogue;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.menu.BodyPrinterMenu;
-import com.coolfreeze23.headinajar.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -20,10 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Body Printer's screen: the shared machine panel, plus the Template slot (a ghost DNA Fraction while empty, a
- * locked look where specimen printing is not licensed), the template's species and size in the title row, and under the
- * slots what the print takes: today's own-body line with the Template slot empty, the scaled one with a template, or
- * why that template will not print.
+ * Adds the template slot and material requirements to the machine panel.
+ * A loaded template replaces the title with its species and size, and the need line shows
+ * scaled requirements or the reason this print is unavailable.
  */
 public class PrinterScreen extends MachineScreen<BodyPrinterMenu> {
     private static final ResourceLocation GHOST = HeadInAJar.id("textures/gui/template_ghost.png");
@@ -34,7 +32,7 @@ public class PrinterScreen extends MachineScreen<BodyPrinterMenu> {
         super(menu, inventory, title);
         energy(250_000);
         gauge(72, 17, 12, 40, 1, 4000, 0xFF5FC8C0, "gui.headinajar.saline");
-        arrow(92, 30, 2, 1200);
+        arrow(92, 30, 2, BodyPrinterBlockEntity.TICKS);
         noInventoryLabel();
         button(120, 26, 48, 20, "gui.headinajar.printer.print", 0);
     }
@@ -84,18 +82,9 @@ public class PrinterScreen extends MachineScreen<BodyPrinterMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        // the title row: the template's species in place of the machine's name; a pause reason as the shared screen says it
         EntityType<?> type = species();
-        Component name = type == null ? title : speciesLabel(type);
-        int status = menu.data(menu.statusIndex());
-        Component why = status > 0 && status < MachineMenu.STALLS.length ? Component.translatable("gui.headinajar.stall." + MachineMenu.STALLS[status]) : null;
-        int whyX = why == null ? 0 : imageWidth - 7 - font.width(why);
-        if (why != null && titleLabelX + font.width(name) + 6 > whyX) {
-            g.drawString(font, why, titleLabelX, titleLabelY, 0x902020, false);
-        } else {
-            g.drawString(font, name, titleLabelX, titleLabelY, 0x404040, false);
-            if (why != null) g.drawString(font, why, whyX, titleLabelY, 0x902020, false);
-        }
+        drawMachineTitle(g, type == null ? title : speciesLabel(type), menu.data(menu.statusIndex()));
+
         Component need;
         int color = 0x404040;
         int reason = menu.data(BodyPrinterMenu.REASON);
@@ -112,11 +101,17 @@ public class PrinterScreen extends MachineScreen<BodyPrinterMenu> {
             for (int i = 0; i < 4; i++) n[i] = size == null ? BodyPrinterBlockEntity.NEED[i] : size.of(BodyPrinterBlockEntity.NEED[i]);
             need = Component.translatable(n[2] == 1 ? "gui.headinajar.printer.need_scaled_one" : "gui.headinajar.printer.need_scaled", n[0], n[1], n[2], n[3]);
         }
-        int y = NEED_Y;
-        for (FormattedCharSequence part : font.split(need, NEED_W)) {
-            g.drawString(font, part, NEED_X, y, color, false);
-            y += font.lineHeight + 1;
-        }
+        // The player inventory starts at y=84. A refusal can wrap past two rows in either language.
+        List<FormattedCharSequence> lines = font.split(need, NEED_W);
+        if (lines.size() > 2) lines = font.split(need, NEED_W * 5 / 4);
+        int pitch = font.lineHeight + 1;
+        float scale = Math.min(1f, 22f / Math.max(1, lines.size() * pitch - 1));
+        for (var line : lines) scale = Math.min(scale, (float) NEED_W / Math.max(1, font.width(line)));
+        g.pose().pushPose();
+        g.pose().translate(NEED_X, NEED_Y, 0);
+        g.pose().scale(scale, scale, 1);
+        for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), 0, i * pitch, color, false);
+        g.pose().popPose();
     }
 
     private Object[] reasonArgs(int reason, EntityType<?> type) {

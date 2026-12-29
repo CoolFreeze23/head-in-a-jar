@@ -24,20 +24,20 @@ public class NetworkRecoveryGameTests {
         session.input(142, 1);
         session.input(160, 1);
         session.input(190, 2);
-        h.assertTrue(session.input(191, NeuralHandshake.DONE) == NeuralHandshake.PENDING, "early finish");
+        h.assertTrue(session.input(191, NeuralHandshake.DONE) == NeuralHandshake.PENDING, "the handshake finished before the last ring closed");
         h.assertTrue(session.input(200, NeuralHandshake.DONE) == 2, "wrong result for two hits and one early press");
-        h.assertTrue(session.reward(3) == 9 && session.reward(NeuralHandshake.SKIP) == 5, "wrong reward");
-        h.assertTrue(session.input(341, NeuralHandshake.DONE) == NeuralHandshake.PENDING, "expired answer");
+        h.assertTrue(session.reward(3) == 9 && session.reward(NeuralHandshake.SKIP) == 5, "expected 9 for a perfect score and 5 for skipping");
+        h.assertTrue(session.input(341, NeuralHandshake.DONE) == NeuralHandshake.PENDING, "the handshake accepted a finish after the deadline");
         h.succeed();
     }
 
     @GameTest(template = "platform")
     public static void oldHandshakeCannotClaimThePerfectBonus(GameTestHelper h) {
         var session = new NeuralHandshake.Session(UUID.randomUUID(), 0, 100);
-        h.assertTrue(session.input(101, 3) == NeuralHandshake.PENDING, "early perfect score");
-        h.assertTrue(session.input(105, -8) == NeuralHandshake.PENDING, "invalid opt-out");
-        h.assertTrue(session.input(190, 4) == NeuralHandshake.PENDING, "impossible total");
-        h.assertTrue(session.reward(session.input(190, 3)) == 5, "legacy total paid more than skipping");
+        h.assertTrue(session.input(101, 3) == NeuralHandshake.PENDING, "the legacy handshake accepted a perfect score too early");
+        h.assertTrue(session.input(105, -8) == NeuralHandshake.PENDING, "the legacy handshake accepted an invalid skip code");
+        h.assertTrue(session.input(190, 4) == NeuralHandshake.PENDING, "the legacy handshake accepted a score above three");
+        h.assertTrue(session.reward(session.input(190, 3)) == 5, "the legacy score should pay the same as skipping");
         h.succeed();
     }
 

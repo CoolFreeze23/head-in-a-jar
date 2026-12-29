@@ -24,7 +24,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -40,30 +39,17 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Every module drawn from its own model on the animated frames: the size each frame takes, every file and bone the
- * module layer looks up by name, the shoulder sockets, and each module's clip chosen from the arm buttons, the utility
- * key, a blow and a parked machine, pressed through their real handlers (the ArmInput payload, the jar's key payload,
- * {@code Player.attack}).
+ * Compare module geometry, textures, animation clips and socket bones with the shipped resources.
+ * Trigger module actions through ArmInput, the jar's key payload and {@code Player.attack}.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ModuleShapeGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A machine with these modules in their slots (in order within a slot kind), owned by {@code owner}, battery full. */
     private static MechaEntity machine(GameTestHelper h, EntityType<MechaEntity> type, BlockPos at, UUID owner, MechaModule... mods) {
@@ -133,10 +119,8 @@ public class ModuleShapeGameTests {
     }
 
     /**
-     * All 58 modules: each has a model, sheet and the clips the layer asks for; each frame takes the size the table
-     * says (the Bulwark's arc cannon heavy, its chainsaw light, the Hopper everything light); every lit or tinted cube
-     * the table names is in the model; and on the Hopper and the Bulwark every socket a module would be drawn at is in
-     * the frame's model and the module has the mount bone that socket needs. No module falls back to a simple shape.
+     * Check every module in {@link MechaModule} against the model, texture, clip and cube tables for
+     * each listed frame. The Hopper and Bulwark checks also verify socket and mount bones.
      */
     @GameTest(template = "platform")
     public static void everyModuleHasItsModelAtItsSocketInItsSize(GameTestHelper h) {

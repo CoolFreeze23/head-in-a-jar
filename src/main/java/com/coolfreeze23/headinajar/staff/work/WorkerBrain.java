@@ -3,16 +3,15 @@ package com.coolfreeze23.headinajar.staff.work;
 import net.minecraft.world.entity.Mob;
 
 /**
- * A worker's think, every {@code staff.thinkTicks} (10) ticks, staggered by entity id ({@code Workforce.tick}): what it
- * does next for the state it is in. Off shift, awaiting, off site and on its way to the clock are the site's day
- * ({@link Shifts}); on the job, the card's job ({@code jobs.Jobs}); on a detail, the Whistle's ({@link Detail}). An escort
- * seeing a colleague out does that first. The counters are what {@code /headoffice staff list} and the bench read.
+ * {@code Workforce.tick} staggers worker updates by entity id. Escort duty and a dry collar
+ * take priority over ordinary work. Otherwise dispatch to the job, detail or shift handler.
+ * The staff list and benchmark read the timing counters.
  */
 public final class WorkerBrain {
     /** Set while a worker thinks (a test counts chunk loads that happen while it is set). */
     public static final ThreadLocal<Boolean> THINKING = ThreadLocal.withInitial(() -> false);
 
-    /** Thinks and the time they took, since the counters were last read. */
+    /** Update count and elapsed processing time since the last reading. */
     private static long thinks, thinkNanos;
     private static long since = System.nanoTime();
 
@@ -47,7 +46,7 @@ public final class WorkerBrain {
         }
     }
 
-    /** Thinks a second, milliseconds of thinking a tick (at 20 ticks a second), since the last read; then resets. */
+    /** Return updates per second and milliseconds per tick at 20 TPS, then reset the counters. */
     public static double[] readCounters() {
         double secs = Math.max(1e-9, (System.nanoTime() - since) / 1e9);
         double[] out = {thinks / secs, thinkNanos / 1e6 / (secs * 20)};

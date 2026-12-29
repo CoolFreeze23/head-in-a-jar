@@ -1,9 +1,8 @@
 package com.coolfreeze23.headinajar.fx;
 
 /**
- * Idle life is heard sparingly: of the small sounds machines make on their own (a socketed zombie's clock, an unpaid
- * employee's sigh), at most {@link #PER_SECOND} start in any one second on a client, whatever the number of machines
- * in range. A room of forty machines ticks no louder than a room of three.
+ * Limit idle machine sounds such as socket ticks and employee sighs to {@link #PER_SECOND}
+ * starts per client in each 20-tick window, regardless of how many machines are in range.
  */
 public final class IdleBudget {
     public static final int PER_SECOND = 3;

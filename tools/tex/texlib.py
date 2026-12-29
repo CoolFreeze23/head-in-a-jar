@@ -126,7 +126,7 @@ class Palette:
             try:
                 alpha = int(a)
             except ValueError:
-                raise TexError('bad alpha in %r' % value)
+                raise TexError('bad alpha in %r' % value) from None
             if not 0 <= alpha <= 255:
                 raise TexError('alpha out of range in %r' % value)
         if v == 'clear':
@@ -303,7 +303,7 @@ def compile_map(pm, palette):
         try:
             rgba, key = palette.resolve(value)
         except TexError as e:
-            raise TexError('%s: alias %r: %s' % (os.path.basename(pm.path), a, e))
+            raise TexError('%s: alias %r: %s' % (os.path.basename(pm.path), a, e)) from e
         colours[a] = rgba
         if key is None:
             offpal.append((a, value))
@@ -419,7 +419,7 @@ class ManifestLock:
                     continue
                 if time.time() - t0 > self.wait:
                     raise TexError('manifest is locked by another tex.py run (%s); waited %d s'
-                                   % (self.paths.lock, self.wait))
+                                   % (self.paths.lock, self.wait)) from None
                 if not told:
                     print('tex: waiting for another tex.py run to release the manifest lock')
                     told = True

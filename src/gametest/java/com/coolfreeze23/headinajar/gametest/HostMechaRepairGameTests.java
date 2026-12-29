@@ -8,7 +8,6 @@ import com.coolfreeze23.headinajar.entity.ShellEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
-import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.genetics.Serum;
@@ -17,7 +16,6 @@ import com.coolfreeze23.headinajar.host.HostEvents;
 import com.coolfreeze23.headinajar.host.HostFiles;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.host.WebShots;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
@@ -38,21 +36,18 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -64,33 +59,19 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Hosts, shells and mecha, repaired. Each test takes the path a real click, key or break takes: the interaction the client
- * sends ({@code interactOn}, {@code attack}, {@code useItemOn}), a payload's handler, a menu button, the game's own block
- * break, a save and load.
+ * Host, shell and mecha regressions exercised through player interactions, payloads, menu buttons,
+ * block breaking and save round trips.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HostMechaRepairGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
 
     private static long count(ServerPlayer p, String reason) {
         return Refusals.delivered(p).stream().filter(reason::equals).count();
@@ -98,15 +79,6 @@ public class HostMechaRepairGameTests {
 
     private static void key(ServerPlayer p, Network.Action action) {
         Network.action(p, new Network.JarAction(action));
-    }
-
-    /** A sawn host, made the way the saw makes one. */
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
     }
 
     private static ItemStack module(MechaModule m) {
@@ -146,7 +118,7 @@ public class HostMechaRepairGameTests {
         p.setXRot((float) -(Math.atan2(to.y, to.horizontalDistance()) * 180 / Math.PI));
     }
 
-    // --- instruments before small talk -----------------------------------------------------------------
+    // Tool use on hosts
 
     @GameTest(template = "platform")
     public static void serumsAndSyringesReachHostsByHand(GameTestHelper h) {
@@ -276,7 +248,7 @@ public class HostMechaRepairGameTests {
         done(h, p);
     }
 
-    // --- nothing lost -----------------------------------------------------------------------------------
+    // Inventory recovery and ownership
 
     @GameTest(template = "platform")
     public static void breakingAFullLockerLetsItsBodyOut(GameTestHelper h) {
@@ -342,7 +314,7 @@ public class HostMechaRepairGameTests {
         done(h, p);
     }
 
-    // --- servers ------------------------------------------------------------------------------------------
+    // Host data sent to clients
 
     /** What the steering client is sent survives the trip: flight, climbing, slow falling, no-jump, the abilities. */
     @GameTest(template = "platform")
@@ -358,7 +330,7 @@ public class HostMechaRepairGameTests {
         done(h);
     }
 
-    // --- mecha that behave ----------------------------------------------------------------------------------
+    // Mecha controls, damage and movement
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void ejectLetsGoOfTheArms(GameTestHelper h) {
@@ -459,13 +431,13 @@ public class HostMechaRepairGameTests {
         ServerPlayer a = player(h, FLOOR.west(1)), b = player(h, FLOOR.west(2)), c = player(h, FLOOR.south(2));
         MechaEntity m = mecha(h, MechaFrame.WHEELHOUSE, FLOOR.east(3), pilot.getUUID(), 100_000);
         FormActions.detach(pilot, 3);
-        h.assertFalse(SawTableGameTests.earned(h, pilot, "gantry"), "Ownership alone earned Mecha Division");
+        h.assertFalse(TestPlayers.earned(h, pilot, "gantry"), "Ownership alone earned Mecha Division");
         h.assertTrue(FormActions.mountHost(pilot, m), "could not board");
-        h.assertTrue(SawTableGameTests.earned(h, pilot, "gantry") && SawTableGameTests.earned(h, pilot, "boarded"),
+        h.assertTrue(TestPlayers.earned(h, pilot, "gantry") && TestPlayers.earned(h, pilot, "boarded"),
                 "Taking the controls did not count as operating the mecha");
-        h.assertFalse(SawTableGameTests.earned(h, pilot, "hosted"), "A machine counted as a living host");
+        h.assertFalse(TestPlayers.earned(h, pilot, "hosted"), "A machine counted as a living host");
         a.interactOn(m, InteractionHand.MAIN_HAND);
-        h.assertFalse(SawTableGameTests.earned(h, a, "gantry"), "A passenger counted as the pilot");
+        h.assertFalse(TestPlayers.earned(h, a, "gantry"), "A passenger counted as the pilot");
         b.interactOn(m, InteractionHand.MAIN_HAND);
         h.assertTrue(a.getVehicle() == m && b.getVehicle() == m, "the Wheelhouse's seats are out of reach");
         c.interactOn(m, InteractionHand.MAIN_HAND);
@@ -509,8 +481,8 @@ public class HostMechaRepairGameTests {
         var spider = host(h, EntityType.SPIDER, FLOOR.east(2), p);
         Hosts.data(spider).sync = 60;
         FormActions.detach(p, 3);
-        h.assertFalse(SawTableGameTests.earned(h, p, "hosted"), "Preparing a host counted as boarding");
-        h.assertTrue(FormActions.mountHost(p, spider) && SawTableGameTests.earned(h, p, "hosted"),
+        h.assertFalse(TestPlayers.earned(h, p, "hosted"), "Preparing a host counted as boarding");
+        h.assertTrue(FormActions.mountHost(p, spider) && TestPlayers.earned(h, p, "hosted"),
                 "Boarding the spider missed the host milestone");
         p.setXRot(90);
         // the block the jar looks straight down at, and the space above it, where the web goes
@@ -544,7 +516,7 @@ public class HostMechaRepairGameTests {
         done(h, p);
     }
 
-    // --- the Cargo Hold ---------------------------------------------------------------------------------
+    // The Cargo Hold
 
     @GameTest(template = "platform")
     public static void cargoHoldOpensForOwnerAndPilot(GameTestHelper h) {
@@ -571,7 +543,7 @@ public class HostMechaRepairGameTests {
         done(h, owner, pilot, other);
     }
 
-    // --- the Gantry -------------------------------------------------------------------------------------
+    // The Gantry
 
     @GameTest(template = "platform")
     public static void gantryChargeComesOutOfTheGantry(GameTestHelper h) {
@@ -602,7 +574,7 @@ public class HostMechaRepairGameTests {
         });
     }
 
-    // --- every input answers ----------------------------------------------------------------------------
+    // Feedback for unavailable controls
 
     @GameTest(template = "platform", timeoutTicks = 40)
     public static void hostKeysSayWhyNot(GameTestHelper h) {

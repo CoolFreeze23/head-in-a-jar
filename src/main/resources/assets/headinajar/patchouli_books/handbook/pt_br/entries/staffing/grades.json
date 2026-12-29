@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Estagiário no início. Tarefas$(br2)$(l)50$() Associado$(br)$(l)300$() Associado Sênior$(br)$(l)1.000$() Líder de Equipe$(br2)Avalie para efetivar. Estagiário não faz greve."
+      "text": "Cargo inicial, Estagiário. Conte as tarefas feitas.$(br2)$(l)50$() Associado$(br)$(l)300$() Associado Sênior$(br)$(l)1.000$() Líder de Equipe$(br2)Avalie para efetivar. Estagiário não faz greve."
     },
     {
       "type": "patchouli:text",
@@ -20,7 +20,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Tarefas, dias sem paga, queixas, pontos fortes e nota.$(br2)Uma queixa desde a última avaliação dá Plano de Desempenho.$(br2)$(o)A melhorar, mãos.$()$(br)$(l:headinajar:staffing/promotion)Promover o líder$(/l)",
+      "text": "Tarefas, dias sem paga, queixas, pontos fortes e nota.$(br2)Uma queixa desde a última avaliação dá Plano de Desempenho.$(br2)$(o)Mãos em falta.$()$(br)$(l:headinajar:staffing/promotion)Promover o líder$(/l)",
       "title": "A ficha"
     }
   ]

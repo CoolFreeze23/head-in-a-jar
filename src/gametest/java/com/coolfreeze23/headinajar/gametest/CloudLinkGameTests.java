@@ -21,10 +21,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.3, Head in the Clouds (3.18), with or without the supplier: the link's cloud row applies to anyone flying
- * through the cloud band, and to nobody else (a player standing at cloud height, or flying above or below it, keeps
- * every number it had); the memo; and the advancement for a linked body flying in cloud with its head far below.
+ * Head in the Clouds works with or without the supplier. Only flight inside the cloud band affects
+ * link quality. The advancement also depends on the height difference between the body and head.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -41,11 +42,6 @@ public class CloudLinkGameTests {
 
     private static void at(ServerPlayer p, double y) {
         p.moveTo(p.getX(), y, p.getZ());
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** x0.9 flying through the band; nothing standing in it, nothing flying below or above it. */

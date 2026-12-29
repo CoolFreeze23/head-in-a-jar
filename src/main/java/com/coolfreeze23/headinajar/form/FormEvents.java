@@ -37,7 +37,6 @@ import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraft.network.chat.Component;
 import com.coolfreeze23.headinajar.entity.SeatEntity;
-import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
 
 /** Common game rules of being a head in a jar. */
 public final class FormEvents {
@@ -113,7 +112,7 @@ public final class FormEvents {
             NeuroLink.tick(server, state);
             LifeSupport.tick(server, state);
         }
-        if (state.form() == Form.LINKED) linkedTick(server, state);
+        if (state.form() == Form.LINKED) linkedTick(server);
         // a hosted jar whose host is gone (died, collapsed, dismounted) is just a jar again
         if ((state.form() == Form.HOSTED || state.form() == Form.PILOT) && !(player.getVehicle() != null && player.getVehicle().isAlive() && com.coolfreeze23.headinajar.host.Hosts.isHost(player.getVehicle()))) {
             FormActions.leaveHost(server);
@@ -141,7 +140,7 @@ public final class FormEvents {
     }
 
     /** A headless body can't wear a helmet: it goes into the inventory. */
-    private static void linkedTick(ServerPlayer player, JarState state) {
+    private static void linkedTick(ServerPlayer player) {
         FormActions.noteGround(player);
         var helmet = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
         if (!helmet.isEmpty()) {
@@ -167,8 +166,6 @@ public final class FormEvents {
             state(player).spend(100);
         }
     }
-
-    // --- what a bare jar can't do -------------------------------------------------------
 
     /** Cancels what a locked-out jar tried; a bare jar is told why (the Nudge), with the line for what it reached for. */
     private static void lockout(Player player, ICancellableEvent event, java.util.function.Supplier<String> reason) {
@@ -349,7 +346,7 @@ public final class FormEvents {
         return true;
     }
 
-    // --- what a jar is safe from ----------------------------------------------------------
+    // Damage exemptions for jars
 
     @SubscribeEvent
     public static void incomingDamage(LivingIncomingDamageEvent event) {
@@ -361,7 +358,7 @@ public final class FormEvents {
             event.setCanceled(true);
         } else if (source.is(DamageTypeTags.IS_FIRE) && state.has(ModuleType.HEAT_SHIELD)) {
             event.setCanceled(true);
-        } else if (state.form().isJarred() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        } else if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             LifeSupport.absorb(player, state, event);
         }
     }
@@ -455,7 +452,7 @@ public final class FormEvents {
         }
     }
 
-    // --- keeping clients up to date ---------------------------------------------------------
+    // Client synchronization
 
     @SubscribeEvent
     public static void startTracking(PlayerEvent.StartTracking event) {

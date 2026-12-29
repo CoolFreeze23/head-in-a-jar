@@ -17,10 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 
 /**
- * Fleece: a grown fleece drawn over its carrier in vanilla's own wool texture (by its resource location; nothing is
- * copied), tinted the fleece's dye colour. A player wears it as the inflated outer-armour shape with no hood; any other
- * body (a host) gets its own model again, a little larger about its middle, as the Custody Shell is drawn. A sheared
- * carrier shows nothing.
+ * Draws dyed wool on unsheared carriers. Players use an expanded armour model without the hood. Hosts
+ * reuse their current pose at a slightly larger scale.
  */
 public class FleeceLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     public static final ResourceLocation WOOL = ResourceLocation.withDefaultNamespace("textures/block/white_wool.png");

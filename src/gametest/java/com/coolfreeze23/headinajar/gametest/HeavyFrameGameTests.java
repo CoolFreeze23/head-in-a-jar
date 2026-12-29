@@ -9,7 +9,6 @@ import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.genetics.Serum;
-import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.mecha.Executive;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
 import com.coolfreeze23.headinajar.mecha.HopperNet;
@@ -24,7 +23,6 @@ import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -37,48 +35,29 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.module;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The Colossus and the Executive on GeckoLib: their models and sockets, the build and boarding, Siege and the premium
- * jingle on the drive key (pressed through the drive payload's handler), the Gene Port vials, and old saves.
+ * Colossus and Executive models, boarding, Siege and the premium jingle through the drive handler.
+ * Also check shoulder weapons, Gene Port vials and legacy saves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HeavyFrameGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ItemStack module(MechaModule m) {
-        ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
-        MechaModuleItem.setSlider(stack, 50);
-        return stack;
-    }
 
     /** A machine of this frame with these modules in their slots, owned by {@code owner}, battery full, facing south. */
     private static MechaEntity machine(GameTestHelper h, MechaFrame frame, BlockPos at, UUID owner, MechaModule... mods) {
@@ -142,7 +121,7 @@ public class HeavyFrameGameTests {
         return clip(HopperAnimation.main(m, new HopperView(), at));
     }
 
-    // --- the Colossus --------------------------------------------------------------------------------------------
+    // The Colossus
 
     /** The Gantry's Assemble builds a Colossus on the pad (its 320-tick commissioning); a jar's click boards and boots it. */
     @GameTest(template = "tall_platform", timeoutTicks = 120)
@@ -428,7 +407,7 @@ public class HeavyFrameGameTests {
         });
     }
 
-    // --- the Executive -------------------------------------------------------------------------------------------
+    // The Executive
 
     /** The drive key plays the jingle (20 kFE), it stands still for it, a press during it says so; it never lifts. */
     @GameTest(template = "platform", timeoutTicks = 100)
@@ -502,7 +481,7 @@ public class HeavyFrameGameTests {
         });
     }
 
-    // --- both ---------------------------------------------------------------------------------------------------
+    // Both
 
     /** Every slot, tracked bone, lamp, locator and clip of both frames exists in the shipped model and clip file. */
     @GameTest(template = "platform")
@@ -510,7 +489,7 @@ public class HeavyFrameGameTests {
         for (MechaFrame frame : List.of(MechaFrame.COLOSSUS, MechaFrame.EXECUTIVE)) {
             MechaRig rig = MechaRig.of(frame);
             h.assertTrue(frame.animated() && frame.renderScale == 1f, frame + " is not animated at true size");
-            Set<String> bones = names("geo", frame.id(), "minecraft:geometry");
+            Set<String> bones = EntityModelAssets.bones("mecha/" + frame.id());
             for (int i = 0; i < frame.totalSlots(); i++) {
                 for (String s : HopperSockets.sockets(frame, i)) {
                     h.assertTrue(bones.contains(s), frame + " slot " + i + " socket " + s + " is not in its model");
@@ -522,47 +501,27 @@ public class HeavyFrameGameTests {
             for (String b : rig.tracked) h.assertTrue(bones.contains(b), frame + " tracked bone " + b + " missing");
             for (String b : rig.lamps) h.assertTrue(bones.contains(b), frame + " lamp bone " + b + " missing");
             for (var l : rig.locators.values()) h.assertTrue(bones.contains(l.bone()), frame + " locator bone " + l.bone() + " missing");
-            Set<String> clips = names("animations", frame.id(), "animations");
+            JsonObject animations = EntityModelAssets.animations("mecha/" + frame.id());
+            Set<String> clips = animations.keySet();
             for (String c : List.of("parked", "board", "boot", "boot_legs", "shutdown", "idle", "idle_tic", "walk_c", "limp", "turn_l", "turn_r",
                     "jump", "fall", "land", "land_heavy", "vent", "hurt", "eject", "destroyed", "build", "dry_fire_l", "dry_fire_r")) {
                 h.assertTrue(clips.contains(c) && rig.has(c), frame + " lacks clip " + c);
-                h.assertTrue(Math.abs(rig.clip(c).length() - length(frame.id(), c)) <= 1, frame + " clip " + c + " has the wrong length in the rig");
+                h.assertTrue(Math.abs(rig.clip(c).length() - EntityModelAssets.clipTicks(animations, c)) <= 1, frame + " clip " + c + " has the wrong length in the rig");
             }
             h.assertFalse(clips.contains("walk") || clips.contains("walk_b"), frame + " still ships the legacy walks");
         }
-        Set<String> colossus = names("animations", "colossus", "animations");
+        Set<String> colossus = EntityModelAssets.animations("mecha/colossus").keySet();
         for (String c : List.of("siege_in", "siege", "siege_out", "siege_refused")) h.assertTrue(colossus.contains(c), "the Colossus lacks " + c);
         h.assertFalse(colossus.contains("grab") || colossus.contains("carry_walk_c"), "the Colossus ships lifting clips");
-        h.assertTrue(names("animations", "executive", "animations").contains("drive_jingle"), "the Executive lacks its jingle");
+        h.assertTrue(EntityModelAssets.animations("mecha/executive").has("drive_jingle"), "the Executive lacks its jingle");
         // the pilot looks out from the jar's eyes on these two; the other animated frames keep the player's eye height
         h.assertTrue(MechaRig.COLOSSUS.firstPersonEye == MechaRig.JAR_EYES && MechaRig.EXECUTIVE.firstPersonEye == MechaRig.JAR_EYES,
                 "the heavy frames' first-person eye is not the jar's");
         h.assertTrue(Double.isNaN(MechaRig.HOPPER.firstPersonEye) && Double.isNaN(MechaRig.BULWARK.firstPersonEye)
                 && Double.isNaN(MechaRig.WHEELHOUSE.firstPersonEye), "another frame's first-person eye moved");
-        for (int n = 0; n < 4; n++) h.assertTrue(names("geo", "executive", "minecraft:geometry").contains("gene_port_" + n), "no gene_port_" + n);
+        Set<String> executiveBones = EntityModelAssets.bones("mecha/executive");
+        for (int n = 0; n < 4; n++) h.assertTrue(executiveBones.contains("gene_port_" + n), "no gene_port_" + n);
         h.succeed();
-    }
-
-    private static JsonObject json(String kind, String model) {
-        String path = kind.equals("geo") ? "/assets/headinajar/geo/entity/mecha/" + model + ".geo.json" : "/assets/headinajar/animations/entity/mecha/" + model + ".animation.json";
-        var in = HeavyFrameGameTests.class.getResourceAsStream(path);
-        if (in == null) throw new AssertionError("no " + path);
-        return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-    }
-
-    private static Set<String> names(String kind, String model, String key) {
-        Set<String> out = new HashSet<>();
-        JsonObject j = json(kind, model);
-        if (kind.equals("geo")) {
-            for (var b : j.getAsJsonArray(key).get(0).getAsJsonObject().getAsJsonArray("bones")) out.add(b.getAsJsonObject().get("name").getAsString());
-        } else {
-            out.addAll(j.getAsJsonObject(key).keySet());
-        }
-        return out;
-    }
-
-    private static double length(String model, String clip) {
-        return json("animations", model).getAsJsonObject("animations").getAsJsonObject(clip).get("animation_length").getAsDouble() * 20;
     }
 
     /** A Colossus and an Executive as the previous version saved them load with their state and save no new key. */

@@ -5,7 +5,6 @@ import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;

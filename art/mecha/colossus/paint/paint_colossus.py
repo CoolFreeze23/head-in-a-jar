@@ -277,7 +277,6 @@ def paint_deck():
 def paint_towers():
     for s in ('l', 'r'):
         name = lambda b: '%s_%s' % (b, s)              # noqa: E731
-        sg = -1 if s == 'l' else 1
         out_side, in_side = ('west', 'east') if s == 'l' else ('east', 'west')
         # pylon: masonry on its outer and back faces; the face toward the niche dark
         p = name('pylon')

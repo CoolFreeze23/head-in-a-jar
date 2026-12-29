@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -39,7 +38,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -76,9 +74,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Lunch and the desk jobs of heads on plinths. A fed head eats on a staggered two-second pass and does its species'
- * job (the staff table's {@code desk}); a head with an empty bowl returns at once. Daily jobs give at the head's dawn.
- * The jobs that take an item are used from {@link JarredHeadBlock#useItemOn}; the bell's from {@link #ring}.
+ * Fed heads on plinths eat and run their species' desk job every two seconds. Stagger the checks by position and
+ * skip empty bowls. Daily jobs run at dawn. Item interactions enter through {@link JarredHeadBlock#useItemOn} and
+ * bell interactions through {@link #ring}.
  */
 public final class DeskJobs {
     /** The pass: every 40 ticks, staggered by position. */
@@ -206,15 +204,15 @@ public final class DeskJobs {
         EntityType<?> type = head.entityType();
         if (type == EntityType.WARDEN && on()) VibrationSystem.Ticker.tick(level, head.getVibrationData(), head.getVibrationUser());
         if ((now + Math.floorMod(pos.hashCode(), PASS)) % PASS != 0) return;
-        pass(level, pos, head, type, now);
+        pass(level, pos, head, type);
     }
 
     /** One pass of a fed head, now, whatever the time (tests step a day's passes this way). */
     public static void runPass(ServerLevel level, JarredHeadBlockEntity head) {
-        if (head.fed()) pass(level, head.getBlockPos(), head, head.entityType(), level.getGameTime());
+        if (head.fed()) pass(level, head.getBlockPos(), head, head.entityType());
     }
 
-    private static void pass(ServerLevel level, BlockPos pos, JarredHeadBlockEntity head, EntityType<?> type, long now) {
+    private static void pass(ServerLevel level, BlockPos pos, JarredHeadBlockEntity head, EntityType<?> type) {
         head.passes++;
         // eating: 40 ticks of it, less with a cow head in reach or a paid Farmer facing the plinth
         if (head.passes % 15 == 1) head.farmer = HeadJobs.staff(level, pos, "farmer");
@@ -233,7 +231,7 @@ public final class DeskJobs {
         String job = StaffTable.desk(type);
         if (job == null) return;
         switch (job) {
-            case "chicken" -> chicken(level, head, now);
+            case "chicken" -> chicken(level, head);
             case "blaze" -> blaze(level, head);
             case "ghast" -> ghastNight(level, head);
             case "piglin" -> piglinFloor(level, head);
@@ -276,8 +274,9 @@ public final class DeskJobs {
                 break;
             }
         }
-        if (seen != (head.disliked | seen)) {
-            head.disliked |= seen;
+        int accumulated = head.disliked | seen;
+        if (accumulated != head.disliked) {
+            head.disliked = accumulated;
             head.setChanged();
         }
     }
@@ -834,7 +833,7 @@ public final class DeskJobs {
 
     // --- the passes, job by job ----------------------------------------------------------------------------------------
 
-    private static void chicken(ServerLevel level, JarredHeadBlockEntity head, long now) {
+    private static void chicken(ServerLevel level, JarredHeadBlockEntity head) {
         long d = level.getDayTime();
         if (d / 1000 == (d - PASS) / 1000) return;
         level.playSound(null, head.getBlockPos(), HeadSounds.CHICKEN_HOUR.get(), SoundSource.BLOCKS, 1, pitch(head));
@@ -1096,7 +1095,8 @@ public final class DeskJobs {
         boolean first = true;
         for (int k = 1; k <= 15; k++) {
             int n = 0;
-            for (String s : head.noiseLog) if (s.equals(Integer.toString(k))) n++;
+            String frequency = Integer.toString(k);
+            for (String s : head.noiseLog) if (s.equals(frequency)) n++;
             if (n == 0) continue;
             if (!first) list.append(Component.translatable("desk.headinajar.warden.log_join"));
             first = false;

@@ -24,7 +24,6 @@ import com.coolfreeze23.headinajar.host.HostEvents;
 import com.coolfreeze23.headinajar.item.Handbook;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
-import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.JarMenu;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModFluids;
@@ -47,7 +46,6 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -64,32 +62,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * What a bare jar may work, the power numbers as one set, the handbook for new employees, the shared sprint key and the
- * small rulings. Each goes through the path a click, a key, a tick or a world load takes.
- */
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Bare jar interactions, mecha and jar power use, handbook delivery, shared key feedback and courier fees. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class DecisionGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
 
     /**
      * A right-click on the top face of this block, as the client sends it. Returns whether the click got as far as
@@ -135,7 +116,7 @@ public class DecisionGameTests {
         return m;
     }
 
-    // --- what a bare jar may work ---------------------------------------------------------------------------
+    // Blocks a bare jar can use
 
     @GameTest(template = "platform")
     public static void bareJarWorksTheCompanysBlocksNotTheChest(GameTestHelper h) {
@@ -204,7 +185,7 @@ public class DecisionGameTests {
         });
     }
 
-    // --- the power numbers ------------------------------------------------------------------------------------
+    // Power consumption and capacity
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void gantryChargesTheMechaOnItsPadTickByTick(GameTestHelper h) {
@@ -337,7 +318,7 @@ public class DecisionGameTests {
         done(h, basic, reinforced, exec);
     }
 
-    // --- the handbook ---------------------------------------------------------------------------------------
+    // The handbook
 
     @GameTest(template = "platform")
     public static void handbookOnFirstJoinOnceAndByRecipe(GameTestHelper h) {
@@ -367,7 +348,7 @@ public class DecisionGameTests {
         done(h, p);
     }
 
-    // --- sprint and the ability on one key --------------------------------------------------------------------
+    // Shared sprint and ability key
 
     @GameTest(template = "platform")
     public static void sharedKeyIsExplainedOnceWhereTheAbilityAnswers(GameTestHelper h) {
@@ -388,7 +369,7 @@ public class DecisionGameTests {
         done(h, plain, gifted);
     }
 
-    // --- the small rulings ------------------------------------------------------------------------------------
+    // Refill permissions and courier charges
 
     @GameTest(template = "platform")
     public static void strangerWithSalineIsRefusedFriendIsNot(GameTestHelper h) {

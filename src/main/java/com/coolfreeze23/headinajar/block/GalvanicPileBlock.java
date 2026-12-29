@@ -30,8 +30,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The first generator. Feed it meat (use, or a hopper); it powers the machines touching it. Drawn as the Volta press:
- * two cells tall (a hidden top cell above it), a glass pan of meat, a press that sinks as each piece burns.
+ * The two-block Galvanic Pile powers adjacent machines. Players and hoppers can load meat into the pan. The press
+ * descends as the fuel burns.
  */
 public class GalvanicPileBlock extends BaseEntityBlock implements com.coolfreeze23.headinajar.machine.TallMachine {
     public static final MapCodec<GalvanicPileBlock> CODEC = simpleCodec(GalvanicPileBlock::new);

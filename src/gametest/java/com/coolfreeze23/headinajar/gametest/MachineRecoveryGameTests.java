@@ -38,7 +38,7 @@ public class MachineRecoveryGameTests {
 
     @GameTest(template = "platform")
     public static void savedGantryKeepsRejectedBuildUntilItCanStand(GameTestHelper h) {
-        var player = SawTableGameTests.player(h, AT.east(3));
+        var player = TestPlayers.protectedPlayer(h, AT.east(3));
         var level = h.getLevel();
         var registry = level.registryAccess();
         h.setBlock(AT, ModRegistry.ASSEMBLY_GANTRY.get());
@@ -64,13 +64,13 @@ public class MachineRecoveryGameTests {
             h.assertTrue(level.getEntity(id) != null && !gantry.saveWithoutMetadata(registry).contains("PendingBuild"), "retry lost the frame");
             h.setBlock(AT, Blocks.AIR);
             h.assertTrue(h.getEntities(EntityType.ITEM).isEmpty(), "refunded a successful build twice");
-            SawTableGameTests.done(h, player);
+            TestPlayers.done(h, player);
         });
     }
 
     @GameTest(template = "platform")
     public static void aReplacementLockerRecoversARefusedForcedCheckout(GameTestHelper h) {
-        var player = SawTableGameTests.player(h, AT.east(3));
+        var player = TestPlayers.protectedPlayer(h, AT.east(3));
         h.setBlock(AT, ModRegistry.BODY_LOCKER.get());
         var locker = (BodyLockerBlockEntity) h.getBlockEntity(AT);
         var cow = h.spawn(EntityType.COW, AT.west(2));
@@ -94,7 +94,7 @@ public class MachineRecoveryGameTests {
             h.assertValueEqual(replacement.saveWithoutMetadata(h.getLevel().registryAccess()).getUUID("StoredOwner"), player.getUUID(), "owner");
             replacement.use(player);
             h.assertTrue(!replacement.full() && h.getLevel().getEntity(cow.getUUID()) != null, "recovered checkout");
-            SawTableGameTests.done(h, player);
+            TestPlayers.done(h, player);
         });
     }
 
@@ -131,7 +131,7 @@ public class MachineRecoveryGameTests {
         var printer = (BodyPrinterBlockEntity) h.getBlockEntity(AT);
         var pos = printer.getBlockPos();
         var door = pos.relative(printer.getBlockState().getValue(MachineBlock.FACING));
-        var customer = SawTableGameTests.player(h, AT.east(3));
+        var customer = TestPlayers.protectedPlayer(h, AT.east(3));
         FormActions.state(customer).setForm(Form.JAR);
         var owner = customer.getUUID();
         var saved = printer.saveWithoutMetadata(registry);
@@ -149,7 +149,7 @@ public class MachineRecoveryGameTests {
             h.assertTrue(!printer.printing() && heads.body(owner) != null && level.getEntity(heads.body(owner).entity()) != null, "missing retry");
             h.assertValueEqual(printer.energy().getEnergyStored(), remaining, "charged while waiting");
             heads.clear(owner);
-            SawTableGameTests.done(h, customer);
+            TestPlayers.done(h, customer);
         });
     }
 

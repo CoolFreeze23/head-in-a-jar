@@ -30,7 +30,6 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +42,6 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -51,8 +49,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.chest;
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.mark;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
 
 /**
  * The Clipboard, Job Cards and the four jobs (0.7.0): marking and printing, giving cards and their refusals, Hauling,
@@ -72,20 +74,6 @@ public class StaffJobGameTests {
         return TestPlayers.at(h, "Boss", new BlockPos(1, 6, 1));
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A Time Clock of {@code owner}'s at {@code at}, powered (the Redstone shift runs). */
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
-    }
-
     /** A creature hired through the Lanyard and joined to the clock. */
     private static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, TimeClockBlockEntity clock, EntityType<T> type, BlockPos at) {
         T mob = h.spawn(type, at);
@@ -102,13 +90,6 @@ public class StaffJobGameTests {
         h.assertTrue(Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), v), "setup: villager not hired: " + Refusals.lastDelivered(p));
         clock.join(v);
         return v;
-    }
-
-    private static ChestBlockEntity chest(GameTestHelper h, BlockPos at, ItemStack... items) {
-        h.setBlock(at, Blocks.CHEST);
-        ChestBlockEntity c = (ChestBlockEntity) h.getBlockEntity(at);
-        for (int i = 0; i < items.length; i++) c.setItem(i, items[i]);
-        return c;
     }
 
     private static Order.Stop pickUp(GameTestHelper h, BlockPos at) {
@@ -156,17 +137,6 @@ public class StaffJobGameTests {
     private static int tasks(Mob mob) {
         StaffFile f = Staff.of(mob);
         return f == null ? 0 : f.tasks;
-    }
-
-    private static boolean mark(GameTestHelper h, ServerPlayer p, ItemStack board, BlockPos rel, boolean sneak) {
-        BlockPos pos = h.absolutePos(rel);
-        p.setShiftKeyDown(sneak);
-        try {
-            return ClipboardItem.mark(p, h.getLevel(), board, pos, Direction.UP, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
-        } finally {
-            p.setShiftKeyDown(false);
-        }
     }
 
     // --- the Clipboard ------------------------------------------------------------------------------------------------

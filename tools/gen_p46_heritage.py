@@ -68,7 +68,7 @@ def _heritage(EN, PT, write):
 # (block/LabMachines.Centrifuge), the Sequencer's read (the giant's memo), PrintCatalogue ("printer.fossil"),
 # genetics/MirrorImages and entity/MirrorImage, GeneEffects (Big Boned), client/genes/DoubleVision. (key, en, pt).
 _SITES = [('desert_well', 'Desert Well', 'Poço do Deserto'), ('desert_pyramid', 'Desert Pyramid', 'Pirâmide do Deserto'),
-          ('trail_ruins', 'Trail Ruins', 'Ruínas da Trilha'), ('ocean_warm', 'Warm Ocean Ruins', 'Ruínas Oceânicas Mornas'),
+          ('trail_ruins', 'Trail Ruins', 'Ruínas da Trilha'), ('ocean_warm', 'Warm Ocean Ruins', 'Ruínas de Oceano Quente'),
           ('ocean_cold', 'Cold Ocean Ruins', 'Ruínas Oceânicas Frias')]
 FOSSIL_LINES = [
     ('item.headinajar.fossilised_sample', 'Fossilised Sample', 'Amostra Fossilizada'),
@@ -102,13 +102,13 @@ FOSSIL_ARGS = {}
 # en cost, pt cost). Load 4: a host or a mecha only. Numbers from genetics/GeneNumbers.
 FOSSIL_GENES = [
     ('big_boned', 'Big Boned', 'Ossatura Larga',
-     '+4 health and 30% more knockback resistance. The giant\'s, filed from a fossil.',
-     '+4 de vida e 30% a mais de resistência a empurrão. É do gigante, cadastrado por fóssil.',
+     '+4 health and 30% more knockback resistance. The giant’s gene, filed from a fossil.',
+     '+4 de vida e 30% a mais de resistência à repulsão. Gene de gigante, registrado a partir de um fóssil.',
      'Cost: 10% slower. Doors are a problem: you duck.',
      'Custo: 10% mais lento. Porta é um problema: você se abaixa.'),
     ('mirror_image', 'Mirror Image', 'Imagem e Semelhança',
-     'Active: two images of you stand beside you for 5 s, and hostiles go for them. One touched is gone. 12 s cooldown.',
-     'Ativo: duas imagens suas ficam ao seu lado por 5 s, e os hostis vão nelas. Imagem tocada some. Recarga de 12 s.',
+     'Active: two decoys appear beside you for 5 s and draw hostile mobs. A touch dispels a decoy. 12 s cooldown.',
+     'Ativo: duas cópias suas atraem hostis por 5 s. Cada cópia some ao primeiro toque. Recarga de 12 s.',
      'Cost: when they go, you see double for a second.',
      'Custo: quando somem, você vê em dobro por um segundo.'),
 ]
@@ -116,23 +116,23 @@ FOSSIL_CARRIERS = {'giant': ('Giant', 'Gigante'), 'illusioner': ('Illusioner', '
 
 FOSSIL_JEI = {
     'headinajar:fossilised_sample': (
-        'One brushing in 15 at a desert well or pyramid, trail ruins or ocean ruins turns one up beside the find. '
-        'A Centrifuge spins it in 12 s (3,000 FE) into a DNA Fraction of quality 30 to 50, of a creature fitting '
-        'the site. Only desert and trail ruins finds have a 1 in 20 chance of a sealed file. The Body Printer will not print it.',
-        'Uma pincelada em 15 num poço ou pirâmide do deserto, em ruínas da trilha ou oceânicas faz uma aparecer ao '
-        'lado do achado. A Centrífuga a gira em 12 s (3.000 FE) numa Fração de DNA de qualidade 30 a 50, de uma '
-        'criatura do lugar. Só no deserto e nas ruínas da trilha há 1 chance em 20 de ficha sigilosa. A Impressora de Corpos não a '
-        'imprime.'),
+        'Brushing at a desert well or pyramid, trail ruins or ocean ruins gives a 1 in 15 chance of a sample '
+        'alongside the find. A Centrifuge takes 12 s and 3,000 FE to extract a DNA Fraction of quality 30 to 50 from '
+        'a local species. Only desert and trail ruins samples have a 1 in 20 chance of a sealed file. The Body '
+        'Printer rejects fossil DNA.',
+        'Ao pincelar em poços e pirâmides do deserto, ruínas da trilha ou ruínas oceânicas, há 1 chance em 15 de '
+        'obter uma amostra junto ao achado. Em 12 s, a Centrífuga gasta 3.000 FE para extrair uma Fração de DNA de '
+        'qualidade 30 a 50 de uma espécie local. Só amostras do deserto e das ruínas da trilha têm 1 chance em 20 de '
+        'revelar uma ficha sigilosa. A Impressora de Corpos rejeita DNA fóssil.'),
     'headinajar:personnel_record': (
-        'Brush gravel in trail ruins (1 in 20) or dig as a sniffer host (1 in 10). Brush up a branch banner to double both. '
-        'Press the office button twice and the kiosk button once to file up to three records. Read loose pages as you find them. '
-        'After all twelve, sneak and use any page for the closing slip.',
-        'Nas ruínas da trilha, use o pincel (1 em 20) ou cave como farejador (1 em 10). Desenterre o estandarte da filial '
-        'para dobrar as chances. Aperte o botão duas vezes na Filial e uma no quiosque para arquivar até três fichas. '
-        'Leia as demais ao encontrá-las. Após as doze, use uma ficha agachado para reler o recibo.'),
+        'In trail ruins, brush suspicious gravel (1 in 20) or dig as a sniffer host (1 in 10). Brush the suspicious '
+        'gravel at a branch yourself to double both chances. Press the office button twice and the kiosk button once '
+        'to file up to three records. Use loose pages as you find them. After all twelve, sneak and use any page to '
+        'reread the closing slip.',
+        'Nas ruínas da trilha, pincele cascalho suspeito (1 em 20) ou cave no controle de um farejador (1 em 10). Pincele você mesmo o cascalho suspeito da filial para dobrar as duas chances. Aperte o botão duas vezes na filial e uma no quiosque para arquivar até três fichas. Use as folhas avulsas para arquivá-las. Após as doze, agache e use qualquer folha para reler o recibo.'),
 }
-JEI_CENTRIFUGE_MORE = (' A Fossilised Sample spins in 12 s into a fossil fraction and its glass back.',
-                       ' Uma Amostra Fossilizada gira em 12 s numa fração fóssil e devolve o vidro.')
+JEI_CENTRIFUGE_MORE = (' In 12 s, a Fossilised Sample yields a fossil fraction and returns the empty bottle.',
+                       ' Em 12 s, uma Amostra Fossilizada rende uma fração fóssil e devolve o frasco.')
 
 FOSSIL_ENTRY = {
     'cat': 'research', 'id': 'fossil_record', 'sort': 23, 'icon': 'headinajar:fossilised_sample',
@@ -262,7 +262,7 @@ TENANTS_LINES = [
     ('item.headinajar.personnel_record.from', 'Noggin & Sons (Holdings) Ltd., in liquidation',
      'Noggin & Sons (Holdings) Ltda., em liquidação'),
     ('item.headinajar.personnel_record.how', 'Use to file. After all 12, sneak and use to reread the closing slip.',
-     'Use para arquivar. Após as 12, use agachado para reler o recibo.'),
+     'Use para arquivar. Após os 12 fragmentos, use agachado para reler o recibo.'),
     ('item.headinajar.personnel_record.blank', 'This page is blank.', 'Esta página está em branco.'),
     ('doris.headinajar.from', '[Record] DORIS:', '[Registro] DORIS:'),
     ('doris.headinajar.fragment', 'Fragment %s: %s', 'Fragmento %s: %s'),
@@ -310,11 +310,11 @@ TENANTS_ENTRY = {
          '$(l)DORIS$(), o sistema antes da DOLORES. Arquivados abaixo conforme aparecem. A Sede não responde por '
          'eles.'),
         ('text',
-         '$(l)Trail ruins$(). Brush, 1 in 20. Sniffer host dig, 1 in 10. Brush up a branch banner to double both chances. '
+         '$(l)Trail ruins$(). Brush, 1 in 20. Sniffer host dig, 1 in 10. Brush suspicious gravel at a branch to double your odds. '
          'Use a $(item)Personnel Record$() to file it. There are '
          'twelve. A printed handbook cannot grow: keep the paper.',
-         '$(l)Ruínas da trilha$(). Pincel, 1 em 20. Cavar como farejador, 1 em 10. Desenterre o estandarte '
-         'da filial para dobrar as chances. Use a $(item)Ficha Funcional$() para arquivar. '
+         '$(l)Ruínas da trilha$(). Pincel, 1 em 20. Cavar como farejador, 1 em 10. Escove o cascalho suspeito '
+         'da filial para dobrar suas chances. Use a $(item)Ficha Funcional$() para arquivar. '
          'São doze. Manual impresso não cresce: guarde o papel.'),
     ] + [('form', (f'Fragment {n}', f'Fragmento {n}'), en, pt) for n, (en, pt) in enumerate(TENANT_FRAGMENTS, 1)] + [
         ('form', ('Receivers’ slip', 'Liquidação'), *TENANTS_RETURN),
@@ -361,7 +361,7 @@ PICTO_CATEGORIES = [
     ('sheaf', 'sheaf', 'Sheaf', 'Trigo', 'crops and seeds', 'colheita e semente'),
     ('shelter', 'shelter', 'Shelter', 'Árvore', 'logs, planks and saplings', 'tronco, tábua e muda'),
     ('snort', 'snort', 'Snort', 'Farejador', 'flowers, ancient seeds and other plants', 'flores, sementes antigas e outras plantas'),
-    ('skull', 'skull', 'Skull', 'Caveira', 'mob drops', 'restos mortais de criatura'),
+    ('skull', 'skull', 'Skull', 'Caveira', 'mob drops', 'itens deixados por criaturas'),
     ('danger', 'danger', 'Danger', 'Creeper', 'gunpowder, TNT and fire charges', 'pólvora, TNT e cargas de fogo'),
     ('archer', 'archer', 'Archer', 'Arco', 'bows, crossbows and arrows', 'arcos, bestas e flechas'),
     ('blade', 'blade', 'Blade', 'Espada', 'swords and axes', 'espadas e machados'),
@@ -375,10 +375,10 @@ PICTO_CATEGORIES = [
     ('prize', 'prize', 'Prize', 'Joia', 'gems and gold', 'gemas e ouro'),
     ('explorer', 'explorer', 'Explorer', 'Mapa', 'maps, compasses and clocks', 'mapas, bússolas e relógios'),
     ('flow', 'flow', 'Flow', 'Fluxo', 'buckets, full or empty', 'baldes, cheios ou vazios'),
-    ('guster', 'guster', 'Guster', 'Vórtice', 'wind charges and breeze rods', 'cargas de vento e varas de brisa'),
+    ('guster', 'guster', 'Guster', 'Vórtice', 'wind charges and breeze rods', 'projéteis de vento e varas de vórtice'),
     ('howl', 'howl', 'Howl', 'Lobo', 'bones and meat, for the pets', 'osso e carne, para os bichos'),
     ('friend', 'friend', 'Friend', 'Amigo', 'the payroll: anything staff are paid in', 'a folha: tudo com que a equipe é paga'),
-    ('mourner', 'mourner', 'Mourner', 'Defensor', "the company's paperwork", 'a papelada da empresa'),
+    ('mourner', 'mourner', 'Mourner', 'Lamentador', "the company's paperwork", 'a papelada da empresa'),
     ('plenty', 'plenty', 'Plenty', 'Baú', 'everything else', 'todo o resto'),
 ]
 
@@ -447,7 +447,7 @@ PICTO_LINES = [
     (R + 'pictogram.brick', 'A brick is not a pictogram. It is a brick.',
      'Tijolo não é pictograma. É só mais um tijolo no muro.'),
     (R + 'pictogram.not_yours', "That container isn't yours to label. Ask its owner.",
-     'Esse contêiner não é seu para etiquetar. Fale com o dono.'),
+     'Você não pode etiquetar esse contêiner. Fale com o dono.'),
     (M + 'pictogram.on', 'Filed under %s: %s.', 'Arquivado em %s: %s.'),
     (M + 'pictogram.off', 'Pictogram taken down. The container is illiterate again.',
      'Pictograma retirado. O contêiner voltou a ser analfabeto.'),
@@ -482,7 +482,7 @@ HATCH_LINES = [
      'Escavado. Procedência: do tempo em que nem o RH existia.'),
     (S + 'history.before_records', 'Joined: before records began. Previous employer: unknown.',
      'Admissão: antes dos registros. Empregador anterior: desconhecido.'),
-    (S + 'history.hatched', 'Hatched on site, day %s.', 'Chocou em pleno expediente, dia %s.'),
+    (S + 'history.hatched', 'Hatched on site, day %s.', 'Saiu do ovo no local de trabalho no dia %s.'),
     (S + 'history.graduated', 'Work Experience complete, day %s. Joined as an Associate.',
      'Fim do Jovem Aprendiz, dia %s. Efetivado como Associado.'),
     ('jade.headinajar.staff.work_experience', 'No. %s · %s · Work Experience', 'Nº %s · %s · Jovem Aprendiz'),
@@ -491,7 +491,7 @@ HATCH_LINES = [
      'Staff No. 0000 has been entered in the register. HR did not issue this number. HR would like to know who did.',
      'O funcionário Nº 0000 entrou no cadastro. O RH não emitiu este número e gostaria de saber quem foi o engraçadinho.'),
     (S + 'zero_gone', 'There was only ever one.', 'Só houve um. O número foi junto.'),
-    (R + 'printer.antique', 'We do not print antiques. Hatch one.', 'Não imprimimos antiguidades. Choque um.'),
+    (R + 'printer.antique', 'We don\'t print antiques. Hatch a sniffer egg.', 'Não imprimimos antiguidades. Choque um ovo de farejador.'),
     (A + 'before_records_began.title', 'Before Records Began', 'Antes dos Registros'),
     (A + 'before_records_began.description', 'Hatch an excavated sniffer egg on a site of yours',
      'Choque um ovo de farejador escavado num local seu'),
@@ -516,7 +516,7 @@ DRESSING_LINES = [
     (D + 'heartbreak', 'Someone keeps a picture of their ex on the desk.',
      'Alguém deixa a foto do ex em cima da mesa.'),
     (D + 'watched', 'It looked at me all night.', 'Ela me encarou a noite inteira.'),
-    (D + 'dead', 'Facilities has been informed.', 'A Zeladoria foi comunicada.'),
+    (D + 'dead', 'Facilities has been informed.', 'O setor de Instalações foi avisado.'),
     (D + 'smells', 'It smells of eggs.', 'Cheira a ovo.'),
     (D + 'capped', 'Decor is capped at +5. The rest is just furniture.',
      'Decoração tem teto de +5. O resto é só mobília.'),

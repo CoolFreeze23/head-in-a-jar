@@ -4,7 +4,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import top.theillusivec4.curios.api.CuriosApi;
 
-/** Curios: the Head Satchel counts when worn on the belt; an old head slot's goggles come back. Only loaded when Curios is present. */
+/** Checks the Curios belt for a Head Satchel and recovers goggles from the retired head slot. */
 final class CuriosCompat {
     private CuriosCompat() {
     }

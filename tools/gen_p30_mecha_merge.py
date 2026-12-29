@@ -17,9 +17,9 @@ LINES = {
     'hud.headinajar.servos_locked_why': ('OVERLOADED: servos locked. Lighten it at the %s', 'SOBRECARGA: servos travados. Alivie no %s'),
     'hud.headinajar.shoulders_with_arms': ('Shoulders, with the arm below  L: %s   R: %s', 'Ombros, com o braço de baixo  E: %s   D: %s'),
     'hud.headinajar.bio_scan': ('%s: %s / %s health, %s', '%s: %s / %s de vida, %s'),
-    'gui.headinajar.gantry.mass_locked': ('%s/%s kg: locked', '%s/%s kg: travado'),
-    'gui.headinajar.gantry.locked_tip': ('Over %s%% of its rating the servos lock: it stands, but it will not move. Take a module out.',
-                                         'Acima de %s%% da carga os servos travam: fica de pé, mas não anda. Tire um módulo.'),
+    'gui.headinajar.gantry.mass_locked': ('Locked %s/%s kg', 'Travado %s/%s kg'),
+    'gui.headinajar.gantry.locked_tip': ('Above %s%% load, the servos lock. Remove a module to get moving again.',
+                                         'Acima de %s%% da carga, os servos travam. Tire um módulo para voltar a andar.'),
     'warning.headinajar.gantry.over_lock': ('%s/%s kg, too heavy to move. Remove a module.',
                                             '%s/%s kg: pesado demais para andar. Tire um módulo.'),
 }

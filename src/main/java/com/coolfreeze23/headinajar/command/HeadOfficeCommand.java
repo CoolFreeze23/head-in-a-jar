@@ -1,5 +1,7 @@
 package com.coolfreeze23.headinajar.command;
 
+import com.coolfreeze23.headinajar.form.Courier;
+import com.coolfreeze23.headinajar.form.Downsizing;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
 import com.coolfreeze23.headinajar.form.JarState;
@@ -20,9 +22,8 @@ import java.util.Collection;
 import java.util.UUID;
 
 /**
- * /headoffice trust add|remove|list: who may open your corpse and handle your head.
- * /headoffice status [player]; and for operators, /headoffice separate &lt;player&gt; and /headoffice restore &lt;player&gt;,
- * and /headoffice staff list|recall|pause ({@link StaffCommands}).
+ * Players can manage trust, book a courier and inspect their own status.
+ * Operators can also check another player, change forms, restore gravity and manage staff.
  */
 public final class HeadOfficeCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -35,15 +36,15 @@ public final class HeadOfficeCommand {
                         .then(Commands.literal("list").executes(HeadOfficeCommand::listTrust)))
                 .then(Commands.literal("courier").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
-                    String result = com.coolfreeze23.headinajar.form.Courier.book(player);
+                    String result = Courier.book(player);
                     ctx.getSource().sendSuccess(() -> switch (result) {
-                        case "courier.headinajar.booked", "courier.headinajar.on_its_way" -> com.coolfreeze23.headinajar.form.Courier.booked(player);
+                        case "courier.headinajar.booked", "courier.headinajar.on_its_way" -> Courier.booked(player);
                         default -> Component.translatable(result);
                     }, false);
                     return 1;
                 }).then(Commands.literal("quote").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
-                    ctx.getSource().sendSuccess(() -> com.coolfreeze23.headinajar.form.Courier.booked(player), false);
+                    ctx.getSource().sendSuccess(() -> Courier.booked(player), false);
                     return 1;
                 })))
                 .then(Commands.literal("status")
@@ -65,25 +66,22 @@ public final class HeadOfficeCommand {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             boolean ok = FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()),
                                     new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()), p.position(), null);
-                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.separated" : "command.headinajar.failed", p.getDisplayName()), true);
-                            return ok ? 1 : 0;
+                            return operationResult(c, p, ok, "command.headinajar.separated");
                         })))
                 // 0.8.4: an operator's Downsizing and Rehydration, for a server's staff (the Tank and the Cradle are the way in play)
                 .then(Commands.literal("downsize").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
-                            boolean ok = com.coolfreeze23.headinajar.form.Downsizing.refusal(p) == null;
-                            if (ok) com.coolfreeze23.headinajar.form.Downsizing.downsize(p).forEach(m -> FormActions.give(p, m));
-                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.downsized" : "command.headinajar.failed", p.getDisplayName()), true);
-                            return ok ? 1 : 0;
+                            boolean ok = Downsizing.refusal(p) == null;
+                            if (ok) Downsizing.downsize(p).forEach(m -> FormActions.give(p, m));
+                            return operationResult(c, p, ok, "command.headinajar.downsized");
                         })))
                 .then(Commands.literal("rehydrate").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             boolean ok = FormActions.state(p).reduced();
-                            if (ok) com.coolfreeze23.headinajar.form.Downsizing.rehydrate(p);
-                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.rehydrated" : "command.headinajar.failed", p.getDisplayName()), true);
-                            return ok ? 1 : 0;
+                            if (ok) Downsizing.rehydrate(p);
+                            return operationResult(c, p, ok, "command.headinajar.rehydrated");
                         })))
                 .then(Commands.literal("restore").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> {
@@ -92,9 +90,15 @@ public final class HeadOfficeCommand {
                             if (!state.carryingHead() && state.form() == com.coolfreeze23.headinajar.form.Form.LINKED) state.setCarryingHead(true);
                             boolean ok = FormActions.suture(p, state.body() == null ? null
                                     : p.serverLevel().getEntity(state.body()) instanceof com.coolfreeze23.headinajar.entity.HeadlessBody b ? b : null);
-                            c.getSource().sendSuccess(() -> Component.translatable(ok ? "command.headinajar.restored" : "command.headinajar.failed", p.getDisplayName()), true);
-                            return ok ? 1 : 0;
+                            return operationResult(c, p, ok, "command.headinajar.restored");
                         }))));
+    }
+
+    private static int operationResult(CommandContext<CommandSourceStack> context, ServerPlayer player,
+                                       boolean success, String successKey) {
+        context.getSource().sendSuccess(() -> Component.translatable(
+                success ? successKey : "command.headinajar.failed", player.getDisplayName()), true);
+        return success ? 1 : 0;
     }
 
     private static int trust(CommandContext<CommandSourceStack> c, boolean add) throws CommandSyntaxException {
@@ -129,8 +133,9 @@ public final class HeadOfficeCommand {
 
     private static int status(CommandContext<CommandSourceStack> c, ServerPlayer player) {
         JarState state = FormActions.state(player);
-        HeadRegistry.Head head = HeadRegistry.get(player).head(player.getUUID());
-        HeadRegistry.Body body = HeadRegistry.get(player).body(player.getUUID());
+        HeadRegistry registry = HeadRegistry.get(player);
+        HeadRegistry.Head head = registry.head(player.getUUID());
+        HeadRegistry.Body body = registry.body(player.getUUID());
         // every word in the reader's language: the form, where the head is, whether the body stands or lies
         Component headText = head == null ? Component.literal("-") : Component.translatable("command.headinajar.status.where",
                 Component.translatable("command.headinajar.status.head." + head.where().name().toLowerCase(java.util.Locale.ROOT)), blocks(head.spot()));

@@ -74,7 +74,7 @@ public class HeadContinuityGameTests {
 
     @GameTest(template = "platform")
     public static void onlyConfirmedHeadLossAppliesOnLogin(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT);
+        var p = TestPlayers.protectedPlayer(h, AT);
         var heads = HeadRegistry.get(p);
         var id = p.getUUID();
         var entity = UUID.randomUUID();
@@ -93,12 +93,12 @@ public class HeadContinuityGameTests {
         var after = heads.save(new CompoundTag(), h.getLevel().registryAccess());
         h.assertTrue(after.getList("lostHeads", Tag.TAG_COMPOUND).stream().noneMatch(row ->
                 row instanceof CompoundTag loss && id.equals(loss.getUUID("player"))), "death would repeat on login");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void failedSeparationReturnsTheWholePayment(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT.east(3));
+        var p = TestPlayers.protectedPlayer(h, AT.east(3));
         p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         h.setBlock(AT, ModRegistry.SEPARATION_CHAIR.get());
         var chair = (SeparationChairBlockEntity) h.getBlockEntity(AT);
@@ -124,12 +124,12 @@ public class HeadContinuityGameTests {
                 && slots.getStackInSlot(SeparationChairBlockEntity.SLOT_SALINE).getCount() == SeparationChairBlockEntity.SALINE_NEEDED,
                 "missing payment or damaged collar");
         h.assertValueEqual(chair.energy().getEnergyStored(), SeparationChairBlockEntity.energyCost(), "lost operation power");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void refusedCradleSatchelAndSwapKeepExactlyOneHead(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT.east(3));
+        var p = TestPlayers.protectedPlayer(h, AT.east(3));
         var heads = HeadRegistry.get(p);
         var id = p.getUUID();
         var state = FormActions.state(p);
@@ -137,7 +137,8 @@ public class HeadContinuityGameTests {
         h.setBlock(AT, ModRegistry.CRADLE.get());
         var cradle = (LifeSupportCradleBlockEntity) h.getBlockEntity(AT);
         h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()),
-                new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()), at, cradle), "dock");
+                new ItemStack(ModRegistry.RELAY_GOGGLES.get()), new ItemStack(ModRegistry.COLLAR_CAM.get()), at, cradle),
+                        "Could not dock the player's head in the Cradle");
         vetoHeads(p, () -> {
             h.setBlock(AT, Blocks.AIR);
             h.assertTrue(state.carryingHead() && heads.head(id).where() == HeadRegistry.Where.CARRIED, "broken cradle lost its head");
@@ -155,6 +156,6 @@ public class HeadContinuityGameTests {
         h.assertTrue(heads.body(id) == null && h.getLevel().getEntity(heads.head(id).entity()) instanceof HeadJarEntity,
                 "retry left a duplicate body or missing jar");
         heads.clear(id);
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

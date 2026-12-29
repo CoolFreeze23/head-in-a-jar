@@ -28,7 +28,7 @@ REFUSALS = {
     'mecha.lift.untrusted': ('%s has not authorised handling. Ask them to trust you.',
                              '%s não autorizou o manuseio. Peça que confie em você.'),
     'mecha.lift.exempt': ('%s is exempt from handling. Find another load.', '%s está isento de manuseio. Procure outra carga.'),
-    'mecha.lift.occupied': ('%s is riding or ridden. Unload it first.', '%s está montado ou com carona. Desembarque antes.'),
+    'mecha.lift.occupied': ('%s has a mount or a rider. Have them dismount first.', '%s tem montaria ou passageiro. Todos no chão primeiro.'),
     'mecha.lift.no_power': ('Not enough charge to lift. Recharge at the %s.', 'Carga insuficiente para erguer. Recarregue no %s.'),
     'mecha.lift.venting': ('Venting heat. The fists wait for it to cool.', 'Expelindo calor. Os punhos esperam esfriar.'),
     'mecha.lift.busy': ('The fists are busy. Wait for them to finish.', 'Os punhos estão ocupados. Espere terminarem.'),
@@ -38,7 +38,7 @@ REFUSALS = {
 }
 LINES = {
     'hud.headinajar.lift_hint': ('%s lifts what stands in front', '%s ergue o que está à frente'),
-    'hud.headinajar.lift_hold': ('%s throws. Look down first to set it down', '%s arremessa. Olhe para baixo antes para baixar'),
+    'hud.headinajar.lift_hold': ('%s throws. Look down first to set it down', '%s arremessa. Para pousar a carga, mire no chão'),
     'hud.headinajar.lift_flat': ('Load released: no charge left to hold it.', 'Carga solta: sem energia para segurar.'),
     'hud.headinajar.lift_ceiling': ('Load released: the ceiling is too low to carry it.', 'Carga solta: o teto é baixo demais para carregá-la.'),
     'hud.headinajar.lift_vented': ('Load released: the fists vent with the rest.', 'Carga solta: os punhos expelem calor com o resto.'),

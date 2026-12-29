@@ -27,9 +27,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 0.8.4: the copper workforce's calls in the shared code (the Mascot's pace, morale and raffle, the Celebration's
- * strike rule, the pensions' strike count and their dawn) change nothing at a site with no statue, which is every site
- * in a game without the supplier: it plays as 0.8.3 did. Runs in both suites.
+ * With or without the supplier, a site with no statue should keep its pre-0.8.4 behaviour.
+ * Check work speed, morale, the raffle, strike rules and pension processing at dawn.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)

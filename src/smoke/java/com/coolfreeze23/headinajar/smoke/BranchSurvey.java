@@ -26,6 +26,8 @@ import java.util.TreeMap;
 
 /** Evaluate fresh normal-world structure starts in memory. Never ask the running world for a chunk. */
 final class BranchSurvey {
+    private static final int FIRST_SEED = 10000;
+    private static final int LAST_SEED = 10023;
     private static final int RADIUS = 1024;
     private static final ResourceKey<StructureSet> BRANCHES = ResourceKey.create(
             Registries.STRUCTURE_SET, HeadInAJar.id("branches"));
@@ -50,9 +52,10 @@ final class BranchSurvey {
         var heights = LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight());
         var totals = new TreeMap<String, Integer>();
         int misses = 0;
-        report.add("branchsurvey normal seeds=10000..10023 radius=1024 horizontal blocks from climate spawn target"
+        report.add("branchsurvey normal seeds=" + FIRST_SEED + ".." + LAST_SEED + " radius=" + RADIUS
+                + " horizontal blocks from climate spawn target"
                 + " to /locate coordinates. Valid starts only. Final player spawn, terrain access and loot untested.");
-        for (long seed = 10000; seed <= 10023; seed++) {
+        for (long seed = FIRST_SEED; seed <= LAST_SEED; seed++) {
             var noise = RandomState.create(registries.asGetterLookup(), NoiseGeneratorSettings.OVERWORLD, seed);
             var state = ChunkGeneratorStructureState.createForNormal(noise, seed, biomes, sets);
             BlockPos spawn = noise.sampler().findSpawnPosition();
@@ -75,7 +78,8 @@ final class BranchSurvey {
                 report.add(prefix + " nearest=none within=" + RADIUS);
             }
         }
-        report.add("branchsurvey summary seeds=24 hits=" + (24 - misses) + " misses=" + misses + " nearest=" + totals);
+        int seeds = LAST_SEED - FIRST_SEED + 1;
+        report.add("branchsurvey summary seeds=" + seeds + " hits=" + (seeds - misses) + " misses=" + misses + " nearest=" + totals);
     }
 
     private static List<Candidate> candidates(ChunkGeneratorStructureState state,

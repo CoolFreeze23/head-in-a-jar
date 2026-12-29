@@ -533,7 +533,7 @@ SOUNDS = [
     # ---- the Charging Dock
     ev(id='dock.lever', file='dock/lever', fn=dock_lever, takes=3, target=-27.5, cls='servo-class (knife switch taken and thrown)',
        kind=('servo', 0.44), fade_ms=20, hit_ms=3, ref=IRON_TD_OPEN, pitch=[0.97, 1.03],
-       subtitle_en='Dock lever thrown', subtitle_pt='Alavanca da doca puxada',
+       subtitle_en='Dock lever thrown', subtitle_pt='Alavanca da base puxada',
        clip_key='occupy, occupy_low, topup key 0: dock.lever|0.4|1.0 -> dock.lever|1.0|1.0',
        play='Dock clips occupy, occupy_low and topup, key 0: the grip taken at 3 ms, the dip onto the stop at 63 ms, the throw\'s hinge rub growing from 200 ms and let go at 445 ms, just under dock.clack at 0.45 s (key 9).' + KEY_NOTE),
     ev(id='dock.unclack', file='dock/unclack', fn=dock_unclack, takes=3, target=-26.0, cls='latch (knife switch out of its jaws)',

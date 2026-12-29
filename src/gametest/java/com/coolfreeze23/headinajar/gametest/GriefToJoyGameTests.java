@@ -14,7 +14,6 @@ import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffFile;
 import com.coolfreeze23.headinajar.supplier.Supplier;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -52,11 +51,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 0.8.3, Grief to Joy (3.4), with the supplier: the dried ghast crafted from a Counsellor's tears remembers who gave
- * most (through vanilla's recipe), keeps it where it is placed and on the item when broken, and the ghastling it
- * hydrates into (the supplier's own block, ticked) is on file with its donor; grown up, its Counsellor rejoices at its
- * next dawn, and a ghastling of one Counsellor's tears earns Turning That Frown. Registered only where every new arrival
- * is ({@link SuppliedGameTests}). {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * The Grief to Joy suite runs only when the supplier registers all new arrivals, as in {@link SuppliedGameTests}.
+ * Trace the leading tear donor from crafting through placement, breaking, hydration and growth.
+ * Check the Counsellor's response at dawn and the Turning That Frown advancement.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -69,8 +66,7 @@ public class GriefToJoyGameTests {
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     static ItemStack driedGhast() {
@@ -117,9 +113,7 @@ public class GriefToJoyGameTests {
     }
 
     static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
+        return TestPlayers.earned(h, p, id);
     }
 
     static boolean noted(StaffFile f, String key) {

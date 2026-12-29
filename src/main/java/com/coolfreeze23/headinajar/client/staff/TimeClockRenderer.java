@@ -9,12 +9,9 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 /**
- * The Time Clock's moving parts (GeckoLib, the kit machines' renderer): the hour and minute hands, the time card, the
- * lever and the bell with its plunger. Everything else (the stand, the rack and its slips, the cabinet, the awning, the
- * lamp) is the block model, drawn with the chunk; the geo file holds only the seven moving bones, so nothing is drawn
- * twice. The clips and their ticks are the block entity's controllers'. The hands always move, so the clock never
- * hands a rest pose to the chunk. While its site is on strike (0.7.2, synced) the "ON STRIKE" card hangs on the bell
- * and a red pulse beats over the lamp's lens (the lamp itself the steady red of a fault); hidden otherwise.
+ * Draws the Time Clock's moving parts and strike indicators. The chunk already contains the static
+ * housing. Keep the renderer active because the hands never stop. During a strike, show the card and let
+ * {@code StrikeClient} draw the lamp overlay once.
  */
 public class TimeClockRenderer extends MachineRenderers.Base<TimeClockBlockEntity> {
     public TimeClockRenderer() {

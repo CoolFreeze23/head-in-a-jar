@@ -10,14 +10,11 @@ Confira o sinal, reponha o soro, recupere o corpo perdido ou recoloque a cabeça
 
 ## Qualidade da conexão
 
-A barra no alto da tela mostra SINAL (porcentagem), CABEÇA ou CORPO (até qual metade ela mede) e a distância em
-metros: até a sua cabeça, como corpo conectado; até o seu corpo, como pote. Cinco níveis mostram o sinal num relance.
-Ela fica visível enquanto a conexão está abaixo de 70%, enquanto você é um pote e enquanto sua cabeça está pousada em
-algum lugar; fora isso, aparece por alguns segundos depois de alguma mudança e então some. Quando o seu jogo enxerga a
-sua outra metade (a até uns 96 blocos), uma pequena seta à esquerda da barra aponta para ela, girada conforme a direção
-em que você olha: para cima significa bem à frente. Carregando a cabeça, a barra diz "NO CINTO". Enquanto sua cabeça
-está longe, uma pequena caixa "NO CHÃO" ou "NO BERÇO" à direita da barra mostra o soro e o vidro dela. Quando o Jade
-mostra a caixa dele no alto, ao centro, a barra desce para baixo dela.
+As cinco barras no alto da tela indicam a força do sinal. **SINAL** mostra a porcentagem e **CABEÇA** indica a distância até a cabeça, em metros. Quando você está no pote, **CORPO** indica a distância até o corpo.
+
+- **Encontre a outra metade.** Quando o jogo a detecta, a até uns 96 blocos, aparece uma seta à esquerda da barra. Vire até a seta apontar para cima e siga em frente.
+- **Confira o pote.** **NO CINTO** indica que você está carregando o pote. Se o deixou para trás, procure o quadro **NO CHÃO** ou **NO BERÇO** com os níveis de soro e vidro. Ele fica à direita da barra ou, em telas estreitas, logo abaixo dela.
+- **A barra sumiu?** Ela fica visível enquanto você está no pote, quando a cabeça está no chão ou no Berço, ou se o sinal cair abaixo de 70%. Nos demais casos, some alguns segundos após uma mudança. Se o Jade estiver no alto da tela, no centro, procure a barra logo abaixo dele.
 
 - **Distância**: força total até metade do alcance dos seus óculos, depois caindo por igual até zero no alcance máximo.
   Óculos Retransmissores Mk I alcançam 48 blocos (perfeito até 24), Mk II 160, Mk III 640, Óculos Quânticos a dimensão
@@ -55,25 +52,19 @@ conexão que volta depois de dois segundos ou mais em 0%, antes de cair, avisa e
 
 ![Um corpo sem cabeça ao lado do seu pote: ele desliga e cruza as mãos atrás das costas quando a mente sai, depois um anel verde-azulado pisca em volta dele quando a mente volta e ele desperta com um tremor](../../images/commute_bystander.gif)
 
-*A troca, vista por um colega: do corpo para o pote, e de volta. Aperte **Trocar**.*
+*Um colega consegue ver qual metade está de plantão.*
 
-- **Conectado**: **Trocar** (**Home** por padrão) leva você ao pote com qualquer sinal, mesmo enquanto carrega a cabeça. Seu corpo fica de pé, com a armadura.
-- **Pote**: **Trocar** pousa sua cabeça onde ela está (num Berço, se você estiver sentado num) e passa você para o
-  corpo. Exige um corpo registrado, que não seja cadáver, uma Câmera de Colar e conexão acima de 20%: "Sinal em 18%.
-  Aproxime-se do corpo ou de um Mastro Retransmissor." **Usar** o seu corpo de pé faz o mesmo.
-- Com a cabeça ainda no lugar: "Sua cabeça ainda está no lugar. A Cadeira de Separação resolve." Não funciona de um
-  hospedeiro, de um mecha nem de um soquete.
+- **Do corpo para o pote.** Aperte **Trocar** (**Home** por padrão), mesmo se estiver carregando a cabeça. O corpo fica de pé com a armadura. A troca funciona com qualquer sinal, a menos que o servidor desative a [desconexão manual](configuration.md#valores-do-servidor).
+- **Do pote para o corpo.** Aperte **Trocar** ou **Usar** no corpo de pé. A cabeça fica onde estava, inclusive no Berço se estiver acoplada. Você precisa de um corpo vivo, de uma Câmera de Colar e de **mais de 20% de sinal**. Com 18%, aparece a mensagem “Sinal em 18%. Aproxime-se do corpo ou de um Mastro Retransmissor.”
+- **A cabeça ainda está no lugar?** “Sua cabeça ainda está no lugar. A Cadeira de Separação resolve.” Se estiver num hospedeiro, mecha ou soquete, saia antes de trocar. Na cabine, a mesma tecla abre o Compartimento de Carga.
 
-![Pelos olhos de quem troca: a visão do corpo, olhando para o pote, se desfaz em estática enquanto uma faixa verde-azulada desce até a visão baixa do pote, rente à grama; depois, de volta, a faixa sobe e a visão do corpo olhando para o pote se assenta](../../images/commute.gif)
+![Uma faixa verde-azulada desce quando a visão passa para o nível da grama e sobe quando o jogador volta ao corpo de pé](../../images/commute.gif)
 
 *O Deslocamento visto de dentro: do corpo para o pote, e de volta. Aperte **Trocar**.*
 
-**O Deslocamento.** Indo para o corpo, a visão do pote recua e sobe pela tela, há uma única rajada de estática, uma
-faixa verde-azulada clara sobe pela tela, e a visão do corpo se assenta no lugar, partindo de um pouco mais aberta e um
-pouco mais alta. Voltando para o pote, a faixa desce. Leva meio segundo, e você tem o controle na hora. Quem estiver por
-perto ouve o corpo desligar com três bipes descendentes do colar quando você sai ("Corpo desliga"), e ligar com três
-ascendentes quando você chega ("Corpo liga"). Com `photosensitive`, a troca é uma transição simples; `screenShake`
-define o quanto a visão se assenta, e em 0 ela chega parada.
+**O Deslocamento** leva meio segundo. Você assume o controle na hora. Uma rajada de estática e uma faixa verde-azulada marcam a mudança de visão. A faixa sobe quando você volta ao corpo e desce quando entra no pote. Quem estiver por perto ouve três bipes descendentes quando você sai do corpo (“Corpo desliga”) e três ascendentes na volta (“Corpo liga”).
+
+Ative `photosensitive` para suavizar a transição. Defina `screenShake` como 0 para manter a câmera parada na chegada.
 
 ## Seu corpo, enquanto você está fora
 
@@ -217,8 +208,8 @@ conectado: "O menu do pote está com sua cabeça. Troque para ela primeiro."
 
 Por padrão, aperte **V** para tombar o pote e rolar a um oitavo da velocidade de caminhada. O mundo fica de lado. Aperte de novo para se endireitar. Com o [módulo opcional Rodinhas](modules.md#rodinhas-e-tombar-o-pote) e carga, a mesma tecla baixa ou recolhe as rodas. Um pote também pode andar de barco ou de carrinho de mina.
 
-**A Carona** (com o Vanilla Backport). Aperte **Usar** num ghast feliz adulto com arreio sendo um pote sozinho e você
-fica no banco da frente: uma cadeirinha prende você com o cinto, os óculos dele descem, e ele voa para onde você olha,
+**A Carona** (com o Vanilla Backport). Quando estiver no pote e sem montaria, aperte **Usar** num ghast feliz adulto com arreio para pegar o banco da frente.
+Uma cadeirinha prende você com o cinto, os óculos do ghast descem e ele voa para onde você olha,
 exatamente como faria com um jogador na frente (**Pular** sobe). **Agachar** deixa você no teto dele, onde ele fica
 parado e firme embaixo de você. "Um ghast feliz aceitou carregar você. Ele não assinou nada. Que continue assim: a
 felicidade dele não tem contrato." Ele recusa sem arreio ("Sem arreio, sem passeio. Coloque um com as mãos, ou peça a

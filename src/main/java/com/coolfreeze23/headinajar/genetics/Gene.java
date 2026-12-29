@@ -1,11 +1,15 @@
 package com.coolfreeze23.headinajar.genetics;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
- * A gene: which creatures carry it, its load (how much room it takes in a serum or port), its stability cost, and
- * whether it is an active power (R / G) or a passive trait. Effects are in {@link GeneEffects}.
+ * Source species, load, stability cost and activation mode for each gene. Effects live in {@link GeneEffects}.
+ * Append new entries at the end. The Splicer and its sync packets use the ordinals.
  */
 public enum Gene {
     SPIDER_CLIMB(Category.MOVEMENT, 2, 10, false, "minecraft:spider", "minecraft:cave_spider", "twilightforest:hedge_spider", "twilightforest:king_spider",
@@ -61,8 +65,7 @@ public enum Gene {
     MAGNETIC_PERSONALITY(Category.MUTATION, 1, 0, false),
     HYBRID_VIGOUR(Category.MUTATION, 1, 0, false),
     CHIMERIC_HARMONY(Category.MUTATION, 1, -10, false),
-    // 0.6.2: a gene for every natural creature that had none (appended, so the ordinals above never move: the Splicer
-    // and its sync use them). Stability 5 per load. Numbers are in GeneNumbers.
+    // Natural species added in 0.6.2. Each point of load costs five stability.
     RUMINANT_GUT(Category.METABOLISM, 1, 5, false, "minecraft:cow"),
     STEW_GLANDS(Category.METABOLISM, 2, 10, false, "minecraft:mooshroom"),
     SWINE_APPETITE(Category.METABOLISM, 1, 5, false, "minecraft:pig"),
@@ -103,15 +106,12 @@ public enum Gene {
     LEVITATION_BOLT(Category.OFFENCE, 4, 20, true, "minecraft:shulker"),
     STONE_LUNGS(Category.DEFENCE, 2, 10, false, "minecraft:silverfish"),
     FETCH(Category.SENSES, 2, 10, false, "minecraft:allay"),
-    // 0.8.2, the Fossil Record: the [REDACTED] creatures' genes, read from fossils (appended: the ordinals above never
-    // move). Load 4, so a host or a mecha only. Numbers are in GeneNumbers.
+    // Fossil genes require four slots, so only hosts and mecha can carry them.
     BIG_BONED(Category.DEFENCE, 4, 20, false, "minecraft:giant"),
     MIRROR_IMAGE(Category.DEFENCE, 4, 20, true, "minecraft:illusioner"),
-    // 0.8.3, the Company Airship: the happy ghast's gene (appended: the ordinals above never move). Load 3, so a body may
-    // carry it. Numbers are in airship.CloudNine.
+    // The happy ghast's gene fits in a body. See airship.CloudNine for its effects.
     CLOUD_NINE(Category.METABOLISM, 3, 15, false, "minecraft:happy_ghast"),
-    // 0.8.4, the Copper Workforce: the copper golem's two genes, sampled with the Oil Tap (appended: the ordinals above
-    // never move). Numbers are in CopperGenes.
+    // The Oil Tap samples both copper golem genes. See CopperGenes for their effects.
     FILING_INSTINCT(Category.METABOLISM, 1, 5, false, "minecraft:copper_golem"),
     PATINA(Category.DEFENCE, 2, 10, false, "minecraft:copper_golem");
 
@@ -145,31 +145,41 @@ public enum Gene {
         }
     }
 
-    /** Genes a creature carries. */
+    private static final Map<String, List<Gene>> BY_SOURCE = indexSources();
+
+    private static Map<String, List<Gene>> indexSources() {
+        Map<String, List<Gene>> index = new HashMap<>();
+        for (Gene gene : values()) {
+            for (String source : gene.sources) {
+                List<Gene> genes = index.computeIfAbsent(source, key -> new ArrayList<>());
+                if (!genes.contains(gene)) genes.add(gene);
+            }
+        }
+        index.replaceAll((source, genes) -> List.copyOf(genes));
+        return Map.copyOf(index);
+    }
+
+    /** Genes a creature carries, in declaration order, shared by the Directory and sample readers. */
     public static List<Gene> of(String entityId) {
-        return java.util.Arrays.stream(values()).filter(g -> g.sources.contains(entityId)).toList();
+        return BY_SOURCE.getOrDefault(entityId, List.of());
     }
 
     /**
-     * Pairs that fight (-15 stability each) and pairs that help (+10), counted per strand (one serum). Each pair's name
-     * or the Splicer's line is {@code synergy.headinajar.<a>.<b>} / {@code conflict.headinajar.<a>.<b>} (ids in this
-     * order), a synergy's comment {@code ...<a>.<b>.comment} where it does something extra.
+     * Each conflict costs 15 stability per serum. Each synergy restores 10.
+     * Pair order determines the translation key in {@link #pairKey}.
      */
     public static final List<Gene[]> CONFLICTS = List.of(
             new Gene[]{BLAZE_CORE, GILLS}, new Gene[]{BLAZE_CORE, AXOLOTL_REGROWTH}, new Gene[]{ENDER_BLINK, GOLEM_FRAME},
             new Gene[]{CREEPER_GLAND, TURTLE_SHELL}, new Gene[]{CAT_EYES, ECHOLOCATION},
-            // 0.6.2
             new Gene[]{SNOW_POUNCE, RABBIT_SPRING}, new Gene[]{ROLL_UP, SPIDER_CLIMB}, new Gene[]{PEARL_DIGESTION, ENDER_BLINK},
             new Gene[]{ARCTIC_COAT, BLAZE_CORE}, new Gene[]{SNOW_TRAIL, BLAZE_CORE}, new Gene[]{UNDEATH, AXOLOTL_REGROWTH},
             new Gene[]{BREAKING_AND_ENTERING, HEROS_BLOOD}, new Gene[]{REHABILITATED, BREAKING_AND_ENTERING},
             new Gene[]{BRUTE_STRENGTH, GOLD_STANDARD}, new Gene[]{SPORE_ARROWS, RIME_ARROWS}, new Gene[]{TONGUE, SPIT_GLAND},
             new Gene[]{BULLDOZE, POLLINATOR}, new Gene[]{PHASE, GOLEM_FRAME},
-            // 0.8.3
             new Gene[]{CLOUD_NINE, BLAZE_CORE});
     public static final List<Gene[]> SYNERGIES = List.of(
             new Gene[]{SPIDER_CLIMB, VENOM_SAC}, new Gene[]{ENDER_BLINK, ECHOLOCATION}, new Gene[]{BLAZE_CORE, STRIDER_SOLES},
             new Gene[]{GLOW_CELLS, CAT_EYES}, new Gene[]{GOLEM_FRAME, HOGLIN_TUSKS},
-            // 0.6.2
             new Gene[]{FLEECE, ARCTIC_COAT}, new Gene[]{SNOW_TRAIL, ARCTIC_COAT}, new Gene[]{UNDEATH, SUN_BAKED},
             new Gene[]{SPIT_GLAND, DUSK_DRAUGHT}, new Gene[]{SPIT_GLAND, VENOM_SAC}, new Gene[]{MIMICRY, ECHOLOCATION},
             new Gene[]{KEEN_NOSE, ECHOLOCATION}, new Gene[]{POLLINATOR, STEW_GLANDS}, new Gene[]{POTION_TOLERANCE, STEW_GLANDS},
@@ -178,14 +188,12 @@ public enum Gene {
             new Gene[]{LEVITATION_BOLT, BREEZE_UPDRAFT}, new Gene[]{BULLDOZE, GOLEM_FRAME},
             new Gene[]{FANG_LINE, BREAKING_AND_ENTERING}, new Gene[]{SNOW_POUNCE, CAT_EYES}, new Gene[]{UNDERTOW_STRIDE, GILLS},
             new Gene[]{WEEPING_GLANDS, GUARDIAN_EYE}, new Gene[]{MOUNTAIN_HOOVES, RABBIT_SPRING},
-            // 0.8.3
             new Gene[]{CLOUD_NINE, WEEPING_GLANDS},
-            // 0.8.4
             new Gene[]{PATINA, GOLEM_FRAME});
 
     /** The named pairs a strand holds (synergies or conflicts), in table order. */
-    public static List<Gene[]> pairsIn(java.util.Collection<Gene> strand, boolean synergies) {
-        List<Gene[]> out = new java.util.ArrayList<>();
+    public static List<Gene[]> pairsIn(Collection<Gene> strand, boolean synergies) {
+        List<Gene[]> out = new ArrayList<>();
         for (Gene[] pair : synergies ? SYNERGIES : CONFLICTS) if (strand.contains(pair[0]) && strand.contains(pair[1])) out.add(pair);
         return out;
     }
@@ -195,7 +203,7 @@ public enum Gene {
         return (synergy ? "synergy" : "conflict") + ".headinajar." + pair[0].id() + "." + pair[1].id();
     }
 
-    /** Whether this gene came in 0.6.2 or later (it has a written cost line; the 49 before it have none). */
+    /** Only genes added from 0.6.2 onwards have a separate cost line. */
     public boolean hasCostLine() {
         return ordinal() > CHIMERIC_HARMONY.ordinal();
     }

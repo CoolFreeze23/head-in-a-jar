@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Place a chassis. Use it as a jar. Shells never rot, start fully synced and draw 3 FE/t from your jar.$(br2)$(l)Lunk$() Strong, tosses$(br)$(l)Rover$() Sprint and 9 cargo slots$(br)$(l)Spider Walker$() Climb and spin webs"
+      "text": "Place a chassis. As a jar, press Use on it. Shells never rot, start fully synced and draw 3 FE/t from your jar.$(br2)$(l)Lunk$() Strong, tosses$(br)$(l)Rover$() Sprint and 9 cargo slots$(br)$(l)Spider Walker$() Climb and spin webs"
     }
   ]
 }

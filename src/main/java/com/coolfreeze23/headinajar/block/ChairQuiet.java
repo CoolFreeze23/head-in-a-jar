@@ -9,9 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Where a Separation Chair is operating right now, so nothing else talks over its twelve seconds: DOLORES's memos wait
- * while any chair within {@value #RADIUS} blocks of the reader is running. Each running chair marks itself every tick;
- * a mark older than a few ticks (a chair broken mid-operation, or unloaded) no longer counts.
+ * Delay DOLORES memos while a chair operates within {@value #RADIUS} blocks of the reader. Each chair refreshes
+ * its mark every tick so a broken or unloaded chair stops silencing memos after {@value #STALE} ticks.
  */
 public final class ChairQuiet {
     public static final double RADIUS = 32;

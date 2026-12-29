@@ -9,13 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Deque;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * Memo 12-W: before anything costly happens to a head, its owner hears of it. A warning is a line (shown over any open
@@ -28,9 +22,7 @@ import java.util.UUID;
 @EventBusSubscriber(modid = com.coolfreeze23.headinajar.HeadInAJar.MOD_ID)
 public final class Warnings {
     public static final String PREFIX = "warning.headinajar.";
-    private static final int HISTORY = 32;
-    private static final Map<UUID, Map<String, Integer>> LAST = new HashMap<>();
-    private static final Map<UUID, Deque<String>> DELIVERED = new HashMap<>();
+    private static final FeedbackHistory HISTORY = new FeedbackHistory();
 
     private Warnings() {
     }
@@ -49,21 +41,14 @@ public final class Warnings {
         return com.coolfreeze23.headinajar.supplier.Lines.of(PREFIX + reason, args);
     }
 
-    /** The warnings given to this player, oldest first (the last {@value #HISTORY}). For tests. */
+    /** The warnings given to this player, oldest first. For tests. */
     public static List<String> delivered(ServerPlayer player) {
-        Deque<String> seen = DELIVERED.get(player.getUUID());
-        return seen == null ? List.of() : new ArrayList<>(seen);
+        return HISTORY.messages(player.getUUID());
     }
 
     private static boolean deliver(ServerPlayer player, boolean danger, int every, String reason, Object... args) {
         int now = player.server.getTickCount();
-        Map<String, Integer> last = LAST.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
-        Integer before = last.get(reason);
-        if (before != null && now >= before && now - before < every) return false;
-        last.put(reason, now);
-        Deque<String> seen = DELIVERED.computeIfAbsent(player.getUUID(), id -> new ArrayDeque<>());
-        seen.addLast(reason);
-        while (seen.size() > HISTORY) seen.removeFirst();
+        if (!HISTORY.record(player.getUUID(), reason, now, every)) return false;
         Network.refused(player, line(reason, args));
         player.playNotifySound((danger ? ModSounds.FEEDBACK_DANGER : ModSounds.FEEDBACK_WARNING).get(), SoundSource.PLAYERS, 1, 1);
         return true;
@@ -71,7 +56,6 @@ public final class Warnings {
 
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        LAST.remove(event.getEntity().getUUID());
-        DELIVERED.remove(event.getEntity().getUUID());
+        HISTORY.forget(event.getEntity().getUUID());
     }
 }

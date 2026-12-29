@@ -49,7 +49,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -63,29 +62,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Machines, genetics and heads at work, through the paths real input takes: the click the client sends
- * ({@code gameMode.useItemOn} / {@code useItem}), the game's own block breaking, a hopper ticking in the world, the
- * menu's button and shift-click handlers, the socket payload's handler and the tick event.
+ * Machine and genetics regressions through item use, block breaking, hopper ticks, menu buttons,
+ * shift-clicks, socket input and tick events.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MachineRepairGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A right-click on the top face of this block with whatever is in the main hand, as the client sends it. */
     private static void useBlock(GameTestHelper h, ServerPlayer p, BlockPos pos) {
@@ -128,7 +115,7 @@ public class MachineRepairGameTests {
         return stack;
     }
 
-    // --- 1. the wrench reaches the Tesla Node ---------------------------------------------------------------
+    // The wrench reaches the Tesla Node
 
     @GameTest(template = "platform")
     public static void wrenchLinksNodesByClicking(GameTestHelper h) {
@@ -165,7 +152,7 @@ public class MachineRepairGameTests {
         done(h, p);
     }
 
-    // --- 2. gene effects end with their genes --------------------------------------------------------------
+    // Gene effects end with their genes
 
     @GameTest(template = "platform")
     public static void geneWashTakesTheEffectsAndTheLight(GameTestHelper h) {
@@ -232,7 +219,7 @@ public class MachineRepairGameTests {
         h.succeed();
     }
 
-    // --- 3. pipes and hoppers --------------------------------------------------------------------------------
+    // Pipes and hoppers
 
     @GameTest(template = "platform", timeoutTicks = 100)
     public static void hoppersTakeOutputsAndLeaveInputs(GameTestHelper h) {
@@ -286,7 +273,7 @@ public class MachineRepairGameTests {
         });
     }
 
-    // --- 4. shift-click --------------------------------------------------------------------------------------
+    // Shift-click
 
     @GameTest(template = "platform")
     public static void shiftClickSavesAndSkipsOutputs(GameTestHelper h) {
@@ -310,7 +297,7 @@ public class MachineRepairGameTests {
         done(h, p);
     }
 
-    // --- 5. two players, one machine --------------------------------------------------------------------------
+    // Two players, one machine
 
     @GameTest(template = "platform")
     public static void splicerBuildsFromThePressersLibrary(GameTestHelper h) {
@@ -361,7 +348,7 @@ public class MachineRepairGameTests {
         done(h, p);
     }
 
-    // --- 6. the Neural Socket never strands a jar --------------------------------------------------------------
+    // The Neural Socket never strands a jar
 
     @GameTest(template = "platform")
     public static void brokenSocketLetsTheJarGo(GameTestHelper h) {
@@ -397,7 +384,7 @@ public class MachineRepairGameTests {
         done(h, jar);
     }
 
-    // --- 7. progress and contents ----------------------------------------------------------------------------
+    // Progress and contents
 
     @GameTest(template = "platform")
     public static void brokenPrinterGivesBackTheRecipe(GameTestHelper h) {
@@ -508,7 +495,7 @@ public class MachineRepairGameTests {
         done(h, p, other);
     }
 
-    // --- 8. old and odd worlds ------------------------------------------------------------------------------
+    // Legacy and incomplete saves
 
     @GameTest(template = "platform")
     public static void unknownGenesAndSmallSaves(GameTestHelper h) {
@@ -555,7 +542,7 @@ public class MachineRepairGameTests {
         h.succeed();
     }
 
-    // --- 9. living with other mods -----------------------------------------------------------------------------------
+    // Compatibility with other mods
 
     @GameTest(template = "platform")
     public static void carryModsAreKeptOff(GameTestHelper h) {
@@ -570,7 +557,7 @@ public class MachineRepairGameTests {
         h.succeed();
     }
 
-    // --- 10. heads read in place, synced lean ----------------------------------------------------------------
+    // Turret heads and synced appearance
 
     @GameTest(template = "platform")
     public static void turretTakesWorkingHeadsAndSyncsOnlyTheirLooks(GameTestHelper h) {
@@ -596,7 +583,7 @@ public class MachineRepairGameTests {
         done(h, p);
     }
 
-    // --- 11. the recipe pairs ---------------------------------------------------------------------------------
+    // The recipe pairs
 
     @GameTest(template = "platform")
     public static void recipePairsAreDistinct(GameTestHelper h) {
@@ -620,7 +607,7 @@ public class MachineRepairGameTests {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id.contains(":") ? ResourceLocation.parse(id) : ResourceLocation.withDefaultNamespace(id));
     }
 
-    // --- 12. inputs that used to say nothing --------------------------------------------------------------------
+    // Feedback for machine interactions
 
     @GameTest(template = "platform")
     public static void handsOnMachinesAreAnswered(GameTestHelper h) {

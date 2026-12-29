@@ -11,9 +11,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Mirror Image's cost (0.8.2): when the images of the body you ride go, you see double for a second, a post effect that
- * lays the picture over itself a few pixels apart. It is lifted when its second is up, and only if it is still the one
- * showing (a spectated creeper's or a resource pack's own effect is left alone).
+ * Applies a one-second double image when Mirror Image ends. Clear it only if it still owns the active
+ * post effect so another effect can take over safely.
  */
 public final class DoubleVision {
     private static final ResourceLocation SHADER = HeadInAJar.id("shaders/post/double_vision.json");

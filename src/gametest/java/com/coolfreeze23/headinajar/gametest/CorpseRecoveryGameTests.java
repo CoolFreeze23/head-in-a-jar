@@ -52,7 +52,7 @@ public class CorpseRecoveryGameTests {
 
     @GameTest(template = "platform")
     public static void bareJarCanReturnWithEverythingExceptItsEmptyJar(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, HOME);
+        var p = TestPlayers.protectedPlayer(h, HOME);
         var body = loseBody(h, p);
         use(p, body, true);
         h.assertTrue(p.containerMenu instanceof ChestMenu && body.isAlive(), "Sneaking alone spent the jar");
@@ -69,12 +69,12 @@ public class CorpseRecoveryGameTests {
         h.assertTrue(inv.countItem(ModRegistry.RELAY_GOGGLES.get()) == 1 && inv.countItem(ModRegistry.COLLAR_CAM.get()) == 1,
                 "Lost the goggles or collar");
         h.assertFalse(FormActions.emergencySuture(p, body), "The same confirmation worked twice");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void occupiedHandsCannotConfirmAndASuppliedKitAlwaysWins(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, HOME);
+        var p = TestPlayers.protectedPlayer(h, HOME);
         var body = loseBody(h, p);
         for (var hand : InteractionHand.values()) {
             inspect(h, p, body);
@@ -90,14 +90,14 @@ public class CorpseRecoveryGameTests {
         h.assertTrue(FormActions.state(p).form() == Form.BODY && p.getInventory().countItem(ModRegistry.REINFORCED_JAR.get()) == 1,
                 "The kit supplied after inspection did not preserve the jar");
         h.assertValueEqual(p.getInventory().countItem(ModRegistry.SUTURE_KIT.get()), 0, "Kit was not spent");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform", timeoutTicks = 340)
     public static void confirmationExpiresAndDoesNotTransferToATrustedJar(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, HOME);
+        var p = TestPlayers.protectedPlayer(h, HOME);
         var body = loseBody(h, p);
-        var friend = SawTableGameTests.player(h, HOME.west());
+        var friend = TestPlayers.protectedPlayer(h, HOME.west());
         FormActions.detach(friend, 3);
         var registry = HeadRegistry.get(p);
         registry.setTrust(p.getUUID(), friend.getUUID(), true);
@@ -111,7 +111,7 @@ public class CorpseRecoveryGameTests {
             use(p, body, true);
             h.assertTrue(body.isAlive() && p.containerMenu instanceof ChestMenu, "A stale warning spent the jar");
             p.closeContainer();
-            SawTableGameTests.done(h, p, friend);
+            TestPlayers.done(h, p, friend);
         });
     }
 }

@@ -62,7 +62,7 @@ public final class Genetics {
     /** What a torchflower seed or a pitcher pod adds to stability as a catalyst. */
     public static final int ANCIENT_STOCK = 8;
 
-    /** Heirloom stock (a pitcher pod): a serum spliced over it mutates rarely the same, but rare mutations twice as often. */
+    /** Heirloom stock (a pitcher pod): the mutation chance stays the same, but twice as many rolls produce rare mutations. */
     public static boolean heirloom(ItemStack catalyst) {
         return catalyst.is(Items.PITCHER_POD);
     }
@@ -139,6 +139,10 @@ public final class Genetics {
         return result;
     }
 
+    private static final List<Gene> COMMON_MUTATIONS = List.of(
+            Gene.HICCUPS, Gene.CLUCKING, Gene.BIOLUMINESCENCE, Gene.BRITTLE_BONES, Gene.PHOTOPHOBIA,
+            Gene.GLASS_JAW, Gene.GIGANTISM, Gene.SHRINKAGE, Gene.MAGNETIC_PERSONALITY);
+
     /** The mutation table: common silly/bad ones, an uncommon dud (null: the serum is inert), rare good ones. */
     public static Gene rollMutation(RandomSource random) {
         return rollMutation(random, false);
@@ -147,10 +151,8 @@ public final class Genetics {
     /** The mutation table; over heirloom stock the rare share doubles (8 in 100 to 16) and the common one gives way. */
     public static Gene rollMutation(RandomSource random, boolean heirloom) {
         int roll = random.nextInt(100);
-        Gene[] common = {Gene.HICCUPS, Gene.CLUCKING, Gene.BIOLUMINESCENCE, Gene.BRITTLE_BONES, Gene.PHOTOPHOBIA, Gene.GLASS_JAW,
-                Gene.GIGANTISM, Gene.SHRINKAGE, Gene.MAGNETIC_PERSONALITY};
         int shift = heirloom ? 8 : 0;
-        if (roll < 80 - shift) return common[random.nextInt(common.length)];
+        if (roll < 80 - shift) return COMMON_MUTATIONS.get(random.nextInt(COMMON_MUTATIONS.size()));
         if (roll < 92 - shift) return null;
         return random.nextBoolean() ? Gene.HYBRID_VIGOUR : Gene.CHIMERIC_HARMONY;
     }

@@ -61,7 +61,7 @@
     {
       "type": "patchouli:text",
       "title": "Accounts",
-      "text": "$(item)Gold Standard$() 2 · Dropped gold in sight slows you 10%%.$(br2)$(item)Brute Strength$() 3 · Piglins attack even in gold. No barter."
+      "text": "$(item)Gold Standard$() 2 · Dropped gold in sight slows you 10%%.$(br2)$(item)Brute Strength$() 3 · Piglins attack even if you wear gold. No barter."
     },
     {
       "type": "patchouli:text",

@@ -8,10 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 
-/**
- * Hosts printed to order drop no loot and no experience when they die or rot away: no printing for drops. What they
- * make while alive (a chicken's eggs, a sheep's wool) is theirs to give.
- */
+/** Printed hosts yield no loot or experience on death. Living hosts can still produce eggs or wool. */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class PrintedHosts {
     private PrintedHosts() {

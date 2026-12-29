@@ -110,7 +110,7 @@ Como as seringas, as sanguessugas nunca tiram o último ponto de vida de uma cri
 
 *A Centrífuga girando amostras: coloque Amostras de Sangue.*
 
-**Centrífuga:** quatro Lingotes de Aço Cirúrgico, Fio de Neurocobre, duas lingotes de cobre, um Servo e redstone. Dois
+**Centrífuga:** quatro Lingotes de Aço Cirúrgico, Fio de Neurocobre, dois lingotes de cobre, um Servo e redstone. Dois
 blocos de altura.
 
 Coloque uma Amostra de Sangue. Oito segundos e cerca de 3.000 FE depois, você tem uma **Fração de DNA** da mesma
@@ -142,13 +142,12 @@ sangue. No Cretáceo."
 
 *Uma leitura automática: coloque uma Fração de DNA e aperte **Auto**.*
 
-**Sequenciador de DNA:** quatro Lingotes de Aço Cirúrgico, uma Lente, duas lingotes de cobre, um Chip Sináptico e
+**Sequenciador de DNA:** quatro Lingotes de Aço Cirúrgico, uma Lente, dois lingotes de cobre, um Chip Sináptico e
 redstone. Uma caixa registradora de dois blocos de altura. Comporta 40.000 FE (até 2.000 FE por tick).
 
-Cada leitura consome uma Fração de DNA. Na prévia, identifique as bases manualmente para ganhar [Letras Miúdas](advancements.md#pesquisa). A leitura automática continua contribuindo para sua pesquisa.
+Cada leitura consome uma Fração de DNA. Identifique as bases manualmente para ganhar [Letras Miúdas](advancements.md#pesquisa). A leitura automática continua contribuindo para sua pesquisa.
 
-- **Auto.** Aperte **Auto**: lê uma fração a cada 10 segundos por 4.000 FE, com 60% de precisão, e continua enquanto
-  chegarem frações. Aperte **Auto** de novo para parar.
+- **Auto.** Aperte **Auto** para processar uma fração a cada 10 segundos por 4.000 FE por leitura. A precisão básica é de **60%**. Com um [Bibliotecário](board.md#suporte-de-funcionário), sobe para 75% sem salário ou 90% com o pagamento em dia. O modo automático continua enquanto chegarem frações. Aperte de novo para parar.
 - **Chame as bases você mesmo.** Doze letras passam pela tela. Chame cada uma na vez com os botões **A**, **C**,
   **G** e **T** (as mesmas letras do teclado funcionam com a tela aberta). Quando entra a décima segunda, a leitura
   acontece na hora por 4.000 FE: precisão de 50%, mais 50% proporcional a quantas você acertou. "Acertou 11 de 12
@@ -162,10 +161,7 @@ tilinta. Quem estiver olhando vê na tela as teclas que você bate.
 
 > qualidade x precisão x 25% / o número de genes que a criatura carrega
 
-Então uma leitura automática soma 15% da qualidade da amostra; uma chamada perfeita, 25%. Uma amostra de qualidade 80 de
-uma criatura com um gene soma 12% por leitura automática: três leituras até um Rascunho. Uma criatura com dois genes
-(um morcego, uma aranha-das-cavernas) divide isso. Um gene para em 100%. A tela mostra os genes da fração com a sua
-porcentagem atual.
+Sem Bibliotecário, uma leitura **Auto** rende 15% da qualidade da amostra. Uma leitura manual perfeita rende 25%. Uma amostra de qualidade 80 com um gene soma **12 pontos percentuais** por leitura automática. Três leituras bastam para um Rascunho. Se a criatura tiver dois genes, como o morcego ou a aranha-das-cavernas, cada gene recebe **6 pontos**. A tela mostra o progresso de cada gene até 100%.
 
 | Biblioteca | Faixa | O gene funciona a | Custo de estabilidade |
 |---|---|---|---|

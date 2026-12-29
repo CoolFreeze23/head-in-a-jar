@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.clarity;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
 import net.minecraft.advancements.AdvancementTree;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
@@ -15,6 +16,11 @@ public final class AdvancementGuide {
     private static WeakReference<AdvancementTree> arranged = new WeakReference<>(null);
 
     private AdvancementGuide() {}
+
+    static boolean earned(ServerPlayer player, String id) {
+        var holder = player.server.getAdvancements().get(HeadInAJar.id(id));
+        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
+    }
 
     @SubscribeEvent
     public static void sync(OnDatapackSyncEvent event) {
@@ -49,8 +55,8 @@ public final class AdvancementGuide {
         }
     }
 
-    // Vanilla's viewport is 234 pixels wide. Centre a 26 pixel icon at x=104 and show the first four rows.
-    // Once the patient separates the first module (and its controls) takes the chair's place as the focal point.
+    // Return the horizontal position of the best visible milestone. The screen handles centring.
+    // Prefer the first module once it appears, otherwise focus on the chair.
     public static Integer focus(AdvancementTree tree) {
         var node = tree.get(HeadInAJar.id("first_module"));
         if (node == null) node = tree.get(HeadInAJar.id("chair"));

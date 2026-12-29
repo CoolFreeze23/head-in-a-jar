@@ -18,7 +18,7 @@
     },
     "description": {
       "translate": "advancements.headinajar.efficiency_savings.description",
-      "fallback": "Have a Time and Motion Study find the copper golems ahead"
+      "fallback": "Have copper golems move more items than staff in a Time and Motion Study"
     },
     "frame": "task",
     "show_toast": true,

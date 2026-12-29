@@ -241,7 +241,6 @@ def cradle_inhale(take, r):
     and its band a little brighter as it speeds up (about 250-2200 Hz), with two or three faint creaks of the leather
     pleats as they open. Soft, dark and different each take: it repeats every 3 s for as long as a head is docked."""
     p = INHALE[take - 1]
-    m = p['m']
     dur = round(p['L'] + 0.35, 3)
     b = buf(dur)
     t = tt(dur)
@@ -893,7 +892,7 @@ SOUNDS = [
        play='Printer clip print, key 972: the pawl at 3 ms, the teeth following the easeInOutCubic speed, the stop tick at 300 ms (tick 978).' + KEY_NOTE),
     ev(id='printer.ratchet', file='printer/ratchet', fn=printer_ratchet, takes=4, target=-31.0, cls='ratchet tooth',
        kind='click', fade_ms=8, hit_ms=4, ref=SPYGLASS, pitch=[1.0, 1.0], pitch_per_play=[1.0, 1.06, 1.12],
-       subtitle_en='Collar Cam ratchets', subtitle_pt='Catraca do colarinho estala',
+       subtitle_en='Collar Cam ratchets', subtitle_pt='Câmera de Colar estala',
        clip_key='print keys 1000, 1002, 1004: printer.ratchet|0.5|1.0, 1.06, 1.12 -> volume 1.0, same pitches',
        play='Printer clip print, keys 1000, 1002, 1004 at pitch 1.0, 1.06, 1.12: each click at 4 ms and gone inside 100 ms, so the three stay three. A different take each time if the handler allows.' + KEY_NOTE),
     ev(id='printer.develop', file='printer/develop', fn=printer_develop, takes=2, target=-26.0, cls='servo-class hum (rising)',
@@ -973,7 +972,7 @@ SOUNDS = [
        play='Splicer clips finish_1 and finish_2, on each kick (t + 1): the clack and the catch at 3-40 ms, the three spools land at 186-214 ms by take (166-191 ms at 1.12; the clip\'s tick 5 is 200 ms).' + KEY_NOTE),
     ev(id='splicer.eject', file='splicer/eject', fn=splicer_eject, takes=2, target=-27.0, cls='latch (cassette pop-up)',
        kind=('servo', 0.20), fade_ms=15, hit_ms=3, ref=IRON_TD_OPEN, pitch=[0.95, 1.05],
-       subtitle_en='Serum cassette pops up', subtitle_pt='Cassete de soro salta',
+       subtitle_en='Serum cassette pops up', subtitle_pt='Cartucho de soro salta',
        clip_key='finish_0/1/2 key T + 2: splicer.eject|0.6|1.0 -> splicer.eject|1.0|1.0',
        play='Splicer clips finish_0/1/2 at T + 2 (the bottom of the dip): the latch at 3 ms, the slide up, the catch at 140-150 ms, the half-pixel settle at 335-350 ms (T + 9).' + KEY_NOTE),
     ev(id='splicer.thread', file='splicer/thread', fn=splicer_thread, takes=3, target=-32.0, cls='tick (thread zip)',

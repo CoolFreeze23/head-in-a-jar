@@ -18,7 +18,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/** Opt-in client QA. Compile one route per tick, seek each unique scene once and log the separate human-input sample. */
+/**
+ * Opt-in checks for Ponder routes, links, captions and motion. Compile one item route per tick and
+ * seek each distinct scene once. The separate {@code PONDER OPEN} log identifies the active lesson
+ * on screen. Establishing what opened it requires a corresponding input record.
+ */
 final class PonderAudit {
     private final List<ResourceLocation> items = BuiltInRegistries.ITEM.keySet().stream()
             .filter(id -> HeadInAJar.MOD_ID.equals(id.getNamespace())).sorted().toList();
@@ -56,15 +60,19 @@ final class PonderAudit {
                 throw new IllegalStateException("Missing tag " + tag);
             var route = index.compile(item);
             var rest = expected.getAsJsonArray("pages");
-            if (route.size() != rest.size() + 1) throw new IllegalStateException("Wrong page count");
+            if (route.size() != rest.size() + 1) throw new IllegalStateException(
+                    "Wrong page count " + route.size() + " expected " + (rest.size() + 1));
             var unique = new HashSet<ResourceLocation>();
             for (int i = 0; i < route.size(); i++) {
                 var scene = route.get(i);
                 var name = i == 0 ? item.getPath() : rest.get(i - 1).getAsString();
                 boolean tour = guide.getAsJsonObject("tours").has(name);
                 var id = HeadInAJar.id(tour ? name : "item_" + name);
-                if (!scene.getId().equals(id) || !unique.add(id) || scene.getTitle().startsWith("headinajar.ponder."))
+                if (!scene.getId().equals(id))
                     throw new IllegalStateException("Wrong chapter " + scene.getId() + " expected " + id);
+                if (!unique.add(id)) throw new IllegalStateException("Duplicate chapter " + id);
+                if (scene.getTitle().startsWith("headinajar.ponder."))
+                    throw new IllegalStateException("Untranslated chapter title for " + id);
                 var links = tour ? guide.getAsJsonObject("tourLinks").getAsJsonArray(name)
                         : guide.getAsJsonObject("items").getAsJsonObject(name).getAsJsonArray("links");
                 for (var link : links) if (!index.doScenesExistForId(HeadInAJar.id(link.getAsString())))

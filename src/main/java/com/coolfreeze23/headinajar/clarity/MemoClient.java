@@ -19,14 +19,13 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
 /**
- * The reader's end of DOLORES's pager: a memo arriving beeps once (or is not shown at all with the {@code memos}
+ * The reader's end of DOLORES's pager: each memo plays a beep or a voice line (or is hidden with the {@code memos}
  * option off), and its handbook link opens the entry through a client command, so nothing about it reaches the server.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class MemoClient {
     /** The client command a memo's link runs: {@code /headinajar_handbook <entry>}. */
     public static final String COMMAND = "headinajar_handbook";
-    private static final ResourceLocation BEEP = HeadInAJar.id("chair.beep");
 
     private MemoClient() {
     }
@@ -58,9 +57,8 @@ public final class MemoClient {
     private static boolean clashesTold;
 
     /**
-     * Once a session, on joining a world: each of the mod's keys that another control also answers in play (another mod
-     * may share it), named with both controls and where to rebind. The ability key and sprint are left out: that pair
-     * has its own notice from the server, and may be meant.
+     * On the first login of the session, list conflicts with other controls and explain how to rebind.
+     * The server handles the ability and sprint pairing separately.
      */
     @SubscribeEvent
     public static void joined(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
@@ -70,7 +68,7 @@ public final class MemoClient {
         for (var line : clashes(mc.options.keyMappings)) event.getPlayer().displayClientMessage(line, false);
     }
 
-    /** The lines for every clash among these mappings that involves one of the mod's keys. */
+    /** Find conflicts between bound Head in a Jar controls and those outside the mod. */
     public static java.util.List<Component> clashes(net.minecraft.client.KeyMapping[] all) {
         java.util.List<Component> out = new java.util.ArrayList<>();
         for (var mine : all) {

@@ -6,19 +6,17 @@ Comece com um Crachá de Funcionário e um Relógio de Ponto. Use a Prancheta pa
 
 [O Crachá de Funcionário](#o-crachá-de-funcionário) · [O Relógio de Ponto](#o-relógio-de-ponto) · [A Prancheta e os Cartões de Tarefa](#a-prancheta-e-os-cartões-de-tarefa) · [O Capacete de Obra](#o-capacete-de-obra) · [O Apito do Supervisor](#o-apito-do-supervisor) · [Manias](#manias) · [Regras do servidor](#regras-do-servidor)
 
-*"Use o crachá o tempo todo. É assim que sabemos que você é do quadro."* Criaturas vivas, com a cabeça ainda no lugar,
-contratadas com um crachá e postas para trabalhar num Relógio de Ponto.
+*"Use o crachá o tempo todo. É assim que sabemos que você é do quadro."* Este departamento contrata criaturas vivas com a cabeça ainda no lugar.
 
-![Um zumbi se aproxima e ataca o jogador, que o acerta duas vezes com uma espada de ferro; depois o jogador usa o Crachá de Funcionário nele: a alça e o crachá azul-petróleo caem sobre o peito dele, ele para e encara o jogador, vira e caminha até o Relógio de Ponto para ficar ao lado dele, de frente para ele](../../images/lanyard_hire.gif)
+![O jogador acerta um zumbi duas vezes e coloca nele um Crachá de Funcionário. O zumbi para de atacar e vai até o Relógio de Ponto com o crachá azul-petróleo.](../../images/lanyard_hire.gif)
 
 ## O Crachá de Funcionário
 
-Com formato, rende 2: Linha, Fio de Neurocobre, Linha na fileira de cima; Papel no centro; uma Pepita de Ouro embaixo.
-Com mãos (um corpo, um corpo conectado ou um pote com Braço Manipulador), **Usar** com ele numa criatura. A alça e o
-crachá descem pela cabeça dela; ela para, olha para você e fica aguardando designação até haver, a até 16 blocos, um
-Relógio de Ponto seu com vaga. Daí em diante a mente dela está desligada: nunca some (nem um monstro no Pacífico), não
-ataca ninguém, pode ser levada na corda e trabalha para você. O crachá vem na cor do seu time (azul-petróleo da empresa,
-se não houver time), e o Jade mostra a tarefa e a situação dela abaixo da linha de funcionário.
+Para fazer **dois crachás**, coloque um Fio de Neurocobre entre duas linhas na fileira de cima. Ponha papel no centro e uma pepita de ouro logo abaixo.
+
+Segure um crachá e aperte **Usar** numa criatura. Você precisa de um corpo, de um corpo conectado ou de um pote com Braço Manipulador. A alça passa pela cabeça da criatura. O crachá tem a cor do seu time. Se você não tiver time, ele vem no azul-petróleo da empresa.
+
+**O funcionário ficou parado?** Confira se há um Relógio de Ponto seu com vaga a até 16 blocos. O funcionário espera até surgir uma vaga. Criaturas contratadas param de atacar, aceitam a corda e permanecem no mundo até no modo Pacífico. O Jade mostra a tarefa e a situação de cada funcionário.
 
 | Quem | Contratado? |
 |---|---|
@@ -233,11 +231,11 @@ agradáveis de trabalhar junto (+2 de moral ao amanhecer para colegas a até 8 b
 
 ## Regras do servidor
 
-Um local custa o mesmo que uma vila: os funcionários pensam a cada 10 ticks, um de cada vez; os caminhos são racionados
-e ficam dentro do local; nada carrega chunks, e um local descarregado simplesmente para. Pedestais de Torreta, golens de
-ferro, golens de neve e lobos poupam funcionários, a menos que os funcionários comecem. Os operadores têm
-`/headoffice staff list [player]`, `/headoffice staff recall <player>` e `/headoffice staff pause` (guardado com o mundo
-e mostrado por `/headoffice status`).
+Um local de trabalho exige do servidor tanto quanto uma vila. A cada 10 ticks, os funcionários decidem o que fazer, cada um na sua vez. O cálculo de caminhos tem um limite e só considera a área do local. Os funcionários não mantêm chunks carregados. Quando a área é descarregada, o trabalho para.
+
+Pedestais de Torreta, golens de ferro, golens de neve e lobos deixam os funcionários em paz, a menos que a equipe comece a briga.
+
+Os operadores podem usar `/headoffice staff list [player]`, `/headoffice staff recall <player>` e `/headoffice staff pause`. O mundo salva a configuração de pausa. Consulte-a com `/headoffice status`.
 
 ---
 

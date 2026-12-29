@@ -17,10 +17,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
- * The Redundancy Package as a client sees it: the seconded head in its own jar, looking down at where it is going, a
- * parcel tied to the lid and its small gold canopy over it ({@link Parachute#PACKAGE}, or {@link Parachute#PACKAGE_COMPACT}
- * over a Compact Jar, whose lid is lower). The canopy's state rides the package's own synced data; once it is down,
- * only the folded canopy is drawn (the head is on the ground by then, placed or left as an item).
+ * Draws a descending head in its own jar with the matching canopy. Once the head lands,
+ * only the folded canopy remains here. The package's synced data drives the animation.
  */
 public class RedundancyPackageRenderer extends EntityRenderer<RedundancyPackageEntity> {
     /** How far the head looks down on the way down (degrees). */
@@ -35,16 +33,14 @@ public class RedundancyPackageRenderer extends EntityRenderer<RedundancyPackageE
     public void render(RedundancyPackageEntity pkg, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         pkg.toldState = Parachute.follow(pkg, pkg.toldState, pkg.state(), pkg.firedAt(), pkg.rate());
         HeadInfo info = HeadInfo.of(pkg.shownHead());
-        if (!pkg.down()) {
-            if (info.type() != null) {
-                pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partialTick, pkg.yRotO, pkg.getYRot())));
-                float age = pkg.tickCount + partialTick;
-                // a little sway inside the glass as it drifts
-                float yaw = Mth.sin(age * 0.11f) * 12;
-                JarredHeadRenderer.drawJar(info.type(), info.villagerData(), info.size(), info.jar(), pose, buffers, light, age, yaw, LOOK_DOWN, 1);
-                pose.popPose();
-            }
+        if (!pkg.down() && info.type() != null) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partialTick, pkg.yRotO, pkg.getYRot())));
+            float age = pkg.tickCount + partialTick;
+            // a little sway inside the glass as it drifts
+            float yaw = Mth.sin(age * 0.11f) * 12;
+            JarredHeadRenderer.drawJar(info.type(), info.villagerData(), info.size(), info.jar(), pose, buffers, light, age, yaw, LOOK_DOWN, 1);
+            pose.popPose();
         }
         Parachute.render(pkg, info.compact() ? Parachute.PACKAGE_COMPACT : Parachute.PACKAGE, partialTick, pose, buffers, light);
         super.render(pkg, entityYaw, partialTick, pose, buffers, light);

@@ -38,13 +38,13 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 | Abrir blocos | Todos |
 | Portais | **Não**, a menos que você carregue a cabeça ou que seus óculos e sua câmera de colar estejam emaranhados |
 | **Trocar** | Acorda na sua cabeça |
-| Morrer | Não é morte: seu corpo vira um cadáver e você acorda na sua cabeça |
+| Morrer | Seu corpo vira um cadáver. Você acorda no pote. |
 
 ## Carregando a cabeça
 
 | Ação | Como funciona |
 | --- | --- |
-| Como chegar aqui | Conectado, com uma **Bolsa de Cabeça** no corpo: **Usar** na sua cabeça deixada |
+| Como chegar aqui | Com a **Bolsa de Cabeça** no inventário, aperte **Usar** no pote enquanto controla o corpo conectado |
 | Como sair | Deixe-a no chão (**Agachar** + **Usar** na bolsa), acople-a ou costure-a no lugar |
 | Andar | Sim |
 | Quebrar e colocar blocos | Sim |
@@ -69,7 +69,7 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 | Pegar itens | Só com um Braço ou um **Ímã** (a Telecinese levanta itens, mas não os guarda) |
 | Abrir blocos | Só as máquinas da empresa (veja abaixo); blocos do jogo base precisam de um Braço |
 | Portais | Sim |
-| **Trocar** | De volta ao corpo |
+| **Trocar** | Volte ao corpo vivo com uma Câmera de Colar e **mais de 20% de sinal** |
 | Morrer | Morte de verdade |
 
 ## Em hospedeiro
@@ -92,8 +92,8 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 
 | Ação | Como funciona |
 | --- | --- |
-| Como chegar aqui | Como pote, **Usar** na cabine do seu próprio mecha |
-| Como sair | Segure **Agachar** e aperte **Menu do pote** |
+| Como chegar aqui | Aperte **Usar** no seu mecha enquanto estiver no pote ou carregando a cabeça. |
+| Como sair | Segure **Agachar** e **Menu do pote** juntos por um segundo. |
 | Andar | O mecha anda |
 | Quebrar e colocar blocos | Pelos braços do mecha |
 | Atacar | Os braços do mecha |
@@ -109,7 +109,7 @@ A Sede reconhece seis formas de colaborador, mais um arranjo de transporte. Enco
 | Ação | Como funciona |
 | --- | --- |
 | Como chegar aqui | Como pote, conecte-se a um **Soquete Neural** |
-| Como sair | **Agachar** e aperte **Menu do pote** |
+| Como sair | Segure **Agachar** e aperte **Menu do pote** |
 | Andar | Não |
 | Quebrar e colocar blocos | Não |
 | Atacar | Não |

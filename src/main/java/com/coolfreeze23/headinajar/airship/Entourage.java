@@ -27,12 +27,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 3.20, the Executive's Entourage. Sneak and Use an Executive (yours, or one whose owner trusts you) while happy ghasts
- * are on your leads: up to four are tied to it instead. That is all the mod does with the lead: the ghasts float after
- * the machine by the game's own leash (the happy ghast's elastic lead, snapping at its own 16 blocks), and nothing
- * pulls the machine. When the Executive plays its premium jingle with ghasts tied to it, every client is told
- * ({@link Fx#JINGLE}, the mecha and the jingle's length) and draws the shades and the bob; with four, the pilot earns the
- * hidden Entourage. A ghast whose lead snaps is missed: "Your entourage has lost you."
+ * Transfers up to four led happy ghasts to an Executive. Vanilla handles leash tension and breakage. The
+ * jingle cue drives the client effects and a full entourage earns the pilot an advancement.
  */
 public final class Entourage {
     public static final int MAX = 4;

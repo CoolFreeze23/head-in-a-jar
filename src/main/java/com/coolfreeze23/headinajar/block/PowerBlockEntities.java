@@ -279,7 +279,7 @@ public final class PowerBlockEntities {
             spinSpeed += (9 * rate / 4 - spinSpeed) * 0.0625f;
             if (!sending && spinSpeed < 0.05f) spinSpeed = 0;
             spin += spinSpeed;
-            float want = 45;
+            float want;
             BlockPos partner = target != null ? target : source;
             if (partner != null) {
                 double dx = partner.getX() - worldPosition.getX(), dz = partner.getZ() - worldPosition.getZ();
@@ -320,9 +320,7 @@ public final class PowerBlockEntities {
 
         @Override
         public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            CompoundTag tag = kit.syncTag();
-            tag.putBoolean("Synced", true);
-            return tag;
+            return kit.nonEmptySyncTag();
         }
 
         @Override
@@ -611,9 +609,7 @@ public final class PowerBlockEntities {
 
         @Override
         public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            CompoundTag tag = kit.syncTag();
-            tag.putBoolean("Synced", true);
-            return tag;
+            return kit.nonEmptySyncTag();
         }
 
         @Override

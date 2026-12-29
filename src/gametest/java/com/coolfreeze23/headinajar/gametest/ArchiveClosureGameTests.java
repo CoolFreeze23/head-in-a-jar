@@ -46,11 +46,11 @@ public class ArchiveClosureGameTests {
             for (int n = 12; n > 1; n--) read(h, reader, n, false);
             read(h, reader, 12, true);
             h.assertValueEqual(slips(reader), 0, "the highest numbered page or a duplicate revealed the ending");
-            h.assertTrue(SawTableGameTests.earned(h, reader, PreviousTenants.PRIOR_ART), "no Prior Art without a branch visit");
-            h.assertFalse(SawTableGameTests.earned(h, reader, PreviousTenants.COMPANY_HISTORY), "closed at eleven");
+            h.assertTrue(TestPlayers.earned(h, reader, PreviousTenants.PRIOR_ART), "no Prior Art without a branch visit");
+            h.assertFalse(TestPlayers.earned(h, reader, PreviousTenants.COMPANY_HISTORY), "closed at eleven");
             read(h, reader, 1, true);
             h.assertValueEqual(slips(reader), 1, "the twelfth distinct reading must send the receipt once");
-            h.assertTrue(SawTableGameTests.earned(h, reader, PreviousTenants.COMPANY_HISTORY), "missing closing pages");
+            h.assertTrue(TestPlayers.earned(h, reader, PreviousTenants.COMPANY_HISTORY), "missing closing pages");
             read(h, reader, 4, false);
             h.assertValueEqual(slips(reader), 0, "ordinary rereading repeated the ending");
             read(h, reader, 9, true);

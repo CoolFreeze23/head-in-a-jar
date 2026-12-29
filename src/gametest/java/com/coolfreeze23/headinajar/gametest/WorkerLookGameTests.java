@@ -20,16 +20,13 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /** What others see of a worker (0.7.0): the look's colour, bits and name as the server sends them on hire, carry, a hat, a card and Let go. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class WorkerLookGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A creature hired through the Lanyard's own path by {@code boss}. */
     private static <T extends Mob> T hired(GameTestHelper h, ServerPlayer boss, EntityType<T> type) {
@@ -97,7 +94,7 @@ public class WorkerLookGameTests {
         WorkerLooks.reading(cow);
         h.assertTrue(has(cow, WorkerNet.READING), "reading the card");
         h.runAfterDelay(WorkerLooks.READ_TICKS + 1, () -> {
-            h.assertFalse(has(cow, WorkerNet.READING), "read");
+            h.assertFalse(has(cow, WorkerNet.READING), "the reading flag was still set after the card timer expired");
             done(h, boss);
         });
     }

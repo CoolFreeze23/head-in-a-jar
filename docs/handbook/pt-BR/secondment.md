@@ -6,20 +6,17 @@ Escolha um corpo para as habilidades do funcionário, aumente a sincronia da dup
 
 [A Coleira de Destacamento](#a-coleira-de-destacamento) · [A cabeça é o talento, o corpo é o equipamento](#a-cabeça-é-o-talento-o-corpo-é-o-equipamento) · [Sincronia de equipe](#sincronia-de-equipe) · [Caldo, podridão e vidro](#caldo-podridão-e-vidro) · [O Pacote de Demissão](#o-pacote-de-demissão) · [Tirar a cabeça, e o que mais a coleira aceita](#tirar-a-cabeça-e-o-que-mais-a-coleira-aceita)
 
-*"Funcionários de mente excelente e sem corpo podem ser destacados para um corpo sem mente."* Uma cabeça de criatura num
-pote, no pescoço de um hospedeiro, presa por uma coleira de latão, comandando o corpo para a empresa.
+*"Funcionários de mente excelente e sem corpo podem ser destacados para um corpo sem mente."* Com uma coleira de latão, um funcionário no pote assume o controle de um hospedeiro a serviço da empresa.
 
 ![Ao lado de um muro de tijolos de pedra de seis blocos, uma aranha sem cabeça com uma cabeça de esqueleto num pote na coleira de latão escala a face do muro até o topo e fica em cima dele, atirando flechas num creeper que atravessa a grama lá embaixo; o creeper pisca em vermelho a cada acerto enquanto avança em direção à câmera](../../images/secondment_climb.gif)
 
 ## A Coleira de Destacamento
 
-Com formato: três Lingotes de Aço Cirúrgico em cima; Fio de Neurocobre, um Chip Sináptico, Fio de Neurocobre no meio; um
-Lingote de Aço Cirúrgico, um Frasco de Vidro, um Lingote de Aço Cirúrgico embaixo. Com mãos, **Usar** com ela num
-hospedeiro (um corpo que você serrou, imprimiu ou encontrou sem cabeça): o anel se fecha no pescoço com um clique
-("Coleira colocada."). Depois **Usar** com uma Cabeça no Pote no hospedeiro de coleira: o pote gira, encaixa e veda, o
-corpo se firma e resmunga com a voz da própria cabeça ("O pote trava no lugar."). Agora ele é um **destacado**: está no
-seu quadro com a Ficha Funcional da própria cabeça e procura, a até 16 blocos, um Relógio de Ponto seu com vaga, como faz
-um funcionário contratado. Dê um Cartão de Tarefa a ele.
+Preencha a fileira de cima com Lingotes de Aço Cirúrgico. Na fileira do meio, coloque um Chip Sináptico entre dois Fios de Neurocobre. Embaixo, ponha um Frasco de Vidro entre mais dois Lingotes de Aço Cirúrgico.
+
+1. Você precisa de mãos. Segure a coleira e aperte **Usar** num corpo que você serrou, imprimiu ou encontrou sem cabeça. Ouça o clique e procure a mensagem “Coleira colocada.”
+2. Segure uma Cabeça no Pote e aperte **Usar** no hospedeiro de coleira. O pote gira e se encaixa, o corpo se firma e você ouve a voz da cabeça. “O pote trava no lugar.”
+3. Dê um Cartão de Tarefa ao **destacado**. Ele mantém a Ficha Funcional da cabeça e procura um Relógio de Ponto seu com vaga a até 16 blocos.
 
 | Caso | O que você ouve |
 |---|---|

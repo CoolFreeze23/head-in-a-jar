@@ -22,7 +22,6 @@ import com.coolfreeze23.headinajar.staff.StaffFile;
 import com.coolfreeze23.headinajar.staff.Strikes;
 import com.coolfreeze23.headinajar.staff.work.Order;
 import com.coolfreeze23.headinajar.staff.work.Shifts;
-import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import com.coolfreeze23.headinajar.supplier.Supplier;
 import net.minecraft.advancements.AdvancementHolder;
@@ -56,6 +55,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
 
 /**
  * The union and the copper golem (0.8.4, 4.5 and 4.8), with the supplier's golem:
@@ -96,11 +97,6 @@ public class SuppliedUnionGameTests {
 
     private static ServerPlayer boss(GameTestHelper h, BlockPos at) {
         return TestPlayers.at(h, "union", at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, BlockPos at, ServerPlayer owner) {
@@ -396,7 +392,7 @@ public class SuppliedUnionGameTests {
             // nothing owed (they were paid): the cake would end it, but the golem is working
             ItemStack cake = new ItemStack(Items.CAKE);
             h.assertTrue(use(p, rep, cake) && c.strike.active(), "the strike ended with a golem working");
-            h.assertValueEqual(Refusals.lastDelivered(p), "strike.golem_working", "the line");
+            h.assertValueEqual(Refusals.lastDelivered(p), "strike.golem_working", "settlement refusal while the golem is working");
             h.assertTrue(cake.isEmpty(), "the cake was not eaten");
             // the Rep's demands and the Roster name it
             h.assertTrue(use(p, rep, ItemStack.EMPTY) && noted(Scab.HISTORY, c.getBlockPos().toShortString() + " demand"), "the Rep did not demand the golem");
@@ -418,7 +414,7 @@ public class SuppliedUnionGameTests {
             Mob cow = h.spawn(EntityType.COW, CLOCK.offset(2, 0, 7));
             // anyone else still may not cross; the golem may
             h.assertTrue(!Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), cow), "a cow was hired onto a striking site");
-            h.assertValueEqual(Refusals.lastDelivered(p), "strike.hire", "the line");
+            h.assertValueEqual(Refusals.lastDelivered(p), "strike.hire", "refusal to hire a cow during a strike");
             h.assertTrue(Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), golem), "the golem was refused: " + Refusals.lastDelivered(p));
             h.startSequence()
                     .thenWaitUntil(() -> h.assertTrue(c.has(golem.getUUID()) && c.strike.ring().contains(golem.getUUID()), "the golem has not joined the ring"))
@@ -480,16 +476,18 @@ public class SuppliedUnionGameTests {
         h.setBlock(off, Blocks.LIGHTNING_ROD);
         BlockPos site = c.getBlockPos();
         h.assertTrue(click(h, p, board, h.absolutePos(rods[0])), "the first rod was not marked: " + Refusals.lastDelivered(p));
-        h.assertTrue(Wellness.points(h.getLevel(), site).contains(h.absolutePos(rods[0])), "not on file");
-        h.assertTrue(Memos.sent(p, Memos.Memo.WELLNESS), "no memo");
+        h.assertTrue(Wellness.points(h.getLevel(), site).contains(h.absolutePos(rods[0])),
+                "the first lightning rod is missing from the site's wellness points");
+        h.assertTrue(Memos.sent(p, Memos.Memo.WELLNESS), "marking the first rod sent no wellness memo");
         h.assertTrue(Order.of(board).stops().isEmpty() && Order.of(board).corner().isEmpty(), "the rod went on the order as well");
         for (int i = 1; i < Wellness.MAX_POINTS; i++) h.assertTrue(click(h, p, board, h.absolutePos(rods[i])), "rod " + i + " was not marked");
         h.assertTrue(!click(h, p, board, h.absolutePos(rods[4])), "a fifth point was marked");
-        h.assertValueEqual(Refusals.lastDelivered(p), "wellness.full", "the line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "wellness.full", "refusal to mark a fifth wellness point");
         h.assertTrue(!click(h, p, board, h.absolutePos(off)), "a rod off site was marked");
-        h.assertValueEqual(Refusals.lastDelivered(p), "wellness.off_site", "the line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "wellness.off_site", "refusal to mark a lightning rod outside the site");
         // again: unmarked; a broken rod loses its mark
-        h.assertTrue(click(h, p, board, h.absolutePos(rods[0])) && !Wellness.points(h.getLevel(), site).contains(h.absolutePos(rods[0])), "not unmarked");
+        h.assertTrue(click(h, p, board, h.absolutePos(rods[0])) && !Wellness.points(h.getLevel(), site).contains(h.absolutePos(rods[0])),
+                "clicking the first rod again did not remove its mark");
         h.setBlock(rods[1], Blocks.AIR);
         h.assertTrue(!Wellness.points(h.getLevel(), site).contains(h.absolutePos(rods[1])), "a broken rod kept its mark");
         h.assertTrue(Wellness.points(h.getLevel(), site).size() == 2, "points left " + Wellness.points(h.getLevel(), site));

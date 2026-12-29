@@ -28,11 +28,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Clipboard's order screen ({@link ClipboardMenu}): a sheet of lined paper on a board. Left, the site, the four
- * jobs, the areas, the order's name and Print; under them the inventory. Right, the twelve stop rows, each with its
- * unmark cross, its line (crossed out in red when its block is gone), and for a Drop-Off its "Everything else" box and
- * its ghost filter slot (the menu's slot of the same index, which sits on the row). Everything is read from the held
- * Clipboard's order as it syncs; every press goes to the server as a menu button, a ghost slot click or the name.
+ * The left side edits the site, job, work areas and printed order name. The right side shows
+ * twelve stops, crossing out missing blocks in red. Each Drop-Off uses the ghost filter slot
+ * at the same index in {@link ClipboardMenu} and has an "Everything else" checkbox.
+ * The server handles button presses, filter clicks and name changes on the held Clipboard.
  */
 public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
     /** The sheet. */
@@ -40,7 +39,7 @@ public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
     /** The left column (site, jobs, areas, name) and the right one (stops); a stop row's text starts after its cross. */
     private static final int LX = 8, LW = 190, RX = 206, TEXT_X = RX + 13, RIGHT_END = W - 8;
     private static final int SITE_Y = 18, JOB_Y = 38, JOB_H = 13, DESC_Y = 69, AREAS_Y = 90, NAME_Y = 142, NAME_H = 14, LINE = 9;
-    /** The job tabs: three to a row (0.8.1: five jobs), two rows above the description. */
+    /** Job tabs occupy two rows above the description. */
     private static final int JOB_COLUMNS = 3, JOB_W = (LW - 2 * (JOB_COLUMNS - 1)) / JOB_COLUMNS;
     /** The "Everything else" box and where a row's text must stop (the box, then the ghost slot's frame). */
     private static final int CHECK = 12, CHECK_X = ClipboardMenu.FILTER_X - 15, TEXT_END = ClipboardMenu.FILTER_X - 18;
@@ -394,19 +393,13 @@ public class ClipboardScreen extends AbstractContainerScreen<ClipboardMenu> {
 
     @Override
     protected void renderTooltip(GuiGraphics g, int x, int y) {
-        if (hoveredSlot instanceof ClipboardMenu.FilterSlot slot) {
-            // a ghost slot: its filter, if any, and what it is for
+        if (hoveredSlot instanceof ClipboardMenu.FilterSlot || hoveredSlot instanceof ClipboardMenu.ExtraSlot) {
+            String key = hoveredSlot instanceof ClipboardMenu.FilterSlot ? "gui.headinajar.clipboard.filter" : "gui.headinajar.clipboard.extra";
             List<FormattedCharSequence> lines = new ArrayList<>();
-            if (slot.hasItem()) for (Component c : getTooltipFromContainerItem(slot.getItem())) lines.add(c.getVisualOrderText());
-            lines.addAll(font.split(Component.translatable("gui.headinajar.clipboard.filter").withStyle(ChatFormatting.GRAY), 200));
-            g.renderTooltip(font, lines, x, y);
-            return;
-        }
-        if (hoveredSlot instanceof ClipboardMenu.ExtraSlot slot) {
-            // an extra filter of the open Drop-Off: its item, if any, and who reads it
-            List<FormattedCharSequence> lines = new ArrayList<>();
-            if (slot.hasItem()) for (Component c : getTooltipFromContainerItem(slot.getItem())) lines.add(c.getVisualOrderText());
-            lines.addAll(font.split(Component.translatable("gui.headinajar.clipboard.extra").withStyle(ChatFormatting.GRAY), 200));
+            if (hoveredSlot.hasItem()) {
+                for (Component c : getTooltipFromContainerItem(hoveredSlot.getItem())) lines.add(c.getVisualOrderText());
+            }
+            lines.addAll(font.split(Component.translatable(key).withStyle(ChatFormatting.GRAY), 200));
             g.renderTooltip(font, lines, x, y);
             return;
         }

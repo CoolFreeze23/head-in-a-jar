@@ -15,10 +15,8 @@ import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import java.util.Set;
 
 /**
- * A creature the saw refused shakes its head no ({@link Fx#STAFF_SHAKE}): 25 degrees either way, period 6 ticks, dying
- * away over 12, as a placed head shakes in its jar. Added to the head's turn just for its draw and taken off again
- * after; a creature whose model has no turning head turns its whole body instead. A villager says no its own way (the
- * server shakes it), and the bosses do not shake.
+ * Adds a twelve-tick head shake after a refused cut and restores the pose after rendering. Models
+ * without a turning head shake as a whole. The server handles villagers. Bosses do not shake.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class StaffShake {

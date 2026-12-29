@@ -28,13 +28,11 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * 0.8.3, the Cargo Net: what a hauling happy ghast carries, told to the games that see it, so the net slung under it
- * shows the actual things. A new payload, registered optional (a game without it connects and plays as 0.8.2, and a
- * server sends it only to a game that has the channel); it carries item ids and a rough count, not whole stacks, and
- * goes out only when what shows changes (checked every {@link #EVERY} ticks) and when a player starts seeing the ghast.
- * What a worker carries is read the way the existing carry look reads it ({@link WorkerData#carried}). Nothing here
- * changes what a ghast carries: that is the staff side's. 0.8.4: a staff copper golem's carry goes out the same way, the
- * payload's shape unchanged, so the golem's hands show the real thing.
+ * Shares a visual summary of {@link WorkerData#carried} for happy ghast nets and copper golem hands. The
+ * optional payload carries item IDs and approximate counts. Inventory ownership stays with the worker.
+ *
+ * <p>Send to players with the channel when tracking starts, then check for visible changes every {@link
+ * #EVERY} ticks.
  */
 public final class CargoNet {
     /** At most this many things show in the net: the largest stacks first. */
@@ -60,7 +58,7 @@ public final class CargoNet {
         }
     }
 
-    /** What was last told about each ghast, server side. */
+    /** Last visible load sent for each ghast or copper golem. */
     private static final Map<Mob, List<Load>> TOLD = new WeakHashMap<>();
 
     private CargoNet() {
@@ -80,14 +78,21 @@ public final class CargoNet {
         for (ItemStack s : carried) {
             if (s.isEmpty()) continue;
             ItemStack same = null;
-            for (ItemStack m : merged) if (m.is(s.getItem())) same = m;
+            for (ItemStack m : merged) {
+                if (m.is(s.getItem())) {
+                    same = m;
+                    break;
+                }
+            }
             if (same != null) same.grow(s.getCount());
-            else merged.add(s.copyWithCount(s.getCount()));
+            else merged.add(s.copy());
         }
-        List<ItemStack> order = new ArrayList<>(merged);
-        order.sort(Comparator.comparingInt(ItemStack::getCount).reversed());
+        merged.sort(Comparator.comparingInt(ItemStack::getCount).reversed());
         List<Load> out = new ArrayList<>();
-        for (int i = 0; i < order.size() && i < SHOWN; i++) out.add(new Load(order.get(i).getItem(), bucket(order.get(i).getCount())));
+        for (int i = 0; i < merged.size() && i < SHOWN; i++) {
+            ItemStack stack = merged.get(i);
+            out.add(new Load(stack.getItem(), bucket(stack.getCount())));
+        }
         return out;
     }
 
@@ -109,20 +114,19 @@ public final class CargoNet {
         if (hears(player)) PacketDistributor.sendToPlayer(player, new Cargo(mob.getId(), loads));
     }
 
-    /** A hauling happy ghast: every {@link #EVERY} ticks, its load to everyone seeing it if what shows changed. */
+    /** Send changes to a ghast or copper golem's visible load every {@link #EVERY} ticks. */
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level) || mob.tickCount % EVERY != 0) return;
         if (!carries(mob)) return;
         List<Load> loads = now(mob);
-        List<Load> told = TOLD.get(mob);
-        if (loads.equals(told == null ? List.of() : told)) return;
+        if (loads.equals(TOLD.getOrDefault(mob, List.of()))) return;
         if (loads.isEmpty()) TOLD.remove(mob);
         else TOLD.put(mob, loads);
         for (ServerPlayer p : level.getChunkSource().chunkMap.getPlayers(mob.chunkPosition(), false)) send(p, mob, loads);
     }
 
-    /** A player starts seeing a hauling happy ghast: it is told the load (nothing is sent for an empty net). */
+    /** Send a nonempty load to players who start tracking the worker. */
     @SubscribeEvent
     public static void tracking(PlayerEvent.StartTracking event) {
         if (event.getTarget() instanceof Mob mob && carries(mob) && event.getEntity() instanceof ServerPlayer p) {

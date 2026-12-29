@@ -14,9 +14,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * 0.8.4, the Mailroom's own records, kept by the server (the Overworld's storage), new in 0.8.4 so an older world simply
- * has none: each site's Inbox (by its Time Clock), and the run of dawns each member of staff was paid in Scrip (by staff
- * number), and how many each employer paid in Scrip on one dawn (Truck System).
+ * The server keeps Mailroom records in Overworld storage. Inboxes are keyed by Time Clock, consecutive Scrip
+ * payments by staff number and daily Scrip totals by employer. Older worlds start with empty records.
  */
 public final class MailroomData extends SavedData {
     private static final String NAME = "headinajar_mailroom";

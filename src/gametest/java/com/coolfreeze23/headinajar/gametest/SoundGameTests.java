@@ -11,9 +11,11 @@ import com.coolfreeze23.headinajar.fx.JarDrip;
 import com.coolfreeze23.headinajar.fx.LinkStatic;
 import com.coolfreeze23.headinajar.fx.LoopMix;
 import com.coolfreeze23.headinajar.machine.MachineSounds;
+import com.coolfreeze23.headinajar.mecha.DriveSound;
 import com.coolfreeze23.headinajar.mecha.HopperSounds;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.ShellSounds;
+import com.coolfreeze23.headinajar.mecha.Wear;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -207,6 +209,29 @@ public class SoundGameTests {
                 && LoopMix.duckTicks("headinajar:centrifuge.whine") == 0, "the stinger duck");
         // two loops of one sound never share a pitch offset
         h.assertTrue(LoopMix.offset(1) != LoopMix.offset(2) && LoopMix.offset(1) >= 0.97f && LoopMix.offset(2) <= 1.03f, "offsets");
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void theDriveStumblesWithHullWearAndFallsSilentWithoutPower(GameTestHelper h) {
+        int good = Wear.stage(100, 100), worn = Wear.stage(49, 100), critical = Wear.stage(24, 100);
+        float cruise = DriveSound.pitch(0.5f, 1, false, good, 0);
+        h.assertTrue(cruise == 1 && DriveSound.volume(0.25f, 1, 0) == 0.5f, "the healthy motor changed");
+        h.assertTrue(DriveSound.pitch(0.5f, 1, true, good, 0) < cruise && DriveSound.pitch(0.5f, 0.7f, false, good, 0) < cruise,
+                "carrying a load or throttling should lower the pitch");
+        int weakTicks = 0, criticalTicks = 0;
+        for (long tick = 0; tick < 37; tick++) {
+            h.assertTrue(DriveSound.stumble(good, tick, 7) == 0, "a repaired motor missed a beat");
+            if (DriveSound.stumble(worn, tick, 7) > 0) weakTicks++;
+            float miss = DriveSound.stumble(critical, tick, 7);
+            if (miss > 0) criticalTicks++;
+            h.assertTrue(DriveSound.volume(1, 0, miss) == 0, "a flat or venting motor kept running");
+            h.assertTrue(DriveSound.pitch(0.5f, 1, false, critical, miss) < cruise, "a broken motor ran at full pitch");
+            h.assertTrue((DriveSound.volume(1, 1, miss) < 1) == (miss > 0), "the motor dip missed its beat");
+        }
+        h.assertTrue(weakTicks == 4 && criticalTicks == 9, "unexpected motor dropouts " + weakTicks + "/" + criticalTicks);
+        h.assertTrue(DriveSound.impact(false, true) < DriveSound.impact(false, false), "the dragged foot masks the scrape");
+        h.assertTrue(DriveSound.stepPitch(true, false, true) < DriveSound.stepPitch(false, false, true), "the two limps sound alike");
         h.succeed();
     }
 

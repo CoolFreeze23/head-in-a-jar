@@ -2,7 +2,7 @@
 
 # Advancements
 
-**Prerelease.** All six paths share one **Orientation Day** tab in Minecraft’s **Advancements** screen (**L** by default). The [0.8.5 guide](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/en/advancements.md) covers the six separate tabs in the stable release.
+In **0.8.6**, all six paths share one **Orientation Day** tab in Minecraft’s **Advancements** screen (**L** by default). The [0.8.5 guide](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/en/advancements.md) covers the six separate tabs in that version.
 
 **When does it appear?** Take a Surgical Steel Blend, answer a [branch phone](book.md#closed-branches) or draw a sample from a cow. Look for the blend icon, then hover over a step. In Survival, iron ingots keep showing the blend hint until you unlock the Separation Chair recipe. Just arriving earns you a handbook. Payroll requires a little more evidence.
 
@@ -10,7 +10,7 @@
 
 [Orientation Day](#orientation-day) · [Life in a Jar](#life-in-a-jar) · [Human Resources](#human-resources) · [Research Division](#research-division) · [Mecha Division](#mecha-division) · [Head Office](#head-office)
 
-**Start with one ingot.** Combine an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot. Follow the icons even if you lost the handbook. To replace it, craft a book with a fresh, unsmelted blend.
+**Unlock the chair recipe.** Combine an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel ingot from the furnace. You can follow the icons without a handbook. To replace a lost copy, craft a book with a second, **unsmelted** blend.
 
 1. At a **crafting table**, show all recipes and search **27-B** for the chair and six component recipes. The chair uses two Servos, including the one in the Excision Head. Reserve a third for the Collar Cam. See [Your first week](first-week.md#shopping-list-for-one-operation) for totals.
 2. Collect the Life Support Jar, Relay Goggles Mk I and Collar Cam. **Carry-On Allowance** remembers each piece across visits. Pack **four saline bottles** separately.
@@ -188,7 +188,7 @@ Pick up a frame for tool recipes and a power core for electronics. Clear the pad
 | --- | --- | --- |
 | **Mecha Division** | Open Positions | Assemble a mecha or board one. Placing or opening an Assembly Gantry unlocks recipes only. |
 | **Corporate Ladder** | Mecha Division | Assemble a mecha at the Gantry. A Hopper Frame and Hydraulic Legs make a good first build. |
-| **Corner Office** | Corporate Ladder | As a jar, use your mecha to enter the cockpit. Hold Sneak and Jar menu together to climb out. |
+| **Corner Office** | Corporate Ladder | Use your mecha as a jar or while carrying your head. Hold **Sneak** and **Jar menu** together for one second to climb out. |
 | **Heavy Is the Head** | Corporate Ladder | Pilot a Colossus or an Executive. |
 | **Chairman of the Board** | Heavy Is the Head | Upgrade a Colossus Frame to an Executive Frame, then assemble the Executive at the Gantry. |
 | **Golden Parachute** | Corporate Ladder | Have the Golden Parachute eject you when your mecha drops below 10% health or is wrecked. |

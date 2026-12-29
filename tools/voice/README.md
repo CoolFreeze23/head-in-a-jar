@@ -1,12 +1,12 @@
 # DOLORES's voice
 
-DOLORES, the Separation Chair's assistant, speaks with a **machine-generated voice**. No person recorded these lines and
-**no real person's voice is cloned**: the voice was designed from a written description by a text-to-speech model, and
-every line is then put through a ring modulator and a small-speaker chain.
+DOLORES runs the Separation Chair. [VoxCPM2](https://github.com/OpenBMB/VoxCPM) generated her voice from a
+written description. No one recorded the dialogue or supplied a voice to clone. Both languages use the same
+synthetic reference take.
 
-The files are in `src/main/resources/assets/headinajar/sounds/voice/en/` and `.../voice/pt/` (English and Brazilian
-Portuguese). `lines.json` lists every line with its language key, the spoken text, its files, timing and how the game
-plays it.
+The game plays local audio files. English takes live in `src/main/resources/assets/headinajar/sounds/voice/en/`
+and Brazilian Portuguese takes in the adjacent `pt/` folder. See `lines.json` for the text, language keys,
+filenames, timing and playback instructions.
 
 ## How the voice was designed
 

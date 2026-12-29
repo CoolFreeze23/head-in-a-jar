@@ -23,17 +23,14 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Optional;
 
 /**
- * Let go (0.7.0): two presses within 3 seconds, the lanyard, Form 45-S and the Hard Hat back, the file's
- * "restructuring", the notice period's walk away with its head down, Security seeing them out, and afterwards an
- * ordinary creature again (it may despawn as it could before). {@code platform}: 15 x 6 x 15, the floor's top at helper
- * y 1; {@code platform32}: 32 x 10 x 32, the floor's top at helper y 5.
+ * Let Go requires two presses within three seconds. Check returned equipment, staff history,
+ * notice-period movement, Security's escort and normal despawning after dismissal.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -41,8 +38,7 @@ public class LetGoGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     /** Hired through the Lanyard, in a Hard Hat against the test's sun. */

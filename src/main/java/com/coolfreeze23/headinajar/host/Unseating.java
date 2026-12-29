@@ -40,22 +40,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The Unseating Policy. A lance (anything in {@code #minecraft:spears}) that knocks a rider off its mount does so by
- * dismounting it in the same tick it hits. The hit marks its target for that tick; a dismount of a marked rider in that
- * tick is the lance's, and the company decides who holds:
- * <ul>
- * <li>a mecha's pilot, a Lunk's jar and anyone in a Passenger Pod hold;</li>
- * <li>a hosted jar (on a body, a Rover or a Spider Walker) is unseated, as a host's rider: it lands beside the body,
- * takes one knock (never the last) and is told by what; the body stands, its sync kept, and the charge that took its
- * jar does not hurt it as it passes ({@code combat.lanceUnseatsHosts} off: hosts hold too);</li>
- * <li>a patient lanced out of the Separation Chair before the cut has the procedure called off;</li>
- * <li>anyone else (a vanilla mount, the Wheelhouse's bench) gets off as the game says.</li>
- * </ul>
- * A Socket's jar and a secondee's head ride nothing, so a charge at them only gets a line (and the Socket's clamps take
- * the knock). Keyed to the tag and the
- * game's own dismount event, so it covers any weapon in the tag that unseats by hitting. A hit that unseats without
- * hurting (a target fleeing nearly as fast as the lance) still knocks it back first; that knock, with a spear being
- * charged close by, marks the target too.
+ * Match a spear hit and dismount in the same tick. A nearby charging spear can also cause knockback without
+ * damage, so mark those targets too.
+ *
+ * <p>Mecha pilots, Lunk riders and Passenger Pod occupants stay seated. Other hosted jars can fall beside the
+ * host without losing sync. An interrupted chair procedure cancels before the cut. Leave ordinary mounts to
+ * vanilla.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Unseating {
@@ -85,8 +75,6 @@ public final class Unseating {
 
     private Unseating() {
     }
-
-    // --- the mark ------------------------------------------------------------------------------------------------------
 
     /** The lance in a hit: the weapon the hit was made with, or the spear its maker is charging; else empty. */
     public static ItemStack lanceOf(DamageSource source) {
@@ -181,8 +169,6 @@ public final class Unseating {
                         .selector(e -> e != target && charging(e) && !e.isPassengerOfSameVehicle(target)),
                 target, target.getX(), target.getY(), target.getZ(), target.getBoundingBox().inflate(CHARGE_REACH));
     }
-
-    // --- the policy ----------------------------------------------------------------------------------------------------
 
     /** Why a lanced rider stays on, as its line's key ({@code message.headinajar.lance.<why>}), or null when it falls. */
     public static String holds(Entity rider, Entity vehicle) {

@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -47,35 +46,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/**
- * The player's own forms and what carries them. Every test goes through what a real click, key press or tick does: the
- * interaction the client sends, a payload's handler, a menu button, the player tick event, the game's own damage.
- */
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Player forms, recovery and transport through interaction, payload, menu, tick and damage handlers. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FormRepairGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        place(h, player, at, 0, 0);
-        return player;
-    }
-
     private static void place(GameTestHelper h, ServerPlayer p, BlockPos at, float yaw, float pitch) {
         Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
         p.moveTo(v.x, v.y, v.z, yaw, pitch);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
     }
 
     private static void separate(GameTestHelper h, ServerPlayer p, BlockPos headAt, LifeSupportCradleBlockEntity cradle) {
@@ -111,7 +94,7 @@ public class FormRepairGameTests {
         return (HeadlessBody) h.getLevel().getEntity(state(p).body());
     }
 
-    // --- Telekinesis: held things fall when let go -----------------------------------------------------------
+    // Gravity after telekinesis ends
 
     @GameTest(template = "platform", timeoutTicks = 120)
     public static void heldCowFallsWhenItsHolderLogsOut(GameTestHelper h) {
@@ -169,7 +152,7 @@ public class FormRepairGameTests {
         done(h, p, floated);
     }
 
-    // --- dying and the records ---------------------------------------------------------------------------------
+    // Death and registry cleanup
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theVoidTakesTheBodyNotTheHead(GameTestHelper h) {
@@ -358,10 +341,9 @@ public class FormRepairGameTests {
         state(p).setBody(id);
         HeadRegistry.get(p).setBody(p.getUUID(), new HeadRegistry.Body(id, HeadRegistry.Spot.of(far), false));
         boolean[] booked = {false};
-        // the player tick's countdown, once booked (registered up front: a test can't add tick tasks while they run). It
-        // runs down whether or not the far body happens to be loaded (its chunk may be dropped at any moment); at the
-        // delivery the courier holds the body's chunk and looks again each tick. A test server ticks far faster than the
-        // disk loads the body's entities, so after that first look the countdown waits for them, as real seconds would.
+        // Register the countdown before ticking. The test cannot add tasks while its schedule is running.
+        // At delivery the courier holds the body's chunk. Pause the countdown after the first lookup if
+        // the test server is ticking faster than the entities load from disk.
         boolean[] looked = {false};
         h.onEachTick(() -> {
             if (!booked[0]) return;
@@ -389,7 +371,7 @@ public class FormRepairGameTests {
         });
     }
 
-    // --- the Cradle and the Entangled Pair --------------------------------------------------------------------
+    // The Cradle and the Entangled Pair
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void swappingStraightBackLeavesTheHeadDocked(GameTestHelper h) {
@@ -450,7 +432,7 @@ public class FormRepairGameTests {
         done(h, p);
     }
 
-    // --- what a bare jar can reach -------------------------------------------------------------------------
+    // What a bare jar can reach
 
     @GameTest(template = "platform")
     public static void bareJarReachesTheDockTheCradleAndABoat(GameTestHelper h) {
@@ -484,7 +466,7 @@ public class FormRepairGameTests {
         done(h, p, whole);
     }
 
-    // --- every silent input answers -------------------------------------------------------------------------
+    // Feedback for unavailable actions
 
     @GameTest(template = "platform")
     public static void othersHeadsAndBodiesSayWhose(GameTestHelper h) {

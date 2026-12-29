@@ -6,19 +6,17 @@ Start with a Staff Lanyard and a Time Clock. Use the Clipboard to set jobs and s
 
 [The Staff Lanyard](#the-staff-lanyard) · [The Time Clock](#the-time-clock) · [The Clipboard and Job Cards](#the-clipboard-and-job-cards) · [The Hard Hat](#the-hard-hat) · [The Supervisor's Whistle](#the-supervisors-whistle) · [Quirks](#quirks) · [Server rules](#server-rules)
 
-*"Wear your badge at all times. It is how we know you are staff."* Living creatures, heads still on, hired with a
-lanyard and put to work at a Time Clock.
+*"Wear your badge at all times. It is how we know you are staff."* This department hires living creatures with their heads still on.
 
-![A zombie walks up and attacks the player, who hits it twice with an iron sword; the player then uses the Staff Lanyard on it: the loop and the teal badge drop onto its chest, it stops and faces the player, turns, and walks to the Time Clock to stand beside it, facing it](../../images/lanyard_hire.gif)
+![The player hits a zombie twice and fits a Staff Lanyard. The zombie stops attacking, wears a teal badge and walks to the Time Clock.](../../images/lanyard_hire.gif)
 
 ## The Staff Lanyard
 
-Shaped, makes 2: String, Neuro-Copper Wire, String across the top; Paper in the centre; a Gold Nugget at the bottom.
-With hands (a body, a linked body, or a jar with a Manipulator Arm), **Use** it on a creature. The loop and badge drop
-over its head; it stops, looks at you, and stands awaiting assignment until a Time Clock of yours with room is within
-16 blocks. From then on its own mind is off: it never despawns (not even a monster on Peaceful), attacks nobody, can be
-led, and works for you. The badge is worn in your team's colour (company teal with none), and Jade reads its job and
-status under its staff line.
+To make **two lanyards**, put a Neuro-Copper Wire between two pieces of string in the top row. Put Paper in the centre and a Gold Nugget directly below it.
+
+Hold a lanyard and press **Use** on a creature. You need a body, a linked body or a jar with a Manipulator Arm. The badge slips over the recruit’s head. It wears your team’s colour, or company teal if you have no team.
+
+**Still standing there?** Check for one of your Time Clocks with an open spot within 16 blocks. The recruit waits for a place. Hired creatures stop attacking, accept a lead and stay in the world, even on Peaceful. Jade shows each employee’s job and status.
 
 | Who | Hired? |
 |---|---|
@@ -219,10 +217,11 @@ colleagues within 8).
 
 ## Server rules
 
-A site costs what a village costs: staff think every 10 ticks, each in turn; paths are rationed and stay inside the
-site; nothing loads a chunk, and an unloaded site simply stops. Turret Pedestals, iron golems, snow golems and wolves
-spare staff unless staff start it. Operators have `/headoffice staff list [player]`, `/headoffice staff recall
-<player>` and `/headoffice staff pause` (kept with the world, and shown by `/headoffice status`).
+A site takes about as much server time as a village. Staff take turns deciding what to do every 10 ticks. The server limits how many paths staff can plan and keeps routes inside the site. Staff don’t keep chunks loaded. Work stops when the site unloads.
+
+Turret Pedestals, iron golems, snow golems and wolves leave staff alone unless the staff start the fight.
+
+Operators can use `/headoffice staff list [player]`, `/headoffice staff recall <player>` and `/headoffice staff pause`. The world saves the pause setting. Check it with `/headoffice status`.
 
 ---
 

@@ -19,11 +19,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * 0.8.3: the Cold Room, the snow golem's head at its desk (works with or without the supplier). A fed head puts the
- * day's snowball into a container touching its plinth at dawn: one, or two where it is cold enough to snow, and one
- * more for its own wage (a snowball, which its next pay takes from the same chest). Where a
- * living snow golem would melt (vanilla's {@code #snow_golem_melts}) it makes none: "It is melting. Slowly.
- * Professionally." With no container that has room, the snowball comes out of the plinth's front.
+ * A fed snow golem head stocks an adjacent container at dawn. It makes an extra snowball for its next wage and
+ * another where it is cold enough to snow. Melting biomes stop production. Overflow drops in front of the plinth.
  */
 public final class ColdRoom {
     private ColdRoom() {
@@ -43,8 +40,7 @@ public final class ColdRoom {
             DeskJobs.deskLine(head, null, "snow_golem.melting");
             return;
         }
-        // its own wage is a snowball, taken at its next pay from the same chest: one more is made for that, so the
-        // company is left with the day's one (two where it snows), and the Cold Room pays for itself
+        // Payroll takes the extra snowball from the same chest.
         ItemStack left = put(level, pos, new ItemStack(Items.SNOWBALL, n + 1));
         if (!left.isEmpty()) DeskJobs.give(level, head, left);
         level.playSound(null, pos, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS, 0.8f, 1.1f);

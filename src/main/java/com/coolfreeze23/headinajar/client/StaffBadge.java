@@ -16,9 +16,8 @@ import java.io.InputStream;
 import java.util.Optional;
 
 /**
- * The staff badge a block wears for the head (or heads) working in it: a steel-clipped frame and, in its hole, a face in
- * the employer's colour. Two flat quads on the block's front, lit by the block's light. Drawn in the block's model space
- * (px from its bottom centre, y up, the front at -Z), turned with the block as its model is.
+ * Draws two lit quads for each staffed block's badge and employer-coloured portrait. Offsets are pixels
+ * from the block's bottom centre, with Y up and the front toward -Z. Rotate the badge with the block.
  */
 public final class StaffBadge {
     public static final ResourceLocation TEXTURE = HeadInAJar.id("textures/block/staff_badge.png");
@@ -38,8 +37,8 @@ public final class StaffBadge {
     /** On the Neural Socket's foot, under the level slot. */
     public static final Anchor SOCKET = new Anchor(-5, 0, 0, 5, -4, 1, -1, 3, -7.05f);
 
-    /** The sheet's frame (untinted) and face (tinted) regions, in sheet px of 16. */
-    private static final float FRAME_U0 = 0, FRAME_V0 = 0, FRAME_U1 = 5, FRAME_V1 = 5, FACE_U0 = 6, FACE_V0 = 0, FACE_U1 = 9, FACE_V1 = 2;
+    /** Tinted face region in the 16-pixel sheet. */
+    private static final float FACE_U0 = 6, FACE_V0 = 0, FACE_U1 = 9, FACE_V1 = 2;
     /**
      * The frame by grade ([u0, v0, u1, v1) px of 16, at the same places on this sheet and the worn lanyard's): an Intern's
      * is the plain frame, an Associate's has a brass stripe across the card's foot, a Senior Associate's a second across
@@ -106,12 +105,8 @@ public final class StaffBadge {
         if (colour < 0 || !shown()) return;
         VertexConsumer v = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         PoseStack.Pose m = pose.last();
-        if (grade > 0 && graded) {
-            float[] f = FRAMES[Math.min(grade, FRAMES.length - 1)];
-            quad(v, m, at.x0(), at.y0(), at.x1(), at.y1(), at.z(), f[0], f[1], f[2], f[3], 0xFFFFFFFF, light);
-        } else {
-            quad(v, m, at.x0(), at.y0(), at.x1(), at.y1(), at.z(), FRAME_U0, FRAME_V0, FRAME_U1, FRAME_V1, 0xFFFFFFFF, light);
-        }
+        float[] frame = FRAMES[grade > 0 && graded ? Math.min(grade, FRAMES.length - 1) : 0];
+        quad(v, m, at.x0(), at.y0(), at.x1(), at.y1(), at.z(), frame[0], frame[1], frame[2], frame[3], 0xFFFFFFFF, light);
         // the face a hair proud of the frame's plane, so the two never fight
         quad(v, m, at.fx0(), at.fy0(), at.fx1(), at.fy1(), at.z() - 0.01f, FACE_U0, FACE_V0, FACE_U1, FACE_V1, 0xFF000000 | colour, light);
     }
@@ -130,7 +125,7 @@ public final class StaffBadge {
     }
 
     /** One quad facing -Z; seen from the front, the sheet's left column at the larger x and its top row at y1. */
-    private static void quad(VertexConsumer v, PoseStack.Pose m, float x0, float y0, float x1, float y1, float z,
+    static void quad(VertexConsumer v, PoseStack.Pose m, float x0, float y0, float x1, float y1, float z,
                              float u0, float v0, float u1, float v1, int argb, int light) {
         float s = 1 / 16f;
         vertex(v, m, x1 * s, y1 * s, z * s, u0 * s, v0 * s, argb, light);

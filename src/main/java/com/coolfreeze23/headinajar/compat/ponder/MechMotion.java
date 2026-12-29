@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.compat.ponder;
 
 import com.coolfreeze23.headinajar.anim.SeekingController;
 import com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity;
+import com.coolfreeze23.headinajar.client.HopperRenderer;
 import com.coolfreeze23.headinajar.compat.ponder.OrientationPonder.Step;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.genetics.BloodType;
@@ -42,11 +43,12 @@ import java.util.List;
 import java.util.Locale;
 
 /** A display-only mech. Position, wheel rotation, props and authored clips share the same seekable Ponder clock. */
-final class MechMotion extends MechaEntity {
+final class MechMotion extends MechaEntity implements HopperRenderer.PilotPreview {
     private final MechaRig rig;
     private final String item;
     private final Vec3 base, forward;
     private int started = -1;
+    private int boarding = -1;
 
     static ElementLink<EntityElement> spawn(SceneBuilder scene, Vec3 feet, MechaFrame frame, String item, List<Step> steps) {
         var select = scene.getScene().getSceneBuildingUtil().select();
@@ -78,8 +80,17 @@ final class MechMotion extends MechaEntity {
         return link;
     }
 
-    static void assemble(SceneBuilder scene, Vec3 deck) {
-        scene.world().createEntity(level -> new MechMotion(level, deck, MechaFrame.HOPPER, "garage", List.of()));
+    static ElementLink<EntityElement> assemble(SceneBuilder scene, Vec3 deck) {
+        return scene.world().createEntity(level -> new MechMotion(level, deck, MechaFrame.HOPPER, "garage", List.of()));
+    }
+
+    void board() {
+        boarding = tickCount;
+    }
+
+    @Override
+    public boolean hasPreviewPilot() {
+        return boarding >= 0;
     }
 
     private MechMotion(Level level, Vec3 feet, MechaFrame frame, String item, List<Step> steps) {
@@ -91,10 +102,9 @@ final class MechMotion extends MechaEntity {
         setNoGravity(true);
         setSilent(true);
         fit(LessonActors.module(item));
-        // Warning icons and links often refer to alternative equipment, not fitted modules.
-        for (var step : steps)
-            if (step.focus().equals("assembly_gantry") && !step.cue().equals("warn"))
-                fit(LessonActors.module(step.icon()));
+        for (var step : steps) {
+            if (step.fitsGantryPart()) fit(LessonActors.module(step.icon()));
+        }
         if (frame.locomotion == MechaFrame.Locomotion.LEGS) fit(MechaModule.HYDRAULIC_LEGS);
         if (item.equals("chimera_frame")) fit(MechaModule.HEMO_SYRINGE);
         if (item.equals("serum_cassette")) fit(MechaModule.BIO_INTEGRATION_PORT);
@@ -235,6 +245,17 @@ final class MechMotion extends MechaEntity {
             return driver.show(clip.name(), clip.raw(), clip.at(p.phase), item.equals("garage") ? 0 : 2);
         });
         silent(controllers, main);
+        if (item.equals("garage")) {
+            silent(controllers, new SeekingController<MechaEntity>(this, "board", state -> {
+                var driver = (SeekingController<MechaEntity>) state.getController();
+                if (boarding < 0) return driver.none();
+                double age = Math.max(0, tickCount - boarding - 1 + state.getPartialTick());
+                if (age >= HopperAnimation.BOOT_END) return driver.none();
+                boolean entering = age < HopperAnimation.BOOT_START;
+                var clip = rig.clip(entering ? "board" : "boot");
+                return driver.show(clip.name(), clip.raw(), clip.at(entering ? age : age - HopperAnimation.BOOT_START), 0);
+            }));
+        }
         var verb = switch (item) {
             case "mecha_grapple_hook", "mecha_tractor_beam", "mecha_chainsaw", "mecha_drill",
                     "mecha_harvester", "mecha_manipulator_hand" -> HopperAnimation.verb(LessonActors.module(item));
@@ -274,8 +295,7 @@ final class MechMotion extends MechaEntity {
     }
 
     private static double ease(double time, int start, int end) {
-        double x = ramp(time, start, end);
-        return x * x * (3 - 2 * x);
+        return LessonMotion.smooth((time - start) / (end - start));
     }
 
     private static double arc(double fraction) {
@@ -295,6 +315,11 @@ final class MechMotion extends MechaEntity {
     }
 
     private Sample sample(double time) {
+        if (boarding >= 0) {
+            double age = time + started - boarding;
+            if (age >= HopperAnimation.BOOT_END) return new Sample("idle", age - HopperAnimation.BOOT_END);
+            if (age >= HopperAnimation.BOOT_START) return new Sample("boot_legs", age - HopperAnimation.BOOT_START);
+        }
         return sample(item, rig, time);
     }
 

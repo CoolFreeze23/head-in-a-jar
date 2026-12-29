@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Estrutura no alto à esquerda. Cada módulo no seu tipo de encaixe.$(br2)$(l)Montar$() gasta 10 kFE. Carga no Pórtico até 5.000 FE/t.$(br)$(l)Reparar$() dá 20 de vida por Placa de Mecha. $(l)Desmontar$() repõe as peças."
+      "text": "Estrutura no alto à esquerda. Encaixe os módulos.$(br2)$(l)Montar$() gasta 10 kFE. A sobra vai para a bateria. No Pórtico, até 5.000 FE/t.$(br)$(l)Reparar$() dá 20 de vida por Placa de Mecha. $(l)Desmontar$() repõe as peças."
     }
   ]
 }

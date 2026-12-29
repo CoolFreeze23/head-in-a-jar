@@ -31,7 +31,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:condolence_card",
-      "text": "A host with an employer dies. The employer gets an Exit Interview in chat. This card drops where it fell.$(br2)$(o)Your own file is on file.$()"
+      "text": "When a host dies, its employer gets an Exit Interview in chat. This card drops where it fell.$(br2)$(o)Your own file is on file.$()"
     }
   ]
 }

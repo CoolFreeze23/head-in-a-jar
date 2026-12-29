@@ -9,7 +9,6 @@ import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,38 +19,31 @@ import net.minecraft.world.item.component.CustomData;
 import java.util.EnumSet;
 import java.util.Locale;
 
-/**
- * The Gantry: frame and plating on the left, module slots labelled by kind, live totals (mass against the frame's load
- * rating, standing power drain, heat capacity), the selected slot's slider, and Assemble / Disassemble / Repair.
- */
 public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
+    private static final int ENERGY_CAPACITY = 100_000;
     private static final int ACTION_Y = AssemblyGantryMenu.INV_Y - 28;
     private static final int STEP_Y = ACTION_Y - 11;
     private static final int STATS_Y = AssemblyGantryMenu.INV_Y - 11;
 
     public AssemblyGantryScreen(AssemblyGantryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        energy(100_000);
+        energy(ENERGY_CAPACITY);
         imageHeight = AssemblyGantryMenu.INV_Y + 82;
-        inventoryLabelY = 10_000;
+        hideInventoryLabel();
+        button(6, ACTION_Y, 50, 14, "gui.headinajar.gantry.assemble", AssemblyGantryMenu.ASSEMBLE);
+        button(57, ACTION_Y, 64, 14, "gui.headinajar.gantry.disassemble", AssemblyGantryMenu.DISASSEMBLE);
+        button(122, ACTION_Y, 48, 14, "gui.headinajar.gantry.repair", AssemblyGantryMenu.REPAIR);
+        button(117, 55, 13, 14, "<", AssemblyGantryMenu.PREV);
+        button(130, 55, 13, 14, ">", AssemblyGantryMenu.NEXT);
+        button(145, 55, 13, 14, "-", AssemblyGantryMenu.MINUS);
+        button(158, 55, 13, 14, "+", AssemblyGantryMenu.PLUS);
     }
 
     @Override
-    protected void init() {
-        super.init();
-        int x = leftPos, y = topPos;
-        add(x + 6, y + ACTION_Y, 50, 14, "gui.headinajar.gantry.assemble", AssemblyGantryMenu.ASSEMBLE);
-        add(x + 57, y + ACTION_Y, 64, 14, "gui.headinajar.gantry.disassemble", AssemblyGantryMenu.DISASSEMBLE);
-        add(x + 122, y + ACTION_Y, 48, 14, "gui.headinajar.gantry.repair", AssemblyGantryMenu.REPAIR);
-        add(x + 117, y + 55, 13, 14, "<", AssemblyGantryMenu.PREV);
-        add(x + 130, y + 55, 13, 14, ">", AssemblyGantryMenu.NEXT);
-        add(x + 145, y + 55, 13, 14, "-", AssemblyGantryMenu.MINUS);
-        add(x + 158, y + 55, 13, 14, "+", AssemblyGantryMenu.PLUS);
-    }
-
-    private void add(int x, int y, int w, int h, String key, int id) {
-        addRenderableWidget(Button.builder(Component.translatable(key), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id))
-                .bounds(x, y, w, h).build());
+    protected int panelTop(int centeredTop) {
+        // Reserve one vanilla recipe toast (160 × 32) without moving the controls as it slides in.
+        if (leftPos + imageWidth <= width - 160) return centeredTop;
+        return Math.max(centeredTop, Math.min(32, height - imageHeight - 2));
     }
 
     private MechaFrame frame() {
@@ -63,8 +55,10 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
     private float dropPerTick;
     private long lastGaugeTick = -1;
 
-    private void drawEnergy(GuiGraphics g) {
-        int target = menu.data(0) * 10;
+    @Override
+    protected long shownAmount(Gauge gauge) {
+        if (gauge.index() != 0) return super.shownAmount(gauge);
+        int target = (int) super.shownAmount(gauge);
         long tick = minecraft.level == null ? 0 : minecraft.level.getGameTime();
         if (shownEnergy < 0 || target > shownEnergy) {
             shownEnergy = target;
@@ -75,17 +69,12 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
             if (shownEnergy <= target) dropPerTick = 0;
         }
         lastGaugeTick = tick;
-        // over the kit's gauge (8, 17, 6 x 56): the same colours, the eased level
-        int gx = leftPos + 8, gy = topPos + 17, h = 56;
-        int filled = (int) Math.min(h, shownEnergy * h / 100_000f);
-        g.fill(gx, gy, gx + 6, gy + h, 0xFF26323A);
-        g.fill(gx, gy + h - filled, gx + 6, gy + h, 0xFF3FD8F0);
+        return (long) shownEnergy;
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         super.renderBg(g, partialTick, mouseX, mouseY);
-        drawEnergy(g);
         MechaFrame frame = frame();
         int selected = menu.data(1);
         for (int i = 0; i < AssemblyGantryBlockEntity.MODULE_SLOTS; i++) {
@@ -94,7 +83,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
             if (frame != null && misplaced(frame, i, slot.getItem())) {
                 g.renderOutline(sx - 1, sy - 1, 18, 18, 0xFFFF5030);
             } else if (frame == null || i >= frame.totalSlots()) {
-                g.fill(sx, sy, sx + 16, sy + 16, 0xC0555555);
+                g.blit(ConsoleArt.CONTROLS, sx - 1, sy - 1, 0, 184, 18, 18);
             } else {
                 int tint = switch (frame.slotAt(i)) {
                     case LEGS -> 0x4060C060;
@@ -105,6 +94,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
                     case SENSOR -> 0x40C060E0;
                 };
                 g.fill(sx, sy, sx + 16, sy + 16, tint);
+                if (!slot.hasItem()) ConsoleArt.module(frame.slotAt(i)).draw(g, sx, sy);
                 if (i == selected) g.renderOutline(sx - 1, sy - 1, 18, 18, 0xFFFFFF60);
             }
         }
@@ -176,7 +166,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        drawFitted(g, title, 8, 6, 98, 0x404040);
+        drawFitted(g, title, 8, titleLabelY, 98, 0x3D3332);
         MechaFrame frame = frame();
         detail = null;
         int x = mouseX - leftPos, y = mouseY - topPos;
@@ -202,7 +192,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
         boolean locked = load > MechaLogic.LOAD_LOCK;
         drawFitted(g, assemblyStep(frame, wrong, fitted, locked, hovering), 8, STEP_Y, 160, 0x204D45);
         Component massLine = Component.translatable(locked ? "gui.headinajar.gantry.mass_locked" : "gui.headinajar.gantry.mass", mass, frame.load);
-        drawFitted(g, massLine, 8, STATS_Y, 85, load > 1 ? 0xC03030 : 0x404040);
+        drawFitted(g, massLine, 8, STATS_Y, 84, load > 1 ? 0x94282A : 0x404040);
         if (locked && x >= 8 && x < 8 + Math.min(85, font.width(massLine)) && y >= STATS_Y - 1 && y < STATS_Y + 9)
             detail = lockTip();
         int selected = menu.data(1);
@@ -211,7 +201,7 @@ public class AssemblyGantryScreen extends MachineScreen<AssemblyGantryMenu> {
         Component slotLine = sel.getItem() instanceof MechaModuleItem m && m.type().slider != null
                 ? Component.translatable("gui.headinajar.gantry.slider", Component.translatable("mecha_slider.headinajar." + m.type().slider), MechaModuleItem.slider(sel))
                 : Component.translatable("mecha_slot.headinajar." + kind);
-        drawFitted(g, slotLine, 96, STATS_Y, 73, 0x404040);
-        drawFitted(g, Component.translatable("gui.headinajar.gantry.power", power, frame.heatCap), 110, 6, 59, 0x606060);
+        drawFitted(g, slotLine, 99, STATS_Y, 69, 0x404040);
+        drawFitted(g, Component.translatable("gui.headinajar.gantry.power", power, frame.heatCap), 110, titleLabelY, 58, 0x404849);
     }
 }

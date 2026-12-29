@@ -1459,7 +1459,6 @@ class Builder:
 
     def build(self):
         fr, tr, so, name = self.fr, self.tr, self.so, self.name
-        L = fr.length
         rest = dict(REST_ABS)
         # ---- tau 0-15: the klaxon, the head lifts out of its cradle, the arm swings back and out to stand off -------
         tr.fx(0, 'sound', SND('klaxon', 0.8, 1.0), 'klaxon')

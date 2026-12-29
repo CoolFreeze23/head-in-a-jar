@@ -28,10 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.lang.reflect.Method;
 
-/**
- * The Hard Hat (0.7.0): what puts it on and what is refused, the sun and the clock's awning, falling blocks, and a hat
- * that never wears out. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
- */
+/** Hard Hat eligibility, sunlight under the Time Clock awning, falling block damage and durability. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HardHatGameTests {
@@ -55,7 +52,7 @@ public class HardHatGameTests {
             m.setAccessible(true);
             return (boolean) m.invoke(mob);
         } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
+            throw new IllegalStateException("Cannot check sun exposure for " + mob.getType(), e);
         }
     }
 

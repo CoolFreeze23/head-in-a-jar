@@ -5,23 +5,36 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
 import com.coolfreeze23.headinajar.fx.Fx;
+import com.coolfreeze23.headinajar.fx.HouseSounds;
+import com.coolfreeze23.headinajar.genetics.BloodType;
+import com.coolfreeze23.headinajar.genetics.Samples;
+import com.coolfreeze23.headinajar.heritage.Heritage;
+import com.coolfreeze23.headinajar.item.GeneticsItems;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 /** Mecha arms: left and right mouse buttons. Each module acts on press, while held, or on release. */
 public final class MechaArms {
@@ -36,9 +49,11 @@ public final class MechaArms {
         if (side >= 2 && s.cooldown > 0 && Siege.locked(m)) s.cooldown--;
         if (arm == null) return;
         float eff = MechaLogic.effectiveness(m);
-        if (pressed) s.refused = false;
-        if (pressed) s.skipSaid = false;
-        if (pressed) MechaSystems.revealed(m);
+        if (pressed) {
+            s.refused = false;
+            s.skipSaid = false;
+            MechaSystems.revealed(m);
+        }
         if (released) release(m, side);
         if (eff <= 0) return;
         // a blow or a shot pressed a few ticks ago lands now, with its arm clip's contact
@@ -57,15 +72,14 @@ public final class MechaArms {
                         return;
                     }
                     BlockHitResult hit = MechaLogic.lookBlock(pilot, 5);
-                    if (MechaLogic.miss(hit) || !m.serverLevel().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.LOGS)) {
+                    if (MechaLogic.miss(hit) || !m.serverLevel().getBlockState(hit.getBlockPos()).is(BlockTags.LOGS)) {
                         refuse(m, pilot, s, "mecha.arm.chainsaw_log");
                     }
                 }
                 if (held) chainsaw(m, pilot, side, eff);
             }
             case HYDRAULIC_FIST -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                if (!pressed || s.cooldown > 0) return;
+                if (!pressed || !ready(m, pilot, s)) return;
                 Entity target = MechaLogic.lookEntity(pilot, m, 4.5);
                 int force = m.armSlider(side);
                 if (!(target instanceof LivingEntity)) {
@@ -81,11 +95,10 @@ public final class MechaArms {
                 }
             }
             case GRAPPLE_HOOK -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                if (!pressed || s.cooldown > 0) return;
+                if (!pressed || !ready(m, pilot, s)) return;
                 Entity target = MechaLogic.lookEntity(pilot, m, 32);
                 // a player is yanked only if they trust the pilot (the lifts' rule)
-                if (target instanceof net.minecraft.world.entity.player.Player other && !Hopper.trusts(other, pilot)) {
+                if (target instanceof Player other && !Hopper.trusts(other, pilot)) {
                     refuse(m, pilot, s, "mecha.lift.untrusted", other.getDisplayName());
                     return;
                 }
@@ -104,12 +117,12 @@ public final class MechaArms {
                     Vec3 pull = hit.getLocation().subtract(m.position()).normalize().scale(1.6);
                     MechaLogic.impulse(m, pull.add(0, 0.35, 0));
                 }
-                m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.GRAPPLE_FIRE.get(), 1, 0.5f);
+                m.playSound(HouseSounds.GRAPPLE_FIRE.get(), 1, 0.5f);
             }
-            case TRACTOR_BEAM -> beam(m, pilot, side, held, pressed);
+            case TRACTOR_BEAM -> beam(m, pilot, side, pressed);
             case RIVET_GUN -> {
                 if (!held || s.cooldown > 0) return;
-                if (!takeAmmo(m, pilot)) {
+                if (!MechaSystems.takeFromCargo(m, pilot, Items.IRON_NUGGET)) {
                     refuse(m, pilot, s, "mecha.arm.no_rivets");
                     return;
                 }
@@ -129,8 +142,7 @@ public final class MechaArms {
                 sound(m, side, ArmSounds.RIVET_PAK.get());
             }
             case MANIPULATOR_HAND -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                if (pressed && s.cooldown <= 0 && m.spend(50)) {
+                if (pressed && ready(m, pilot, s) && m.spend(50)) {
                     s.cooldown = 5;
                     sound(m, side, ArmSounds.HAND_GRIP.get());
                     hand(m, pilot, s);
@@ -146,36 +158,30 @@ public final class MechaArms {
                 if (held && m.spend(60)) flame(m, pilot, side, eff);
             }
             case ARC_CANNON -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                else if (pressed && m.battery() < 6000) refuse(m, pilot, s, "mecha.arm.low_power", 6, Component.translatable("block.headinajar.assembly_gantry"));
-                if (pressed && s.cooldown <= 0 && m.battery() >= 6000) {
-                    // paid at the press, the capacitor whines while the arm winds up; the shot goes with the recoil
-                    m.spend(6000);
-                    s.cooldown = 10 + 30 * m.armSlider(side) / 100;
-                    s.contactAt = m.level().getGameTime() + ArmAim.RECOIL_CONTACT;
-                    s.contactPower = (8 + 8 * m.armSlider(side) / 100f) * eff;
-                    sound(m, side, ArmSounds.ARC_CHARGE.get());
+                if (!pressed || !ready(m, pilot, s)) return;
+                if (m.battery() < 6000) {
+                    refuse(m, pilot, s, "mecha.arm.low_power", 6, Component.translatable("block.headinajar.assembly_gantry"));
+                    return;
                 }
+                // Pay on press. The shot goes with the recoil after the capacitor winds up.
+                m.spend(6000);
+                int charge = m.armSlider(side);
+                s.cooldown = 10 + 30 * charge / 100;
+                s.contactAt = m.level().getGameTime() + ArmAim.RECOIL_CONTACT;
+                s.contactPower = (8 + 8 * charge / 100f) * eff;
+                sound(m, side, ArmSounds.ARC_CHARGE.get());
             }
             case HEMO_SYRINGE -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                if (pressed && s.cooldown <= 0) {
-                    Entity target = MechaLogic.lookEntity(pilot, m, 4);
-                    if (target instanceof net.minecraft.world.entity.player.Player) refuse(m, pilot, s, "mecha.arm.hemo_player");
-                    else if (!(target instanceof LivingEntity living)) refuse(m, pilot, s, "mecha.arm.no_target");
-                    else if (hemoRefused(m, pilot, s, living)) {
-                        // refused with the hand syringes' line: no jab
-                    } else if (m.spend(20)) {
-                        // the jab lands with the strike's contact
-                        s.cooldown = 10;
-                        s.contactAt = m.level().getGameTime() + ArmAim.STRIKE_CONTACT;
-                        s.contactPower = eff;
-                    }
+                if (!pressed || !ready(m, pilot, s)) return;
+                if (hemoTarget(m, pilot, s) != null && m.spend(20)) {
+                    // The jab lands with the strike's contact.
+                    s.cooldown = 10;
+                    s.contactAt = m.level().getGameTime() + ArmAim.STRIKE_CONTACT;
+                    s.contactPower = eff;
                 }
             }
             case HARVESTER -> {
-                if (pressed && s.cooldown > 0) refuse(m, pilot, s, "mecha.arm.cooling");
-                if (pressed && s.cooldown <= 0) {
+                if (pressed && ready(m, pilot, s)) {
                     s.cooldown = 10;
                     harvest(m, pilot, side);
                 }
@@ -191,11 +197,17 @@ public final class MechaArms {
         }
     }
 
+    private static boolean ready(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s) {
+        if (s.cooldown <= 0) return true;
+        refuse(m, pilot, s, "mecha.arm.cooling");
+        return false;
+    }
+
     /** The pilot whose Manipulator Hand is acting right now (its clicks are the hand's, so the jar's lockout lets them through). */
     private static ServerPlayer acting;
 
     /** Whether this player's clicks come from their mecha's Manipulator Hand. */
-    public static boolean acting(net.minecraft.world.entity.player.Player player) {
+    public static boolean acting(Player player) {
         return acting != null && acting == player;
     }
 
@@ -211,8 +223,8 @@ public final class MechaArms {
         acting = pilot;
         try {
             if (target != null) pilot.attack(target);
-            else if (hit.getType() == HitResult.Type.BLOCK) pilot.gameMode.useItemOn(pilot, m.serverLevel(), stack, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
-            else pilot.gameMode.useItem(pilot, m.serverLevel(), stack, net.minecraft.world.InteractionHand.MAIN_HAND);
+            else if (hit.getType() == HitResult.Type.BLOCK) pilot.gameMode.useItemOn(pilot, m.serverLevel(), stack, InteractionHand.MAIN_HAND, hit);
+            else pilot.gameMode.useItem(pilot, m.serverLevel(), stack, InteractionHand.MAIN_HAND);
         } finally {
             acting = null;
         }
@@ -226,13 +238,13 @@ public final class MechaArms {
         for (BlockPos p : square(hit.getBlockPos(), hit.getDirection())) {
             BlockState state = m.serverLevel().getBlockState(p);
             // 0.8.2, Heritage Protection: a suspicious block is left where it lies (scooped, its find is lost)
-            if (com.coolfreeze23.headinajar.heritage.Heritage.find(state)) {
+            if (Heritage.find(state)) {
                 skipped++;
                 continue;
             }
-            if (!state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL) || m.battery() < 20) continue;
+            if (!state.is(BlockTags.MINEABLE_WITH_SHOVEL) || m.battery() < 20) continue;
             // ... and so is the ground it rests on (undermined, it falls and its find is lost)
-            if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(m.serverLevel(), p)) {
+            if (Heritage.holdsUp(m.serverLevel(), p)) {
                 held++;
                 continue;
             }
@@ -242,22 +254,22 @@ public final class MechaArms {
             }
         }
         if (dug > 0) m.playSound(SoundEvents.GRAVEL_BREAK, 1, 0.7f);
-        if (skipped > 0 || held > 0) skipped(m, pilot, s, skipped);
-        else if (dug == 0 && m.battery() >= 20 && m.serverLevel().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) refuse(m, pilot, s, "mecha.arm.protected");
+        if (skipped > 0 || held > 0) skipped(pilot, s, skipped);
+        else if (dug == 0 && m.battery() >= 20 && m.serverLevel().getBlockState(hit.getBlockPos()).is(BlockTags.MINEABLE_WITH_SHOVEL)) refuse(m, pilot, s, "mecha.arm.protected");
     }
 
     /**
      * 0.8.2: suspicious blocks left in a sweep (or, with none, the ground under one), said once a press (the sweep's
      * dust and sound go on as ever).
      */
-    private static void skipped(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s, int count) {
+    private static void skipped(ServerPlayer pilot, MechaLogic.ArmState s, int count) {
         if (s.skipSaid) return;
         s.skipSaid = true;
-        if (count > 0) com.coolfreeze23.headinajar.heritage.Heritage.skipped(pilot, count);
-        else com.coolfreeze23.headinajar.heritage.Heritage.heldUp(pilot);
+        if (count > 0) Heritage.skipped(pilot, count);
+        else Heritage.heldUp(pilot);
     }
 
-    /** Flamethrower: a 6-block cone that sets creatures alight. */
+    /** Flamethrower: a 7-block cone that sets creatures alight. */
     private static void flame(MechaEntity m, ServerPlayer pilot, int side, float eff) {
         ServerLevel level = m.serverLevel();
         Vec3 eye = pilot.getEyePosition(), look = pilot.getLookAngle();
@@ -349,48 +361,44 @@ public final class MechaArms {
         m.level().playSound(null, at.x, at.y, at.z, event, net.minecraft.sounds.SoundSource.NEUTRAL, 1, ArmSounds.pitch(m.getRandom()));
     }
 
-    /**
-     * The hand syringes' rules, refused before the jab (true: refused, nothing is hurt). A bloodless creature has nothing
-     * to draw: the line names the tool it takes. A creature with blood under a thick hide (bosses, the Elder Guardian,
-     * the Warden) is not jabbed at all; only a Leviathan Needle gets through.
-     */
-    private static boolean hemoRefused(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s, LivingEntity target) {
-        var blood = com.coolfreeze23.headinajar.genetics.BloodType.of(target);
-        if (blood.bloodless) {
-            refuse(m, pilot, s, "mecha.arm.hemo_bloodless",
-                    com.coolfreeze23.headinajar.item.GeneticsItems.SyringeItem.toolFor(blood).getDescription());
-            return true;
-        }
-        if (target.getType().is(com.coolfreeze23.headinajar.genetics.BloodType.THICK_HIDE)) {
-            refuse(m, pilot, s, "mecha.arm.hemo_hide");
-            return true;
-        }
-        return false;
-    }
-
-    /** Hemo-Syringe: a jab that draws a Blood Sample (quality 50-80) and patches the frame with 10% of the damage. */
-    private static void hemo(MechaEntity m, ServerPlayer pilot, int side, float eff) {
+    /** Recheck the hand syringe's rules at both press and contact, since the pilot can change targets mid-jab. */
+    private static LivingEntity hemoTarget(MechaEntity m, ServerPlayer pilot, MechaLogic.ArmState s) {
         Entity target = MechaLogic.lookEntity(pilot, m, 4);
-        if (target instanceof net.minecraft.world.entity.player.Player) {
-            refuse(m, pilot, m.armState[side], "mecha.arm.hemo_player");
-            return;
+        if (target instanceof Player) {
+            refuse(m, pilot, s, "mecha.arm.hemo_player");
+            return null;
         }
         if (!(target instanceof LivingEntity victim)) {
-            refuse(m, pilot, m.armState[side], "mecha.arm.no_target");
-            return;
+            refuse(m, pilot, s, "mecha.arm.no_target");
+            return null;
         }
-        if (hemoRefused(m, pilot, m.armState[side], victim)) return;
+        var blood = BloodType.of(victim);
+        if (blood.bloodless) {
+            refuse(m, pilot, s, "mecha.arm.hemo_bloodless", GeneticsItems.SyringeItem.toolFor(blood).getDescription());
+            return null;
+        }
+        if (victim.getType().is(BloodType.THICK_HIDE)) {
+            refuse(m, pilot, s, "mecha.arm.hemo_hide");
+            return null;
+        }
+        return victim;
+    }
+
+    /** Draw a sample at base quality 50-80 and patch the frame with 10% of the damage. */
+    private static void hemo(MechaEntity m, ServerPlayer pilot, int side, float eff) {
+        LivingEntity victim = hemoTarget(m, pilot, m.armState[side]);
+        if (victim == null) return;
         float damage = 4 * eff;
         if (!victim.hurt(by(m, pilot, DamageTypes.MOB_ATTACK), damage)) return;
         m.heal(damage * 0.1f);
-        int quality = com.coolfreeze23.headinajar.item.GeneticsItems.SyringeItem.quality(victim, 50 + m.getRandom().nextInt(31));
-        ItemStack sample = com.coolfreeze23.headinajar.genetics.Samples.mark(com.coolfreeze23.headinajar.item.GeneticsItems.sample(
-                com.coolfreeze23.headinajar.registry.ModRegistry.BLOOD_SAMPLE.get(), victim.getType(), quality), com.coolfreeze23.headinajar.genetics.Samples.nitwit(victim));
+        int quality = GeneticsItems.SyringeItem.quality(victim, 50 + m.getRandom().nextInt(31));
+        ItemStack sample = Samples.mark(GeneticsItems.sample(
+                ModRegistry.BLOOD_SAMPLE.get(), victim.getType(), quality), Samples.nitwit(victim));
         ItemStack left = m.has(MechaModule.CARGO_HOLD) ? m.cargo().addItem(sample) : sample;
         com.coolfreeze23.headinajar.staff.Staff.sampled(victim, pilot);
-        com.coolfreeze23.headinajar.genetics.Samples.drawn(pilot, victim.getType());
+        Samples.drawn(pilot, victim.getType());
         if (!left.isEmpty()) com.coolfreeze23.headinajar.form.FormActions.give(pilot, left);
-        m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.SYRINGE_JAB.get(), 1, 0.8f);
+        m.playSound(HouseSounds.SYRINGE_JAB.get(), 1, 0.8f);
     }
 
     /** Harvester: ripe crops in a 5x5 around the block you look at are picked and replanted. */
@@ -404,10 +412,10 @@ public final class MechaArms {
         int picked = 0;
         for (BlockPos p : BlockPos.betweenClosed(hit.getBlockPos().offset(-2, -1, -2), hit.getBlockPos().offset(2, 1, 2))) {
             BlockState state = level.getBlockState(p);
-            if (!(state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop) || !crop.isMaxAge(state) || m.battery() < 10) continue;
+            if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state) || m.battery() < 10) continue;
             if (!level.mayInteract(pilot, p)) continue;
             BlockPos at = p.immutable();
-            var drops = net.minecraft.world.level.block.Block.getDrops(state, level, at, null, pilot, ItemStack.EMPTY);
+            var drops = Block.getDrops(state, level, at, null, pilot, ItemStack.EMPTY);
             ItemStack seed = crop.getCloneItemStack(level, at, state);
             level.setBlock(at, crop.getStateForAge(0), 3);
             m.spend(10);
@@ -421,7 +429,7 @@ public final class MechaArms {
                 }
                 if (drop.isEmpty()) continue;
                 ItemStack left = m.has(MechaModule.CARGO_HOLD) ? m.cargo().addItem(drop) : drop;
-                if (!left.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, at, left);
+                if (!left.isEmpty()) Block.popResource(level, at, left);
             }
         }
         if (picked == 0) refuse(m, pilot, m.armState[side], "mecha.arm.nothing_ripe");
@@ -438,15 +446,15 @@ public final class MechaArms {
         if (credit <= 0) {
             boolean plate = false;
             for (int i = 0; i < m.cargo().getContainerSize() && !plate; i++) {
-                if (m.cargo().getItem(i).is(com.coolfreeze23.headinajar.registry.ModRegistry.MECHA_PLATING.get())) {
+                if (m.cargo().getItem(i).is(ModRegistry.MECHA_PLATING.get())) {
                     m.cargo().removeItem(i, 1);
                     plate = true;
                 }
             }
             if (!plate) {
                 refuse(m, pilot, m.armState[side], "mecha.arm.no_plating",
-                        Component.translatable(com.coolfreeze23.headinajar.registry.ModRegistry.MECHA_PLATING.get().getDescriptionId()),
-                        Component.translatable(com.coolfreeze23.headinajar.registry.ModRegistry.mechaModule(MechaModule.CARGO_HOLD).getDescriptionId()));
+                        Component.translatable(ModRegistry.MECHA_PLATING.get().getDescriptionId()),
+                        Component.translatable(ModRegistry.mechaModule(MechaModule.CARGO_HOLD).getDescriptionId()));
                 return;
             }
             credit = 20;
@@ -458,28 +466,13 @@ public final class MechaArms {
     /** Plasma Lance: a 32-block beam, 20 damage a second, that sets things alight. */
     private static void lance(MechaEntity m, ServerPlayer pilot, float eff) {
         ServerLevel level = m.serverLevel();
-        Vec3 eye = pilot.getEyePosition(), look = pilot.getLookAngle();
         Entity target = MechaLogic.lookEntity(pilot, m, 32);
-        BlockHitResult block = MechaLogic.lookBlock(pilot, 32);
-        Vec3 end = target != null ? target.position().add(0, target.getBbHeight() / 2, 0) : block.getLocation();
         // the beam is drawn by every client from the arm button, from the lance's muzzle to what the crosshair is on
         if (target instanceof LivingEntity victim) {
             victim.hurt(level.damageSources().indirectMagic(m, pilot), 1 * eff);
             victim.igniteForSeconds(3);
         }
         m.setHeat(m.heat() + 15);
-    }
-
-    private static boolean takeAmmo(MechaEntity m, ServerPlayer pilot) {
-        for (var container : new net.minecraft.world.Container[]{m.cargo(), pilot.getInventory()}) {
-            for (int i = 0; i < container.getContainerSize(); i++) {
-                if (container.getItem(i).is(Items.IRON_NUGGET)) {
-                    container.removeItem(i, 1);
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     private static void drill(MechaEntity m, ServerPlayer pilot, int side, float eff) {
@@ -497,10 +490,10 @@ public final class MechaArms {
         ServerLevel level = m.serverLevel();
         BlockState state = level.getBlockState(pos);
         // 0.8.2, Heritage Protection: aimed straight at a find, the Drill will not start on it
-        if (com.coolfreeze23.headinajar.heritage.Heritage.find(state)) {
+        if (Heritage.find(state)) {
             s.target = null;
             s.progress = 0;
-            refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.FIND);
+            refuse(m, pilot, s, Heritage.FIND);
             return;
         }
         float hardness = state.getDestroySpeed(level, pos);
@@ -508,16 +501,16 @@ public final class MechaArms {
         int torque = m.armSlider(side);
         boolean area = torque >= 50;
         // ... nor, with the single bit, on the ground one rests on (undermined, a find falls and is lost)
-        if (!area && com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) {
+        if (!area && Heritage.holdsUp(level, pos)) {
             s.target = null;
             s.progress = 0;
-            refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.HOLDING);
+            refuse(m, pilot, s, Heritage.HOLDING);
             return;
         }
         // torque buys speed; the 3x3 head is half as fast per block
         float speed = (4 + 12 * (torque / 100f)) * eff * (area ? 0.5f : 1f);
         s.progress += speed / Math.max(0.5f, hardness * 30f);
-        if (m.tickCount % 4 == 0) level.levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(state));
+        if (m.tickCount % 4 == 0) level.levelEvent(2001, pos, Block.getId(state));
         if (s.progress < 1) return;
         s.progress = 0;
         s.target = null;
@@ -525,11 +518,11 @@ public final class MechaArms {
         for (BlockPos p : area ? square(pos, hit.getDirection()) : java.util.List.of(pos)) {
             if (m.battery() < 50) break;
             // the 3x3 head goes round a find in its square, and round the ground one rests on
-            if (com.coolfreeze23.headinajar.heritage.Heritage.find(level.getBlockState(p))) {
+            if (Heritage.find(level.getBlockState(p))) {
                 skipped++;
                 continue;
             }
-            if (com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, p)) {
+            if (Heritage.holdsUp(level, p)) {
                 held++;
                 continue;
             }
@@ -538,7 +531,7 @@ public final class MechaArms {
                 broken++;
             }
         }
-        if (skipped > 0 || held > 0) skipped(m, pilot, s, skipped);
+        if (skipped > 0 || held > 0) skipped(pilot, s, skipped);
         else if (broken == 0 && m.battery() >= 50 && !m.serverLevel().getBlockState(pos).isAir()) refuse(m, pilot, s, "mecha.arm.protected");
         m.setHeat(m.heat() + broken);
     }
@@ -560,7 +553,7 @@ public final class MechaArms {
     private static void chainsaw(MechaEntity m, ServerPlayer pilot, int side, float eff) {
         MechaLogic.ArmState s = m.armState[side];
         BlockHitResult hit = MechaLogic.lookBlock(pilot, 5);
-        if (MechaLogic.miss(hit) || !m.serverLevel().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.LOGS)) {
+        if (MechaLogic.miss(hit) || !m.serverLevel().getBlockState(hit.getBlockPos()).is(BlockTags.LOGS)) {
             s.target = null;
             return;
         }
@@ -580,38 +573,38 @@ public final class MechaArms {
             }
         }
         m.setHeat(m.heat() + felled * 0.5f);
-        m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.CHAINSAW.get(), 1.2f, 0.6f);
+        m.playSound(HouseSounds.CHAINSAW.get(), 1.2f, 0.6f);
     }
 
     /** Tractor Beam: v1 telekinesis at mecha scale (24 blocks). Grab on press, carry while held, drop on release. */
-    private static void beam(MechaEntity m, ServerPlayer pilot, int side, boolean holding, boolean pressed) {
+    private static void beam(MechaEntity m, ServerPlayer pilot, int side, boolean pressed) {
         MechaLogic.ArmState s = m.armState[side];
         ServerLevel level = m.serverLevel();
         if (pressed && s.held < 0) {
             Entity target = MechaLogic.lookEntity(pilot, m, 24);
             if (target == null) {
                 BlockHitResult hit = MechaLogic.lookBlock(pilot, 24);
-                if (hit.getType() == HitResult.Type.BLOCK && com.coolfreeze23.headinajar.heritage.Heritage.find(level.getBlockState(hit.getBlockPos()))) {
+                if (hit.getType() == HitResult.Type.BLOCK && Heritage.find(level.getBlockState(hit.getBlockPos()))) {
                     // 0.8.2, Heritage Protection: a find is brushed where it lies, never carried off
-                    refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.EVIDENCE);
+                    refuse(m, pilot, s, Heritage.EVIDENCE);
                     return;
                 }
-                if (hit.getType() == HitResult.Type.BLOCK && com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, hit.getBlockPos())) {
+                if (hit.getType() == HitResult.Type.BLOCK && Heritage.holdsUp(level, hit.getBlockPos())) {
                     // ... nor the ground one rests on (lifted, the find falls and is lost)
-                    refuse(m, pilot, s, com.coolfreeze23.headinajar.heritage.Heritage.HOLDING);
+                    refuse(m, pilot, s, Heritage.HOLDING);
                     return;
                 }
                 if (hit.getType() == HitResult.Type.BLOCK) {
                     BlockState state = level.getBlockState(hit.getBlockPos());
                     if (!state.hasBlockEntity() && state.getDestroySpeed(level, hit.getBlockPos()) >= 0 && state.getDestroySpeed(level, hit.getBlockPos()) <= 50
-                            && !net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, hit.getBlockPos(), state, pilot)).isCanceled()) {
+                            && !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, hit.getBlockPos(), state, pilot)).isCanceled()) {
                         level.removeBlock(hit.getBlockPos(), false);
                         target = HeldBlockEntity.lift(level, hit.getBlockPos(), state);
                         level.addFreshEntity(target);
                     }
                 }
             }
-            if (target instanceof net.minecraft.world.entity.player.Player other && !Hopper.trusts(other, pilot)) {
+            if (target instanceof Player other && !Hopper.trusts(other, pilot)) {
                 refuse(m, pilot, s, "mecha.lift.untrusted", other.getDisplayName());
                 target = null;
             } else if (target != null && !mayGrab(pilot, target)) {
@@ -643,13 +636,13 @@ public final class MechaArms {
 
     /** What the beam may pick up: a player who trusts the pilot (said apart), not someone's ride, not another person's mecha. */
     private static boolean mayGrab(ServerPlayer pilot, Entity target) {
-        if (target instanceof net.minecraft.world.entity.player.Player other) return Hopper.trusts(other, pilot);
-        if (target.hasPassenger(e -> e instanceof net.minecraft.world.entity.player.Player)) return false;
+        if (target instanceof Player other) return Hopper.trusts(other, pilot);
+        if (target.hasPassenger(e -> e instanceof Player)) return false;
         return !(target instanceof MechaEntity other) || other.isOwnedBy(pilot);
     }
 
     /** Damage an arm deals: from the mecha, on its pilot's behalf, so PvP rules, claims, kill credit and XP apply. */
-    static net.minecraft.world.damagesource.DamageSource by(MechaEntity m, net.minecraft.world.entity.player.Player pilot, net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type) {
+    static net.minecraft.world.damagesource.DamageSource by(MechaEntity m, Player pilot, net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type) {
         return com.coolfreeze23.headinajar.host.HostEvents.byPilot(m, pilot, type);
     }
 

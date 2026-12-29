@@ -7,10 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 
 /**
- * 0.8.4, Jade's fitting line on a host (client only: the fit is chosen from this client's fit files, nothing is sent).
- * A body with two fittings says which head size its fitting is for ("Small Animals Harness (downsized head)", "Small Animals Harness
- * (full-size head)"); any other fitted body says its fitting, "with Reducer Bushing" when a downsized head sits in it. A
- * fitting's name is its first piece's ({@code hostfit.headinajar.<piece>}), else the company's plain one.
+ * Builds Jade's fitting line from the client's fit files. Show the supported head size for a body with two
+ * fittings, or the Reducer Bushing for a downsized head in a single fitting. The first piece supplies the
+ * display name when available.
  */
 final class JadeFitting {
     private JadeFitting() {

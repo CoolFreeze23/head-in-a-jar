@@ -6,19 +6,18 @@ Consulte as teclas padrão e veja o que cada uma faz na sua forma atual.
 
 [Teclas padrão](#teclas-padrão) · [Corpo](#corpo) · [Corpo conectado](#corpo-conectado) · [Pote](#pote) · [Hospedeiro](#hospedeiro) · [Mecha](#mecha) · [Soquete](#soquete) · [Teclas compartilhadas e exceções](#teclas-compartilhadas-e-exceções) · [Custos e atalhos das habilidades](#custos-e-atalhos-das-habilidades) · [Teclas vanilla nas formas do mod](#teclas-vanilla-nas-formas-do-mod)
 
-Seis teclas próprias, em **Cabeça no Pote** na tela de Controles. Troque como quiser; toda linha que o jogo mostra usa a
-tecla que você escolheu.
+Na tela de **Controles**, procure **Cabeça no Pote** para alterar as seis teclas. As tabelas abaixo usam as teclas padrão.
 
 ## Teclas padrão
 
-| Ação (o nome dela na tela de Controles) | Padrão |
-| --- | --- |
-| **Menu do pote** (Menu do pote) | J |
-| **Habilidade** (Habilidade (pote, hospedeiro, mecha, genes)) | R |
-| **Secundária** (Secundária (laser, hospedeiro, mecha, genes)) | Botão 5 do mouse |
-| **Trocar** (Trocar corpo / cabeça, abrir carga) | Home |
-| **Rodinhas** (Rodinhas / tombar o pote) | V |
-| **Zoom do colar** (Zoom do colar) | C |
+| Ação | Nome na tela de Controles | Padrão |
+| --- | --- | --- |
+| **Menu do pote** | Menu do pote | J |
+| **Habilidade** | Habilidade (pote, hospedeiro, mecha, genes) | R |
+| **Secundária** | Secundária (laser, hospedeiro, mecha, genes) | Botão 5 do mouse |
+| **Trocar** | Trocar corpo / cabeça, abrir carga | Home |
+| **Rodinhas** | Rodinhas, tombar o pote ou pilotar mecha | V |
+| **Zoom do colar** | Zoom do colar | C |
 
 ## Corpo
 
@@ -68,7 +67,7 @@ tecla que você escolheu.
 
 | Ação | Padrão | Resultado |
 | --- | --- | --- |
-| **Menu do pote** | J | Abre o Menu do pote; segurado com **Agachar** por um segundo, sai do mecha |
+| **Menu do pote** | J | Abre o Menu do pote. Para sair do mecha, segure a tecla junto com **Agachar** por um segundo. |
 | **Habilidade** | R | O módulo utilitário selecionado; com **Agachar**, ou sem utilitário instalado, o primeiro gene ativo do mecha |
 | **Secundária** | Botão 5 do mouse | Próximo módulo utilitário; com **Agachar**, ou sem utilitário instalado, o segundo gene ativo do mecha |
 | **Trocar** | Home | Abre o Compartimento de Carga |
@@ -88,14 +87,11 @@ tecla que você escolheu.
 
 ## Teclas compartilhadas e exceções
 
-Um traço quer dizer que a tecla não faz nada ali. Para essas teclas, carregar a sua cabeça conta como conectado. O Iris
-também atribui Reload Shaders ao R por padrão: com o Iris instalado, mude uma das duas na tela de Controles.
+Um traço indica que a tecla não tem função nessa forma. Enquanto estiver carregando a cabeça, consulte a tabela **Corpo conectado**.
 
-**Trocar** tem Home como padrão e **Secundária**, o botão 5 do mouse (um botão lateral), teclas que nenhum outro mod comum
-usa; até a 0.4.0 eram K e G, que o Curios também usa. Uma tecla que você mesmo definiu é mantida. Quando uma das teclas do
-mod coincide com outro controle, o jogo avisa do conflito uma vez quando você entra num mundo; com a cabeça no lugar, um
-toque em **Secundária** (sem gene ativo), **Trocar** ou **Rodinhas** numa tecla compartilhada fica para o outro controle e
-não diz nada. Troque uma delas se uma atrapalhar a outra.
+- **R recarrega os shaders?** O Iris pode usar R para **Reload Shaders**, a mesma tecla de **Habilidade**. Mude uma das duas na tela de **Controles**.
+- **Usa um perfil antigo?** Na 0.5.0, **Trocar** passou de K para Home e **Secundária** passou de G para o botão 5 do mouse para evitar conflitos com o Curios. As teclas que você salvou têm prioridade.
+- **A tecla compartilhada ficou sem resposta?** Confira o aviso de conflito ao entrar no mundo. Com a cabeça ainda no lugar, **Trocar**, **Rodinhas** e **Secundária** sem gene ativo podem deixar a tecla para a outra função.
 
 ## Custos e atalhos das habilidades
 
@@ -118,7 +114,7 @@ não diz nada. Troque uma delas se uma atrapalhar a outra.
 - Num cockpit, **Rodinhas** é o movimento próprio da estrutura; veja
   [O movimento próprio de cada estrutura](mecha.md#o-movimento-de-cada-estrutura).
 - Se **Habilidade** e **Correr** estiverem na mesma tecla, um pote sem Telecinese e um corpo sem gene ativo entendem o
-  toque como corrida. Na primeira vez que a tecla faz as duas coisas, uma linha avisa, uma única vez.
+  toque como corrida. Um aviso aparece na primeira vez que a tecla faz as duas coisas.
 
 ## Teclas vanilla nas formas do mod
 

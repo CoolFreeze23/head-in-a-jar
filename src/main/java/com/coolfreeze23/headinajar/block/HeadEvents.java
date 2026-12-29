@@ -22,9 +22,8 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import java.util.EnumSet;
 
 /**
- * Heads at work, as the world sees them: nobody but its employer (and those they trust) may take a head that has an
- * employer off its plinth; creepers keep away from a fed cat head as from a live cat; a cat head's employer who slept
- * is left a gift; and a level's desk index goes with the level.
+ * Protect employed heads from unauthorised removal, make creepers avoid fed cat heads and leave a gift when a cat
+ * head's employer wakes. Unloading a level clears its desk index.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class HeadEvents {
@@ -37,7 +36,7 @@ public final class HeadEvents {
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
         if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof JarredHeadBlockEntity head)) return;
         StaffFile f = head.staff();
-        if (f == null || f.employer == null || mayRemove(player, f)) return;
+        if (mayRemove(player, f)) return;
         event.setCanceled(true);
         com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(head), "staff.not_yours",
                 Staff.name(f), Staff.employer(f));

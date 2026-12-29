@@ -48,7 +48,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import static com.coolfreeze23.headinajar.gametest.SawTableGameTests.earned;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
 
 /** Visit the shipped NBT pieces on site34. Its grass at helper y=4 leaves room for both roofs. */
 @GameTestHolder(HeadInAJar.MOD_ID)
@@ -315,8 +315,8 @@ public class BranchVisitGameTests {
     public static void bothBranchesSupplyVisitorsButOnlyTheExcavatorFilesOnce(GameTestHelper h) {
         place(h, OFFICE);
         place(h, KIOSK);
-        ServerPlayer excavator = SawTableGameTests.player(h, new BlockPos(9, 5, 8));
-        ServerPlayer visitor = SawTableGameTests.player(h, new BlockPos(23, 5, 10));
+        ServerPlayer excavator = TestPlayers.protectedPlayer(h, new BlockPos(9, 5, 8));
+        ServerPlayer visitor = TestPlayers.protectedPlayer(h, new BlockPos(23, 5, 10));
         collectSupplies(h, excavator, OFFICE);
         collectSupplies(h, visitor, KIOSK);
         ItemEntity standard = excavate(h, excavator, OFFICE);
@@ -327,21 +327,21 @@ public class BranchVisitGameTests {
         odds(h, visitor, false);
         excavate(h, excavator, KIOSK);
         odds(h, visitor, false);
-        SawTableGameTests.done(h, excavator, visitor);
+        TestPlayers.done(h, excavator, visitor);
     }
 
     @GameTest(template = "site34")
     public static void gravelCountsEvenWhenSomeoneElseOpenedTheKiosk(GameTestHelper h) {
         place(h, KIOSK);
-        ServerPlayer visitor = SawTableGameTests.player(h, new BlockPos(23, 5, 10));
-        ServerPlayer latecomer = SawTableGameTests.player(h, new BlockPos(21, 5, 10));
+        ServerPlayer visitor = TestPlayers.protectedPlayer(h, new BlockPos(23, 5, 10));
+        ServerPlayer latecomer = TestPlayers.protectedPlayer(h, new BlockPos(21, 5, 10));
         collectSupplies(h, visitor, KIOSK);
         h.assertTrue(!earned(h, latecomer, "branch"), "another visitor's barrel counted");
         odds(h, latecomer, false);
         latecomer.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
         excavate(h, latecomer, KIOSK);
         odds(h, visitor, false);
-        SawTableGameTests.done(h, visitor, latecomer);
+        TestPlayers.done(h, visitor, latecomer);
     }
 
     /** Include a real pool element and start reference, as worldgen would. A pasted building alone must not count. */

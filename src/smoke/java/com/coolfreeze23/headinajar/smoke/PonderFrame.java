@@ -22,10 +22,11 @@ final class PonderFrame extends PonderUI {
         int hold = Integer.parseInt(fields[3]);
         var ui = fields[1].startsWith("item_") ? PonderUI.of(subject)
                 : new PonderFrame(PonderIndex.getSceneAccess().compile(subject).stream()
-                        .filter(s -> s.getId().equals(id)).findFirst().orElseThrow());
+                        .filter(s -> s.getId().equals(id)).findFirst()
+                        .orElseThrow(() -> new java.util.NoSuchElementException("No chapter " + id + " for " + subject)));
         mc.setScreen(ui);
         var scene = ui.getActiveScene();
-        if (!scene.getId().equals(id)) throw new IllegalStateException("Unexpected opening page " + scene.getId());
+        if (!scene.getId().equals(id)) throw new IllegalStateException("Unexpected opening page " + scene.getId() + " expected " + id);
         for (int i = 0; i < 26; i++) ui.tick();
         int at = step == 0 ? 0 : scene.getKeyframeTime(step - 1);
         ui.seekToTime(Math.min(at + hold, scene.getTotalTime() - 1));

@@ -7,6 +7,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.HashMap;
@@ -14,11 +15,20 @@ import java.util.Map;
 
 /** The cobwebs Web Shot placed in one dimension and when each melts. Saved with the dimension, so a restart melts them too. */
 public class WebShots extends SavedData {
+    private static final int LIFETIME_TICKS = 200;
     private static final String NAME = "headinajar_web_shots";
     private final Map<BlockPos, Long> webs = new HashMap<>();
 
     public static WebShots get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(WebShots::new, WebShots::load, null), NAME);
+    }
+
+    /** Places a shot after the caller checks air and build rights. The Spider Walker uses the state for its sound. */
+    public static BlockState place(ServerLevel level, BlockPos pos) {
+        BlockState web = Blocks.COBWEB.defaultBlockState();
+        level.setBlockAndUpdate(pos, web);
+        get(level).add(pos, level.getGameTime() + LIFETIME_TICKS);
+        return web;
     }
 
     public void add(BlockPos pos, long meltAt) {

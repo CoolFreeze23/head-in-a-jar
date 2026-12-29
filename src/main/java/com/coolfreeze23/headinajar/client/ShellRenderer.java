@@ -34,6 +34,8 @@ public class ShellRenderer extends MobRenderer<ShellEntity, ShellRenderer.Model>
 
     /** Any shell: a root of parts; parts named leg_* swing, arm_* swing opposite, wheel_* spin. */
     public static class Model extends EntityModel<ShellEntity> {
+        private static final String[] LEGS = {"leg_0", "leg_1", "leg_2", "leg_3", "leg_4", "leg_5", "leg_6", "leg_7"};
+        private static final String[] WHEELS = {"wheel_0", "wheel_1", "wheel_2", "wheel_3"};
         private final ModelPart root;
 
         public Model(ModelPart root) {
@@ -43,17 +45,17 @@ public class ShellRenderer extends MobRenderer<ShellEntity, ShellRenderer.Model>
         @Override
         public void setupAnim(ShellEntity e, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
             int i = 0;
-            for (String name : new String[]{"leg_0", "leg_1", "leg_2", "leg_3", "leg_4", "leg_5", "leg_6", "leg_7"}) {
+            for (String name : LEGS) {
                 if (!root.hasChild(name)) continue;
                 ModelPart leg = root.getChild(name);
                 float phase = (i++ % 2 == 0 ? 0 : Mth.PI);
-                leg.xRot = Mth.cos(limbSwing * 0.66f + phase) * 1.0f * limbSwingAmount;
+                leg.xRot = Mth.cos(limbSwing * 0.66f + phase) * limbSwingAmount;
             }
             if (root.hasChild("arm_0")) {
                 root.getChild("arm_0").xRot = Mth.cos(limbSwing * 0.66f + Mth.PI) * 0.8f * limbSwingAmount;
                 root.getChild("arm_1").xRot = Mth.cos(limbSwing * 0.66f) * 0.8f * limbSwingAmount;
             }
-            for (String name : new String[]{"wheel_0", "wheel_1", "wheel_2", "wheel_3"}) {
+            for (String name : WHEELS) {
                 if (root.hasChild(name)) root.getChild(name).xRot = limbSwing * 0.8f;
             }
         }

@@ -19,17 +19,13 @@ import net.minecraft.world.item.Items;
 import javax.annotation.Nullable;
 
 /**
- * 0.8.3, Grief to Joy (3.4): who cried a Ghast Tear the company made, as the item data component
- * {@code headinajar:tear_donor}. A Grief Counsellor's dawn tear names the head ("Ghast Tear (Grief Counsellor No.
- * 0042)"); a Weeping Glands tear names the one wearing the gene ("Ghast Tear (Weeping Glands, Steve)"). The tear's name
- * is put on as vanilla's {@code item_name}, so any game shows it; the component splits stacks by donor (and by whether
- * the donor was Disengaged when it cried), which is how the dried ghast crafted from them can tell who gave most.
- * Tears found, bought or dropped by a ghast carry none. Nothing here needs the supplier: the tears are vanilla's.
- *
- * @param kind   {@link #COUNSELLOR} or {@link #GLANDS}
- * @param number the donor's staff number (0: not on file)
- * @param who    the donor's name as each reader sees it (a Counsellor's given name, or a gene wearer's name)
- * @param sad    the donor was Disengaged when it cried (a Counsellor only)
+ * Identifies company tears in {@code headinajar:tear_donor}. Donor and mood separate stacks so crafting can
+ * count each contribution. The vanilla item name remains readable without the supplier. Ordinary ghast tears
+ * have no donor.
+ * @param kind {@link #COUNSELLOR} or {@link #GLANDS}
+ * @param number staff number, or zero for a donor without a file
+ * @param who name of the Grief Counsellor or the player with Weeping Glands
+ * @param sad whether the Counsellor was Disengaged when the tear fell
  */
 public record TearDonor(String kind, int number, Component who, boolean sad) {
     public static final String COUNSELLOR = "counsellor", GLANDS = "glands";

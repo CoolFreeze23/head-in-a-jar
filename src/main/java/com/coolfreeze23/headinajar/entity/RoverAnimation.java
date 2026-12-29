@@ -13,28 +13,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Which clip the Rover (a Utility Shell on the wheeled skeleton) plays, and at which tick, from its synced moments
- * and what this client measures of its motion; the wheels, steering and lean are code's ({@link Wheels}, the same as
- * the Wheelhouse's). Four controllers, in the model's order: {@code main}, {@code steer} (turning on the spot),
- * {@code cockpit} (boarding and getting off), {@code hit} (the crash and the flinch).
+ * Selects Rover clips from synced events and measured motion. {@link Wheels} drives the castors, steering and
+ * lean. Keep the controller order aligned with the model so cockpit and hit reactions overlay movement.
  */
 public final class RoverAnimation {
     /** A clip at a tick, entered with a blend of so many ticks. */
     public record Choice(MechaRig.Clip clip, double tick, int blend) {
     }
 
-    private static final Map<String, MechaRig.Clip> CLIPS = new HashMap<>();
-
-    static {
-        String table = "parked 80L, board 22, get_off 20, get_off_r 20, get_off_l 20, get_off_front 20, idle 40L, idle_tic 30, drive_start 8,"
-                + " drive 8L, reverse 10L, brake 14, steer_l 6, steer_r 6, turn_l 10L, turn_r 10L, crash 22, sprint_start 14, hurt 10, limp 16L,"
-                + " destroyed 30";
-        for (String entry : table.split("\\s*,\\s*")) {
-            String[] p = entry.trim().split(" ");
-            boolean loop = p[1].endsWith("L");
-            CLIPS.put(p[0], MechaRig.Clip.of(p[0], Integer.parseInt(loop ? p[1].substring(0, p[1].length() - 1) : p[1]), loop));
-        }
-    }
+    private static final Map<String, MechaRig.Clip> CLIPS = MechaRig.Clip.parseTable(
+            "parked 80L, board 22, get_off 20, get_off_r 20, get_off_l 20, get_off_front 20, idle 40L, idle_tic 30, drive_start 8,"
+                    + " drive 8L, reverse 10L, brake 14, steer_l 6, steer_r 6, turn_l 10L, turn_r 10L, crash 22, sprint_start 14, hurt 10, limp 16L,"
+                    + " destroyed 30");
 
     /** The collapse's length: the shell is removed when it ends. */
     public static final int DESTROYED = 30;
@@ -105,6 +95,12 @@ public final class RoverAnimation {
         return !(boarded < -1 && now + boarded < 30);
     }
 
+    /** All three shells stagger idle tics by entity ID so observers see the same pose. */
+    static double idleTicPhase(ShellEntity s, double now) {
+        int cycle = 200 + Math.floorMod(s.getId(), 100);
+        return ((now + s.getId() * 37L) % cycle + cycle) % cycle;
+    }
+
     /** The whole shell's clip at {@code now}. */
     public static Choice main(ShellEntity s, View v, double now) {
         double frac = now - Math.floor(now);
@@ -115,8 +111,7 @@ public final class RoverAnimation {
         if (sprint >= 0 && now - sprint < clip("sprint_start").length()) return at("sprint_start", now - sprint, 1);
         Wheels.Drive drive = Wheels.drive(SPEC, v.wheels, now, flat(s), false, CLIPS::containsKey);
         if (drive != null) return at(drive.clip(), drive.tick(), drive.blend());
-        int cycle = 200 + Math.floorMod(s.getId(), 100);
-        double tic = ((now + s.getId() * 37L) % cycle + cycle) % cycle;
+        double tic = idleTicPhase(s, now);
         if (tic < clip("idle_tic").length()) return at("idle_tic", tic, 3);
         return at("idle", now, 5);
     }

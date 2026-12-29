@@ -16,8 +16,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Everything the mod keeps on a player: the form, the jar's tier, fitted modules and charge (FE),
- * the Relay Goggles and Collar Cam, and which Headless Body is theirs. Saved with the player; not copied on death.
+ * Player attachment for the current form, jar, charge, modules, link equipment and body. Saved with the player
+ * and reset on death.
  */
 public final class JarState {
     public static final int MAX_SLOTS = 7;
@@ -241,8 +241,6 @@ public final class JarState {
     public void setTipped(boolean tipped) {
         this.tipped = tipped;
     }
-
-    // --- life support (P2) -------------------------------------------------------------------------
 
     /** Saline capacity of this jar, by tier. */
     public int maxSaline() {

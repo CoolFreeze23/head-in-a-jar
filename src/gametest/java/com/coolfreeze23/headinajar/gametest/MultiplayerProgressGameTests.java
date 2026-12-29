@@ -70,7 +70,7 @@ public class MultiplayerProgressGameTests {
     }
 
     private static boolean earned(GameTestHelper h, ServerPlayer player) {
-        return SawTableGameTests.earned(h, player, "before_records_began");
+        return TestPlayers.earned(h, player, "before_records_began");
     }
 
     /** A private register keeps the test from spending the test world's unique No. 0000. */

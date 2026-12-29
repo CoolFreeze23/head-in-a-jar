@@ -4,13 +4,15 @@
 
 **Primeiro dia?** [Faça seu primeiro lingote de aço](first-week.md#dia-1-aço-cirúrgico-e-peças). Já está no pote? [Recupere o corpo](life-support.md#recolocando-a-cabeça).
 
+**[0.8.6 · Treinamento Remunerado](releases.md)** — Passe o cursor sobre qualquer item do mod no inventário e segure **W** para [ver a aula do Ponder](integrations.md#ponder). Comece pela Cadeira de Separação.
+
 ## Seu primeiro dia
 
-- **[Instalar o mod](../../../README.pt-BR.md#instalação)** — Importe o perfil da versão 0.8.5 ou instale o JAR e o GeckoLib. Use as mesmas versões do servidor.
+- **[Instalar o mod](../../../README.pt-BR.md#instalação)** — Importe o perfil da versão 0.8.6 ou instale o JAR e o GeckoLib. Use as mesmas versões do servidor.
 - **[Começar em um mundo novo](first-week.md)** — Junte os materiais, ligue a cadeira e vá do primeiro lingote ao primeiro mecha.
-- **[Encontrar a próxima conquista](advancements.md)** — Abra Dia de Integração, siga a lista da cadeira ou experimente uma carreira. Você pode cumprir as etapas fora de ordem.
+- **[Ver o próximo progresso](advancements.md)** — Abra Dia de Integração, siga a lista da cadeira ou experimente uma carreira. Você pode cumprir as etapas fora de ordem.
 - **[Encontrar uma filial fechada](book.md#filiais-fechadas)** — Reconheça a placa de pote, use o pincel e siga a pista da DORIS.
-- **[Preparar a operação](chair.md)** — Confira o espaço em volta da cadeira, preencha os quatro espaços e descubra por que a DOLORES não deixa você assinar.
+- **[Preparar a operação](chair.md)** — Confira se a bandeja pode sair, coloque os quatro componentes e descubra por que a DOLORES não deixa você assinar.
 - **[Descobrir o que seu corpo pode fazer](forms.md)** — Escolha sua forma atual para ver como se mover, usar itens e sair dela.
 - **[Consultar as teclas de cada forma](controls.md)** — Consulte as teclas padrão e veja o que cada uma faz na sua forma atual.
 - **[Repor o manual dentro do jogo](book.md)** — Ache o primeiro exemplar, faça outro e veja o que o Patchouli acrescenta.

@@ -29,9 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A placed head's Personnel File, as the server filled it in ({@link StaffNet.Card}): a manila card with the head's ID
- * photo (the head itself, live, in its jar), its particulars and its record. Those allowed may write it a new name and
- * file it. Opens over the world without pausing it; there is no menu behind it.
+ * Shows a placed head's {@link StaffNet.Card} and a live portrait in its jar. Authorized players may
+ * rename the head. This screen opens over the world without pausing or creating a container menu.
  */
 public final class PersonnelFileScreen extends Screen {
     private static final ResourceLocation SHEET = HeadInAJar.id("textures/gui/personnel_file.png");
@@ -105,7 +104,7 @@ public final class PersonnelFileScreen extends Screen {
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0f));
     }
 
-    /** A line of the card from the server (a component as JSON), or null when there is none or it does not read. */
+    /** Parses a card component. Missing lines return null, and malformed JSON displays as plain text. */
     private static Component parse(String json) {
         Minecraft mc = Minecraft.getInstance();
         if (json == null || json.isEmpty() || mc.level == null) return null;
@@ -192,7 +191,7 @@ public final class PersonnelFileScreen extends Screen {
             }
             int labelRoom = Math.min(label, rule[2] / 2);
             fit(row[0], rule[0], rule[1] - 8, labelRoom, LABEL, row, false);
-            int at = label == 0 ? 0 : Math.min(label, labelRoom) + GAP;
+            int at = label == 0 ? 0 : labelRoom + GAP;
             fit(row[1], rule[0] + at, rule[1] - 8, rule[2] - at, INK, row, false);
         }
         int free = rules.size() - shownRows;
@@ -275,9 +274,9 @@ public final class PersonnelFileScreen extends Screen {
         pose.translate((WIN_X0 + WIN_X1) / 2f, WIN_Y1 - 0.5f, 50);
         float px = 34;
         // 0.8.4: an oversize head is photographed in its Overflow Bell, the photographer stepping back to fit it in
-        int bell = com.coolfreeze23.headinajar.client.JarredHeadRenderer.bell(type, size, villagerData, jar);
+        int bell = JarredHeadRenderer.bell(type, size, villagerData, jar);
         if (bell > 0) {
-            int n = com.coolfreeze23.headinajar.client.JarredHeadRenderer.BELLS[bell - 1];
+            int n = JarredHeadRenderer.BELLS[bell - 1];
             px *= Math.min(14.3f / (n + 6), 15.2f / (n + 8));
         }
         pose.mulPose(new Matrix4f().scaling(px, px, -px));

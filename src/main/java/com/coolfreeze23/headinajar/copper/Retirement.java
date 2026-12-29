@@ -72,12 +72,18 @@ public final class Retirement {
 
     /** Who last swung an axe at a retiree's statue this tick (by the statue's place), for the recall's lines. */
     private static final Map<GlobalPos, ServerPlayer> AXED = new HashMap<>();
+    private record Recall(Mob golem, Retiree retiree, ServerPlayer player) {
+    }
+
+    private record ForgetRequest(GlobalPos statue, long tick) {
+    }
+
     /** Recalled golems to set to work at the end of the tick (the statue is gone by then): the golem and its file. */
-    private static final List<Object[]> RECALLED = new ArrayList<>();
+    private static final List<Recall> RECALLED = new ArrayList<>();
     /** Statues whose marks are told again at the end of the tick (placed, broken). */
     private static final List<GlobalPos> REMARK = new ArrayList<>();
     /** The last sneaking Clipboard on a retiree, by player: where and when. */
-    private static final Map<UUID, Object[]> FORGETTING = new HashMap<>();
+    private static final Map<UUID, ForgetRequest> FORGETTING = new HashMap<>();
 
     private Retirement() {
     }
@@ -164,7 +170,8 @@ public final class Retirement {
         Retiree r = StatueFiles.retiree(be);
         if (r == null || r.staff() == null) return;
         StatueFiles.setRetiree(be, null);
-        RECALLED.add(new Object[]{golem, r, AXED.get(GlobalPos.of(level.dimension(), be.getBlockPos()))});
+        ServerPlayer player = AXED.get(GlobalPos.of(level.dimension(), be.getBlockPos()));
+        RECALLED.add(new Recall(golem, r, player));
     }
 
     /** The recalled golem back on staff: its file, grade and tasks, at 30 morale; back to its old clock if it has room. */
@@ -230,10 +237,10 @@ public final class Retirement {
         StaffFile f = r.staff();
         if (f == null || !Staff.maySeeName(f, player)) return Refusals.deny(player, here, "clipboard.not_yours");
         long now = level.getGameTime();
-        Object[] last = FORGETTING.get(player.getUUID());
+        ForgetRequest last = FORGETTING.get(player.getUUID());
         GlobalPos at = GlobalPos.of(level.dimension(), pos.immutable());
-        if (last == null || !at.equals(last[0]) || now - (long) last[1] > FORGET_TICKS || now < (long) last[1]) {
-            FORGETTING.put(player.getUUID(), new Object[]{at, now});
+        if (last == null || !at.equals(last.statue()) || now - last.tick() > FORGET_TICKS || now < last.tick()) {
+            FORGETTING.put(player.getUUID(), new ForgetRequest(at, now));
             return Refusals.deny(player, here, "retired.let_go", Staff.name(f));
         }
         FORGETTING.remove(player.getUUID());
@@ -262,9 +269,9 @@ public final class Retirement {
     static void tick(ServerTickEvent.Post event) {
         AXED.clear();
         if (!RECALLED.isEmpty()) {
-            List<Object[]> due = new ArrayList<>(RECALLED);
+            List<Recall> due = new ArrayList<>(RECALLED);
             RECALLED.clear();
-            for (Object[] o : due) recall((Mob) o[0], (Retiree) o[1], (ServerPlayer) o[2]);
+            for (Recall request : due) recall(request.golem(), request.retiree(), request.player());
         }
         if (!REMARK.isEmpty()) {
             List<GlobalPos> due = new ArrayList<>(REMARK);

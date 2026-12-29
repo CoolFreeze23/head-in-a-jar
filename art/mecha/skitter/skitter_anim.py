@@ -26,7 +26,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hopper'))
 import skitter_geo as G  # noqa: E402
-import hopper_anim as HA  # noqa: E402
 from hopper_anim import k, R, P, S, lamp, const, value_at, keyframe, bake, snd, nid, thin  # noqa: E402,F401
 
 MODEL = os.path.join(HERE, 'skitter.bbmodel')

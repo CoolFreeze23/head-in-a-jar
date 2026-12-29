@@ -4,18 +4,15 @@
 
 [New: the Mailroom and the golem at work](#new-the-mailroom-and-the-golem-at-work) · [New: pay and the union](#new-pay-and-the-union) · [New: retirement, the pension and the Mascot](#new-retirement-the-pension-and-the-mascot) · [New: the Wellness Programme](#new-the-wellness-programme) · [New: heads at work](#new-heads-at-work) · [New: genetics](#new-genetics) · [New: the looks](#new-the-looks) · [New: paperwork](#new-paperwork) · [New: Downsizing](#new-downsizing) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-The company has taken on the copper golem. Nobody asked the copper golem. With Vanilla Backport installed, a copper
-golem you built can be hired to sort the post from its own copper chest for one copper nugget a day, rust-proofed with
-honeycomb (that is the whole benefits package), and, when it goes fully green, retired as a statue that keeps its file
-and asks about its pension. The union has noticed the golems that work for nothing, the wellness programme runs on
-lightning, and a statue by the Time Clock now sets the mood of the week. A hired golem is easy to tell from a wild one:
-it wears the lanyard, a Hard Hat with a hole for its antenna, and the tired eyes of its age. Some of it needs no other
-mod at all: the Uniform Allowance and three new Safety Placard notices.
+The company has taken on the copper golem. Nobody asked the copper golem.
 
-Three more things came out of the same budget meeting, and none needs another mod: every host now wears its jar in a
-fitting made for its body; the Downsizing Tank wrings a jarred head, yours included, down to 60%, for the small staff
-who were carrying a jar bigger than they are; and every head is now its true size in its jar, the big ones in an
-Overflow Bell at no cost to the company, and the machines that employ them rebuilt around them.
+**With Vanilla Backport**, hire a copper golem you built to sort mail from its own copper chest for one copper nugget a day. Honeycomb prevents rust. That’s the entire benefits package. A fully green golem can retire as a statue that keeps its file and asks about its pension.
+
+Look for the lanyard, the Hard Hat with an antenna hole and the tired eyes. The union has noticed the golems that work for nothing. The wellness programme runs on lightning, and a statue beside the Time Clock sets the mood for the week.
+
+**With Head in a Jar alone**, you get the Uniform Allowance and three new Safety Placard notices.
+
+The same budget meeting approved three more changes for everyone. Each host gets a fitting made for its body. The Downsizing Tank shrinks a jarred head, yours included, to 60% of its original size. Heads appear at their actual size, with Overflow Bells for larger heads and roomier machines to employ them. The company pays for none of the bells.
 
 <img src="../../images/hero.gif" width="560" alt="Golden hour, the sun low over a Mailroom: hired copper golems in lanyards and yellow Hard Hats, from copper to green, carry the post between their copper desks and a row of chests, the lids opening as they lean in; a green golem statue sits by the Time Clock on the right">
 
@@ -359,15 +356,9 @@ Overflow Bell at no cost to the company, and the machines that employ them rebui
 
 ## Updating
 
-- 0.8.3 worlds open with nothing lost, with or without Vanilla Backport; a giant's head from one is drawn reduced on
-  intake, "before records began". A 0.8.4 game can join a 0.8.3 server, as long as both have Vanilla Backport or
-  neither does; there it plays as 0.8.3 does, though it still draws what your game draws by itself: the host fittings,
-  heads 1:1 and their Overflow Bells, the jars on a shelf, and a hired copper golem's lanyard and tired eyes. A held head's bell and intake lines, and the intake band on its icon, need a 0.8.4
-  server. It also sits where 0.8.3 seats a rider, below the fitting it draws: in first person on a fitted horse or
-  ghast you see the inside of the yoke or the Lookout Neck. A 0.8.3 game cannot join a 0.8.4 server: it stops at
-  "Connection Lost" (the server has three new items, Noggin & Sons Scrip, the Long Service Certificate and the Reduced
-  Jar; a new machine, the Downsizing Tank, with its screen; two new kinds of item data, a retiree's file and the
-  Mascot's; and a new sound, Filing Instinct's tink). Update both.
+- Worlds from 0.8.3 keep their contents with or without Vanilla Backport. A giant’s head from an old world appears reduced on intake, “before records began”. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.4 client, 0.8.3 server.** You can connect. The client shows host fittings, full-size heads and Overflow Bells, jars on shelves and a hired copper golem’s lanyard and tired eyes. A held head’s bell and intake lines and the intake band on its icon need a 0.8.4 server. The old server seats you below the fitting, so in first person you can see inside a horse’s yoke or a ghast’s Lookout Neck.
+- **0.8.3 client, 0.8.4 server.** You get “Connection Lost”. The server adds Noggin & Sons Scrip, the Long Service Certificate, the Reduced Jar, the Downsizing Tank and its screen, item data for retirees and the Mascot, and Filing Instinct’s tink. Update both sides.
 - Old Cerebral Arrays and Employee Mounts keep every head where it was seated, a bell in any seat included. Where the
   bigger model has no room, it is drawn through the blocks in its way; nothing breaks or drops. The bylaws apply from
   the next appointment: a new Array needs three by three clear and four high, a new Mount the block above it.

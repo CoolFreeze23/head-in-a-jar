@@ -18,10 +18,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 0.8.4, the Downsizing Tank: a tall glass vat on a steel plinth, a cap with its pressure gauge, the brine drum on top
- * and the sponge tray hung under the cap. Two cells tall. What is drawn and clicked is the whole vat; what collides is
- * its plinth, its back and side glass and its cap: the front pane does not, so a jar stood in the vat walks out of it.
- * A jar on its own Uses it to be admitted for Downsizing (sneaking, it opens the screen like anyone else).
+ * The entire two-block vat accepts clicks, but the front pane has no collision so a player can walk out. Using the
+ * tank in jar form requests admission. Sneaking opens the screen instead.
  */
 public class DownsizingTankBlock extends KitMachineBlock<DownsizingTank> {
     /** The plinth and grate (to 3 px), the side panes and the back pane (1 px glass at the cell's edges). */
@@ -62,7 +60,7 @@ public class DownsizingTankBlock extends KitMachineBlock<DownsizingTank> {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // a jar on its own is admitted (or told why not); sneaking, or with a body, it is the screen
+        // Players in jar form can still sneak to reach the controls.
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof DownsizingTank tank
                 && com.coolfreeze23.headinajar.form.FormActions.state(player).form() == com.coolfreeze23.headinajar.form.Form.JAR) {
             if (player instanceof ServerPlayer server) tank.admit(server);
@@ -73,7 +71,7 @@ public class DownsizingTankBlock extends KitMachineBlock<DownsizingTank> {
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        // a run cut short by the Tank going: the patient's head unchanged, the sponge wet (before the trays spill)
+        // Resolve any interrupted run before the base class drops the tray contents.
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof DownsizingTank tank) tank.removed();
         super.onRemove(state, level, pos, newState, moved);
     }

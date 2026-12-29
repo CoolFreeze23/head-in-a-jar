@@ -17,18 +17,18 @@ REFUSALS = {
     'printer.no_power': ('Needs %1$s kFE; has %2$s. Feed its %3$s.',
                          'Pede %1$s kFE; tem %2$s. Alimente a %3$s.'),
     # Print pressed while a finished body waits in the vat for its owner (%s) to be a jar again
-    'printer.waiting': ("A body waits in the vat for %s. It comes out once they're a jar.",
-                        'Um corpo espera no tanque por %s. Sai quando for pote.'),
+    'printer.waiting': ("Body ready for %s. The owner must return to the jar first.",
+                        'Corpo pronto para %s. O dono precisa voltar ao pote.'),
     # its owner swung at their own placed head: %s the Head Satchel
     'head.hit_own': ("That's your own head. Carry it in your %s instead.",
                      'Essa é a sua própria cabeça. Carregue-a na sua %s.'),
     # the company's things used at nothing they work on: what they are for. %1$s the Separation Chair, %2$s the saw
     'item.air.jar': ('A jar goes in the %1$s, or your off hand with the %2$s.',
-                     'Um pote vai na %1$s, ou na mão secundária com a %2$s.'),
-    'item.air.goggles': ("Goggles go in the %s, or on a set-down head's jar.",
-                         'Os óculos vão na %s, ou no pote de uma cabeça pousada.'),
-    'item.air.collar': ('The collar goes in the %s, with a jar and goggles.',
-                        'A câmera vai na %s, com um pote e óculos.'),
+                     'Pote na %1$s ou na mão secundária com a %2$s.'),
+    'item.air.goggles': ("Fit goggles in the %s or on a jarred head on the ground.",
+                         'Ponha os óculos na %s ou num pote com cabeça no chão.'),
+    'item.air.collar': ('Load the Collar Cam, jar and goggles into the %s.',
+                        'Ponha a Câmera de Colar, o pote e os óculos na %s.'),
     # %s the Assembly Gantry
     'item.air.mecha': ('Frames and mecha modules go in the %s.', 'Estruturas e módulos de mecha vão no %s.'),
     # a jar module: %s the jar menu key; or, with a head on, %s the Separation Chair
@@ -36,44 +36,44 @@ REFUSALS = {
     'item.air.module_body': ("Modules fit a head's jar. Get separated at the %s first.",
                              'Módulos vão no pote de uma cabeça. Separe-se na %s primeiro.'),
     # %1$s Relay Goggles, %2$s Collar Cam
-    'item.air.shard': ('Craft it with %1$s or a %2$s; its twin goes to the other.',
-                       'Combine com %1$s ou uma %2$s; o gêmeo vai para o outro.'),
+    'item.air.shard': ('Craft one shard with %1$s and its twin with a %2$s.',
+                       'Combine um fragmento com %1$s e o outro com a %2$s.'),
     'item.air.embalm': ('Use it on a host body to keep it fresh.', 'Use num corpo hospedeiro para mantê-lo fresco.'),
     'item.air.lace': ('Use it on a host body at 50%% sync or more.', 'Use num corpo hospedeiro com 50%% de sincronia ou mais.'),
     'item.air.saw': ('Use the saw on a creature worn down to half its health or less.',
                      'Use a serra numa criatura com metade da vida ou menos.'),
-    'item.air.wrench': ("Use the wrench on one of the company's machines.", 'Use a chave numa das máquinas da empresa.'),
+    'item.air.wrench': ("Use the wrench on the sending Tesla Node, then the receiver.", 'Use a chave no Nó de Tesla que envia e depois no que recebe.'),
     # Saline Bottle or Glass Patch with the head on: %s the item
     'item.air.head_on': ('Your head is on. %s is for a head in a jar.', 'Sua cabeça está no lugar. %s é para uma cabeça no pote.'),
     # a body tool used on another player: %s the item
     'item.on_colleague': ("Colleagues aren't specimens. Use the %s on a creature.",
                           'Colegas não são espécimes. Use %s numa criatura.'),
     # a head plugged into a Neural Socket clicked (sneak with the jar menu key unplugs it)
-    'socket.hands': ('Plugged into the socket. Sneak with the jar menu key to unplug first.',
-                     'Conectado ao soquete. Agache com a tecla do menu do pote para sair.'),
+    'socket.hands': ('To unplug, sneak and press the jar menu key.',
+                     'Para sair do soquete, agache e aperte a tecla do menu do pote.'),
 }
 
 # id (after 'warning.headinajar.'): (en, pt)
 WARNINGS = {
     # a jar (bare, on a host, in a socket or cockpit) knocked: %1$s glass left, of %2$s, %3$s the Glass Patch
-    'jar.glass_hit': ('Glass hit: %1$s/%2$s left. A %3$s mends it.',
-                      'Vidro: restam %1$s/%2$s. Um %3$s conserta.'),
-    'jar.glass_low': ('Glass %1$s/%2$s: deadly. Flee, then a %3$s.',
-                      'Vidro %1$s/%2$s: mortal. Fuja e use um %3$s.'),
+    'jar.glass_hit': ('Glass cracked. %1$s/%2$s left. Use a %3$s.',
+                      'Vidro trincado. %1$s/%2$s. Use um %3$s.'),
+    'jar.glass_low': ('Glass %1$s/%2$s! Take cover. Use a %3$s.',
+                      'Vidro %1$s/%2$s! Fuja e use um %3$s.'),
     # no glass left, and the hits now go to the head itself: %s the Life Support Cradle
-    'jar.glass_gone': ('No glass left: every hit now is real. Get away, then rest in a %s.',
-                       'Sem vidro: cada golpe é de verdade. Fuja; descanse num %s.'),
+    'jar.glass_gone': ('No glass left. Hits now cost health. Shelter in a %s.',
+                       'Sem vidro, cada golpe tira vida. Proteja-se num %s.'),
     # the owner's placed head, out in the world: %1$s/%2$s glass, %3$s the Head Satchel
-    'head.hit': ('Head hit: glass %1$s/%2$s. Fetch it: %3$s.',
-                 'Cabeça atingida: vidro %1$s/%2$s. Use a %3$s.'),
-    'head.burning': ('Head burning: glass %1$s/%2$s. Fetch it: %3$s.',
-                     'Cabeça no fogo: vidro %1$s/%2$s. Use a %3$s.'),
+    'head.hit': ('Head hit. Glass %1$s/%2$s. Use your %3$s.',
+                 'Cabeça atingida. Vidro %1$s/%2$s. Use a %3$s.'),
+    'head.burning': ('Head on fire! Glass %1$s/%2$s. Use a %3$s.',
+                     'Cabeça no fogo! Vidro %1$s/%2$s. Use a %3$s.'),
     # the mecha around a pilot destroyed: %1$s the mecha, %2$s/%3$s glass, %4$s the Glass Patch
-    'mecha.wrecked': ("%1$s wrecked, you're clear. Glass %2$s/%3$s.",
-                      '%1$s destruído; ejetado. Vidro %2$s/%3$s.'),
+    'mecha.wrecked': ("%1$s wrecked. Pilot ejected. Glass %2$s/%3$s.",
+                      '%1$s destruído. Ejeção. Vidro %2$s/%3$s.'),
     # a print finished while its owner had their head on (or was out in another body): %s the Body Printer
-    'printer.body_waits': ('New body ready; you have one on. It waits in the %s.',
-                           'Corpo novo pronto, mas você já usa um. Espera na %s.'),
+    'printer.body_waits': ('New body ready. Return to your jar to collect it from the %s.',
+                           'Corpo pronto. Volte ao pote para retirá-lo da %s.'),
 }
 
 # (key, en, pt)
@@ -118,16 +118,16 @@ LANG = [
 # that may not be installed, and are left out of the handbook)
 CREATURES = {
     'spider': ('Spider', 'Aranha'), 'cave_spider': ('Cave Spider', 'Aranha-das-cavernas'), 'enderman': ('Enderman', 'Enderman'),
-    'rabbit': ('Rabbit', 'Coelho'), 'strider': ('Strider', 'Lavagante'), 'phantom': ('Phantom', 'Phantom'), 'bat': ('Bat', 'Morcego'),
+    'rabbit': ('Rabbit', 'Coelho'), 'strider': ('Strider', 'Marchador'), 'phantom': ('Phantom', 'Espectro'), 'bat': ('Bat', 'Morcego'),
     'dolphin': ('Dolphin', 'Golfinho'), 'horse': ('Horse', 'Cavalo'), 'camel': ('Camel', 'Camelo'), 'donkey': ('Donkey', 'Burro'),
-    'mule': ('Mule', 'Mula'), 'breeze': ('Breeze', 'Breeze'), 'squid': ('Squid', 'Lula'), 'cod': ('Cod', 'Bacalhau'),
+    'mule': ('Mule', 'Mula'), 'breeze': ('Breeze', 'Vórtice'), 'squid': ('Squid', 'Lula'), 'cod': ('Cod', 'Bacalhau'),
     'salmon': ('Salmon', 'Salmão'), 'drowned': ('Drowned', 'Afogado'), 'tropical_fish': ('Tropical Fish', 'Peixe-tropical'),
     'iron_golem': ('Iron Golem', 'Golem de ferro'), 'turtle': ('Turtle', 'Tartaruga'), 'blaze': ('Blaze', 'Blaze'),
     'magma_cube': ('Magma Cube', 'Cubo de magma'), 'slime': ('Slime', 'Slime'), 'wither_skeleton': ('Wither Skeleton', 'Esqueleto Wither'),
     'cat': ('Cat', 'Gato'), 'ocelot': ('Ocelot', 'Jaguatirica'), 'glow_squid': ('Glow Squid', 'Lula-brilhante'), 'wolf': ('Wolf', 'Lobo'),
     'hoglin': ('Hoglin', 'Hoglin'), 'guardian': ('Guardian', 'Guardião'), 'elder_guardian': ('Elder Guardian', 'Guardião-ancião'),
     'creeper': ('Creeper', 'Creeper'), 'axolotl': ('Axolotl', 'Axolote'), 'chicken': ('Chicken', 'Galinha'),
-    'villager': ('Villager', 'Aldeão'), 'ender_dragon': ('Ender Dragon', 'Dragão do Ender'), 'warden': ('Warden', 'Warden'),
+    'villager': ('Villager', 'Aldeão'), 'ender_dragon': ('Ender Dragon', 'Dragão do Ender'), 'warden': ('Warden', 'Sentinela'),
     'wither': ('Wither', 'Wither'),
 }
 

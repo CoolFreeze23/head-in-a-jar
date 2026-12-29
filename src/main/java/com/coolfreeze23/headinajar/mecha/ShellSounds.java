@@ -3,9 +3,8 @@ package com.coolfreeze23.headinajar.mecha;
 import java.util.Map;
 
 /**
- * The shells' clip sounds (the Rover, the Spider Walker): neither has a sound set of its own, so each clip sound plays
- * the nearest of the machines' events, or an alias of one under a subtitle of its own (HopperSounds.ALIASES). Kept apart
- * from the client that plays them so the table can be checked on the server.
+ * Maps shell clip sounds to shared mecha events or aliases with shell-specific subtitles. Keep this table
+ * independent of the client so server tests can check it.
  */
 public final class ShellSounds {
     /** The Rover's clip sounds, by what each borrows from the Hopper's and the Wheelhouse's sets. */

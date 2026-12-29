@@ -9,19 +9,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The genes a body carries: the serums injected into it and any mutations. Saved on the body (a player in BODY/LINKED
- * form, a Headless Body, a host, a mecha). The same gene twice works at 50%, a third copy at 25%, then not at all.
+ * A body's stored serums and mutations. Successive serum copies of a gene contribute 100%, 50%,
+ * then 25% of their individual potency. Later copies add nothing. Mutations and temporary grafts
+ * contribute separately at full strength.
  */
 public final class GeneSet {
     public static final Codec<GeneSet> CODEC = RecordCodecBuilder.create(i -> i.group(
             Serum.CODEC.listOf().optionalFieldOf("serums", List.of()).forGetter(s -> s.serums),
             Codec.STRING.listOf().optionalFieldOf("mutations", List.of()).forGetter(s -> s.mutations.stream().map(Gene::id).toList()),
-            // Fleece (0.6.2): how far the fleece has grown back (ticks; grown at GeneNumbers.FLEECE_REGROW) and its dye
-            // colour; both optional, so older saves read as a bare, white fleece
+            // Older saves start with zero fleece growth and white dye.
             Codec.INT.optionalFieldOf("fleece", 0).forGetter(s -> s.fleece),
             Codec.INT.optionalFieldOf("fleece_colour", 0).forGetter(s -> s.fleeceColour),
-            // Patina (0.8.4): ticks the carrier has gone unhurt (capped at four days); optional, so an older save reads
-            // as none, and a set with none saves and syncs exactly as before (an older client ignores the key)
+            // Patina counts unhurt ticks. Omit zero to preserve the older save and sync format.
             Codec.INT.optionalFieldOf("patina", 0).forGetter(s -> s.patina)
     ).apply(i, (serums, mutations, fleece, colour, patina) -> {
         GeneSet set = new GeneSet();
@@ -43,7 +42,7 @@ public final class GeneSet {
     public Gene graft;
     /** Fleece: ticks of regrowth (fleeced from {@link GeneNumbers#FLEECE_REGROW}) and the fleece's dye colour id. */
     public int fleece, fleeceColour;
-    /** Patina: ticks gone unhurt while carrying it (a level a day, {@code copper.CopperGenes}); any damage sets it to 0. */
+    /** Patina: ticks gone unhurt while carrying it (a level a day, {@link CopperGenes}); any damage sets it to 0. */
     public int patina;
     private Map<Gene, Float> cache;
     private List<Gene> activeGenes;
@@ -80,8 +79,7 @@ public final class GeneSet {
         fleece = 0;
         fleeceColour = 0;
         patina = 0;
-        cache = null;
-        activeGenes = null;
+        changed();
     }
 
     public void changed() {
@@ -97,8 +95,7 @@ public final class GeneSet {
         fleece = other.fleece;
         fleeceColour = other.fleeceColour;
         patina = other.patina;
-        cache = null;
-        activeGenes = null;
+        changed();
     }
 
     /** Each gene's working strength (0-1+), after stacking. */

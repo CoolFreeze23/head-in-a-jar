@@ -18,12 +18,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * The Secondment Collar's 2 x 3 x 2 px broth canister, with its sight glass facing out. It follows the bayonet
- * when there is one. On a fixed seat it stands on the back lip or, where the back is obstructed, a side bracket.
- * <p>
- * The art's sheet {@link #SHEET} (16 x 16) holds the four steps as vanilla box UV blocks of 8 x 5 at (0, 0), (8, 0),
- * (0, 5) and (8, 5); the sight glass is each box's whole +z face (u 6-8, v 2-5), the ring's back. Should the sheet be
- * missing from the resources (a pack that drops it), a plain copper stand-in is drawn (chosen once each resource load).
+ * Mounts the Secondment Collar's 2 x 3 x 2 pixel canister with the sight glass facing out. Follow the
+ * bayonet or use the seat's back or side bracket. The 16 x 16 sheet holds four 8 x 5 box UV layouts. The
+ * glass occupies the +Z face. Use plain copper if a resource pack omits the sheet.
  */
 public final class CollarCanister {
     public static final ResourceLocation SHEET = HeadInAJar.id("textures/entity/secondment_canister.png");
@@ -95,8 +92,8 @@ public final class CollarCanister {
 
     private static void bake() {
         artSheet = Minecraft.getInstance().getResourceManager().getResource(SHEET).isPresent();
-        parts = new ModelPart[4];
-        for (int s = 0; s < 4; s++) {
+        parts = new ModelPart[STEPS.length];
+        for (int s = 0; s < parts.length; s++) {
             int u = artSheet ? STEPS[s][0] : 0, v = artSheet ? STEPS[s][1] : 0;
             parts[s] = part(u, v);
         }
@@ -106,7 +103,7 @@ public final class CollarCanister {
     static void render(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity host, JarRenderer.Shape shape,
                        boolean ring, int step, float twist) {
         if (parts == null) bake();
-        ModelPart part = parts[Math.max(0, Math.min(3, step))];
+        ModelPart part = parts[Math.max(0, Math.min(parts.length - 1, step))];
         Mount mount = mount(host, shape, ring);
         pose.pushPose();
         if (ring) {

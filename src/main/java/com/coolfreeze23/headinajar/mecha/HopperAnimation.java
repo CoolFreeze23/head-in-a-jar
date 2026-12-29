@@ -11,11 +11,9 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Which clip an animated mecha (the Hopper, the Bulwark) plays, and at which tick, chosen every frame from the mecha's
- * synced state alone (and what this client measures of its motion): never a one-shot trigger that a player arriving
- * later would miss. The clips' names and lengths are the frame's ({@link MechaRig}). Six controllers, in the model's
- * order: {@code main} (the whole machine), {@code cockpit} (board and boot over it), {@code unboard}, {@code arm_l} and
- * {@code arm_r} (the arm verbs), {@code hit} (the flinch). Later ones win on the bones they key.
+ * Chooses a clip and tick from synced state and measured motion so late arrivals see the same action.
+ * Each {@link MechaRig} supplies clip names and lengths. Controllers run in model order, with later
+ * controllers taking priority on shared bones. Wheels add steering and flying frames add banking.
  */
 public final class HopperAnimation {
     /** A clip at a tick, entered with a blend of so many ticks. */
@@ -108,8 +106,6 @@ public final class HopperAnimation {
         return rig != null ? rig : MechaRig.HOPPER;
     }
 
-    // --- choosing ---------------------------------------------------------------------------------------------------
-
     /**
      * A machine nobody is in and nothing is happening to: no build, no eject or getting out still playing, not hurt,
      * venting or dying. It shows the parked pose and runs nothing.
@@ -124,9 +120,13 @@ public final class HopperAnimation {
         return !(boarded < -1 && now + boarded < rig.clip("shutdown").length() + UNBOARD + 10);
     }
 
-    /** The idle tic's place in its cycle: every 250-300 ticks, fixed per machine so every client shows it at once. */
+    private static int ticCycle(MechaEntity m) {
+        return 250 + Math.floorMod(m.getId(), 50);
+    }
+
+    /** The idle tic's place in its cycle: every 250-299 ticks, fixed per machine so every client shows it at once. */
     static double ticPhase(MechaEntity m, double now) {
-        int cycle = 250 + Math.floorMod(m.getId(), 50);
+        int cycle = ticCycle(m);
         return ((now + m.getId() * 37L) % cycle + cycle) % cycle;
     }
 
@@ -205,12 +205,8 @@ public final class HopperAnimation {
         if (v.airTicks > 3) return at(rig, "fall", now, 3);
         if (rig.has("jump") && v.jumpAt >= 0 && now - v.jumpAt < rig.clip("jump").length() && !m.onGround()) return at(rig, "jump", now - v.jumpAt, 1);
         // the landing's weight is the server's (synced), so everyone, a late arrival too, sees the same landing
-        long land = m.landAt();
-        if (land >= 0) {
-            MechaRig.Clip clip = rig.clip((land & 1) == 1 ? "land_heavy" : "land");
-            double t = now - land / 2;
-            if (t >= 0 && t < clip.length()) return new Choice(clip, t, 1);
-        }
+        Choice landing = landing(m, rig, now);
+        if (landing != null) return landing;
         if (v.speed > HopperView.WALKING) {
             if (m.battery() <= 0) return at(rig, "limp", v.limpPhase(), 4);
             // badly damaged: the same pace as the walk with one leg dragged (authored at the walk's speed: its phase)
@@ -232,13 +228,22 @@ public final class HopperAnimation {
         return at(rig, "idle", now, 5);
     }
 
+    /** Walkers and wheeled frames receive the same packed landing time and heavy-landing bit. */
+    private static Choice landing(MechaEntity m, MechaRig rig, double now) {
+        long land = m.landAt();
+        if (land < 0) return null;
+        MechaRig.Clip clip = rig.clip((land & 1) == 1 ? "land_heavy" : "land");
+        double t = now - land / 2;
+        return t >= 0 && t < clip.length() ? new Choice(clip, t, 1) : null;
+    }
+
     /**
      * The idle tic's clip: a frame with a mirrored tic ({@code idle_tic_r}, the Chimera's other forearm) plays it every
      * other time, the same on every client.
      */
     static String ticClip(MechaEntity m, MechaRig rig, double now) {
         if (!rig.has("idle_tic_r")) return "idle_tic";
-        int cycle = 250 + Math.floorMod(m.getId(), 50);
+        int cycle = ticCycle(m);
         long n = (long) Math.floor((now + m.getId() * 37L) / cycle);
         return Math.floorMod(n + m.getId(), 2) == 1 ? "idle_tic_r" : "idle_tic";
     }
@@ -266,12 +271,8 @@ public final class HopperAnimation {
                 return at(rig, "rush_end", t - Wheelhouse.WINDUP - Wheelhouse.BOOST_TICKS, 2);
             }
         }
-        long land = m.landAt();
-        if (land >= 0) {
-            MechaRig.Clip clip = rig.clip((land & 1) == 1 ? "land_heavy" : "land");
-            double t = now - land / 2;
-            if (t >= 0 && t < clip.length()) return new Choice(clip, t, 1);
-        }
+        Choice landing = landing(m, rig, now);
+        if (landing != null) return landing;
         Wheels.Drive drive = Wheels.drive(rig.wheels, w, now, m.battery() <= 0, rushing, rig::has);
         if (drive != null) return at(rig, drive.clip(), drive.tick(), drive.blend());
         if (boarded >= 0 && now - boarded < BOOT_END) {
@@ -481,9 +482,10 @@ public final class HopperAnimation {
         if (Siege.rooted(m)) return null;
         MechaRig rig = rig(m);
         // a frame with one tool has no right arm's clips
-        if (!rig.has("dry_fire" + suffix(side))) return null;
+        String dryName = "dry_fire" + suffix(side);
+        if (!rig.has(dryName)) return null;
         long dry = m.dryAt();
-        MechaRig.Clip dryClip = rig.clip("dry_fire" + suffix(side));
+        MechaRig.Clip dryClip = rig.clip(dryName);
         if (dry >= 0 && (dry & 1) == side && now - dry / 2 < dryClip.length()) return new Choice(dryClip, now - dry / 2, 1);
         boolean held = (m.armsShown() & (1 << side)) != 0;
         Verb verb = verb(m.arm(side));
@@ -519,10 +521,8 @@ public final class HopperAnimation {
         long ram = m.ramAt();
         if (ram >= 0 && rig.has("rush_ram") && now - ram < rig.clip("rush_ram").length()) return at(rig, "rush_ram", now - ram, 0);
         if (m.hurtTime <= 0) return null;
-        return at(rig(m), "hurt", 10 - m.hurtTime + (now - Math.floor(now)), 0);
+        return at(rig, "hurt", 10 - m.hurtTime + (now - Math.floor(now)), 0);
     }
-
-    // --- the controllers ------------------------------------------------------------------------------------------
 
     /** Registers the controllers (client and server; only the client ever runs them). */
     public static void register(MechaEntity m, AnimatableManager.ControllerRegistrar controllers) {

@@ -75,7 +75,9 @@ public final class Pets {
 
     /** Whether a fox on a detail is fetching (it may hold an item in its mouth: the rules' no-pickup rule excepts it). */
     public static boolean fetching(Mob mob) {
-        return mob instanceof Fox && Workforce.data(mob) != null && Workforce.data(mob).state == WorkerData.State.DETAIL;
+        if (!(mob instanceof Fox)) return false;
+        WorkerData worker = Workforce.data(mob);
+        return worker != null && worker.state == WorkerData.State.DETAIL;
     }
 
     /**
@@ -87,7 +89,7 @@ public final class Pets {
         Pet pet = PETS.computeIfAbsent(mob, k -> new Pet());
         long now = mob.level().getGameTime();
         if (mob instanceof Cat || mob instanceof Ocelot) {
-            creepers(mob, p, pet, now);
+            creepers(p, pet, now);
             return false;
         }
         if (mob instanceof Wolf wolf) return wolf(wolf, d, p, pet, now);
@@ -97,7 +99,7 @@ public final class Pets {
     }
 
     /** Creepers near you lose interest and back off, once a second (vanilla's creepers already avoid cats within 6). */
-    private static void creepers(Mob cat, ServerPlayer p, Pet pet, long now) {
+    private static void creepers(ServerPlayer p, Pet pet, long now) {
         if (now - pet.creepers < 20) return;
         pet.creepers = now;
         for (Creeper c : p.serverLevel().getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(CREEPER_OFF))) {
@@ -202,7 +204,10 @@ public final class Pets {
             pet.item = null;
             return false;
         }
-        ItemEntity item = pet.item == null ? null : fox.level() instanceof ServerLevel l && l.getEntity(pet.item) instanceof ItemEntity ie ? ie : null;
+        ItemEntity item = null;
+        if (pet.item != null && fox.level() instanceof ServerLevel level && level.getEntity(pet.item) instanceof ItemEntity cached) {
+            item = cached;
+        }
         if (item == null || !item.isAlive() || item.distanceToSqr(p) > 16 * 16) {
             pet.item = null;
             item = look(fox, p, pet, now);

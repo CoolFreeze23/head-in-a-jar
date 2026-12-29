@@ -11,7 +11,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,10 +21,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * An electromagnetic pulse: breaks neuro-links (unless the Collar Cam has Shielded Housing), drains jars and mecha, and
- * knocks turrets offline. Thrown as an EMP Grenade.
- */
+/** An EMP Grenade drains jars and mecha, disables turrets and breaks links without Shielded Housing. */
 public final class Emp {
     public static final double RADIUS = 8;
 

@@ -2,8 +2,10 @@ package com.coolfreeze23.headinajar.staff;
 
 import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.Config;
+import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.DoloresVoice;
 import com.coolfreeze23.headinajar.block.Operations;
+import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.fx.Fx;
 import com.coolfreeze23.headinajar.host.HostData;
@@ -67,7 +69,7 @@ public final class Promotion {
     public static final double WATCH = 16, HEAR = 24, LEASH = 16;
     /** A seconded Team Lead is promoted from the roster only within this many blocks of its clock. */
     public static final double ROSTER_REACH = 8;
-    /** Morale for each member of staff that watched to the end (Chapter 3's table). */
+    /** Morale bonus for each colleague who watched the entire ceremony. */
     public static final int WATCHED = 5;
     /** How far the candidate's head dips at the nod, in degrees. */
     public static final float NOD_PITCH = 20;
@@ -171,7 +173,7 @@ public final class Promotion {
         else if (SawTable.rank(offhand) < SawTable.needs(mob)) {
             reason = SawTable.needs(mob) >= 3 ? "saw.jar_small.executive" : "saw.jar_small.reinforced";
             args = new Object[]{type.getDescription()};
-        } else reason = gate(player, mob, d == null ? null : d.clock == null ? null : d.clock.pos());
+        } else reason = gate(player, mob, d.clock == null ? null : d.clock.pos());
         if (reason == null) return null;
         Refusals.deny(player, StaffShake.at(mob), reason, args);
         return reason;
@@ -194,8 +196,8 @@ public final class Promotion {
     public static java.util.function.BiPredicate<Level, BlockPos> striking = (level, pos) -> false;
 
     /**
-     * The Roster's Promote on a seconded Team Lead (book line 2336), pressed by {@code player} at {@code clock}'s screen.
-     * Returns whether anything happened (a refusal counts).
+     * Handle Promote on the Time Clock roster for a seconded Team Lead.
+     * A refusal also counts as a handled request.
      */
     public static boolean fromRoster(ServerPlayer player, com.coolfreeze23.headinajar.block.TimeClockBlockEntity clock, Mob mob) {
         return RosterPromotion.press(player, clock, mob);
@@ -233,7 +235,11 @@ public final class Promotion {
     }
 
     static void note(Ceremony c, String what) {
-        HISTORY.add(c.level.getGameTime() + " " + c.candidate + " " + what);
+        note(c.level, c.candidate, what);
+    }
+
+    static void note(ServerLevel level, UUID candidate, String what) {
+        HISTORY.add(level.getGameTime() + " " + candidate + " " + what);
         if (HISTORY.size() > 256) HISTORY.remove(0);
     }
 
@@ -385,12 +391,12 @@ public final class Promotion {
         }
         if (c.roster) return RosterPromotion.commit(c, mob, player);
         ItemStack jar = player.getOffhandItem();
-        InteractionHand sawHand = player.getMainHandItem().getItem() instanceof SurgicalSawItem ? InteractionHand.MAIN_HAND : null;
+        boolean holdingSaw = player.getMainHandItem().getItem() instanceof SurgicalSawItem;
         if (!(jar.getItem() instanceof LifeSupportJarItem) || SawTable.rank(jar) < SawTable.needs(mob)) {
             cancel(c, "jar");
             return false;
         }
-        if (sawHand == null) {
+        if (!holdingSaw) {
             cancel(c, "saw");
             return false;
         }
@@ -405,7 +411,7 @@ public final class Promotion {
         // the stored creature is no longer on the workforce (its record would otherwise carry its worker data)
         net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, head, tag -> {
             net.minecraft.nbt.CompoundTag attached = tag.getCompound("Entity").getCompound(Staff.ATTACHED);
-            attached.remove(com.coolfreeze23.headinajar.HeadInAJar.MOD_ID + ":worker");
+            attached.remove(HeadInAJar.MOD_ID + ":worker");
             if (attached.isEmpty()) tag.getCompound("Entity").remove(Staff.ATTACHED);
         });
         StaffFile file = Staff.of(mob);
@@ -434,7 +440,7 @@ public final class Promotion {
             com.coolfreeze23.headinajar.feedback.Sanitary.puff(level, neck.x, neck.y, neck.z);
         });
         Fx.send(level, Fx.of(Fx.HOST_CUT, neck, player.getEyePosition(), player.getId(), mob.getId(), whole ? 1 : CUT_BODY_KEPT));
-        player.getItemInHand(sawHand).hurtAndBreak(1, player, sawHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+        player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         jar.consume(1, player);
         com.coolfreeze23.headinajar.form.FormActions.give(player, head);
         if (whole) {
@@ -461,13 +467,18 @@ public final class Promotion {
             com.coolfreeze23.headinajar.body.BodyServer.later(level, 30, () -> player.displayClientMessage(Component.translatable("message.headinajar.promotion.body", name), true));
         }
         com.coolfreeze23.headinajar.genetics.Directory.file(player, mob.getType(), com.coolfreeze23.headinajar.genetics.Directory.Stamp.JARRED);
+        recordPromotion(c, player);
+        return true;
+    }
+
+    /** Both the saw and the roster award the same advancement and memo after committing. */
+    static void recordPromotion(Ceremony c, ServerPlayer player) {
         Advance.grant(player, "promoted");
         // the advancement also asks for a Board Meeting: one already held counts
-        var board = player.server.getAdvancements().get(com.coolfreeze23.headinajar.HeadInAJar.id("board_meeting"));
+        var board = player.server.getAdvancements().get(HeadInAJar.id("board_meeting"));
         if (board != null && player.getAdvancements().getOrStartProgress(board).isDone()) Advance.grant(player, "board_meeting");
-        com.coolfreeze23.headinajar.clarity.Memos.send(player, com.coolfreeze23.headinajar.clarity.Memos.Memo.PROMOTION);
+        Memos.send(player, Memos.Memo.PROMOTION);
         note(c, "commit");
-        return true;
     }
 
     /** {@code Fx.HOST_CUT}'s argument for a cut into a jar that keeps the body (an older game reads it as "into a jar"). */

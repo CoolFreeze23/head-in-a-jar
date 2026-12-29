@@ -55,7 +55,7 @@ public final class FxManager {
         }
     }
 
-    /** Runs {@code run} on the client tick {@code ticks} from now. */
+    /** Runs {@code run} after {@code delay} client ticks. */
     public static void later(int delay, Runnable run) {
         LATER.add(new Later(ticks + delay, run));
     }
@@ -104,7 +104,7 @@ public final class FxManager {
         }
     }
 
-    /** The laser's two beams, one per eye, converging on the hit and narrowing to nothing over 6 ticks. */
+    /** One beam per eye converges on the hit point and narrows over seven ticks. */
     public static void render(Beams.Frame f) {
         var level = Minecraft.getInstance().level;
         if (level == null) return;
@@ -120,11 +120,11 @@ public final class FxManager {
             side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
             var mc = Minecraft.getInstance();
             boolean me = shooter == mc.player && mc.options.getCameraType().isFirstPerson();
-            Beams.Ribbon look2 = new Beams.Ribbon(FxColors.WET_DARK, FxColors.WET_PALE, w, w, 1 - u * 0.5f, age * 0.2f);
+            Beams.Ribbon beam = new Beams.Ribbon(FxColors.WET_DARK, FxColors.WET_PALE, w, w, 1 - u * 0.5f, age * 0.2f);
             for (int s = -1; s <= 1; s += 2) {
                 // from the goggle lenses; for the doer, from the lower corners of the view
                 Vec3 from = me ? eye.add(look.scale(0.4)).add(side.scale(0.22 * s)).subtract(0, 0.25, 0) : eye.add(side.scale(0.11 * s)).add(look.scale(0.18));
-                Beams.ribbon(f, new Vec3[]{from, from.lerp(l.hit, 0.5), l.hit}, look2, null);
+                Beams.ribbon(f, new Vec3[]{from, from.lerp(l.hit, 0.5), l.hit}, beam, null);
             }
         }
     }

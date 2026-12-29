@@ -186,9 +186,8 @@ public final class Network {
     }
 
     /**
-     * 0.8.4: a player's head size (0 full, 1 downsized), which the jar sync's fixed layout cannot carry. Optional: a game
-     * without it still connects and draws every head full size; the server sends it beside every jar sync, only where the
-     * channel is open (a 0.8.3 server never sends one, and nothing there is downsized).
+     * Optional head size (0 full, 1 downsized) keeps the fixed jar sync layout compatible with older clients.
+     * Send it on tracking, size changes and forced refreshes. Peers without the channel draw full-size heads.
      */
     public record HeadSize(int entityId, byte size) implements CustomPacketPayload {
         public static final Type<HeadSize> TYPE = new Type<>(HeadInAJar.id("head_size"));
@@ -340,30 +339,31 @@ public final class Network {
     public static void action(ServerPlayer player, JarAction msg) {
         JarState state = player.getData(ModRegistry.JAR_STATE);
         // a press of the ability key that is also sprint: when no gene answers it, it was a sprint and nothing is said
-        boolean sprintToo = msg.action() == Action.ABILITY_SHARED;
-        if (msg.action() == Action.ABILITY_SHARED) {
+        Action action = msg.action();
+        boolean sprintToo = action == Action.ABILITY_SHARED;
+        if (sprintToo) {
             com.coolfreeze23.headinajar.form.SharedKey.pressed(player);
-            msg = new JarAction(Action.ABILITY);
+            action = Action.ABILITY;
         }
-        if (msg.action() == Action.SWAP) {
+        if (action == Action.SWAP) {
             // body to head at any signal (if allowed), head to body only on a good signal
-            if (state.form() == com.coolfreeze23.headinajar.form.Form.LINKED) {
+            if (state.form() == Form.LINKED) {
                 if (!com.coolfreeze23.headinajar.form.NeuroLink.manualUnlinkAllowed()) {
                     com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "swap.unlink_disabled");
                 } else if (!FormActions.linkedToJar(player)) {
                     com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "swap.no_head");
                 }
-            } else if (state.form() == com.coolfreeze23.headinajar.form.Form.JAR) {
+            } else if (state.form() == Form.JAR) {
                 FormActions.jarToLinked(player);
-            } else if (state.form() == com.coolfreeze23.headinajar.form.Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
+            } else if (state.form() == Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
                 // in the cockpit the swap key opens the Cargo Hold
                 mecha.openCargo(player);
-            } else if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED) {
+            } else if (state.form() == Form.HOSTED) {
                 com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.host.HostEvents.GET_DOWN);
             }
             return;
         }
-        if (msg.action() == Action.DRIVE) {
+        if (action == Action.DRIVE) {
             String result = FormActions.drive(player);
             // the tip-over line names the drive key as it is bound
             if (result != null) player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
@@ -371,14 +371,15 @@ public final class Network {
                     net.minecraft.network.chat.Component.keybind("key.headinajar.drive")), true);
             return;
         }
-        boolean power = msg.action() == Action.ABILITY || msg.action() == Action.SECONDARY;
-        int which = msg.action() == Action.SECONDARY ? 1 : 0;
-        if (power && (state.form() == com.coolfreeze23.headinajar.form.Form.BODY || state.form() == com.coolfreeze23.headinajar.form.Form.LINKED)) {
+        boolean secondary = action == Action.SECONDARY;
+        boolean power = action == Action.ABILITY || secondary;
+        int which = secondary ? 1 : 0;
+        if (power && (state.form() == Form.BODY || state.form() == Form.LINKED)) {
             if (sprintToo && com.coolfreeze23.headinajar.genetics.GeneEffects.actives(player).isEmpty()) return;
             com.coolfreeze23.headinajar.genetics.GeneKeys.press(player, player, which);
             return;
         }
-        if (power && state.form() == com.coolfreeze23.headinajar.form.Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
+        if (power && state.form() == Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
             boolean genes = !com.coolfreeze23.headinajar.genetics.GeneEffects.actives(mecha).isEmpty();
             if (genes && (player.isShiftKeyDown() || com.coolfreeze23.headinajar.mecha.MechaSystems.utilities(mecha).isEmpty())) {
                 com.coolfreeze23.headinajar.genetics.GeneKeys.press(player, mecha, which);
@@ -394,12 +395,12 @@ public final class Network {
                     net.minecraft.network.chat.Component.translatable("block.headinajar.assembly_gantry"));
             return;
         }
-        if (state.form() == com.coolfreeze23.headinajar.form.Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
-            if (msg.action() == Action.EJECT) {
+        if (state.form() == Form.PILOT && player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha) {
+            if (action == Action.EJECT) {
                 com.coolfreeze23.headinajar.mecha.MechaLogic.eject(mecha, player);
                 return;
             }
-            if (msg.action() == Action.JET) {
+            if (action == Action.JET) {
                 String refused = com.coolfreeze23.headinajar.mecha.MechaLogic.jetRefusal(mecha);
                 if (refused != null) com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(mecha), refused,
                         net.minecraft.network.chat.Component.translatable("block.headinajar.assembly_gantry"));
@@ -407,29 +408,28 @@ public final class Network {
                 return;
             }
         }
-        if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && player.getVehicle() instanceof net.minecraft.world.entity.Mob host) {
-            if (msg.action() == Action.ABILITY || msg.action() == Action.SECONDARY) {
+        if (state.form() == Form.HOSTED && player.getVehicle() instanceof net.minecraft.world.entity.Mob host) {
+            if (power) {
                 // a host's own genes answer the keys as a mecha's do: with sneak held, or when the host has no ability there
-                boolean secondary = msg.action() == Action.SECONDARY;
                 var def = com.coolfreeze23.headinajar.host.Hosts.definition(host);
                 boolean ability = def != null && (secondary ? def.secondary() : def.primary()).isPresent();
                 if (!com.coolfreeze23.headinajar.genetics.GeneEffects.actives(host).isEmpty() && (player.isShiftKeyDown() || !ability)) {
-                    com.coolfreeze23.headinajar.genetics.GeneKeys.press(player, host, secondary ? 1 : 0);
+                    com.coolfreeze23.headinajar.genetics.GeneKeys.press(player, host, which);
                 } else {
                     com.coolfreeze23.headinajar.host.HostAbilities.use(player, host, secondary);
                 }
                 return;
             }
         }
-        if (msg.action() == Action.SECONDARY && state.form() == com.coolfreeze23.headinajar.form.Form.JAR) {
+        if (secondary && state.form() == Form.JAR) {
             com.coolfreeze23.headinajar.form.BoardEvents.laser(player);
             return;
         }
         if (!state.form().isJarred()) return;
-        switch (msg.action()) {
+        switch (action) {
             case OPEN_MENU -> FormActions.openMenu(player);
             case ABILITY -> {
-                if (state.form() == com.coolfreeze23.headinajar.form.Form.JAR && state.heldEntity() < 0
+                if (state.form() == Form.JAR && state.heldEntity() < 0
                         && !state.has(com.coolfreeze23.headinajar.module.ModuleType.TELEKINESIS)) {
                     com.coolfreeze23.headinajar.form.BoardEvents.noModule(player, com.coolfreeze23.headinajar.module.ModuleType.TELEKINESIS);
                 } else {
@@ -455,17 +455,20 @@ public final class Network {
         NeuralHandshake.begin(player, host);
     }
 
+    private static HostSync hostSnapshot(net.minecraft.world.entity.Entity host) {
+        var data = com.coolfreeze23.headinajar.host.Hosts.data(host);
+        return new HostSync(host.getId(), data.host, data.freshness, data.sync, data.shell);
+    }
+
     public static void syncHost(net.minecraft.world.entity.Entity host) {
-        var d = com.coolfreeze23.headinajar.host.Hosts.data(host);
-        HostSync msg = new HostSync(host.getId(), d.host, d.freshness, d.sync, d.shell);
+        HostSync msg = hostSnapshot(host);
         if (host.level() instanceof net.minecraft.server.level.ServerLevel level) {
             for (ServerPlayer viewer : level.getChunkSource().chunkMap.getPlayersWatching(host)) send(viewer, msg);
         }
     }
 
     public static void syncHostTo(ServerPlayer viewer, net.minecraft.world.entity.Entity host) {
-        var d = com.coolfreeze23.headinajar.host.Hosts.data(host);
-        send(viewer, new HostSync(host.getId(), d.host, d.freshness, d.sync, d.shell));
+        send(viewer, hostSnapshot(host));
     }
 
     public static void sendNecks(ServerPlayer player) {

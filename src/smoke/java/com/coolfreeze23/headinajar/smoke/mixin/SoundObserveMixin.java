@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Dev-only: every sound the client starts, heard or not (the smoke client is muted). */
+/** Dev-only: record immediate and delayed play requests regardless of client volume. */
 @Mixin(SoundManager.class)
 public class SoundObserveMixin {
     @Inject(method = "play", at = @At("HEAD"))

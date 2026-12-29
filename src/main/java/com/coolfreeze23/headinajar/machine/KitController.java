@@ -14,13 +14,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The kit's seeking controller (the Separation Chair's, generalised). Every frame a {@link Chooser} reads the
- * machine's synced state and names the clip and the tick into it; the controller plays that clip at exactly that tick,
- * never from wherever it happened to start, so a late arrival sees what everyone sees. A choice of null rests the
- * part (the controller stops; GeckoLib returns the bone to its rest pose).
- * <p>
- * Client only (GeckoLib animates what it draws). Code-driven channels never go through a controller: they are written
- * absolutely in the model's {@code setCustomAnimations}.
+ * Each frame, {@link Chooser} selects a clip and tick from the synced machine state. Seeking directly to that tick
+ * keeps late arrivals in sync. A null choice stops the controller and lets GeckoLib return the bone to rest.
+ * <p>This controller runs on the client. The model sets code-driven channels directly in
+ * {@code setCustomAnimations}.
  */
 public class KitController<T extends BlockEntity & GeoAnimatable> extends AnimationController<T> {
     /** A clip and the tick into it (game ticks, 20 a second). */

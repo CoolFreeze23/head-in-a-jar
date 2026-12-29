@@ -26,9 +26,13 @@ final class Workpiece {
         };
     }
 
+    private static Selection cropPatch(SceneBuildingUtil util, BlockPos pos) {
+        return util.select().fromTo(pos.offset(-2, 0, -2), pos.offset(2, 0, 2));
+    }
+
     static Selection section(SceneBuilder scene, SceneBuildingUtil util, String item, BlockPos pos, boolean first) {
         if (item.equals("mecha_harvester")) {
-            var patch = util.select().fromTo(pos.offset(-2, 0, -2), pos.offset(2, 0, 2));
+            var patch = cropPatch(util, pos);
             if (first) {
                 var soil = util.select().fromTo(pos.offset(-2, -1, -2), pos.offset(2, -1, 2));
                 scene.world().setBlocks(soil, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7), false);
@@ -73,7 +77,7 @@ final class Workpiece {
             return 8;
         }
         if (item.equals("mecha_harvester")) {
-            var patch = scene.getScene().getSceneBuildingUtil().select().fromTo(pos.offset(-2, 0, -2), pos.offset(2, 0, 2));
+            var patch = cropPatch(scene.getScene().getSceneBuildingUtil(), pos);
             scene.world().modifyBlocks(patch, s -> s.is(Blocks.WHEAT) && s.getValue(CropBlock.AGE) == 7
                     ? Blocks.WHEAT.defaultBlockState() : s, false);
             return 8;

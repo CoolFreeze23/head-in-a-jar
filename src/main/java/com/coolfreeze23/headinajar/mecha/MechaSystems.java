@@ -3,6 +3,9 @@ package com.coolfreeze23.headinajar.mecha;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.entity.MissileEntity;
+import com.coolfreeze23.headinajar.fx.Fx;
+import com.coolfreeze23.headinajar.fx.HouseSounds;
+import com.coolfreeze23.headinajar.genetics.Directory;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -11,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -38,7 +43,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** The P6 modules that are not arms: passive systems each tick, utility actions on R, and the defensive torso modules. */
+/** Passive mecha systems, utility actions on R, and defensive torso modules. */
 public final class MechaSystems {
     private static final String BIO_FUEL = "headinajar_bio_fuel", FUSION_FUEL = "headinajar_fusion_fuel", REACTIVE = "headinajar_reactive_spent",
             STEALTH_OFF = "headinajar_stealth_off", SCAN = "headinajar_scan", MED_CREDIT = "headinajar_med_credit";
@@ -48,8 +53,6 @@ public final class MechaSystems {
 
     private MechaSystems() {
     }
-
-    // --- every server tick -----------------------------------------------------------------------------
 
     /** Power in and out, heat, and the passive modules. Called by {@link MechaLogic#serverTick}. */
     public static void serverTick(MechaEntity m, Player pilot) {
@@ -162,22 +165,20 @@ public final class MechaSystems {
         return 0;
     }
 
-    /** Whether the hold, or the pilot's pockets, hold one of an item. */
-    static boolean hasInCargo(MechaEntity m, Player pilot, net.minecraft.world.item.Item item) {
-        for (var container : pilot == null ? new net.minecraft.world.Container[]{m.cargo()} : new net.minecraft.world.Container[]{m.cargo(), pilot.getInventory()}) {
-            for (int i = 0; i < container.getContainerSize(); i++) if (container.getItem(i).is(item)) return true;
-        }
-        return false;
+    /** Search the hold before the pilot's inventory, even when both have the item. */
+    static boolean hasInCargo(MechaEntity m, Player pilot, Item item) {
+        return findItem(m.cargo(), item, false) || pilot != null && findItem(pilot.getInventory(), item, false);
     }
 
-    static boolean takeFromCargo(MechaEntity m, Player pilot, net.minecraft.world.item.Item item) {
-        for (var container : pilot == null ? new net.minecraft.world.Container[]{m.cargo()} : new net.minecraft.world.Container[]{m.cargo(), pilot.getInventory()}) {
-            for (int i = 0; i < container.getContainerSize(); i++) {
-                if (container.getItem(i).is(item)) {
-                    container.removeItem(i, 1);
-                    return true;
-                }
-            }
+    static boolean takeFromCargo(MechaEntity m, Player pilot, Item item) {
+        return findItem(m.cargo(), item, true) || pilot != null && findItem(pilot.getInventory(), item, true);
+    }
+
+    private static boolean findItem(Container container, Item item, boolean take) {
+        for (int i = 0; i < container.getContainerSize(); i++) {
+            if (!container.getItem(i).is(item)) continue;
+            if (take) container.removeItem(i, 1);
+            return true;
         }
         return false;
     }
@@ -195,13 +196,13 @@ public final class MechaSystems {
             LivingEntity t = targets.get(i);
             t.hurt(MechaArms.by(m, pilot, net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT), damage);
             Vec3 to = t.getBoundingBox().getCenter();
-            com.coolfreeze23.headinajar.fx.Fx.send(level, com.coolfreeze23.headinajar.fx.Fx.of(com.coolfreeze23.headinajar.fx.Fx.ARM_ARC, from, to,
+            Fx.send(level, Fx.of(Fx.ARM_ARC, from, to,
                     last.getId(), t.getId(), slot + 64 * i));
             from = to;
             last = t;
         }
         if (!targets.isEmpty()) {
-            m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.TESLA_COIL.get(), 1, 0.94f + m.getRandom().nextFloat() * 0.12f);
+            m.playSound(HouseSounds.TESLA_COIL.get(), 1, 0.94f + m.getRandom().nextFloat() * 0.12f);
             m.setHeat(m.heat() + 10);
         }
     }
@@ -212,7 +213,7 @@ public final class MechaSystems {
         for (Entity e : m.getPassengers()) {
             if (e instanceof Player p && p.getHealth() < p.getMaxHealth() * threshold && takeFromCargo(m, pilot, ModRegistry.BIO_GEL.get())) {
                 p.heal(4);
-                m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.MEDICAL.get(), 0.6f, 1.5f);
+                m.playSound(HouseSounds.MEDICAL.get(), 0.6f, 1.5f);
                 m.act(MechaModule.MEDICAL_INJECTOR);
             }
         }
@@ -227,9 +228,13 @@ public final class MechaSystems {
         }
     }
 
-    private static void showOres(MechaEntity m, ServerPlayer pilot) {
+    private static int scanRadius(MechaEntity m) {
         int index = m.indexOf(MechaModule.ORE_SCANNER);
-        int radius = 8 + 16 * (index < 0 ? 50 : m.sliderAt(index)) / 100;
+        return 8 + 16 * (index < 0 ? 50 : m.sliderAt(index)) / 100;
+    }
+
+    private static void showOres(MechaEntity m, ServerPlayer pilot) {
+        int radius = scanRadius(m);
         BlockPos c = m.blockPosition();
         ServerLevel level = m.serverLevel();
         int shown = 0;
@@ -239,8 +244,6 @@ public final class MechaSystems {
             if (++shown > 400) break;
         }
     }
-
-    // --- damage -------------------------------------------------------------------------------------------
 
     /** Reactive Armour and the Energy Shield. Returns the damage left over. */
     public static float absorb(MechaEntity m, DamageSource source, float amount) {
@@ -273,8 +276,6 @@ public final class MechaSystems {
     public static void revealed(MechaEntity m) {
         m.getPersistentData().putInt(STEALTH_OFF, 60);
     }
-
-    // --- utility key --------------------------------------------------------------------------------------
 
     /** The utility modules fitted, in slot order. */
     public static List<MechaModule> utilities(MechaEntity m) {
@@ -334,7 +335,7 @@ public final class MechaSystems {
                 cloud.setOwner(m);
                 level.addFreshEntity(cloud);
                 SMOKE.put(cloud, true);
-                m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.MORTAR.get(), 1, 0.6f);
+                m.playSound(HouseSounds.MORTAR.get(), 1, 0.6f);
             }
             case MISSILE_POD -> {
                 int warhead = m.sliderAt(m.indexOf(MechaModule.MISSILE_POD));
@@ -353,17 +354,17 @@ public final class MechaSystems {
                     fired++;
                 }
                 if (fired == 0) return refuse(m, pilot, mod, 4000);
-                m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.MISSILES.get(), 1.4f, 0.8f);
+                m.playSound(HouseSounds.MISSILES.get(), 1.4f, 0.8f);
             }
             case ORE_SCANNER -> {
-                int radius = 8 + 16 * m.sliderAt(m.indexOf(MechaModule.ORE_SCANNER)) / 100;
+                int radius = scanRadius(m);
                 int cost = 4000 * radius / 8;
                 if (m.battery() < cost) return refuse(m, pilot, mod, cost);
                 m.spend(cost);
                 m.setHeat(m.heat() + 6);
                 m.getPersistentData().putInt(SCAN, 100);
                 showOres(m, pilot);
-                m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.ORE_SCAN.get(), 0.8f, 1.8f);
+                m.playSound(HouseSounds.ORE_SCAN.get(), 0.8f, 1.8f);
             }
             default -> {
                 return false;
@@ -384,8 +385,8 @@ public final class MechaSystems {
                 Component.translatable("blood.headinajar." + blood.name().toLowerCase(java.util.Locale.ROOT)));
         // a creature the pilot's team has never sampled is "Unfiled" (the client's copy of the Staff Directory)
         if (m.level().isClientSide && !(seen instanceof net.minecraft.world.entity.player.Player)
-                && !com.coolfreeze23.headinajar.genetics.Directory.Client.has(com.coolfreeze23.headinajar.genetics.Directory.Stamp.SAMPLED,
-                com.coolfreeze23.headinajar.genetics.Directory.id(seen.getType()))) {
+                && !Directory.Client.has(Directory.Stamp.SAMPLED,
+                Directory.id(seen.getType()))) {
             line.append(", ").append(Component.translatable("hud.headinajar.bio_scan.unfiled").withStyle(net.minecraft.ChatFormatting.YELLOW));
         }
         return line;

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Seu $(l:headinajar:staffing/grades)líder$(/l) vivo$()$(br2)Serra Cirúrgica na mão principal. Na outra, um pote vazio que comporte a cabeça. Use a serra.$(br2)Dispensa-se a meia vida. Ele concordou. Slimes e afins vão inteiros."
+      "text": "$(l)Seu $(l:headinajar:staffing/grades)líder$(/l) vivo$()$(br2)Serra Cirúrgica na mão principal. Na outra, um pote vazio que comporte a cabeça. Use a serra.$(br2)Não precisa ferir o candidato. Ele aceitou. Slimes e afins vão inteiros."
     },
     {
       "type": "patchouli:text",

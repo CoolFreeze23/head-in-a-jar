@@ -4,7 +4,9 @@
 
 Confira o que cada mod acrescenta e quais versões são compatíveis.
 
-Nenhum é necessário. Cada integração só liga quando o mod dela está presente.
+[Instale o Head in a Jar 0.8.6](../../../README.pt-BR.md#instalação) no Minecraft Java 1.21.1 com **Java 21**, **NeoForge 21.1.206 ou mais recente** e **GeckoLib 4.9.3 ou uma versão 4.x mais recente**. Testamos o NeoForge 21.1.262 com o GeckoLib 4.9.3. O JAR inclui o [Ponder](#ponder) e o Flywheel. O Create é opcional.
+
+As versões mínimas desses mods opcionais no Minecraft 1.21.1 são **JEI 19.0.0**, **Jade 15.0.0**, **Curios 9.0.0** e **Entity Model Features 3.0.0**.
 
 - **JEI:** uma página de informações para cada máquina e para a maioria dos itens da empresa: a Cadeira de Separação, o
   Berço de Suporte Vital, o Misturador de Soro, a Impressora de Corpos, o Tanque de Enxugamento, a Pilha Galvânica, a Garrafa de Leyden, o Nó de
@@ -16,27 +18,16 @@ Nenhum é necessário. Cada integração só liga quando o mod dela está presen
   Seringa de Precisão, o Cartucho de Soro Genético, o Frasco de Plasma, a Renda Neural e o Fluido de Embalsamar; os três
   chassis de Casco Utilitário; o Par Emaranhado, o Nó Quântico, a Granada de PEM e a Cabeça no Pote; e uma página
   compartilhada para as oito estruturas de mecha. Toda receita aparece no JEI como de costume.
-- **Jade:** seis linhas, cada uma pode ser desligada nas configurações do Jade. A bateria, o calor e a massa de um mecha
-  em relação à sua capacidade de carga. O frescor e a sincronia de um hospedeiro, e as habilidades que montá-lo daria,
-  com a sincronia em que cada uma abre ("Habilidades: Teleporte (50%) Teleporte (mais longe) (75%)"). O soro e o vidro
-  da sua própria cabeça pousada, mostrados só para você. De quem é este corpo ou cadáver. Os genes que qualquer criatura,
-  jogador ou mecha carrega. A cabeça que trabalha num Pedestal de Torreta, Suporte de Funcionário ou Soquete Neural, e a
-  profissão de um aldeão ("Funcionário: Bibliotecário"). Desde a 0.8.4 um hospedeiro também diz o encaixe que usa
-  ("Encaixe: Canga do Depósito Equino", "Encaixe: Canga do Depósito Equino, com Bucha de Redução"), uma cabeça enxugada
-  colocada diz "Enxugada: 60%", e um Tanque de Enxugamento trabalhando diz quanto falta ("Enxugando: 40%").
+- **Jade.** Aponte para uma máquina, uma criatura ou um pote para ver como está. Escolha quais informações mostrar nas configurações do Jade.
+  - **Mechas e hospedeiros.** Confira a bateria, o calor e a carga do mecha. No hospedeiro, veja o frescor, a sincronia, as habilidades e a porcentagem necessária para cada uma. O nome do encaixe, como “Canga do Depósito Equino”, também indica se ele tem uma Bucha de Redução.
+  - **Cabeças e corpos.** Descubra de quem é o corpo ou cadáver. Só você vê os níveis de soro e vidro da sua cabeça quando a deixa no chão. Confira os genes de criaturas, jogadores e mechas.
+  - **Equipe e máquinas.** Identifique a cabeça em serviço num Pedestal de Torreta, Suporte de Funcionário ou Soquete Neural e veja a profissão de um aldeão. Confira o progresso do Tanque de Enxugamento e o tamanho de uma cabeça enxugada.
 
   ![Duas vistas com o Jade: um enderman hospedeiro sem cabeça com frescor, sincronia e habilidades; e a sua própria cabeça pousada com o soro e o vidro, e a barra de conexão abaixo da caixa](../../images/jade.png)
 
-- **Curios:** a **Bolsa de Cabeça** pode ser usada no espaço de cinto e conta como carregada ali. Óculos só contam no seu
-  pote, então o mod não oferece espaço de cabeça do Curios para eles (óculos deixados num desses espaços em um mundo mais
-  antigo voltam para você quando você entra: para o inventário, ou para o seu Baú do Ender se ele estiver cheio, ou aos
-  seus pés, onde nunca somem e esperam, inclusive no criativo, até você ter espaço; uma linha no chat diz onde).
-- **Patchouli** (qualquer versão): o Manual do Funcionário como livro do Patchouli, com páginas de receita, e os
-  memorandos da DOLORES levam até ele.
-- **Entity Model Features**, e pacotes feitos com ele, como o **Fresh Animations** (extensão de jogador): continuam
-  animando você enquanto você carrega a sua cabeça; só os seus braços ficam no pote. Eles não animam um corpo sem cabeça,
-  que mantém a própria espera, os próprios tiques e a própria queda, e a cabeça de um hospedeiro continua escondida
-  também numa criatura remodelada.
+- **Curios.** Use a **Bolsa de Cabeça** no espaço do cinto para carregar a cabeça. Os óculos funcionam no pote. Se você deixou os óculos no antigo espaço de cabeça, confira o chat ao entrar no mundo. Eles voltam para o inventário ou, se ele estiver cheio, para o Baú do Ender. Se os dois estiverem cheios, ficam aos seus pés sem desaparecer, mesmo no Criativo.
+- **Patchouli** (qualquer versão). O Manual do Funcionário ganha páginas de receitas. Clique no link do manual em um memorando da DOLORES para abrir a página correspondente.
+- O **Entity Model Features** e os pacotes compatíveis, como a extensão de jogador do **Fresh Animations**, continuam animando você enquanto carrega a cabeça. Os braços ficam no pote. Um corpo sem cabeça que ficou para trás mantém as próprias animações de espera, inquietação e queda. A cabeça do hospedeiro continua escondida mesmo se um pacote mudar o modelo da criatura.
 - **Mods de braço em primeira pessoa**, como o Punchy: enquanto a sua cabeça está nos seus braços, você vê só as suas
   duas mãos no pote.
 - **Camera Overhaul** e **Perception:** com qualquer um dos dois instalado, o tremor de câmera do próprio mod cai pela
@@ -60,7 +51,7 @@ Nenhum é necessário. Cada integração só liga quando o mod dela está presen
 
 ## Ponder
 
-**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Cada um dos **190 itens** do mod tem sua própria aula inicial. Passe o cursor sobre o item no inventário e segure **W** ou a tecla indicada na dica do item. As aulas só abrem quando você pede.
+**[Treinamento Remunerado · 0.8.6](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6).** Cada um dos **190 itens** do mod tem sua própria aula inicial. Passe o cursor sobre o item no inventário e segure **W** ou a tecla indicada na dica do item. As aulas só abrem quando você pede.
 
 - Use as **setas do Ponder** para passar de um capítulo a outro. A linha do tempo permite rever uma etapa.
 - Passe o cursor sobre o número do capítulo para ver o roteiro. Quando houver uma **Receita**, abra-a e selecione uma peça destacada para aprender a fazê-la. Clique no ícone do item anterior no canto inferior esquerdo para voltar. **Esc** fecha o Ponder.
@@ -72,7 +63,7 @@ Os capítulos incluem **oito demonstrações completas**. Comece por um dos iten
 | Comece por | Demonstração completa |
 | --- | --- |
 | Cadeira de Separação | Ponha a Pilha atrás da cadeira, libere a bandeja e acompanhe a energia. |
-| Óculos Retransmissores | Preencha os quatro espaços, assine o Formulário 27-B e encontre sua cabeça. |
+| Óculos Retransmissores Mk I | Preencha os quatro espaços, assine o Formulário 27-B e encontre sua cabeça. |
 | Bolsa de Cabeça | Carregue o pote ou encaixe-o em um Berço com energia. |
 | Braço Manipulador | Instale as Rodinhas e o braço, recarregue e vá até um baú. |
 | Crachá de Funcionário | Contrate um porco, marque uma rota e mande-o fazer uma entrega. |
@@ -80,16 +71,13 @@ Os capítulos incluem **oito demonstrações completas**. Comece por um dos iten
 | Seringa | Aprenda a comer grama com uma amostra de vaca. |
 | Pórtico de Montagem | Instale a estrutura, as pernas e a fonte de energia de um Saltador. |
 
-O JAR em desenvolvimento inclui o Ponder e o Flywheel. Ele exige o NeoForge 21.1.206 ou posterior para Minecraft 1.21.1 e o GeckoLib de sempre. Não precisa instalar o Create nem outro mod de guias.
-
 ## Vanilla Backport (o fornecedor)
 
-O Vanilla Backport traz criaturas do Minecraft mais novo para a 1.21.1 com os nomes delas. A Matriz chama ele de **o
-fornecedor**, e ninguém avisou o fornecedor. É opcional: o Head in a Jar nunca exige ele, e sem ele o jogo funciona
-exatamente como na 0.7.2. A versão testada é o **Vanilla Backport 1.2.2** (com a biblioteca Platform 1.4.2) no
-NeoForge 1.21.1; versões mais antigas são recusadas ao abrir o jogo.
+O Vanilla Backport traz criaturas de versões mais recentes do Minecraft para a 1.21.1. A Sede chama o mod de **fornecedor**. Ninguém avisou o fornecedor.
 
-Com ele instalado:
+A integração é opcional. Se quiser usá-la, instale o **Vanilla Backport 1.2.2 ou mais recente**. O Head in a Jar recusa versões anteriores ao iniciar. Testamos a versão 1.2.2 com a biblioteca Platform 1.4.2 no NeoForge para Minecraft 1.21.1.
+
+Com o Vanilla Backport instalado, você ganha os recursos abaixo.
 
 - O rangedor, o ghast feliz, o golem de cobre, o náutilo, o náutilo zumbi, o camelo-múmia, o ressecado e o cubo de
   enxofre têm cada um cargo, departamento, tipo sanguíneo, pote e as suas próprias recusas, em vez de "Pessoal Geral";
@@ -132,11 +120,8 @@ Com ele instalado:
   hospedeiro](hosts.md#encaixes-de-hospedeiro)): o Pescoço de Vigia da versão Carona do ghast feliz, a plataforma com faixas de
   perigo do golem de cobre, o Suporte de Concha ou de Boca do náutilo, e encaixes pequenos para uma cabeça enxugada num
   golem de cobre ou num náutilo.
-- Sem ele, a 0.8.4 ainda traz os encaixes de hospedeiro, o Enxugamento, as cabeças em tamanho real, o Auxílio Uniforme
-  e mais três avisos da placa,
-  e a 0.8.3 os serviços do golem de neve,
-  lágrimas que levam o doador, Cabeça nas Nuvens para qualquer coisa que voe, o Mourão da Cerca e os seus próprios
-  avisos da placa.
+
+**Vai jogar sem o Vanilla Backport?** Os encaixes de hospedeiro, o Enxugamento, as cabeças em tamanho real, o Auxílio Uniforme e os três avisos novos da 0.8.4 continuam disponíveis. Também ficam os recursos da 0.8.3, como os serviços do golem de neve, o registro de quem derramou cada lágrima, Cabeça nas Nuvens para qualquer criatura voadora, o Mourão da Cerca e os avisos dessa versão.
 
 Tudo é arquivado com os nomes `minecraft:` das criaturas e só carrega quando elas existem, então um mundo que perde o
 fornecedor guarda as cabeças como "Modelo fora de linha" até ele voltar.

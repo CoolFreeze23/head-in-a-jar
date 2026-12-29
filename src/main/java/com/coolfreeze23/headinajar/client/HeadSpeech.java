@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.client;
 
+import com.coolfreeze23.headinajar.block.JarredHeadBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -21,16 +22,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Client: the lines heads say over their jars (a plinth's bell, a complaint, a Lookout's alarm, a goodbye), kept by
- * block position for {@code JarredHeadBlockEntity.SAY_TICKS} ticks from when they were said, so a goodbye outlives its
- * plinth. Drawing: noise and translation flow together as one text wrapped at 120 px (the noise white, HR's words grey),
- * the Speaker Grille's background and scale, only within 16 blocks of the camera. Drawn from the level's own render
- * pass (not from the block's renderer), so a line stays up after its block has gone; every client that watches the
- * block hears it, each in its own language.
+ * Render localized speech after entities so a goodbye stays visible after its plinth is removed.
+ * Store each line by block position and expire it against the server's timestamp.
  */
 public final class HeadSpeech {
     /** How long a line stays up (ticks), and the last of them over which it fades. */
-    public static final int TICKS = 100, FADE = 6;
+    public static final int TICKS = JarredHeadBlockEntity.SAY_TICKS, FADE = 6;
     /** Drawn only this close to the camera (blocks). */
     public static final double RANGE = 16;
     /** Wrapped at this width (font px) into at most this many lines. */
@@ -68,7 +65,8 @@ public final class HeadSpeech {
             LINES.clear();
             heardIn = mc.level;
         }
-        LINES.put(pos.immutable(), new Line(pos.immutable(), height, said, first, second, new Wrapped()));
+        BlockPos key = pos.immutable();
+        LINES.put(key, new Line(key, height, said, first, second, new Wrapped()));
     }
 
     public static Map<BlockPos, Line> lines() {
@@ -121,23 +119,25 @@ public final class HeadSpeech {
             pose.mulPose(event.getCamera().rotation());
             // as vanilla's name tags are set up in 1.21 (the camera's turn, then x and z as they are, y down)
             pose.scale(SCALE, -SCALE, SCALE);
-            // the last row ends at the line's height, the others stacked above it. The font draws a background 0.01 in
-            // front of its text (toward the camera here), which would dim a depth-tested text to half: the background
-            // goes first with an invisible text, then the text again just in front of it
-            int n = w.rows.size();
-            for (int i = 0; i < n; i++) {
-                float rx = -w.widths[i] / 2f, ry = (i - n) * (font.lineHeight + 1);
-                font.drawInBatch(w.rows.get(i), rx, ry, INVISIBLE, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, back, light);
-            }
+            // The font puts its backdrop slightly in front of its glyphs. Draw all backdrops first,
+            // then move the text towards the camera to keep it clear of the depth-tested background.
+            drawRows(w, font, pose, buffers, INVISIBLE, back, light);
             pose.translate(0, 0, FRONT);
-            for (int i = 0; i < n; i++) {
-                float rx = -w.widths[i] / 2f, ry = (i - n) * (font.lineHeight + 1);
-                font.drawInBatch(w.rows.get(i), rx, ry, text, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
-            }
+            drawRows(w, font, pose, buffers, text, 0, light);
             pose.popPose();
             drew = true;
         }
         if (drew) buffers.endBatch();
+    }
+
+    private static void drawRows(Wrapped line, Font font, PoseStack pose, MultiBufferSource buffers,
+                                 int color, int background, int light) {
+        int count = line.rows.size();
+        for (int i = 0; i < count; i++) {
+            float x = -line.widths[i] / 2f, y = (i - count) * (font.lineHeight + 1);
+            font.drawInBatch(line.rows.get(i), x, y, color, false, pose.last().pose(), buffers,
+                    Font.DisplayMode.NORMAL, background, light);
+        }
     }
 
     /** The line as one text (the noise white, HR's words grey after it), wrapped at {@link #WRAP} px, once per language. */

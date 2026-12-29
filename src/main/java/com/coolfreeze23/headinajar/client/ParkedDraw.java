@@ -38,25 +38,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A parked frame drawn from a vertex buffer of its own. While a machine stands parked ({@link ParkedLook#parked}: nobody
- * aboard, nothing happening to it) it shows one settled pose, and every frame the ordinary path walked its bones and
- * wrote every cube of the frame and its modules again. Here the ordinary path is drawn once more, as always, while what it
- * writes is also kept (about the machine's feet, per render type: the frame's sheet, the modules' atlas, their lit cubes);
- * from the next frame the machine is that kept geometry, one draw per render type, all parked machines together after
- * the entities. Nothing about it is guessed: the kept vertices are the ones the ordinary path wrote, so the hand-over in
- * either direction changes nothing on screen.
- * <p>
- * The kept geometry is used while {@link ParkedLook.Key} stays the same and is rebuilt (by drawing the ordinary way once
- * more) the frame it changes; it is checked against the ordinary drawing every few seconds and dropped when the machine
- * is boarded, unloads or is not drawn for a while. Whenever it cannot be used (a shader pack it was not checked with, the
- * outline of a glowing machine, a screen's preview, a machine in motion) the machine is drawn the ordinary way, never not
- * at all.
- * <p>
- * Under an Iris shader pack it was checked with ({@link IrisParked}) the kept vertices are the pack's (Iris writes its
- * longer layout into every entity buffer while a pack is on, ours included) and they are drawn through the pack's own
- * programs, the ones the render type sets up: in the main view queued like the rest, and in the pack's shadow pass queued
- * with the shadow pass's own pose and drawn as that pass draws its entities (only a look kept in the main view and still
- * the same is drawn there; the shadow pass never keeps or checks one).
+ * Caches a parked machine's vertices relative to its feet, one buffer per render type.
+ * The first ordinary draw fills the cache. Reuse it until the look changes or a scheduled check
+ * compares it with a fresh draw. Boarding, unloading and prolonged absence retire the geometry.
+ * The main view and supported Iris shadow passes keep separate draw queues. Only the main view
+ * captures or verifies geometry. Unsupported draws continue through the ordinary renderer.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class ParkedDraw {
@@ -111,12 +97,8 @@ public final class ParkedDraw {
     /** Set if queued shadow draws were ever left undrawn: machines then cast their shadows the ordinary way. */
     private static boolean shadowBroken;
     /**
-     * The level whose shadow pass last queued draws, and the level the main view last started in. Through a portal Iris
-     * builds the new dimension's own pipeline, so a fall-back to ordinary shadows holds for one dimension, not the
-     * session: under BSL the Nether's shadow pass runs without the pack's shadow program, and before this every machine
-     * cast its shadow the ordinary way from the first trip there until the game restarted. In a new level what the old
-     * one's shadow pass queued is let go quietly and the kept shadows are tried again; a dimension that cannot take them
-     * falls back again at its first frame.
+     * Iris builds a pipeline per dimension. Reset the shadow fallback on a level change so a missing
+     * shadow program in one dimension (for example, the Nether under BSL) stays local to it.
      */
     private static Object shadowLevel, viewLevel;
 
@@ -201,6 +183,11 @@ public final class ParkedDraw {
                 recorders.put(type, r);
             }
             return new Both(real, r.builder, this);
+        }
+
+        void stopRecording() {
+            recording = false;
+            pose.m30(ox).m31(oy).m32(oz);
         }
 
         void free() {
@@ -359,8 +346,7 @@ public final class ParkedDraw {
     /** The name tag and the lead are drawn every frame, never kept. */
     static void pause() {
         if (current == null) return;
-        current.recording = false;
-        current.pose.m30(current.ox).m31(current.oy).m32(current.oz);
+        current.stopRecording();
     }
 
     static void resume() {
@@ -369,13 +355,15 @@ public final class ParkedDraw {
         current.pose.m30(0).m31(0).m32(0);
     }
 
-    /** The machine has been drawn the ordinary way: keep what it drew, or keep what was kept if it is the same. */
+    private record Captured(RenderType type, MeshData mesh, boolean translucent) {
+    }
+
+    /** Upload changed geometry, or discard this capture if the cached vertices still match. */
     static void end(MechaEntity m) {
         Tee tee = current;
         if (tee == null || tee.m != m) return;
         current = null;
-        tee.recording = false;
-        tee.pose.m30(tee.ox).m31(tee.oy).m32(tee.oz);
+        tee.stopRecording();
         Cache cache = CACHES.computeIfAbsent(m, k -> new Cache());
         if (tee.failed || tee.recorders.isEmpty()) {
             tee.free();
@@ -384,20 +372,19 @@ public final class ParkedDraw {
             cache.schedule.built(frame);
             return;
         }
-        List<MeshData> meshes = new ArrayList<>();
-        List<Recorder> from = new ArrayList<>();
+        List<Captured> meshes = new ArrayList<>();
         long hash = 1;
-        for (Recorder r : tee.recorders.values()) {
+        for (var entry : tee.recorders.entrySet()) {
+            Recorder r = entry.getValue();
             MeshData mesh = r.builder.build();
             if (mesh == null) continue;
-            meshes.add(mesh);
-            from.add(r);
+            meshes.add(new Captured(entry.getKey(), mesh, r.translucent));
             // under a shader pack the buffer was built in the pack's longer layout: each vertex is hashed whole
             hash = hash * 1_000_003L + ParkedLook.hash(mesh.vertexBuffer(), mesh.drawState().format().getVertexSize()) + r.order;
         }
         if (cache.parts != null && cache.hash == hash && tee.key.matches(cache.key)) {
             // checked: what is kept is exactly what the ordinary path drew
-            for (MeshData mesh : meshes) mesh.close();
+            for (Captured capture : meshes) capture.mesh().close();
             tee.free();
             cache.lastFrame = frame;
             verified++;
@@ -407,17 +394,15 @@ public final class ParkedDraw {
         cache.close();
         List<Part> parts = new ArrayList<>();
         int bytes = 0;
-        for (Map.Entry<RenderType, Recorder> e : tee.recorders.entrySet()) {
-            int at = from.indexOf(e.getValue());
-            if (at < 0) continue;
-            MeshData mesh = meshes.get(at);
+        for (Captured capture : meshes) {
+            MeshData mesh = capture.mesh();
             int vertices = mesh.drawState().vertexCount();
             bytes += vertices * mesh.drawState().format().getVertexSize();
             VertexBuffer vbo = new VertexBuffer(VertexBuffer.Usage.STATIC);
             vbo.bind();
             vbo.upload(mesh);
             VertexBuffer.unbind();
-            parts.add(new Part(e.getKey(), vbo, e.getValue().translucent, vertices));
+            parts.add(new Part(capture.type(), vbo, capture.translucent(), vertices));
         }
         tee.free();
         parts.sort(java.util.Comparator.comparingInt(p -> p.translucent() ? 1 : 0));

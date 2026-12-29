@@ -19,15 +19,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 0.8.4, Downsizing: a head wrung dry through a dry sponge to {@value #RATIO} of its size and re-jarred in a Reduced
- * Jar, where it stays, at that size, everywhere (on a shelf, in a hand, on a host, on its own player's body), until
- * Rehydration Therapy at a Life Support Cradle. Nothing here is drawn smaller than it is: a downsized head is small.
- * <p>
- * A creature's head is downsized by its recorded jar alone ({@code "Jar"} = {@link HeadInfo#REDUCED}), which every
- * client already gets wherever it sees the head; the day it was done is kept beside it ({@code "Downsized"}) for the
- * tooltip. A player's own head is {@link JarState#reduced()}, saved with the player and sent to clients in the optional
- * {@code HeadSize} payload. Only Life Support and Compact Jars (the saw's rank 1) can be downsized: the head is wrung
- * small, the jar's third module slot goes, and the jar holds {@value #SALINE} mB and {@value #INTEGRITY} integrity.
+ * Downsizing reduces an eligible head to {@value #RATIO} of its size until rehydration at a Life Support
+ * Cradle. A Reduced Jar loses its third module slot and holds {@value #SALINE} mB of saline with {@value
+ * #INTEGRITY} integrity.
+ *
+ * <p>Mob heads use the {@code Jar} field to identify the reduced state and {@code Downsized} for the date.
+ * Player heads use {@link JarState#reduced()} and sync through the optional {@code HeadSize} payload.
  */
 public final class Downsizing {
     /** The size a downsized head is, of what it was, everywhere it is drawn and measured. */
@@ -43,8 +40,6 @@ public final class Downsizing {
 
     private Downsizing() {
     }
-
-    // --- what is small ------------------------------------------------------------------------------------------------
 
     /** Whether a recorded jar id is the Reduced Jar. */
     public static boolean reduced(String jar) {
@@ -100,8 +95,6 @@ public final class Downsizing {
     /** On a client: the size of the last head seen on each host (weakly held: gone with the entity). */
     private static final java.util.Map<Entity, Boolean> LAST_SEEN = new java.util.WeakHashMap<>();
 
-    // --- a creature's head ----------------------------------------------------------------------------------------
-
     /**
      * Why a creature's jarred head cannot be downsized, as a refusal key under {@code refusal.headinajar.} (its one
      * argument the species), or null when it can.
@@ -114,11 +107,12 @@ public final class Downsizing {
         EntityType<?> type = JarredHeadItem.type(head);
         // heavy heads: a jar above the standard size, or a creature that needs one (a big slime)
         if (com.coolfreeze23.headinajar.staff.SawTable.rank(HeadInfo.jar(tag)) > 1) return "downsizing.heavy";
-        if (type != null && com.coolfreeze23.headinajar.staff.SawTable.needs(type, tag.getCompound("Entity")) > 1) return "downsizing.heavy";
         if (type == null) return "downsizing.no_head";
+        CompoundTag entity = tag.getCompound("Entity");
+        if (com.coolfreeze23.headinajar.staff.SawTable.needs(type, entity) > 1) return "downsizing.heavy";
         // 0.8.4: a giant's head was reduced on intake (there is a minimum); an oversize head would not fit the Reduced Jar's glass
-        if (BigHeads.giant(type, tag.getCompound("Entity"))) return "downsizing.already";
-        if (BigHeads.oversize(type, tag.getCompound("Entity"))) return "downsizing.oversize";
+        if (BigHeads.giant(type, entity)) return "downsizing.already";
+        if (BigHeads.oversize(type, entity)) return "downsizing.oversize";
         return null;
     }
 
@@ -165,8 +159,6 @@ public final class Downsizing {
         CustomData data = head.get(DataComponents.CUSTOM_DATA);
         return data != null && data.getUnsafe().contains(DAY) ? data.getUnsafe().getLong(DAY) : -1;
     }
-
-    // --- a player's own head --------------------------------------------------------------------------------------
 
     /** Why this player's own head cannot be downsized (a refusal key, no arguments), or null when it can. */
     public static String refusal(Player player) {

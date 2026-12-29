@@ -24,8 +24,8 @@ PAGES = [
      'vem com o mod Patchouli. Perdeu esta cópia? Um livro e uma Mistura de Aço Cirúrgico fazem outra.', []),
     ('WELCOME\n\nCongratulations on joining Head Office. This handbook covers what an employee needs, from the '
      'Separation Chair to keeping your head topped up with Cranial Saline.',
-     'BOAS-VINDAS\n\nParabéns por entrar para a Cabeça no Pote. Este manual cobre o que um funcionário precisa, da '
-     'Cadeira de Separação a manter sua cabeça abastecida de Soro Craniano.', []),
+     'BOAS-VINDAS\n\nParabéns por entrar para a equipe da Sede! Neste manual você aprende a usar a '
+     'Cadeira de Separação e a manter a cabeça abastecida de Soro Craniano.', []),
     ('Start with Surgical Steel: smelt a blend of iron, bone meal and coal. Then make Neuro-Copper Wire, a Lens and a '
      'Servo. Power comes from a Galvanic Pile fed with meat or rotten flesh.',
      'Comece pelo Aço Cirúrgico: funda uma mistura de ferro, farinha de osso e carvão. Depois faça Fio de Neurocobre, '
@@ -33,7 +33,7 @@ PAGES = [
     ('THE SEPARATION CHAIR\n\nLoad the chair with a Life Support Jar, Relay Goggles, a Collar Cam and four bottles of '
      'Cranial Saline, and give it 40 kFE. Sit down and hold Sign on Form 27-B.',
      'A CADEIRA DE SEPARAÇÃO\n\nCarregue a cadeira com um Pote de Suporte Vital, Óculos Retransmissores, uma Câmera de '
-     'Colar e quatro frascos de Soro Craniano, e dê 40 kFE a ela. Sente e segure Assinar no Formulário 27-B.', []),
+     'Colar e quatro frascos de Soro Craniano, e 40 kFE. Sente-se e segure Assinar no Formulário 27-B.', []),
     ('You may get up until the cut. After that, DOLORES will finish what she started. A worn blade can botch the job: '
      'keep a Replacement Blade handy.',
      'Você pode levantar até o corte. Depois disso, a DOLORES termina o que começou. Uma lâmina gasta pode estragar o '
@@ -44,7 +44,7 @@ PAGES = [
      'Sua cabeça usa os óculos e envia o sinal. Quanto mais longe, pior a imagem.', []),
     ('Water, rock, storms, portals and the Warden all hurt the signal. At zero for five seconds you wake up in your '
      'head. Press %s to swap between body and head yourself.',
-     'Água, rocha, tempestades, portais e o Warden prejudicam o sinal. Com sinal zero por cinco segundos, você acorda '
+     'Água, rocha, tempestades, portais e o Sentinela prejudicam o sinal. Com sinal zero por cinco segundos, você acorda '
      'na sua cabeça. Aperte %s para trocar entre corpo e cabeça você mesmo.', ['key.headinajar.swap']),
     ('Carry your head in a Head Satchel for a perfect link, or dock it in a Life Support Cradle. Relay Masts pass the '
      'signal along: masts reach each other and your body within their radius.',
@@ -79,7 +79,7 @@ LANG = [
     ('gui.headinajar.feed.saline', 'Saline Bottles and Glass Patches go in here too', 'Frascos de Soro e Remendos de Vidro também vão aqui'),
     # the ability key and sprint share a key: said once (%1$s the key, %2$s "Sprint", %3$s "Controls")
     ('message.headinajar.shared_key', 'Your ability key (%1$s) is also %2$s, so a press does both. Rebind either in %3$s if they get in each other\'s way.',
-     'Sua tecla de habilidade (%1$s) também é %2$s, então um toque faz as duas coisas. Troque uma delas em %3$s se atrapalhar.'),
+     'A tecla de habilidade (%1$s) também aciona %2$s. Se as ações interferirem uma na outra, troque uma das teclas em %3$s.'),
 ]
 
 

@@ -3,12 +3,12 @@ designed reference take (made by design_voice.py from a written description) as
 reference_wav_path; cfg 2.0, 10 steps, seed 27 before every take, retry_badcase off, no denoiser. Every text variant in
 set_script.json is generated so fit_set.py can choose.
 Run with the VoxCPM2 Python (voxcpm 2.0.3, torch with CUDA). Writes $VOICE_WORK\\raw\\set_vox\\<lang>_<id>__<variant>.wav (48 kHz)."""
-import os, hashlib, json, os, sys, time
+import hashlib, json, os, sys, time
 
 os.environ.setdefault('HF_HUB_OFFLINE', '1')
 sys.path.insert(0, os.path.dirname(__file__))
 import torch  # noqa: E402
-from design_voice import MODEL, CFG, STEPS, SEED, ROOT, seed, write, load  # noqa: E402
+from design_voice import CFG, STEPS, SEED, ROOT, seed, write, load  # noqa: E402
 
 
 def variants(L, lang):

@@ -117,11 +117,11 @@ ENTRIES = [
           'Any jar takes a head, and the body falls.$(br)$(l)Head only$(), in a jar, which takes all of it: slime, '
           'magma cube, shulker, vex, bee, silverfish, endermite, tadpole.',
           'Qualquer pote leva a cabeça, e o corpo cai.$(br)$(l)Só cabeça$(), num pote, que leva tudo: slime, cubo de '
-          'magma, shulker, vex, abelha, traça, endermite, girino.'),
+          'magma, shulker, obsessor, abelha, traça, endermite, girino.'),
          ('form', ('Form 4-S (2)', 'Formulário 4-S (2)'),
           '$(l)Big heads$(): a Reinforced Life Support Jar or bigger for a warden, elder guardian, hoglin, zoglin, '
           'sniffer or medium slime; an Executive one for a ghast, ravager or big slime.',
-          '$(l)Cabeças grandes$(): Pote de Suporte Vital Reforçado ou maior para warden, guardião-ancião, hoglin, '
+          '$(l)Cabeças grandes$(): Pote de Suporte Vital Reforçado ou maior para sentinela, guardião-ancião, hoglin, '
           'zoglin, farejador ou slime médio; Executivo para ghast, devastador ou slime grande.'),
          ('form', ('Form 4-S (3)', 'Formulário 4-S (3)'),
           "$(l)Neither$(): the Dragon, the Wither, other bosses, babies, named creatures, other people's pets, hosts, "
@@ -170,17 +170,17 @@ ENTRIES = [
           'ocelot$(br)Charge: camel, dolphin, goat, ravager$(br)Pounce: wolf, fox, phantom',
           'O que $(k:key.headinajar.ability) faz em cada hospedeiro, com 50% de sincronia:$(br)Corrida: cavalo, '
           'burro, mula, jaguatirica$(br)Investida: camelo, golfinho, cabra, devastador$(br)Bote: lobo, raposa, '
-          'phantom'),
+          'espectro'),
          ('form', ('Form 9-H (2)', 'Formulário 9-H (2)'),
           'Web: spiders$(br)Arrows: skeleton, stray$(br)Fireballs: blaze, ghast$(br)Teleport: enderman$(br)Explode: '
           'creeper (halves your glass)$(br)Call their kind: zombie, husk, drowned$(br)Toss: iron golem',
           'Teia: aranhas$(br)Flechas: esqueleto, errante$(br)Fogo: blaze, ghast$(br)Teleporte: enderman$(br)Explosão: '
-          'creeper (metade do vidro)$(br)Chamar os seus: zumbi, zumbi-do-deserto, afogado$(br)Arremesso: golem de ferro'),
+          'creeper (metade do vidro)$(br)Chamar os seus: zumbi, cascoso, afogado$(br)Arremesso: golem de ferro'),
          ('form', ('Form 9-H (3)', 'Formulário 9-H (3)'),
           'Roar: polar bear$(br)Ink: squids$(br)Echolocation: bat$(br)Wind charge: breeze$(br)Egg: chicken$(br)'
           'Potion: witch$(br)Sonic boom: warden$(br2)The rest: none.',
-          'Rugido: urso-polar$(br)Tinta: lulas$(br)Sonar: morcego$(br)Vento: breeze$(br)Ovo: galinha$(br)Poção: '
-          'bruxa$(br)Estrondo: warden$(br2)O resto: nada.'),
+          'Rugido: urso-polar$(br)Tinta: lulas$(br)Sonar: morcego$(br)Vento: vórtice$(br)Ovo: galinha$(br)Poção: '
+          'bruxa$(br)Estrondo: sentinela$(br2)O resto: nada.'),
      ]},
 
     {'cat': 'staffing', 'id': 'upkeep', 'sort': 5, 'icon': 'headinajar:embalming_fluid',
@@ -300,7 +300,7 @@ ENTRIES = [
           '$(l)Legs$() that walk: Hydraulic Legs (set the Stride), Arachnid Legs (climb walls), Stilts (2-block '
           'steps), Hover Skirt (over water and lava), Lava Treads. Spring Heels, Sprint Servos, Aqua Fins and Anchor '
           'Clamps do not walk: only the Kite can use them.',
-          '$(l)Pernas$() que andam: Pernas Hidráulicas, Pernas Aracnídeas, Pernas de Pau, Saia Flutuante, Esteiras '
+          '$(l)Pernas$() que andam: Hidráulicas, Aracnídeas, Pernas de Pau (2 blocos), Saia Flutuante, Esteiras '
           'de Lava. Calcanhares de Mola, Servos de Corrida, Barbatanas Aquáticas e Grampos de Ancoragem não andam: '
           'só a Pipa os usa.'),
          ('text',
@@ -320,9 +320,9 @@ ENTRIES = [
           'A $(item)Syringe$() draws a $(item)Blood Sample$(). The $(item)Centrifuge$() spins it into a $(item)DNA '
           'Fraction$(). The $(item)DNA Sequencer$() reads that into your library. The $(item)Gene Splicer$() makes a '
           '$(item)Serum Cassette$(); the $(item)Injection Rig$() puts it in you. All need power.',
-          'Uma $(item)Seringa$() tira uma $(item)Amostra de Sangue$(). A $(item)Centrífuga$() a gira em $(item)Fração '
-          'de DNA$(). O $(item)Sequenciador de DNA$() a lê para a sua biblioteca. O $(item)Emendador de Genes$() faz um '
-          '$(item)Cartucho de Soro Genético$(); a $(item)Estação de Injeção$() o põe em você. Tudo usa energia.'),
+          'Uma $(item)Seringa$() tira uma $(item)Amostra de Sangue$(). A $(item)Centrífuga$() separa uma $(item)Fração '
+          'de DNA$(). O $(item)Sequenciador de DNA$() registra os genes. O $(item)Emendador de Genes$() faz um '
+          '$(item)Cartucho de Soro Genético$(); a $(item)Estação de Injeção$() aplica o soro. Ligue as máquinas.'),
      ]},
 
     {'cat': 'research', 'id': 'blood', 'sort': 2, 'icon': 'headinajar:blood_sample',
@@ -332,9 +332,9 @@ ENTRIES = [
           'Syringe (30-60), Precision Syringe (60-90): blood.$(br)Marrow Drill: skeletons, the Wither.$(br)Oil '
           'Tap: iron golems.$(br)Ecto Trap: vexes, allays, breezes, snow golems.$(br)Leviathan Needle: bosses, '
           'Elder Guardian, Warden.',
-          'Seringa (30-60) e de Precisão (60-90): sangue.$(br)Broca de Medula: esqueletos, Wither.$(br)'
-          'Torneira de Óleo: golens de ferro.$(br)Armadilha de Ecto: vex, allay, breeze, golem de neve.$(br)'
-          'Agulha Leviatã: chefões, Warden, Guardião-ancião.'),
+          'Seringa 30-60, Precisão 60-90: sangue.$(br)Broca de Medula: esqueletos, Wither.$(br)'
+          'Torneira de Óleo: golens de ferro.$(br)Armadilha de Ecto: obsessor, golem de neve, sereno, vórtice.$(br)'
+          'Agulha Leviatã: chefões, sentinela, guardião-ancião.'),
      ]},
 
     {'cat': 'research', 'id': 'carriers', 'sort': 3, 'icon': 'headinajar:dna_fraction',
@@ -345,7 +345,7 @@ ENTRIES = [
           'twelve bases yourself and it adds up to 25%. At 30% a gene is a $(l)Draft$(): half strength. 60%: three '
           'quarters. 100%: full.',
           'Uma leitura automática (10 s) soma 15% da qualidade da fração, dividida entre os genes da criatura; '
-          'chamando você as doze bases, até 25%. Com 30% o gene é um $(l)Rascunho$(): metade da força. 60%: três '
+          'identifique as doze bases à mão para somar até 25%. Com 30% o gene é um $(l)Rascunho$(): metade da força. 60%: três '
           'quartos. 100%: inteira.'),
          ('gene_list',),
      ]},
@@ -357,8 +357,8 @@ ENTRIES = [
           'Up to three Draft genes, Bio-Gel and a glass bottle: 60 s. Stability starts at 100; genes and clashing '
           'pairs cost some, matching pairs add 10. Catalysts add: slime ball 5, torchflower seed or pitcher pod 8 '
           '(a pod is heirloom stock), amethyst 10, echo shard 20, nether star 40. Below 60 a serum may mutate.',
-          'Até 3 genes Rascunho, Biogel e garrafa: 60 s. Estabilidade: 100, menos genes e pares em conflito; pares '
-          'afins, +10. Catalisadores: bola de slime 5, semente de flor-tocha ou vagem 8 (vagem é crioula), ametista '
+          'Até 3 genes Rascunho, Biogel e garrafa: 60 s. Estabilidade 100. Genes e conflitos custam; pares '
+          'afins, +10. Catalisadores: bola de slime 5, semente de plantocha ou vagem 8 (herança de família), ametista '
           '10, fragmento de eco 20, estrela do Nether 40. Abaixo de 60, pode mutar.'),
          ('text',
           'Use a serum by hand on a host or a Chimera. Your body takes two serums of load 3 or less; a host, one '
@@ -475,10 +475,10 @@ ENTRIES = [
 # item id -> (en, pt): JEI information for the items of this half that had none
 JEI_INFO = {
     'headinajar:relay_mast': (
-        'Passes the neuro-link on: from your head within goggle range, to other masts and to your body within 96 '
-        'blocks. Each mast costs 3% of the signal. Needs 1 FE a tick from a powered neighbour.',
-        'Passa a neuroconexão adiante: da cabeça no alcance dos óculos até outros mastros e ao corpo a até 96 blocos. '
-        'Cada mastro custa 3% do sinal. Precisa de 1 FE por tique de um vizinho com energia.'),
+        'Receives your neuro-link within goggle range and relays it to other masts or your body within 96 blocks. '
+        'Each mast costs 3% of the signal and draws 1 FE per tick from a powered neighbour.',
+        'Recebe a neuroconexão dentro do alcance dos óculos e a retransmite a outros mastros ou ao corpo num raio de '
+        '96 blocos. Cada mastro consome 3% do sinal e 1 FE por tick de um bloco vizinho com energia.'),
     'headinajar:relay_mast_mk2': (
         'A Relay Mast with a 192-block radius. The same 1 FE a tick.',
         'Um Mastro Retransmissor com raio de 192 blocos. O mesmo 1 FE por tique.'),
@@ -496,8 +496,8 @@ JEI_INFO = {
         'Hangs on a wall. Use it to change the notice: there are twelve.',
         'Fica pendurada na parede. Use para trocar o aviso: são doze.'),
     'headinajar:neural_lace': (
-        'Use it on a host body at 50% sync or more: it never rots again.',
-        'Use num corpo hospedeiro com 50% de sincronia ou mais: ele nunca mais apodrece.'),
+        'Use on a host with at least 50% sync or 50% team sync to stop decay permanently.',
+        'Use num hospedeiro com pelo menos 50% de sincronia ou 50% de sincronia de equipe para impedir que apodreça.'),
     'headinajar:embalming_fluid': (
         'Use it on a host body: fresh again, and it rots at half speed for a day.',
         'Use num corpo hospedeiro: fica fresco de novo e apodrece na metade da velocidade por um dia.'),
@@ -508,36 +508,36 @@ JEI_INFO = {
         'A part. It goes into the Entangled Pair and the Quantum Goggles.',
         'Uma peça. Vai no Par Emaranhado e nos Óculos Quânticos.'),
     'headinajar:plasma_vial': (
-        'Comes out of the Centrifuge with each DNA Fraction. It makes Bio-Gel and Gene Wash, and fuels a mecha\'s '
-        'Bio-Reactor Core from the Cargo Hold.',
-        'Sai da Centrífuga junto com cada Fração de DNA. Faz Biogel e Lavagem Genética, e alimenta o Núcleo Biorreator '
-        'de um mecha pelo Compartimento de Carga.'),
+        'A Blood Sample gives you a Plasma Vial along with a DNA Fraction in the Centrifuge. Use the plasma to make '
+        'Bio-Gel or Gene Wash. In a mecha’s Cargo Hold, it fuels the Bio-Reactor Core.',
+        'Ao centrifugar uma Amostra de Sangue, você recebe um Frasco de Plasma e uma Fração de DNA. Use o plasma para '
+        'fazer Biogel ou Lavagem Genética. No Compartimento de Carga, ele abastece o Núcleo Biorreator do mecha.'),
     'headinajar:precision_syringe': (
         'Draws Blood Samples of quality 60 to 90, without hurting the creature. Bosses still need a Leviathan Needle.',
         'Tira Amostras de Sangue de qualidade 60 a 90 sem ferir a criatura. Chefões ainda pedem uma Agulha Leviatã.'),
     'headinajar:lunk_chassis': (
-        'Place it, then use it as a jar to climb in. A strong, slow robot body with 60 HP that tosses what it looks at. '
-        'Runs on the jar\'s charge.',
-        'Coloque e use como pote para entrar. Um corpo robótico forte e lento, com 60 de vida, que arremessa o que '
-        'olha. Funciona com a carga do pote.'),
+        'Place the chassis. Switch to your jar and use the shell to climb in. This strong, slow robot has 60 HP and '
+        'throws the target in its sights. It runs on your jar’s charge.',
+        'Coloque o chassi. Passe para o pote e use o casco para entrar. Este robô forte e lento tem 60 de vida e '
+        'arremessa o alvo na mira. Usa a carga do pote.'),
     'headinajar:rover_chassis': (
-        'Place it, then use it as a jar to climb in. A fast robot body; sneak-use it to open its 9-slot hold. Runs on '
-        'the jar\'s charge.',
-        'Coloque e use como pote para entrar. Um corpo robótico rápido; agache e use para abrir o compartimento de 9 '
-        'espaços. Funciona com a carga do pote.'),
+        'Place the chassis. Switch to your jar and use the shell to climb in. This fast robot runs on your jar’s '
+        'charge. Sneak and use it to open its 9-slot hold.',
+        'Coloque o chassi. Passe para o pote e use o casco para entrar. Este robô veloz usa a carga do pote. Agache e '
+        'use o robô para abrir o compartimento de 9 espaços.'),
     'headinajar:spider_walker_chassis': (
-        'Place it, then use it as a jar to climb in. A robot body that climbs walls, takes no fall damage and shoots '
-        'webs. Runs on the jar\'s charge.',
-        'Coloque e use como pote para entrar. Um corpo robótico que escala paredes, não sofre dano de queda e solta '
-        'teias. Funciona com a carga do pote.'),
+        'Place the chassis. Switch to your jar and use the shell to climb in. This robot climbs walls, shoots webs '
+        'and takes no fall damage. It runs on your jar’s charge.',
+        'Coloque o chassi. Passe para o pote e use o casco para entrar. Este robô escala paredes, dispara teias e não '
+        'sofre dano de queda. Usa a carga do pote.'),
     'headinajar:body_recall_beacon': (
         'A jar module. While you are a jar, your standing body walks to you, 10 FE a tick, in the same dimension and a '
         'loaded chunk. It stops at lava, fire and big drops.',
         'Um módulo de pote. Enquanto você é pote, seu corpo em pé anda até você, 10 FE por tique, na mesma dimensão e '
         'num chunk carregado. Ele para diante de lava, fogo e quedas grandes.'),
     'headinajar:suture_kit': (
-        'Puts your head back on. Carrying your own head, hold use for 3 seconds; as a jar, use it on your body or '
-        'corpse. Modules and an empty jar come back.',
-        'Põe sua cabeça de volta. Carregando a própria cabeça, segure usar por 3 segundos; como pote, use no seu corpo '
-        'ou cadáver. Módulos e um pote vazio voltam.'),
+        'Carrying your head? Hold Use with the kit for 3 seconds. In your jar, use the kit on your own body or '
+        'corpse. Reattaching your head returns your modules and an empty jar.',
+        'Carregando a cabeça? Segure Usar com o kit por 3 segundos. No controle do pote, use o kit no seu corpo ou '
+        'cadáver. Ao recolocar a cabeça, você recupera os módulos e o pote vazio.'),
 }

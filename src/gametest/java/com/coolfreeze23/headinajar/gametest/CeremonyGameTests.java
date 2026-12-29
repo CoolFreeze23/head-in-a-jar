@@ -36,14 +36,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * The Roster's Promote for a seconded Team Lead (plan 5.1 #3): pressed within 8 blocks of the clock it walks there,
- * the ceremony plays at the clock, the collar unclips the head into the presser's hands with its file promoted, and the
- * body stays an empty collared host, half synced and handshaken; beyond 8 blocks, the "far" line and nothing else. The
- * press's other refusals (a living worker is promoted in person, below Team Lead, someone else's), and a walk called
- * off when the presser leaves, with nothing spent.
- * <p>
- * {@code platform32}: 32 x 10 x 32, the floor's top at helper y 5; the clock stands at y 6 and reads its own test time.
+ * A seconded Team Lead within eight blocks walks to the Time Clock for promotion. The employer gets the
+ * promoted head and the trained body keeps its collar. These tests cover refusals and cancellation if
+ * the employer leaves. The clock at helper y=6 on {@code platform32} uses its own test time.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -52,11 +50,6 @@ public class CeremonyGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "board", CLOCK.south(2));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
@@ -140,7 +133,7 @@ public class CeremonyGameTests {
         for (Promotion.Ceremony c : Promotion.running()) h.assertTrue(!c.candidate.equals(mob.getUUID()), reason + ": a ceremony started");
     }
 
-    // --- plan 5.1 #3 ------------------------------------------------------------------------------------------------
+    // Roster promotion at the Time Clock
 
     @GameTest(template = "platform32", timeoutTicks = RosterPromotion.WALK_LIMIT + Promotion.LENGTH + 60)
     public static void aSecondedTeamLeadIsPromotedFromTheRoster(GameTestHelper h) {

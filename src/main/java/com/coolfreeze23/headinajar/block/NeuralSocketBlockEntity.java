@@ -15,7 +15,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -175,7 +174,7 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NeuralSocketBlockEntity s) {
-        work(level, pos, state, s);
+        work(level, pos, s);
         s.clamp(level, pos);
         com.coolfreeze23.headinajar.staff.StaffBlocks.stationTick(s, s.items, 1, null);
         // what it shows: the clamps (a jar or a head on it), the bars, the lamp
@@ -191,11 +190,7 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
         s.kit.tick(lamp, false, false, 0);
     }
 
-    /**
-     * The clamps against a lance: a plugged-in jar shoved off its seat while a spear is charged at it, or just after it
-     * was lanced (a mounted charge rides through it), is put back on the socket rather than let go. Keyed to the lance,
-     * so any other shove lets it go as before.
-     */
+    /** Reseat a jar displaced during a lance charge or just after a hit. Other shoves still disconnect the jar. */
     private void clamp(Level level, BlockPos pos) {
         if (occupant == null || !(level instanceof ServerLevel server) || !(server.getPlayerByUUID(occupant) instanceof ServerPlayer p)
                 || FormActions.state(p).form() != Form.SOCKET) return;
@@ -218,11 +213,19 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
         return packed;
     }
 
+    private static int clockLevel(long time) {
+        return (time % 20) < 10 ? 15 : 0;
+    }
+
+    private static int staircaseLevel(long time) {
+        return (int) ((time / 10) % 8) * 2 + 1;
+    }
+
     /** Client: the level a face shows now (a program's from the clock, else the synced one). */
     public int shown(Direction face, long time) {
         return switch (program) {
-            case PROG_CLOCK -> (time % 20) < 10 ? 15 : 0;
-            case PROG_STAIRS -> (int) ((time / 10) % 8) * 2 + 1;
+            case PROG_CLOCK -> clockLevel(time);
+            case PROG_STAIRS -> staircaseLevel(time);
             default -> (shownLevels >>> (4 * face.get3DDataValue())) & 15;
         };
     }
@@ -280,8 +283,8 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
         return com.coolfreeze23.headinajar.client.MachineAnimations.now(this);
     }
 
-    /** The socket's own job, as it always was. */
-    private static void work(Level level, BlockPos pos, BlockState state, NeuralSocketBlockEntity s) {
+    /** Expire pulses before updating the plugged player's status or running the head's program. */
+    private static void work(Level level, BlockPos pos, NeuralSocketBlockEntity s) {
         boolean pulsed = false;
         for (int i = 0; i < CHANNELS; i++) {
             if (s.pulse[i] > 0 && --s.pulse[i] == 0) pulsed = true;
@@ -308,8 +311,8 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
         // the program is its staff row's (the old table for a creature whose row does not say)
         int program;
         switch (HeadJobs.socketProgram(type)) {
-            case HeadJobs.BEAT -> program = (t % 20) < 10 ? 15 : 0;
-            case HeadJobs.COUNT -> program = (int) ((t / 10) % 8) * 2 + 1;
+            case HeadJobs.BEAT -> program = clockLevel(t);
+            case HeadJobs.COUNT -> program = staircaseLevel(t);
             case HeadJobs.STARE -> program = stared(level, pos) ? 15 : 0;
             default -> {
                 return;
@@ -427,12 +430,12 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
         if (FormActions.state(player).form() == Form.SOCKET && under(player) == null) unplug(player, "socket.headinajar.lost");
     }
 
-    /** The SocketInput payload's handler: 0 set a face's level, 1 pulse a face, 2 unplug. */
     /** The level the n-th hotbar key sets (1 to 9 give 1, 3, 5, 6, 8, 10, 12, 13, 15): both ends can be reached. */
     public static int levelForKey(int n) {
         return n <= 0 ? 0 : Math.round(1 + (Math.min(9, n) - 1) * 14 / 8f);
     }
 
+    /** The SocketInput payload's handler: 0 set a face's level, 1 pulse a face, 2 unplug. */
     public static void input(ServerPlayer player, int action, int face, int value) {
         if (FormActions.state(player).form() != Form.SOCKET) return;
         if (action == 2) {
@@ -445,11 +448,13 @@ public class NeuralSocketBlockEntity extends BlockEntity implements HasItems, He
             unplug(player, "socket.headinajar.lost");
             return;
         }
-        var side = Direction.from3DDataValue(Math.floorMod(face, 6));
+        var side = Direction.from3DDataValue(Math.floorMod(face, CHANNELS));
         if (action == 0) {
-            boolean was = socket.out[side.get3DDataValue()] > 0;
+            int index = side.get3DDataValue();
+            boolean wasOn = socket.out[index] > 0;
             socket.setOutput(side, value);
-            if (was != socket.out[side.get3DDataValue()] > 0) socket.channel(side, !was);
+            boolean isOn = socket.out[index] > 0;
+            if (wasOn != isOn) socket.channel(side, isOn);
         } else if (action == 1) {
             socket.channel(side, true);
             socket.pulse(side);

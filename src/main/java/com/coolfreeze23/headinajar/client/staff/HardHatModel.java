@@ -12,10 +12,9 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * The Hard Hat as the armour layer draws it on players and every humanoid: the art's size-l hat (a stepped dome over a
- * brim with a peak, a crown and a ridge) on the {@code head} part, its brim's underside two rows above the eyes and the
- * dome clear of the head by 1 px; every other part empty. Texture 64 x 64 ({@code textures/models/armor/hard_hat_layer_1.png},
- * the armour material's), box UV. The boxes are the art's {@code hard_hat_geo.armor_parts()}.
+ * Builds the Hard Hat on the humanoid head part and leaves every other armour part empty. Match
+ * {@code hard_hat_geo.armor_parts()} and the 64 x 64 UV layout in
+ * {@code textures/models/armor/hard_hat_layer_1.png}.
  */
 public final class HardHatModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(HeadInAJar.id("hard_hat"), "main");

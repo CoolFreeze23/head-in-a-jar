@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Enquanto no corpo$()$(br)A barra mostra sinal, atraso e distância. A seta aponta para a cabeça.$(br2)O sinal é total até a metade do alcance dos óculos. No limite, ele zera. Na bolsa, fica em 100%%."
+      "text": "$(l)Enquanto no corpo$()$(br)A barra mostra sinal e distância. A seta aponta para a cabeça.$(br2)O sinal é total até a metade do alcance dos óculos. No limite, ele zera. Na bolsa, fica em 100%%."
     },
     {
       "type": "patchouli:text",
-      "text": "Água, rocha profunda, trovões, portais e Escuridão reduzem o sinal. Abaixo de 20%%, cliques falham. Com 5 s a zero, você volta ao pote.$(br2)Troque com $(k:key.headinajar.swap). Volte acima de 20%%.",
+      "text": "Água, rocha profunda, trovões, portais e Escuridão reduzem o sinal. Abaixo de 20%%, cliques podem falhar. Com 0%% por 5 s, você acorda no pote.$(br2)Troque com $(k:key.headinajar.swap). Volte acima de 20%%.",
       "title": "Sinal fraco"
     }
   ]

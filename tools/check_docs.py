@@ -1,4 +1,4 @@
-"""Check local links and images in the changelog, READMEs and GitHub handbooks."""
+"""Check links, anchors and reachability in the player docs and credits."""
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -23,9 +23,13 @@ def anchors(text):
 
 def main():
     roots = [ROOT / name for name in ('README.md', 'README.pt-BR.md')]
-    docs = {p: p.read_text(encoding='utf-8') for p in roots + [ROOT / 'CHANGELOG.md'] + sorted(BOOK.glob('*/*.md'))}
+    pages = [*roots, ROOT / 'CHANGELOG.md', ROOT / 'tools/voice/README.md', ROOT / 'tools/snd/README.md', *sorted(BOOK.glob('*/*.md'))]
+    docs = {p: p.read_text(encoding='utf-8') for p in pages}
     files = {p.resolve().relative_to(ROOT).as_posix() for p in docs}
     files.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/images').rglob('*') if p.is_file())
+    credits = ROOT / 'src/main/resources/META-INF/WORKSHOP-SOUNDS.txt'
+    if credits.is_file():
+        files.add(credits.relative_to(ROOT).as_posix())
     targets = {p: anchors(value) for p, value in docs.items()}
     errors, images, links = [], set(), 0
     graph = {p: set() for p in docs}
@@ -55,15 +59,15 @@ def main():
                 errors.append(f'{here} missing anchor {href}')
             elif dest in docs:
                 graph[path].add(dest)
-            elif dest.suffix != '.md':
+            elif dest.is_relative_to(ROOT / 'docs/images'):
                 images.add(dest)
-    seen = set()
+    # A handbook page can have valid links and still be unreachable from either README.
+    seen = set(roots)
     todo = roots.copy()
     while todo:
-        current = todo.pop()
-        if current not in seen:
-            seen.add(current)
-            todo.extend(graph[current])
+        for target in graph[todo.pop()] - seen:
+            seen.add(target)
+            todo.append(target)
     errors.extend(f'No link to {p.relative_to(ROOT)}' for p in docs if p not in seen)
     if errors:
         raise SystemExit('\n'.join(errors))

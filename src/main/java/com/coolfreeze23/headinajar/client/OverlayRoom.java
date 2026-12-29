@@ -1,8 +1,8 @@
 package com.coolfreeze23.headinajar.client;
 
 /**
- * Where another mod's overlay at the top centre of the screen (Jade's look-at box) was last drawn, so the link bar can
- * stand under it rather than over it. Told by the compat plugin each frame the box is drawn; forgotten after two ticks.
+ * Tracks the top of the screen occupied by Jade so the link bar can sit below its tooltip. Discard the
+ * recorded box after two ticks without an update.
  */
 public final class OverlayRoom {
     private static int x, y, width, height;

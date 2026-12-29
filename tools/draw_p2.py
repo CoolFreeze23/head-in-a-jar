@@ -1,5 +1,4 @@
 """Phase 2 textures. Imported at the end of draw_textures.py, which provides the helpers and palettes."""
-import random
 
 
 def run(g):
@@ -7,7 +6,7 @@ def run(g):
     gear_base, noise_fill = g['gear_base'], g['noise_fill']
     STEEL, IRON, COPPER, GOLD, CYAN, GREEN, RED, PURPLE, ORANGE = (g[k] for k in
                                                                  ('STEEL', 'IRON', 'COPPER', 'GOLD', 'CYAN', 'GREEN', 'RED', 'PURPLE', 'ORANGE'))
-    GLASS, SALINE, LEATHER, BRASS, WHITE = g['GLASS'], g['SALINE'], g['LEATHER'], g['BRASS'], g['WHITE']
+    GLASS, SALINE, LEATHER = g['GLASS'], g['SALINE'], g['LEATHER']
     YELLOW, BLACK = hexc('f2c618'), hexc('1a1a1a')
 
     def done(im, *path):

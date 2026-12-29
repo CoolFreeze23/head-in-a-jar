@@ -38,13 +38,13 @@ Head Office recognises six forms of employee, plus one carrying arrangement. Fin
 | Open blocks | All |
 | Portals | **No**, unless you carry your head or your goggles and collar are entangled |
 | **Swap** | Wake up in your head |
-| Dying | Not a death: your body becomes a corpse, you wake up in your head |
+| Dying | Your body becomes a corpse. You wake up in the jar. |
 
 ## Carrying your head
 
 | Task | How it works |
 | --- | --- |
-| How you get here | Linked, with a **Head Satchel** on you: **Use** your set-down head |
+| How you get here | While linked, keep a **Head Satchel** in your inventory and press **Use** on your jar |
 | How you leave | Set it down (**Sneak** + **Use** the satchel), dock it, or sew it on |
 | Walk | Yes |
 | Break and place blocks | Yes |
@@ -69,7 +69,7 @@ Head Office recognises six forms of employee, plus one carrying arrangement. Fin
 | Pick up items | Only with an Arm or a **Magnet** (Telekinesis lifts items but does not pocket them) |
 | Open blocks | The company's machines only (see below); vanilla blocks need an Arm |
 | Portals | Yes |
-| **Swap** | Back into your body |
+| **Swap** | Return to your living body with a Collar Cam and **more than 20% signal** |
 | Dying | A real death |
 
 ## Hosted
@@ -92,8 +92,8 @@ Head Office recognises six forms of employee, plus one carrying arrangement. Fin
 
 | Task | How it works |
 | --- | --- |
-| How you get here | As a jar, **Use** your own mecha's cockpit |
-| How you leave | Hold **Sneak** and press **Jar menu** |
+| How you get here | Press **Use** on your mecha while in your jar or carrying your head. |
+| How you leave | Hold **Sneak** and **Jar menu** together for one second. |
 | Walk | The mecha walks |
 | Break and place blocks | Through the mecha's arms |
 | Attack | The mecha's arms |

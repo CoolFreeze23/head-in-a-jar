@@ -56,9 +56,7 @@ def js_is_numeric_string(s):
         return True
     if _JS_DEC.match(t) or t in ('Infinity', '+Infinity', '-Infinity'):
         return True
-    if re.match(r'^0[xX][0-9a-fA-F]+$|^0[oO][0-7]+$|^0[bB][01]+$', t):
-        return True
-    return False
+    return re.fullmatch(r'0[xX][0-9a-fA-F]+|0[oO][0-7]+|0[bB][01]+', t) is not None
 
 
 def js_parse_float(s):

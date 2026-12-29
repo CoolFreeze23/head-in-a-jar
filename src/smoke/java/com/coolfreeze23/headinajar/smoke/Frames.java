@@ -23,19 +23,22 @@ import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 /**
- * "frames NAME TICKS": saves every rendered frame for TICKS client ticks, at the real frame rate, as PNGs in
- * $SMOKE_FRAMES_DIR (tools/smoke.sh sets build/frames; else "frames" in the game folder)/DATE-TIME_NAME/NAME_00000.png, with frames.csv (frame, client tick,
- * partial tick, milliseconds since the first frame). The script carries on meanwhile, so inputs can be made during it.
- * PNGs are written by worker threads; when 48 frames are waiting the render thread waits for them (the CSV marks
- * those frames "stalled").
+ * {@code frames NAME TICKS} captures rendered frames for the requested number of client ticks while the
+ * script keeps running. Files go in a timestamped subfolder of {@code SMOKE_FRAMES_DIR}, which defaults
+ * to {@code frames} in the game folder. Numbered PNGs start at {@code NAME_00000.png}.
+ * <p>
+ * {@code frames.csv} records the frame index, client tick, partial tick and elapsed milliseconds.
+ * A stall flag of 1 means the render thread waited for a writer slot. The capture timestamp precedes
+ * that wait. A row records a capture attempt even if the PNG write fails.
  */
 final class Frames {
+    private static final int MAX_PENDING_FRAMES = 48;
     private static final ExecutorService WRITERS = Executors.newFixedThreadPool(6, r -> {
         Thread t = new Thread(r, "smoke-frames");
         t.setDaemon(true);
         return t;
     });
-    private static final Semaphore BACKLOG = new Semaphore(48);
+    private static final Semaphore BACKLOG = new Semaphore(MAX_PENDING_FRAMES);
 
     private final List<String> report;
     private String name;
@@ -99,7 +102,7 @@ final class Frames {
             try (image) {
                 image.writeToFile(file);
             } catch (IOException e) {
-                // reported by the count at the end
+                // The CSV counts captures. A failed PNG write leaves a gap in the numbered files.
             } finally {
                 BACKLOG.release();
             }
@@ -154,10 +157,10 @@ final class Frames {
         name = null;
     }
 
-    /** Waits for every PNG to be written (end of the run). */
+    /** Wait for all pending writes to finish before shutting down the worker pool. */
     static void drain() {
-        BACKLOG.acquireUninterruptibly(48);
-        BACKLOG.release(48);
+        BACKLOG.acquireUninterruptibly(MAX_PENDING_FRAMES);
+        BACKLOG.release(MAX_PENDING_FRAMES);
         WRITERS.shutdown();
         try {
             WRITERS.awaitTermination(60, TimeUnit.SECONDS);

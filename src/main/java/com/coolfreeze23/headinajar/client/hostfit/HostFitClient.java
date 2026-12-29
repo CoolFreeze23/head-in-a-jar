@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** 0.8.4: wires the host fittings in (the layer on every living renderer, the fit files, the seat's origin). */
+/** Registers host fitting resources and layers, and captures the render origin for seat placement. */
 public final class HostFitClient {
     private HostFitClient() {
     }

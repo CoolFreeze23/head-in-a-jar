@@ -67,8 +67,9 @@ public final class SuppliedContainers {
                 return c == null ? null : new InvWrapper(c);
             }, chests.toArray(new Block[0]));
         }
-        registerContainer(event, shelf());
-        HeadInAJar.LOGGER.debug("Supplied containers: {} copper chests, shelf {}", chests.size(), shelf() != null);
+        BlockEntityType<?> shelfType = shelf();
+        registerContainer(event, shelfType);
+        HeadInAJar.LOGGER.debug("Supplied containers: {} copper chests, shelf {}", chests.size(), shelfType != null);
     }
 
     /** A block entity type whose block entities are containers: an item handler over the container itself. */

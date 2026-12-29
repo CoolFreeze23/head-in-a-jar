@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Make 1 ingot first. Find 27-B. Totals include that ingot and a Head Satchel.$(br2)$(l)From the mine$()$(li)29 iron ingots$(li)14 copper ingots$(li)24 coal or charcoal$(li)21 redstone dust$(li)4 amethyst shards",
+      "text": "Smelt 1 steel ingot. Search 27-B. Totals include that ingot and a Head Satchel.$(br2)$(l)From the mine$()$(li)29 iron ingots$(li)14 copper ingots$(li)24 coal or charcoal$(li)21 redstone dust$(li)4 amethyst shards",
       "title": "Form 1-A"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "An office has 4 amethyst shards, a kiosk 2 slimeballs. Honeycomb also seals jars and kits. Shear seagrass to replace kelp.$(br2)You can do it all in the Overworld.",
+      "text": "Look in the barrel. Field Offices stock 4 amethyst shards. Kiosks stock 2 slimeballs. Honeycomb also seals jars and kits. Shear seagrass to replace kelp.$(br2)You can do it all in the Overworld.",
       "title": "First supplies"
     },
     {

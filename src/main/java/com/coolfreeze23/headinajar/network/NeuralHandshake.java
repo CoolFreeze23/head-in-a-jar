@@ -21,6 +21,8 @@ public record NeuralHandshake(int hostId, int challenge, int action) implements 
     public static final int START = -3, READY = -2, SKIP = -1, DONE = 3;
     public static final int ROUND_TICKS = 30;
     static final int PENDING = -4;
+    private static final int SESSION_TIMEOUT_TICKS = 240;
+    private static final int EARLIEST_FINISH_TICK = 3 * ROUND_TICKS - 5;
     static final Type<NeuralHandshake> TYPE = new Type<>(HeadInAJar.id("handshake_press"));
     private static final StreamCodec<RegistryFriendlyByteBuf, NeuralHandshake> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, NeuralHandshake::hostId, ByteBufCodecs.VAR_INT, NeuralHandshake::challenge,
@@ -67,11 +69,11 @@ public record NeuralHandshake(int hostId, int challenge, int action) implements 
 
         /** Only one input per round counts. A premature finish cannot award sync. */
         int input(long tick, int action) {
-            if (tick < opened || tick - opened > 240) return PENDING;
+            if (tick < opened || tick - opened > SESSION_TIMEOUT_TICKS) return PENDING;
             if (challenge == 0) {
                 // Protocol 6 clients only know how to send a total. Keep the original opt-out and
                 // require the three rounds to have elapsed, with a small client/server tick allowance.
-                if (action == SKIP || (action >= 0 && action <= 3 && tick - opened >= 3 * ROUND_TICKS - 5)) return action;
+                if (action == SKIP || (action >= 0 && action <= 3 && tick - opened >= EARLIEST_FINISH_TICK)) return action;
                 return PENDING;
             }
             if (ready == Long.MIN_VALUE) {
@@ -80,7 +82,7 @@ public record NeuralHandshake(int hostId, int challenge, int action) implements 
                 return PENDING;
             }
             int elapsed = (int) (tick - ready);
-            if (action == DONE && elapsed >= 3 * ROUND_TICKS - 5) return hits;
+            if (action == DONE && elapsed >= EARLIEST_FINISH_TICK) return hits;
             if (action < 0 || action >= 3 || (presses & (1 << action)) != 0) return PENDING;
             int phase = elapsed - action * ROUND_TICKS;
             if (phase < -3 || phase > ROUND_TICKS + 3) return PENDING;
@@ -123,7 +125,7 @@ public record NeuralHandshake(int hostId, int challenge, int action) implements 
         long tick = now(player);
         if (!player.isAlive() || !(player.getVehicle() instanceof Mob host) || !host.isAlive()
                 || !session.host.equals(host.getUUID()) || host.level() != player.level()
-                || !Hosts.isHost(host) || tick - session.opened > 240) {
+                || !Hosts.isHost(host) || tick - session.opened > SESSION_TIMEOUT_TICKS) {
             cancel(player);
             return;
         }

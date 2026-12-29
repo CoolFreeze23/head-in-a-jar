@@ -10,7 +10,6 @@ import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.FormEvents;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
-import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.form.LifeSupport;
 import com.coolfreeze23.headinajar.form.NeuroLink;
 import com.coolfreeze23.headinajar.form.RelayRegistry;
@@ -27,7 +26,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,29 +39,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/** Phase 2, Life Support: saline, integrity, power, relays, jammers, the mixer, the printer and the new modules. */
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Jar upkeep, power transfer, link range, jamming, machines, modules and goggles. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class LifeSupportGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
 
     private static void separate(GameTestHelper h, ServerPlayer p, BlockPos headAt, LifeSupportCradleBlockEntity cradle) {
         h.assertTrue(FormActions.separate(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()), new ItemStack(ModRegistry.RELAY_GOGGLES.get()),
@@ -253,7 +237,8 @@ public class LifeSupportGameTests {
         separate(h, p, FLOOR.east(1), null);
         HeadJarEntity head = h.getEntities(ModRegistry.HEAD_JAR.get()).get(0);
         h.assertTrue(NeuroLink.range(state(p)) == 48, "mk I range " + NeuroLink.range(state(p)));
-        h.assertTrue(FormActions.fitGoggles(p, new ItemStack(ModRegistry.RELAY_GOGGLES_MK2.get()), head, null), "fit failed");
+        h.assertTrue(FormActions.fitGoggles(p, new ItemStack(ModRegistry.RELAY_GOGGLES_MK2.get()), head, null),
+                "Could not fit the Mk II Relay Goggles");
         h.assertTrue(NeuroLink.range(state(p)) == 160, "mk II range " + NeuroLink.range(state(p)));
         h.assertTrue(p.getInventory().contains(new ItemStack(ModRegistry.RELAY_GOGGLES.get())), "old goggles not returned");
         h.assertTrue(head.goggles().is(ModRegistry.RELAY_GOGGLES_MK2.get()), "head still wears the old pair");

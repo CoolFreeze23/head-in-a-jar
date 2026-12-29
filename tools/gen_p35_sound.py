@@ -49,14 +49,14 @@ SAME_SOUND = {
     'body.slump': ('minecraft:block.wool.step', 'Body slumps', 'Corpo desaba'),
     'body.suture': ('minecraft:block.slime_block.place', 'Head sutured on', 'Cabeça suturada'),
     'body.detach': ('minecraft:block.slime_block.break', 'Head comes off', 'Cabeça se solta'),
-    'body.lace': ('minecraft:block.slime_block.place', 'Host laced', 'Hospedeiro tratado'),
+    'body.lace': ('minecraft:block.slime_block.place', 'Host laced', 'Renda Neural aplicada'),
     'jar.knock': ('minecraft:block.glass.hit', 'Jar glass takes a knock', 'Vidro do pote leva pancada'),
     'jar.shatter': ('minecraft:block.glass.break', 'Jar shatters', 'Pote se estilhaça'),
     'jar.patch': ('minecraft:block.slime_block.place', 'Jar glass patched', 'Vidro do pote remendado'),
     'jar.bagged': ('minecraft:item.armor.equip_leather', 'Head bagged', 'Cabeça ensacada'),
     'jar.goggles': ('minecraft:item.armor.equip_leather', 'Goggles fitted', 'Óculos ajustados'),
     'jar.plug_in': ('minecraft:block.slime_block.place', 'Jar plugs in', 'Pote se conecta'),
-    'gene.accepted': ('minecraft:block.brewing_stand.brew', 'Serum takes', 'Soro pega'),
+    'gene.accepted': ('minecraft:block.brewing_stand.brew', 'Serum takes', 'Soro faz efeito'),
     'gene.rejected': ('minecraft:entity.slime.hurt', 'Body rejects serum', 'Corpo rejeita o soro'),
     'gene.regrowth': ('minecraft:item.totem.use', 'Body regrows', 'Corpo se regenera'),
     'gene.frost': ('minecraft:block.powder_snow.step', 'Frost spreads', 'Geada se espalha'),
@@ -66,12 +66,12 @@ SAME_SOUND = {
     'turret.dry_click': ('minecraft:block.dispenser.fail', 'Turret clicks: empty', 'Torreta estala: vazia'),
     'turret.thump': ('minecraft:entity.zombie.attack_wooden_door', 'Visitor headbutted', 'Visitante leva cabeçada'),
     'turret.fit': ('minecraft:item.armor.equip_iron', 'Head mounted', 'Cabeça montada'),
-    'dock.charging': ('minecraft:block.beacon.power_select', 'Dock starts charging', 'Doca começa a carregar'),
+    'dock.charging': ('minecraft:block.beacon.power_select', 'Dock starts charging', 'Base inicia a recarga'),
     'emp.burst': ('minecraft:block.beacon.deactivate', 'EMP discharges', 'PEM descarrega'),
     'emp.throw': ('minecraft:entity.snowball.throw', 'EMP grenade lobbed', 'Granada PEM arremessada'),
     'chair.new_blade': ('minecraft:block.smithing_table.use', 'Blade replaced', 'Lâmina trocada'),
     'chair.pipe_away': ('minecraft:block.piston.contract', 'Jar piped to Cradle', 'Pote enviado ao Berço'),
-    'collar.install': ('minecraft:block.smithing_table.use', 'Collar upgrade fitted', 'Melhoria da coleira instalada'),
+    'collar.install': ('minecraft:block.smithing_table.use', 'Collar upgrade fitted', 'Melhoria do colar instalada'),
     'quantum.entangle': ('minecraft:block.amethyst_block.resonate', 'Shards entangle', 'Fragmentos se entrelaçam'),
     'printer.squelch': ('minecraft:entity.slime.squish', 'Print gel squelches', 'Gel de impressão chapinha'),
     'mount.work': ('minecraft:entity.villager.work_librarian', 'Employee files paperwork', 'Funcionário arquiva papéis'),
@@ -86,7 +86,7 @@ SAME_SOUND = {
     'module.mortar': ('minecraft:entity.firework_rocket.launch', 'Smoke mortar thumps', 'Morteiro de fumaça dispara'),
     'module.missiles': ('minecraft:entity.firework_rocket.launch', 'Missiles launch', 'Mísseis disparam'),
     'module.ore_scan': ('minecraft:block.beacon.activate', 'Ore scanner pings', 'Scanner de minério apita'),
-    'mecha.cargo_open': ('minecraft:block.iron_trapdoor.open', 'Cargo hold opens', 'Porão de carga abre'),
+    'mecha.cargo_open': ('minecraft:block.iron_trapdoor.open', 'Cargo hold opens', 'Compartimento de Carga abre'),
     'mecha.shell_crash': ('minecraft:entity.iron_golem.damage', 'Shell crumples', 'Casco amassa'),
     'mecha.line_shot': ('minecraft:item.crossbow.shoot', 'Line gun fires', 'Lançador de cabo dispara'),
     'mecha.line_anchor': ('minecraft:block.chain.place', 'Line catches', 'Cabo prende'),
@@ -100,10 +100,10 @@ SUBTITLES = {
     'chair.drawer_stop': ('Jar tray stops', 'Bandeja do pote para'),
     'chair.plonk': ('Head plonks down', 'Cabeça cai com um baque'),
     'chair.servo_tick': ('Scanner ticks', 'Scanner tiquetaqueia'),
-    'chair.tap': ('Barrier taps, waiting', 'Barreira bate, à espera'),
+    'chair.tap': ('Barrier taps, waiting', 'Cancela bate, à espera'),
     'cradle.blanket_whoosh': ('Blanket swishes', 'Cobertor farfalha'),
     'cradle.hose_swing': ('Hose swings over', 'Mangueira balança'),
-    'dock.spark': ('Dock sparks', 'Doca solta faísca'),
+    'dock.spark': ('Dock sparks', 'Base de Recarga solta faíscas'),
     'locker.portrait_off': ('Card flips to VACANT', 'Cartão vira para VAGO'),
     'locker.portrait_on': ('Portrait slides in', 'Retrato entra no quadro'),
     'machine.drawer_stop': ('Drawer stops', 'Gaveta para'),
@@ -115,20 +115,20 @@ SUBTITLES = {
     'mecha.servo_sag': ('Servo sags', 'Servo cede'),
     'mecha.bulwark.servo_sag': ('Servo sags', 'Servo cede'),
     'mecha.wheelhouse.buffer_spring': ('Spring buffers', 'Mola amortece'),
-    'mecha.bulwark.motor': ('Bulwark motor hums', 'Motor do Bulwark zumbe'),
+    'mecha.bulwark.motor': ('Bulwark motor hums', 'Motor do Baluarte zumbe'),
     'mecha.bulwark.rattle': ('Plating rattles', 'Blindagem chacoalha'),
     'mecha.bulwark.servo_settle': ('Servo settles', 'Servo se acomoda'),
     'mecha.cords_slack': ('Cords go slack', 'Cordas afrouxam'),
     'mecha.motor': ('Mecha motor hums', 'Motor do mecha zumbe'),
     'mecha.rattle': ('Plating rattles', 'Blindagem chacoalha'),
-    'mecha.relay_tick': ('Relay ticks', 'Relé estala'),
+    'mecha.relay_tick': ('Relay ticks', 'Relé tiquetaqueia'),
     'mecha.servo_settle': ('Servo settles', 'Servo se acomoda'),
     'mecha.servo_tick': ('Servo ticks', 'Servo tiquetaqueia'),
     'mecha.standby_blip': ('Mecha blips on standby', 'Mecha pisca em espera'),
     'mecha.tap': ('Mecha foot taps', 'Pé do mecha bate'),
     'mecha.wheelhouse.cooling_tick': ('Engine ticks, cooling', 'Motor estala, esfriando'),
     'mecha.wheelhouse.flap_clank': ('Exhaust flap clanks', 'Aba do escape bate'),
-    'mecha.wheelhouse.motor': ('Wheelhouse engine runs', 'Motor da Wheelhouse roda'),
+    'mecha.wheelhouse.motor': ('Wheelhouse engine runs', 'Casa sobre Rodas ronca'),
     'mecha.wheelhouse.ram_stroke': ('Buffer ram strokes', 'Aríete do para-choque avança'),
     'mecha.wheelhouse.steer_servo': ('Steering servo whirs', 'Servo da direção zumbe'),
     'mecha.wheelhouse.suspension_creak': ('Springs creak', 'Molas rangem'),
@@ -209,4 +209,16 @@ def run(EN, PT, write, shaped):
         table[name]['subtitle'] = key
     missing = [k for k, v in table.items() if 'subtitle' not in v]
     assert not missing, ('events with no subtitle', missing)
+    write('assets/headinajar/sounds.json', table)
+
+
+def apply_workshop(write):
+    path = os.path.join(RES, 'assets', 'headinajar', 'sounds.json')
+    with open(path, encoding='utf-8') as f:
+        table = json.load(f)
+    # The final foley pass owns take counts and replaces some old vanilla aliases.
+    # Do this after adding subtitles, retaining all locale keys and event names.
+    with open(os.path.join(HERE, 'snd', 'workshop_routes.json'), encoding='utf-8') as routes:
+        for event, takes in json.load(routes).items():
+            table[event]['sounds'] = takes
     write('assets/headinajar/sounds.json', table)

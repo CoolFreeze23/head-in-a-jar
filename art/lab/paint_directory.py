@@ -21,7 +21,7 @@ The tabs speak the screen's own language (vanilla's greys, a lit top-left and a 
 with the corners cut at 45 degrees like a filing folder's tab. The stamps are small outlined pictograms in the house
 colours. Every pixel is a palette key; nothing is random.
 """
-from pix import blank, put, rect, save, stamp
+from pix import blank, put, save, stamp
 
 O, D, G, F, W = 'gui.0', 'gui.2', 'gui.3', 'gui.4', 'gui.5'   # outline, shadow, slot grey, face, highlight
 TAB_W, CUT = 26, 3

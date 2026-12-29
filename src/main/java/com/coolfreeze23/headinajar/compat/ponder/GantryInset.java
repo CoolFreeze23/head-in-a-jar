@@ -33,13 +33,13 @@ final class GantryInset {
         // For assembly, leave a slot empty until its own step. A lesson about another part starts
         // with the same walking gear as the working mech in MechMotion.
         List<String> fitted = chapter.steps().stream()
-                .filter(s -> s.focus().equals("assembly_gantry") && !s.cue().equals("warn"))
+                .filter(Step::fitsGantryPart)
                 .map(Step::icon).toList();
         boolean repair = item.equals("mecha_plating");
         if (!repair && !fitted.contains(chassis)) stacks[SLOT_FRAME] = icon(chassis);
         for (int i = 0; i <= stepIndex; i++) {
             var step = chapter.steps().get(i);
-            if (!step.focus().equals("assembly_gantry")) continue;
+            if (!step.fitsGantryPart()) continue;
             int slot = -1;
             if (step.icon().equals(chassis)) slot = SLOT_FRAME;
             else if (step.icon().equals("mecha_plating")) slot = SLOT_PLATING;
@@ -48,7 +48,7 @@ final class GantryInset {
                 if (part != null && frame.slots(part.slot) > 0)
                     slot = FIRST_MODULE + frame.firstIndex(part.slot);
             }
-            if (slot >= 0 && !step.cue().equals("warn")) {
+            if (slot >= 0) {
                 ItemStack next = icon(step.icon());
                 if (stepIndex == i) {
                     active = slot;

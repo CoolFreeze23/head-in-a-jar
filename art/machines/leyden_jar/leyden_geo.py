@@ -13,8 +13,6 @@ left, right), 4 px wide and 8 px tall, 1 px deep, over a dark back: level n fill
 `static/state_level_1..4` (level 0 has no part: the windows are dark). The knob is its own element in
 `static/state_knob` (one element, the texture swapped by `level`: plain brass for 0-3, the animated sparks for 4).
 """
-import base64
-import json
 import os
 import sys
 

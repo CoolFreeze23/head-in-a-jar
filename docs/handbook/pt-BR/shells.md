@@ -6,12 +6,11 @@ Escolha entre arremessar criaturas, correr em campo aberto e subir pelas paredes
 
 ![De trás, um pote num Andador Aranha caminha até um muro de pedra, sobe por ele em linha reta e segue andando por cima](../../images/spider_walker_climb.gif)
 
-*Um Andador Aranha escalando: ande contra a parede.*
+*Para escalar, continue andando contra a parede.*
 
-Desde a 0.7.2, as pernas do Andador Aranha acham o próprio apoio: cada pé procura o bloco embaixo dele, parede acima
-e escada abaixo, e cada pata pousa com uma pancada metálica.
+Desde a 0.7.2, cada pata do Andador Aranha busca seu próprio apoio nas paredes e escadas. Ouça a batida metálica de cada passada.
 
-<img src="../../images/spider_walker_legs.gif" width="420" alt="Lado a lado, o mesmo percurso de um Andador Aranha antes (à esquerda) e depois (à direita): ele anda até um muro de pedra, escala a face e passa por cima, e desce um lance de degraus de pedra até um piso de pedra; à esquerda as pernas balançam num ritmo fixo, seja o que for que haja embaixo delas; à direita cada pé procura o bloco abaixo dele, as pernas se dobram parede acima e descem a escada degrau por degrau">
+<img src="../../images/spider_walker_legs.gif" width="420" alt="Dois Andadores Aranha sobem o mesmo muro e descem a mesma escada. À esquerda, as pernas balançam em ritmo fixo. À direita, elas se dobram junto ao muro e pousam em cada degrau.">
 
 Corpos robóticos para um pote, para quando uma vaca não basta. Um casco dispensa a serra e o aperto de mão, nunca
 apodrece e conta como totalmente sincronizado desde o início. Ele funciona com a carga do seu pote.
@@ -37,8 +36,7 @@ Nenhum deles tem **Secundária**.
   pouco para a frente. O arremesso em si não machuca; a aterrissagem é problema da criatura. Ele só pega um jogador se
   esse jogador confiar em você (colegas de time contam): "... não autorizou o manuseio. Peça que confie em você." Tudo
   o que tiver até 1,5 bloco de largura e 2 de altura é erguido antes; o que for maior é arremessado sem essa cortesia.
-  Recusado, os braços sobem e caem: "Nada para mirar aí. Olhe para
-  um alvo."
+  Sem alvo, o Brutamontes levanta os braços e deixa os dois caírem. "Nada para mirar aí. Olhe para um alvo."
 - **A disparada do Rover:** o motor ronca, a campainha toca e ele sai a galope. O Rover manca quando o seu pote está
   quase descarregado.
 - **A teia do Andador Aranha:** mirada numa criatura, se houver uma ao alcance; senão, no bloco para onde você olha. A

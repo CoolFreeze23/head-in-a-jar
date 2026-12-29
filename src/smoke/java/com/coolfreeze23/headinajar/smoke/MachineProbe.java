@@ -43,15 +43,16 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Smoke-only render-cost probes for animated machines (assets from tools/machine_probes.py). Never shipped.
+ * Smoke-only render benchmarks for animated machines. The assets come from {@code tools/machine_probes.py}.
  * <ul>
- * <li>anim_probe_a / anim_probe_b: baked models with a 4-frame animated texture (is it animated under Sodium and Iris?).</li>
- * <li>lamp_probe[lamp=0..5]: a 48-element baked model; "flip" cycles its lamp value on the server to cost chunk rebuilds.</li>
- * <li>gecko_loop / gecko_stop / gecko_skip: an 8-bone GeckoLib model playing a loop, stopped, or not drawn at all.</li>
+ * <li>{@code anim_probe_a} and {@code anim_probe_b} use a four-frame texture to check Sodium and Iris.</li>
+ * <li>{@code lamp_probe} has 48 baked elements and six lamp states for measuring chunk rebuilds.</li>
+ * <li>{@code gecko_loop}, {@code gecko_stop} and {@code gecko_skip} compare an eight-bone GeckoLib model
+ * while playing, stopped and skipped.</li>
  * </ul>
- * Verbs: "perf NAME TICKS" records frame times without capturing (and lifts the frame cap);
- * "flip sync|stagger|off PERIOD X1 Y1 Z1 X2 Y2 Z2" cycles every lamp_probe in the box, all in one tick every PERIOD
- * ticks, or each once per PERIOD spread over the ticks.
+ * {@code perf NAME TICKS} records frame intervals without taking screenshots. It lifts the frame cap and
+ * disables vsync. {@code flip sync|stagger|off PERIOD X1 Y1 Z1 X2 Y2 Z2} controls lamp updates in a box.
+ * The server cycles the lamps together or spreads their updates over each period.
  */
 public final class MachineProbe {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HeadInAJar.MOD_ID);

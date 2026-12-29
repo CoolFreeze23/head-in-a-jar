@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 /**
  * The company's register of staff: numbering a creature the first time the company touches it, where its file is kept
@@ -32,24 +33,25 @@ public final class Staff {
     public static final int NAMES = 16;
     /** Where a file sits inside a stored mob's record (the attachment's own key), and on a head's data. */
     public static final String ATTACHED = "neoforge:attachments", KEY = HeadInAJar.MOD_ID + ":staff", ON_HEAD = "Staff";
-    /** The fourteen species departments' ids (entity type tags {@code headinajar:department/<id>}), in the order they are looked up. */
+    /** Species department ids (entity type tags {@code headinajar:department/<id>}), in the order they are looked up. */
     public static final List<String> DEPARTMENTS = List.of("livestock", "field_office", "logistics", "security", "night_shift", "facilities",
             "accounts", "legal", "sales", "marine", "demolitions", "senior_management");
     public static final String BOARD = "board", TEMPS = "temp_agency", GENERAL = "general";
     /**
      * Departments for creatures that are not the company's (0.8.0): The Competition, a rival firm in the remote-body
-     * sector (the creaking). Looked up after the fourteen, from their own tags; they have no Directory column and no
+     * sector (the creaking). Looked up after the regular departments by tag, they have no Directory column and no
      * gene strip, since none of their creatures is in the census or carries a gene.
      */
     public static final List<String> OUTSIDE = List.of("competition");
-    private static final List<TagKey<EntityType<?>>> TAGS = new ArrayList<>(), OUTSIDE_TAGS = new ArrayList<>();
 
-    static {
-        for (String d : DEPARTMENTS) TAGS.add(TagKey.create(Registries.ENTITY_TYPE, HeadInAJar.id("department/" + d)));
-        for (String d : OUTSIDE) OUTSIDE_TAGS.add(TagKey.create(Registries.ENTITY_TYPE, HeadInAJar.id("department/" + d)));
+    private record Department(String id, TagKey<EntityType<?>> tag) {
     }
 
-    /** What tests can read: every numbering, newest last ("number:species:key"). */
+    private static final List<Department> DEPARTMENT_TAGS = Stream.concat(DEPARTMENTS.stream(), OUTSIDE.stream())
+            .map(id -> new Department(id, TagKey.create(Registries.ENTITY_TYPE, HeadInAJar.id("department/" + id))))
+            .toList();
+
+    /** What tests can read: every numbering, newest last ("number:species"). */
     private static final List<String> HISTORY = new ArrayList<>();
 
     private Staff() {
@@ -67,7 +69,7 @@ public final class Staff {
         return day + 1;
     }
 
-    /** A staff number as it is printed: four digits up to 9999, then as it is; No. 0000 (0.8.2) as 0000. */
+    /** Pad short numbers to four digits and print the special {@link StaffFile#ZERO} value as 0000. */
     public static String number(int n) {
         if (n == StaffFile.ZERO) return "0000";
         return n <= 9999 ? String.format(java.util.Locale.ROOT, "%04d", n) : Integer.toString(n);
@@ -122,7 +124,7 @@ public final class Staff {
         f.species = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
         f.nameIndex = level.random.nextInt(NAMES);
         f.joined = day(level);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) HISTORY.add(f.number + ":" + f.species);
+        if (HeadInAJar.TRACE) HISTORY.add(f.number + ":" + f.species);
         return f;
     }
 
@@ -154,7 +156,7 @@ public final class Staff {
         if (!(creature instanceof net.minecraft.world.entity.Mob) || creature instanceof com.coolfreeze23.headinajar.entity.MechaEntity) return;
         StaffFile f = of(creature);
         if (f != null && !f.history.isEmpty()) {
-            StaffFile.Entry last = f.history.get(f.history.size() - 1);
+            StaffFile.Entry last = f.history.getLast();
             if (last.k().equals("sampled") && last.d() == day(creature.level())) return;
         }
         register(creature, by, "sampled", false);
@@ -204,8 +206,9 @@ public final class Staff {
     public static String department(EntityType<?> type) {
         if (type == null) return GENERAL;
         if (type == EntityType.ENDER_DRAGON) return BOARD;
-        for (int i = 0; i < TAGS.size(); i++) if (type.is(TAGS.get(i))) return DEPARTMENTS.get(i);
-        for (int i = 0; i < OUTSIDE_TAGS.size(); i++) if (type.is(OUTSIDE_TAGS.get(i))) return OUTSIDE.get(i);
+        for (Department department : DEPARTMENT_TAGS) {
+            if (type.is(department.tag())) return department.id();
+        }
         return GENERAL;
     }
 

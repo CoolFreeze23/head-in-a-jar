@@ -1,0 +1,166 @@
+Head in a Jar • Workshop sound credits
+
+Original mod synthesis and voices retained from Head in a Jar 0.8.6-rc.1.
+Additional sound effects made with OpenAI Sound. No music or speech was generated for this pass.
+The following recorded and designed source effects are CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Freesound recordings were sampled from public HQ previews. Kenney effects come from the original packs.
+Sources were trimmed, filtered, mixed to mono and combined with the original mod audio.
+
+Sound — Generated
+    diesel → idle0
+    diesel → idle1
+    drivetrain → press0
+    drivetrain → press1
+    drivetrain → press2
+    drivetrain → press3
+    drivetrain → whirr0
+    drivetrain → whirr1
+    drivetrain → whirr2
+    foundry → arc0
+    foundry → arc1
+    foundry → arc2
+    foundry → arc3
+    foundry → arc4
+    foundry → arc5
+    foundry → arc6
+    foundry → arc7
+    foundry → sizzle0
+    foundry → sizzle1
+    foundry → sizzle2
+    seal → lid0
+    seal → lid1
+    seal → lid2
+    seal → lid3
+    seal → liquid0
+    seal → liquid1
+
+CheatinSloth — https://freesound.org/people/CheatinSloth/sounds/739197/
+    piston-clang.wav → piston0
+    piston-clang.wav → piston1
+    piston-clang.wav → piston2
+    piston-clang.wav → piston3
+
+Hazelr1ver — https://freesound.org/people/Hazelr1ver/sounds/855977/
+    suction-pop.wav → pop0
+    suction-pop.wav → pop1
+    suction-pop.wav → pop2
+
+Jedimichael — https://freesound.org/people/Jedimichael/sounds/83887/
+    hydraulic-door.wav → air0
+    hydraulic-door.wav → air1
+    hydraulic-door.wav → air2
+
+Rudmer_Rotteveel — https://freesound.org/people/Rudmer_Rotteveel/sounds/699581/
+    water-pour.wav → water0
+    water-pour.wav → water1
+    water-pour.wav → water2
+
+kamgam — https://freesound.org/people/kamgam/sounds/788038/
+    metal-switch.wav → switch0
+    metal-switch.wav → switch1
+
+nuckan — https://freesound.org/people/nuckan/sounds/212941/
+    forklift.wav → lift0
+    forklift.wav → lift1
+    forklift.wav → lift2
+
+pillwave — https://freesound.org/people/pillwave/sounds/423959/
+    bubbling.wav → bubble0
+    bubbling.wav → bubble1
+    bubbling.wav → bubble2
+    bubbling.wav → bubble3
+
+Kenney — https://kenney.nl/assets/impact-sounds
+    footstep_carpet_000.ogg → belt0
+    footstep_carpet_001.ogg → belt1
+    footstep_carpet_002.ogg → belt2
+    footstep_carpet_003.ogg → belt3
+    footstep_concrete_000.ogg → stone0
+    footstep_concrete_001.ogg → stone1
+    footstep_concrete_002.ogg → stone2
+    footstep_concrete_003.ogg → stone3
+    impactGlass_light_000.ogg → glass0
+    impactGlass_light_001.ogg → glass1
+    impactGlass_light_002.ogg → glass2
+    impactGlass_light_003.ogg → glass3
+    impactGlass_medium_000.ogg → jar0
+    impactGlass_medium_001.ogg → jar1
+    impactGlass_medium_002.ogg → jar2
+    impactGlass_medium_003.ogg → jar3
+    impactMetal_heavy_000.ogg → steel0
+    impactMetal_heavy_001.ogg → steel1
+    impactMetal_heavy_002.ogg → steel2
+    impactMetal_heavy_003.ogg → steel3
+    impactMetal_light_000.ogg → ring0
+    impactMetal_light_001.ogg → ring1
+    impactMetal_light_002.ogg → ring2
+    impactMetal_light_003.ogg → ring3
+    impactPlate_heavy_000.ogg → plate0
+    impactPlate_heavy_001.ogg → plate1
+    impactPlate_heavy_002.ogg → plate2
+    impactPlate_heavy_003.ogg → plate3
+    impactPlate_light_000.ogg → brass0
+    impactPlate_light_001.ogg → brass1
+    impactPlate_light_002.ogg → brass2
+    impactPlate_light_003.ogg → brass3
+    impactPunch_heavy_000.ogg → thud0
+    impactPunch_heavy_001.ogg → thud1
+    impactPunch_heavy_002.ogg → thud2
+    impactPunch_heavy_003.ogg → thud3
+    impactSoft_medium_000.ogg → felt0
+    impactSoft_medium_001.ogg → felt1
+    impactSoft_medium_002.ogg → felt2
+    impactSoft_medium_003.ogg → felt3
+    impactTin_medium_000.ogg → tin0
+    impactTin_medium_001.ogg → tin1
+    impactTin_medium_002.ogg → tin2
+    impactTin_medium_003.ogg → tin3
+    impactWood_medium_000.ogg → wood0
+    impactWood_medium_001.ogg → wood1
+    impactWood_medium_002.ogg → wood2
+    impactWood_medium_003.ogg → wood3
+
+Kenney — https://kenney.nl/assets/interface-sounds
+    click_001.ogg → type0
+    click_002.ogg → type1
+    click_003.ogg → type2
+    click_004.ogg → type3
+    scratch_001.ogg → scrape0
+    scratch_002.ogg → scrape1
+    scratch_003.ogg → scrape2
+    scratch_004.ogg → scrape3
+    switch_001.ogg → key0
+    switch_002.ogg → key1
+    switch_003.ogg → key2
+    switch_004.ogg → key3
+    toggle_001.ogg → toggle0
+    toggle_002.ogg → toggle1
+    toggle_003.ogg → toggle2
+    toggle_004.ogg → toggle3
+
+Kenney — https://kenney.nl/assets/rpg-audio
+    beltHandle1.ogg → latch2
+    beltHandle2.ogg → latch3
+    bookClose.ogg → paper3
+    bookFlip1.ogg → paper0
+    bookFlip2.ogg → paper1
+    bookFlip3.ogg → paper2
+    cloth1.ogg → cloth0
+    cloth3.ogg → cloth1
+    cloth4.ogg → cloth2
+    creak1.ogg → hinge0
+    creak2.ogg → hinge1
+    creak3.ogg → hinge2
+    doorClose_1.ogg → slam0
+    doorClose_2.ogg → slam1
+    doorClose_3.ogg → slam2
+    drawKnife1.ogg → knife0
+    drawKnife2.ogg → knife1
+    dropLeather.ogg → cloth3
+    handleCoins.ogg → coin0
+    handleCoins2.ogg → coin1
+    knifeSlice.ogg → knife2
+    knifeSlice2.ogg → knife3
+    metalClick.ogg → latch1
+    metalLatch.ogg → latch0

@@ -6,8 +6,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A body's cargo as an open screen sees it: the same slots, but the screen closes as soon as the body is stored in a
- * Body Locker, leaves through a portal, dies or is left behind (a plain container never says it has gone).
+ * Wraps a body's slots so the menu closes if the body dies, moves out of reach, changes dimension or enters a
+ * Body Locker.
  */
 public final class EntityCargo implements Container {
     private final Container items;

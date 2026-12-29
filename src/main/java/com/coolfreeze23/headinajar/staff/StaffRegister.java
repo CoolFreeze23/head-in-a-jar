@@ -50,8 +50,8 @@ public final class StaffRegister extends SavedData {
     }
 
     /**
-     * 0.8.2: takes Staff No. 0000 if it has never been taken in this world (true), else false. The counter is not
-     * touched: HR did not issue this number.
+     * Claim Staff No. 0000 once per world without advancing the normal staff counter.
+     * Return false if a previous hatch already claimed it.
      */
     public boolean takeZero() {
         if (zero) return false;
@@ -60,7 +60,7 @@ public final class StaffRegister extends SavedData {
         return true;
     }
 
-    /** 0.8.2: whether Staff No. 0000 has been entered. */
+    /** Has an on-site hatch already claimed Staff No. 0000? */
     public boolean zeroTaken() {
         return zero;
     }

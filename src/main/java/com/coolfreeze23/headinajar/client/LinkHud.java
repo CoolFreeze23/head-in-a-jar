@@ -2,8 +2,8 @@ package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.ChairTimeline;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
-import com.coolfreeze23.headinajar.entity.SeatEntity;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -101,8 +101,9 @@ public final class LinkHud {
         Player player = mc.player;
         if (player == null) return;
         int w = g.guiWidth(), h = g.guiHeight();
-        if (player.getVehicle() instanceof SeatEntity seat && seat.chair() != null && seat.chair().running()) {
-            boothView(g, seat.chair(), w, h);
+        var chair = ChairClock.runningChairOf(player);
+        if (chair != null) {
+            boothView(g, chair, w, h);
             return;
         }
         JarState state = player.getData(ModRegistry.JAR_STATE);
@@ -116,7 +117,7 @@ public final class LinkHud {
             if (photosensitive()) com.coolfreeze23.headinajar.client.fx.SwapFx.renderCrossfade(g, delta.getGameTimeDeltaPartialTick(false));
             else {
                 com.coolfreeze23.headinajar.client.body.CommuteFx.render(g, delta.getGameTimeDeltaPartialTick(false), wipeTicks);
-                noise(g, w, h, com.coolfreeze23.headinajar.client.body.CommuteFx.staticAlpha(wipeTicks, a) * intensity(), true);
+                noise(g, w, h, com.coolfreeze23.headinajar.client.body.CommuteFx.staticAlpha(wipeTicks, a) * intensity());
                 com.coolfreeze23.headinajar.client.body.CommuteFx.band(g, delta.getGameTimeDeltaPartialTick(false), wipeTicks);
             }
         }
@@ -129,9 +130,10 @@ public final class LinkHud {
         float lines = (0.08f + (100 - q) * 0.006f) * k;
         // both stand clear of Jade's look-at box when it is showing at the top, so its lines stay readable
         if (!photosensitive() && lines > 0.01f) tileAround(g, SCANLINES, w, h, lines, 0, mc.level.getGameTime() % 64);
-        if (q < 40 && !photosensitive() && (40 - q) / 40f * 0.7f * k > 0.01f) {
+        float noiseAlpha = (40 - q) / 40f * 0.7f * k;
+        if (q < 40 && !photosensitive() && noiseAlpha > 0.01f) {
             var random = new java.util.Random(System.nanoTime());
-            tileAround(g, STATIC, w, h, Math.min(1, (40 - q) / 40f * 0.7f * k), random.nextInt(64), random.nextInt(64));
+            tileAround(g, STATIC, w, h, Math.min(1, noiseAlpha), random.nextInt(64), random.nextInt(64));
         }
         int bottom = topBar(g, mc, state, w);
         if (q < 20) {
@@ -208,7 +210,8 @@ public final class LinkHud {
         boolean docked = state.headAt() == JarState.HEAD_DOCKED;
         Component label = Component.translatable(docked ? "hud.headinajar.pill.docked" : "hud.headinajar.pill.placed");
         int barW = 24, pad = 3;
-        int pw = pad + mc.font.width(label) + 4 + barW + pad;
+        int labelWidth = mc.font.width(label);
+        int pw = pad + labelWidth + 4 + barW + pad;
         int x = right + 4, y = barY;
         if (x + pw > w - 2) {
             x = Math.max(2, w / 2 - pw / 2);
@@ -220,7 +223,7 @@ public final class LinkHud {
         boolean dry = !docked && saline < 0.1f;
         g.fill(x, y, x + pw, y + 12, 0x90000000);
         g.drawString(mc.font, label, x + pad, y + 2, dry ? 0xFF5050 : 0xE0E0E0, false);
-        int bx = x + pad + mc.font.width(label) + 4;
+        int bx = x + pad + labelWidth + 4;
         bar(g, bx, y + 2, barW, saline, dry ? 0xFF4040 : 0x50A8FF);
         bar(g, bx, y + 7, barW, glass, glass < 0.3f ? 0xFF4040 : 0xD8E8F0);
         return y + 12;
@@ -238,27 +241,27 @@ public final class LinkHud {
         float t = ChairClock.elapsed(chair);
         if (t < 20) {
             vignette(g, w, h, t / 20f * 0.6f);
-        } else if (t < 60) {
+        } else if (t < ChairTimeline.SCAN) {
             vignette(g, w, h, 0.6f);
             g.fill(0, 0, w, h, ((int) (Math.min(1, (t - 20) / 20f) * 110) << 24) | 0x0A2A12);
-        } else if (t < 100) {
+        } else if (t < ChairTimeline.CUT_COMMIT) {
             g.fill(0, 0, w, h, 0x6E0A2A12);
             vignette(g, w, h, 0.6f);
             // the line is where the scan ring is: read from the ring as the chair's animation placed it this frame
             int line = (int) (SeparationChairRenderer.scanLine(t) * h);
             g.fill(0, line - 1, w, line + 2, 0xC040FF60);
             g.fill(0, line - 6, w, line - 1, 0x3040FF60);
-        } else if (t < 120) {
-            g.fill(0, 0, w, h, ((int) Mth.clamp((t - 100) / 20f * 255, 110, 255) << 24));
-        } else if (t < 210) {
+        } else if (t < ChairTimeline.CUT) {
+            g.fill(0, 0, w, h, ((int) Mth.clamp((t - ChairTimeline.CUT_COMMIT) / (ChairTimeline.CUT - ChairTimeline.CUT_COMMIT) * 255, 110, 255) << 24));
+        } else if (t < ChairTimeline.BOOT_START) {
             g.fill(0, 0, w, h, 0xFF000000);
             if (t > 140 && t < 180 && !photosensitive()) {
                 g.drawCenteredString(mc.font, Component.translatable("hud.headinajar.bubbles").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), w / 2, h / 2, 0x606060);
             }
         } else {
-            float clear = (t - 210) / 30f;
+            float clear = (t - ChairTimeline.BOOT_START) / (ChairTimeline.LENGTH - ChairTimeline.BOOT_START);
             g.fill(0, 0, w, h, ((int) ((1 - clear) * 255) << 24));
-            if (!photosensitive()) noise(g, w, h, (1 - clear) * intensity(), true);
+            if (!photosensitive()) noise(g, w, h, (1 - clear) * intensity());
             g.drawCenteredString(mc.font, Component.translatable("hud.headinajar.boot", Math.min(100, Math.round(clear * 100))), w / 2, h / 2 + 20, 0x55FF77);
         }
     }
@@ -276,11 +279,11 @@ public final class LinkHud {
     }
 
     /** Snow: the static texture at a random offset each frame. */
-    private static void noise(GuiGraphics g, int w, int h, float alpha, boolean full) {
+    private static void noise(GuiGraphics g, int w, int h, float alpha) {
         if (alpha <= 0.01f) return;
         var random = Minecraft.getInstance().level == null ? new java.util.Random() : new java.util.Random(System.nanoTime());
         tile(g, STATIC, w, h, Math.min(1, alpha), random.nextInt(64), random.nextInt(64));
-        if (full) tile(g, STATIC, w, h, Math.min(1, alpha) * 0.6f, random.nextInt(64), random.nextInt(64));
+        tile(g, STATIC, w, h, Math.min(1, alpha) * 0.6f, random.nextInt(64), random.nextInt(64));
     }
 
     private static void tile(GuiGraphics g, ResourceLocation tex, int w, int h, float alpha, float u, float v) {

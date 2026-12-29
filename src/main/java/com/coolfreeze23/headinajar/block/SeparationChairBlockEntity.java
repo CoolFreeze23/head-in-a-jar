@@ -23,7 +23,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -50,12 +49,11 @@ import java.util.UUID;
 import java.util.function.IntSupplier;
 
 /**
- * The Separation Chair: holds the parts and a full energy buffer, and runs the 12-second operation on the player
- * who sat down and signed. The patient can cancel only until the cut.
- * <p>
- * The operation runs on one clock: the game time it started at ({@link #opStart}), synced to every client. The
- * machine's animation and the patient's overlay both read {@link #elapsed}, so every viewer, however late, sees the
- * same moment.
+ * A seated patient signs the waiver to start the 12-second operation. The patient can cancel until the chair
+ * commits the parts and energy at {@link ChairTimeline#CUT_COMMIT}, before the blade reaches the neck at
+ * {@link ChairTimeline#CUT}.
+ * <p>Clients use the same start time ({@link #opStart}) for the animation and patient overlay, including clients
+ * that join mid-operation.
  */
 public class SeparationChairBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity, Refuser {
     public static final int SLOT_JAR = 0, SLOT_GOGGLES = 1, SLOT_COLLAR = 2, SLOT_SALINE = 3;
@@ -71,7 +69,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     /** Where the jar went at the end: a Head Jar entity at the outlet, or piped into a Cradle. */
     public static final int HANDOFF_ENTITY = 0, HANDOFF_CRADLE = 1;
 
-    /**
+    /*
      * Points of the model, in pixels in the model's own frame (the chair facing north: x to the patient's right, y up,
      * z to the back, origin at the block's bottom centre). They match bones of the geo model, which a test checks.
      */
@@ -155,7 +153,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     };
 
     private int wear;
-    /** Ticks into the operation on the server, -1 when idle (saved as before). */
+    /** Next server step, or -1 when idle. */
     private int opTick = -1;
     /** Game time the operation started at; the one clock everybody reads. -1 when idle. */
     private long opStart = -1;
@@ -428,8 +426,9 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         if (running() || seated() != player) return false;
         List<String> missing = missing();
         if (!missing.isEmpty()) {
-            player.displayClientMessage(Component.translatable("dolores.headinajar.refuse." + missing.get(0)), true);
-            voiceRefusal(DoloresVoice.lineFor("dolores.headinajar.refuse." + missing.get(0)));
+            String key = "dolores.headinajar.refuse." + missing.get(0);
+            player.displayClientMessage(Component.translatable(key), true);
+            voiceRefusal(DoloresVoice.lineFor(key));
             return false;
         }
         if (FormActions.state(player).form().isDecapitated()) {
@@ -523,16 +522,8 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     }
 
     private void chair(net.neoforged.neoforge.registries.DeferredHolder<SoundEvent, SoundEvent> event, float volume, float pitch, Vec3 at, Player except) {
-        SoundEvent e = forPatient(event.get());
+        SoundEvent e = event.get();
         level.playSound(except, at.x, at.y, at.z, e, SoundSource.BLOCKS, volume, ChairSounds.pitch(event.getId().getPath(), pitch, level.random));
-    }
-
-    /**
-     * MUFFLED PATIENT HOOK: the events from the gas to the lid are meant to reach the patient muffled. Until those
-     * versions exist this returns the event itself.
-     */
-    private SoundEvent forPatient(SoundEvent event) {
-        return event;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SeparationChairBlockEntity chair) {
@@ -564,7 +555,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
         Vec3 jar = world(JAR_ANCHOR.add(0, 12, 0));
         if (opTick == ChairTimeline.CURTAIN_UP) say(player, "privacy");
         // her voice, at each language's own ticks (each client plays only its own)
-        for (String lang : new String[]{DoloresVoice.EN, DoloresVoice.PT}) {
+        for (String lang : DoloresVoice.LANGUAGES) {
             String line = DoloresVoice.operationLine(lang, opTick);
             if (line != null) voice(line, lang);
         }
@@ -834,7 +825,7 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     private void afterLine(long now) {
         boolean botch = "oopsie".equals(afterLine);
         boolean pending = false;
-        for (String lang : new String[]{DoloresVoice.EN, DoloresVoice.PT}) {
+        for (String lang : DoloresVoice.LANGUAGES) {
             long at = finishAt + DoloresVoice.afterDelay(lang, botch);
             if (now == at) voice(afterLine, lang);
             else if (now < at) pending = true;
@@ -845,7 +836,10 @@ public class SeparationChairBlockEntity extends BlockEntity implements MenuProvi
     /** The chair is being destroyed: whatever is in use comes out with the rest, so nothing is lost. */
     public void dropAll() {
         if (running()) abort(null, "abort");
-        if (onTray != null && level instanceof ServerLevel server && server.getEntity(onTray) != null) server.getEntity(onTray).setNoGravity(false);
+        if (onTray != null && level instanceof ServerLevel server) {
+            var jar = server.getEntity(onTray);
+            if (jar != null) jar.setNoGravity(false);
+        }
         for (int i = 0; i < items.getSlots(); i++) {
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), items.getStackInSlot(i).copy());
         }

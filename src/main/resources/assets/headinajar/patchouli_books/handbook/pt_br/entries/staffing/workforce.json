@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Filhotes, chefões, hospedeiros, creepers, peixes, morcegos, vexes e shulkers ficam de fora.$(br2)A equipe mantém as manias. Não age por conta própria, não ataca sozinha nem some.",
+      "text": "Filhotes, chefões, hospedeiros, creepers, peixes, morcegos, obsessores e shulkers ficam de fora.$(br2)A equipe mantém as manias. Não age por conta própria, não ataca sozinha nem some.",
       "title": "Sem vaga"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A equipe cumpre o aviso de cabeça baixa. Depois volta a ser bicho.$(br2)Torretas, golens de ferro e lobos poupam a equipe, a menos que ela comece a briga.$(br2)$(o)É pelo crachá que a gente sabe.$()",
+      "text": "A equipe cumpre o aviso de cabeça baixa. Depois volta a ser bicho.$(br2)Torretas, golens de ferro e lobos poupam a equipe, a menos que ela comece a briga.$(br2)$(o)Use o crachá. É assim que sabemos.$()",
       "title": "Use o crachá"
     }
   ]

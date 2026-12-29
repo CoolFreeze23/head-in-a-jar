@@ -35,18 +35,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * 0.8.4, 4.4 the Archive: Jarred Heads on a shelf (the supplier's {@code #minecraft:wooden_shelves}, three a block, put
- * there by hand or by a powered shelf's hotbar swap) are <b>on leave</b>. A head kept as an item never ticks, draws no
- * wage, eats no broth, loses no morale and is nobody's colleague anyway; leave is what makes the return clean. Put on
- * a shelf, the head's item is marked ({@value #LEAVE}: the day and the game time) and its file says "On leave from day
- * 9."; taken down (into the hand that took it, or placed on a plinth straight from a broken shelf), it comes back:
- * its file says so, its last dawn is today (so it takes no catch-up wage and no catch-up morale for the leave), and a
- * Records Clerk's copper clock is moved on by the time it was away. A promoted head stays on the Board while on leave
- * (its promotion is on its file, untouched); the Board says it would like it back.
- * <p>
- * The shelf is the supplier's block, so nothing here names its class: a shelf is found by tag, its slots through
- * vanilla's {@link Container} (its block entity is one). It is looked at the tick after a player uses one, which is
- * when vanilla's shelf has swapped (a single slot, or the hotbar with a powered chain).
+ * The Archive puts shelved heads on leave. Check the tagged shelf through {@link Container} one tick after use so
+ * individual swaps and powered hotbar swaps have finished.
+ * <p>The {@value #LEAVE} tag records the day and game time. On return, advance the last dawn to prevent catch-up
+ * wages and morale changes. Delay a Records Clerk's next weathering stage by the time away. Leave preserves a
+ * promotion to the Board.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Archive {
@@ -163,7 +156,8 @@ public final class Archive {
     /** What the lines call a head: its name on file, else its creature. */
     private static Component name(ItemStack head, StaffFile f) {
         if (f != null) return Staff.name(f);
-        return JarredHeadItem.type(head) != null ? JarredHeadItem.type(head).getDescription() : head.getHoverName();
+        var type = JarredHeadItem.type(head);
+        return type != null ? type.getDescription() : head.getHoverName();
     }
 
     /** A head placed on a plinth with its leave mark still on (taken from a broken shelf): back, on the block. */

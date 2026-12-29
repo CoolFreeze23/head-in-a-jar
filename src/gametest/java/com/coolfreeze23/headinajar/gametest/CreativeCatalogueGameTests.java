@@ -103,7 +103,8 @@ public class CreativeCatalogueGameTests {
             h.assertTrue(tab.getDisplayItems().stream().anyMatch(stack -> stack.is(icon.getItem())), "Missing icon item: " + id);
             if (id.equals("main")) continue;
             String key = "itemGroup.headinajar." + id;
-            h.assertTrue(!english.get(key).getAsString().isBlank() && !portuguese.get(key).getAsString().isBlank(),
+            h.assertTrue(english.has(key) && !english.get(key).getAsString().isBlank()
+                            && portuguese.has(key) && !portuguese.get(key).getAsString().isBlank(),
                     "Missing tab title: " + id);
             h.assertTrue(tab.getDisplayItems().size() <= 45, "Department requires scrolling: " + id);
             h.assertTrue(tab.getSearchTabDisplayItems().isEmpty(), "Duplicate search entries in " + id);
@@ -111,7 +112,8 @@ public class CreativeCatalogueGameTests {
             for (ItemStack stack : tab.getDisplayItems()) {
                 h.assertTrue(stack.getCount() == 1 && remaining.remove(stack), "Unexpected or duplicate in " + id + ": " + stack);
                 String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-                String group = chapters.getAsJsonObject(item).get("group").getAsString();
+                var chapter = Objects.requireNonNull(chapters.getAsJsonObject(item), "Missing Ponder chapter for " + item);
+                String group = Objects.requireNonNull(chapter.get("group"), "Missing Ponder group for " + item).getAsString();
                 String expected = switch (group) {
                     case "clinic" -> "jars";
                     case "drive" -> "garage";

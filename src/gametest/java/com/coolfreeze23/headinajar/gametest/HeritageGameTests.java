@@ -42,10 +42,12 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * 0.8.2, the Heritage Department: the brushing hook (owner decision 1) and Heritage Protection (2.7). The delivery plan's
- * proof that no find is ever destroyed by a mecha is here: every tool over suspicious sand and suspicious gravel, the
- * find still in the block afterwards.
+ * Heritage Protection covers both the archaeological find and the ground that supports it.
+ * Exercise the brushing hook and check that mecha tools and telekinesis leave suspicious sand and gravel intact.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -125,23 +127,9 @@ public class HeritageGameTests {
         h.succeed();
     }
 
-    // --- 2.7, Heritage Protection: the delivery plan's proof that no find is ever destroyed by a mecha ------------------
+    // Heritage Protection for suspicious sand and gravel
 
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer pilot(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A machine of {@code frame} with these modules (sliders at {@code slider}), a full battery, facing south. */
     private static MechaEntity mecha(GameTestHelper h, MechaFrame frame, BlockPos at, UUID owner, int slider, MechaModule... mods) {
@@ -218,7 +206,7 @@ public class HeritageGameTests {
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theScoopSkipsSuspiciousSandAndGravel(GameTestHelper h) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), 50, MechaModule.HYDRAULIC_LEGS, MechaModule.EXCAVATOR_SCOOP);
         board(h, p, m);
         List<BlockPos> ring = patch(h, at);
@@ -240,7 +228,7 @@ public class HeritageGameTests {
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theDrillsSquareSkipsSuspiciousSandAndGravel(GameTestHelper h) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), 80, MechaModule.HYDRAULIC_LEGS, MechaModule.DRILL);
         board(h, p, m);
         List<BlockPos> ring = patch(h, at);
@@ -260,7 +248,7 @@ public class HeritageGameTests {
     /** The Drill aimed straight at a find (at either torque) refuses, and the find stays in the block. */
     private static void drillAimedAt(GameTestHelper h, Block block, int torque) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), torque, MechaModule.HYDRAULIC_LEGS, MechaModule.DRILL);
         board(h, p, m);
         BlockPos find = at.south(3).below();
@@ -291,7 +279,7 @@ public class HeritageGameTests {
     /** The Tractor Beam will not take a find out of the ground. */
     private static void beamAt(GameTestHelper h, Block block) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), 50, MechaModule.HYDRAULIC_LEGS, MechaModule.TRACTOR_BEAM);
         board(h, p, m);
         BlockPos find = at.south(4);
@@ -322,7 +310,7 @@ public class HeritageGameTests {
     /** The Bulwark's fists close on air over a find: the refused grab, and the find stays put. */
     private static void bulwarkAt(GameTestHelper h, Block block) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.BULWARK, at, p.getUUID(), 50, MechaModule.HYDRAULIC_LEGS);
         board(h, p, m);
         BlockPos find = at.south(2);
@@ -351,7 +339,7 @@ public class HeritageGameTests {
 
     /** A bare jar's Telekinesis will not lift a find (a lifted block keeps no block entity: its find would be lost). */
     private static void telekinesisAt(GameTestHelper h, Block block) {
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         BlockPos find = FLOOR.east(2).south(3);
         Digs.site(h, find, block, block == Blocks.SUSPICIOUS_SAND ? "desert_well" : "trail_ruins_rare");
         FormActions.detach(p, 3);
@@ -376,7 +364,7 @@ public class HeritageGameTests {
         telekinesisAt(h, Blocks.SUSPICIOUS_GRAVEL);
     }
 
-    // --- the ground under a find (client pass): undermined, a find falls and is lost, so it stands too ----------------
+    // Protect the ground under each find so the block cannot fall.
 
     /**
      * A 3x3 patch of plain sand on bedrock three blocks ahead, with a find standing two high on its south-east corner
@@ -398,7 +386,7 @@ public class HeritageGameTests {
 
     private static void sweepUnderAFind(GameTestHelper h, MechaModule tool, int slider) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), slider, MechaModule.HYDRAULIC_LEGS, tool);
         board(h, p, m);
         BlockPos[] col = column(h, at);
@@ -447,7 +435,7 @@ public class HeritageGameTests {
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theDrillAimedUnderAFindRefuses(GameTestHelper h) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), 20, MechaModule.HYDRAULIC_LEGS, MechaModule.DRILL);
         board(h, p, m);
         BlockPos[][] spot = new BlockPos[1][];
@@ -468,7 +456,7 @@ public class HeritageGameTests {
     @GameTest(template = "platform", timeoutTicks = 40)
     public static void theTractorBeamWillNotLiftTheGroundUnderAFind(GameTestHelper h) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), 50, MechaModule.HYDRAULIC_LEGS, MechaModule.TRACTOR_BEAM);
         board(h, p, m);
         BlockPos[][] spot = new BlockPos[1][];
@@ -489,7 +477,7 @@ public class HeritageGameTests {
     /** A jar's Telekinesis will not lift the ground a find rests on. */
     @GameTest(template = "platform")
     public static void telekinesisWillNotLiftTheGroundUnderAFind(GameTestHelper h) {
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         FormActions.detach(p, 3);
         FormActions.state(p).setModule(0, new ItemStack(ModRegistry.module(ModuleType.TELEKINESIS)));
         ModuleEffects.apply(p, FormActions.state(p));
@@ -513,7 +501,7 @@ public class HeritageGameTests {
      */
     private static void wallFromBesideAndBelow(GameTestHelper h, MechaModule tool, int slider) {
         BlockPos at = FLOOR.east(3);
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, at, p.getUUID(), slider, MechaModule.HYDRAULIC_LEGS, tool);
         board(h, p, m);
         List<BlockPos> finds = new ArrayList<>(), ground = new ArrayList<>();

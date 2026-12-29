@@ -17,16 +17,16 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.head;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.4, the Downsizing Tank: a creature's head wrung to a Reduced Jar through a dry sponge (its file noted, its
- * morale docked), the heads and sponges it refuses, and a player's own jar admitted, downsized, and interrupted when it
- * leaves the vat. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Downsizing Tank gauges, sponge and head requirements, Reduced Jar output and interrupted player treatment.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -49,18 +49,6 @@ public class DownsizingTankGameTests {
         for (int i = 0; i < ticks; i++) DownsizingTank.serverTick(h.getLevel(), t.getBlockPos(), t.getBlockState(), t);
     }
 
-    private static ItemStack head(GameTestHelper h, EntityType<? extends Mob> type) {
-        Mob mob = type.create(h.getLevel());
-        ItemStack head = JarredHeadItem.of(mob);
-        mob.discard();
-        return head;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     @GameTest(template = "platform")
     public static void tankGaugeFollowsEveryLampState(GameTestHelper h) {
         DownsizingTank tank = tank(h);
@@ -75,7 +63,7 @@ public class DownsizingTankGameTests {
     /** A cat's head on the payroll goes in a Life Support Jar and comes out in a Reduced Jar, noted and a little sadder. */
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void aCatHeadIsDownsized(GameTestHelper h) {
-        ServerPlayer boss = SawTableGameTests.player(h, FLOOR.east(3));
+        ServerPlayer boss = TestPlayers.protectedPlayer(h, FLOOR.east(3));
         DownsizingTank t = tank(h);
         ItemStack head = head(h, EntityType.CAT);
         StaffFile f = Staff.create(h.getLevel().getServer(), h.getLevel(), EntityType.CAT);

@@ -3,11 +3,10 @@ package com.coolfreeze23.headinajar.client.copper;
 import net.minecraft.util.Mth;
 
 /**
- * 0.8.4, the copper golem's looks: every move's numbers and curves, in one place. Its reference twin is
- * art/entity/copper_looks/golem_motion.py, which samples the same curves at 60 frames a second and checks that none
- * steps (the art's motion rule: nothing that moves snaps). Times are in ticks; angles in radians, in the golem model's
- * own part space (26.2's {@code CopperGolemModel}, the supplier's the same): +x the golem's left, y down, -z its front,
- * so a positive {@code xRot} tips a part's top forward and a positive {@code zRot} swings a right arm out.
+ * Shared motion curves for the copper golem. Keep these in sync with
+ * {@code art/entity/copper_looks/golem_motion.py}. Time is in ticks and angles are in radians. Model
+ * axes point left (+X), down (+Y) and forward (-Z). Positive X rotation tips the top forward and
+ * positive Z rotation swings the right arm out.
  */
 public final class GolemMotion {
     private GolemMotion() {

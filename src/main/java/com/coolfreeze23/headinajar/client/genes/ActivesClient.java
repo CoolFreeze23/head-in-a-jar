@@ -30,9 +30,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The client side of the 0.6.2 actives and Weeping Glands: Phase's trail, the tongue (a pink line drawn like
- * Telekinesis' tether, with a tip), Snow Pounce's landing, the Fang Line cast, the tears and sobs, the cockpit glass that
- * fogs when a mecha sobs, and the jar's lid hopping when the host it rides licks or spits.
+ * Handles Phase trails, tongue motion, Snow Pounce, Fang Line and Weeping Glands. A sob can fog the
+ * cockpit. Licking and spitting lift the jar lid.
  */
 public final class ActivesClient {
     /** The tongue: shoots out in 2 ticks, holds 1, comes back in 5. */
@@ -60,7 +59,7 @@ public final class ActivesClient {
         NeoForge.EVENT_BUS.addListener(ActivesClient::gui);
     }
 
-    /** A gene memo of this stream's kinds (see {@link Fx}). */
+    /** Plays the local visual response to an active gene or Weeping Glands. */
     public static void fx(Fx fx) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;

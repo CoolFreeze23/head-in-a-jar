@@ -23,7 +23,6 @@ import com.coolfreeze23.headinajar.host.HostControl;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.LabMenu;
@@ -42,7 +41,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.horse.Horse;
@@ -53,7 +51,6 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -68,29 +65,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Nothing lethal or costly without a word first, and no input left unanswered. Each test takes the path the game takes:
- * a mob's own attack, a block the head stands in, the interaction a click sends ({@code interactOn}, {@code attack},
- * {@code useItemOn}), a menu button, the block and level ticks, a capability as a pipe asks for it.
+ * Checks warnings, refusals and resource use during attacks, block interactions and machine operations.
+ * These cases include menu actions, block and level ticks, and the capabilities exposed to pipes.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ThirdRepairGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static JarState state(ServerPlayer p) {
         return FormActions.state(p);
@@ -122,14 +108,6 @@ public class ThirdRepairGameTests {
 
     private static void stopListening(Object[] line) {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(line[1]);
-    }
-
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
     }
 
     private static InteractionResult useBlock(GameTestHelper h, ServerPlayer p, BlockPos pos) {
@@ -177,7 +155,7 @@ public class ThirdRepairGameTests {
             stopListening(line);
         }
         h.assertTrue(p.isDeadOrDying(), "the jar lived");
-        h.assertValueEqual(line[0], "death.attack.headinajar.jar_smashed", "the death line");
+        h.assertValueEqual(line[0], "death.attack.headinajar.jar_smashed", "death message when a zombie smashes the jar");
         done(h, p);
     }
 
@@ -218,7 +196,7 @@ public class ThirdRepairGameTests {
             stopListening(line);
             h.assertTrue(head.isRemoved(), "the head did not break");
             h.assertTrue(p.isDeadOrDying(), "its owner lived on");
-            h.assertValueEqual(line[0], "death.attack.headinajar.head_burned", "the death line");
+            h.assertValueEqual(line[0], "death.attack.headinajar.head_burned", "death message for a head lost to fire");
             done(h, p);
         });
     }
@@ -364,7 +342,7 @@ public class ThirdRepairGameTests {
         var printer = stockedPrinter(h, 100_000);
         // the Print button, short of a whole print's power: refused, nothing taken
         h.assertFalse(printer.createMenu(1, p.getInventory(), p).clickMenuButton(p, 0), "printed on 100 kFE");
-        h.assertValueEqual(Refusals.lastDelivered(p), "printer.no_power", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "printer.no_power", "printer refusal without power");
         h.assertTrue(!printer.printing() && printer.items().getStackInSlot(0).getCount() == 16, "the materials were taken");
         printer.energy().set(BodyPrinterBlockEntity.ENERGY);
         h.assertTrue(printer.createMenu(1, p.getInventory(), p).clickMenuButton(p, 0), "the printer refused a jar with everything");

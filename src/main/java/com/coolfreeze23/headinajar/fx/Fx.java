@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One memo per phenomenon: the server says what happened (a kind, two places, two entities, a number and a seed) and
- * each client draws it from the kit. Nothing in the mod sends a packet per particle; effects that follow state a
- * client already has (what a jar holds, a Tesla link, a turret's lock) are drawn from that state with no memo at all.
+ * One packet describes each effect. Clients generate the particles locally and draw persistent effects
+ * such as jar contents and Tesla links from state they already have. Effect IDs are append-only so
+ * older clients can ignore new kinds without changing the wire format.
  */
 public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, int seed) implements CustomPacketPayload {
     /** Telekinesis took hold: a = the target's centre, entityA = holder, entityB = held (may not have reached the client yet). */
@@ -99,7 +99,6 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
      */
     public static final int ROOT = 34;
     /**
-     * 0.8.3, the Company Airship. Each is drawn only by a 0.8.3 client; an older client ignores the kind.
      * Payday Catch: a = where the snowball starts (the thrower's hand or the Pay Drawer's top), b = the ghast's face,
      * entityA = the thrower (or -1), entityB = the ghast. The client flies a snowball on an arc and the ghast catches it.
      */
@@ -110,8 +109,6 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
     public static final int JINGLE = 37;
     /** A ghastling leaves the Life Support Cradle (3.5): a = the Cradle's seat, entityB = the ghastling. */
     public static final int GHAST_HATCH = 38;
-    // 0.8.3 kept 39-48 spare and used none. 0.8.4, the Copper Workforce, from 39. Each is drawn only by a 0.8.4
-    // client; an older client ignores the kind.
     /**
      * A copper golem at a chest (4.1): entityA = the golem, a = the container's centre, arg = 1 taking, 0 putting. The
      * client leans it in for 15 ticks; the server opens and shuts the chest's lid with vanilla's block event.
@@ -142,7 +139,7 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
     /** Fizzle reasons (the client picks a look; the refusal line says why in words). */
     public static final int WHY_NOTHING = 0, WHY_HARD = 1, WHY_MACHINE = 2, WHY_BOSS = 3, WHY_TRUST = 4, WHY_OTHER = 5;
 
-    /** How far a memo is sent (players nearer than this to its first point, in the same level). */
+    /** Maximum distance in blocks from the first effect point, inclusive. */
     public static final double RANGE = 64;
 
     public static final Type<Fx> TYPE = new Type<>(HeadInAJar.id("fx"));
@@ -170,25 +167,25 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
         return new Fx(kind, a, b == null ? Vec3.ZERO : b, entityA, entityB, arg, (int) (Double.doubleToLongBits(a.x * 31 + a.z) ^ kind * 977L));
     }
 
-    /** What was sent, for tests: the memo and how many players it went to. Last 64, oldest first. */
+    /** Recent test history contains up to {@value #HISTORY_LIMIT} effects, oldest first. */
     public record Sent(Fx fx, int recipients, long gameTime) {
     }
 
+    private static final int HISTORY_LIMIT = 64;
     private static final ArrayDeque<Sent> SENT = new ArrayDeque<>();
 
     public static synchronized List<Sent> sent() {
         return new ArrayList<>(SENT);
     }
 
-    /** Forgets the last 64 memos (for tests). The counts are kept: they are "since the server started" ({@link #count}). */
+    /** Clear recent test history while preserving per-entity counts. */
     public static synchronized void clearSent() {
         SENT.clear();
     }
 
     /**
-     * How many memos of each kind have been sent about each entity (as either of its two entities), for tests. Kept apart
-     * from the last 64, which tests running side by side can push a memo out of. At most {@value #COUNTED} pairs, oldest
-     * dropped.
+     * Parallel tests can fill recent history. Count each distinct entity once per effect,
+     * keeping at most {@value #COUNTED} kind and entity pairs in insertion order.
      */
     private static final int COUNTED = 4096;
     private static final java.util.LinkedHashMap<Long, Integer> COUNTS = new java.util.LinkedHashMap<>(256, 0.75f, false) {
@@ -202,28 +199,28 @@ public record Fx(int kind, Vec3 a, Vec3 b, int entityA, int entityB, float arg, 
         return (long) kind << 32 | (entity & 0xFFFFFFFFL);
     }
 
-    /** How many memos of {@code kind} have named {@code entity} (by id) since the server started. */
+    /** Count events for this kind and entity since startup or the last eviction of this pair. */
     public static synchronized int count(int kind, int entity) {
         return COUNTS.getOrDefault(countKey(kind, entity), 0);
     }
 
-    /** Sends one memo to every player within {@link #RANGE} of its first point. Returns how many got it. */
+    /** Send the effect to nearby players with a compatible channel and return the recipient count. */
     public static int send(ServerLevel level, Fx fx) {
-        int n = 0;
-        for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(fx.a) > RANGE * RANGE) continue;
-            if (p.connection != null && p.connection.hasChannel(TYPE)) {
-                PacketDistributor.sendToPlayer(p, fx);
-                n++;
+        int recipients = 0;
+        for (ServerPlayer player : level.players()) {
+            if (player.distanceToSqr(fx.a) > RANGE * RANGE) continue;
+            if (player.connection != null && player.connection.hasChannel(TYPE)) {
+                PacketDistributor.sendToPlayer(player, fx);
+                recipients++;
             }
         }
         synchronized (Fx.class) {
-            SENT.addLast(new Sent(fx, n, level.getGameTime()));
-            while (SENT.size() > 64) SENT.removeFirst();
+            SENT.addLast(new Sent(fx, recipients, level.getGameTime()));
+            while (SENT.size() > HISTORY_LIMIT) SENT.removeFirst();
             if (fx.entityA >= 0) COUNTS.merge(countKey(fx.kind, fx.entityA), 1, Integer::sum);
             if (fx.entityB >= 0 && fx.entityB != fx.entityA) COUNTS.merge(countKey(fx.kind, fx.entityB), 1, Integer::sum);
         }
-        return n;
+        return recipients;
     }
 
     /** The point a tether leaves from on a jar: the head's eyes, between the goggles. */

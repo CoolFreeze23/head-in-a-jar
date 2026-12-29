@@ -19,13 +19,15 @@ public class ChairEnergyGameTests {
         // A local cost supplier keeps these live reloads isolated from other tests and the actual server config.
         var cost = new AtomicInteger(40_000);
         var buffer = new SeparationChairBlockEntity.ChairBuffer(cost::get, () -> {});
-        h.assertTrue(buffer.getMaxEnergyStored() == 50_000, "Original capacity changed");
+        h.assertTrue(buffer.getMaxEnergyStored() == 50_000, "Expected a 50,000 FE buffer at the initial 40,000 FE cost");
         buffer.set(50_000);
         cost.set(50_001);
-        h.assertTrue(buffer.receiveEnergy(20, true) == 1 && buffer.getEnergyStored() == 50_000, "Bad simulated top-up");
-        h.assertTrue(buffer.receiveEnergy(20, false) == 1 && buffer.getEnergyStored() == 50_001, "Cannot pay odd cost");
+        h.assertTrue(buffer.receiveEnergy(20, true) == 1 && buffer.getEnergyStored() == 50_000,
+                "A simulated 1 FE top-up should leave 50,000 FE stored");
+        h.assertTrue(buffer.receiveEnergy(20, false) == 1 && buffer.getEnergyStored() == 50_001,
+                "The final 1 FE should bring the chair to 50,001 FE");
         cost.set(1_000_000);
-        h.assertTrue(buffer.receiveEnergy(10_000, false) == 2_000, "Chair input rate changed");
+        h.assertTrue(buffer.receiveEnergy(10_000, false) == 2_000, "Chair input should stop at 2,000 FE per transfer");
         for (int i = 0; i < 500; i++) buffer.receiveEnergy(2_000, false);
         h.assertTrue(buffer.getEnergyStored() == 1_000_000, "Cannot reach maximum configured operation cost");
 
@@ -58,7 +60,7 @@ public class ChairEnergyGameTests {
             chair.energy().deserializeNBT(h.getLevel().registryAccess(), net.minecraft.nbt.IntTag.valueOf(fe));
             h.assertTrue(menu.energy() == fe, "Chair menu rounded or truncated " + fe + " FE");
             h.assertTrue(chair.missing().contains("power") == (fe < SeparationChairBlockEntity.energyCost()),
-                    "Server readiness disagrees with the displayed charge");
+                    "Server readiness disagrees with the displayed charge at " + fe + " FE");
         }
         h.succeed();
     }

@@ -177,6 +177,14 @@
       {
         "name": "headinajar:jar/tink_3",
         "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/jar/tink_4",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/jar/tink_5",
+        "attenuation_distance": 8
       }
     ],
     "subtitle": "subtitles.headinajar.jar.tink"
@@ -197,15 +205,15 @@
   "jar.glug_texture": {
     "sounds": [
       {
-        "name": "minecraft:block/bubble_column/bubble1",
+        "name": "headinajar:workshop/jar/glug_texture_1",
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/bubble_column/bubble2",
+        "name": "headinajar:workshop/jar/glug_texture_2",
         "attenuation_distance": 8
       },
       {
-        "name": "minecraft:block/bubble_column/bubble3",
+        "name": "headinajar:workshop/jar/glug_texture_3",
         "attenuation_distance": 8
       }
     ],
@@ -408,6 +416,14 @@
       {
         "name": "headinajar:chair/cut_2",
         "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/chair/cut_3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/chair/cut_4",
+        "attenuation_distance": 24
       }
     ],
     "subtitle": "subtitles.headinajar.chair.cut"
@@ -441,19 +457,15 @@
   "chair.saline_glug": {
     "sounds": [
       {
-        "name": "minecraft:item/bottle/fill1",
+        "name": "headinajar:workshop/chair/saline_glug_1",
         "attenuation_distance": 16
       },
       {
-        "name": "minecraft:item/bottle/fill2",
+        "name": "headinajar:workshop/chair/saline_glug_2",
         "attenuation_distance": 16
       },
       {
-        "name": "minecraft:item/bottle/fill3",
-        "attenuation_distance": 16
-      },
-      {
-        "name": "minecraft:item/bottle/fill4",
+        "name": "headinajar:workshop/chair/saline_glug_3",
         "attenuation_distance": 16
       }
     ],
@@ -560,15 +572,15 @@
   "chair.plop": {
     "sounds": [
       {
-        "name": "minecraft:block/bubble_column/bubble1",
+        "name": "headinajar:workshop/chair/plop_1",
         "attenuation_distance": 12
       },
       {
-        "name": "minecraft:block/bubble_column/bubble2",
+        "name": "headinajar:workshop/chair/plop_2",
         "attenuation_distance": 12
       },
       {
-        "name": "minecraft:block/bubble_column/bubble3",
+        "name": "headinajar:workshop/chair/plop_3",
         "attenuation_distance": 12
       }
     ],
@@ -2104,6 +2116,10 @@
       {
         "name": "headinajar:printer/step_4",
         "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/printer/step_5",
+        "attenuation_distance": 8
       }
     ],
     "subtitle": "subtitles.headinajar.printer.step"
@@ -3109,6 +3125,14 @@
       {
         "name": "headinajar:locker/ratchet_3",
         "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/locker/ratchet_4",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/locker/ratchet_5",
+        "attenuation_distance": 8
       }
     ],
     "subtitle": "subtitles.headinajar.locker.ratchet"
@@ -3622,6 +3646,14 @@
       {
         "name": "headinajar:mecha/bulwark/step_heavy_3",
         "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_heavy_4",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_heavy_5",
+        "attenuation_distance": 24
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.bulwark.step_heavy"
@@ -3639,6 +3671,14 @@
       {
         "name": "headinajar:mecha/bulwark/step_3",
         "attenuation_distance": 20
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_4",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_5",
+        "attenuation_distance": 20
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.bulwark.step"
@@ -3655,6 +3695,14 @@
       },
       {
         "name": "headinajar:mecha/bulwark/step_drag_3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_drag_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/step_drag_5",
         "attenuation_distance": 16
       }
     ],
@@ -4078,6 +4126,14 @@
       },
       {
         "name": "headinajar:mecha/bulwark/hurt_3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/hurt_4",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/bulwark/hurt_5",
         "attenuation_distance": 24
       }
     ],
@@ -5939,6 +5995,10 @@
       {
         "name": "headinajar:mecha/step_4",
         "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_5",
+        "attenuation_distance": 24
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.step"
@@ -5960,6 +6020,10 @@
       {
         "name": "headinajar:mecha/step_light_4",
         "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_light_5",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.step_light"
@@ -5977,6 +6041,14 @@
       {
         "name": "headinajar:mecha/step_heavy_3",
         "attenuation_distance": 32
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_heavy_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_heavy_5",
+        "attenuation_distance": 32
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.step_heavy"
@@ -5993,6 +6065,14 @@
       },
       {
         "name": "headinajar:mecha/step_drag_3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_drag_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/step_drag_5",
         "attenuation_distance": 16
       }
     ],
@@ -6395,6 +6475,10 @@
       {
         "name": "headinajar:mecha/hurt_4",
         "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/hurt_5",
+        "attenuation_distance": 24
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.hurt"
@@ -6559,6 +6643,18 @@
       {
         "name": "headinajar:mecha/build_seat_3",
         "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/build_seat_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/build_seat_5",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/build_seat_6",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.build_seat"
@@ -6609,11 +6705,11 @@
   "mecha.skitter.line_charge": {
     "sounds": [
       {
-        "name": "headinajar:mecha/pogo_charge_1",
+        "name": "headinajar:workshop/mecha/skitter/line_charge_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_charge_2",
+        "name": "headinajar:workshop/mecha/skitter/line_charge_2",
         "attenuation_distance": 16
       }
     ],
@@ -6622,15 +6718,15 @@
   "mecha.skitter.reel": {
     "sounds": [
       {
-        "name": "headinajar:mecha/pogo_ratchet_1",
+        "name": "headinajar:workshop/mecha/skitter/reel_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_ratchet_2",
+        "name": "headinajar:workshop/mecha/skitter/reel_2",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_ratchet_3",
+        "name": "headinajar:workshop/mecha/skitter/reel_3",
         "attenuation_distance": 16
       }
     ],
@@ -6639,11 +6735,11 @@
   "mecha.skitter.line_fire": {
     "sounds": [
       {
-        "name": "headinajar:mecha/pogo_launch_1",
+        "name": "headinajar:workshop/mecha/skitter/line_fire_1",
         "attenuation_distance": 32
       },
       {
-        "name": "headinajar:mecha/pogo_launch_2",
+        "name": "headinajar:workshop/mecha/skitter/line_fire_2",
         "attenuation_distance": 32
       }
     ],
@@ -6652,15 +6748,15 @@
   "mecha.skitter.line_cough": {
     "sounds": [
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_1",
+        "name": "headinajar:workshop/mecha/skitter/line_cough_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_2",
+        "name": "headinajar:workshop/mecha/skitter/line_cough_2",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_3",
+        "name": "headinajar:workshop/mecha/skitter/line_cough_3",
         "attenuation_distance": 16
       }
     ],
@@ -6669,15 +6765,15 @@
   "mecha.skitter.line_cut": {
     "sounds": [
       {
-        "name": "headinajar:mecha/bar_unlatch_1",
+        "name": "headinajar:workshop/mecha/skitter/line_cut_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/bar_unlatch_2",
+        "name": "headinajar:workshop/mecha/skitter/line_cut_2",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/bar_unlatch_3",
+        "name": "headinajar:workshop/mecha/skitter/line_cut_3",
         "attenuation_distance": 16
       }
     ],
@@ -6686,15 +6782,15 @@
   "mecha.spider_walker.key_wind": {
     "sounds": [
       {
-        "name": "headinajar:mecha/pogo_ratchet_1",
+        "name": "headinajar:workshop/mecha/spider_walker/key_wind_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_ratchet_2",
+        "name": "headinajar:workshop/mecha/spider_walker/key_wind_2",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_ratchet_3",
+        "name": "headinajar:workshop/mecha/spider_walker/key_wind_3",
         "attenuation_distance": 16
       }
     ],
@@ -6703,11 +6799,11 @@
   "mecha.spider_walker.gland_squeeze": {
     "sounds": [
       {
-        "name": "headinajar:mecha/pogo_charge_1",
+        "name": "headinajar:workshop/mecha/spider_walker/gland_squeeze_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/pogo_charge_2",
+        "name": "headinajar:workshop/mecha/spider_walker/gland_squeeze_2",
         "attenuation_distance": 16
       }
     ],
@@ -6716,15 +6812,15 @@
   "mecha.spider_walker.nozzle_cough": {
     "sounds": [
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_1",
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_cough_1",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_2",
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_cough_2",
         "attenuation_distance": 16
       },
       {
-        "name": "headinajar:mecha/wheelhouse/engine_misfire_3",
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_cough_3",
         "attenuation_distance": 16
       }
     ],
@@ -6733,7 +6829,7 @@
   "mecha.rover.reverse_beep": {
     "sounds": [
       {
-        "name": "headinajar:mecha/wheelhouse/reverse_beep_1",
+        "name": "headinajar:workshop/mecha/rover/reverse_beep_1",
         "attenuation_distance": 16
       }
     ],
@@ -6742,7 +6838,7 @@
   "mecha.rover.bell": {
     "sounds": [
       {
-        "name": "headinajar:mecha/ding_1",
+        "name": "headinajar:workshop/mecha/rover/bell_1",
         "attenuation_distance": 16
       }
     ],
@@ -7095,6 +7191,26 @@
       {
         "name": "headinajar:gantry/weld_3",
         "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/weld_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/weld_5",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/weld_6",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/weld_7",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/weld_8",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.gantry.weld"
@@ -7107,6 +7223,18 @@
       },
       {
         "name": "headinajar:gantry/arc_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/arc_3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/arc_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/arc_5",
         "attenuation_distance": 16
       }
     ],
@@ -7262,6 +7390,14 @@
       {
         "name": "headinajar:body/bayonet_3",
         "attenuation_distance": 12
+      },
+      {
+        "name": "headinajar:workshop/body/bayonet_4",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "headinajar:workshop/body/bayonet_5",
+        "attenuation_distance": 12
       }
     ],
     "subtitle": "subtitles.headinajar.body.bayonet"
@@ -7278,6 +7414,10 @@
       },
       {
         "name": "headinajar:body/unseat_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "headinajar:workshop/body/unseat_4",
         "attenuation_distance": 12
       }
     ],
@@ -7675,8 +7815,16 @@
   "body.reattach": {
     "sounds": [
       {
-        "name": "headinajar:body.bayonet",
-        "type": "event"
+        "name": "headinajar:workshop/body/reattach_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "headinajar:workshop/body/reattach_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "headinajar:workshop/body/reattach_3",
+        "attenuation_distance": 12
       }
     ],
     "subtitle": "subtitles.headinajar.body.reattach"
@@ -7684,8 +7832,12 @@
   "body.embalm": {
     "sounds": [
       {
-        "name": "headinajar:chair.hiss",
-        "type": "event"
+        "name": "headinajar:workshop/body/embalm_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/embalm_2",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.embalm"
@@ -7693,8 +7845,16 @@
   "gantry.strip": {
     "sounds": [
       {
-        "name": "minecraft:block.chain.break",
-        "type": "event"
+        "name": "headinajar:workshop/gantry/strip_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/strip_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gantry/strip_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.gantry.strip"
@@ -7720,8 +7880,16 @@
   "body.syringe_jab": {
     "sounds": [
       {
-        "name": "minecraft:entity.bee.sting",
-        "type": "event"
+        "name": "headinajar:workshop/body/syringe_jab_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/syringe_jab_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/syringe_jab_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.syringe_jab"
@@ -7729,8 +7897,16 @@
   "body.snip": {
     "sounds": [
       {
-        "name": "minecraft:entity.sheep.shear",
-        "type": "event"
+        "name": "headinajar:workshop/body/snip_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/snip_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/snip_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.snip"
@@ -7738,8 +7914,16 @@
   "body.clothes": {
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_leather",
-        "type": "event"
+        "name": "headinajar:workshop/body/clothes_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/clothes_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/clothes_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.clothes"
@@ -7747,8 +7931,16 @@
   "body.slump": {
     "sounds": [
       {
-        "name": "minecraft:block.wool.step",
-        "type": "event"
+        "name": "headinajar:workshop/body/slump_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/slump_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/slump_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.slump"
@@ -7756,8 +7948,16 @@
   "body.suture": {
     "sounds": [
       {
-        "name": "minecraft:block.slime_block.place",
-        "type": "event"
+        "name": "headinajar:workshop/body/suture_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/suture_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/suture_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.suture"
@@ -7765,8 +7965,16 @@
   "body.detach": {
     "sounds": [
       {
-        "name": "minecraft:block.slime_block.break",
-        "type": "event"
+        "name": "headinajar:workshop/body/detach_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/detach_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/detach_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.detach"
@@ -7774,8 +7982,16 @@
   "body.lace": {
     "sounds": [
       {
-        "name": "minecraft:block.slime_block.place",
-        "type": "event"
+        "name": "headinajar:workshop/body/lace_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/lace_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/body/lace_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.body.lace"
@@ -7783,8 +7999,16 @@
   "jar.knock": {
     "sounds": [
       {
-        "name": "minecraft:block.glass.hit",
-        "type": "event"
+        "name": "headinajar:workshop/jar/knock_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/knock_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/knock_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.knock"
@@ -7792,8 +8016,16 @@
   "jar.shatter": {
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event"
+        "name": "headinajar:workshop/jar/shatter_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/shatter_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/shatter_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.shatter"
@@ -7801,8 +8033,16 @@
   "jar.patch": {
     "sounds": [
       {
-        "name": "minecraft:block.slime_block.place",
-        "type": "event"
+        "name": "headinajar:workshop/jar/patch_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/patch_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/patch_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.patch"
@@ -7810,8 +8050,16 @@
   "jar.bagged": {
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_leather",
-        "type": "event"
+        "name": "headinajar:workshop/jar/bagged_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/bagged_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/bagged_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.bagged"
@@ -7819,8 +8067,16 @@
   "jar.goggles": {
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_leather",
-        "type": "event"
+        "name": "headinajar:workshop/jar/goggles_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/goggles_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/goggles_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.goggles"
@@ -7828,8 +8084,16 @@
   "jar.plug_in": {
     "sounds": [
       {
-        "name": "minecraft:block.slime_block.place",
-        "type": "event"
+        "name": "headinajar:workshop/jar/plug_in_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/plug_in_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/jar/plug_in_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.jar.plug_in"
@@ -7837,8 +8101,16 @@
   "gene.accepted": {
     "sounds": [
       {
-        "name": "minecraft:block.brewing_stand.brew",
-        "type": "event"
+        "name": "headinajar:workshop/gene/accepted_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gene/accepted_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gene/accepted_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.gene.accepted"
@@ -7846,8 +8118,16 @@
   "gene.rejected": {
     "sounds": [
       {
-        "name": "minecraft:entity.slime.hurt",
-        "type": "event"
+        "name": "headinajar:workshop/gene/rejected_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gene/rejected_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/gene/rejected_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.gene.rejected"
@@ -7873,8 +8153,16 @@
   "centrifuge.settle": {
     "sounds": [
       {
-        "name": "minecraft:block.brewing_stand.brew",
-        "type": "event"
+        "name": "headinajar:workshop/centrifuge/settle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/centrifuge/settle_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/centrifuge/settle_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.centrifuge.settle"
@@ -7882,8 +8170,16 @@
   "sequencer.read": {
     "sounds": [
       {
-        "name": "minecraft:ui.cartography_table.take_result",
-        "type": "event"
+        "name": "headinajar:workshop/sequencer/read_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/sequencer/read_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/sequencer/read_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.sequencer.read"
@@ -7891,8 +8187,16 @@
   "courier.booked": {
     "sounds": [
       {
-        "name": "minecraft:ui.cartography_table.take_result",
-        "type": "event"
+        "name": "headinajar:workshop/courier/booked_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/courier/booked_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/courier/booked_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.courier.booked"
@@ -7900,8 +8204,16 @@
   "turret.dry_click": {
     "sounds": [
       {
-        "name": "minecraft:block.dispenser.fail",
-        "type": "event"
+        "name": "headinajar:workshop/turret/dry_click_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/dry_click_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/dry_click_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.turret.dry_click"
@@ -7909,8 +8221,16 @@
   "turret.thump": {
     "sounds": [
       {
-        "name": "minecraft:entity.zombie.attack_wooden_door",
-        "type": "event"
+        "name": "headinajar:workshop/turret/thump_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/thump_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/thump_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.turret.thump"
@@ -7918,8 +8238,16 @@
   "turret.fit": {
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_iron",
-        "type": "event"
+        "name": "headinajar:workshop/turret/fit_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/fit_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/turret/fit_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.turret.fit"
@@ -7927,8 +8255,16 @@
   "dock.charging": {
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event"
+        "name": "headinajar:workshop/dock/charging_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/dock/charging_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/dock/charging_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.dock.charging"
@@ -7936,8 +8272,16 @@
   "emp.burst": {
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event"
+        "name": "headinajar:workshop/emp/burst_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/emp/burst_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/emp/burst_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.emp.burst"
@@ -7954,8 +8298,16 @@
   "chair.new_blade": {
     "sounds": [
       {
-        "name": "minecraft:block.smithing_table.use",
-        "type": "event"
+        "name": "headinajar:workshop/chair/new_blade_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/chair/new_blade_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/chair/new_blade_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.chair.new_blade"
@@ -7963,8 +8315,16 @@
   "chair.pipe_away": {
     "sounds": [
       {
-        "name": "minecraft:block.piston.contract",
-        "type": "event"
+        "name": "headinajar:workshop/chair/pipe_away_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/chair/pipe_away_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/chair/pipe_away_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.chair.pipe_away"
@@ -7972,8 +8332,16 @@
   "collar.install": {
     "sounds": [
       {
-        "name": "minecraft:block.smithing_table.use",
-        "type": "event"
+        "name": "headinajar:workshop/collar/install_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/collar/install_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/collar/install_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.collar.install"
@@ -7990,8 +8358,16 @@
   "printer.squelch": {
     "sounds": [
       {
-        "name": "minecraft:entity.slime.squish",
-        "type": "event"
+        "name": "headinajar:workshop/printer/squelch_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/printer/squelch_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/printer/squelch_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.printer.squelch"
@@ -7999,8 +8375,16 @@
   "mount.work": {
     "sounds": [
       {
-        "name": "minecraft:entity.villager.work_librarian",
-        "type": "event"
+        "name": "headinajar:workshop/mount/work_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mount/work_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mount/work_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mount.work"
@@ -8008,8 +8392,16 @@
   "mecha.fist_strike": {
     "sounds": [
       {
-        "name": "minecraft:entity.iron_golem.attack",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/fist_strike_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/fist_strike_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/fist_strike_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.fist_strike"
@@ -8017,8 +8409,16 @@
   "module.grapple_fire": {
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.throw",
-        "type": "event"
+        "name": "headinajar:workshop/module/grapple_fire_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/grapple_fire_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/grapple_fire_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.grapple_fire"
@@ -8026,8 +8426,16 @@
   "module.rivet_fire": {
     "sounds": [
       {
-        "name": "minecraft:item.crossbow.shoot",
-        "type": "event"
+        "name": "headinajar:workshop/module/rivet_fire_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/rivet_fire_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/rivet_fire_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.rivet_fire"
@@ -8035,8 +8443,16 @@
   "module.chainsaw": {
     "sounds": [
       {
-        "name": "minecraft:item.axe.strip",
-        "type": "event"
+        "name": "headinajar:workshop/module/chainsaw_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/chainsaw_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/chainsaw_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.chainsaw"
@@ -8044,8 +8460,16 @@
   "mecha.jets": {
     "sounds": [
       {
-        "name": "minecraft:item.firecharge.use",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/jets_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/jets_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/jets_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.jets"
@@ -8053,8 +8477,16 @@
   "mecha.vent_steam": {
     "sounds": [
       {
-        "name": "minecraft:block.lava.extinguish",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/vent_steam_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/vent_steam_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/vent_steam_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.vent_steam"
@@ -8062,8 +8494,16 @@
   "module.medical": {
     "sounds": [
       {
-        "name": "minecraft:block.brewing_stand.brew",
-        "type": "event"
+        "name": "headinajar:workshop/module/medical_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/medical_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/medical_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.medical"
@@ -8071,8 +8511,16 @@
   "module.mortar": {
     "sounds": [
       {
-        "name": "minecraft:entity.firework_rocket.launch",
-        "type": "event"
+        "name": "headinajar:workshop/module/mortar_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/mortar_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/mortar_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.mortar"
@@ -8080,8 +8528,16 @@
   "module.missiles": {
     "sounds": [
       {
-        "name": "minecraft:entity.firework_rocket.launch",
-        "type": "event"
+        "name": "headinajar:workshop/module/missiles_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/missiles_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/module/missiles_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.module.missiles"
@@ -8098,8 +8554,16 @@
   "mecha.cargo_open": {
     "sounds": [
       {
-        "name": "minecraft:block.iron_trapdoor.open",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/cargo_open_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/cargo_open_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/cargo_open_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.cargo_open"
@@ -8107,8 +8571,16 @@
   "mecha.shell_crash": {
     "sounds": [
       {
-        "name": "minecraft:entity.iron_golem.damage",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/shell_crash_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/shell_crash_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/shell_crash_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.shell_crash"
@@ -8116,8 +8588,16 @@
   "mecha.line_shot": {
     "sounds": [
       {
-        "name": "minecraft:item.crossbow.shoot",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/line_shot_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_shot_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_shot_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.line_shot"
@@ -8125,8 +8605,16 @@
   "mecha.line_anchor": {
     "sounds": [
       {
-        "name": "minecraft:block.chain.place",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/line_anchor_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_anchor_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_anchor_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.line_anchor"
@@ -8134,8 +8622,16 @@
   "mecha.line_snip": {
     "sounds": [
       {
-        "name": "minecraft:entity.sheep.shear",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/line_snip_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_snip_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/line_snip_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.line_snip"
@@ -8143,8 +8639,16 @@
   "mecha.spider_walker.tin_scrape": {
     "sounds": [
       {
-        "name": "headinajar:mecha.wheelhouse.tyre_scrub",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/spider_walker/tin_scrape_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_scrape_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_scrape_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.spider_walker.tin_scrape"
@@ -8152,8 +8656,16 @@
   "mecha.spider_walker.tin_clatter": {
     "sounds": [
       {
-        "name": "headinajar:mecha.wheelhouse.wheel_clatter",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/spider_walker/tin_clatter_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_clatter_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_clatter_3",
+        "attenuation_distance": 24
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.spider_walker.tin_clatter"
@@ -8161,8 +8673,16 @@
   "mecha.spider_walker.tin_creak": {
     "sounds": [
       {
-        "name": "headinajar:mecha.wheelhouse.suspension_creak",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/spider_walker/tin_creak_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_creak_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/tin_creak_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.spider_walker.tin_creak"
@@ -8170,8 +8690,12 @@
   "mecha.spider_walker.key_rundown": {
     "sounds": [
       {
-        "name": "headinajar:mecha.servo_fail",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/spider_walker/key_rundown_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/key_rundown_2",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.spider_walker.key_rundown"
@@ -8179,8 +8703,16 @@
   "mecha.spider_walker.nozzle_tap": {
     "sounds": [
       {
-        "name": "headinajar:mecha.tap",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_tap_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_tap_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/spider_walker/nozzle_tap_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.spider_walker.nozzle_tap"
@@ -8188,8 +8720,16 @@
   "mecha.rover.drawer_knock": {
     "sounds": [
       {
-        "name": "headinajar:mecha.vent_clank",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/drawer_knock_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_knock_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_knock_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.drawer_knock"
@@ -8197,8 +8737,12 @@
   "mecha.rover.drawer_slam": {
     "sounds": [
       {
-        "name": "headinajar:mecha.bar_clank",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/drawer_slam_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_slam_2",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.drawer_slam"
@@ -8206,8 +8750,20 @@
   "mecha.rover.drawer_slide": {
     "sounds": [
       {
-        "name": "headinajar:mecha.servo",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/drawer_slide_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_slide_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_slide_3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/drawer_slide_4",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.drawer_slide"
@@ -8215,8 +8771,8 @@
   "mecha.rover.motor_rev": {
     "sounds": [
       {
-        "name": "headinajar:mecha.servo_chord",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/motor_rev_1",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.motor_rev"
@@ -8224,8 +8780,16 @@
   "mecha.rover.jar_hop": {
     "sounds": [
       {
-        "name": "headinajar:mecha.servo_tick",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/jar_hop_1",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/jar_hop_2",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/jar_hop_3",
+        "attenuation_distance": 8
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.jar_hop"
@@ -8233,8 +8797,16 @@
   "mecha.rover.castor_squeak": {
     "sounds": [
       {
-        "name": "headinajar:mecha.servo_tick",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/castor_squeak_1",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/castor_squeak_2",
+        "attenuation_distance": 8
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/castor_squeak_3",
+        "attenuation_distance": 8
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.castor_squeak"
@@ -8242,8 +8814,16 @@
   "mecha.rover.strap_slap": {
     "sounds": [
       {
-        "name": "headinajar:mecha.rattle",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/rover/strap_slap_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/strap_slap_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/rover/strap_slap_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.rover.strap_slap"
@@ -8251,8 +8831,16 @@
   "mecha.skitter.line_creak": {
     "sounds": [
       {
-        "name": "headinajar:mecha.wheelhouse.suspension_creak",
-        "type": "event"
+        "name": "headinajar:workshop/mecha/skitter/line_creak_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/skitter/line_creak_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/mecha/skitter/line_creak_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.mecha.skitter.line_creak"
@@ -8269,8 +8857,16 @@
   "head.slurp": {
     "sounds": [
       {
-        "name": "minecraft:entity.generic.drink",
-        "type": "event"
+        "name": "headinajar:workshop/head/slurp_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/head/slurp_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/head/slurp_3",
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.head.slurp"
@@ -8278,10 +8874,22 @@
   "head.nod": {
     "sounds": [
       {
-        "name": "minecraft:block.wooden_trapdoor.close",
-        "type": "event",
+        "name": "headinajar:workshop/head/nod_1",
         "volume": 0.7,
-        "pitch": 1.25
+        "pitch": 1.25,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/head/nod_2",
+        "volume": 0.7,
+        "pitch": 1.25,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "headinajar:workshop/head/nod_3",
+        "volume": 0.7,
+        "pitch": 1.25,
+        "attenuation_distance": 16
       }
     ],
     "subtitle": "subtitles.headinajar.head.nod"

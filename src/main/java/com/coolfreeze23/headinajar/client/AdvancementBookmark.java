@@ -20,6 +20,7 @@ import java.util.UUID;
 
 /** One local bookmark per player and save or server. Only the advancement ID survives a tab rebuild. */
 public final class AdvancementBookmark {
+    private static final int TREE_WIDTH = 234, TREE_HEIGHT = 113;
     private final Path file;
     private final AdvancementTab tab;
     private final Map<AdvancementHolder, AdvancementWidget> widgets;
@@ -89,7 +90,7 @@ public final class AdvancementBookmark {
     }
 
     private ResourceLocation hit(int dx, int dy, int x, int y) {
-        if (x <= 0 || x >= 234 || y <= 0 || y >= 113) return null;
+        if (x <= 0 || x >= TREE_WIDTH || y <= 0 || y >= TREE_HEIGHT) return null;
         for (var entry : widgets.entrySet()) {
             if (entry.getValue().isMouseOver(dx, dy, x, y)) {
                 var id = entry.getKey().id();
@@ -107,11 +108,11 @@ public final class AdvancementBookmark {
         int top = dy + widget.getY();
         for (int row = 0; row < 8; row++) {
             int y = top + row;
-            if (y < 0 || y >= 113 || right <= 0 || right - 8 + row >= 234) continue;
             int left = right - 8 + row;
-            graphics.fill(Math.max(left, 0), y, Math.min(right, 234), y + 1, 0xff542f17);
-            if (row > 0 && row < 6 && right > 1 && left + 1 < 234) {
-                graphics.fill(Math.max(left + 1, 0), y, Math.min(right - 1, 234), y + 1,
+            if (y < 0 || y >= TREE_HEIGHT || right <= 0 || left >= TREE_WIDTH) continue;
+            graphics.fill(Math.max(left, 0), y, Math.min(right, TREE_WIDTH), y + 1, 0xff542f17);
+            if (row > 0 && row < 6 && right > 1 && left + 1 < TREE_WIDTH) {
+                graphics.fill(Math.max(left + 1, 0), y, Math.min(right - 1, TREE_WIDTH), y + 1,
                         row == 1 ? 0xfffff5bf : 0xffffc441);
             }
         }
@@ -133,10 +134,10 @@ public final class AdvancementBookmark {
         var text = Component.translatable(clear ? "gui.headinajar.unbookmark" : "gui.headinajar.bookmark");
         int width = font.width(text);
         if (inTitle) {
-            int x = 234 - width;
+            int x = TREE_WIDTH - width;
             if (x > font.width(tab.getTitle()) + 5) graphics.drawString(font, text, x, -12, 0x50402e, false);
         } else {
-            int x = (234 - width) / 2;
+            int x = (TREE_WIDTH - width) / 2;
             int y = bottomTabs ? 153 : 126;
             graphics.fill(x - 4, y, x + width + 4, y + 13, 0xb0101010);
             graphics.drawString(font, text, x, y + 2, 0xffffdfa3, false);

@@ -30,11 +30,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 0.8.4, the heads' rules that need nothing of the supplier's: the Petty Cash Tin's clock, a retired Records Clerk's
- * rate at the Cerebral Array (read from its record alone), and leave from the Archive (4.4) on any head's item: the mark,
- * the file, the memo, the return with no dawn owed, a clerk's copper clock moved on by the time away, and a head placed
- * on a plinth still marked. The shelves themselves are {@link SuppliedCopperHeadsGameTests}'.
- * {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * The Petty Cash Tin, retired Records Clerks and Archive leave use saved head data, so these tests run
+ * without the supplier. {@link SuppliedCopperHeadsGameTests} covers the shelves themselves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -113,7 +110,7 @@ public class CopperHeadsGameTests {
     @GameTest(template = "platform")
     public static void aHeadOnLeaveComesBackWhereItLeftOff(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity head = hired(h, p, FLOOR, cow(h));
         h.assertTrue(head.staff() != null && head.staff().staff(), "setup: the cow was not hired");
         ItemStack item = head.toItem();
@@ -140,7 +137,7 @@ public class CopperHeadsGameTests {
         h.assertValueEqual(back.lastDawn, day, "the dawns owed for the leave");
         Archive.back(level, item, p);
         h.assertValueEqual(Staff.of(item).history, back.history, "a head not on leave came back again");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** A Records Clerk's copper clock does not run on a shelf: its next stage moves on by the time it was away. */
@@ -163,7 +160,7 @@ public class CopperHeadsGameTests {
     @GameTest(template = "platform")
     public static void aHeadPlacedStillOnLeaveIsBack(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         ItemStack item = hired(h, p, FLOOR, cow(h)).toItem();
         h.setBlock(FLOOR, net.minecraft.world.level.block.Blocks.AIR);
         long day = Staff.day(level);
@@ -175,6 +172,6 @@ public class CopperHeadsGameTests {
         h.assertValueEqual(lastHistory(placed.staff()), "back", "the placed head's file's last line");
         h.assertValueEqual(placed.staff().lastDawn, day, "the dawns owed for the leave");
         h.assertFalse(Archive.onLeave(placed.toItem()), "the head broken off its plinth again is still on leave");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

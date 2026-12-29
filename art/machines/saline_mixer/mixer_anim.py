@@ -141,7 +141,6 @@ def review_clips():
     rb = copy.deepcopy(BATCH)
     rb['review'] = True
     rb['effects'] = []
-    end = batch_ang[-1]
     rb['bones']['paddle'] = {'rotation': keys_from(batch_ang, 2)}
     # the settle: 10 degrees back after it has coasted (the paddle turns towards -rotY, so back is +)
     # (the batch's authored length ends at 200; the settle is shown in _review_coast)

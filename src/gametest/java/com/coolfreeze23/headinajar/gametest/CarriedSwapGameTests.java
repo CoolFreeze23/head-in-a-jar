@@ -25,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class CarriedSwapGameTests {
@@ -71,11 +73,6 @@ public class CarriedSwapGameTests {
         return body;
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (var p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     @GameTest(template = "platform")
     public static void carriedJarWakesBesideItsBodyAndSwapsBack(GameTestHelper h) {
         var p = carry(h, FormEvents.JAR_SIZE);
@@ -83,7 +80,8 @@ public class CarriedSwapGameTests {
         p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
         var body = wake(h, p, true);
         h.assertTrue(p.getXRot() == 90 && p.getYRot() == 0, "swap changed the view");
-        h.assertTrue(body.getItemBySlot(EquipmentSlot.FEET).is(Items.IRON_BOOTS) && p.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "lost boots");
+        h.assertTrue(body.getItemBySlot(EquipmentSlot.FEET).is(Items.IRON_BOOTS) && p.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
+                "The body should keep the iron boots and the jar's feet slot should be empty");
         h.assertTrue(h.getEntities(ModRegistry.HEAD_JAR.get()).isEmpty(), "a second head was spawned");
         Vec3 landing = p.position();
         swap(p);

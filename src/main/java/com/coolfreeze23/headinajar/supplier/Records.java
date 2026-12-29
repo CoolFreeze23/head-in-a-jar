@@ -1,21 +1,19 @@
 package com.coolfreeze23.headinajar.supplier;
 
 import net.minecraft.SharedConstants;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Stored creature records: a whole creature kept as data (a jarred head, a Body Locker, the Gantry's build, the Staff
- * Shuttle). Each record is stamped with the data version of the game that wrote it, as an int beside it ({@code
- * <key>DataVersion} next to {@code <key>}), so a later game knows how old the record is and can bring it up to date.
- * The record itself is never changed by the stamp. A record with no stamp was written before stamps (a 1.21.1 game).
+ * Jarred heads, Body Lockers, Gantries and Staff Shuttles store whole creatures as data.
+ * Write the game's data version alongside each record under {@code <key>DataVersion} so upgrades
+ * can identify the original format without altering the creature's own tag.
  */
 public final class Records {
     public static final String SUFFIX = "DataVersion";
-    /** The data version records written by 1.21.1 carry, and what a record with no stamp was written at. */
+    /** Records that predate version stamps came from Minecraft 1.21.1. */
     public static final int UNSTAMPED = 3955;
 
     private Records() {
@@ -42,21 +40,19 @@ public final class Records {
         return v > 0 ? v : UNSTAMPED;
     }
 
-    /** Writes a stamp kept from earlier (0: none, nothing written), so a record copied keeps the age it had. */
+    /** Preserve the original version when copying a record. A zero stamp leaves the destination untouched. */
     public static void put(CompoundTag parent, String key, int stamp) {
         if (stamp > 0) parent.putInt(key + SUFFIX, stamp);
     }
 
     // --- discontinued lines -------------------------------------------------------------------------------------------
 
-    /** Whether a creature id names a creature this game has never heard of (an id that is there but not registered). */
+    /** A nonempty id is discontinued if malformed or absent from the entity registry. */
     public static boolean discontinued(String id) {
-        if (id == null || id.isEmpty()) return false;
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(rl);
+        return id != null && !id.isEmpty() && !Supplier.registered(id);
     }
 
-    /** A creature's name from its id alone, for one this game does not have: its own lang line, else its id's words. */
+    /** Use the translation if available, with a readable name derived from the id as a fallback. */
     public static Component speciesName(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id == null ? "" : id);
         if (rl == null) return Component.literal(String.valueOf(id));

@@ -36,12 +36,9 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * 0.8.4, Downsizing: the small fittings. A downsized head on a small body rides in its own small fitting, round the
- * Reduced Jar's foot, at the host file's {@code neck_reduced}; a full-size head keeps the full-size fitting and its
- * {@code neck}; and nothing anywhere draws a jar smaller than its head (no fit has a seat {@code scale} below 1, and no
- * reduced fit has one at all: the jar is small because the head is). The fits are client resources, read here from
- * the mod's own files as the Shell Mount's test reads them. The supplier's three small bodies are in
- * {@link SuppliedDownsizingFitGameTests}. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Read the shipped client fittings directly. A downsized rider uses {@code neck_reduced} and a full-size
+ * rider uses {@code neck}. The fitting must never shrink a jar to fit its rider.
+ * {@link SuppliedDownsizingFitGameTests} covers the supplier's three small bodies.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -174,7 +171,7 @@ public class DownsizingFitGameTests {
      */
     @GameTest(template = "platform")
     public static void aDownsizedRiderSitsInTheSmallFitting(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         Mob cat = host(h, p, EntityType.CAT, FLOOR);
         Mob horse = host(h, p, EntityType.HORSE, FLOOR.east(4));
         HostDefinition catFile = Hosts.definition(cat);
@@ -198,7 +195,6 @@ public class DownsizingFitGameTests {
         Vec3 neck = Hosts.definition(horse).neckOffset();
         h.assertTrue(Hosts.neck(horse).distanceTo(neck) < 1e-6, "a downsized head on a horse: " + Hosts.neck(horse));
         h.assertTrue(Hosts.neck(horse, true).distanceTo(Hosts.neck(horse, false)) < 1e-6, "the horse's neck by the head's size");
-        h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, p);
     }
 }

@@ -30,7 +30,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Piglin$() One gold ingot buys one barter. Outside the Nether, put it on a Nether block or it turns in 15 s.$(br2)$(l)Allay$() Show an item. Every 30 s it fetches a match within 16 blocks into an adjacent chest.",
+      "text": "$(l)Piglin$() Trade a gold ingot. Outside the Nether, set the jar on netherrack or the piglin turns into a zombie in 15 s.$(br2)$(l)Allay$() Show an item. Every 30 s it fetches a match within 16 blocks into an adjacent chest.",
       "title": "Logistics"
     },
     {

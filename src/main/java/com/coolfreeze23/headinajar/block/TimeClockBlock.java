@@ -96,12 +96,12 @@ public class TimeClockBlock extends Block implements EntityBlock {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level.isClientSide || !(level.getBlockEntity(pos) instanceof TimeClockBlockEntity clock)) return;
         if (level instanceof ServerLevel server) clock.clearSiteSettings(server);
-        if (placer instanceof Player p) clock.setOwner(p);
-        clock.registerSite();
+        if (placer instanceof Player p) clock.setOwner(p); // Also registers the new owner with the site index.
+        else clock.registerSite();
         if (placer instanceof ServerPlayer p) com.coolfreeze23.headinajar.clarity.Memos.send(p, com.coolfreeze23.headinajar.clarity.Memos.Memo.FIRST_CLOCK);
     }
 
-    /** A Clipboard used on the clock is the Clipboard's to answer (it binds); anything else opens the screen. */
+    /** Let the Clipboard bind itself and route filled containers to the Broth tank before opening the screen. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.is(WorkRegistry.CLIPBOARD.get())) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;

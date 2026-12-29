@@ -10,10 +10,8 @@ Uma cabeça num pote é só uma cabeça. Os módulos são como a Noggin & Sons f
 
 ## Instalando um módulo
 
-- Os módulos vão no pote, não no item do pote. Você os instala **depois** da operação, como **pote**: aperte **Menu do
-  pote** e arraste um módulo para um espaço livre (ou clique nele no inventário com **Agachar**). Para tirar, do mesmo
-  jeito. Fabrique os módulos antes da operação ou como corpo conectado, e guarde-os no inventário: sua cabeça fica com
-  o inventário, mas um pote não usa bancada de trabalho.
+- Fabrique os módulos antes da operação ou enquanto controla o corpo conectado. Guarde-os no inventário. Ele fica com a sua cabeça, e um pote não consegue usar a bancada.
+- Após a operação, use **Trocar** para assumir o controle do pote e abra o **Menu do pote**. Arraste o módulo para um espaço livre ou segure **Shift** e clique nele no inventário. Para remover, faça o mesmo.
 - Um de cada tipo por pote. Um segundo **Módulo de Telecinese** simplesmente não entra.
 - Espaços: **Pote de Suporte Vital** 3, **Pote Compacto** 3, **Pote de Suporte Vital Reforçado** 5, **Pote de Suporte
   Vital Executivo** 7. Os espaços que seu pote não tem aparecem fechados; aponte para um e ele diz qual pote o tem.
@@ -125,15 +123,14 @@ Lingote de Cobre entre eles.
 - Com o módulo e carga, aperte **V** para baixar as rodas. Você anda à metade da velocidade de caminhada e gasta 10 FE por tick em movimento. Nada de pular sobre rodinhas. Aperte **V** de novo para recolhê-las.
 - Se a carga acabar, as rodas se recolhem. Use uma Base de Recarga ou aperte **V** para rolar.
 - **Sem o módulo ou sem carga?** A mesma tecla tomba o pote de lado. Você rola a cerca de um oitavo da velocidade de caminhada e vê o mundo de lado. Não custa nada. Aperte a tecla de novo para se endireitar.
-- As rodinhas se recolhem e o pote se endireita quando você deixa a forma de **pote**. Com a cabeça no lugar,
-  a tecla **V** exibe "Nada para dirigir a pé. Isso é para potes e mechas."; **conectado**, "Seu corpo tem pernas. Ande.";
-  **hospedado** ou **piloto**: "Daqui de cima, não. Desça primeiro."; num soquete, "Conectado ao soquete. Agache com a
-  tecla do menu do pote para sair."
+- As rodinhas se recolhem e o pote se endireita quando você deixa a forma de **pote**. Como **piloto**, aperte **V** por padrão para usar o movimento especial do mecha.
+- A pé, a tecla **V** exibe “Nada para dirigir a pé. Isso é para potes e mechas.” No corpo **conectado**, aparece a versão curta do aviso, “Seu corpo tem pernas. Ande.”
+- Em um **hospedeiro**, aparece “Daqui de cima, não. Desça primeiro.” Num **soquete**, aparece “Conectado ao soquete. Agache com a tecla do menu do pote para sair.”
 
 ## Hélice
 
 A **Hélice** faz o pote voar. Fabrique com 4 Penas nos cantos, 3 Lingotes de Ferro, um Lingote de Cobre no meio e um
-Redstone embaixo.
+pó de redstone embaixo.
 
 Um pote sozinho não anda, mas com uma Hélice ele pode **Pular**. Aperte **Pular** duas vezes rápido para decolar e voe
 como no criativo: **Pular** para subir, **Agachar** para descer. 25 FE por tick voando. No chão ele continua só dando
@@ -157,7 +154,7 @@ Todas as receitas são com formato, na bancada de trabalho. "Precisa de alguma c
 | **Braço Manipulador**<br>**Tecla** **Usar**, **Atacar** | como **pote**: minera (à metade da velocidade), coloca, usa itens e blocos, abre baús, negocia, luta (metade do dano), pega coisas<br>**Custo** 200 FE por ataque, bloco quebrado ou colocado | 3 Lingotes de Ferro, Redstone, Lingote de Cobre |
 | **Módulo de Telecinese**<br>**Tecla** **Habilidade**, **Atacar** | agarra, segura, pousa e arremessa blocos, criaturas e itens<br>**Custo** 500 ao agarrar, 50 por tick segurando, 2.000 ao arremessar | 4 Fragmentos de Ametista, 3 Pérolas do Ender, Lingote de Cobre, Redstone |
 | **Broca**<br>**Tecla** **Atacar** | minera seis vezes mais rápido do que um pote cavaria sem ela (o triplo do normal). Só funciona como **pote** com um **Braço Manipulador**<br>**Custo** nenhum | Diamante, Lingote de Ouro, 2 Lingotes de Ferro, Lingote de Cobre |
-| **Blindagem**<br>**Tecla** - | +6 de armadura, +2 de resistência da armadura<br>**Custo** nenhum | 8 Lingotes de Ferro em volta de uma Lingote de Cobre |
+| **Blindagem**<br>**Tecla** - | +6 de armadura, +2 de resistência da armadura<br>**Custo** nenhum | 8 Lingotes de Ferro em volta de um Lingote de Cobre |
 | **Escudo Térmico**<br>**Tecla** - | fogo, lava e magma não ferem o pote, e ele para de queimar; mantém sua cabeça pousada fresca enquanto você está fora no corpo<br>**Custo** 100 FE por tick queimando ou na lava | 4 Pós de Blaze, 4 Cremes de Magma, Lingote de Cobre |
 | **Lente Noturna**<br>**Tecla** - | Visão Noturna<br>**Custo** nenhum | Vidro, 2 Pepitas de Ouro, Lingote de Cobre, Cenoura Dourada |
 | **Ímã**<br>**Tecla** - | puxa para o pote itens no chão a até 6 blocos; deixa um pote sem braço pegá-los<br>**Custo** nenhum | Redstone, Lápis-Lazúli, 3 Lingotes de Ferro, Lingote de Cobre |

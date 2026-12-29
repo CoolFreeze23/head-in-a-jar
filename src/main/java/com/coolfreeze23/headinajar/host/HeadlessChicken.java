@@ -19,17 +19,11 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * A chicken sawn without a jar runs in tight flapping circles round where it was cut, and never further than
- * {@link #RADIUS} blocks from that spot: the mod's own small run, driven through {@link MobMotor} from the host's
- * cancelled AI step. It runs while nobody rides it (from {@link #SETTLE} ticks after the last ride), it is not on a
- * Treadmill, not on a lead or in a vehicle, and the server allows it ({@code bodies.headlessChicken}). A Personnel File
- * does not stop it: every host has one.
- * <p>
- * When its path is done and it is on the ground (at most every {@link #REPLAN} ticks), it picks the next point on a small circle ({@link #CIRCLE} blocks)
- * round a centre that drifts within {@link #DRIFT} of the spot, re-picked every few points. A point must be dry, solid
- * ground; its path must reach it, stay inside the circle, never cross water or lava and never drop more than a block.
- * It hops every 10 to 16 ticks (the vanilla flap plays in the air) and stops for a breath every 6 seconds. Shoved
- * outside, it heads back to the spot first. Server side; nothing here is saved but the spot ({@link HostData#runAnchor}).
+ * Runs an unmounted chicken around its saw location via {@link MobMotor}. Riding, leads and treadmills suspend
+ * the run. After a ride, wait {@link #SETTLE} ticks before resuming.
+ *
+ * <p>Keep each lap within {@link #RADIUS} on dry ground and route displaced chickens back first. Only {@link
+ * HostData#runAnchor} survives a reload.
  */
 public final class HeadlessChicken {
     /** It never goes further than this from where it was cut. */
@@ -82,7 +76,7 @@ public final class HeadlessChicken {
         HostData data = Hosts.data(mob);
         if (data.shell || mob.isVehicle() || mob.isPassenger() || mob.isLeashed()) return false;
         if (mob.level().getGameTime() - data.lastRidden < SETTLE) return false;
-        // 0.7.1: a host in a Secondment Collar works instead of running
+        // A treadmill controls the chicken's path while it works.
         if (com.coolfreeze23.headinajar.block.Treadmills.isWalker(mob)) return false;
         return Config.get(Config.HEADLESS_CHICKEN, true);
     }
@@ -223,7 +217,7 @@ public final class HeadlessChicken {
             }
             int[] lastY = {mob.getBlockY()};
             boolean walking = MobMotor.walkTo(mob, ground, SPEED, n -> {
-                boolean inside = flat(new Vec3(n.x + 0.5, 0, n.z + 0.5), new Vec3(home.x, 0, home.z)) <= RADIUS - MARGIN;
+                boolean inside = flat(new Vec3(n.x + 0.5, 0, n.z + 0.5), home) <= RADIUS - MARGIN;
                 boolean noDrop = n.y >= lastY[0] - 1;
                 lastY[0] = n.y;
                 return inside && noDrop && n.type != PathType.WATER && n.type != PathType.LAVA;

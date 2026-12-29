@@ -35,9 +35,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * first ("Logged: Alex opened the tin at 14:02."). The company's own rule, with or without the supplier's piglins'
  * (26.2's piglins guard copper chests; the supplier's do not): it needs only the copper chest, by tag.
  * <p>
- * The chest is known to have opened when the player's chest screen opens in the same tick as their use of it (a
- * blocked chest, or a sneak with an item, opens nothing and logs nothing). The log is the head's desk log, kept with
- * its desk (a piglin's head keeps no other there), at most {@value #LOG} lines.
+ * Count the opening only if a chest menu appears on the tick the player used the chest or the next tick.
+ * A blocked chest or a sneak with an item opens nothing and logs nothing. The head keeps at most {@value #LOG}
+ * lines in its desk log.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class PettyCash {
@@ -83,7 +83,7 @@ public final class PettyCash {
             if (!(level.getBlockEntity(p) instanceof JarredHeadBlockEntity head) || !head.fed()) continue;
             StaffFile f = head.staff();
             if (f == null || !f.staff() || f.employer == null) continue;
-            if (HeadRegistry.get(level.getServer()).trusts(f.employer, player)) continue;
+            if (trusted(level, f, player)) continue;
             log(level, head, player);
             logged++;
         }
@@ -135,7 +135,7 @@ public final class PettyCash {
         return n;
     }
 
-    /** Who it would log: not its employer, anyone they trust, or a teammate (tests). */
+    /** The employer and players they trust can open the tin without an entry in the log. */
     public static boolean trusted(ServerLevel level, StaffFile f, ServerPlayer player) {
         return f != null && f.employer != null && HeadRegistry.get(level.getServer()).trusts(f.employer, player);
     }

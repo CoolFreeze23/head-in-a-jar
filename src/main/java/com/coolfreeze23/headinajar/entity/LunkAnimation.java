@@ -8,27 +8,16 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.animation.PlayState;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Which clip the Lunk (a Utility Shell on the heavy-biped skeleton: a filing cabinet with gorilla arms) plays, and at
- * which tick, from its synced moments and what this client measures of its motion. Three controllers, in the model's
- * order: {@code main} (parked, flat, the toss, the knuckle-walk, the tic, idle), {@code cockpit} (the jar cupped up onto
- * the lid, and lifted down to the floor in front when it gets off), {@code hit} (the flinch).
+ * Selects Lunk clips from synced events and measured motion. The main controller handles walking, power loss
+ * and tosses. Cockpit and hit reactions overlay it in model order.
  */
 public final class LunkAnimation {
-    private static final Map<String, MechaRig.Clip> CLIPS = new HashMap<>();
-
-    static {
-        String table = "parked 160L, board 26, alight 30, idle 120L, idle_tic 30, walk 12L, walk_fast 12L, toss 30, toss_refused 22,"
-                + " hurt 10, flat 40, destroyed 40";
-        for (String entry : table.split("\\s*,\\s*")) {
-            String[] p = entry.trim().split(" ");
-            boolean loop = p[1].endsWith("L");
-            CLIPS.put(p[0], MechaRig.Clip.of(p[0], Integer.parseInt(loop ? p[1].substring(0, p[1].length() - 1) : p[1]), loop));
-        }
-    }
+    private static final Map<String, MechaRig.Clip> CLIPS = MechaRig.Clip.parseTable(
+            "parked 160L, board 26, alight 30, idle 120L, idle_tic 30, walk 12L, walk_fast 12L, toss 30, toss_refused 22,"
+                    + " hurt 10, flat 40, destroyed 40");
 
     /** The jar's base on the lid, blocks above the Lunk's feet (its jar_anchor, 30.4 px). */
     public static final double JAR_BASE = 30.4 / 16;
@@ -152,8 +141,7 @@ public final class LunkAnimation {
         // a flat jar: it winds down and slumps into the parked pose, and stays there until charged
         if (v.flatSince >= 0) return at("flat", now - v.flatSince, 3);
         if (v.lunkSpeed > 0.02) return at("walk", v.lunkPhase, 4);
-        int cycle = 200 + Math.floorMod(s.getId(), 100);
-        double tic = ((now + s.getId() * 37L) % cycle + cycle) % cycle;
+        double tic = RoverAnimation.idleTicPhase(s, now);
         if (tic < clip("idle_tic").length()) return at("idle_tic", tic, 3);
         return at("idle", now, 5);
     }

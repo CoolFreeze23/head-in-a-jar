@@ -60,14 +60,17 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.PitcherCropBlock;
 import net.minecraft.world.level.block.TorchflowerCropBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.chest;
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.mark;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
 
 /**
  * Sniffers at work (0.8.1): the Survey card (the dig as vanilla does it, on the worker's own saved cooldown, never one of
@@ -91,20 +94,6 @@ public class SnifferWorkGameTests {
         return TestPlayers.at(h, "Boss", new BlockPos(1, 6, 1));
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A Time Clock of {@code owner}'s at {@code at}, powered (the Redstone shift runs). */
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
-    }
-
     /** A creature hired through the Lanyard, joined to the clock, paid ahead (a dawn in the test never sends it asking). */
     private static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, TimeClockBlockEntity clock, EntityType<T> type, BlockPos at) {
         T mob = h.spawn(type, at);
@@ -121,13 +110,6 @@ public class SnifferWorkGameTests {
         if (f == null) return;
         f.paidThrough = Staff.day(h.getLevel()) + 10;
         mob.setData(ModRegistry.STAFF, f);
-    }
-
-    private static ChestBlockEntity chest(GameTestHelper h, BlockPos at, ItemStack... items) {
-        h.setBlock(at, Blocks.CHEST);
-        ChestBlockEntity c = (ChestBlockEntity) h.getBlockEntity(at);
-        for (int i = 0; i < items.length; i++) c.setItem(i, items[i]);
-        return c;
     }
 
     private static Order.Stop pickUp(GameTestHelper h, BlockPos at) {
@@ -318,17 +300,6 @@ public class SnifferWorkGameTests {
     }
 
     // --- refusals ---------------------------------------------------------------------------------------------------
-
-    private static boolean mark(GameTestHelper h, ServerPlayer p, ItemStack board, BlockPos rel, boolean sneak) {
-        BlockPos pos = h.absolutePos(rel);
-        p.setShiftKeyDown(sneak);
-        try {
-            return ClipboardItem.mark(p, h.getLevel(), board, pos, Direction.UP, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
-        } finally {
-            p.setShiftKeyDown(false);
-        }
-    }
 
     /** The Clipboard: Survey on the order screen; no area, no Drop-Off, no soil and no nose on the roster each refuse. */
     @GameTest(template = "platform32", timeoutTicks = 100)
@@ -698,10 +669,9 @@ public class SnifferWorkGameTests {
     // --- the cost bench -----------------------------------------------------------------------------------------------
 
     /**
-     * The delivery plan's proof: a yard of surveying sniffers costs what a yard of farmers costs. Four villager Farmers on
-     * a 9 by 9 field of ripe wheat and four sniffers surveying a 9 by 9 meadow share one site for 1,200 ticks; each
-     * worker's job thinks are timed ({@code Jobs.BENCH}: the job's whole think, paths included) and the area scans
-     * counted. The sniffers' average think must cost no more than the farmers' (with a margin for timer noise).
+     * Compare four farmers on a 9 by 9 wheat field with four sniffers on an 11 by 11 meadow over 1,200 ticks.
+     * {@code Jobs.BENCH} includes path planning. Both groups need more than 300 samples. To allow for timer
+     * noise, a sniffer's average may exceed the farmers' average by up to 25% plus 5 microseconds.
      */
     @GameTest(template = "platform32", timeoutTicks = 1500, batch = COST)
     public static void aYardOfSniffersCostsWhatAYardOfFarmersCosts(GameTestHelper h) {

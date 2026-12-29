@@ -26,10 +26,8 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 /**
- * Mirror Image (0.8.2, the illusioner's gene, read from a fossil): a decoy of the body that carries the gene, standing
- * beside it for five seconds. It has no mind of its own; hostiles that had the body in mind turn on it instead. It is
- * drawn as its source, live, wherever it stands (the client draws the source's own model here), is never saved, and
- * vanishes at the first touch. When the decoys go, their pilot sees double for a second (the gene's cost, client side).
+ * Temporary decoy for the Mirror Image gene. It redirects hostile mobs and renders the source's live model.
+ * The decoy disappears on contact or after five seconds and never persists across saves.
  */
 public class MirrorImage extends LivingEntity {
     private static final EntityDataAccessor<Integer> SOURCE = SynchedEntityData.defineId(MirrorImage.class, EntityDataSerializers.INT);

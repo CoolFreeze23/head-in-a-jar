@@ -6,11 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The Neural Handshake plays the company jingle: each hit is the next note (C5, E5, G5), a perfect handshake ends on
- * C6 with a sparkle, and a miss is a low buzz after which the tune starts again from C5, so the player hears their
- * streak. Played at the jar for this player only.
- */
+/** Plays the local Neural Handshake feedback at the jar. A miss plays a buzz and resets the streak. */
 public final class HandshakeNotes {
     private static int streak;
     /** For tests and the harness: the notes played this handshake (0-3 for C5 to C6, -1 for a miss). */

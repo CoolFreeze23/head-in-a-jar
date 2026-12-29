@@ -19,16 +19,16 @@ final class RecipePeek extends PonderButton {
     private final int side;
     private final boolean[] links;
     private final Component hint;
-    private final int top;
+    private final Component recipeFor;
     private ResourceLocation openedOn;
-    private static final int LEFT = 65;
+    private static final int LEFT = 65, TOP = 80;
 
     RecipePeek(PonderUI ui, ItemStack[] grid, Set<String> chapters) {
         super(18, 58, 37, 11);
         this.ui = ui;
         this.grid = grid;
-        top = ui.width < 410 ? 93 : 80;
-        side = grid.length == 5 ? 2 : 3;
+        recipeFor = Component.translatable("headinajar.ponder.recipe_for", ui.getSubject().getHoverName());
+        side = StepOverlay.gridSide(grid);
         links = new boolean[grid.length];
         boolean any = false;
         for (int i = 0; i < grid.length - 1; i++) {
@@ -58,8 +58,8 @@ final class RecipePeek extends PonderButton {
     }
 
     private int ingredient(double x, double y) {
-        if (x < LEFT || y < top || x >= LEFT + side * 18 || y >= top + side * 18) return -1;
-        return (int) (y - top) / 18 * side + (int) (x - LEFT) / 18;
+        if (x < LEFT || y < TOP || x >= LEFT + side * 18 || y >= TOP + side * 18) return -1;
+        return (int) (y - TOP) / 18 * side + (int) (x - LEFT) / 18;
     }
 
     @Override
@@ -84,31 +84,37 @@ final class RecipePeek extends PonderButton {
         var pose = g.pose();
         pose.pushPose();
         pose.translate(0, 0, 500);
-        g.fill(16, 57, 57, 70, open() ? 0xff28665c : 0xdc111926);
-        g.drawCenteredString(font, getMessage(), 36, 60, isHovered() || open() ? 0xffffffff : 0xffa3ebdc);
-        if (open()) {
+        boolean expanded = open();
+        g.fill(16, 57, 57, 70, expanded ? 0xff28665c : 0xdc111926);
+        g.drawCenteredString(font, getMessage(), 36, 60, isHovered() || expanded ? 0xffffffff : 0xffa3ebdc);
+        if (!expanded && super.isMouseOver(mouseX, mouseY)) {
+            // Keep the subject explicit when the active chapter demonstrates a different item.
+            g.renderTooltip(font, recipeFor, LEFT - 12, TOP + 12);
+        } else if (expanded) {
             int active = ingredient(mouseX, mouseY);
             int right = LEFT + side * 18;
-            int middle = top + side * 9;
+            int middle = TOP + side * 9;
             // Ponder anchors captions around 5/8 to 6/8 of the screen, with a
             // left inset. Keep the ingredient hit targets fixed on small screens.
             int edge = Math.min(right + 197, ui.width * 5 / 8 - 20);
             boolean stacked = edge - right - 41 < 76;
-            int textX = stacked ? LEFT : right + 36;
-            int textY = stacked ? top + side * 18 + 5 : top;
+            // Below the grid we can also use the space under the department button.
+            int textX = stacked ? 21 : right + 36;
+            int textY = stacked ? TOP + side * 18 + 5 : TOP;
             int width = edge - textX - 5;
             var name = (active >= 0 && !grid[active].isEmpty() ? grid[active] : grid[grid.length - 1]).getHoverName();
             int nameEnd = textY + font.wordWrapHeight(name, width);
-            int hintY = nameEnd + 5;
+            int hintY = nameEnd + (stacked ? 2 : 5);
             int hintEnd = hintY + font.wordWrapHeight(hint, width);
             boolean fits = hintEnd <= ui.height - 63;
-            int bottom = Math.max(top + side * 18, fits ? hintEnd : nameEnd);
-            g.fill(LEFT - 5, top - 5, edge, bottom + 4, 0xff101625);
-            g.fill(LEFT - 5, top - 5, edge, top - 4, 0xff81d3c3);
+            int bottom = Math.max(TOP + side * 18, fits ? hintEnd : nameEnd);
+            g.fill(LEFT - 5, TOP - 5, edge, bottom + 4, 0xff101625);
+            if (stacked) g.fill(textX - 5, textY - 4, LEFT - 5, bottom + 4, 0xff101625);
+            g.fill(LEFT - 5, TOP - 5, edge, TOP - 4, 0xff81d3c3);
             for (int i = 0; i < grid.length; i++) {
                 boolean result = i == grid.length - 1;
                 int x = result ? right + 12 : LEFT + i % side * 18;
-                int y = result ? middle - 9 : top + i / side * 18;
+                int y = result ? middle - 9 : TOP + i / side * 18;
                 int border = result ? 0xff97c95e : links[i] ? 0xff75d8cc : 0xff526378;
                 g.fill(x, y, x + 18, y + 18, active == i ? 0xffffffff : border);
                 g.fill(x + 1, y + 1, x + 17, y + 17, links[i] ? 0xff173e44 : 0xff1b2636);

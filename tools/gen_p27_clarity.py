@@ -1,6 +1,6 @@
-"""What tells a player what they are, what they can do next and what just happened: HUD lines, screen text,
-tooltips, the career advancements, DOLORES's memos and the Employee Handbook (second edition) in both its editions.
-Called by gen_data.py, last, so its checks see every language line of the mod.
+"""Build the HUD, tooltips, career advancements, DOLORES memos and handbook text.
+
+gen_data.py runs these checks before adding the field guide and Ponder captions.
 
 Check the curated Patchouli assets with python tools/gen_p27_clarity.py fit.
 Check the matching written book with python tools/print_handbook.py --check.
@@ -520,17 +520,17 @@ LANG = [
      'Welcome to Noggin & Sons. Combine an iron ingot, bone meal and coal. Smelt the blend to unlock the Separation Chair recipe. Keep your head for now.',
      'Boas-vindas à Noggin & Sons. Junte um lingote de ferro, farinha de osso e carvão. Funda a mistura para liberar a receita da Cadeira de Separação. Por ora, fique com a cabeça.'),
     ('memo.headinajar.head_drying',
-     'Your head is down to a quarter of its saline. When it runs out the glass cracks, then it is a real death. Use %s on it, or carry it in a %s.',
-     'Sua cabeça está com um quarto do soro. Quando acabar, o vidro racha, e aí a morte é de verdade. Use %s nela, ou leve-a numa %s.'),
+     'Less than a quarter of your saline remains. Use %s on your jar or carry it in a %s. Without saline the glass cracks. If it breaks, you die.',
+     'Resta menos de um quarto do soro. Use %s no pote ou leve o pote na %s. Sem soro, o vidro racha. Se quebrar, você morre.'),
     ('memo.headinajar.charge_low',
-     'Charge under a quarter. Stand on a fed %s, or put redstone in the jar menu\'s feed slot. A head docked in a %s charges too.',
-     'Carga abaixo de um quarto. Fique numa %s alimentada, ou ponha redstone no espaço de recarga do menu do pote. Uma cabeça num %s também carrega.'),
+     'Less than a quarter charge left. Stand on a powered %s or put redstone in the jar menu’s feed slot. A %s can also charge your head.',
+     'Carga abaixo de um quarto. Suba numa %s com energia ou ponha redstone no espaço de recarga do menu do pote. Um %s também recarrega a cabeça.'),
     ('memo.headinajar.first_host',
-     'You are riding. Sync grows about 5%% a minute; the first ability opens at 50%% (%s), the second at 75%%. To get down: %s.',
-     'Você está montado. A sincronia sobe uns 5%% por minuto; a primeira habilidade abre em 50%% (%s), a segunda em 75%%. Para descer: %s.'),
+     'Riding builds about 5%% sync per minute. At 50%%, press %s for your first ability. Some hosts gain a second at 75%%. Press %s to dismount.',
+     'Montar dá cerca de 5%% de sincronia por minuto. Com 50%%, aperte %s para usar a primeira habilidade. Alguns hospedeiros ganham outra com 75%%. Aperte %s para descer.'),
     ('memo.headinajar.mecha_built',
-     'Your mecha is on the pad. Swap to your jar (%1$s) and use the mecha to climb in. To get out: hold %2$s and %3$s.',
-     'Seu mecha está na plataforma. Troque para o pote (%1$s) e use o mecha para entrar. Para sair: segure %2$s e %3$s.'),
+     'Your mecha is on the pad. Switch to your jar with %1$s and use the mecha to board. To exit, hold %2$s and %3$s together for 1 s.',
+     'Seu mecha está na plataforma. Volte ao pote com %1$s e use o mecha para entrar. Para sair, segure %2$s e %3$s juntos por 1 s.'),
 
     # From the first furnace to Form 27-B
     ('tooltip.headinajar.clarity.blend',
@@ -552,11 +552,11 @@ LANG = [
      'Leave room in front, above and on the patient’s left.',
      'Deixe espaço na frente, em cima e à esquerda do paciente.'),
     ('tooltip.headinajar.clarity.chair.load',
-     'Load a Life Support Jar, Relay Goggles, Collar Cam and 4 Cranial Saline.',
-     'Coloque o Pote de Suporte Vital, os Óculos Retransmissores, a Câmera de Colar e 4 Soros Cranianos.'),
+     'Load a Life Support Jar, Relay Goggles, a Collar Cam and 4 bottles of Cranial Saline.',
+     'Coloque um Pote de Suporte Vital, Óculos Retransmissores, uma Câmera de Colar e 4 frascos de Soro Craniano.'),
     ('tooltip.headinajar.clarity.chair.pack',
      'Optional supplies · Head Satchel, Suture Kit, Manipulator Arm.',
-     'Opcionais · bolsa, Kit de Sutura e Braço Manipulador.'),
+     'Opcionais · Bolsa de Cabeça, Kit de Sutura e Braço Manipulador.'),
     ('gui.headinajar.chair.energy_fe', '%s FE', '%s FE'),
     ('gui.headinajar.chair.need.power', 'Power %s', 'Carga %s'),
     ('gui.headinajar.chair.form.hold', 'Hold for %s seconds to sign.', 'Segure por %s segundos para assinar.'),
@@ -570,10 +570,10 @@ LANG = [
     # the jar's HUD and menu
     ('hud.headinajar.clarity.mb', '%s mB', '%s mB'),
     ('gui.headinajar.clarity.charge_hover', '%s / %s FE', '%s / %s FE'),
-    ('gui.headinajar.clarity.slot_empty', 'Module slot. Put a jar module here from your inventory: a Manipulator Arm first.',
-     'Espaço de módulo. Ponha aqui um módulo do inventário: primeiro um Braço Manipulador.'),
+    ('gui.headinajar.clarity.slot_empty', 'Place a jar module from your inventory here. Try the Manipulator Arm first.',
+     'Coloque aqui um módulo de pote do inventário. Comece pelo Braço Manipulador.'),
     ('gui.headinajar.clarity.slot_shut', 'Shut on this jar. A %s has 5 slots, an %s 7.',
-     'Fechado neste pote. Um %s tem 5 espaços, um %s, 7.'),
+     'Bloqueado neste pote. Um %s tem 5 espaços e um %s tem 7.'),
 
     # the pilot's and the rider's HUD
     ('hud.headinajar.clarity.battery', 'Battery %s kFE', 'Bateria %s kFE'),
@@ -586,7 +586,7 @@ LANG = [
      'Sua cabeça já está no lugar. Guarde o kit para quando não estiver.'),
 
     ('message.headinajar.clarity.key_clash', 'Your key for %1$s (%2$s) also does %3$s. If they get in each other\u2019s way, rebind one in %4$s.',
-     'Sua tecla de %1$s (%2$s) também faz %3$s. Se um atrapalhar o outro, troque um deles em %4$s.'),
+     'A tecla de %1$s (%2$s) também aciona %3$s. Se houver conflito, troque uma das teclas em %4$s.'),
 
     # /headoffice status, every word translated
     ('command.headinajar.status.where', '%s at %s', '%s em %s'),
@@ -613,18 +613,18 @@ LANG = [
 
     # tooltips (clarity/Tooltips.java)
     ('tooltip.headinajar.clarity.module.fit', 'Fit it from the jar menu (%s).', 'Instale pelo menu do pote (%s).'),
-    ('tooltip.headinajar.clarity.module.telekinesis', '%1$s grabs what you look at; %1$s again sets it down.',
-     '%1$s agarra o que você olha; %1$s de novo o solta.'),
+    ('tooltip.headinajar.clarity.module.telekinesis', 'Press %1$s to grab your target. Press %1$s again to set it down.',
+     'Aperte %1$s para agarrar o alvo. Aperte %1$s de novo para soltá-lo.'),
     ('tooltip.headinajar.clarity.module.lacrimal_laser', 'Fires with %s.', 'Dispara com %s.'),
-    ('tooltip.headinajar.clarity.module.wheels', '%s puts the wheels down and up.', '%s baixa e recolhe as rodinhas.'),
+    ('tooltip.headinajar.clarity.module.wheels', 'Press %s to lower or retract the wheels.', '%s baixa e recolhe as rodinhas.'),
     ('tooltip.headinajar.clarity.telekinesis.range', 'Reaches %s blocks.', 'Alcança %s blocos.'),
-    ('tooltip.headinajar.clarity.saline', '+%s mB for a head in a jar: the feed slot, or use it on your set-down head.',
-     '+%s mB para uma cabeça no pote: no espaço de recarga, ou use na cabeça deixada.'),
-    ('tooltip.headinajar.clarity.saline.lasts', 'A jar holds %s mB: about %s h %s min for a head out in the world. Carried or docked, it drinks none.',
-     'Um pote leva %s mB: umas %s h %s min para uma cabeça largada no mundo. Carregada ou no berço, não bebe nada.'),
-    ('tooltip.headinajar.clarity.patch', '+%s Jar Integrity: the feed slot, or use it on your set-down head.',
-     '+%s de Integridade do Pote: no espaço de recarga, ou use na cabeça deixada.'),
-    ('tooltip.headinajar.clarity.blade', 'Use it on an idle %s to fit a new blade. Above 80%% wear a cut can botch.',
+    ('tooltip.headinajar.clarity.saline', 'Adds %s mB. Use the feed slot or apply it to your jar on the ground.',
+     'Repõe %s mB. Use o espaço de recarga ou aplique no seu pote no chão.'),
+    ('tooltip.headinajar.clarity.saline.lasts', 'A full jar holds %s mB, enough for about %s h %s min. Saline lasts indefinitely in a satchel or Cradle.',
+     'O pote cheio leva %s mB, o bastante para cerca de %s h %s min. Na bolsa ou no Berço, o soro não acaba.'),
+    ('tooltip.headinajar.clarity.patch', 'Restores %s Jar Integrity. Use the feed slot or patch your jar on the ground.',
+     'Recupera %s de Integridade do Pote. Use o espaço de recarga ou aplique no seu pote no chão.'),
+    ('tooltip.headinajar.clarity.blade', 'Fit a new blade on an idle %s. Above 80%% wear, a cut can go wrong.',
      'Use numa %s parada para trocar a lâmina. Acima de 80%% de desgaste, o corte pode sair torto.'),
 ]
 
@@ -635,7 +635,7 @@ ABILITIES = {
     'groan': ('Groan', 'Gemido'), 'hover': ('Hover', 'Pairar'), 'ink': ('Ink Cloud', 'Nuvem de Tinta'), 'lay_egg': ('Lay an Egg', 'Botar um Ovo'),
     'potion': ('Throw a Potion', 'Jogar Poção'), 'pounce': ('Pounce', 'Bote'), 'roar': ('Roar', 'Rugido'),
     'sonic_boom': ('Sonic Boom', 'Estrondo Sônico'), 'sprint': ('Sprint', 'Disparada'), 'teleport': ('Teleport', 'Teleporte'),
-    'toss': ('Toss', 'Arremesso'), 'web': ('Web Shot', 'Teia'), 'wind_charge': ('Wind Charge', 'Carga de Vento'),
+    'toss': ('Toss', 'Arremesso'), 'web': ('Web Shot', 'Lançar Teia'), 'wind_charge': ('Wind Charge', 'Projétil de Vento'),
 }
 
 
@@ -729,20 +729,20 @@ def lint(EN, PT, mine):
 
 # Keep these bilingual strings together, including the corrected legacy printed-book page.
 SURVIVAL_TEXT = [
-    ('refusal.headinajar.gantry.wrong_slot', 'Wrong department for slot %s. Move the module.', 'O encaixe %s pertence a outro setor. Remova ou mova o módulo.'),
-    ('refusal.headinajar.cradle.therapy_power', 'Treatment suspended. Accounts requires %s FE.', 'Tratamento suspenso. O Financeiro exige %s FE.'),
+    ('refusal.headinajar.gantry.wrong_slot', 'Wrong department for slot %s. Move the module.', 'O encaixe %s é de outro setor. Mova o módulo.'),
+    ('refusal.headinajar.cradle.therapy_power', 'Treatment suspended. Accounts requires %s FE.', 'Tratamento suspenso. A Contabilidade exige %s FE.'),
     ('gui.headinajar.time_clock.owed_estimate', 'Estimated wages at dawn', 'Folha estimada ao amanhecer'),
     ('refusal.headinajar.strike.short_attendance', 'Attendance incomplete. HR will accept the cake when everyone is present.', 'Presença incompleta. O RH aceitará o bolo quando todos estiverem presentes.'),
     ('message.headinajar.therapy.waiting', 'Discharge pending. Your patient remains on file.', 'Alta pendente. Seu paciente continua no cadastro.'),
     ('book.headinajar.written2.mecha.mecha_modules.2', 'Core: Galvanic Stack, Capacitor Bank; the Combustion Kernel, Bio-Reactor Core and Fusion Bottle burn fuel from the Cargo Hold.\n\nThe Signal Booster relays your link. The Bio-Scanner files health and blood type on sight.', 'Núcleo: Pilha Galvânica Compacta, Banco de Capacitores; Núcleo de Combustão, Núcleo Biorreator e Garrafa de Fusão queimam o que há no compartimento.\nO Amplificador de Sinal retransmite o elo. O Bioscanner registra saúde e tipo sanguíneo.'),
     ('refusal.headinajar.head.no_room', 'Jar placement blocked. Try another spot.', 'Não foi possível colocar o pote. Tente outro lugar.'),
     ('warning.headinajar.head.cradle_returned', 'Cradle lost. Head returned to you. Swap to wake up in the jar.', 'Berço perdido. Você carrega a cabeça. Use Trocar para acordar no pote.'),
-    ('refusal.headinajar.gantry.saved_serums', 'Serums %1$s, ports %2$s. Fit a Bio-Integration Port.', 'Soros %1$s, portas %2$s. Use a Porta de Biointegração.'),
+    ('refusal.headinajar.gantry.saved_serums', 'Serums %1$s, ports %2$s. Fit a Bio-Integration Port.', 'Soros %1$s, portas %2$s. Falta a Porta de Biointegração.'),
     ('hud.headinajar.clarity.ability_locked', '%3$s%% · %2$s', '%3$s%% · %2$s'),
     ('mecha_module.headinajar.spring_heels.desc', 'Kite only. Tension sets jump height when the battery is empty. With charge, you fly.', 'Só para a Pipa. A tensão regula o salto sem bateria. Com carga, você voa.'),
     ('mecha_module.headinajar.aqua_fins.desc', 'Kite only. Swim twice as fast.', 'Só para a Pipa. Nade duas vezes mais rápido.'),
     ('mecha_module.headinajar.anchor_clamps.desc', 'Kite only. Prevents knockback while standing on the ground.', 'Só para a Pipa. Evita repulsão ao ficar de pé no chão.'),
-    ('mecha_module.headinajar.sprint_servos.desc', 'Kite only. Boost adds up to 80% speed for 15 FE/t while moving.', 'Só para a Pipa. Impulso de até 80% por 15 FE/t em movimento.'),
+    ('mecha_module.headinajar.sprint_servos.desc', 'Kite only. Boost increases speed by up to 80% for 15 FE/t while moving.', 'Só para a Pipa. O Impulso aumenta a velocidade em até 80% por 15 FE/t em movimento.'),
 ]
 
 

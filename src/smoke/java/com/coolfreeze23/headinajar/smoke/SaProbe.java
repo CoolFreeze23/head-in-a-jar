@@ -12,19 +12,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Dev-only drivers for the statues' and the furniture's looks (0.8.4) until the retirement, the Mascot and the Records
- * Clerk are merged in (not real input; each a setup verb):
+ * Dev-only setup and inspection commands for statues and the Records Clerk. They bypass player input
+ * and can show retirement, Mascot and filing effects without waiting for those events.
  * <ul>
- * <li>{@code samark X Y Z KIND COLOUR BITS [LX LY LZ] [NAME...]}: the server marks the statue at X Y Z as the
- * retirement or the Mascot would ({@code retiree}, {@code mascot} or {@code none}; COLOUR the employer's RGB in hex;
- * BITS the grade and owed bits, or the week's pose index; L the Mascot's Time Clock; NAME the retiree's) and sends the
- * change to the players who watch that chunk;</li>
- * <li>{@code sapost X1 Y1 Z1 X2 Y2 Z2 ITEM}: the server sends {@link Fx#CLERK_POST} from the container at X1 Y1 Z1 to
- * the one at X2 Y2 Z2 carrying ITEM, as a Records Clerk's move does;</li>
- * <li>{@code saclerk X Y Z STAGE}: this client's copy of the jarred head at X Y Z sees its golem at copper stage STAGE
- * (0-3) in its look, as the synced {@code weather_state} key would say;</li>
- * <li>{@code saknown}: how many copper marks this client knows, and how many client chunk unloads it has seen since the
- * first ask (reads only).</li>
+ * <li>{@code samark X Y Z KIND COLOUR BITS [LX LY LZ] [NAME...]} sends a statue mark to players watching
+ * the chunk. Use {@code retiree}, {@code mascot} or {@code none} for KIND and the employer's RGB value
+ * in hex for COLOUR. BITS encodes grade and pension status or the weekly pose index. The optional coordinates
+ * identify the Mascot's Time Clock. NAME identifies the retiree.</li>
+ * <li>{@code sapost X1 Y1 Z1 X2 Y2 Z2 ITEM} sends {@link Fx#CLERK_POST} with ITEM between the two containers.</li>
+ * <li>{@code saclerk X Y Z STAGE} sets the golem's {@code weather_state} on the client's copy of the
+ * jarred head. Use a stage from 0 through 3.</li>
+ * <li>{@code saknown} reports the client's known marks and chunk unloads since the first query.</li>
  * </ul>
  */
 final class SaProbe {

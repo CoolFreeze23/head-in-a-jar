@@ -31,19 +31,16 @@ import net.minecraft.world.item.SpawnEggItem;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
- * The Staff Directory, the DNA Sequencer's second tab: every species the company keeps a cell for, by department (the
- * department tags), each cell its spawn egg (a personnel folder for a creature with none) with the team's stamps at its
- * corner; [REDACTED] for the three Head Office has no record of until one is filed; other mods' creatures under
- * "Other firms: <mod>", greyed when the mod is gone. It covers the whole panel (the player's inventory is hidden in
- * this mode), scrolls by the wheel and a 6 px bar, says a cell's details on hover, and shows a teammate's filing as a
- * one-line toast at its top for 60 ticks.
+ * The DNA Sequencer's Staff Directory groups species by department, then by mod.
+ * A missing mod leaves its filed species visible but dimmed. Redacted species reveal their details on filing.
+ * The directory takes over the inventory panel and keeps the menu's slot indices intact.
  */
 public final class DirectoryView {
     public static final ResourceLocation SHEET = HeadInAJar.id("textures/gui/directory.png");
@@ -51,9 +48,9 @@ public final class DirectoryView {
     static final int CELL = 18, COLUMNS = 9, HEADER = 13;
     /** The grid's place on the 176x166 panel: x, top and bottom (eight rows of cells), and the scroll bar's x. */
     static final int GRID_X = 3, GRID_TOP = 17, GRID_BOTTOM = 161, BAR_X = 166, BAR_W = 6, THUMB_H = 15;
-    /** How long a filing's toast stays (60 ticks). */
+    /** Wall-clock duration of a filing notification. */
     static final long TOAST_MS = 3000;
-    private static final String[] CHIP_ORDER;
+    static final List<String> CHIP_ORDER;
     /** Where each stamp's pictogram sits on the sheet (the corner of its 16x16 overlay at y 96): sampled, jarred, ridden, hired. */
     private static final int[][] STAMP_CORNERS = {{0, 106}, {26, 106}, {42, 96}, {48, 96}};
 
@@ -62,7 +59,7 @@ public final class DirectoryView {
         order.add(Staff.BOARD);
         order.add(Staff.TEMPS);
         order.add(Staff.GENERAL);
-        CHIP_ORDER = order.toArray(String[]::new);
+        CHIP_ORDER = List.copyOf(order);
     }
 
     /** One cell: the species' id, its type (null: the firm is no longer trading), its egg (empty: a folder). */
@@ -111,7 +108,7 @@ public final class DirectoryView {
             if (type != null) byDepartment.getOrDefault(Staff.department(type), byDepartment.get(Staff.GENERAL)).add(cell(id, type));
         }
         // other firms: every mod creature a department tag or a gene names, and any id on file (a mod since removed)
-        Set<String> firms = new LinkedHashSet<>();
+        Set<String> firms = new TreeSet<>();
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             String id = Directory.id(type);
             if (!id.startsWith("minecraft:") && !id.startsWith(HeadInAJar.MOD_ID + ":") && !Staff.department(type).equals(Staff.GENERAL)) firms.add(id);
@@ -119,18 +116,18 @@ public final class DirectoryView {
         for (Gene g : Gene.values()) for (String id : g.sources) if (!id.startsWith("minecraft:") && type(id) != null) firms.add(id);
         for (String id : Directory.Client.all()) if (!id.startsWith("minecraft:")) firms.add(id);
         Map<String, List<Cell>> byFirm = new TreeMap<>();
-        for (String id : firms.stream().sorted().toList()) {
+        for (String id : firms) {
             String ns = id.substring(0, Math.max(0, id.indexOf(':')));
             byFirm.computeIfAbsent(ns, k -> new ArrayList<>()).add(cell(id, type(id)));
         }
         List<Section> out = new ArrayList<>();
-        for (int i = 0; i < CHIP_ORDER.length; i++) {
-            List<Cell> cells = byDepartment.get(CHIP_ORDER[i]);
-            if (!cells.isEmpty()) out.add(new Section(Staff.departmentName(CHIP_ORDER[i]), i, cells));
+        for (int i = 0; i < CHIP_ORDER.size(); i++) {
+            String department = CHIP_ORDER.get(i);
+            List<Cell> cells = byDepartment.get(department);
+            if (!cells.isEmpty()) out.add(new Section(Staff.departmentName(department), i, cells));
         }
         byFirm.forEach((ns, cells) -> out.add(new Section(Component.translatable("gui.headinajar.directory.other_firms", firmName(ns)), -1, cells)));
-        // 0.8.0: the last row, New Arrivals: one cell for each newer creature this game has (a ghastling is its happy
-        // ghast's cell), drawn only when there is at least one; none of them counts towards the census
+        // New arrivals appear below the census and do not count towards it.
         List<Cell> arrivals = new ArrayList<>();
         for (String id : com.coolfreeze23.headinajar.supplier.Supplier.delivered()) arrivals.add(cell(id, type(id)));
         if (!arrivals.isEmpty()) out.add(new Section(Component.translatable("gui.headinajar.directory.new_arrivals"), -1, arrivals));
@@ -197,10 +194,15 @@ public final class DirectoryView {
         g.drawString(font, count, countX, y + 6, 0x404040, false);
     }
 
+    /** The directory and splicer use the same department order and Portuguese sprite row. */
+    static void drawChip(GuiGraphics g, int x, int y, int department, boolean portuguese) {
+        g.blit(CHIPS, x, y, 16 * department, portuguese ? 16 : 0, 12, 12, 256, 32);
+    }
+
     private void section(GuiGraphics g, Section s, int x, int top) {
         if (s.chip >= 0) {
             boolean pt = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("pt");
-            g.blit(CHIPS, x + 1, top, 16 * s.chip, pt ? 16 : 0, 12, 12, 256, 32);
+            drawChip(g, x + 1, top, s.chip, pt);
         }
         int tx = s.chip >= 0 ? x + 15 : x + 1;
         g.drawString(font, font.plainSubstrByWidth(s.title.getString(), x + COLUMNS * CELL - tx), tx, top + 2, 0x404040, false);
@@ -211,10 +213,7 @@ public final class DirectoryView {
     }
 
     private void cell(GuiGraphics g, Cell c, int cx, int cy) {
-        // a slot frame, as the game draws one
-        g.fill(cx, cy, cx + 18, cy + 18, 0xFF373737);
-        g.fill(cx + 1, cy + 1, cx + 18, cy + 18, 0xFFFFFFFF);
-        g.fill(cx + 1, cy + 1, cx + 17, cy + 17, 0xFF8B8B8B);
+        MachineScreen.drawSlotFrame(g, cx + 1, cy + 1);
         if (c.egg.isEmpty()) g.blit(SHEET, cx + 1, cy + 1, 0, 64, 16, 16);
         else g.renderItem(c.egg, cx + 1, cy + 1);
         boolean filed = Directory.Client.any(c.id);
@@ -262,7 +261,7 @@ public final class DirectoryView {
         return null;
     }
 
-    /** What a cell says when pointed at (H12): who filed it and its stamps, blood, the tool, genes and reads, title, jar; a blank cell gives its hint. */
+    /** Show filing details and research progress on hover. An unfiled species gets a hint instead. */
     List<FormattedCharSequence> tooltip(Cell c) {
         List<Component> rows = new ArrayList<>();
         List<FormattedCharSequence> out = new ArrayList<>();
@@ -331,7 +330,7 @@ public final class DirectoryView {
         return type == null ? Component.literal(id) : type.getDescription();
     }
 
-    /** Who filed it: a name ("you" for this player's own, 0.8.2), or the DNA Sequencer for a machine's read. */
+    /** Who filed it: a name ("you" for this player), or the DNA Sequencer for a machine's read. */
     static Component filer(String by) {
         if (by == null || by.isEmpty()) return Component.translatable("block.headinajar.dna_sequencer");
         var me = Minecraft.getInstance().player;
@@ -443,12 +442,7 @@ public final class DirectoryView {
         @Override
         protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
             if (directory) {
-                // the panel alone: no slot frames, no gauges, no arrow
-                int x = leftPos, y = topPos;
-                g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-                g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFFFFFFF);
-                g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, 0xFF555555);
-                g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFFC6C6C6);
+                drawPanel(g);
             } else {
                 super.renderBg(g, partialTick, mouseX, mouseY);
             }

@@ -59,34 +59,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
- * 0.8.2, the Previous Tenants (2.9): one brushing in 20 in trail ruins (and only there) turns up a Personnel Record
- * beside the find; a sniffer host's dig turns one up one time in 10 inside a trail ruin's bounds and never outside;
- * a find prefers a fragment its finder has not read; reading files it for that player alone, kept with their saved
- * data, unlocking its handbook page (a hidden advancement with no display); DOLORES on the first and the twelfth,
- * Prior Art and Company History.
+ * Check the base odds and per-excavator guarantee for Personnel Records in trail ruins.
+ * Brushes and sniffer digs share progress. Reading a fragment files it for that player alone,
+ * unlocks its handbook page and advances the collection toward Company History.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class PreviousTenantsGameTests {
     private static final BlockPos AT = new BlockPos(3, 2, 3);
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
     private static List<ItemEntity> records(GameTestHelper h, BlockPos absolute, double reach) {
         return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(absolute).inflate(reach),
                 i -> i.getItem().is(ArchiveRegistry.PERSONNEL_RECORD.get()));
     }
 
-    // --- finding -----------------------------------------------------------------------------------------------------
+    // Finding
 
-    /** The rule (one in 20 brushings, one in 10 digs) and a hit in trail ruins: a numbered record beside the find, Prior Art. */
+    /**
+     * Check the base odds for brushing and digging. Force a hit at two sites to verify that only the
+     * trail ruins yield a record alongside the find and award Prior Art.
+     */
     @GameTest(template = "platform")
     public static void aRecordTurnsUpInTrailRuinsOnly(GameTestHelper h) {
         h.assertValueEqual(PreviousTenants.BRUSH_ODDS, 20, "a brushing's odds");
@@ -95,7 +90,7 @@ public class PreviousTenantsGameTests {
         int hits = 0;
         for (int i = 0; i < 20_000; i++) if (Odds.hits(random, PreviousTenants.BRUSH_ODDS)) hits++;
         h.assertTrue(hits > 860 && hits < 1140, "one in 20 gave " + hits + " in 20,000");
-        ServerPlayer p = player(h, AT.east(4));
+        ServerPlayer p = protectedPlayer(h, AT.east(4));
         BlockPos trail = AT, well = AT.east(2);
         Digs.gravel(h, trail, "trail_ruins_rare");
         Digs.sand(h, well, "desert_well");
@@ -118,14 +113,14 @@ public class PreviousTenantsGameTests {
         h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(trail).above()).inflate(0.5),
                 i -> !i.getItem().is(ArchiveRegistry.PERSONNEL_RECORD.get())).size() == 1, "the vanilla find did not drop beside it");
         h.assertTrue(records(h, h.absolutePos(well).above(), 0.5).isEmpty(), "a record outside trail ruins");
-        h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for the finder");
-        SawTableGameTests.done(h, p);
+        h.assertTrue(TestPlayers.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for the finder");
+        TestPlayers.done(h, p);
     }
 
     /** A find is one its finder has not read while there is one; when all twelve are read, any (duplicates are paper). */
     @GameTest(template = "platform")
     public static void aFindPrefersAnUnreadRecord(GameTestHelper h) {
-        ServerPlayer p = player(h, AT);
+        ServerPlayer p = protectedPlayer(h, AT);
         for (int n = 1; n <= PreviousTenants.FRAGMENTS; n++) if (n != 7) mark(p, n);
         RandomSource random = RandomSource.create(3L);
         for (int i = 0; i < 50; i++) h.assertValueEqual(PreviousTenants.pick(p, random), 7, "the one unread record");
@@ -133,7 +128,7 @@ public class PreviousTenantsGameTests {
         boolean[] seen = new boolean[PreviousTenants.FRAGMENTS + 1];
         for (int i = 0; i < 600; i++) seen[PreviousTenants.pick(p, random)] = true;
         for (int n = 1; n <= PreviousTenants.FRAGMENTS; n++) h.assertTrue(seen[n], "with all read, fragment " + n + " never came");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     private static void mark(Player p, int n) {
@@ -145,7 +140,7 @@ public class PreviousTenantsGameTests {
     /** The guarantee belongs to the excavator. Finds from either method start a new count. */
     @GameTest(template = "platform")
     public static void anUnfinishedFileCannotMissForever(GameTestHelper h) {
-        ServerPlayer p = player(h, AT.east(4)), q = player(h, AT.east(5));
+        ServerPlayer p = protectedPlayer(h, AT.east(4)), q = protectedPlayer(h, AT.east(5));
         BlockPos spot = h.absolutePos(AT);
         Vec3 drop = Vec3.atCenterOf(spot.above());
         Runnable restore = ruinAt(h.getLevel(), spot, new BoundingBox(spot));
@@ -179,15 +174,15 @@ public class PreviousTenantsGameTests {
             Odds.clear(PreviousTenants.DIG_KIND, spot);
             restore.run();
         }
-        SawTableGameTests.done(h, p, q);
+        TestPlayers.done(h, p, q);
     }
 
-    // --- reading -----------------------------------------------------------------------------------------------------
+    // Reading
 
     /** Read once: filed for that reader alone, its page unlocked, Prior Art, DOLORES; read again: paper. Kept through a save. */
     @GameTest(template = "platform")
     public static void readingFilesItForTheReaderAlone(GameTestHelper h) {
-        ServerPlayer p = player(h, AT), q = player(h, AT.east(2));
+        ServerPlayer p = protectedPlayer(h, AT), q = protectedPlayer(h, AT.east(2));
         h.assertValueEqual(PreviousTenants.count(p), 0, "a new player's records");
         ItemStack record = FragmentItem.numbered(9);
         h.assertTrue(record.getItem().getName(record).getString().contains("9"), "the record's name has no number");
@@ -196,9 +191,9 @@ public class PreviousTenantsGameTests {
         h.assertTrue(PreviousTenants.has(p, 9) && PreviousTenants.count(p) == 1, "Fragment 9 was not filed");
         h.assertFalse(PreviousTenants.has(q, 9), "another player had it filed too");
         h.assertTrue(record.getCount() == 1, "reading used the record up");
-        h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.page(9)), "the page's advancement was not earned");
-        h.assertFalse(SawTableGameTests.earned(h, p, PreviousTenants.page(8)), "another page was unlocked");
-        h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for reading one");
+        h.assertTrue(TestPlayers.earned(h, p, PreviousTenants.page(9)), "the page's advancement was not earned");
+        h.assertFalse(TestPlayers.earned(h, p, PreviousTenants.page(8)), "another page was unlocked");
+        h.assertTrue(TestPlayers.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for reading one");
         h.assertTrue(Memos.told(p, Memos.Memo.DORIS_FIRST) == 1, "DOLORES said nothing of the first record");
         h.assertFalse(PreviousTenants.read(p, 9), "a second reading filed it again");
         h.assertValueEqual(PreviousTenants.count(p), 1, "records after a duplicate");
@@ -212,15 +207,15 @@ public class PreviousTenantsGameTests {
             AdvancementHolder page = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(PreviousTenants.page(n)));
             h.assertTrue(page != null && page.value().display().isEmpty(), "fragment " + n + "'s page advancement is missing or shown");
         }
-        SawTableGameTests.done(h, p, q);
+        TestPlayers.done(h, p, q);
     }
 
     /** Company History at the twelfth, not before; DOLORES on the twelfth. */
     @GameTest(template = "platform")
     public static void companyHistoryAtTwelve(GameTestHelper h) {
-        ServerPlayer p = player(h, AT);
+        ServerPlayer p = protectedPlayer(h, AT);
         for (int n = 1; n < PreviousTenants.FRAGMENTS; n++) h.assertTrue(PreviousTenants.read(p, n), "fragment " + n + " was not new");
-        h.assertFalse(SawTableGameTests.earned(h, p, PreviousTenants.COMPANY_HISTORY), "Company History at eleven");
+        h.assertFalse(TestPlayers.earned(h, p, PreviousTenants.COMPANY_HISTORY), "Company History at eleven");
         h.assertTrue(Memos.told(p, Memos.Memo.DORIS_FILE) == 0, "DOLORES on DORIS's file at eleven");
         int originalBooks = p.getInventory().countItem(Items.WRITTEN_BOOK);
         h.assertTrue(PreviousTenants.read(p, PreviousTenants.FRAGMENTS), "the twelfth was not new");
@@ -240,14 +235,14 @@ public class PreviousTenantsGameTests {
         PreviousTenants.read(p, 5);
         p.setShiftKeyDown(false);
         h.assertValueEqual(p.getInventory().countItem(Items.WRITTEN_BOOK), originalBooks + 1, "a replay printed a second copy");
-        h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.COMPANY_HISTORY), "no Company History at twelve");
+        h.assertTrue(TestPlayers.earned(h, p, PreviousTenants.COMPANY_HISTORY), "no Company History at twelve");
         h.assertTrue(Memos.told(p, Memos.Memo.DORIS_FILE) == 1, "DOLORES said nothing at twelve");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void theSignedCopySurvivesAFullInventory(GameTestHelper h) {
-        ServerPlayer p = player(h, AT);
+        ServerPlayer p = protectedPlayer(h, AT);
         for (int n = 1; n < PreviousTenants.FRAGMENTS; n++) mark(p, n);
         for (int i = 0; i < p.getInventory().items.size(); i++) p.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
         PreviousTenants.read(p, 12);
@@ -257,22 +252,22 @@ public class PreviousTenantsGameTests {
             return book != null && "DORIS".equals(book.author());
         });
         h.assertValueEqual(dropped.size(), 1, "the original failed to drop");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** A record with no number (a creative tab's bare one) is refused with its line, never read. */
     @GameTest(template = "platform")
     public static void aBlankRecordIsRefused(GameTestHelper h) {
-        ServerPlayer p = player(h, AT);
+        ServerPlayer p = protectedPlayer(h, AT);
         ItemStack blank = new ItemStack(ArchiveRegistry.PERSONNEL_RECORD.get());
         p.setItemInHand(InteractionHand.MAIN_HAND, blank);
         blank.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
         h.assertValueEqual(Refusals.lastDelivered(p), "fragment.blank", "a blank record");
         h.assertValueEqual(PreviousTenants.count(p), 0, "records after a blank");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
-    // --- the sniffer host's dig ----------------------------------------------------------------------------------
+    // The sniffer host's dig
 
     private static final BlockPos HOST_AT = new BlockPos(7, 2, 3);
     /** A spawned sniffer is not on the ground on its first ticks (as SnifferHostGameTests waits). */
@@ -335,7 +330,7 @@ public class PreviousTenantsGameTests {
      */
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void aSnifferHostDigsUpARecordInATrailRuin(GameTestHelper h) {
-        ServerPlayer p = player(h, new BlockPos(2, 2, 2));
+        ServerPlayer p = protectedPlayer(h, new BlockPos(2, 2, 2));
         Sniffer s = host(h, p);
         h.runAfterDelay(LAND, () -> {
             BlockPos spot = SnifferDig.spot(s).immutable();
@@ -352,9 +347,9 @@ public class PreviousTenantsGameTests {
                 Odds.clear(PreviousTenants.DIG_KIND, spot);
                 restore.run();
                 h.assertTrue(records(h, spot, 2.5).size() == 1, "no record from a dig inside a trail ruin");
-                h.assertTrue(SawTableGameTests.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for the pilot");
+                h.assertTrue(TestPlayers.earned(h, p, PreviousTenants.PRIOR_ART), "no Prior Art for the pilot");
                 SnifferDig.stop(s);
-                SawTableGameTests.done(h, p);
+                TestPlayers.done(h, p);
             });
         });
     }
@@ -362,7 +357,7 @@ public class PreviousTenantsGameTests {
     /** Outside any trail ruin, the same forced dig turns up nothing but the seed. */
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void aSnifferHostOutsideARuinFindsNoRecord(GameTestHelper h) {
-        ServerPlayer p = player(h, new BlockPos(2, 2, 2));
+        ServerPlayer p = protectedPlayer(h, new BlockPos(2, 2, 2));
         Sniffer s = host(h, p);
         h.runAfterDelay(LAND, () -> {
             BlockPos spot = SnifferDig.spot(s).immutable();
@@ -374,7 +369,7 @@ public class PreviousTenantsGameTests {
                 Odds.clear(PreviousTenants.DIG_KIND, spot);
                 h.assertTrue(records(h, spot, 2.5).isEmpty(), "a record from a dig outside any ruin");
                 SnifferDig.stop(s);
-                SawTableGameTests.done(h, p);
+                TestPlayers.done(h, p);
             });
         });
     }

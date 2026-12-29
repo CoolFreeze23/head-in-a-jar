@@ -20,7 +20,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Nome$() Até 16 caracteres. Em branco, vale o antigo. Nome da firma não é etiqueta. A $(l:headinajar:staffing/saw)serra$(/l) ignora.$(br2)$(l)Por espécie$()$(br)Vaca → Pecuária$(br)Creeper → Demolições$(br)Robô → Agência",
+      "text": "$(l)Nome$() Até 16 caracteres. Em branco, vale o antigo. Nome da ficha não é etiqueta. A $(l:headinajar:staffing/saw)serra$(/l) ignora.$(br2)$(l)Por espécie$()$(br)Vaca → Pecuária$(br)Creeper → Demolições$(br)Robô → Agência",
       "title": "Nome e setor"
     },
     {

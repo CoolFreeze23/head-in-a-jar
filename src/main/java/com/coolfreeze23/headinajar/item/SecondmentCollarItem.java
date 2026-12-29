@@ -9,9 +9,8 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 /**
- * The Secondment Collar: a brass ring with a 500 mB broth canister. Used on a host (with hands) it clicks round the
- * neck; a Jarred Head used on the collared host seats on it and the head's mind drives the body. The uses themselves
- * are {@code staff.second.Secondment}'s (a host's instruments, and the refusal on anything else).
+ * Collar with a 500 mB broth canister. After fitting it to a host, seat a Jarred Head to control the body.
+ * {@code staff.second.Secondment} handles both interactions.
  */
 public class SecondmentCollarItem extends Item {
     public SecondmentCollarItem(Properties properties) {

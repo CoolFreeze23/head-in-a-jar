@@ -27,7 +27,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * 0.8.4, the Uniform Allowance (4.21). A worker of a uniform size (the entity tag {@code headinajar:uniform_sizes}:
@@ -50,7 +53,7 @@ public final class Uniforms {
     public static final List<String> EVENTS = new ArrayList<>();
 
     // convertTo clears the old slots before Post. Remember only issued gear, never the mob or its level.
-    private static final java.util.Map<Mob, java.util.Map<EquipmentSlot, ItemStack>> CONVERTING = new java.util.WeakHashMap<>();
+    private static final Map<Mob, Map<EquipmentSlot, ItemStack>> CONVERTING = new WeakHashMap<>();
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void converting(net.neoforged.neoforge.event.entity.living.LivingConversionEvent.Pre event) {
@@ -58,9 +61,11 @@ public final class Uniforms {
         int issued = old.getPersistentData().getInt(ISSUED);
         CONVERTING.remove(old);
         if (issued == 0) return;
-        var snapshot = new java.util.EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
+        var snapshot = new EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
         for (EquipmentSlot slot : BODY) {
-            if ((issued & bit(slot)) != 0 && !old.getItemBySlot(slot).isEmpty()) snapshot.put(slot, old.getItemBySlot(slot).copy());
+            if ((issued & bit(slot)) == 0) continue;
+            ItemStack piece = old.getItemBySlot(slot);
+            if (!piece.isEmpty()) snapshot.put(slot, piece.copy());
         }
         CONVERTING.put(old, snapshot);
     }
@@ -111,7 +116,7 @@ public final class Uniforms {
     public static void helmet(ServerPlayer player, Mob mob, ItemStack stack) {
         boolean copper = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("copper");
         Refusals.deny(player, StaffShake.at(mob), copper ? "uniform.copper_helmet" : "hard_hat.helmet");
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add(copper ? "copper helmet" : "helmet");
+        if (HeadInAJar.TRACE) EVENTS.add(copper ? "copper helmet" : "helmet");
     }
 
     /**
@@ -130,14 +135,14 @@ public final class Uniforms {
         EquipmentSlot slot = armor.getEquipmentSlot();
         if (!mob.getType().is(SIZES)) {
             Refusals.deny(player, StaffShake.at(mob), "uniform.no_size", Workforce.name(mob));
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("no size");
+            if (HeadInAJar.TRACE) EVENTS.add("no size");
             return;
         }
         int issued = mob.getPersistentData().getInt(ISSUED);
         ItemStack old = mob.getItemBySlot(slot);
         if (!old.isEmpty() && (issued & bit(slot)) == 0) {
             Refusals.deny(player, StaffShake.at(mob), "uniform.own", Workforce.name(mob));
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("own");
+            if (HeadInAJar.TRACE) EVENTS.add("own");
             return;
         }
         mob.setItemSlot(slot, stack.copyWithCount(1));
@@ -152,7 +157,7 @@ public final class Uniforms {
                 : uniform.value() == ArmorMaterials.NETHERITE.value() ? "message.headinajar.uniform.netherite" : "message.headinajar.uniform.complete";
         player.displayClientMessage(Component.translatable(key, Workforce.name(mob)), true);
         WorkerLooks.changed(mob);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add(uniform == null ? "issued" : "uniform");
+        if (HeadInAJar.TRACE) EVENTS.add(uniform == null ? "issued" : "uniform");
     }
 
     /** Let go: the pieces it was issued go back with the Lanyard. */

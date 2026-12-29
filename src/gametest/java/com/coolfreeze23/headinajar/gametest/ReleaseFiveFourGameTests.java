@@ -41,6 +41,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
  * The 0.5.4 fixes the server can prove: a bloodless tool on another bloodless kind names the tool that creature takes;
  * the Hemo-Syringe on a mecha's arm stops at a thick hide as the hand syringes do, and at a bloodless creature; a Board Meeting's motion carries only
@@ -87,20 +90,6 @@ public class ReleaseFiveFourGameTests {
             out.append(' ').append(arg instanceof Component c && c.getContents() instanceof TranslatableContents a ? a.getKey() : String.valueOf(arg));
         }
         return out.toString();
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ServerPlayer pilot(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
     }
 
     /** A machine of {@code frame} with these modules (each in the first free slot of its kind), full battery, facing south. */
@@ -192,7 +181,7 @@ public class ReleaseFiveFourGameTests {
      */
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void theHemoSyringeArmStopsAtAThickHide(GameTestHelper h) {
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, FLOOR.east(3), p.getUUID(), MechaModule.HYDRAULIC_LEGS, MechaModule.HEMO_SYRINGE);
         board(h, p, m);
         BlockPos spot = FLOOR.east(3).south(3);
@@ -231,7 +220,7 @@ public class ReleaseFiveFourGameTests {
      */
     @GameTest(template = "platform", timeoutTicks = 40)
     public static void theHemoSyringeArmRefusesABloodlessCreature(GameTestHelper h) {
-        ServerPlayer p = pilot(h, FLOOR);
+        ServerPlayer p = player(h, FLOOR);
         MechaEntity m = mecha(h, MechaFrame.HOPPER, FLOOR.east(3), p.getUUID(), MechaModule.HYDRAULIC_LEGS, MechaModule.HEMO_SYRINGE);
         board(h, p, m);
         Mob golem = h.spawn(EntityType.IRON_GOLEM, FLOOR.east(3).south(3));

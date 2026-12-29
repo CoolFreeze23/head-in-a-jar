@@ -39,7 +39,7 @@ final class ClinicScenes {
 
     private static void floor(SceneBuilder scene) {
         scene.configureBasePlate(0, 0, 7);
-        scene.scaleSceneView(.95f);
+        OrientationPonder.frame(scene, .95f);
         scene.showBasePlate();
         scene.idle(8);
     }
@@ -74,8 +74,8 @@ final class ClinicScenes {
         scene.addKeyframe();
         scene.overlay().showOutline(PonderPalette.OUTPUT, "base", util.select().position(PILE), 65);
         scene.overlay().showOutline(PonderPalette.INPUT, "floor", util.select().position(CHAIR.below()), 31);
-        scene.overlay().showText(86).text("Face the Pile. Place the chair on the floor against its base.")
-                .independent(42);
+        scene.overlay().showText(86).text("Face the Pile. Place the chair with its back against the base.")
+                .independent(ItemScene.captionY(42));
         scene.overlay().showControls(SEAT, Pointing.RIGHT, 29).rightClick().withItem(new ItemStack(SEPARATION_CHAIR_ITEM.get()));
         scene.idle(30);
         scene.world().showSection(util.select().position(CHAIR), Direction.DOWN);
@@ -87,7 +87,7 @@ final class ClinicScenes {
         scene.world().showSection(tray, Direction.DOWN);
         scene.idle(16);
         scene.overlay().showOutlineWithText(tray, overlayTicks(81)).colored(PonderPalette.RED)
-                .text("This barrel blocks the tray. Remove it before loading the jar.")
+                .text("This barrel blocks the tray on the sitter's left. Remove it.")
                 .pointAt(TRAY.add(0, 0.45, 0));
         scene.idle(64);
         scene.world().hideSection(tray, Direction.UP);
@@ -103,7 +103,7 @@ final class ClinicScenes {
         }
         scene.overlay().showOutline(PonderPalette.GREEN, "room", room, 94);
         scene.overlay().showText(94).text("Keep all eight outlined spaces clear for the tray, your feet and the hood.")
-                .independent(42);
+                .independent(ItemScene.captionY(42));
         scene.idle(29);
         scene.rotateCameraY(40);
         scene.idle(70);
@@ -111,7 +111,7 @@ final class ClinicScenes {
         scene.addKeyframe();
         scene.rotateCameraY(-40);
         scene.idle(23);
-        scene.overlay().showText(overlayTicks(93)).text("Feed ten rotten flesh to the Pile for one operation at default costs.")
+        scene.overlay().showText(overlayTicks(93)).text("By default, feed the Pile 10 pieces of rotten flesh per operation.")
                 .pointAt(Vec3.atCenterOf(PILE));
         scene.overlay().showControls(Vec3.atBottomCenterOf(PILE.above(2)), Pointing.DOWN, 36).rightClick()
                 .withItem(new ItemStack(Items.ROTTEN_FLESH, 10));
@@ -124,8 +124,8 @@ final class ClinicScenes {
         scene.idle(16);
         scene.addKeyframe();
         scene.addInstruction(s -> s.addElement(new Charge()));
-        scene.overlay().showText(overlayTicks(106)).text("Watch the chair's bar. Reaching 40,000 FE takes about 100 seconds with no other loads.")
-                .independent(42);
+        scene.overlay().showText(overlayTicks(106)).text("Sneak and use the chair to check its bar. With no other loads, 40 kFE takes 100 s.")
+                .independent(ItemScene.captionY(42));
         scene.idle(72);
         scene.effects().indicateSuccess(CHAIR);
         scene.idle(34);
@@ -140,30 +140,30 @@ final class ClinicScenes {
         scene.idle(18);
 
         scene.overlay().showControls(SEAT.add(.65, .35, 0), Pointing.RIGHT, 80).rightClick();
-        scene.overlay().showText(overlayTicks(113)).text("Want to carry your jar later? Pack a Head Satchel. Use the charged chair empty-handed to sit.").independent(42);
+        scene.overlay().showText(overlayTicks(113)).text("To carry your jar later, bring a Head Satchel. Right-click the chair empty-handed to sit.").independent(ItemScene.captionY(42));
         scene.idle(113);
 
         scene.addKeyframe();
         scene.addInstruction(s -> s.addElement(new Console()));
         scene.overlay().showText(overlayTicks(81)).text("Put a Life Support Jar in the top left slot. Watch the tray.")
-                .independent(42);
+                .independent(ItemScene.captionY(42));
         scene.idle(23);
         loadJar(scene, SeparationChairBlockEntity.JAR_WIDE);
         scene.idle(58);
 
         scene.addKeyframe();
         scene.overlay().showText(overlayTicks(93)).text("Relay Goggles go below the jar. The Collar Cam goes at the top right.")
-                .independent(35);
+                .independent(ItemScene.captionY(35));
         scene.idle(93);
 
         scene.addKeyframe();
-        scene.overlay().showText(overlayTicks(85)).text("Four bottles of Cranial Saline go below the camera. Check the blade wear.")
-                .independent(42);
+        scene.overlay().showText(overlayTicks(85)).text("Fill the last slot below the camera with four bottles of Cranial Saline.")
+                .independent(ItemScene.captionY(42));
         scene.idle(85);
 
         scene.addKeyframe();
-        scene.overlay().showText(overlayTicks(106)).text("Hold to sign for two seconds. Sneak in the first five seconds to cancel for a fee.")
-                .independent(35);
+        scene.overlay().showText(overlayTicks(106)).text("Hold to sign for 2 s. Sneak in the first 5 s to cancel for 25% of the energy cost.")
+                .independent(ItemScene.captionY(35));
         scene.idle(72);
         scene.rotateCameraY(-18);
         scene.idle(34);
@@ -173,8 +173,8 @@ final class ClinicScenes {
         JarDemo.spawn(scene, TRAY);
         scene.effects().indicateSuccess(CHAIR.west());
         scene.overlay().showOutline(PonderPalette.GREEN, "outlet", util.select().position(CHAIR.west()), 36);
-        scene.overlay().showText(overlayTicks(95)).text("Your head stays linked. Without a free Cradle nearby, look on the tray.")
-                .independent(42);
+        scene.overlay().showText(overlayTicks(95)).text("You control the body. Your head goes to a free Cradle nearby or the tray.")
+                .independent(ItemScene.captionY(42));
         scene.idle(95);
         scene.markAsFinished();
     }
@@ -233,7 +233,7 @@ final class ClinicScenes {
                 g.fill(x - 1, y - 1, x + 17, y + 17, edge);
                 g.fill(x, y, x + 16, y + 16, 0xff26323a);
                 if (t < -15) continue;
-                int dx = (int) Math.round((i < 2 ? -30 : 30) * JarDemo.ease(-t / 15));
+                int dx = (int) Math.round((i < 2 ? -30 : 30) * LessonMotion.smooth(-t / 15));
                 g.renderItem(parts[i], x + dx, y);
                 if (parts[i].getCount() > 1) g.renderItemDecorations(font, parts[i], x + dx, y);
             }

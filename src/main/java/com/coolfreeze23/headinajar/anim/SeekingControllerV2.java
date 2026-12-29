@@ -15,13 +15,12 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The second form of {@link SeekingController} (the Time Clock's): a GeckoLib controller that plays a clip at a tick taken from synced state every frame (a shared clock), never from
- * the moment GeckoLib happened to start it. A player who joins late, or loads the chunk half way through, sees the
- * same pose as everyone else, on the very first frame drawn.
+ * Seeks a GeckoLib clip to a synced tick before posing the first frame. The controller evaluates
+ * its predicate and caches the result before GeckoLib computes the frame time.
+ * A client joining mid-animation therefore starts at the same pose as the other clients.
  *
- * <p>Written for <b>GeckoLib 4.9.3</b> (package {@code software.bernie.geckolib}, Minecraft 1.21.1). Every override
- * below works around a specific condition in 4.9.3's {@code AnimationController}; the comments name them. GeckoLib 5.x
- * rewrote the controller (different state handling and API): do not use this class there unchanged.
+ * <p>The overrides rely on GeckoLib 4.9.3 for Minecraft 1.21.1. Recheck the state transitions and
+ * keyframe handling before porting to GeckoLib 5.
  *
  * <h2>Use</h2>
  * The predicate returns {@link #show(String, RawAnimation, double, double)} with the clip and the tick into it, or
@@ -144,18 +143,10 @@ public class SeekingControllerV2<T extends GeoAnimatable> extends AnimationContr
     }
 
     /**
-     * Asks the predicate first, then lets GeckoLib process, and processes a clip's first frame twice.
-     * <p>
-     * Asking first: GeckoLib computes the frame's tick ({@code double adjustedTick = adjustTick(seekTime)}, the first
-     * line of {@code process}) before it calls the predicate ({@code handleAnimationState}), and a RUNNING clip is drawn
-     * at that tick. Reading the tick from a predicate called inside {@code handleAnimationState} would draw every frame
-     * at the previous frame's tick. So the predicate runs here, and {@link #handleAnimationState} replays its answer.
-     * <p>
-     * Second pass: a clip started with no blend spends its first processed frame TRANSITIONING: GeckoLib polls it from
-     * the queue only when {@code adjustedTick == 0} ({@code if (lastPollTime != seekTime && (adjustedTick == 0 ||
-     * isJustStarting))}) and queues its tick-0 pose. Processing the same frame again moves it to RUNNING
-     * ({@code animationState == TRANSITIONING && adjustedTick >= transitionLength}) at the sought tick, and
-     * {@code createInitialQueues} discards the tick-0 points, so the first frame drawn is already at the seek.
+     * GeckoLib adjusts the frame tick before calling the predicate. Evaluate it here and replay the answer
+     * in {@link #handleAnimationState} to avoid lagging one frame. With no blend, the first pass queues the
+     * clip at tick zero. The second pass replaces that pose with the requested tick once the clip is
+     * running.
      */
     @Override
     public void process(GeoModel<T> model, AnimationState<T> state, Map<String, GeoBone> bones,
@@ -195,14 +186,9 @@ public class SeekingControllerV2<T extends GeoAnimatable> extends AnimationContr
     }
 
     /**
-     * Replays the predicate's answer (asked in {@link #process}) where GeckoLib expects the predicate, and starts the
-     * clip when it is new, changed, or must start again.
-     * <p>
-     * A start always calls {@code forceAnimationReset()} first: {@code setAnimation} ignores a RawAnimation equal to
-     * the current one unless {@code needsAnimationReload} is set, so a clip shown, stopped and shown again would resume
-     * at its held last frame instead of starting. A stop sets it too, for the same reason. A reload of GeckoLib's
-     * animations ({@code AnimationProcessor.reloadAnimations} calls {@code forceAnimationReset}) restarts the clip at
-     * the sought tick, so it picks up the reloaded keyframes.
+     * Replay the answer cached by {@link #process}. Reset on start and stop because GeckoLib otherwise
+     * ignores a repeated RawAnimation and can leave the clip on its final pose. Resource reloads also
+     * restart at the requested tick to pick up new keyframes.
      */
     @Override
     protected PlayState handleAnimationState(AnimationState<T> state) {
@@ -229,19 +215,9 @@ public class SeekingControllerV2<T extends GeoAnimatable> extends AnimationContr
     }
 
     /**
-     * While the shown clip is RUNNING (or PAUSED on its last frame, for a hold clip), its tick is the one asked for
-     * this frame, never the controller's own count.
-     * <p>
-     * Not while TRANSITIONING: GeckoLib polls the queued clip only on a TRANSITIONING frame whose adjusted tick is 0
-     * ({@code adjustedTick == 0 || isJustStarting} in {@code process}). Seeking from that first frame (overriding the
-     * {@code shouldResetTick} path to return the seek) leaves the clip never started; this falls back to GeckoLib's
-     * own count there, and {@link #process} makes up for the frame.
-     * <p>
-     * A loop's wrap: GeckoLib clears its record of fired keyframe events only when the adjusted tick reaches the clip
-     * length ({@code adjustedTick >= length} in {@code processCurrentAnimation}, then {@code resetEventKeyFrames()}).
-     * When the sought tick drops by more than half the clip, this returns a tick past the end once: GeckoLib then sees
-     * the loop end, sets {@code shouldResetTick}, asks this method again (now given the real tick) and clears the
-     * record, so the new pass fires its events again, once each.
+     * Seek running and held clips. During transitions, let GeckoLib reach tick zero to start the queued
+     * clip. When a loop moves back by more than half its length, report a tick past the end once. This
+     * makes GeckoLib clear fired keyframes before it asks for the actual tick of the next pass.
      */
     @Override
     protected double adjustTick(double tick) {
@@ -254,12 +230,9 @@ public class SeekingControllerV2<T extends GeoAnimatable> extends AnimationContr
             if (loop && length > 0) t %= length;
             shouldResetTick = false;
             tickOffset = tick - t; // keeps GeckoLib's own count consistent should it fall back to it
-            if (loop && t < drawn - length / 2) {
-                drawn = t;
-                return Double.MAX_VALUE / 4;
-            }
+            boolean wrapped = loop && t < drawn - length / 2;
             drawn = t;
-            return t;
+            return wrapped ? Double.MAX_VALUE / 4 : t;
         }
         return super.adjustTick(tick);
     }

@@ -45,10 +45,8 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -60,25 +58,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Phase 6, Board of Directors: the new frames and modules, heads at work, villager staff, the socket, quantum links, EMP. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Board of Directors frames, modules, staff bonuses, Neural Socket signals, quantum links and EMP. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BoardGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static MechaEntity mecha(GameTestHelper h, MechaFrame frame, BlockPos at, ServerPlayer owner, MechaModule... mods) {
         MechaEntity m = h.spawn(ModRegistry.mechaType(frame), at);
@@ -109,13 +96,14 @@ public class BoardGameTests {
         return stack;
     }
 
-    // --- frames ----------------------------------------------------------------------------------------
+    // Frames
 
     @GameTest(template = "platform")
     public static void framesMatchTheDesign(GameTestHelper h) {
         h.assertTrue(MechaFrame.COLOSSUS.totalSlots() == 16 && MechaFrame.COLOSSUS.slots(MechaModule.Slot.ARM) == 4, "colossus slots");
         h.assertTrue(MechaFrame.maxSlots() == AssemblyGantryBlockEntity.MODULE_SLOTS, "gantry is too small");
-        h.assertTrue(MechaFrame.EXECUTIVE.genePorts() == 4 && MechaFrame.CHIMERA.genePorts() == 3 && MechaFrame.HOPPER.genePorts() == 0, "gene ports");
+        h.assertTrue(MechaFrame.EXECUTIVE.genePorts() == 4 && MechaFrame.CHIMERA.genePorts() == 3 && MechaFrame.HOPPER.genePorts() == 0,
+                "Expected four gene ports on the Executive, three on the Chimera and none on the Hopper");
         MechaEntity wheelhouse = mecha(h, MechaFrame.WHEELHOUSE, FLOOR, null);
         h.assertTrue(MechaLogic.canWalk(wheelhouse), "a Wheelhouse needs no legs module");
         MechaEntity hopper = mecha(h, MechaFrame.HOPPER, FLOOR.east(3), null);
@@ -168,7 +156,7 @@ public class BoardGameTests {
         });
     }
 
-    // --- modules ---------------------------------------------------------------------------------------
+    // Modules
 
     @GameTest(template = "platform")
     public static void reactiveArmourSpendsCharges(GameTestHelper h) {
@@ -205,7 +193,7 @@ public class BoardGameTests {
         done(h, p);
     }
 
-    // --- heads at work ---------------------------------------------------------------------------------
+    // Heads at work
 
     @GameTest(template = "platform")
     public static void turretNeverTargetsOwner(GameTestHelper h) {
@@ -284,7 +272,7 @@ public class BoardGameTests {
         done(h, p);
     }
 
-    // --- the socket ------------------------------------------------------------------------------------
+    // The socket
 
     @GameTest(template = "platform")
     public static void socketSixChannels(GameTestHelper h) {
@@ -301,7 +289,7 @@ public class BoardGameTests {
             h.assertTrue(seen == 2 + d.get3DDataValue() * 2, d + " reads " + seen);
         }
         socket.pulse(Direction.UP);
-        h.assertTrue(socket.output(Direction.UP) == 15, "no pulse");
+        h.assertTrue(socket.output(Direction.UP) == 15, "The socket should send a strength-15 pulse upward");
         h.runAfterDelay(NeuralSocketBlockEntity.PULSE_TICKS + 2, () -> {
             h.assertTrue(socket.output(Direction.UP) == 2 + Direction.UP.get3DDataValue() * 2, "pulse did not end");
             h.assertTrue(NeuralSocketBlockEntity.unplug(p) && FormActions.state(p).form() == Form.JAR, "could not unplug");
@@ -324,7 +312,7 @@ public class BoardGameTests {
         });
     }
 
-    // --- quantum links and EMP ---------------------------------------------------------------------------
+    // Quantum links and EMP
 
     @GameTest(template = "platform")
     public static void entangledLinkCrossesDimensions(GameTestHelper h) {
@@ -388,7 +376,7 @@ public class BoardGameTests {
         h.succeed();
     }
 
-    // --- legendary genes and jar modules ----------------------------------------------------------------
+    // Legendary genes and jar modules
 
     @GameTest(template = "platform")
     public static void dragonsBreathSamplesTheDragon(GameTestHelper h) {

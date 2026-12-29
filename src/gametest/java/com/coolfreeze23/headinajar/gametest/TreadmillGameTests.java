@@ -16,7 +16,6 @@ import com.coolfreeze23.headinajar.host.HostData;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,7 +33,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,6 +50,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
 
 /** 0.6.3, the Corporate Wellness Treadmill: what each body makes, where it goes, how a walker is held, who is told. */
 @GameTestHolder(HeadInAJar.MOD_ID)
@@ -87,20 +89,6 @@ public class TreadmillGameTests {
 
     private static void rows(Object what, String... names) {
         for (String n : names) TABLE.put("minecraft:" + n, what);
-    }
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** A belt with its foot at {@code foot} (relative), the head toward {@code facing}. */
@@ -141,12 +129,6 @@ public class TreadmillGameTests {
         data.host = true;
         data.freshness = 100;
         return mob;
-    }
-
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
     private static void near(GameTestHelper h, double got, double want, double slack, String what) {

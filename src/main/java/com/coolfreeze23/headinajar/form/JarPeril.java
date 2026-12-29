@@ -24,10 +24,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * What a head is told before its glass gives out, and how its end is announced. Jar Integrity soaks up damage first
- * ({@link LifeSupport#absorb}); every knock it soaks is said to the jar's owner with what is left and what mends it, and
- * louder once three points or fewer remain; once the glass is gone, that the next hits are real. A real death of a head
- * in a jar is announced in the company's own words, naming whatever broke it.
+ * Reports damage absorbed by {@link LifeSupport#absorb}, warns the owner when integrity reaches {@link #LOW}
+ * and supplies the death message if the jar breaks.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class JarPeril {
@@ -50,10 +48,8 @@ public final class JarPeril {
     }
 
     /**
-     * Whether a jar's HUD shows the head's own hearts and armour row. The glass soaks every hit first; only what gets
-     * past it reaches the head's health (and only that is softened by armour), so while the glass is above {@link #LOW}
-     * and the head is whole they say nothing the glass bar doesn't. They come back once the glass is low (when the
-     * warnings call the next knock deadly) or the head itself is hurt or has extra hearts.
+     * Show the head's hearts and armour when integrity is low, the head is injured or it has absorption
+     * hearts. Otherwise the glass bar is sufficient.
      */
     public static boolean lifeShown(net.minecraft.world.entity.player.Player player, JarState state) {
         return state.integrity() <= LOW || player.getHealth() < player.getMaxHealth() || player.getAbsorptionAmount() > 0;

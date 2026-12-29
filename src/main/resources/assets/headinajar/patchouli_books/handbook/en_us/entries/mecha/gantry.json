@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Frame at top left. Match modules to slots.$(br2)$(l)Assemble$() costs 10 kFE. Leave it on the pad for up to 5,000 FE/t.$(br2)$(l)Repair$() adds 20 HP per Mecha Plating. $(l)Take apart$() returns parts to their slots."
+      "text": "Frame at top left. Match modules to slots.$(br2)$(l)Assemble$() costs 10 kFE. Spare FE charge the battery. Pad rate up to 5,000 FE/t.$(br)$(l)Repair$() adds 20 HP per Mecha Plating. $(l)Take apart$() returns parts to their slots."
     }
   ]
 }

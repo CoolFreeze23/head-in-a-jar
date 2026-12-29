@@ -10,7 +10,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -23,8 +22,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * An Employee Mount: a bracket on a machine's side holding a Jarred Villager, who works there for 1 emerald a day from a
- * chest touching the mount. Unpaid staff work at half bonus and complain; nitwits do nothing and say so.
+ * A mounted villager works for one emerald per day from an adjacent inventory. An unpaid villager grants half the
+ * usual bonus. Nitwits receive no pay and grant no bonus.
  */
 public class EmployeeMountBlockEntity extends BlockEntity implements HasItems, HeadHolderBlock.Holder, com.coolfreeze23.headinajar.machine.KitMachine,
         software.bernie.geckolib.animatable.GeoBlockEntity, com.coolfreeze23.headinajar.staff.Badged {
@@ -72,7 +71,6 @@ public class EmployeeMountBlockEntity extends BlockEntity implements HasItems, H
     public static final int EV_COMPLAINT = com.coolfreeze23.headinajar.machine.MachineKit.EV_OWN, EV_PAYDAY = EV_COMPLAINT + 1;
     private final com.coolfreeze23.headinajar.machine.MachineKit kit = new com.coolfreeze23.headinajar.machine.MachineKit(this);
     public static final int COMPLAINT_TICKS = 2400;
-    private static final String[] COMPLAINTS = {"dental", "overtime", "jar", "union", "view", "smell", "pension", "broth", "chair", "manager"};
     private final ItemStackHandler items = new ItemStackHandler(1) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -213,7 +211,7 @@ public class EmployeeMountBlockEntity extends BlockEntity implements HasItems, H
     private void complain() {
         String job = profession();
         String key = "nitwit".equals(job) ? "staff.headinajar.nitwit." + level.random.nextInt(4)
-                : "staff.headinajar.complaint." + COMPLAINTS[level.random.nextInt(COMPLAINTS.length)];
+                : "staff.headinajar.complaint." + HeadSpeak.COMPLAINTS.get(level.random.nextInt(HeadSpeak.COMPLAINTS.size()));
         // 0.7.2: in solidarity with a strike on its site (the same draw, so the cadence and the dice are unchanged)
         if (solidarity && !"nitwit".equals(job)) key = "staff.headinajar.complaint." + (key.hashCode() % 2 == 0 ? "picket" : "dental_now");
         // 0.8.4: in sight of a copper golem at work, now and then about automation
@@ -323,9 +321,7 @@ public class EmployeeMountBlockEntity extends BlockEntity implements HasItems, H
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override

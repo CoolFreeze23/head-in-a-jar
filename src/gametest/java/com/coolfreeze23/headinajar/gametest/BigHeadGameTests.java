@@ -22,7 +22,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
@@ -35,28 +34,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.head;
+
 /**
- * 0.8.4, big heads at their true size (form/BigHeads.java): the giants are reduced on intake at the saw, on their
- * record and in their file; an oversize head is not (its bell is drawn, nothing is stored); a giant's head cut before
- * 0.8.4 loads as it was and reads as reduced "before records began"; the Tank and the Cradle refuse what intake made
- * final. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * The saw reduces giant heads on intake. Oversize heads keep their scale without an intake record.
+ * These tests also cover the Tank and Cradle refusals and the way heads from before 0.8.4 load
+ * without an intake record.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BigHeadGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
-    private static ItemStack head(GameTestHelper h, EntityType<? extends Mob> type) {
-        Mob mob = type.create(h.getLevel());
-        ItemStack head = JarredHeadItem.of(mob);
-        mob.discard();
-        return head;
-    }
-
     /** The ghast's head, cut by the saw into an Executive jar, is reduced on intake: 15%, on its record and in its file. */
     @GameTest(template = "platform")
     public static void aGhastIsReducedOnIntakeAtTheSaw(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         SawTableGameTests.arm(p, new ItemStack(ModRegistry.EXECUTIVE_JAR.get()));
         var ghast = SawTableGameTests.weak(h, EntityType.GHAST, FLOOR.east(3).above(2));
         p.interactOn(ghast, InteractionHand.MAIN_HAND);
@@ -75,13 +68,13 @@ public class BigHeadGameTests {
         // and through a save
         CompoundTag saved = placed.saveWithoutMetadata(h.getLevel().registryAccess());
         h.assertValueEqual(saved.getInt(BigHeads.KEY), 15, "the intake in the block's save");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** The ravager's head is oversize, not a giant: it is kept whole (its bell is drawn), nothing goes on its record. */
     @GameTest(template = "platform")
     public static void aRavagerKeepsItsSizeAndGetsNoIntake(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         SawTableGameTests.arm(p, new ItemStack(ModRegistry.EXECUTIVE_JAR.get()));
         var ravager = SawTableGameTests.weak(h, EntityType.RAVAGER, FLOOR.east(3));
         p.interactOn(ravager, InteractionHand.MAIN_HAND);
@@ -92,7 +85,7 @@ public class BigHeadGameTests {
         h.assertTrue(BigHeads.oversize(EntityType.RAVAGER, null) && !BigHeads.giant(EntityType.RAVAGER), "the ravager is not oversize");
         StaffFile file = Staff.of(head);
         h.assertTrue(file == null || file.history.stream().noneMatch(e -> e.k().equals("intake")), "an intake line in a ravager's file");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** A ghast's head cut before 0.8.4 (no record) loads as it was: nothing added, nothing lost, reduced by the same rule. */
@@ -150,7 +143,7 @@ public class BigHeadGameTests {
     /** The Cradle will not rehydrate a giant's head: reduction on intake is final. */
     @GameTest(template = "platform", timeoutTicks = 40)
     public static void theCradleRefusesAnIntakeHead(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         h.setBlock(FLOOR, ModRegistry.CRADLE.get());
         LifeSupportCradleBlockEntity c = (LifeSupportCradleBlockEntity) h.getBlockEntity(FLOOR);
         c.energy().set(50_000);
@@ -161,12 +154,12 @@ public class BigHeadGameTests {
         p.gameMode.useItemOn(p, h.getLevel(), guardian, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         h.assertValueEqual(Refusals.lastDelivered(p), "therapy.intake", "the Cradle's line");
         h.assertTrue(!c.inTherapy(), "the Cradle took a giant's head");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /**
-     * The tags: exactly the giants are reduced on intake (the six too big for any bell, and the strider and the camel, too
-     * big for the biggest, the M; the happy ghast and the camel husk where they are supplied); none is also oversize.
+     * The intake tag covers the seven standard giants plus the happy ghast and camel husk when present.
+     * None of them should also carry the oversize tag.
      */
     @GameTest(template = "platform")
     public static void theGiantsAreExactlyTheListed(GameTestHelper h) {

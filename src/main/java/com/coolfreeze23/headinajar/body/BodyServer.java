@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,13 +25,12 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * The server's half of the head-and-body moments: it plays each one's sounds at the tick they belong to and sends the
- * one memo every client draws it from. Nothing here changes what the moment does; the actions themselves stay
- * instant.
+ * Schedules sounds and sends one cue per head or body animation. The underlying actions take effect
+ * immediately.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class BodyServer {
-    private record Later(ServerLevel level, long at, Runnable run) {
+    private record Later(ServerLevel level, long at, Runnable action) {
     }
 
     private static final List<Later> LATER = new ArrayList<>();
@@ -47,15 +45,15 @@ public final class BodyServer {
         if (LATER.isEmpty()) return;
         List<Later> due = new ArrayList<>();
         for (Iterator<Later> it = LATER.iterator(); it.hasNext(); ) {
-            Later l = it.next();
-            if (l.level.getServer() != event.getServer()) {
+            Later task = it.next();
+            if (task.level.getServer() != event.getServer()) {
                 it.remove();
-            } else if (l.level.getGameTime() >= l.at) {
-                due.add(l);
+            } else if (task.level.getGameTime() >= task.at) {
+                due.add(task);
                 it.remove();
             }
         }
-        for (Later l : due) l.run.run();
+        for (Later task : due) task.action.run();
     }
 
     private static void play(ServerLevel level, Vec3 at, SoundEvent sound, SoundSource source, float volume, float pitch) {
@@ -84,12 +82,16 @@ public final class BodyServer {
         Fx.send(level, Fx.of(Fx.HOST_CUT, at, cutter.getEyePosition(), cutter.getId(), mob.getId(), intoJar ? 1 : 0));
     }
 
+    private static void seatEffect(ServerLevel level, Mob host, int pilotId) {
+        Vec3 at = neck(host);
+        play(level, at, BodySounds.BAYONET.get(), SoundSource.NEUTRAL, 1.0f, 0.97f + level.random.nextFloat() * 0.06f);
+        Fx.send(level, Fx.of(Fx.HOST_SEAT, at, null, pilotId, host.getId(), 0));
+    }
+
     /** A jar seats on a host's neck: the bayonet twist and seal, then the host wakes, groggy (its own voice, low). */
     public static void seat(ServerPlayer pilot, Mob host) {
         ServerLevel level = pilot.serverLevel();
-        Vec3 at = neck(host);
-        play(level, at, BodySounds.BAYONET.get(), SoundSource.NEUTRAL, 1.0f, 0.97f + level.random.nextFloat() * 0.06f);
-        Fx.send(level, Fx.of(Fx.HOST_SEAT, at, null, pilot.getId(), host.getId(), 0));
+        seatEffect(level, host, pilot.getId());
         later(level, 8, () -> groggy(host, 0.65f));
     }
 
@@ -99,9 +101,7 @@ public final class BodyServer {
      */
     public static void seat(Mob host, net.minecraft.world.entity.EntityType<?> headType) {
         if (!(host.level() instanceof ServerLevel level)) return;
-        Vec3 at = neck(host);
-        play(level, at, BodySounds.BAYONET.get(), SoundSource.NEUTRAL, 1.0f, 0.97f + level.random.nextFloat() * 0.06f);
-        Fx.send(level, Fx.of(Fx.HOST_SEAT, at, null, -1, host.getId(), 0));
+        seatEffect(level, host, -1);
         later(level, 8, () -> {
             if (!host.isAlive()) return;
             SoundEvent voice = MobVoice.ambient(level, headType);

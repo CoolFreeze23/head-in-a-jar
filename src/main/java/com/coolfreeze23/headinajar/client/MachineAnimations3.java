@@ -6,7 +6,10 @@ import com.coolfreeze23.headinajar.machine.KitController.Choice;
 import com.coolfreeze23.headinajar.machine.MachineKit;
 import software.bernie.geckolib.animation.AnimatableManager;
 
-/** The third batch's clips and when they play (the rules of {@link MachineAnimations}). */
+/**
+ * Selects clips for the Charging Dock, Tesla Node, Injection Rig, DNA Sequencer, Cerebral Array and
+ * Employee Mount using the timing rules in {@link MachineAnimations}.
+ */
 public final class MachineAnimations3 {
     private MachineAnimations3() {
     }
@@ -138,13 +141,15 @@ public final class MachineAnimations3 {
             return KitController.toggle(k, r.loaded(), now, "prime", 8, "unprime", 6);
         }));
         // a refusal on its own controller (during a shot it is the lamp and the sound only)
-        MachineAnimations.add(controllers, new KitController<>(rig, "refuse", (r, now, k) ->
-                shot(r, now) >= 0 && shot(r, now) < 47 ? null : MachineAnimations.refusal(r.kit(), now, "refuse")));
+        MachineAnimations.add(controllers, new KitController<>(rig, "refuse", (r, now, k) -> {
+            double t = shot(r, now);
+            return t >= 0 && t < 47 ? null : MachineAnimations.refusal(r.kit(), now, "refuse");
+        }));
     }
 
     public static boolean awake(com.coolfreeze23.headinajar.block.LabMachines.InjectionRig rig, double now) {
         double t = shot(rig, now);
-        return t >= 0 && t < 47 || rig.loaded() || rig.kit().since(com.coolfreeze23.headinajar.machine.MachineKit.EV_REFUSE, now) < 8
+        return t >= 0 && t < 47 || rig.loaded() || rig.kit().since(MachineKit.EV_REFUSE, now) < 8
                 || MachineAnimations.toggling(rig, "main", now, 8);
     }
 
@@ -196,7 +201,10 @@ public final class MachineAnimations3 {
         // the crank and the call flag: a beat rings once; a called read tallies; the fraction loads and unloads
         MachineAnimations.add(controllers, new KitController<>(seq, "work", (s, now, k) -> {
             double t = tally(s, now);
-            if (t >= 0 && t < (fullTally(s) ? 110 : 96)) return new Choice(fullTally(s) ? "tally_full" : "tally", t);
+            if (t >= 0) {
+                boolean full = fullTally(s);
+                if (t < (full ? 110 : 96)) return new Choice(full ? "tally_full" : "tally", t);
+            }
             double kb = keyBeat(s, now);
             if (kb >= 0) return new Choice("ring", kb);
             double b = beat(s, now);

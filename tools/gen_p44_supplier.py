@@ -46,11 +46,11 @@ def opt(id):
 # ---------------------------------------------------------------------------------------------------------------
 # The core table: (key, en, pt).
 LINES = [
-    (C + 'status.arrivals', 'New arrivals on file: %s.', 'Novos contratados em arquivo: %s.'),
+    (C + 'status.arrivals', 'New arrivals on file: %s.', 'Recém-chegados no cadastro: %s.'),
     (C + 'status.arrivals.strains', 'New arrivals on file: %s. Strains: %s.',
-     'Novos contratados em arquivo: %s. Linhagens: %s.'),
+     'Recém-chegados no cadastro: %s. Linhagens: %s.'),
     (C + 'status.arrivals.none', 'New arrivals on file: none. The supplier has not delivered.',
-     'Novos contratados em arquivo: nenhum. O fornecedor não entregou.'),
+     'Recém-chegados no cadastro: nenhum. O fornecedor não fez a entrega.'),
 ]
 # Action-bar lines' longest real arguments, by key (see gen_p39_dna._check_action_bar).
 ACTION_BAR_ARGS = {}
@@ -164,7 +164,7 @@ HINTS = {
     'zombie_nautilus': (('Found near: under a drowned with a trident.', 'Any jar. Ask its rider to get down first.'),
                         ('Onde achar: debaixo de um afogado com tridente.', 'Qualquer pote. Peça para o cavaleiro descer antes.')),
     'camel_husk': (('Found near: deserts at night, under a husk.', 'Any jar. It has been dead for some time; the blood keeps.'),
-                   ('Onde achar: desertos à noite, debaixo de um zumbi-múmia.',
+                   ('Onde achar: desertos à noite, debaixo de um cascoso.',
                     'Qualquer pote. Já morreu faz tempo; o sangue se conserva.')),
     'parched': (('Found near: deserts, in the back seat of a camel husk.', 'Any jar. Marrow Drill, not a syringe.'),
                 ('Onde achar: desertos, no banco de trás de um camelo-múmia.', 'Qualquer pote. Broca de Medula, não seringa.')),
@@ -189,8 +189,8 @@ SPECIES_LINES = [
      'Uma nova espécie entrou para a empresa. O RH abriu espaço no cadastro. O RH não abriu espaço no orçamento.'),
     ('advancements.headinajar.new_starters.title', 'New Starters', 'Recém-Chegados'),
     ('advancements.headinajar.new_starters.description', 'Sample every new arrival. Induction is mandatory.',
-     'Colha sangue de cada novo contratado. A integração é obrigatória.'),
-    ('gui.headinajar.directory.new_arrivals', 'New Arrivals', 'Novos Contratados'),
+     'Colha uma amostra de cada recém-chegado. A integração é obrigatória.'),
+    ('gui.headinajar.directory.new_arrivals', 'New Arrivals', 'Recém-chegados'),
 ] + PAIR_LINES
 for _p, _s in SPECIES.items():
     SPECIES_LINES.append((f'title.headinajar.minecraft.{_p}',) + _s['title'])
@@ -338,7 +338,7 @@ MACHINES_LINES = [
     (R + 'dock.copper', 'Copper conducts. It does not store. The dock does.',
      'Cobre conduz. Não armazena. Quem armazena é a base.'),
     (R + 'wrench.copper_golem', "Facilities' current is not weather. Please wait for a storm.",
-     'A corrente das Instalações não é clima. Aguarde uma tempestade.'),
+     'A corrente de Instalações não conta como raio. Aguarde uma tempestade.'),
     # a mecha (S64)
     (R + 'mecha.copper', 'Copper is soft. Mecha Plating is not.', 'Cobre é mole. Placa de Mecha, não.'),
     (R + 'mecha.harness', 'Harnesses are for happy ghasts. This is senior management.',
@@ -357,7 +357,7 @@ MACHINES_LINES = [
     (S + 'reason.heart_broken', 'its heart was broken', 'teve o coração partido'),
     (S + 'reason.heart_far', 'wandered too far from its heart', 'longe dos olhos, longe do coração'),
     (S + 'reason.retired', 'retired in place', 'aposentou-se no próprio posto'),
-    (S + 'reason.dried_out', 'dried out', 'ficou a ver navios'),
+    (S + 'reason.dried_out', 'dried out', 'ficou a ver navios e secou'),
 ]
 _FRAMES = (['Hopper', 'Bulwark', 'Chimera', 'Wheelhouse', 'Skitter', 'Colossus', 'Kite', 'Executive'],
            ['Saltador', 'Baluarte', 'Quimera', 'Casa sobre Rodas', 'Rastejador', 'Colosso', 'Pipa', 'Executivo'])
@@ -408,15 +408,15 @@ PLUMBING_LINES = [
     (M + 'lance.collar', 'The collar holds. Secondees are bolted on.', 'A coleira segura. Destacado vem parafusado.'),
     ('memo.headinajar.unseated',
      'You were unseated at %s, %s, %s. The company reminds you that bodies are hired with the head on top.',
-     'Você foi desmontado em %s, %s, %s. A empresa lembra que corpos são contratados com a cabeça em cima.'),
+     'Você caiu da montaria em %s, %s, %s. A empresa lembra que contrata corpos com a cabeça em cima.'),
     ('advancements.headinajar.relieved_of_your_post.title', 'Relieved of Your Post', 'Dispensado do Posto'),
     ('advancements.headinajar.relieved_of_your_post.description', 'Be unseated from a host by a lance. The body stayed on.',
-     'Ser desmontado de um hospedeiro por uma lança. O corpo ficou no posto.'),
+     'Seja derrubado do hospedeiro por uma lança. O corpo ficou no posto.'),
     # 1.6: discontinued lines
     ('item.headinajar.jarred_head.discontinued', 'Discontinued model: %s. Its supplier has left the building.',
      'Modelo fora de linha: %s. O fornecedor saiu pela porta dos fundos.'),
     (R + 'head.discontinued', 'Head Office cannot seat a creature this world has never heard of.',
-     'A Sede não acomoda uma criatura de que este mundo nunca ouviu falar.'),
+     'A Matriz não acomoda criaturas de que este mundo nunca ouviu falar.'),
     ('jade.headinajar.on_leave', 'On leave.', 'De licença.'),
     ('memo.headinajar.discontinued',
      'The following staff have been seconded to a version of the world that no longer exists: %s. Their desks have been cleared.',

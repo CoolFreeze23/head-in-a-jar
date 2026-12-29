@@ -4,8 +4,7 @@
 
 [Fixed](#fixed) · [Updating](#updating)
 
-A small release of corrections. The Board can now vote a motion down, the wrong sampling tool names the right one,
-and a mecha's Hemo-Syringe keeps the same rules as the hand syringes.
+The Board can vote a motion down. Pick the wrong sampling tool and the game names the one you need. A mecha’s Hemo-Syringe follows the same rules as a hand syringe.
 
 ## Fixed
 
@@ -24,7 +23,7 @@ and a mecha's Hemo-Syringe keeps the same rules as the hand syringes.
 
 ## Updating
 
-- 0.5.4 changes no saved data and nothing that passes between game and server.
+- Version 0.5.4 leaves the save format and the client–server protocol unchanged.
 
 <details><summary>Full details</summary>
 

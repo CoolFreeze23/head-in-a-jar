@@ -10,10 +10,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The machine kit's sound events (the shared {@code machine.*} set) and each kit machine's own. Files and subtitles
- * are in sounds.json, written by the generator from the sound hand-off (tools/snd/events.json); the volume and pitch
- * range each is played at are the hand-off's, here. The files carry their own loudness, so a keyframe's volume is not
- * used: an event plays at its own volume, at the keyframe's pitch times a draw from its range.
+ * Shared {@code machine.*} sounds and individual machine events. The generator reads {@code tools/snd/events.json}
+ * for files and subtitles. Playback uses the event volume and multiplies the keyframe pitch by a value from the
+ * event's pitch range.
  */
 public final class MachineSounds {
     private record Play(DeferredHolder<SoundEvent, SoundEvent> event, float volume, float low, float high) {
@@ -199,8 +198,10 @@ public final class MachineSounds {
     public static void load() {
     }
 
+    private static final String PREFIX = HeadInAJar.MOD_ID + ":";
+
     private static Play play(String id) {
-        return PLAY.get(id.startsWith("headinajar:") ? id.substring(11) : id);
+        return PLAY.get(id.startsWith(PREFIX) ? id.substring(PREFIX.length()) : id);
     }
 
     /** The registered event for an id ("headinajar:pile.crackle" or "pile.crackle"), or null for a name with none. */

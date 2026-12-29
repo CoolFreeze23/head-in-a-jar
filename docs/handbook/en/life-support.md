@@ -10,13 +10,11 @@ Track your signal, top up saline, recover a lost body or put your head back on.
 
 ## Link quality
 
-The bar at the top of the screen reads LINK (percent), HEAD or BODY (which half it measures to), and the distance in
-metres: to your head as a linked body, to your body as a jar. Five steps show the signal at a glance. It stays up
-while the link is under 70%, while you are a jar, and while your head is set down somewhere; otherwise it shows for a
-few seconds after something changes, then fades. When your game can see your other half (within about 96 blocks), a
-small arrow left of the bar points to it, turned to where you face: straight up means straight ahead. Carrying your
-head, the bar says "ON HIP". While your head is away, a small "PLACED" or "DOCKED" box right of the bar shows its
-saline and glass. With Jade showing its box at the top centre, the bar moves down under it.
+The five bars at the top of the screen show signal strength. Read **LINK** for the percentage. **HEAD** shows how far you are from your head, in metres. When you’re in the jar, **BODY** gives the distance back to your body.
+
+- **Find your other half.** When the game detects it within about 96 blocks, an arrow appears to the left of the bar. Turn until it points straight up, then walk forward.
+- **Check the jar.** **ON HIP** means you’re carrying it. If you leave it behind, look for the **PLACED** or **DOCKED** box with its saline and glass levels. It sits to the right of the bar, or underneath on narrow screens.
+- **Lost the bar?** It stays visible while you’re in the jar, while your head is placed or docked, or when signal drops below 70%. Otherwise it fades a few seconds after a change. If Jade is at the top centre, look just below it.
 
 - **Distance**: full strength up to half your goggles' range, then falling evenly to nothing at the full range.
   Relay Goggles Mk I reach 48 blocks (perfect to 24), Mk II 160, Mk III 640, Quantum Goggles the whole dimension.
@@ -51,25 +49,19 @@ that comes back after two seconds or more at 0%, before it breaks, says so out l
 
 ![A headless body beside its jar: it powers down and clasps its hands behind its back as the mind leaves, then a teal ring flashes round it as the mind comes back and it shakes awake](../../images/commute_bystander.gif)
 
-*Swap, seen by a colleague: out of the body into the jar, then back. Press **Swap**.*
+*A colleague can tell which half is on duty.*
 
-- **Linked**: **Swap** (**Home** by default) wakes you in the jar at any signal, even while you’re carrying it. Your body is left standing, in its armour.
-- **Jar**: **Swap** puts your head down where it stands (into a Cradle if you are sitting in one) and moves you into
-  your body. It needs a body on file, not a corpse, a Collar Cam, and a link above 20%: "Signal at 18%. Get closer to
-  your body or a Relay Mast." **Using** your standing body does the same.
-- With your head still on: "Your head is still on. The Separation Chair sees to that." Not from a host, a mecha or a
-  socket.
+- **Body to jar.** Press **Swap** (**Home** by default), even if you’re carrying your head. Your body stays standing in its armour. You can do this at any signal unless the server disables [manual unlinking](configuration.md#server-values).
+- **Jar to body.** Press **Swap** or **Use** your standing body. Your head stays where you left it, including in a Cradle if you were docked. You need a living body, a Collar Cam and **more than 20% signal**. At 18%, the game suggests “Signal at 18%. Get closer to your body or a Relay Mast.”
+- **Still attached?** “Your head is still on. The Separation Chair sees to that.” Leave a host, mecha or socket before swapping. In a cockpit the same key opens the Cargo Hold.
 
-![From the doer's eyes: the body's view of its jar breaks into static as a teal band sweeps down into the jar's low view of the grass; then back, the band sweeping up and the body's view of the jar settling in](../../images/commute.gif)
+![A teal band sweeps down as the view drops to grass level, then up as the player returns to the standing body](../../images/commute.gif)
 
 *The Commute from the inside: from your body into your jar and back. Press **Swap**.*
 
-**The Commute.** Going out into your body, the jar's view pulls back and away up the screen, there is one burst of
-static, a pale teal band sweeps up the screen, and the body's view settles into place from slightly wide and slightly
-above. Going back into the jar, the band sweeps down. It takes half a second, and you have control at once. Anyone
-nearby hears the body power down with three falling beeps from its collar when you leave it ("Body powers down"), and
-power up with three rising ones when you arrive ("Body powers up"). Under `photosensitive` the swap is a plain
-crossfade; `screenShake` sets how much the view settles, and at 0 it arrives still.
+**The Commute** takes half a second. You have control immediately. A burst of static and a pale teal band mark the change of view. The band moves up when you return to the body and down when you enter the jar. People nearby hear three falling beeps as you leave the body (“Body powers down”) and three rising beeps on your return (“Body powers up”).
+
+Enable `photosensitive` for a simple crossfade. Set `screenShake` to 0 to keep the camera still as you arrive.
 
 ## Your body, while you are out
 
@@ -200,9 +192,7 @@ first."
 
 ## Getting about as a jar
 
-**Drive** tips a bare jar on its side: it rolls at an eighth of walking speed and the world looks sideways. **Drive**
-again sits it up. With the **Wheels** module, **Drive** drops the wheels instead (see Jar modules). A jar may also ride
-a boat or a minecart.
+Press **Drive** (**V** by default) to tip a bare jar on its side. You roll at an eighth of walking speed and see the world sideways. Press again to sit upright. With the [Wheels module](modules.md#wheels-and-tipping-over) and some charge, the same key lowers or raises the wheels. A jar can also ride a boat or a minecart.
 
 **The Rideshare** (with Vanilla Backport). **Use** an adult happy ghast in a harness as a bare jar and you take its
 front seat: a booster seat buckles you in, its goggles come down, and it flies where you look, exactly as it would for

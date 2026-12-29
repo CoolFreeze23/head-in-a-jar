@@ -25,13 +25,9 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * 23 Internal Post ({@link Fx#CLERK_POST}): when a Records Clerk moves its stack, the item flies on a short arc from
- * the copper chest to the container it goes in, over the plinth, with a pneumatic thup as it leaves (the dispenser's
- * launch, high and quiet) and a soft landing tap. "Logged: 212 cobblestone. Moved: 1. The clerk would like it noted
- * that it moved it."
- * <p>
- * The arc: 12 ticks, steady across and a parabola up and down (it lands falling), 0.6 blocks over the straight line
- * at its middle; the item turns over once on the way. Drawn as the item lies on the ground.
+ * A Records Clerk transfers an item between containers ({@link Fx#CLERK_POST}). The item turns
+ * once over 12 ticks, rising 0.6 blocks above the straight path at the midpoint. The launch and
+ * landing sounds come from the source and destination respectively.
  */
 final class ClerkPost {
     static final int TICKS = 12;

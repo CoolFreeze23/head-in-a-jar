@@ -48,18 +48,13 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 0.8.2, Hatched on Site (2.11). A sniffer egg brushed out of a warm ocean ruin is marked as excavated (its lore, which
- * every game shows, and {@code custom_data.headinajar_excavated}). The egg block has no block entity, so a placed egg's
- * mark lives in the level's storage by position ({@code headinajar_egg_marks}): written when a player places an egg that
- * is excavated or stands inside one of their Time Clock sites, carried back onto the item if the egg is broken, and
- * read when the snifflet hatches there (vanilla hatches it at the block's centre, a baby, a moment after the block
- * goes).
+ * Sniffer eggs have no block entity. Store the placer and excavation status by position in
+ * {@code headinajar_egg_marks} when the egg is excavated or placed at the player's work site.
+ * Breaking a marked egg restores the excavation status to its item.
  * <p>
- * A snifflet that hatches inside one of the placer's sites gets a staff number and a file at once: "Hatched on site",
- * its employer the placer, its status Work Experience (it is not on the payroll, and the Lanyard still refuses a baby).
- * Grown up and hired within a day of growing up, it joins as an Associate. The first sniffer ever hatched from an
- * excavated egg in a world is Staff No. 0000 ({@link StaffFile#ZERO}), which HR's counter never issues; the number is
- * never given again, not even after its death.
+ * A snifflet hatching at the placer's site gets a Work Experience file. The world's first such
+ * hatch from an excavated egg reserves Staff No. 0000 permanently. Off-site hatches leave the
+ * number available. Hiring a graduate within a day of adulthood starts it at Associate.
  */
 public final class Hatchery {
     /** The excavated mark in an egg item's custom data. */
@@ -159,8 +154,8 @@ public final class Hatchery {
     }
 
     /**
-     * A snifflet out of a marked egg: on a site of the placer's, filed at once (Work Experience); the first from an
-     * excavated egg in the world is No. 0000. Off site it is vanilla's. Returns the file, or null.
+     * File a marked hatch only at one of the placer's sites. Return null for an off-site
+     * hatch or a creature already on file.
      */
     @Nullable
     public static StaffFile hatched(ServerLevel level, Mob baby, Mark m) {
@@ -229,12 +224,10 @@ public final class Hatchery {
         Marks.of(level).nursery(mob.getUUID(), false);
         long now = level.getGameTime();
         if (f.career.grown == -1) f.career.grown = now;
-        if (now - f.career.grown > GRACE || Grades.of(f) != Grades.INTERN) {
-            mob.setData(ModRegistry.STAFF, f);
-            return;
+        if (now - f.career.grown <= GRACE && Grades.of(f) == Grades.INTERN) {
+            f.career.grade = Grades.ASSOCIATE;
+            f.note("graduated", Staff.day(level), "");
         }
-        f.career.grade = Grades.ASSOCIATE;
-        f.note("graduated", Staff.day(level), "");
         mob.setData(ModRegistry.STAFF, f);
     }
 

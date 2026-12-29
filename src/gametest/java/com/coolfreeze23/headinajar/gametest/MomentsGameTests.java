@@ -43,10 +43,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * The moments of 0.7.2: the Promotion to the Board (the saw's staff branch, row by row of its order, so a failure names
- * the case), the ceremony against the Separation Chair (never both at once), the ceremony cancelled cleanly, the
- * candidate unhurtable, and the Cerebral Array's promoted rows with the 0.5.4 table pinned.
+ * Exercise the promotion rules one case at a time. Check conflicts with the Separation Chair,
+ * cancellation, candidate protection and Cerebral Array bonuses against the 0.5.4 table.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -56,11 +57,6 @@ public class MomentsGameTests {
 
     private static ServerPlayer player(GameTestHelper h) {
         return TestPlayers.at(h, "board", FLOOR.south(2));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** Hires a creature with the Staff Lanyard (a hostile worn down first) and gives it a grade (a test's setup). */
@@ -114,7 +110,7 @@ public class MomentsGameTests {
         for (Promotion.Ceremony c : Promotion.running()) h.assertTrue(!c.candidate.equals(mob.getUUID()), reason + ": a ceremony started");
     }
 
-    // --- 1. the waiver is exact ---------------------------------------------------------------------------------------
+    // Eligibility for promotion
 
     @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
     public static void theWaiverIsExactOwnTeamLeadIsPromoted(GameTestHelper h) {
@@ -252,7 +248,7 @@ public class MomentsGameTests {
         done(h, p);
     }
 
-    // --- 2. a creature that is all head goes whole ----------------------------------------------------------------------
+    // Promotion of a head-only creature
 
     @GameTest(template = "platform", timeoutTicks = CEREMONY + 40)
     public static void aHeadOnlyTeamLeadGoesWhole(GameTestHelper h) {
@@ -263,14 +259,14 @@ public class MomentsGameTests {
         h.assertTrue(saw(p, slime) == InteractionResult.CONSUME, "the slime's ceremony did not start: " + Refusals.lastDelivered(p));
         h.runAfterDelay(CEREMONY, () -> {
             h.assertTrue(slime.isRemoved(), "a body was left behind");
-            h.assertTrue(heads(p) == 1, "no head");
+            h.assertTrue(heads(p) == 1, "Promoting the slime should give the player exactly one head");
             List<net.minecraft.world.entity.monster.Slime> left = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Slime.class, slime.getBoundingBox().inflate(4));
             h.assertTrue(left.isEmpty(), "the slime split");
             done(h, p);
         });
     }
 
-    // --- 4. the ceremony never overlaps an operation --------------------------------------------------------------------
+    // The ceremony never overlaps an operation
 
     private static SeparationChairBlockEntity chair(GameTestHelper h) {
         h.setBlock(CHAIR, ModRegistry.SEPARATION_CHAIR.get().defaultBlockState().setValue(SeparationChairBlock.FACING, Direction.SOUTH));
@@ -415,7 +411,7 @@ public class MomentsGameTests {
         });
     }
 
-    // --- 5. cancelled cleanly -------------------------------------------------------------------------------------------
+    // Cancelled cleanly
 
     private static void cancelledBy(GameTestHelper h, String why, java.util.function.BiConsumer<ServerPlayer, Mob> what) {
         ServerPlayer p = player(h);
@@ -452,7 +448,7 @@ public class MomentsGameTests {
         });
     }
 
-    // --- 6. the candidate cannot be hurt --------------------------------------------------------------------------------
+    // The candidate cannot be hurt
 
     @GameTest(template = "platform", timeoutTicks = 100, batch = "candidate_unhurt_alone")
     public static void theCandidateCannotBeHurtDuringIt(GameTestHelper h) {
@@ -473,7 +469,7 @@ public class MomentsGameTests {
         });
     }
 
-    // --- 7. the Array's promoted rows -----------------------------------------------------------------------------------
+    // The Array's promoted rows
 
     private static final EntityType<?>[] ROWS = {EntityType.COW, EntityType.ZOMBIE, EntityType.VILLAGER, EntityType.WITCH, EntityType.ENDERMAN,
             EntityType.WITHER_SKELETON, EntityType.EVOKER};
@@ -518,14 +514,15 @@ public class MomentsGameTests {
         for (int i = 0; i < 9; i++) a.items().setStackInSlot(i, head(h, EntityType.EVOKER, true));
         h.assertValueEqual(a.potential(), Math.round((3 * 180 + 6 * 120) * 1.1f), "nine promoted evokers");
         h.assertValueEqual(Math.round((3 * 180 + 6 * 120) * 1.1f), 1386, "the book's number");
-        // cap 0, or bonus 100: today's numbers
+        // Either setting should remove the promotion bonus while retaining the meeting bonus.
         int cap = Config.PROMOTED_ARRAY_CAP.get(), bonus = Config.PROMOTED_ARRAY_BONUS.get();
         try {
             Config.PROMOTED_ARRAY_CAP.set(0);
-            h.assertValueEqual(a.potential(), Math.round(9 * 120 * 1.1f), "cap 0");
+            h.assertValueEqual(a.potential(), Math.round(9 * 120 * 1.1f), "Array output with the promotion cap set to zero");
             Config.PROMOTED_ARRAY_CAP.set(cap);
             Config.PROMOTED_ARRAY_BONUS.set(100);
-            h.assertValueEqual(a.potential(), Math.round(9 * 120 * 1.1f), "bonus 100");
+            h.assertValueEqual(a.potential(), Math.round(9 * 120 * 1.1f),
+                    "Array output with the promotion bonus set to 100");
         } finally {
             Config.PROMOTED_ARRAY_CAP.set(cap);
             Config.PROMOTED_ARRAY_BONUS.set(bonus);

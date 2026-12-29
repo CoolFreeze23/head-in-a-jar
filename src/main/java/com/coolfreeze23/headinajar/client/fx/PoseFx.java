@@ -14,9 +14,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Whole-body poses laid over a creature's own renderer, through the pose stack only (no model is changed): a held
- * thing hangs and turns slowly on its tether; the body you leave powers down (sinks and leans a little); the body you
- * enter shakes itself awake. Under the reduced-motion setting these are scaled down with everything else.
+ * Applies the tether hang and the body's shutdown and wake gestures through the pose stack. Respect
+ * reduced motion and leave model parts untouched.
  */
 public final class PoseFx {
     private static final int POWER_DOWN = 1, WAKE = 2;

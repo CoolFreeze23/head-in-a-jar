@@ -45,15 +45,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.7.1, the collar's canister and the Time Clock's Broth tank: 500 mB last 60,000 ticks (plan 5.1 #9), punch-in tops
- * up from the tank, a dry secondee stands by and then walks back to its clock and tops up there, the 4,000 mB tank
- * tops eight secondees once each (and pipes fill it but never drain it), a bucket of broth pours in, a full tank and a
- * bucket of anything else refuse, the tank is saved, and the Broth tab's numbers (the menu's data).
+ * Checks the Secondment Collar's 500 mB canister and the Time Clock's 4,000 mB tank (0.7.1).
+ * Covers refilling at punch-in and after running dry, eight full refills, bucket and pipe access,
+ * saved tank contents and the values shown on the Broth tab.
  * <p>
- * Secondees are made the real way: the saw, the collar and a jarred head through {@code Secondment.instrument} from a
- * mock player's hand. A sheep head on a cow body: both are paid in wheat and work by day. {@code platform32}: the floor's
- * top at helper y 5; the clock stands at y 6 and reads its own test time.
+ * A mock player uses the saw, then fits a collar and a jarred head via {@code Secondment.instrument}.
+ * The sheep head and cow body both work by day for wheat. On {@code platform32} the floor is at
+ * helper y 5 and the clock at y 6. The clock uses its own test time.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -62,11 +63,6 @@ public class SecondeeBrothGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "broth", new BlockPos(2, 6, 2));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, long time) {
@@ -112,7 +108,7 @@ public class SecondeeBrothGameTests {
 
     // --- the canister ---------------------------------------------------------------------------------------------
 
-    /** Plan 5.1 #9: a full canister is 60,000 ticks of broth (exactly 499 mB in 59,880 ticks, the 500th in the next 120). */
+    /** A full canister lasts 60,000 ticks. The last 1 mB remains after 59,880 ticks and lasts another 120. */
     @GameTest(template = "platform32")
     public static void aCanisterLastsSixtyThousandTicks(GameTestHelper h) {
         ServerPlayer p = boss(h);
@@ -134,7 +130,7 @@ public class SecondeeBrothGameTests {
         done(h, p);
     }
 
-    /** Plan 5.1 #9: punching in tops the canister up from the clock's Broth tank. */
+    /** Punching in refills a partially full canister from the clock's Broth tank. */
     @GameTest(template = "platform32", timeoutTicks = 900)
     public static void punchInTopsUpFromTheTank(GameTestHelper h) {
         ServerPlayer p = boss(h);
@@ -156,9 +152,8 @@ public class SecondeeBrothGameTests {
     }
 
     /**
-     * Plan 5.1 #9: a secondee on the job whose canister runs dry stops work and stands by where it is ("Out of broth:
-     * standing by."), then walks back to its clock ("Out of broth: going back to the office."), tops up from the tank
-     * there and goes back to work.
+     * A dry secondee stops work, waits in place, then walks back to the clock to refill before resuming work.
+     * Use the two status keys to tell the waiting period from the walk home.
      */
     @GameTest(template = "platform32", timeoutTicks = 1600)
     public static void aDrySecondeeStandsByThenWalksHome(GameTestHelper h) {

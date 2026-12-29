@@ -19,13 +19,12 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The career ladder's steps that are a change of state rather than an item or a placed block: the first module, the
- * arm, the head carried, the head back on, a shell, the cockpit. Checked once a second along with {@link Memos}.
- * Plugged In is awarded at the transfer itself, even when upkeep eats the entire charge between two checks.
+ * Check form changes, carried heads and fitted equipment once a second alongside {@link Memos}.
+ * Award Plugged In at the transfer itself because upkeep can consume the charge between checks.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Guideposts {
-    /** What was seen last second, per player (not saved: a step is the advancement itself, which is). */
+    /** Previous observation for each player. Earned advancements persist independently. */
     private static final Map<ServerPlayer, Seen> SEEN = new WeakHashMap<>();
     private static final String NEXT_JOBS_DUE = "headinajar_next_jobs_due";
 
@@ -62,8 +61,7 @@ public final class Guideposts {
     public static void check(ServerPlayer player) {
         JarState state = player.getData(ModRegistry.JAR_STATE);
         Form form = state.form();
-        var holder = player.server.getAdvancements().get(HeadInAJar.id("assembled"));
-        boolean assembled = holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
+        boolean assembled = AdvancementGuide.earned(player, "assembled");
         Seen last = SEEN.put(player, new Seen(form, assembled));
         if (form.isJarred() && state.modules().stream().anyMatch(s -> !s.isEmpty())) Advance.grant(player, "first_module");
         if (form.isJarred() && state.fitted(ModuleType.MANIPULATOR_ARM)) Advance.grant(player, "armed");

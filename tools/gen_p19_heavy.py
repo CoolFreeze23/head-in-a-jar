@@ -31,7 +31,7 @@ SERVER = {('executive', 'drive_jingle'): {'premium_jingle'}}
 
 REFUSALS = {
     'mecha.siege.no_clamps': ('Siege needs Anchor Clamps. Fit them at the %s.', 'O Cerco exige Grampos de Ancoragem. Instale no %s.'),
-    'mecha.siege.moving': ('Siege starts from a standstill. Stop first.', 'O Cerco começa parado. Pare primeiro.'),
+    'mecha.siege.moving': ('Stop the mecha before starting Siege.', 'Pare o mecha para iniciar o Cerco.'),
     'mecha.siege.airborne': ('No footing for Siege. Land first.', 'Sem apoio para o Cerco. Pouse primeiro.'),
     'mecha.siege.fluid': ('Planning refuses a site under water. Find dry ground.',
                           'O Planejamento recusa obra na água. Ache chão seco.'),
@@ -39,10 +39,10 @@ REFUSALS = {
                            'O chão não segura as pás. Ache chão firme.'),
     'mecha.siege.no_power': ('Not enough charge for Siege. Recharge at the %s.', 'Carga insuficiente para o Cerco. Recarregue no %s.'),
     'mecha.siege.venting': ('Venting heat. Siege waits for it to cool.', 'Expelindo calor. O Cerco espera esfriar.'),
-    'mecha.siege.room': ('No room behind for the outriggers. Find open ground behind.',
-                         'Sem espaço atrás para os apoios. Procure terreno aberto atrás.'),
-    'mecha.siege.arms_planted': ('The arms are planted for Siege. Stand it up to use them.',
-                                 'Os braços estão firmados no Cerco. Levante-o para usá-los.'),
+    'mecha.siege.room': ('The outriggers need clear ground behind the mecha.',
+                         'Os apoios precisam de espaço livre atrás do mecha.'),
+    'mecha.siege.arms_planted': ('The arms brace the mecha for Siege. Stand it up to use them.',
+                                 'Os braços apoiam o mecha no Cerco. Erga o mecha para usá-los.'),
     'mecha.siege.busy': ('Planning is processing. Wait for it to finish.', 'O Planejamento está analisando. Espere terminar.'),
     'mecha.jingle.busy': ('The jingle is still playing. Let it finish.', 'O jingle ainda está tocando. Deixe terminar.'),
 }

@@ -6,11 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,10 +39,10 @@ public final class LetGo {
         BlockPos to = near == null ? null : Movers.randomPoint(mob, null, near.position(), AWAY);
         if (to != null) TO.put(mob.getUUID(), to);
         Mob escort = escort(level, mob, d);
-        if (escort != null) ESCORTS.put(escort.getUUID(), mob.getUUID());
-        // DOLORES, to everyone within 16 (the voiced line has no name; the text has)
-        Component line = Component.translatable("dolores.headinajar.escort", Workforce.name(mob));
         if (escort != null) {
+            ESCORTS.put(escort.getUUID(), mob.getUUID());
+            // Only the text names the departing worker.
+            Component line = Component.translatable("dolores.headinajar.escort", Workforce.name(mob));
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(mob) < 16 * 16)) p.displayClientMessage(line, true);
             com.coolfreeze23.headinajar.block.DoloresVoice.say(level, mob.blockPosition(), "escort", "");
         }

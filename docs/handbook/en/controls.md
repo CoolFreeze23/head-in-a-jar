@@ -6,19 +6,18 @@ Look up the default keys, then check what each does in the form you’re using.
 
 [Default keys](#default-keys) · [Body](#body) · [Linked body](#linked-body) · [Jar](#jar) · [Host](#host) · [Mecha](#mecha) · [Socket](#socket) · [Shared keys and exceptions](#shared-keys-and-exceptions) · [Ability costs and shortcuts](#ability-costs-and-shortcuts) · [Vanilla keys in the mod's forms](#vanilla-keys-in-the-mods-forms)
 
-Six keys of your own, under **Head in a Jar** in the Controls screen. Rebind them as you like; every line the game shows
-uses the key you chose.
+In **Controls**, look for **Head in a Jar** to change these six bindings. The tables below use the defaults.
 
 ## Default keys
 
-| Action (its name in the Controls screen) | Default |
-| --- | --- |
-| **Jar menu** (Jar menu) | J |
-| **Ability** (Ability (jar, host, mecha, genes)) | R |
-| **Secondary** (Secondary (laser, host, mecha, genes)) | Mouse button 5 |
-| **Swap** (Swap body / head, open Cargo Hold) | Home |
-| **Drive** (Jar wheels / tip over) | V |
-| **Collar zoom** (Collar zoom) | C |
+| Action | Name in Controls | Default |
+| --- | --- | --- |
+| **Jar menu** | Jar menu | J |
+| **Ability** | Ability (jar, host, mecha, genes) | R |
+| **Secondary** | Secondary (laser, host, mecha, genes) | Mouse button 5 |
+| **Swap** | Swap body / head, open Cargo Hold | Home |
+| **Drive** | Drive (jar wheels, tip, mecha) | V |
+| **Collar zoom** | Collar zoom | C |
 
 ## Body
 
@@ -68,7 +67,7 @@ uses the key you chose.
 
 | Action | Default | Result |
 | --- | --- | --- |
-| **Jar menu** | J | Opens the Jar menu; held with **Sneak** for a second, climbs out |
+| **Jar menu** | J | Opens the Jar menu. Hold it with **Sneak** for one second to climb out. |
 | **Ability** | R | The selected utility module; with **Sneak**, or with no utility fitted, the mecha's first active gene |
 | **Secondary** | Mouse button 5 | Next utility module; with **Sneak**, or with no utility fitted, the mecha's second active gene |
 | **Swap** | Home | Opens the Cargo Hold |
@@ -88,14 +87,11 @@ uses the key you chose.
 
 ## Shared keys and exceptions
 
-A dash means the key does nothing there. For these keys, carrying your head counts as linked. Iris binds Reload
-Shaders to R by default as well: with Iris installed, move one of the two in the Controls screen.
+A dash means the key does nothing in that form. While carrying your head, use the **Linked body** table.
 
-**Swap** defaults to Home and **Secondary** to mouse button 5 (a side button), keys no other common mod uses; until
-0.4.0 they were K and G, which Curios also uses. A key you set yourself is kept. When one of the mod's keys shares
-its key with another control, the game names the clash once when you join a world; with your head on, a press of
-**Secondary** (with no active gene), **Swap** or **Drive** on a shared key is left to the other control and says
-nothing. Rebind one of them if they get in each other's way.
+- **R reloads shaders?** Iris may share R with **Ability**. Change one binding in **Controls**.
+- **Using an older profile?** In 0.5.0, **Swap** moved from K to Home and **Secondary** from G to mouse button 5 to avoid Curios conflicts. Your saved bindings take priority.
+- **A shared key stays quiet?** Check the message when you join a world for conflicting controls. With your head still attached, **Swap**, **Drive** and **Secondary** without an active gene can leave a shared key to the other control.
 
 ## Ability costs and shortcuts
 
@@ -116,7 +112,7 @@ nothing. Rebind one of them if they get in each other's way.
 - **Ability** is also the Neural Handshake key (see [Hostile Takeover](hosts.md#the-neural-handshake)).
 - In a cockpit, **Drive** is the frame's own move; see [Each frame's own move](mecha.md#each-frames-own-move).
 - If **Ability** and **Sprint** share a key, a jar without Telekinesis, and a body with no active gene, take the press
-  as a sprint. The first time the key does both, a line says so, once.
+  as a sprint. A message appears the first time the key does both.
 
 ## Vanilla keys in the mod's forms
 

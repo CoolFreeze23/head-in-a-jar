@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Use an adjacent source. A Galvanic Pile gives 20 FE/t. Add a Leyden Jar for reserves.$(br2)In your body? Set your head on it from the satchel.$(br2)$(o)DOLORES says to wipe the jar.$()",
+      "text": "Use an adjacent source. A Galvanic Pile gives 20 FE/t. Add a Leyden Jar for reserves.$(br2)In your body? Use the satchel to put your head on the Dock.$(br2)$(o)DOLORES says to wipe the jar.$()",
       "title": "Feed the Dock"
     }
   ]

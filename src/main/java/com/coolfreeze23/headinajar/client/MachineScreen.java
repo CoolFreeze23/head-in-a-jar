@@ -2,6 +2,8 @@ package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,10 +12,7 @@ import net.minecraft.world.inventory.Slot;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * The shared machine screen, drawn without a texture: a grey panel, slot frames, an energy bar on the left,
- * fluid gauges and a progress arrow, all read from the menu's synced numbers.
- */
+/** Each machine has its own faceplate. Synced menu values drive the instruments and input hints. */
 public class MachineScreen<M extends MachineMenu> extends AbstractContainerScreen<M> {
     /** A vertical gauge: data index, capacity, colour, and a tooltip key taking the amount and capacity. */
     public record Gauge(int x, int y, int w, int h, int index, int capacity, int scale, int color, String key) {
@@ -23,20 +22,25 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
     public record Arrow(int x, int y, int index, int max) {
     }
 
+    private record StatusLine(int x, int y, String key, int[] indexes) {}
+    private record WrappedLine(int x, int y, int width, String key) {}
+    private record MenuButton(int x, int y, int width, int height, String key, int id) {}
+
+    private final ResourceLocation panel;
     private final List<Gauge> gauges = new ArrayList<>();
     private final List<Arrow> arrows = new ArrayList<>();
-    private final List<String[]> lines = new ArrayList<>();
-    /** Lines wrapped to a width: x, y, width and the translation key. */
-    private final List<String[]> wrapped = new ArrayList<>();
+    private final List<StatusLine> lines = new ArrayList<>();
+    private final List<WrappedLine> wrapped = new ArrayList<>();
+    private final List<MenuButton> buttons = new ArrayList<>();
     private boolean inventoryLabel = true;
-    private final List<int[]> buttons = new ArrayList<>();
-    private final List<String> buttonKeys = new ArrayList<>();
 
     public MachineScreen(M menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 166;
-        inventoryLabelY = imageHeight - 94;
+        panel = ConsoleArt.panel(BuiltInRegistries.MENU.getKey(menu.getType()).getPath());
+        titleLabelY = 5;
+        inventoryLabelY = 74;
     }
 
     public MachineScreen<M> hideInventoryLabel() {
@@ -67,17 +71,13 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
 
     /** A status line at (x, y): translation key and the data indexes passed to it. */
     public MachineScreen<M> line(int x, int y, String key, int... indexes) {
-        String[] row = new String[2 + indexes.length];
-        row[0] = x + "," + y;
-        row[1] = key;
-        for (int i = 0; i < indexes.length; i++) row[2 + i] = String.valueOf(indexes[i]);
-        lines.add(row);
+        lines.add(new StatusLine(x, y, key, indexes.clone()));
         return this;
     }
 
     /** A line of text at (x, y) wrapped to {@code width} pixels, one line under the other (for text that differs in length by language). */
     public MachineScreen<M> wrappedLine(int x, int y, int width, String key) {
-        wrapped.add(new String[]{String.valueOf(x), String.valueOf(y), String.valueOf(width), key});
+        wrapped.add(new WrappedLine(x, y, width, key));
         return this;
     }
 
@@ -89,84 +89,102 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
 
     /** A button that sends menu button {@code id}. */
     public MachineScreen<M> button(int x, int y, int w, int h, String key, int id) {
-        buttons.add(new int[]{x, y, w, h, id});
-        buttonKeys.add(key);
+        buttons.add(new MenuButton(x, y, w, h, key, id));
         return this;
+    }
+
+    protected int panelTop(int centeredTop) {
+        return centeredTop;
     }
 
     @Override
     protected void init() {
         super.init();
-        for (int i = 0; i < buttons.size(); i++) {
-            int[] b = buttons.get(i);
-            int id = b[4];
-            addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable(buttonKeys.get(i)),
-                    btn -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id)).bounds(leftPos + b[0], topPos + b[1], b[2], b[3]).build());
+        topPos = panelTop(topPos);
+        for (MenuButton button : buttons) {
+            addRenderableWidget(new ConsoleButton(leftPos + button.x, topPos + button.y, button.width, button.height,
+                    Component.translatable(button.key), btn -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button.id),
+                    button == buttons.getFirst()));
         }
     }
 
-    @Override
-    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+    // The Directory takes the whole panel, without a machine or player inventory underneath.
+    void drawPanel(GuiGraphics g) {
         int x = leftPos, y = topPos;
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
         g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFFFFFFF);
         g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, 0xFF555555);
         g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFFC6C6C6);
+    }
+
+    /** The coordinates are the top left of the 16x16 item, inside the frame. */
+    static void drawSlotFrame(GuiGraphics g, int sx, int sy) {
+        g.fill(sx - 1, sy - 1, sx + 17, sy + 17, 0xFF373737);
+        g.fill(sx, sy, sx + 17, sy + 17, 0xFFFFFFFF);
+        g.fill(sx, sy, sx + 16, sy + 16, 0xFF8B8B8B);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        int x = leftPos, y = topPos;
+        g.blit(panel, x, y, 0, 0, imageWidth, imageHeight);
         for (Slot slot : menu.slots) {
-            int sx = x + slot.x, sy = y + slot.y;
-            g.fill(sx - 1, sy - 1, sx + 17, sy + 17, 0xFF373737);
-            g.fill(sx, sy, sx + 17, sy + 17, 0xFFFFFFFF);
-            g.fill(sx, sy, sx + 16, sy + 16, 0xFF8B8B8B);
+            if (!(slot instanceof MachineMenu.MachineSlot)) break;
+            if (slot.hasItem()) continue;
+            ConsoleArt.Socket stencil = ConsoleArt.input(menu, slot.index);
+            if (stencil != null) stencil.draw(g, x + slot.x, y + slot.y);
         }
         for (Gauge gauge : gauges) {
-            int gx = x + gauge.x, gy = y + gauge.y;
-            g.fill(gx - 1, gy - 1, gx + gauge.w + 1, gy + gauge.h + 1, 0xFF373737);
-            g.fill(gx, gy, gx + gauge.w, gy + gauge.h, 0xFF26323A);
-            long amount = (long) menu.data(gauge.index) * gauge.scale;
-            int filled = (int) Math.min(gauge.h, amount * gauge.h / Math.max(1, gauge.capacity));
-            g.fill(gx, gy + gauge.h - filled, gx + gauge.w, gy + gauge.h, gauge.color);
+            int fill = Math.clamp(shownAmount(gauge) * gauge.h / Math.max(1, gauge.capacity), 0, gauge.h);
+            ConsoleArt.gauge(g, x + gauge.x, y + gauge.y, gauge.w, gauge.h, fill, gauge.color);
+            if (gauge.w >= 12 && minecraft.level != null && menu.statusIndex() >= 0
+                    && menu.data(menu.statusIndex()) == MachineMenu.RUNNING) {
+                ConsoleMotion.bubble(g, x + gauge.x + 5, y + gauge.y + gauge.h - 2, fill - 3, minecraft.level.getGameTime());
+            }
         }
+        ConsoleMotion.machine(g, menu, x, y);
         for (Arrow arrow : arrows) {
-            int ax = x + arrow.x, ay = y + arrow.y;
-            g.fill(ax, ay + 3, ax + 22, ay + 8, 0xFF8B8B8B);
             int max = arrow.max < 0 ? menu.data(-1 - arrow.max) : arrow.max;
-            int filled = max <= 0 ? 0 : Math.min(22, 22 * menu.data(arrow.index) / max);
-            g.fill(ax, ay + 3, ax + filled, ay + 8, 0xFF55C060);
-            for (int i = 0; i < 5; i++) g.fill(ax + 22 + i, ay + i, ax + 23 + i, ay + 11 - i, filled >= 22 ? 0xFF55C060 : 0xFF8B8B8B);
+            ConsoleArt.progress(g, x + arrow.x, y + arrow.y, menu.data(arrow.index), max);
+        }
+    }
+
+    protected long shownAmount(Gauge gauge) {
+        return (long) menu.data(gauge.index) * gauge.scale;
+    }
+
+    /** A pause reason replaces the title when the two labels would overlap. */
+    final void drawMachineTitle(GuiGraphics g, Component name, int status) {
+        Component why = status > 0 && status < MachineMenu.STALLS.length
+                ? Component.translatable("gui.headinajar.stall." + MachineMenu.STALLS[status]) : null;
+        int whyX = why == null ? 0 : imageWidth - 7 - font.width(why);
+        if (why != null && titleLabelX + font.width(name) + 6 > whyX) {
+            drawFitted(g, why, titleLabelX, titleLabelY, imageWidth - 16, 0x902020);
+        } else {
+            drawFitted(g, name, titleLabelX, titleLabelY, imageWidth - 16, 0x3D3332);
+            if (why != null) g.drawString(font, why, whyX, titleLabelY, 0x902020, false);
         }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        // a paused machine says why, top right, opposite its name; when the two don't fit side by side (a long name, or
-        // Portuguese), the reason takes the name's place while the machine is paused
         int status = menu.statusIndex() < 0 ? 0 : menu.data(menu.statusIndex());
-        Component why = status > 0 && status < MachineMenu.STALLS.length
-                ? Component.translatable("gui.headinajar.stall." + MachineMenu.STALLS[status]) : null;
-        int whyX = why == null ? 0 : imageWidth - 7 - font.width(why);
-        if (why != null && titleLabelX + font.width(title) + 6 > whyX) {
-            g.drawString(font, why, titleLabelX, titleLabelY, 0x902020, false);
-        } else {
-            g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
-            if (why != null) g.drawString(font, why, whyX, titleLabelY, 0x902020, false);
-        }
+        drawMachineTitle(g, title, status);
         // One action in place of "Inventory". The mixer gauges and slot borders extend through row 73.
         Component step = MachineHelp.next(menu, status);
         if (step != null) drawFitted(g, step, 8, 74, imageWidth - 16, 0x204D45);
         else if (inventoryLabel) g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
-        for (String[] row : wrapped) {
-            int x = Integer.parseInt(row[0]), y = Integer.parseInt(row[1]);
-            for (var part : font.split(Component.translatable(row[3]), Integer.parseInt(row[2]))) {
-                g.drawString(font, part, x, y, 0x404040, false);
+        for (WrappedLine row : wrapped) {
+            int y = row.y;
+            for (var part : font.split(Component.translatable(row.key), row.width)) {
+                g.drawString(font, part, row.x, y, 0x404040, false);
                 y += font.lineHeight + 1;
             }
         }
-        for (String[] row : lines) {
-            String[] xy = row[0].split(",");
-            Object[] args = new Object[row.length - 2];
-            for (int i = 2; i < row.length; i++) args[i - 2] = menu.data(Integer.parseInt(row[i]));
-            int x = Integer.parseInt(xy[0]);
-            drawFitted(g, Component.translatable(row[1], args), x, Integer.parseInt(xy[1]), imageWidth - x - 6, 0x404040);
+        for (StatusLine row : lines) {
+            Object[] args = new Object[row.indexes.length];
+            for (int i = 0; i < args.length; i++) args[i] = menu.data(row.indexes[i]);
+            drawFitted(g, Component.translatable(row.key, args), row.x, row.y, imageWidth - row.x - 6, 0x404040);
         }
     }
 
@@ -175,7 +193,8 @@ public class MachineScreen<M extends MachineMenu> extends AbstractContainerScree
         float scale = Math.min(1f, (float) width / Math.max(1, font.width(text)));
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        g.pose().scale(scale, scale, 1);
+        // Keep the full seven-pixel letter height when a translation runs slightly wide.
+        g.pose().scale(scale, scale >= 0.8f ? 1 : scale, 1);
         g.drawString(font, text, 0, 0, color, false);
         g.pose().popPose();
     }

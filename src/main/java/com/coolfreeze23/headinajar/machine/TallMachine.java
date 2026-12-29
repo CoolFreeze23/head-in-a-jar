@@ -8,13 +8,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A machine drawn taller than a block. It takes the cell above as a hidden {@code machine_top}, which passes clicks,
- * collision, hoppers, pipes and cables through to it (the door's pattern: one item, nothing assembled). Shapes are
- * declared for the machine facing north and turned with it.
+ * The upper {@code machine_top} cell forwards clicks and automation to the base. Define each shape facing north
+ * and rotate it with the machine.
  */
 public interface TallMachine {
     /** The machine's body above its own cell, in the top cell's coordinates (0-16), facing north. */
@@ -29,7 +29,7 @@ public interface TallMachine {
     /** Which upper half the top cell draws. */
     MachineTopBlock.Kind topKind();
 
-    /** The top cell's state for the machine state {@code lower}: kind, facing, and its saline level if it has one. */
+    /** Mirror the machine type, facing and any indicators drawn in the top cell. */
     static BlockState topState(BlockState lower) {
         BlockState top = ModRegistry.MACHINE_TOP.get().defaultBlockState();
         if (!(lower.getBlock() instanceof TallMachine machine)) return top;
@@ -37,14 +37,13 @@ public interface TallMachine {
         // what the upper half shows: the properties the top cell shares with the machine, by name
         for (var p : lower.getProperties()) {
             String name = p.getName();
-            if ((name.equals("saline") || name.equals("broth") || name.equals("serum") || name.equals("level")) && p instanceof net.minecraft.world.level.block.state.properties.IntegerProperty level) {
+            if ((name.equals("saline") || name.equals("broth") || name.equals("serum") || name.equals("level"))
+                    && p instanceof IntegerProperty level) {
                 top = top.setValue(MachineTopBlock.SALINE, Math.min(7, lower.getValue(level)));
             } else if (p == MachineLamp.LAMP && machine.lampAbove()) {
                 top = top.setValue(MachineTopBlock.LAMP, lower.getValue(MachineLamp.LAMP));
-            } else if (name.equals("stab") && p instanceof net.minecraft.world.level.block.state.properties.IntegerProperty stab) {
-                top = top.setValue(MachineTopBlock.STAB, Math.min(2, lower.getValue(stab)));
-            } else if (name.equals("counter") && p instanceof net.minecraft.world.level.block.state.properties.IntegerProperty rolling) {
-                top = top.setValue(MachineTopBlock.STAB, Math.min(2, lower.getValue(rolling)));
+            } else if ((name.equals("stab") || name.equals("counter")) && p instanceof IntegerProperty indicator) {
+                top = top.setValue(MachineTopBlock.STAB, Math.min(2, lower.getValue(indicator)));
             }
         }
         return top;

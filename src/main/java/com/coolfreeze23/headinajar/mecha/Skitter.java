@@ -8,7 +8,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.MoverType;
@@ -19,16 +18,11 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Skitter's Dragline, on the drive key: a press fires the company's hi-vis safety line from the line gun at the
- * block the pilot looks at, within 24 blocks; from the fire clip's tick 9 the machine hangs from it. Held, the reel
- * winds the line in (up a drop, across a gap, along the ground); the jump key held while hanging pays it out (the
- * rappel); let go, the brake holds and the machine swings under the anchor. A tap of the drive key cuts the line (on its
- * cut clip's tick 4). On the ground or a wall the line trails, paid out and taken up as the machine goes.
- * <p>
- * Server-authoritative: the moments, the anchor, the length and what the reel does are synced on the entity. The line
- * itself holds the machine where the machine is moved (its pilot's client, {@link #hold}), so the swing is never undone
- * by the server's zeroed motion. A press it can't honour (venting, no power, nothing to fix to) plays the refusal clip
- * and says why once. Nothing is saved: a line in use is let go when the session ends.
+ * The Dragline anchors at the aimed block on the fire clip's contact tick. Hold drive to reel in, hold jump to
+ * rappel or tap drive to cut. The brake holds the line at rest.
+ *
+ * <p>The server syncs the anchor, length, reel state and timing. Apply {@link #hold} on the pilot's client
+ * where movement runs, so a server motion reset cannot cancel the swing. Lines expire with the session.
  */
 public final class Skitter {
     /** Kinds of the synced moment. */
@@ -37,7 +31,7 @@ public final class Skitter {
     public static final int SLACK = 0, REEL = 1, RAPPEL = 2, HANG = 3;
     /** The clips' lengths and their moments: the line leaves the gun on the fire's tick 9, the cutter snaps on the cut's 4. */
     public static final int FIRE_TICKS = 18, LINE_OUT = 9, CUT_TICKS = 16, CUT_AT = 4, REFUSED_TICKS = 30;
-    /** A press released within this many ticks is a tap (it cuts); held longer, the reel winds in. */
+    /** Release before this tick to cut an attached line. Hold through it to start reeling. */
     public static final int TAP = 6;
     /**
      * Reach of the line gun, the longest and shortest line (wound fully in, the cage and the jar on it stay clear of the

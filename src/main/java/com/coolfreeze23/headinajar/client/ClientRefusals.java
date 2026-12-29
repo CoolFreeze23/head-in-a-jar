@@ -17,10 +17,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The client twin of {@link Refusals}. Input the client cancels itself (a bare jar's clicks) is sent to the server as a
- * refusal request, so the line, the sound for bystanders and the jar's Nudge all come from one place. A press repeated
- * while the key is held (attack on a block fires every tick) asks once. Lines from the server show on the action bar,
- * and over the open screen, which hides the action bar.
+ * Routes cancelled input to {@link Refusals} once per press. The server coordinates the response,
+ * bystander sound and jar nudge. Repeat the message over an open screen because it hides the action bar.
  */
 public final class ClientRefusals {
     private static final int SHOWN_TICKS = 60;

@@ -4,8 +4,7 @@
 
 [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Damaged machines show their dents from every side, the Assembly Gantry's arm welds each part as it lands, and the
-jar's screen gets out of your way.
+Dents show from every side of a damaged machine. The Assembly Gantry welds each part as it lands, and the jar’s gauges leave more of your view clear.
 
 <img src="../../images/gantry_build.gif" width="600" alt="From the front-right, a Bulwark unfolds itself on the Assembly Gantry's turntable while the Gantry's arm reaches in to weld each part home; the turntable turns it round and it stands finished">
 
@@ -37,7 +36,7 @@ jar's screen gets out of your way.
 ## Updating
 
 - Worlds from 0.5.2 load as they are.
-- 0.5.2 and 0.5.3 connect to each other, either way round.
+- Clients and servers on 0.5.2 and 0.5.3 can connect in either direction.
 
 <details><summary>Full details</summary>
 

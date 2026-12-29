@@ -22,7 +22,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,29 +36,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.leave;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The machine kit and the first three machines on it: the hidden top cell (placing, the refusal under a ceiling, a
- * hopper through it, breaking either half, an old placement with none), the lamp and levels and their hold, the update
- * tag, the openers count with two players, the collection flag, the brown-out, the refusal, and each machine's job
- * producing what it produced before at the same cost and time. Clicks go through the game's own use and break paths.
+ * Check machine placement and top cells, hopper access, update tags, screen use, power loss and
+ * job costs. Block interactions and breaks go through the game's own handlers.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MachineLineGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void leave(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-    }
 
     /** A right-click on a face of this block with what is in the main hand, as the client sends it. */
     private static void use(GameTestHelper h, ServerPlayer p, BlockPos pos, Direction face) {
@@ -88,7 +75,7 @@ public class MachineLineGameTests {
         m.items().setStackInSlot(SalineMixerBlockEntity.SLOT_REDSTONE, new ItemStack(Items.REDSTONE));
     }
 
-    // --- the top cell -----------------------------------------------------------------------------------------
+    // The top cell
 
     @GameTest(template = "platform", batch = "machine_line")
     public static void placingPutsTheTopAndACeilingRefuses(GameTestHelper h) {
@@ -283,7 +270,7 @@ public class MachineLineGameTests {
         h.succeed();
     }
 
-    // --- lamp, levels, update tag -------------------------------------------------------------------------------
+    // Lamp, levels, update tag
 
     @GameTest(template = "platform", batch = "machine_line", timeoutTicks = 120)
     public static void levelsFollowTheTankAndHold(GameTestHelper h) {
@@ -332,7 +319,7 @@ public class MachineLineGameTests {
         });
     }
 
-    // --- the screen, the flag -----------------------------------------------------------------------------------
+    // The screen, the flag
 
     @GameTest(template = "platform", batch = "machine_line", timeoutTicks = 60)
     public static void theHatchCountsTwoPlayers(GameTestHelper h) {
@@ -377,7 +364,7 @@ public class MachineLineGameTests {
         });
     }
 
-    // --- brown-out, refusal --------------------------------------------------------------------------------------
+    // Brown-out, refusal
 
     @GameTest(template = "platform", batch = "machine_line", timeoutTicks = 200)
     public static void aBrownOutSlowsTheMixerAndTheLampSaysSo(GameTestHelper h) {
@@ -419,7 +406,7 @@ public class MachineLineGameTests {
         });
     }
 
-    // --- the jobs, unchanged ---------------------------------------------------------------------------------------
+    // The jobs, unchanged
 
     @GameTest(template = "platform", batch = "machine_line", timeoutTicks = 260)
     public static void theJobsMakeWhatTheyMadeAtTheSameCostAndTime(GameTestHelper h) {
@@ -471,7 +458,7 @@ public class MachineLineGameTests {
         h.succeed();
     }
 
-    // --- batch two: the Life Support Cradle, the Body Printer, the Gene Splicer ------------------------------------
+    // Life Support Cradle, Body Printer and Gene Splicer
 
     /** A Cradle saved before it was an armchair, with a head docked in a Compact jar: the head is still there, and shown. */
     @GameTest(template = "platform", batch = "machine_line", timeoutTicks = 40)
@@ -612,7 +599,7 @@ public class MachineLineGameTests {
         });
     }
 
-    // --- the silent cases, and batch three ---------------------------------------------------------------------
+    // Machine feedback and interaction results
 
     /** Cooked beef at the Pile is refused, naming what it burns; another meat in the slot is refused too, nothing fed. */
     @GameTest(template = "platform", batch = "machine_line")
@@ -632,7 +619,7 @@ public class MachineLineGameTests {
         h.assertValueEqual(beef, "pile.not_fuel", "cooked beef");
         h.assertValueEqual(eye, "pile.full", "a spider eye on rotten flesh");
         h.assertValueEqual(eyes, 2, "spider eyes kept");
-        h.assertValueEqual(pile.fuel().getStackInSlot(0).getCount(), 3, "the slot");
+        h.assertValueEqual(pile.fuel().getStackInSlot(0).getCount(), 3, "Pile fuel count after rejecting the spider eyes");
         h.succeed();
     }
 
@@ -766,7 +753,7 @@ public class MachineLineGameTests {
                 p.getMainHandItem().onItemUseFirst(ctx);
             }
             leave(h, p);
-            h.assertValueEqual(sender.target(), h.absolutePos(b), "the link");
+            h.assertValueEqual(sender.target(), h.absolutePos(b), "The sender should target the receiving Tesla Node");
             h.assertValueEqual(receiver.source(), h.absolutePos(a), "the receiver's sender");
         });
         h.runAfterDelay(7, () -> {
@@ -834,8 +821,8 @@ public class MachineLineGameTests {
             boolean kept = rig.energy().getEnergyStored() == 20_000 && !rig.items().getStackInSlot(0).isEmpty();
             boolean cancelled = rig.kit().since(LabMachines.InjectionRig.EV_CANCEL, h.getLevel().getGameTime()) < 10;
             leave(h, p);
-            h.assertTrue(cancelled, "no cancel");
-            h.assertTrue(kept, "something was spent");
+            h.assertTrue(cancelled, "The rig did not signal cancellation when the patient moved");
+            h.assertTrue(kept, "Cancelling the injection should preserve the cassette and all 20,000 FE");
             h.assertValueEqual(lamp(h, FLOOR), MachineLamp.FAULT, "the lamp after a cancel");
             h.succeed();
         });

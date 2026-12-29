@@ -42,7 +42,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -58,13 +57,16 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.4, Rust-Proofing, Retirement, the Pension and the Mascot (4.6, 4.7), with the supplier's copper golem and its
- * statues: the release's proofs 2 (a golem retires and keeps its file through mining and placing the statue) and 3
- * (unloaded golems catch up on reload without paying three pensions), and each rule. Registered only when every new
- * arrival is (as {@link SuppliedGameTests} is), so a game without them runs exactly the old suite. Dawns are had by
- * setting the clock's last dawn back, never by moving the world's time. {@code platform}: 15 x 6 x 15, the floor's top
- * at helper y 1.
+ * Checks Rust-Proofing, Retirement, pensions and the Mascot with the supplier's copper golems (0.8.4).
+ * Mining and placing a statue must preserve the employee's file. A golem may catch up on weathering
+ * after a reload, but the clock should pay only one pension for the current dawn.
+ * <p>
+ * Like {@link SuppliedGameTests}, these cases require every new arrival. They simulate dawn by changing
+ * the clock's last recorded dawn, leaving world time alone. The {@code platform} floor is at helper y 1.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -99,15 +101,6 @@ public class SuppliedRetirementGameTests {
 
     private static <T extends Comparable<T>> BlockState with(BlockState state, Property<T> p, String value) {
         return state.setValue(p, p.getValue(value).orElseThrow(() -> new GameTestAssertException("no pose " + value)));
-    }
-
-    /** A Time Clock of {@code owner}'s, powered (the Redstone shift runs). */
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
     }
 
     /** Hired by the Lanyard (the real path) onto the clock, paid ahead, standing still, at this grade. */
@@ -150,11 +143,6 @@ public class SuppliedRetirementGameTests {
     private static Retiree retireeAt(GameTestHelper h, BlockPos rel) {
         BlockEntity be = StatueFiles.statue(h.getLevel(), h.absolutePos(rel));
         return StatueFiles.retiree(be);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static void use(ServerPlayer p, GameTestHelper h, ItemStack stack, BlockPos abs) {

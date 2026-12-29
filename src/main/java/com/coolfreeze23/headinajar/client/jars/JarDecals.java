@@ -16,15 +16,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 0.8.3: marks on the outside of a jarred head's glass, drawn by the plinth's renderer after the jar, in the jar's own
- * space (its base at the origin, y up, front -Z, in blocks): each a single quad a quarter pixel off the glass, its texels the
- * jar's own (1.3 px across and 1.1 px up on the wide jar, as the glass is drawn).
- * <ul>
- *     <li>The Cure's splat: an 8x8 snowball splat on the face of the glass the snowball came from, in three frames
- *     over 5 seconds (fresh 0-1.5 s, slumping 1.5-3.25 s, a ring 3.25-5 s), the last second fading out.</li>
- *     <li>The Warm Glass: the happy ghast's breath fogging the front glass in front of its smile, swelling and fading
- *     once every 3 seconds (the Cradle's breath), the only jar that fogs from the inside.</li>
- * </ul>
+ * Draws a snowball splat or breath fog in jar space, with the base at the origin, Y up and the front
+ * toward -Z. Offset decals a quarter pixel from the glass. The three splat frames span five seconds and
+ * fade during the last second. Breath follows the Cradle's three-second cycle.
  */
 public final class JarDecals {
     private JarDecals() {
@@ -72,7 +66,8 @@ public final class JarDecals {
                             PoseStack pose, MultiBufferSource buffers, int light, double now) {
         float w = compact ? 1.0f : 1.3f, t = compact ? 1.0f : 1.1f, half = compact ? 5.0f : 6.5f;
         if (warm(type)) {
-            double p = Math.floorMod((long) Math.floor(now), (long) BREATH_CYCLE) + (now - Math.floor(now));
+            double tick = Math.floor(now);
+            double p = Math.floorMod((long) tick, (long) BREATH_CYCLE) + (now - tick);
             float a = breath(p);
             // in front of the smile: centred, its middle 6 texels up the glass
             if (a > 0.01f) quad(pose, buffers.getBuffer(RenderType.entityTranslucent(BREATH)), light, 0, half, w, t, 6.0f, 8, 6, a);

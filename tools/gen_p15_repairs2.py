@@ -40,10 +40,10 @@ LANG = [
     # %2$s the Head Satchel, %3$s the Relay Mast)
     ('hud.headinajar.packet_lost', 'CLICK LOST', 'CLIQUE PERDIDO'),
     ('hud.headinajar.packet_loss.why', 'Link at %1$s%%: some clicks get lost. Get closer to your head, or build a %3$s.',
-     'Link em %1$s%%: alguns cliques se perdem. Chegue perto da cabeça ou construa um %3$s.'),
+     'Sinal em %1$s%%. Alguns cliques se perdem. Aproxime-se da cabeça ou faça um %3$s.'),
     # the Galvanic Pile: how much went in (%1$s count, %2$s item, %3$s its FE, %4$s FE still to burn in all)
-    ('message.headinajar.pile_fed', '%1$s %2$s in: %3$s FE. %4$s FE to burn in all.',
-     '%1$s %2$s dentro: %3$s FE. %4$s FE para queimar no total.'),
+    ('message.headinajar.pile_fed', 'Added %1$s %2$s for %3$s FE. Fuel total: %4$s FE.',
+     '%1$s × %2$s rendem %3$s FE. Total: %4$s FE.'),
     # its status: %1$s/%2$s the buffer (empty while it burns: it passes power straight on), %3$s fuel, %4$s FE to come
     ('message.headinajar.pile_status_burning', 'Galvanic Pile: %1$s/%2$s FE, %3$s fuel, %4$s FE to come. It feeds what it touches.',
      'Pilha Galvânica: %1$s/%2$s FE, %3$s combustível, %4$s FE por vir. Alimenta o que ela toca.'),
@@ -51,26 +51,26 @@ LANG = [
     ('message.headinajar.pile_status_empty', 'Galvanic Pile: %1$s/%2$s FE, no fuel. Feed it %3$s, %4$s or raw meat.',
      'Pilha Galvânica: %1$s/%2$s FE, sem combustível. Alimente com %3$s, %4$s ou carne crua.'),
     # tooltips: the facts a player needs while holding the block
-    ('tooltip.headinajar.pile.what', 'Burns meat into power for the machines it touches.',
-     'Queima carne e dá energia às máquinas que ela toca.'),
+    ('tooltip.headinajar.pile.what', 'Burns meat to power adjacent machines.',
+     'Queima carne para alimentar as máquinas ao lado.'),
     # %1$s rotten flesh %2$s FE, %3$s spider eye %4$s FE, raw meat %5$s FE
     ('tooltip.headinajar.pile.fuels', '%1$s %2$s FE, %3$s %4$s FE, raw meat or fish %5$s FE each',
      '%1$s %2$s FE, %3$s %4$s FE, carne ou peixe cru %5$s FE cada'),
     # %1$s the Separation Chair, %2$s its FE, %3$s how many of %4$s rotten flesh
     ('tooltip.headinajar.pile.operation', 'One %1$s operation takes %2$s FE: %3$s %4$s.',
      'Uma operação na %1$s gasta %2$s FE: %3$s %4$s.'),
-    ('tooltip.headinajar.gantry.pad', 'The mecha is built standing on top of the Gantry: the Gantry is the pad.',
-     'O mecha é montado em cima do pórtico: o próprio pórtico é a plataforma.'),
-    ('tooltip.headinajar.gantry.cost', 'Assemble takes %s FE from the power beside it.',
-     'Montar gasta %s FE da energia ao lado dele.'),
+    ('tooltip.headinajar.gantry.pad', 'Keep the top of the Gantry clear. The mecha stands there.',
+     'Deixe o topo do Pórtico livre. O mecha fica em pé ali.'),
+    ('tooltip.headinajar.gantry.cost', 'Assembly draws %s FE from an adjacent power source.',
+     'A montagem consome %s FE de uma fonte junto ao Pórtico.'),
     # %s the Head Satchel
-    ('tooltip.headinajar.dock.how', 'Charges a jar standing on it, or your head set down on it from a %s.',
-     'Carrega um pote em cima dela, ou sua cabeça posta nela pela %s.'),
+    ('tooltip.headinajar.dock.how', 'Stand on the Dock as a jar or use a %s to set your head on it.',
+     'Suba na Base com o pote ou, no controle do corpo, use a %s para colocar a cabeça nela.'),
     # %s Cranial Saline
-    ('tooltip.headinajar.cradle.how', 'Keeps a docked head topped up with charge and %s.',
-     'Mantém a cabeça no berço abastecida de carga e %s.'),
+    ('tooltip.headinajar.cradle.how', 'Recharges a docked head and replenishes its %s.',
+     'Recarrega a cabeça no Berço e repõe o %s.'),
     # %s the Galvanic Pile
-    ('tooltip.headinajar.fed_by', 'Needs power: put a %s beside it.', 'Precisa de energia: coloque uma %s ao lado.'),
+    ('tooltip.headinajar.fed_by', 'Place a %s beside it for power.', 'Ponha uma %s ao lado para fornecer energia.'),
 ]
 
 

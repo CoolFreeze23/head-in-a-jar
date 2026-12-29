@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Como pote, use o chassi no chão. Robôs vêm em sincronia, não apodrecem e usam 3 FE/t do pote.$(br2)$(l)Brutamontes$() Força e arremesso$(br)$(l)Rover$() Corre, 9 espaços$(br)$(l)Andador Aranha$() Escala e tece teias"
+      "text": "Ponha o chassi no chão. Como pote, use o casco. Robôs vêm em sincronia, não apodrecem e usam 3 FE/t do pote.$(br2)$(l)Brutamontes$() Força e arremesso$(br)$(l)Rover$() Corre, 9 espaços$(br)$(l)Andador Aranha$() Escala e tece teias"
     }
   ]
 }

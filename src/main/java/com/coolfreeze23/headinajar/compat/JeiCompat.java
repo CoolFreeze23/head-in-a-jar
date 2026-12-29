@@ -12,7 +12,7 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.Map;
 
-/** JEI: an information page for every machine and the items whose use isn't a crafting recipe. */
+/** Adds JEI information pages for machines and items whose use a crafting recipe cannot show. */
 @JeiPlugin
 public class JeiCompat implements IModPlugin {
     @Override

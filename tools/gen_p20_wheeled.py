@@ -27,7 +27,7 @@ REFUSALS = {
     'mecha.rush.venting': ('VENTING: right of way suspended. Wait for it to cool.',
                            'EXPELINDO CALOR: preferência suspensa. Espere esfriar.'),
     'mecha.rush.cooldown': ('COOLING DOWN: right of way again in %s s.', 'ESFRIANDO: preferência de novo em %s s.'),
-    'mecha.rush.busy': ('Right of way already asserted. Mind the road.', 'Preferência já afirmada. Olho na estrada.'),
+    'mecha.rush.busy': ('Right of way already asserted. Mind the road.', 'Você já tem preferência. Olho na estrada.'),
 }
 LINES = {
     'hud.headinajar.rush_hint': ('%s asserts right of way', '%s afirma a preferência'),

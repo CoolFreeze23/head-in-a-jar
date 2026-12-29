@@ -79,8 +79,9 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        int i = facingOf(state).get2DDataValue();
-        if (solid[i] == null) solid[i] = com.coolfreeze23.headinajar.machine.TallMachine.rotate(SOLID, facingOf(state));
+        var facing = facingOf(state);
+        int i = facing.get2DDataValue();
+        if (solid[i] == null) solid[i] = com.coolfreeze23.headinajar.machine.TallMachine.rotate(SOLID, facing);
         return solid[i];
     }
 
@@ -166,7 +167,7 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
         if (!(level.getBlockEntity(pos) instanceof LifeSupportCradleBlockEntity cradle)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         ServerPlayer server = (ServerPlayer) player;
-        // 0.8.3: a dried ghast in therapy has the seat; it says how far along it is, and no head is docked meanwhile
+        // A ghast or head in therapy has the seat. Report progress before offering to dock or undock.
         if (cradle.inTherapy()) {
             com.coolfreeze23.headinajar.airship.Therapy.status(server, cradle);
             return InteractionResult.CONSUME;
@@ -175,7 +176,7 @@ public class LifeSupportCradleBlock extends BaseEntityBlock implements com.coolf
         if (player.isShiftKeyDown() && com.coolfreeze23.headinajar.airship.Therapy.admitOwn(server, cradle)) return InteractionResult.CONSUME;
         Component satchel = Component.translatable("item.headinajar.head_satchel");
         boolean wasEmpty = cradle.isEmpty();
-        if (cradle.isEmpty()) {
+        if (wasEmpty) {
             if (FormActions.state(server).form() == com.coolfreeze23.headinajar.form.Form.JAR) {
                 // a jar climbs in: sitting in the Cradle, a swap leaves the head docked here
                 if (!climbIn(server, pos)) Refusals.deny(server, Refuser.at(cradle), "cradle.blocked");

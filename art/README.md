@@ -120,8 +120,7 @@ pixel row. It is mirrored under `art/textures/`: `art/textures/block/foo.txt` ma
 - Lines starting with `#` are comments. Files and folders whose names start with `_` are never built;
   `art/textures/_templates/` holds commented examples of each kind.
 
-The compiler is deterministic: there is no randomness anywhere in it, and the same map and palette always give
-the same bytes.
+The same map and palette always produce identical bytes.
 
 ## Commands
 
@@ -142,5 +141,4 @@ All commands are `python tools/tex/tex.py <command>`.
 ## Painting by hand
 
 Paint the PNG, then run `tex.py adopt` on it. From then on the PNG is the source; delete its map or rename it to
-start with `_` if you want to keep it for reference. Variants of a painted texture (another paint colour, an
-on and off state) are best made as an exact colour swap between two ramps of the palette.
+start with `_` if you want to keep it for reference. To make variants such as a second paint colour or an on/off pair, swap one palette ramp for another.

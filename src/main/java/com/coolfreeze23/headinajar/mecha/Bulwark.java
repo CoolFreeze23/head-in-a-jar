@@ -29,17 +29,12 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
- * The Bulwark's Heavy Lifting, on the drive key, decided on the server. A press with empty fists grabs what stands
- * within reach ahead (a creature up to a horse's size, or a loose block by the Telekinesis rules); the fists close on
- * it at the grab clip's tick 10 and lift it overhead, and from then on its position is set every tick on the fists above
- * the jar, in the pilot's own view (never by a saved no-gravity flag, so whatever ends the hold leaves something that
- * simply falls). A press while holding throws it along the pilot's look at the throw clip's tick 6, faster the lighter it
- * is; a press looking down sets it on the ground in front. A load is never carried into a roof: the grab is refused
- * without room overhead for it, and a carried load meeting a low ceiling is let go with a line. Every refused press plays the refused grab (the fists close on air and the machine shrugs) and says why.
- * <p>
- * The load is put where it belongs after its own tick (an entity-tick listener), so whatever its own tick did (gravity,
- * its AI's steps) never shows: the position sent to every client is the hold's. A lifted block is a plain falling
- * block kept from landing, so whatever ends the hold leaves an ordinary falling block that lands as one.
+ * Server-side Heavy Lifting. Check reach and overhead clearance before grabbing a creature or loose block. The
+ * clip's contact tick starts the hold. A second press throws along the pilot's look or sets the load down when
+ * aiming low.
+ *
+ * <p>Reposition the load after its own tick so clients see the final grip position. Leave saved gravity flags
+ * untouched. When released, a lifted block resumes falling normally.
  */
 public final class Bulwark {
     /** Server: which machine holds which load (looked up after each entity's own tick). */
@@ -73,7 +68,7 @@ public final class Bulwark {
     /** The throw ({@code throw_high}) releases at 6 and ends at 19. */
     public static final int REFUSED_TICKS = 26, THROW_RELEASE = 6, THROW_TICKS = 19, SET_TICKS = 10;
     /**
-     * FE: a grab, each tick of holding, a throw (on a 300 kFE battery: 600 grabs, 400 throws, 50 minutes of holding
+     * FE: a grab, each tick of holding, a throw (on a 300 kFE battery: 600 grabs, 400 throws, 25 minutes of holding
      * with the 5 FE idle drain). Heat: a throw. A refused press costs nothing.
      */
     public static final int GRAB_FE = 500, HOLD_FE = 5, THROW_FE = 750;
@@ -123,7 +118,6 @@ public final class Bulwark {
         return lifts(m) && (m.heldId() >= 0 || into(m, now) >= 0);
     }
 
-    /** The machine plants its feet while it reaches, throws or sets down (it may turn and walk again after). */
     /** While the fists reach for a load (before they close), the body still comes round to the pilot's look. */
     public static boolean turnsToGrab(MechaEntity m) {
         if (!lifts(m) || (m.liftAt() & 3) != GRAB) return false;
@@ -131,14 +125,13 @@ public final class Bulwark {
         return t >= 0 && t < GRAB_CLOSE;
     }
 
+    /** The machine plants its feet while it reaches, throws or sets down (it may turn and walk again after). */
     public static boolean rooted(MechaEntity m) {
         if (!lifts(m)) return false;
         double t = into(m, m.level().getGameTime());
         if (t < 0) return false;
         return (m.liftAt() & 3) != REFUSED || t < GRAB_LIFT;
     }
-
-    // --- the drive key ------------------------------------------------------------------------------------------
 
     /** The pilot pressed (true) or let go of the drive key. Only the press acts, and every press answers. */
     public static void input(ServerPlayer pilot, boolean held) {
@@ -277,8 +270,6 @@ public final class Bulwark {
         return NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, block, player)).isCanceled() ? "tk.protected" : null;
     }
 
-    // --- every server tick ----------------------------------------------------------------------------------------
-
     public static void serverTick(MechaEntity m) {
         if (!lifts(m)) return;
         long now = m.level().getGameTime();
@@ -294,8 +285,7 @@ public final class Bulwark {
         }
         if (m.heldId() < 0) return;
         Entity load = m.level().getEntity(m.heldId());
-        if (load == null || !load.isAlive() || load.isRemoved() || load.level() != m.level() || pilot == null || load.isPassenger()
-                || load.distanceToSqr(m) > 64 || m.isDeadOrDying()) {
+        if (lostLoad(m, pilot, load)) {
             release(m, null);
             return;
         }
@@ -311,6 +301,12 @@ public final class Bulwark {
         }
         place(m, load, feet(m, load, now, m.liftFrom));
         m.spend(HOLD_FE);
+    }
+
+    /** Both the fists and talons release a lost load before checking clearance or power. */
+    static boolean lostLoad(MechaEntity m, Player pilot, Entity load) {
+        return load == null || !load.isAlive() || load.isRemoved() || load.level() != m.level() || pilot == null
+                || load.isPassenger() || load.distanceToSqr(m) > 64 || m.isDeadOrDying();
     }
 
     /** The grab clip's tick 10: the fists close on what they reached for, if it is still there. */
@@ -363,7 +359,7 @@ public final class Bulwark {
         return Mth.clamp(1.5 / Math.sqrt(weight(load)), 0.5, 1.6);
     }
 
-    /** The throw's release (tick 11): along the pilot's look, a little up, faster the lighter the load. */
+    /** The throw's release (tick {@value #THROW_RELEASE}): along the pilot's look, a little up, faster the lighter the load. */
     static void throwLoad(MechaEntity m, Player pilot) {
         if (m.heldId() < 0) return;
         Entity load = m.level().getEntity(m.heldId());
@@ -416,8 +412,6 @@ public final class Bulwark {
         load.hurtMarked = true;
     }
 
-    // --- where the load is ----------------------------------------------------------------------------------------
-
     /** A model point (pixels) in the world, turned by the machine's body yaw. */
     static Vec3 world(MechaEntity m, Vec3 px) {
         Vec3 fwd = forward(m.yBodyRot);
@@ -465,7 +459,13 @@ public final class Bulwark {
 
     /** Puts the load there, crosswise to the machine, still and not falling. */
     public static void place(MechaEntity m, Entity load, Vec3 at) {
-        float yaw = m.yBodyRot + 90;
+        holdAt(load, at, m.yBodyRot + 90);
+        // a held block is never let land or time out
+        if (load instanceof FallingBlockEntity block) block.time = 1;
+    }
+
+    /** Keep the load still at the chosen grip point. A player moves by teleport and keeps control of their view. */
+    static void holdAt(Entity load, Vec3 at, float yaw) {
         load.setDeltaMovement(Vec3.ZERO);
         load.fallDistance = 0;
         if (load instanceof ServerPlayer sp && sp.connection != null) {
@@ -479,8 +479,6 @@ public final class Bulwark {
             }
         }
         if (load instanceof Mob mob && !mob.level().isClientSide) mob.getNavigation().stop();
-        // a held block is never let land or time out
-        if (load instanceof FallingBlockEntity block) block.time = 1;
     }
 
     static void dust(MechaEntity m, Vec3 at, int count) {

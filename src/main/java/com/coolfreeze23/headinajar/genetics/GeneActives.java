@@ -62,11 +62,9 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * The 0.6.2 active genes (Phase, Snow Pounce, Tongue, Spit Gland, Fang Line, Levitation Bolt) and the two heavy
- * passives that act on the world (Bulldoze, Weeping Glands). Numbers in {@link GeneNumbers}.
- * <p>
- * "You", for a gene: the body that carries it, and the jar riding it or piloting it. Every blow, fang and bullet these
- * genes make touches another player only where the server allows PvP; the spit never hurts a player at all.
+ * Handle active gene actions and the world effects of Bulldoze and Weeping Glands.
+ * A mounted jar and the body it controls count as one actor. Respect server PvP rules for
+ * attacks against players. Spit never damages a player. See {@link GeneNumbers} for tuning.
  */
 public final class GeneActives {
     /** What {@link #fire} answers for a gene that is not one of these. */
@@ -84,17 +82,32 @@ public final class GeneActives {
     /** The ballistic leap's flight time: this plus a tick per block, at most {@link #POUNCE_FLIGHT_MAX}. */
     private static final int POUNCE_FLIGHT = 6, POUNCE_FLIGHT_MAX = 16;
 
-    /** Snow Pounce: the bodies in the air, {start, landed at (-1 until then)}. */
-    private static final Map<Entity, long[]> POUNCING = new WeakHashMap<>();
-    /** Spit Gland: a creature spat at, {calm until, cannot be calmed again until, the body it was calmed from}. */
-    private static final Map<Entity, long[]> CALM = new WeakHashMap<>();
+    private static final class Pounce {
+        final long startedAt;
+        long landedAt = -1;
+
+        Pounce(long startedAt) {
+            this.startedAt = startedAt;
+        }
+    }
+
+    private record Calm(long calmUntil, long immuneUntil, int bodyId) {
+    }
+
+    private static final class PersonalSpace {
+        long ticksInFront;
+        long lastSpit = -GeneNumbers.SPIT_PERSONAL_EVERY;
+    }
+
+    /** Keep a landing briefly so the fall event still sees it. */
+    private static final Map<Entity, Pounce> POUNCING = new WeakHashMap<>();
+    private static final Map<Entity, Calm> CALM = new WeakHashMap<>();
     /** Levitation Bolt: creatures a bolt of ours just hit, with the game time, whose Levitation is trimmed. */
     private static final Map<Entity, Long> TRIM = new WeakHashMap<>();
     /** Bulldoze: where each carrier was at its last tick, and when it last said the claim line. */
     private static final Map<Entity, Vec3> LAST_AT = new WeakHashMap<>();
     private static final Map<Entity, Long> BULLDOZE_SAID = new WeakHashMap<>();
-    /** Personal Space: {ticks a player has stood in front, game time of the last such spit}. */
-    private static final Map<Entity, long[]> PERSONAL = new WeakHashMap<>();
+    private static final Map<Entity, PersonalSpace> PERSONAL = new WeakHashMap<>();
 
     private GeneActives() {
     }
@@ -115,7 +128,7 @@ public final class GeneActives {
 
     /** The server's tick of a body whose genes work. */
     static void serverTick(LivingEntity e, ServerLevel level) {
-        long[] pounce = POUNCING.get(e);
+        Pounce pounce = POUNCING.get(e);
         if (pounce != null) pounceTick(e, level, pounce);
         if (GeneEffects.has(e, Gene.BULLDOZE)) bulldoze(e, level);
         else LAST_AT.remove(e);
@@ -168,8 +181,9 @@ public final class GeneActives {
         return body instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(body);
     }
 
-    private static Entity mover(LivingEntity body) {
-        return body.getVehicle() != null ? body.getVehicle() : body;
+    static Entity mover(LivingEntity body) {
+        Entity vehicle = body.getVehicle();
+        return vehicle != null ? vehicle : body;
     }
 
     private static void mark(Entity made, LivingEntity body) {
@@ -274,7 +288,7 @@ public final class GeneActives {
         }
         mover.setOnGround(false);
         mover.fallDistance = 0;
-        POUNCING.put(body, new long[]{level.getGameTime(), -1});
+        POUNCING.put(body, new Pounce(level.getGameTime()));
         level.playSound(null, body.getX(), body.getY(), body.getZ(), GeneSounds.POUNCE.get(), SoundSource.PLAYERS, 1, 1);
         return null;
     }
@@ -306,22 +320,22 @@ public final class GeneActives {
         return mover.level().getBlockState(below).getBlock().getFriction() * 0.91;
     }
 
-    private static void pounceTick(LivingEntity e, ServerLevel level, long[] pounce) {
+    private static void pounceTick(LivingEntity e, ServerLevel level, Pounce pounce) {
         long now = level.getGameTime();
-        if (pounce[1] >= 0) {
+        if (pounce.landedAt >= 0) {
             // landed: kept a few ticks so the fall that comes with the landing does not hurt
-            if (now - pounce[1] > 5) POUNCING.remove(e);
+            if (now - pounce.landedAt > 5) POUNCING.remove(e);
             return;
         }
-        if (now - pounce[0] < 3) return;
+        if (now - pounce.startedAt < 3) return;
         Entity mover = mover(e);
-        if (mover.onGround() || mover.isInWater() || now - pounce[0] > POUNCE_LONGEST) land(e, level);
+        if (mover.onGround() || mover.isInWater() || now - pounce.startedAt > POUNCE_LONGEST) land(e, level);
     }
 
     /** The pounce lands: what is within the splash takes its damage, is knocked back and slowed. Returns how many. */
     public static int land(LivingEntity body, ServerLevel level) {
-        long[] pounce = POUNCING.computeIfAbsent(body, k -> new long[]{level.getGameTime(), -1});
-        pounce[1] = level.getGameTime();
+        Pounce pounce = POUNCING.computeIfAbsent(body, k -> new Pounce(level.getGameTime()));
+        pounce.landedAt = level.getGameTime();
         Entity mover = mover(body);
         mover.fallDistance = 0;
         float damage = GeneNumbers.POUNCE_DAMAGE * GeneEffects.scale(body);
@@ -339,7 +353,7 @@ public final class GeneActives {
         return caught;
     }
 
-    /** Whether {@code body} is in the air from a pounce (no fall damage), for tests. */
+    /** Whether the pounce still protects this body from fall damage, including the landing grace period. */
     public static boolean pouncing(Entity body) {
         return POUNCING.containsKey(body);
     }
@@ -431,9 +445,9 @@ public final class GeneActives {
     /** A creature spat at by {@code body}: it loses interest for a while, unless it was calmed too recently. */
     public static void calm(Mob mob, LivingEntity body) {
         long now = mob.level().getGameTime();
-        long[] c = CALM.get(mob);
-        if (c != null && now < c[1]) return;
-        CALM.put(mob, new long[]{now + GeneNumbers.SPIT_CALM, now + GeneNumbers.SPIT_IMMUNE, body.getId()});
+        Calm c = CALM.get(mob);
+        if (c != null && now < c.immuneUntil()) return;
+        CALM.put(mob, new Calm(now + GeneNumbers.SPIT_CALM, now + GeneNumbers.SPIT_IMMUNE, body.getId()));
         if (you(body, mob.getTarget())) mob.setTarget(null);
         // a brain without the memory registered throws when asked for it: only a brain that holds one is asked
         var brain = mob.getBrain();
@@ -444,14 +458,14 @@ public final class GeneActives {
 
     /** Whether {@code mob} is calmed now (it will not take the body that spat at it as its target), for tests. */
     public static boolean calmed(Entity mob) {
-        long[] c = CALM.get(mob);
-        return c != null && mob.level().getGameTime() < c[0];
+        Calm c = CALM.get(mob);
+        return c != null && mob.level().getGameTime() < c.calmUntil();
     }
 
     /** Personal Space: a player who stands a block in front of a spitter for 5 s is spat at, harmlessly, once a minute. */
     private static void personalSpace(LivingEntity e, ServerLevel level) {
         long now = level.getGameTime();
-        long[] p = PERSONAL.computeIfAbsent(e, k -> new long[]{0, -GeneNumbers.SPIT_PERSONAL_EVERY});
+        PersonalSpace space = PERSONAL.computeIfAbsent(e, k -> new PersonalSpace());
         Vec3 look = e.getLookAngle().multiply(1, 0, 1);
         Player near = null;
         if (look.lengthSqr() > 1e-6) {
@@ -462,13 +476,13 @@ public final class GeneActives {
             }
         }
         if (near == null) {
-            p[0] = 0;
+            space.ticksInFront = 0;
             return;
         }
-        p[0] += 20;
-        if (p[0] >= GeneNumbers.SPIT_PERSONAL_TICKS && now - p[1] >= GeneNumbers.SPIT_PERSONAL_EVERY) {
-            p[0] = 0;
-            p[1] = now;
+        space.ticksInFront += 20;
+        if (space.ticksInFront >= GeneNumbers.SPIT_PERSONAL_TICKS && now - space.lastSpit >= GeneNumbers.SPIT_PERSONAL_EVERY) {
+            space.ticksInFront = 0;
+            space.lastSpit = now;
             LivingEntity aim = com.coolfreeze23.headinajar.host.Hosts.pilot(e) instanceof Player pilot ? pilot : e;
             spit(e, aim, level, near, true);
         }
@@ -537,7 +551,7 @@ public final class GeneActives {
                 level.addFreshEntity(fang);
                 return 1;
             }
-            pos = pos.below();
+            pos = below;
         } while (pos.getY() >= Mth.floor(minY) - 1);
         return 0;
     }
@@ -696,9 +710,9 @@ public final class GeneActives {
         /** A creature spat at does not take you back as its target while it is calm. */
         @SubscribeEvent
         public static void target(LivingChangeTargetEvent event) {
-            long[] c = CALM.get(event.getEntity());
-            if (c == null || event.getNewAboutToBeSetTarget() == null || event.getEntity().level().getGameTime() >= c[0]) return;
-            Entity body = event.getEntity().level().getEntity((int) c[2]);
+            Calm c = CALM.get(event.getEntity());
+            if (c == null || event.getNewAboutToBeSetTarget() == null || event.getEntity().level().getGameTime() >= c.calmUntil()) return;
+            Entity body = event.getEntity().level().getEntity(c.bodyId());
             if (body != null && you(body, event.getNewAboutToBeSetTarget())) event.setCanceled(true);
         }
 

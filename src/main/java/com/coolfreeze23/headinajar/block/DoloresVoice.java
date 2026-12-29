@@ -37,6 +37,7 @@ import java.util.TreeMap;
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class DoloresVoice {
     public static final String EN = "en", PT = "pt", BOTH = "";
+    static final java.util.List<String> LANGUAGES = java.util.List.of(EN, PT);
 
     /** A line: whether the patient hears a muffled copy, and how long it is heard, in ticks, per language. */
     public record Line(String id, boolean muffled, int enTicks, int ptTicks) {
@@ -85,7 +86,7 @@ public final class DoloresVoice {
 
     static {
         for (Line line : LINES.values()) {
-            for (String lang : new String[]{EN, PT}) {
+            for (String lang : LANGUAGES) {
                 register("dolores." + lang + "." + line.id());
                 if (line.muffled()) register("dolores." + lang + "." + line.id() + ".muffled");
             }

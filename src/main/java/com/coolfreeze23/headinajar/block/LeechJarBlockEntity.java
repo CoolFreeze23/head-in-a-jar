@@ -21,8 +21,8 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * A jar of leeches for mob farms: every 30 s it takes a small, low-quality blood sample from a creature standing on or
- * beside it (never players, bosses or the bloodless). Holds nine samples; use it to empty it.
+ * The Leech Jar stores up to nine blood samples. Every 30 seconds it checks for an eligible adjacent head before
+ * trying nearby creatures. It skips players, thick-skinned species and bloodless creatures.
  */
 public class LeechJarBlockEntity extends BlockEntity implements HasItems, com.coolfreeze23.headinajar.machine.KitMachine,
         software.bernie.geckolib.animatable.GeoBlockEntity {
@@ -77,12 +77,14 @@ public class LeechJarBlockEntity extends BlockEntity implements HasItems, com.co
         jar.full = count >= jar.items.getSlots();
         jar.kit.level(LeechJarBlock.SAMPLES, (count + 2) / 3);
         // beside a head it cannot draw (bloodless, or too thick a hide) with nothing else to farm, it waits
-        boolean stuck = jar.side < 0 && jar.timer % 20 == 0 ? HeadDonor.leechRefusal(level, pos) != null : jar.stuck && jar.side < 0;
-        jar.stuck = stuck;
-        jar.kit.tick(jar.full || stuck ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT : com.coolfreeze23.headinajar.machine.MachineLamp.READY, false, false, 0);
+        if (jar.side >= 0) jar.stuck = false;
+        else if (jar.timer % 20 == 0) jar.stuck = HeadDonor.leechRefusal(level, pos) != null;
+        jar.kit.tick(jar.full || jar.stuck ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT : com.coolfreeze23.headinajar.machine.MachineLamp.READY, false, false, 0);
     }
 
-    /** What could be sampled: a living, bloody creature that is not a player. */
+    /**
+     * Eligible living donors must have blood and lack the {@link BloodType#THICK_HIDE} tag. Players are excluded.
+     */
     private static boolean sampleable(LivingEntity e) {
         return e.isAlive() && !(e instanceof Player) && !e.getType().is(BloodType.THICK_HIDE) && !BloodType.of(e).bloodless;
     }
@@ -156,12 +158,12 @@ public class LeechJarBlockEntity extends BlockEntity implements HasItems, com.co
         wasFull = full;
         if (side >= 0) {
             // the side in the machine's own frame (quarter turns clockwise from its front: 1 its right, +X)
-            int local = Math.floorMod(Math.floorMod(side - 2, 4) - turns(), 4);
+            int local = Math.floorMod(side - 2 - turns(), 4);
             float target = 90 * local;
             float err = net.minecraft.util.Mth.wrapDegrees(target - carrier);
             carrier += Math.abs(err) < 0.05f ? err : err * 0.15f;
         }
-        if (level != null && level.getGameTime() % SCAN == 0) hat = butcherBeside();
+        if (now % SCAN == 0) hat = butcherBeside();
     }
 
     /** A Butcher's head on an Employee Mount facing this jar (as the server's staff rule counts it). */
@@ -175,9 +177,7 @@ public class LeechJarBlockEntity extends BlockEntity implements HasItems, com.co
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override
@@ -220,8 +220,8 @@ public class LeechJarBlockEntity extends BlockEntity implements HasItems, com.co
 
     /** One feeding: returns whether a sample was taken. */
     public boolean feed(Level level) {
-        // a placed head touching the jar gives once a day, on the first feeding it can (the Living Library); the rest
-        // of the day the jar farms creatures as it always did
+        // A neighbouring head can donate once a day.
+        // Fall back to living creatures when no head is eligible.
         JarredHeadBlockEntity head = level instanceof net.minecraft.server.level.ServerLevel server ? HeadDonor.leechable(server, worldPosition) : null;
         if (head != null) {
             for (int i = 0; i < items.getSlots(); i++) {

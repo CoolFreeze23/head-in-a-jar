@@ -21,10 +21,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * One of the company ghast's looks: a GeckoLib model (art/entity/ghast_looks/, exported by the generator) drawn as
- * GeckoLib's own renderer draws it, with no animatable and no controller: the look's motion is code, applied through
- * a hook on the pose by bone (as the Golden Parachute is drawn, {@code client.Parachute}). The pose it is drawn in is
- * y up with the look's front toward -Z, 16 px to a block.
+ * Draws a GeckoLib attachment with an optional per-bone pose hook. The caller supplies a Y-up pose
+ * facing -Z at 16 pixels per block. The exported models live in {@code art/entity/ghast_looks/}.
  */
 public final class GeoPiece {
     /** Extra transforms by bone, applied after the bone's own (in its parent's frame, about the bone's pivot). */
@@ -69,20 +67,20 @@ public final class GeoPiece {
         pose.popPose();
     }
 
-    /** One cube, as GeckoLib's own renderer draws it. */
-    static void cube(PoseStack pose, GeoCube cube, VertexConsumer vc, int light, int overlay, int colour) {
+    /** Draws a single cube in the current bone frame, including GeckoLib's flat-face normal correction. */
+    public static void cube(PoseStack pose, GeoCube cube, VertexConsumer vc, int light, int overlay, int colour) {
         pose.pushPose();
         RenderUtil.translateToPivotPoint(pose, cube);
         RenderUtil.rotateMatrixAroundCube(pose, cube);
         RenderUtil.translateAwayFromPivotPoint(pose, cube);
         Matrix3f normalPose = pose.last().normal();
-        Matrix4f posePose = new Matrix4f(pose.last().pose());
+        Matrix4f positionMatrix = new Matrix4f(pose.last().pose());
         for (GeoQuad quad : cube.quads()) {
             if (quad == null) continue;
             Vector3f normal = normalPose.transform(new Vector3f(quad.normal()));
             RenderUtil.fixInvertedFlatCube(cube, normal);
             for (GeoVertex vertex : quad.vertices()) {
-                Vector4f p = posePose.transform(new Vector4f(vertex.position().x(), vertex.position().y(), vertex.position().z(), 1));
+                Vector4f p = positionMatrix.transform(new Vector4f(vertex.position().x(), vertex.position().y(), vertex.position().z(), 1));
                 vc.addVertex(p.x(), p.y(), p.z(), colour, vertex.texU(), vertex.texV(), overlay, light, normal.x(), normal.y(), normal.z());
             }
         }

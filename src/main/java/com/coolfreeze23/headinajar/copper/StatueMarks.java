@@ -74,12 +74,15 @@ public final class StatueMarks {
     public static void changed(ServerLevel level, BlockPos pos) {
         BlockEntity be = StatueFiles.statue(level, pos);
         CopperMarks.Mark plain = be == null ? null : mark(level, be, null);
-        HISTORY.add(pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + (plain == null ? CopperMarks.NONE : plain.kind()) + " " + (plain == null ? 0 : plain.bits()));
+        int kind = plain == null ? CopperMarks.NONE : plain.kind();
+        int bits = plain == null ? 0 : plain.bits();
+        HISTORY.add(pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + kind + " " + bits);
         if (HISTORY.size() > 256) HISTORY.remove(0);
         for (ServerPlayer player : level.getChunkSource().chunkMap.getPlayers(new ChunkPos(pos), false)) {
             if (!CopperMarks.hears(player)) continue;
             CopperMarks.Mark m = be == null ? null : mark(level, be, player);
-            PacketDistributor.sendToPlayer(player, new CopperMarks.Shown(CopperMarks.Shown.CHANGES, List.of(m == null ? CopperMarks.Mark.none(pos) : m)));
+            if (m == null) m = CopperMarks.Mark.none(pos);
+            PacketDistributor.sendToPlayer(player, new CopperMarks.Shown(CopperMarks.Shown.CHANGES, List.of(m)));
         }
     }
 }

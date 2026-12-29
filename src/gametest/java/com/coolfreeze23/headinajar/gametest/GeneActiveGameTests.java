@@ -11,7 +11,6 @@ import com.coolfreeze23.headinajar.genetics.GeneActives;
 import com.coolfreeze23.headinajar.genetics.GeneEffects;
 import com.coolfreeze23.headinajar.genetics.GeneNumbers;
 import com.coolfreeze23.headinajar.genetics.Genetics;
-import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.Chimera;
@@ -43,10 +42,8 @@ import net.minecraft.world.entity.projectile.ShulkerBullet;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -58,43 +55,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.rolls;
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.serum;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The 0.6.2 actives (Phase, Snow Pounce, Tongue, Spit Gland, Fang Line, Levitation Bolt) and the two heavy passives
- * (Bulldoze, Weeping Glands): each fires, sets its cooldown and refuses with its line; the numbers the plan names; the
- * Chimera's Graft leaving load 4 and up alone; every one of the eight on a cow host for 200 ticks.
+ * Exercise the six active genes, Bulldoze and Weeping Glands. Check targeting, cooldowns, refusals,
+ * Chimera heat and graft restrictions, then run each gene on a cow host for 200 ticks.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GeneActiveGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A random source whose float rolls are always {@code roll} (no rejection at 0.5). */
-    private static LegacyRandomSource rolls(float roll) {
-        return new LegacyRandomSource(1) {
-            @Override
-            public float nextFloat() {
-                return roll;
-            }
-        };
-    }
-
-    private static Serum serum(Gene... genes) {
-        return new Serum(java.util.Arrays.stream(genes).map(g -> new Serum.Entry(g, 1f)).toList(), 100);
-    }
 
     private static void give(GameTestHelper h, LivingEntity body, Genetics.Target target, Gene... genes) {
         h.assertTrue(Genetics.inject(body, serum(genes), target, rolls(0.5f)) == Genetics.Result.OK, "setup: the serum did not go in " + List.of(genes));
@@ -150,7 +123,7 @@ public class GeneActiveGameTests {
         return GeneEffects.fire(body, aim, 0);
     }
 
-    // --- Phase -------------------------------------------------------------------------------------------------------
+    // Phase
 
     /**
      * A cow host phases south through two blocks of stone into the open beyond: 5 blocks, 2 health, a 6 s cooldown, the
@@ -190,7 +163,7 @@ public class GeneActiveGameTests {
         done(h, sawyer, p);
     }
 
-    // --- Snow Pounce -------------------------------------------------------------------------------------------------
+    // Snow Pounce
 
     /** A body pounces at the floor five blocks ahead: thrown up and forward, no fall damage meanwhile, 4 s cooldown (8 s by day in the open). */
     @GameTest(template = "platform")
@@ -283,7 +256,7 @@ public class GeneActiveGameTests {
         return out;
     }
 
-    // --- Tongue ------------------------------------------------------------------------------------------------------
+    // Tongue
 
     /** The tongue brings an item, pulls a chicken, eats a small magma cube into a froglight; refuses a cow and a colleague. */
     @GameTest(template = "platform", timeoutTicks = 60)
@@ -333,7 +306,7 @@ public class GeneActiveGameTests {
         });
     }
 
-    // --- Spit Gland --------------------------------------------------------------------------------------------------
+    // Spit Gland
 
     /** A husk spat at loses interest in you for 4 s; a second spit inside 12 s does not calm it again, so it comes back at 4 s. */
     @GameTest(template = "platform", timeoutTicks = 140)
@@ -348,7 +321,7 @@ public class GeneActiveGameTests {
         h.runAfterDelay(2, () -> {
             p.lookAt(EntityAnchorArgument.Anchor.EYES, husk.getBoundingBox().getCenter());
             t0[0] = h.getLevel().getGameTime();
-            h.assertTrue(fire(p, p) == null, "no spit");
+            h.assertTrue(fire(p, p) == null, "Spit Gland refused the first shot");
             h.assertTrue(GeneEffects.cooldown(p, 0) == GeneNumbers.SPIT_COOLDOWN, "cooldown " + GeneEffects.cooldown(p, 0));
         });
         h.runAfterDelay(12, () -> {
@@ -370,7 +343,7 @@ public class GeneActiveGameTests {
         });
     }
 
-    // --- Fang Line ---------------------------------------------------------------------------------------------------
+    // Fang Line
 
     /** A cow host casts eight fangs at a pig: 4.2 (a host's 70% of vanilla's 6), a 4 s cooldown; a blue sheep nearby turns red. */
     @GameTest(template = "platform", timeoutTicks = 60)
@@ -441,7 +414,7 @@ public class GeneActiveGameTests {
         });
     }
 
-    // --- Levitation Bolt ---------------------------------------------------------------------------------------------
+    // Levitation Bolt
 
     /** A host's bolt homes in on a pig: 4 damage and Levitation trimmed to 3 s; a 3 s cooldown; nothing aimed at is refused. */
     @GameTest(template = "platform", timeoutTicks = 120)
@@ -474,7 +447,7 @@ public class GeneActiveGameTests {
         });
     }
 
-    // --- Bulldoze ----------------------------------------------------------------------------------------------------
+    // Bulldoze
 
     /** A bulldozing host tramples a poppy and leaves; on claimed ground nothing breaks and the rider is told. Knockback on it is a third weaker. */
     @GameTest(template = "platform")
@@ -509,7 +482,7 @@ public class GeneActiveGameTests {
         done(h, sawyer, p);
     }
 
-    // --- Weeping Glands ----------------------------------------------------------------------------------------------
+    // Weeping Glands
 
     /** A weeping host drops a Ghast Tear at its feet when its 20 minutes are up, and sobs. */
     @GameTest(template = "platform")
@@ -529,7 +502,7 @@ public class GeneActiveGameTests {
         });
     }
 
-    // --- the Chimera's Graft -----------------------------------------------------------------------------------------
+    // The Chimera's Graft
 
     /** The Graft takes no gene of load 4 or more: a vex, an evoker, a shulker, a ravager and a ghast are refused as too heavy; a fox still gives Snow Pounce. */
     @GameTest(template = "platform")
@@ -563,7 +536,7 @@ public class GeneActiveGameTests {
         done(h, p);
     }
 
-    // --- every gene on a host ----------------------------------------------------------------------------------------
+    // Every gene on a host
 
     /** Each of the eight on its own cow host for 200 ticks, each fired once at tick 100 (no pilot): no error, every host alive. */
     @GameTest(template = "platform", timeoutTicks = 240)

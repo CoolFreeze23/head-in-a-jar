@@ -10,9 +10,8 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The tests of the supplied creatures (0.8.0). They are registered only when every new arrival is registered (a game
- * with the supplier, or a later game that has them itself), so a game without them runs exactly the old suite. On the
- * GameTest server, {@code -Psupplier} loads the supplier from {@code libs/}.
+ * The supplier suite runs when all new arrivals are registered. On the GameTest server,
+ * {@code -Psupplier} loads the supplier from {@code libs/}.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)

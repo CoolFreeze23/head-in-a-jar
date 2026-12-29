@@ -81,7 +81,10 @@ public final class RecordsClerk {
 
     /** Per head, not saved: filing progress (in passes), and its head's turn (dest, when to turn there, when to turn back). */
     private static final Map<JarredHeadBlockEntity, float[]> PROGRESS = new WeakHashMap<>();
-    private static final Map<JarredHeadBlockEntity, long[]> TURNS = new WeakHashMap<>();
+    private static final Map<JarredHeadBlockEntity, Turn> TURNS = new WeakHashMap<>();
+
+    private record Turn(long destination, long faceAt, long returnAt) {
+    }
 
     private RecordsClerk() {
     }
@@ -134,12 +137,12 @@ public final class RecordsClerk {
     /** Every server tick of a placed head (fed or not): its turn, and once a pass its weathering. */
     public static void tick(ServerLevel level, BlockPos pos, JarredHeadBlockEntity head, long now) {
         if (!is(head)) return;
-        long[] turn = TURNS.get(head);
+        Turn turn = TURNS.get(head);
         if (turn != null) {
-            if (turn[1] > 0 && now >= turn[1]) {
-                turn[1] = 0;
-                head.setHeard(BlockPos.of(turn[0]));
-            } else if (now >= turn[2]) {
+            if (turn.faceAt() > 0 && now >= turn.faceAt()) {
+                TURNS.put(head, new Turn(turn.destination(), 0, turn.returnAt()));
+                head.setHeard(BlockPos.of(turn.destination()));
+            } else if (now >= turn.returnAt()) {
                 TURNS.remove(head);
                 head.setHeard(null);
             }
@@ -257,8 +260,11 @@ public final class RecordsClerk {
                 any = true;
                 if (ItemStack.isSameItem(in, want)) holds = true;
             }
-            if (holds && ItemHandlerHelper.insertItem(s.items(), want.copy(), true).getCount() < want.getCount()) return s;
-            if (!any && empty == null && ItemHandlerHelper.insertItem(s.items(), want.copy(), true).getCount() < want.getCount()) empty = s;
+            // An empty destination is a fallback. A matching stack later in the search still wins.
+            if (!holds && (any || empty != null)) continue;
+            if (ItemHandlerHelper.insertItem(s.items(), want.copy(), true).getCount() >= want.getCount()) continue;
+            if (holds) return s;
+            empty = s;
         }
         return empty;
     }
@@ -267,7 +273,7 @@ public final class RecordsClerk {
         // the head looks at the chest it takes from, then at where it puts it, then back to the room
         long now = level.getGameTime();
         head.setHeard(from);
-        TURNS.put(head, new long[]{to.asLong(), now + TURN_TO_DEST, now + TURN_BACK});
+        TURNS.put(head, new Turn(to.asLong(), now + TURN_TO_DEST, now + TURN_BACK));
         Fx.send(level, Fx.of(Fx.CLERK_POST, Vec3.atCenterOf(from), Vec3.atCenterOf(to), -1, -1, BuiltInRegistries.ITEM.getId(what.getItem())));
         FILED.add(head.getBlockPos().toShortString() + "|" + BuiltInRegistries.ITEM.getKey(what.getItem()) + "|" + moved);
         while (FILED.size() > 64) FILED.remove(0);

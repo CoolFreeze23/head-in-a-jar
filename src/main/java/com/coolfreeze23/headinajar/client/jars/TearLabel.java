@@ -8,10 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * 0.8.3, Labelled Tears: a Ghast Tear the company made carries its donor (the tears' own data component,
- * {@code headinajar:tear_donor}), and wears a paper tag on a string to show it. The component is looked up by id, so
- * this reads it whoever registers it (and answers "no" when nothing does). Works without the supplier: the tear is
- * vanilla's.
+ * Checks the {@code headinajar:tear_donor} component by ID so labelled Ghast Tears work with any
+ * provider. A missing component leaves the tear unlabelled.
  */
 public final class TearLabel {
     private TearLabel() {

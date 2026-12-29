@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Encoste uma fonte na Base. A Pilha Galvânica dá 20 FE/t. Use a Garrafa de Leyden como reserva.$(br2)No corpo? Passe a cabeça da Bolsa de Cabeça para a Base.$(br2)$(o)DOLORES pede que seque o pote.$()",
+      "text": "Encoste uma fonte na Base. A Pilha Galvânica dá 20 FE/t. Use a Garrafa de Leyden como reserva.$(br2)No corpo? Use a bolsa para pôr a cabeça na Base.$(br2)$(o)DOLORES pede que seque o pote.$()",
       "title": "Alimente a Base"
     }
   ]

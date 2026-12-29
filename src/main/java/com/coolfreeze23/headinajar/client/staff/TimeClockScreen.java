@@ -34,14 +34,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
- * The Time Clock's screen ({@link TimeClockMenu}), drawn with fills in the house's grey: five tabs under the title (the
- * Roster, the Job Rack, the Pay Drawer, the Shifts, the Broth), the open one raised, and the player's inventory below on every tab.
- * Everything it shows is read from the menu each frame ({@code menu.roster}, the tab, the picked row); the screen keeps
- * only what is on screen: the scroll, and a name being typed.
+ * The Time Clock shows the Roster, Job Rack, Pay Drawer, Shifts and Broth above the player inventory.
+ * Read the active tab, roster and selected row from {@link TimeClockMenu} each frame.
+ * Keep scrolling and unfinished name edits local to the screen.
  */
 public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
     private static final String KEY = "gui.headinajar.time_clock.";
@@ -57,14 +55,16 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
     /** 0.7.2: the grade's mark at the name's end (the name gives up its room), and the Review and Promote buttons' width. */
     private static final int COL_GRADE = 62, GRADE_NAME_ROOM = 43, ICON_W = 16;
     /** The strike's lines in the Roster (0.7.2): red ink; the grade marks' brass and the tie's red. */
-    private static final int STRIKE = 0xA02020, DUE = 0x9A5A10, BRASS = 0xFFD99A35, BRASS_LIGHT = 0xFFF2C650, TIE = 0xFF7A1E1E;
+    private static final int STRIKE = 0xA02020, DUE = 0x804407, BRASS = 0xFFD99A35, BRASS_LIGHT = 0xFFF2C650, TIE = 0xFF7A1E1E;
     private static final int SCROLL_W = 3;
     /** The Broth tab (0.7.1): the tank's line and gauge, then six rows of canisters, each with its own small gauge. */
     private static final int BROTH_Y = BODY_Y + 4, GAUGE_Y = BROTH_Y + 11, GAUGE_H = 10, CAN_Y = GAUGE_Y + GAUGE_H + 4, CAN_ROWS = 6,
             CAN_GAUGE_X = 96, CAN_GAUGE_W = 40, CAN_GAUGE_H = 6;
     private static final int BROTH = 0xFFC89A48, BROTH_TOP = 0xFFE3BE72, DRY = 0xA03A2A;
     private static final int CAN = com.coolfreeze23.headinajar.staff.second.SecondeeData.CANISTER;
-    private static final int TEXT = 0x404040, FAINT = 0x8A8A8A, NOTE = 0x5A5A5A;
+    private static final int TEXT = 0x303432, FAINT = 0x57554B, NOTE = 0x514D41;
+    private static final int CASE_EDGE = 0xFF192B2C, ENAMEL = 0xFF284849, PAPER = 0xFFF4EACF, PAPER_LIGHT = 0xFFFFF7DF;
+    private static final int STRIPE = 0xFFE8DDC1, HOVER = 0xFFFFDEA0, SELECTED = 0xFFB2DCCE;
     private static final Pattern ARG = Pattern.compile("%(\\d+\\$)?s");
 
     private Button rename, recall, review, promote;
@@ -156,11 +156,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         review.setTooltip(Tooltip.create(reviewTip(row, career)));
         promote.active = career != null && career.grade() == com.coolfreeze23.headinajar.staff.Grades.TEAM_LEAD;
         promote.setTooltip(Tooltip.create(promoteTip(row, career)));
-        scroll = Math.max(0, Math.min(scroll, size(rows) - visibleRows()));
-    }
-
-    private int visibleRows() {
-        return ROWS;
+        scroll = Math.max(0, Math.min(scroll, size(rows) - ROWS));
     }
 
     @Override
@@ -281,9 +277,10 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
             int tab = menu.tab();
             if (!rows.isEmpty() && (tab == TimeClockMenu.ROSTER || tab == TimeClockMenu.SHIFTS)) {
                 int h = tab == TimeClockMenu.ROSTER ? ROW_H : SHIFT_H, x1 = listRight(rows);
-                if (size(rows) > visibleRows() && x >= x1 + 1 && x < X1 && y >= ROW_Y && y < ROW_Y + visibleRows() * h) {
+                int total = size(rows);
+                if (total > ROWS && x >= x1 + 1 && x < X1 && y >= ROW_Y && y < ROW_Y + ROWS * h) {
                     // the scroll bar's track pages up or down
-                    scroll += y < ROW_Y + thumbY(rows, h) ? -visibleRows() : visibleRows();
+                    scroll += y < ROW_Y + thumbY(h, ROWS, total, scroll) ? -ROWS : ROWS;
                     sync();
                     return true;
                 }
@@ -320,7 +317,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
                 return true;
             }
         }
-        if ((tab == TimeClockMenu.ROSTER || tab == TimeClockMenu.SHIFTS) && size(rows) > visibleRows() && sy != 0) {
+        if ((tab == TimeClockMenu.ROSTER || tab == TimeClockMenu.SHIFTS) && size(rows) > ROWS && sy != 0) {
             scroll += sy > 0 ? -1 : 1;
             sync();
             return true;
@@ -329,26 +326,26 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
     }
 
     private int listRight(List<ClockNet.Row> rows) {
-        return size(rows) > visibleRows() ? X1 - SCROLL_W - 2 : X1;
+        return size(rows) > ROWS ? X1 - SCROLL_W - 2 : X1;
     }
 
     /** The roster row under the pointer (panel px), or -1. */
     private int rowAt(List<ClockNet.Row> rows, int x, int y, int h, int x1) {
         if (x < X0 || x >= x1 || y < ROW_Y) return -1;
         int i = (y - ROW_Y) / h;
-        if (i >= visibleRows()) return -1;
+        if (i >= ROWS) return -1;
         int r = scroll + i;
         return r < rows.size() ? r : -1;
     }
 
-    private int thumbH(List<ClockNet.Row> rows, int h) {
-        int track = visibleRows() * h;
-        return Math.max(6, track * visibleRows() / size(rows));
+    private static int thumbHeight(int rowHeight, int visible, int total) {
+        return Math.max(6, visible * rowHeight * visible / total);
     }
 
-    private int thumbY(List<ClockNet.Row> rows, int h) {
-        int track = visibleRows() * h, room = size(rows) - visibleRows();
-        return room <= 0 ? 0 : (track - thumbH(rows, h)) * scroll / room;
+    /** Offset in the track for a list with more rows than fit on screen. */
+    private static int thumbY(int rowHeight, int visible, int total, int first) {
+        int travel = visible * rowHeight - thumbHeight(rowHeight, visible, total);
+        return travel * first / (total - visible);
     }
 
     /** The Shifts tab's three buttons on a row ending at x1: x and width of Day, Night, Redstone (panel px). */
@@ -378,27 +375,52 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        // the open tab's name top right, opposite the clock's; where the two do not fit side by side, the tab's alone
-        // 0.7.2: a striking site's clock says so where the tab's name was, on every tab
+        // A strike takes the tab's place on the header. Drop the title if the two labels won't fit.
         boolean striking = menu.career != null && menu.career.striking();
         Component tab = striking ? Component.translatable(KEY + "strike") : Component.translatable(KEY + TAB_KEYS[menu.tab()]);
+        int tabColor = striking ? 0xFFFFA293 : 0xFFFFD67E;
         int tabX = X1 - font.width(tab);
         if (titleLabelX + font.width(title) + 6 > tabX) {
-            g.drawString(font, cut(tab, X1 - X0), titleLabelX, titleLabelY, striking ? STRIKE : TEXT, false);
+            g.drawString(font, cut(tab, X1 - X0), titleLabelX, titleLabelY, tabColor, false);
         } else {
-            g.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
-            g.drawString(font, tab, tabX, titleLabelY, striking ? STRIKE : NOTE, false);
+            g.drawString(font, title, titleLabelX, titleLabelY, PAPER_LIGHT, false);
+            g.drawString(font, tab, tabX, titleLabelY, tabColor, false);
         }
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
+    }
+
+    /** The time card ends just below the roster buttons. Its punched edge stays outside the slot frames. */
+    private void timeCard(GuiGraphics g, int x, int y) {
+        int right = x + imageWidth, end = y + inventoryLabelY - 1;
+        g.fill(x, y, right, end + 1, CASE_EDGE);
+        g.fill(x + 1, y + 1, right - 1, end, 0xFF679489);
+        g.fill(x + 2, y + 2, right - 1, end, ENAMEL);
+        g.fill(x + 3, y + BODY_Y - 1, right - 3, end, CASE_EDGE);
+        g.fill(x + 4, y + BODY_Y, right - 4, end, PAPER_LIGHT);
+        g.fill(x + 4, y + BODY_Y + 1, right - 4, end, PAPER);
+        g.fill(x + X0 - 2, y + ROW_Y, x + X0 - 1, end, 0xFFDBB091);
+        for (int py = y + ROW_Y + 3; py + 3 < end; py += ROW_H) {
+            g.fill(x + 4, py, x + 6, py + 3, ENAMEL);
+        }
+        rivet(g, x + 3, y + 7);
+        rivet(g, right - 6, y + 7);
+    }
+
+    private static void rivet(GuiGraphics g, int x, int y) {
+        g.fill(x, y + 1, x + 3, y + 4, CASE_EDGE);
+        g.fill(x, y, x + 3, y + 3, BRASS);
+        g.fill(x, y, x + 2, y + 1, BRASS_LIGHT);
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFFFFFFF);
-        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, 0xFF555555);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFFC6C6C6);
+        int tray = y + inventoryLabelY;
+        g.fill(x, tray, x + imageWidth, y + imageHeight, 0xFF000000);
+        g.fill(x + 1, tray, x + imageWidth - 1, y + imageHeight - 1, 0xFFFFFFFF);
+        g.fill(x + 3, tray, x + imageWidth - 1, y + imageHeight - 1, 0xFF555555);
+        g.fill(x + 3, tray, x + imageWidth - 3, y + imageHeight - 3, 0xFFC6C6C6);
+        timeCard(g, x, y);
         tabs(g, mouseX - x, mouseY - y);
         for (Slot slot : menu.slots) {
             if (!slot.isActive()) continue;
@@ -423,25 +445,21 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         pose.popPose();
     }
 
-    /** Four flat tabs under the title; the open one raised and joined to the panel below, the rest set back. */
+    /** The active tab joins the panel below it. The others sit two pixels lower. */
     private void tabs(GuiGraphics g, int mx, int my) {
         int x = leftPos, y = topPos, open = menu.tab();
-        // the panel's edge under the tabs, broken where the open tab joins it
-        g.fill(x + 4, y + BODY_Y - 1, x + imageWidth - 4, y + BODY_Y, 0xFF555555);
-        g.fill(x + 4, y + BODY_Y, x + imageWidth - 4, y + BODY_Y + 1, 0xFFFFFFFF);
         for (int t = 0; t < TimeClockMenu.TABS; t++) {
             int tx = x + X0 + t * TAB_STEP, ty = y + TAB_Y;
             boolean up = t == open, hover = !up && mx >= X0 + t * TAB_STEP && mx < X0 + t * TAB_STEP + TAB_W && my >= TAB_Y && my < BODY_Y;
             if (up) {
-                g.fill(tx, ty, tx + TAB_W, y + BODY_Y + 1, 0xFF000000);
-                g.fill(tx + 1, ty + 1, tx + TAB_W - 1, y + BODY_Y + 1, 0xFFFFFFFF);
-                g.fill(tx + 3, ty + 3, tx + TAB_W - 1, y + BODY_Y + 1, 0xFF555555);
-                g.fill(tx + 3, ty + 3, tx + TAB_W - 3, y + BODY_Y + 1, 0xFFC6C6C6);
+                g.fill(tx, ty, tx + TAB_W, y + BODY_Y, CASE_EDGE);
+                g.fill(tx + 1, ty + 1, tx + TAB_W - 1, y + BODY_Y + 1, PAPER);
+                g.fill(tx + 1, ty + 1, tx + TAB_W - 1, ty + 3, BRASS);
                 g.renderItem(tabIcons[t], tx + (TAB_W - 16) / 2, ty + 1);
             } else {
-                g.fill(tx, ty + 2, tx + TAB_W, y + BODY_Y - 1, 0xFF373737);
-                g.fill(tx + 1, ty + 3, tx + TAB_W - 1, y + BODY_Y - 1, hover ? 0xFFB4B4B4 : 0xFF9C9C9C);
-                g.fill(tx + 1, ty + 3, tx + TAB_W - 1, ty + 4, hover ? 0xFFD0D0D0 : 0xFFB8B8B8);
+                g.fill(tx, ty + 2, tx + TAB_W, y + BODY_Y - 1, CASE_EDGE);
+                g.fill(tx + 1, ty + 3, tx + TAB_W - 1, y + BODY_Y - 1, hover ? HOVER : 0xFF77988F);
+                g.fill(tx + 1, ty + 3, tx + TAB_W - 1, ty + 4, hover ? PAPER_LIGHT : 0xFFA8C5B9);
                 g.renderItem(tabIcons[t], tx + (TAB_W - 16) / 2, ty + 2);
             }
         }
@@ -460,7 +478,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         }
         int x1 = listRight(rows), hovered = rowAt(rows, mx, my, ROW_H, x1);
         List<Component> strike = underLines(rows);
-        for (int i = 0; i < visibleRows() && scroll + i < rows.size() + strike.size(); i++) {
+        for (int i = 0; i < ROWS && scroll + i < rows.size() + strike.size(); i++) {
             int r = scroll + i, y = ROW_Y + i * ROW_H;
             if (r >= rows.size()) {
                 // the strike's section under the staff: its heading, then each striker's back pay (0.7.2)
@@ -468,7 +486,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
                 continue;
             }
             ClockNet.Row row = rows.get(r);
-            rowBand(g, r, y, ROW_H, x1, hovered);
+            rowBand(g, r, y, ROW_H, x1, hovered, r == menu.selected());
             boolean far = row.entity() < 0;
             int color = far ? FAINT : TEXT;
             ClockNet.CareerRow career = career(row);
@@ -482,7 +500,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
             Component status = due ? Component.translatable("staff.headinajar.review_due") : status(row);
             g.drawString(font, cut(status, x1 - COL_STATUS - 1), COL_STATUS, y + 1, due ? DUE : color, false);
         }
-        scrollBar(g, rows, ROW_H);
+        scrollBar(g, ROW_Y, ROW_H, ROWS, rows.size() + strike.size(), scroll);
     }
 
     private void shifts(GuiGraphics g, int mx, int my) {
@@ -497,10 +515,10 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         }
         int x1 = listRight(rows), hovered = rowAt(rows, mx, my, SHIFT_H, x1);
         int[] b = shiftButtons(x1);
-        for (int i = 0; i < visibleRows() && scroll + i < rows.size(); i++) {
+        for (int i = 0; i < ROWS && scroll + i < rows.size(); i++) {
             int r = scroll + i, y = ROW_Y + i * SHIFT_H;
             ClockNet.Row row = rows.get(r);
-            rowBand(g, r, y, SHIFT_H, x1, -1);
+            rowBand(g, r, y, SHIFT_H, x1, -1, r == menu.selected());
             boolean far = row.entity() < 0;
             icon(g, egg(row), X0, y + 1, far);
             g.drawString(font, cut(row.name(), b[0] - COL_NAME - 3), COL_NAME, y + 1, far ? FAINT : TEXT, false);
@@ -510,7 +528,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
                 smallButton(g, b[k * 2], y, b[k * 2 + 1], SHIFT_BUTTON_H, shiftName(k), on, dim, hover);
             }
         }
-        scrollBar(g, rows, SHIFT_H);
+        scrollBar(g, ROW_Y, SHIFT_H, ROWS, rows.size(), scroll);
     }
 
     private void rack(GuiGraphics g) {
@@ -583,8 +601,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         for (int i = 0; i < CAN_ROWS && brothScroll + i < places.size(); i++) {
             int place = places.get(brothScroll + i), y = CAN_Y + i * ROW_H, mB = menu.canister(place);
             ClockNet.Row row = rows.get(place);
-            if (brothScroll + i == hovered) g.fill(X0 - 1, y, right, y + ROW_H, 0xFFD6D6D6);
-            else if ((brothScroll + i) % 2 == 1) g.fill(X0 - 1, y, right, y + ROW_H, 0xFFBCBCBC);
+            rowBand(g, brothScroll + i, y, ROW_H, right, hovered, false);
             boolean far = row.entity() < 0;
             icon(g, egg(row), X0, y + 1, far);
             g.drawString(font, cut(row.name(), gaugeX - COL_NAME - 3), COL_NAME, y + 1, far ? FAINT : TEXT, false);
@@ -592,14 +609,7 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
             Component left = Component.translatable(KEY + "canister_mb", mB);
             g.drawString(font, left, right - font.width(left), y + 1, mB <= 0 ? DRY : TEXT, false);
         }
-        if (places.size() > CAN_ROWS) {
-            int x0 = X1 - SCROLL_W, track = CAN_ROWS * ROW_H, thumb = Math.max(6, track * CAN_ROWS / places.size());
-            int ty = CAN_Y + (track - thumb) * brothScroll / (places.size() - CAN_ROWS);
-            g.fill(x0 - 1, CAN_Y - 1, X1 + 1, CAN_Y + track + 1, 0xFF373737);
-            g.fill(x0, CAN_Y, X1, CAN_Y + track, 0xFF8B8B8B);
-            g.fill(x0, ty, X1, ty + thumb, 0xFFE0E0E0);
-            g.fill(x0 + 1, ty + 1, X1, ty + thumb, 0xFFAAAAAA);
-        }
+        scrollBar(g, CAN_Y, ROW_H, CAN_ROWS, places.size(), brothScroll);
     }
 
     /** A sunk gauge filled with broth to {@code amount} of {@code most}, with a mark each {@code every} (0: none). */
@@ -649,38 +659,40 @@ public class TimeClockScreen extends AbstractContainerScreen<TimeClockMenu> {
         return tip;
     }
 
-    /** A row's ground: striped, lighter under the pointer, blue when picked. */
-    private void rowBand(GuiGraphics g, int r, int y, int h, int x1, int hovered) {
-        int color = r == menu.selected() ? 0xFF93A9BF : r == hovered ? 0xFFD6D6D6 : r % 2 == 1 ? 0xFFBCBCBC : 0;
+    /** Only the roster and shifts use the menu's selected worker. Broth has its own row order. */
+    private static void rowBand(GuiGraphics g, int r, int y, int h, int x1, int hovered, boolean selected) {
+        int color = selected ? SELECTED : r == hovered ? HOVER : r % 2 == 1 ? STRIPE : 0;
         if (color != 0) g.fill(X0 - 1, y, x1, y + h, color);
+        if (selected) g.fill(X0 - 1, y, X0, y + h, ENAMEL);
     }
 
-    private void scrollBar(GuiGraphics g, List<ClockNet.Row> rows, int h) {
-        if (size(rows) <= visibleRows()) return;
-        int x0 = X1 - SCROLL_W, track = visibleRows() * h;
-        g.fill(x0 - 1, ROW_Y - 1, X1 + 1, ROW_Y + track + 1, 0xFF373737);
-        g.fill(x0, ROW_Y, X1, ROW_Y + track, 0xFF8B8B8B);
-        int ty = ROW_Y + thumbY(rows, h);
-        g.fill(x0, ty, X1, ty + thumbH(rows, h), 0xFFE0E0E0);
-        g.fill(x0 + 1, ty + 1, X1, ty + thumbH(rows, h), 0xFFAAAAAA);
+    private static void scrollBar(GuiGraphics g, int y, int rowHeight, int visible, int total, int first) {
+        if (total <= visible) return;
+        int x0 = X1 - SCROLL_W, track = visible * rowHeight;
+        int thumb = thumbHeight(rowHeight, visible, total);
+        int ty = y + thumbY(rowHeight, visible, total, first);
+        g.fill(x0 - 1, y - 1, X1 + 1, y + track + 1, CASE_EDGE);
+        g.fill(x0, y, X1, y + track, ENAMEL);
+        g.fill(x0, ty, X1, ty + thumb, BRASS_LIGHT);
+        g.fill(x0 + 1, ty + 1, X1, ty + thumb, BRASS);
     }
 
     /** A small flat button: raised, sunk when {@code on}, faded when {@code dim}. */
     private void smallButton(GuiGraphics g, int x, int y, int w, int h, Component label, boolean on, boolean dim, boolean hover) {
         g.fill(x, y, x + w, y + h, 0xFF373737);
         if (on) {
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF5E6E7E);
-            g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xFF404C58);
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF346761);
+            g.fill(x + 1, y + 1, x + w - 1, y + 2, CASE_EDGE);
         } else {
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, dim ? 0xFFB0B0B0 : hover ? 0xFFDADADA : 0xFFC6C6C6);
-            g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xFFF0F0F0);
-            g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, 0xFF8B8B8B);
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, dim ? 0xFFCDC9BE : hover ? HOVER : PAPER);
+            g.fill(x + 1, y + 1, x + w - 1, y + 2, PAPER_LIGHT);
+            g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, 0xFFAA9876);
         }
-        int color = on ? 0xFFFFFF : dim ? 0x7A7A7A : TEXT;
+        int color = on ? 0xFFFFFF : dim ? FAINT : TEXT;
         g.drawString(font, label, x + (w - font.width(label)) / 2, y + 1, color, false);
     }
 
-    /** Text wrapped across the panel from y, at most {@code lines} lines (the last cut with "..."). */
+    /** Wraps text across the panel starting at y, drawing at most {@code lines} lines. */
     private void wrapped(GuiGraphics g, Component text, int y, int lines) {
         List<FormattedCharSequence> split = font.split(text, X1 - X0);
         for (int i = 0; i < split.size() && i < lines; i++) {

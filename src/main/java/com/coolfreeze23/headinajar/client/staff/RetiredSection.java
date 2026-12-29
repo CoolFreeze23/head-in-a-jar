@@ -12,10 +12,8 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * The Roster's Retired section (0.8.4), under the staff and any strike: a heading, then a line for each retiree's statue
- * in the clock's site that the client was told of (its name for those allowed to see it, its grade, and whether its
- * pension is owed). Read from the copper marks the client already has, so nothing new crosses the network; a game
- * without the marks shows no section. The lines carry their own colour.
+ * Adds retirement rows below the roster and strike notices from copper marks already synced for the
+ * clock's site. Show names only when supplied. Omit the section if no retiree is visible.
  */
 public final class RetiredSection {
     static final int HEADING = 0x7A4A22, LINE = 0x5A5A5A, OWED = 0xA02020;

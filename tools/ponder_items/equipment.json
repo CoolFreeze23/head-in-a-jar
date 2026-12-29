@@ -1,10 +1,10 @@
 {
   "mecha_armor_plating": {
     "title": ["Setting armour thickness", "Ajuste da espessura da blindagem"],
-    "links": ["mecha_plating", "mecha_thorn_plating", "mecha_reactive_armour"],
+    "links": ["mecha_plating", "mecha_thorn_plating", "mecha_reactive_armour", "assembly_gantry"],
     "steps": [
-      ["minecraft:crafting_table", "mecha_plating", "show", "Place an iron block between two plates. Add three more plates in the row above.", "Ponha um bloco de ferro entre duas placas. Complete a fileira acima com mais três placas."],
-      ["assembly_gantry", "mecha_armor_plating", "equip", "Fit the armour in a grey Torso slot. Select that slot with the arrows.", "Encaixe a blindagem no espaço cinza de Torso. Selecione esse espaço com as setas."],
+      ["minecraft:crafting_table", "mecha_plating", "show", "Put an iron block between two Mecha Plating pieces. Add three plates above.", "Bloco de ferro entre duas Placas de Mecha. Acrescente três placas acima."],
+      ["assembly_gantry", "mecha_armor_plating", "equip", "Fit the armour in a grey Torso slot. Select that slot with the arrows.", "No Pórtico, instale a blindagem no Torso cinza. Selecione-a com as setas."],
       ["assembly_gantry", "mecha_armor_plating", "show", "Set Thickness with + or −. At 50% the armour cuts damage by 20%.", "Ajuste a Espessura com + ou −. Em 50%, a blindagem reduz o dano em 20%."],
       ["@mech", "mecha_armor_plating", "success", "Assemble the frame. The plates soften every hit without drawing power.", "Monte a estrutura. As placas reduzem o dano de cada golpe sem gastar energia."]
     ]
@@ -16,7 +16,7 @@
       ["minecraft:crafting_table", "minecraft:cactus", "show", "Place a Mecha Plating between two cacti in a single row.", "Ponha uma Placa de Mecha entre dois cactos na mesma fileira."],
       ["assembly_gantry", "mecha_thorn_plating", "equip", "Fit Thorn Plating in a grey Torso slot before assembly.", "Instale a Blindagem de Espinhos num espaço cinza de Torso antes da montagem."],
       ["@zombie", "mecha_thorn_plating", "success", "A zombie that hits the frame directly takes 30% of the blow back.", "Um zumbi que acerta o mecha de perto recebe de volta 30% do golpe."],
-      ["assembly_gantry", "mecha_armor_plating", "warn", "The hit still hurts. Use a second Torso slot for Armour Plating.", "O golpe ainda dói. Reserve outro espaço de Torso para a Blindagem de Mecha."]
+      ["assembly_gantry", "mecha_armor_plating", "warn", "Hits still hurt. Fit Mecha Armour Plating in another Torso slot.", "O golpe ainda dói. Reserve outro espaço de Torso para a Blindagem de Mecha."]
     ]
   },
   "mecha_fire_suppression": {
@@ -35,8 +35,8 @@
     "steps": [
       ["minecraft:crafting_table", "saline_recycler", "show", "Put a Mecha Plating between two Saline Recyclers in a crafting row.", "Ponha uma Placa de Mecha entre dois Recicladores de Soro na mesma linha."],
       ["assembly_gantry", "mecha_life_support_recycler", "equip", "Fit it to the Torso. It draws 10 FE per tick on top of the frame’s own cost.", "Instale no Torso. O módulo gasta 10 FE por tick além do consumo do próprio mecha."],
-      ["@mech", "mecha_life_support_recycler", "power", "Check your jar while piloting with charge. Both saline and jar power stay full.", "Pilote com a bateria carregada. Confira o pote. O soro e a carga ficam no máximo."],
-      ["@mech", "glass_patch", "success", "Each 30 seconds on power restores one point of glass integrity. Keep a Glass Patch handy.", "Com carga, o vidro recupera 1 ponto de integridade a cada 30 segundos. Leve um remendo."]
+      ["@mech", "mecha_life_support_recycler", "power", "Pilot with battery power. The recycler tops up your jar’s saline and charge.", "Pilote com carga na bateria. O reciclador repõe o soro e a carga do pote."],
+      ["@mech", "glass_patch", "success", "It repairs one glass point every 30 s. For faster fixes, use a Glass Patch.", "O vidro recupera 1 ponto a cada 30 s. Com pressa? Use um Remendo de Vidro."]
     ]
   },
   "mecha_signal_booster": {
@@ -44,8 +44,8 @@
     "links": ["relay_goggles", "relay_mast", "mecha_solar_skin"],
     "steps": [
       ["assembly_gantry", "mecha_signal_booster", "equip", "Install the Signal Booster in a Torso slot. Assemble and charge the mecha.", "Instale o Amplificador de Sinal no Torso. Monte o mecha e carregue a bateria."],
-      ["@jar", "relay_goggles", "show", "Park the mecha with its roof in range of the Relay Goggles on your head.", "Estacione o mecha com o teto ao alcance dos Óculos Retransmissores da sua cabeça."],
-      ["@mech", "mecha_signal_booster", "power", "While linked, keep your body within 96 blocks of that roof to complete the relay.", "Com o vínculo ativo, mantenha o corpo a até 96 blocos desse teto para completar a conexão."],
+      ["@jar", "relay_goggles", "show", "Park the roof within range of the goggles. Hold Sneak + J for 1 s to exit.", "Deixe o teto ao alcance dos óculos. Segure Agachar + J por 1 s para sair."],
+      ["@mech", "mecha_signal_booster", "power", "Swap to your body (Home). Stay less than 96 blocks from the mecha’s roof.", "Volte ao corpo (Home). Fique a menos de 96 blocos do teto do mecha."],
       ["@mech", "relay_mast", "success", "The relay also serves players the owner trusts. No additional paperwork.", "O sinal também atende a quem tem a confiança do dono. Sem formulários extras."]
     ]
   },
@@ -56,7 +56,7 @@
       ["minecraft:crafting_table", "minecraft:daylight_detector", "show", "Line up three daylight detectors above a row of three Mecha Plating.", "Alinhe três detectores de luz solar sobre uma fileira de três Placas de Mecha."],
       ["assembly_gantry", "mecha_solar_skin", "equip", "Fit it to the Torso and assemble the frame. Leave room to drive outside.", "Instale no Torso e monte o mecha. Deixe uma saída para o ar livre."],
       ["@mech", "mecha_solar_skin", "power", "Park with open sky above the roof. In daylight the panels produce 15 FE/t.", "Estacione a céu aberto. Durante o dia, os painéis produzem 15 FE/t."],
-      ["@mech", "mecha_galvanic_stack", "warn", "A roof cuts off sunlight. A Galvanic Stack keeps charging under cover or at night.", "O teto bloqueia a luz. A Pilha Galvânica Compacta continua carregando à sombra ou à noite."]
+      ["@mech", "mecha_galvanic_stack", "warn", "Out of sunlight? A Galvanic Stack keeps charging under cover or at night.", "Sem sol? A Pilha Galvânica Compacta continua carregando à sombra ou à noite."]
     ]
   },
   "mecha_coolant_loop": {
@@ -65,9 +65,9 @@
     "steps": [
       ["minecraft:crafting_table", "minecraft:packed_ice", "show", "Make a row with a Mecha Plating between two blocks of packed ice.", "Monte uma linha com uma Placa de Mecha entre dois blocos de gelo compactado."],
       ["assembly_gantry", "mecha_coolant_loop", "equip", "Use a grey Torso slot for the loop. This leaves the Back free.", "Use um espaço cinza de Torso para o circuito. As Costas continuam livres."],
-      ["@mech", "mecha_coolant_loop", "success", "A Hopper normally loses 3 heat per tick. The loop brings that to 9 in dry weather.", "Em tempo seco, o Saltador dissipa 3 de calor por tick. Com o circuito, dissipa 9."],
-      ["@mech", "mecha_radiator_fins", "warn", "Tools weaken at 85% heat. Fit Radiator Fins in Back for 4 more cooling per tick.", "Ferramentas perdem força a 85% de calor. Aletas de Radiador nas Costas dissipam mais 4 por tick."],
-      ["@mech", "mecha_coolant_loop", "warn", "At full heat the frame vents for five seconds. Keep bystanders clear of the steam.", "No limite, o mecha libera vapor por cinco segundos. Afaste os curiosos."]
+      ["@mech", "mecha_coolant_loop", "success", "In dry Overworld air a Hopper loses 3 heat per tick. The loop brings it to 9.", "Na Superfície seca, o Saltador dissipa 3 de calor por tick. Com o circuito, 9."],
+      ["@mech", "mecha_radiator_fins", "warn", "At 85% heat, tools weaken. Radiator Fins in Back cool by 4 more per tick.", "A 85%, ferramentas perdem força. Aletas nas Costas dissipam mais 4 por tick."],
+      ["@mech", "mecha_coolant_loop", "warn", "At full heat the frame vents for five seconds. Keep others clear of the steam.", "No limite, o mecha libera vapor por cinco segundos. Afaste os curiosos."]
     ]
   },
   "mecha_reactive_armour": {
@@ -96,7 +96,7 @@
     "steps": [
       ["assembly_gantry", "mecha_medical_injector", "equip", "Fit the injector in a Torso slot and select it with the arrows.", "Instale o injetor no Torso e selecione o espaço dele com as setas."],
       ["assembly_gantry", "mecha_medical_injector", "show", "Set Threshold to 50% to treat riders below half health.", "Ajuste o Limiar em 50% para tratar quem tiver menos da metade da vida."],
-      ["@mech", "bio_gel", "feed", "Carry Bio-Gel in your inventory or Cargo Hold. The injector checks once a second.", "Leve Biogel no inventário ou no Compartimento de Carga. O injetor faz o exame a cada segundo."],
+      ["@mech", "bio_gel", "feed", "Stock Bio-Gel. Each second it checks the Cargo Hold, then the pilot’s pack.", "Leve Biogel. A cada segundo o injetor busca na carga e no inventário do piloto."],
       ["@player", "bio_gel", "success", "Each rider below the threshold recovers up to two hearts for one Bio-Gel.", "Cada pessoa a bordo com vida abaixo do limite recupera até dois corações por Biogel."]
     ]
   },
@@ -106,7 +106,7 @@
     "steps": [
       ["assembly_gantry", "mecha_stealth_field", "equip", "Fit the Stealth Field to the Torso. Budget 200 FE and eight heat per tick.", "Instale o Campo Furtivo no Torso. Conte com 200 FE e oito pontos de calor por tick."],
       ["@mech", "mecha_capacitor_bank", "power", "Check the battery before leaving the pad. A flat battery drops the field.", "Confira a bateria antes de sair da plataforma. Sem carga, o campo desliga."],
-      ["@zombie", "mecha_stealth_field", "move", "Keep more than four blocks away so nearby mobs lose track of you.", "Mantenha mais de quatro blocos de distância para as criaturas perderem seu rastro."],
+      ["@zombie", "mecha_stealth_field", "move", "Stay over four blocks away. Every half second, nearby mobs lose your trail.", "Fique a mais de quatro blocos. A cada meio segundo, as criaturas perdem seu rastro."],
       ["@mech", "mecha_stealth_field", "warn", "Using an arm reveals you for three seconds. Even the Harvester files a report.", "Usar um braço revela você por três segundos. Até a Colheitadeira entrega relatório."]
     ]
   },
@@ -114,42 +114,42 @@
     "title": ["Budgeting for the coil", "Energia para a bobina"],
     "links": ["mecha_capacitor_bank", "mecha_coolant_loop", "tesla_node"],
     "steps": [
-      ["assembly_gantry", "mecha_tesla_coil", "equip", "Fit the Tesla Coil to the Torso. Its Voltage setting changes the power draw.", "Instale a Bobina de Tesla no Torso. A Voltagem altera o consumo de energia."],
+      ["assembly_gantry", "mecha_tesla_coil", "equip", "Fit the Tesla Coil in a Torso slot. Higher Voltage increases range and drain.", "Instale a Bobina de Tesla no Torso. Mais Voltagem aumenta o alcance e o consumo."],
       ["@mech", "mecha_capacitor_bank", "power", "While piloting, allow 100 to 400 FE per tick even when the area is quiet.", "Ao pilotar, reserve de 100 a 400 FE por tick mesmo quando a área estiver tranquila."],
-      ["@zombie", "mecha_tesla_coil", "show", "The coil notices nearby hostile mobs automatically once a second.", "A bobina detecta criaturas hostis próximas automaticamente a cada segundo."],
+      ["@zombie", "mecha_tesla_coil", "show", "Each second the coil strikes up to three hostiles. Its range is 3–6 blocks.", "Uma vez por segundo a bobina atinge até três inimigos. Alcance de 3 a 6 blocos."],
       ["@mech", "mecha_coolant_loop", "warn", "Each discharge adds ten heat. Watch the gauge on longer shifts.", "Cada descarga gera dez pontos de calor. Confira o medidor nos turnos longos."]
     ]
   },
   "mecha_workbench": {
     "title": ["Crafting from the cockpit", "Fabricando na cabine"],
-    "links": ["mecha_ender_satchel", "mecha_cargo_hold", "mecha_manipulator_hand"],
+    "links": ["mecha_ender_satchel", "mecha_cargo_hold", "mecha_manipulator_hand", "assembly_gantry"],
     "steps": [
       ["minecraft:crafting_table", "minecraft:crafting_table", "show", "Stack a crafting table directly above a Mecha Plating to make the Workbench.", "Ponha uma bancada de trabalho logo acima de uma Placa de Mecha para fazer o módulo."],
       ["assembly_gantry", "mecha_workbench", "equip", "Fit the Workbench in a grey Torso slot before assembly.", "Encaixe a Bancada num espaço cinza de Torso antes da montagem."],
-      ["@mech", "mecha_workbench", "show", "Select Workbench with Secondary (Mouse 5). No side button? Rebind it in Controls.", "Use Secundária (botão 5 do mouse) até ver Bancada. Sem botão lateral? Mude a tecla nos Controles."],
-      ["@mech", "minecraft:crafting_table", "success", "Press Ability (R by default) to open a 3×3 crafting grid without leaving the cockpit.", "Aperte Habilidade (R por padrão) para abrir uma grade de 3×3 sem sair da cabine."],
-      ["@mech", "mecha_workbench", "warn", "No grid? Wait for venting to finish or park on a powered Gantry to recharge.", "Não abriu? Espere o fim da ventilação ou estacione no Pórtico com energia para recarregar."]
+      ["@mech", "mecha_workbench", "show", "In the cockpit, cycle to Workbench with Secondary (Mouse 5).", "Na cabine, aperte Secundária (botão 5 do mouse) até ver Bancada."],
+      ["@mech", "minecraft:crafting_table", "success", "Press Ability (R) to open the 3×3 grid. Rebind missing buttons in Controls.", "Aperte Habilidade (R) para abrir a grade 3×3. Mude os botões nos Controles."],
+      ["@mech", "mecha_workbench", "warn", "No grid? Wait for venting to finish or park on a powered Gantry to recharge.", "Sem grade? Espere o vapor parar ou recarregue num Pórtico com energia."]
     ]
   },
   "mecha_bio_integration_port": {
     "title": ["Adding a Gene Port", "Adicionando uma Porta Genética"],
-    "links": ["serum_cassette", "chimera_frame", "gene_splicer"],
+    "links": ["serum_cassette", "chimera_frame", "gene_splicer", "assembly_gantry"],
     "steps": [
-      ["assembly_gantry", "mecha_bio_integration_port", "equip", "Fit a Bio-Integration Port in Torso. A Chimera now has four Gene Ports.", "Instale uma Porta de Biointegração no Torso. A Quimera passa a ter quatro Portas Genéticas."],
-      ["@mech", "mecha_bio_integration_port", "warn", "Check the battery. A Chimera gives up 20% of its capacity, dropping from 200 to 160 kFE.", "Veja a bateria da Quimera. A capacidade cai 20%, de 200 para 160 kFE."],
+      ["assembly_gantry", "mecha_bio_integration_port", "equip", "Fit a Bio-Integration Port in Torso. A Chimera now has four Gene Ports.", "Instale a Porta de Biointegração no Torso. A Quimera ganha a 4ª Porta Genética."],
+      ["@mech", "mecha_bio_integration_port", "warn", "Battery capacity falls 20%. A stock Chimera drops from 200 to 160 kFE.", "A capacidade da bateria cai 20%. A Quimera básica passa de 200 para 160 kFE."],
       ["@mech", "serum_cassette", "use", "In your body, use a Serum Cassette of load 8 or less on your parked mecha.", "No seu corpo, use um Cartucho de Soro Genético de peso até 8 no mecha estacionado."],
-      ["@mech", "serum_cassette", "show", "Board as a jar. Hold Sneak and press Ability or Secondary to use active genes.", "Entre como pote. Segure Agachar e aperte Habilidade ou Secundária para usar genes ativos."],
-      ["@mech", "mecha_bio_integration_port", "success", "The frame keeps its serums after Take apart. Refit the port if all four are full.", "Os soros ficam na estrutura após Desmontar. Reinstale a porta se os quatro espaços estiverem cheios."]
+      ["@mech", "serum_cassette", "show", "Board as a jar. Hold Sneak and tap Ability or Secondary for active genes.", "Entre como pote. Para genes ativos, segure Agachar e toque Habilidade ou Secundária."],
+      ["@mech", "mecha_bio_integration_port", "success", "Take apart keeps serums on the frame. Four in use? Refit the port.", "Desmontar mantém os soros na estrutura. Quatro em uso? Reinstale a porta."]
     ]
   },
   "mecha_drill": {
     "title": ["Choosing a tunnel width", "Escolha da largura do túnel"],
-    "links": ["mecha_ore_scanner", "mecha_excavator_scoop", "mecha_cargo_hold"],
+    "links": ["mecha_ore_scanner", "mecha_excavator_scoop", "mecha_cargo_hold", "assembly_gantry"],
     "steps": [
-      ["assembly_gantry", "mecha_drill", "equip", "Fit the Drill in the first red Arm slot. This puts it on the left.", "Encaixe a Broca no primeiro espaço vermelho de Braço. Ela fica à esquerda."],
-      ["assembly_gantry", "mecha_drill", "show", "Set Torque below 50% for a single block. At 50% the head opens to 3×3.", "Ajuste o Torque abaixo de 50% para um bloco. A partir de 50%, a broca abre em 3×3."],
-      ["minecraft:stone", "minecraft:iron_pickaxe", "show", "Hold Attack on stone within six blocks. Allow 50 FE per block. Drops match an iron pick.", "Segure Atacar na pedra a até 6 blocos. São 50 FE por bloco e os itens de uma picareta de ferro."],
-      ["@mech", "mecha_cargo_hold", "show", "Collect drops at the dig site. For automatic pickup, add a Cargo Hold on a larger frame.", "Pegue os itens no local. Para recolher tudo, instale um Compartimento de Carga num mecha maior."]
+      ["assembly_gantry", "mecha_drill", "equip", "Fit the Drill Arm in the first red Arm slot. That’s the left arm.", "Ponha o Braço Broca na primeira vaga vermelha de Braço. É o lado esquerdo."],
+      ["assembly_gantry", "mecha_drill", "show", "Use the arrows to select Torque. Below 50% cuts one block. At 50% it cuts 3×3.", "Selecione Torque com as setas. Abaixo de 50%, cava um bloco. A partir de 50%, 3×3."],
+      ["minecraft:stone", "minecraft:iron_pickaxe", "show", "Hold Attack on stone within six blocks. Budget 50 FE per block you drill.", "Segure Atacar na pedra a até seis blocos. Reserve 50 FE por bloco perfurado."],
+      ["@mech", "mecha_cargo_hold", "show", "Get iron-pick drops. A Cargo Hold on a larger frame collects them for you.", "Rende como picareta de ferro. Use um mecha maior com carga para coleta automática."]
     ]
   },
   "mecha_chainsaw": {
@@ -157,19 +157,19 @@
     "links": ["mecha_harvester", "mecha_cargo_hold", "servo"],
     "steps": [
       ["assembly_gantry", "mecha_chainsaw", "equip", "Install the Chainsaw in the first red Arm slot for left-hand control.", "Instale a Motosserra no primeiro espaço vermelho de Braço para usá-la à esquerda."],
-      ["minecraft:oak_log", "minecraft:oak_log", "show", "From the cockpit, hold Attack on the lowest log within five blocks.", "Na cabine, segure Atacar no tronco mais baixo a até cinco blocos de distância."],
-      ["minecraft:oak_log", "mecha_chainsaw", "warn", "The cut spreads up through connected logs. Check for nearby wooden structures first.", "O corte sobe pelos troncos ligados. Veja antes se há construções de madeira encostadas."],
+      ["minecraft:oak_log", "minecraft:oak_log", "show", "Check for adjoining log walls. Then aim at the lowest log within five blocks.", "Confira se há paredes de troncos encostadas. Mire no tronco da base a até 5 blocos."],
+      ["minecraft:oak_log", "mecha_chainsaw", "warn", "Hold Attack. The cut spreads up through connected logs at 40 FE per log.", "Segure Atacar. O corte sobe pelos troncos ligados e gasta 40 FE por tronco."],
       ["@mech", "mecha_cargo_hold", "show", "Up to 128 logs can come down. Fit a Cargo Hold to collect them as you work.", "Podem cair até 128 troncos. Instale um Compartimento de Carga para recolhê-los."]
     ]
   },
   "mecha_hydraulic_fist": {
     "title": ["Reading the piston stroke", "O movimento do pistão"],
-    "links": ["mecha_armor_plating", "mecha_riot_shield", "bulwark_frame"],
+    "links": ["mecha_armor_plating", "mecha_riot_shield", "bulwark_frame", "assembly_gantry"],
     "steps": [
       ["assembly_gantry", "mecha_hydraulic_fist", "equip", "Put the Hydraulic Fist in the first Arm slot. Use the arrows to select it.", "Coloque o Punho Hidráulico no primeiro espaço de Braço. Selecione-o com as setas."],
-      ["assembly_gantry", "mecha_hydraulic_fist", "show", "The Force slider changes the energy cost of a stroke from 300 to 1,500 FE.", "O ajuste de Força muda o gasto de cada movimento de 300 a 1.500 FE."],
-      ["@mech", "mecha_hydraulic_fist", "show", "Attack controls the left arm. The piston cycles once per press.", "Atacar controla o braço esquerdo. O pistão faz um ciclo por toque."],
-      ["@mech", "mecha_hydraulic_fist", "warn", "Wait for the fist to retract. It needs 0.6 seconds between cycles.", "Espere o punho recuar. O intervalo entre ciclos é de 0,6 segundo."]
+      ["assembly_gantry", "mecha_hydraulic_fist", "show", "Set Force with + or −. A stronger punch costs more, from 300 to 1,500 FE.", "Ajuste a Força com + ou −. Cada soco custa de 300 a 1.500 FE."],
+      ["@mech", "mecha_hydraulic_fist", "show", "Aim at a creature within 4½ blocks. Tap Attack and keep it in your sights.", "Mire numa criatura a até 4,5 blocos. Toque em Atacar e mantenha a mira."],
+      ["@mech", "mecha_hydraulic_fist", "warn", "The fist knocks it back on contact. Wait 0.6 seconds before punching again.", "O punho empurra a criatura ao acertar. Espere 0,6 s para dar outro soco."]
     ]
   },
   "mecha_grapple_hook": {
@@ -177,9 +177,9 @@
     "links": ["mecha_jump_jets", "mecha_tractor_beam", "mecha_anchor_clamps"],
     "steps": [
       ["assembly_gantry", "mecha_grapple_hook", "equip", "Fit the hook to the left arm at the Gantry. Allow 800 FE per throw.", "Instale o gancho no braço esquerdo no Pórtico. Reserve 800 FE por lançamento."],
-      ["minecraft:stone", "mecha_grapple_hook", "show", "From the cockpit, point at a ledge within 32 blocks and tap Attack.", "Na cabine, mire numa borda a até 32 blocos de distância e toque em Atacar."],
-      ["@mech", "mecha_grapple_hook", "move", "The hook pulls you toward the ledge. Wait one second between throws.", "O gancho puxa o mecha na direção da borda. Espere um segundo antes de usá-lo de novo."],
-      ["@mech", "mecha_grapple_hook", "warn", "Check the path first. A creature in the way gets pulled toward you instead.", "Confira o caminho. Se houver uma criatura no meio, o gancho puxa a criatura até você."]
+      ["minecraft:stone", "mecha_grapple_hook", "show", "Aim at a ledge within 32 blocks. Check the path before tapping Attack.", "Mire numa borda a até 32 blocos. Confira o caminho antes de tocar em Atacar."],
+      ["@mech", "mecha_grapple_hook", "move", "The hook pulls you toward the ledge. Wait one second between throws.", "O gancho puxa o mecha para a borda. Espere um segundo entre os lançamentos."],
+      ["@mech", "mecha_grapple_hook", "warn", "A creature in the way gets pulled toward you instead. Check both ends.", "Com uma criatura no caminho, é ela que vem até você. Confira as duas pontas."]
     ]
   },
   "mecha_tractor_beam": {
@@ -187,8 +187,8 @@
     "links": ["telekinesis", "mecha_manipulator_hand", "mecha_grapple_hook"],
     "steps": [
       ["assembly_gantry", "mecha_tractor_beam", "equip", "Place the Tractor Beam in the first red Arm slot at the Gantry.", "Coloque o Raio Trator no primeiro espaço vermelho de Braço no Pórtico."],
-      ["minecraft:stone", "minecraft:stone", "show", "Pilot the mecha. Hold Attack on a loose stone block within 24 blocks.", "Pilote o mecha. Segure Atacar num bloco de pedra solto a até 24 blocos."],
-      ["@mech", "mecha_tractor_beam", "move", "Keep holding to move the block. Let it settle above the spot, then release.", "Continue segurando para mover o bloco. Espere que ele pare sobre o local e solte."],
+      ["minecraft:stone", "minecraft:stone", "show", "From the cockpit, hold Attack on stone within 24 blocks. Keep the path clear.", "Na cabine, segure Atacar na pedra a até 24 blocos. Deixe o caminho livre."],
+      ["@mech", "mecha_tractor_beam", "move", "Turn while holding Attack. Let the block settle above the spot, then release.", "Vire sem soltar Atacar. Espere o bloco parar sobre o local e solte o botão."],
       ["@mech", "mecha_tractor_beam", "warn", "Budget 80 FE per tick. A flat battery counts as a delivery.", "Reserve 80 FE por tick. Ficar sem bateria também conta como entrega."]
     ]
   },
@@ -197,9 +197,9 @@
     "links": ["mecha_workbench", "mecha_cargo_hold", "mecha_battery_rack"],
     "steps": [
       ["assembly_gantry", "mecha_rivet_gun", "equip", "Install the Rivet Gun in the first red Arm slot before assembly.", "Instale a Rebitadeira no primeiro espaço vermelho de Braço antes da montagem."],
-      ["@mech", "minecraft:iron_nugget", "feed", "Pack iron nuggets in the Cargo Hold or carry them in your own inventory.", "Guarde pepitas de ferro no Compartimento de Carga ou no seu inventário."],
-      ["@mech", "mecha_rivet_gun", "show", "Attack controls the left arm. Holding it spends five nuggets per second.", "Atacar controla o braço esquerdo. Segurar gasta cinco pepitas por segundo."],
-      ["@mech", "minecraft:iron_ingot", "warn", "Out of rivets? Craft one iron ingot into nine nuggets before heading back.", "Acabaram os rebites? Transforme uma barra de ferro em nove pepitas antes de voltar."]
+      ["@mech", "minecraft:iron_nugget", "feed", "Load iron nuggets in the Cargo Hold. Once empty, it draws from your inventory.", "Ponha pepitas de ferro na carga. Quando acabarem, a arma usa as do inventário."],
+      ["@mech", "mecha_rivet_gun", "show", "Hold Attack to fire five rivets a second. Each costs one nugget and 30 FE.", "Segure Atacar para lançar cinco rebites por segundo. Cada um custa 1 pepita e 30 FE."],
+      ["@mech", "minecraft:iron_ingot", "warn", "Out of rivets? Craft one iron ingot into nine nuggets before heading back.", "Acabaram os rebites? Transforme um lingote de ferro em nove pepitas antes de voltar."]
     ]
   },
   "mecha_riot_shield": {
@@ -213,31 +213,31 @@
     ]
   },
   "mecha_manipulator_hand": {
-    "title": ["Placing blocks from the cab", "Colocando blocos da cabine"],
-    "links": ["mecha_workbench", "mecha_tractor_beam", "mecha_harvester"],
+    "title": ["Placing blocks from the cab", "Como colocar blocos sem sair da cabine"],
+    "links": ["mecha_workbench", "mecha_tractor_beam", "mecha_harvester", "assembly_gantry"],
     "steps": [
       ["assembly_gantry", "mecha_manipulator_hand", "equip", "Fit the Hand in the Hopper’s first red Arm slot. This is the left arm.", "Instale a Mão no primeiro espaço vermelho de Braço do Saltador. É o braço esquerdo."],
       ["@mech", "minecraft:torch", "show", "In the cockpit, select a torch in your hotbar and look at a nearby wall.", "Na cabine, selecione uma tocha na barra rápida e olhe para uma parede próxima."],
-      ["minecraft:stone", "minecraft:torch", "show", "Aim at a bare block face within six blocks and tap Attack to operate the left hand.", "Mire numa face livre a até seis blocos. Toque em Atacar para acionar a mão esquerda."],
+      ["minecraft:stone", "minecraft:torch", "show", "Aim at a bare face within six blocks. Tap Attack to use the left hand.", "Mire numa face livre a até seis blocos. Toque em Atacar para usar a mão esquerda."],
       ["minecraft:stone", "minecraft:torch", "success", "The hand uses the selected item. Placing the torch takes 50 FE.", "A mão usa o item selecionado. Colocar a tocha custa 50 FE."]
     ]
   },
   "mecha_excavator_scoop": {
     "title": ["Digging around a find", "Escavando ao redor de um achado"],
-    "links": ["fossilised_sample", "personnel_record", "mecha_drill"],
+    "links": ["fossilised_sample", "personnel_record", "mecha_drill", "hopper_frame"],
     "steps": [
       ["assembly_gantry", "mecha_excavator_scoop", "equip", "Put the Scoop in the first Arm slot. Allow 80 kg for it on the load gauge.", "Instale a Pá no primeiro espaço de Braço. Reserve 80 kg no medidor de carga."],
       ["minecraft:gravel", "minecraft:gravel", "show", "While piloting, hold Attack on gravel within six blocks to dig a 3×3 patch.", "Ao pilotar, segure Atacar no cascalho a até seis blocos para cavar uma área de 3×3."],
-      ["minecraft:suspicious_gravel", "minecraft:brush", "warn", "Suspicious gravel and its support stay put. Leave the mecha and return to your body.", "O cascalho suspeito e sua base ficam intactos. Saia do mecha e volte ao seu corpo."],
-      ["minecraft:suspicious_gravel", "minecraft:brush", "use", "Use a brush and hold Use until the find comes free. Look for pages or fossilised samples.", "Com o pincel, segure Usar até liberar o achado. Procure páginas ou amostras fossilizadas."]
+      ["minecraft:suspicious_gravel", "minecraft:brush", "warn", "Find and support stay put. Hold Sneak + J for 1 s to exit, then press Home.", "O achado e a base ficam. Segure Agachar + J por 1 s para sair. Aperte Home."],
+      ["minecraft:suspicious_gravel", "minecraft:brush", "use", "Hold Use with a brush on suspicious gravel. You may find a page or a sample.", "Segure Usar com o pincel no cascalho suspeito. Pode sair uma página ou amostra."]
     ]
   },
   "mecha_flamethrower": {
     "title": ["Watching the heat budget", "De olho no calor"],
     "links": ["mecha_fire_suppression", "mecha_coolant_loop", "mecha_radiator_fins"],
     "steps": [
-      ["assembly_gantry", "mecha_flamethrower", "equip", "Check the load gauge when you put this 50 kg module in a red Arm slot.", "Confira o medidor de carga ao pôr este módulo de 50 kg num espaço vermelho de Braço."],
-      ["@mech", "mecha_flamethrower", "show", "Match the module to its HUD button. The left arm uses Attack, the right uses Use.", "Confira o botão no painel. O braço esquerdo responde a Atacar e o direito a Usar."],
+      ["assembly_gantry", "mecha_flamethrower", "equip", "Fit the 50 kg module in a red Arm slot. Raise Spread for a wider flame.", "Ponha o módulo de 50 kg no Braço vermelho. Aumente a Abertura para alargar a chama."],
+      ["@mech", "mecha_flamethrower", "show", "Aim within seven blocks. Hold Attack for the left arm or Use for the right.", "Mire a até sete blocos. Segure Atacar para o braço esquerdo ou Usar para o direito."],
       ["@mech", "mecha_flamethrower", "warn", "Holding the button costs 60 FE and adds eight heat per tick. Release to stop.", "Segurar o botão gasta 60 FE e gera oito pontos de calor por tick. Solte para parar."],
       ["assembly_gantry", "mecha_coolant_loop", "power", "If the gauge keeps climbing, add a Coolant Loop to a free Torso slot.", "Se o medidor continuar subindo, instale um Circuito de Refrigeração no Torso."]
     ]
@@ -246,10 +246,10 @@
     "title": ["Reading the charge cycle", "O ciclo de carga"],
     "links": ["mecha_coolant_loop", "mecha_capacitor_bank", "tesla_node"],
     "steps": [
-      ["assembly_gantry", "mecha_arc_cannon", "equip", "Fit the module in a red Arm slot. Check its Charge slider before assembly.", "Instale o módulo num espaço vermelho de Braço. Confira a Carga antes da montagem."],
-      ["assembly_gantry", "mecha_arc_cannon", "show", "A full Charge setting takes two seconds between cycles. Each cycle costs 6,000 FE.", "Com Carga máxima, o intervalo é de dois segundos. Cada ciclo gasta 6.000 FE."],
-      ["@mech", "mecha_arc_cannon", "power", "Find the arm button on the HUD. A single press starts the cycle.", "Veja no painel qual botão controla o braço. Um toque inicia o ciclo."],
-      ["@mech", "mecha_capacitor_bank", "warn", "Below 6 kFE, park on a powered Gantry to recharge the frame.", "Abaixo de 6 kFE, estacione num Pórtico com energia para recarregar o mecha."]
+      ["assembly_gantry", "mecha_arc_cannon", "equip", "Fit the cannon in the first red Arm slot. Use the arrows to select Charge.", "Ponha o canhão na primeira vaga vermelha de Braço. Selecione Carga com as setas."],
+      ["assembly_gantry", "mecha_arc_cannon", "show", "At full Charge, wait two seconds between shots. Each costs 6,000 FE.", "Com Carga máxima, espere dois segundos entre disparos. Cada um gasta 6.000 FE."],
+      ["@mech", "mecha_arc_cannon", "power", "Aim within 16 blocks. Tap Attack and keep aiming until the bolt fires.", "Mire a até 16 blocos. Toque em Atacar e mantenha a mira até o disparo."],
+      ["@mech", "mecha_capacitor_bank", "warn", "The arc can jump to three more hostiles. Low charge? Park on a powered Gantry.", "O arco pode atingir mais três inimigos. Pouca carga? Pare num Pórtico com energia."]
     ]
   },
   "mecha_hemo_syringe": {
@@ -257,41 +257,41 @@
     "links": ["mecha_bio_scanner", "centrifuge", "chimera_frame"],
     "steps": [
       ["assembly_gantry", "mecha_hemo_syringe", "equip", "Put the Hemo-Syringe in the first red Arm slot before assembly.", "Coloque a Hemosseringa no primeiro espaço vermelho de Braço antes da montagem."],
-      ["@cow", "mecha_hemo_syringe", "show", "From the cockpit, look at a cow within four blocks and tap Attack once.", "Na cabine, olhe para uma vaca a até quatro blocos e toque uma vez em Atacar."],
+      ["@cow", "mecha_hemo_syringe", "show", "Aim at a cow within four blocks. Tap Attack and keep aiming through the jab.", "Mire numa vaca a até quatro blocos. Toque em Atacar e mantenha a mira até a picada."],
       ["@cow", "blood_sample", "take", "Find the sample in your Cargo Hold or inventory. Players are exempt.", "Procure a amostra na carga ou no inventário. Jogadores têm dispensa."],
       ["centrifuge", "blood_sample", "feed", "Back at the lab, spin the sample in a Centrifuge to separate the DNA fraction.", "No laboratório, processe a amostra na Centrífuga para separar a fração de DNA."]
     ]
   },
   "mecha_harvester": {
     "title": ["Replanting a field in one pass", "Replantando em uma passada"],
-    "links": ["mecha_chainsaw", "mecha_cargo_hold", "mecha_manipulator_hand"],
+    "links": ["mecha_chainsaw", "mecha_cargo_hold", "mecha_manipulator_hand", "assembly_gantry"],
     "steps": [
-      ["assembly_gantry", "mecha_cargo_hold", "equip", "Put a Cargo Hold in Back to gather the crop and spare seeds.", "Instale um Compartimento de Carga nas Costas para recolher a safra e as sementes extras."],
+      ["assembly_gantry", "mecha_cargo_hold", "equip", "Put a Cargo Hold in Back to gather the crop and spare seeds.", "Ponha um Compartimento de Carga nas Costas para guardar a safra e as sementes."],
       ["assembly_gantry", "mecha_harvester", "equip", "Fit the Harvester in the first red Arm slot. That puts it on the left.", "Instale a Colheitadeira no primeiro espaço vermelho de Braço para usá-la à esquerda."],
-      ["minecraft:farmland", "minecraft:wheat", "show", "Look at the centre of a ripe 5×5 wheat patch within eight blocks. Tap Attack once.", "Olhe para o centro de uma área de trigo maduro de 5×5 a até oito blocos. Toque em Atacar."],
+      ["minecraft:farmland", "minecraft:wheat", "show", "Aim at the centre of a ripe 5×5 patch within eight blocks. Tap Attack.", "Mire no centro de um trigal maduro de 5×5 a até oito blocos. Toque em Atacar."],
       ["minecraft:farmland", "minecraft:wheat_seeds", "success", "Each ripe crop costs 10 FE to pick and replant. Young plants keep growing.", "Colher e replantar cada planta madura custa 10 FE. As novas continuam crescendo."],
-      ["@mech", "mecha_cargo_hold", "show", "Press Swap (Home by default) to check the hold. Overflow stays in the field.", "Aperte Trocar (Home por padrão) para conferir a carga. O que não couber fica no campo."]
+      ["@mech", "mecha_cargo_hold", "show", "Press Swap (Home) to check the hold. Overflow stays in the field.", "Aperte Trocar (Home) para ver a carga. O que não couber fica no campo."]
     ]
   },
   "mecha_welding_torch": {
     "title": ["Repairing away from the Gantry", "Reparos longe do Pórtico"],
-    "links": ["mecha_plating", "mecha_cargo_hold", "mecha_rivet_gun"],
+    "links": ["mecha_plating", "mecha_cargo_hold", "mecha_rivet_gun", "assembly_gantry"],
     "steps": [
       ["assembly_gantry", "mecha_cargo_hold", "equip", "Fit a Cargo Hold in Back. The torch needs a supply of Mecha Plating.", "Instale um Compartimento de Carga nas Costas. O maçarico precisa de Placas de Mecha."],
       ["assembly_gantry", "mecha_welding_torch", "equip", "Fit the torch in the first red Arm slot and assemble.", "Instale o Maçarico no primeiro espaço vermelho de Braço e monte o mecha."],
-      ["@mech", "mecha_plating", "feed", "Press Swap (Home by default) and load plates. The torch cannot draw from your pockets.", "Aperte Trocar (Home por padrão) e guarde as placas na carga. No bolso elas não contam."],
-      ["@mech", "mecha_welding_torch", "show", "Look away from other mechas and hold Attack to mend your own frame.", "Olhe para longe dos outros mechas e segure Atacar para consertar o seu."],
-      ["@mech", "mecha_plating", "success", "One plate restores up to 20 health. Face another mecha within five blocks to mend it.", "Uma placa repõe até 20 de vida. Olhe para outro mecha a até cinco blocos para repará-lo."]
+      ["@mech", "mecha_plating", "feed", "In the cockpit, press Swap (Home) to load plates. Pockets don’t count.", "Na cabine, aperte Trocar (Home) e guarde as placas na carga. No bolso não contam."],
+      ["@mech", "mecha_welding_torch", "show", "Look away from other mechas. Hold Attack to mend your own at 80 FE per tick.", "Olhe para longe dos outros mechas. Segure Atacar para reparar o seu por 80 FE/t."],
+      ["@mech", "mecha_plating", "success", "One plate restores up to 20 health. Aim at a mecha within five blocks to help.", "Uma placa repõe até 20 de vida. Para ajudar, mire noutro mecha a até cinco blocos."]
     ]
   },
   "mecha_plasma_lance": {
     "title": ["Planning for peak power", "Planejando o pico de consumo"],
     "links": ["mecha_radiator_fins", "mecha_capacitor_bank", "mecha_coolant_loop"],
     "steps": [
-      ["assembly_gantry", "mecha_plasma_lance", "equip", "Allow 120 kg for this Arm module. Check the load gauge before assembly.", "Reserve 120 kg para este módulo de Braço. Confira o medidor antes da montagem."],
-      ["@mech", "mecha_plasma_lance", "show", "Read the arm label in the cockpit. Its button draws power only while held.", "Leia o nome do braço na cabine. O botão só consome energia enquanto estiver pressionado."],
+      ["assembly_gantry", "mecha_plasma_lance", "equip", "Fit the lance in the first red Arm slot. Check the load gauge for its 120 kg.", "Ponha a lança na primeira vaga vermelha de Braço. Confira os 120 kg no medidor."],
+      ["@mech", "mecha_plasma_lance", "show", "From the cockpit, aim within 32 blocks. Hold Attack to keep the beam on.", "Na cabine, mire a até 32 blocos. Segure Atacar para manter o feixe ligado."],
       ["@mech", "mecha_capacitor_bank", "power", "One second of continuous use takes 12,000 FE. Watch the battery gauge.", "Um segundo de uso contínuo consome 12.000 FE. Fique de olho na bateria."],
-      ["@mech", "mecha_coolant_loop", "warn", "Release to cool down. A full heat gauge forces a five-second vent.", "Solte para esfriar. Se o medidor de calor encher, a ventilação dura cinco segundos."]
+      ["@mech", "mecha_coolant_loop", "warn", "Release to cool down. A full heat gauge forces a five-second vent.", "Solte para esfriar. Quando o medidor enche, o mecha libera vapor por cinco segundos."]
     ]
   },
   "mecha_night_optics": {
@@ -300,8 +300,8 @@
     "steps": [
       ["minecraft:crafting_table", "minecraft:golden_carrot", "show", "Stack a Lens, a golden carrot and a Servo from top to bottom.", "Empilhe uma Lente, uma cenoura dourada e um Servo, de cima para baixo."],
       ["assembly_gantry", "mecha_night_optics", "equip", "Install the optics in a purple Sensor slot and assemble the frame.", "Instale a óptica num espaço roxo de Sensor e monte o mecha."],
-      ["@mech", "mecha_night_optics", "power", "Allow five seconds for Night Vision to appear. It renews while you pilot with charge.", "Aguarde até cinco segundos pela Visão Noturna. Ela se renova enquanto você pilota com carga."],
-      ["@mech", "minecraft:torch", "warn", "You can see in the dark now. The cave still needs light to prevent mob spawns.", "Você já enxerga no escuro. A caverna ainda precisa de luz para evitar o surgimento de monstros."]
+      ["@mech", "mecha_night_optics", "power", "Pilot with charge. Night Vision starts within five seconds and renews itself.", "Pilote com carga. A Visão Noturna começa em até cinco segundos e se renova sozinha."],
+      ["@mech", "minecraft:torch", "warn", "You can see in the dark. Light the cave to prevent monsters spawning.", "Você enxerga no escuro. Ilumine a caverna para evitar que apareçam monstros."]
     ]
   },
   "mecha_bio_scanner": {
@@ -309,9 +309,9 @@
     "links": ["mecha_hemo_syringe", "blood_sample", "syringe"],
     "steps": [
       ["assembly_gantry", "mecha_bio_scanner", "equip", "Fit the Bio-Scanner in a purple Sensor slot. Assemble and charge the mecha.", "Instale o Bioscanner num espaço roxo de Sensor. Monte e carregue o mecha."],
-      ["@cow", "mecha_bio_scanner", "show", "Look at a cow from the cockpit. Read its current and maximum health beside its blood type.", "Na cabine, olhe para uma vaca. Veja a vida atual, a máxima e o tipo sanguíneo no painel."],
+      ["@cow", "mecha_bio_scanner", "show", "Aim at a cow. The HUD shows its health, maximum health and blood type.", "Mire numa vaca. O painel mostra a vida atual, a vida máxima e o tipo sanguíneo."],
       ["@cow", "blood_sample", "warn", "“Unfiled” means the team has yet to collect a sample from this species.", "“Sem ficha” indica que a equipe ainda precisa coletar uma amostra dessa espécie."],
-      ["@mech", "mecha_hemo_syringe", "success", "To collect samples from the cockpit, add a Hemo-Syringe in an Arm slot.", "Para coletar amostras sem sair da cabine, instale uma Hemosseringa num espaço de Braço."]
+      ["@mech", "mecha_hemo_syringe", "success", "Want a sample? Add a Hemo-Syringe to an Arm slot at the Gantry.", "Quer uma amostra? No Pórtico, ponha uma Hemosseringa num espaço de Braço."]
     ]
   },
   "mecha_thermal_imaging": {
@@ -320,17 +320,17 @@
     "steps": [
       ["minecraft:crafting_table", "minecraft:glow_ink_sac", "show", "Place a glow ink sac below a Lens and a Servo beneath the sac.", "Ponha uma bolsa de tinta brilhante abaixo da Lente e um Servo abaixo da bolsa."],
       ["assembly_gantry", "mecha_thermal_imaging", "equip", "Install it in a purple Sensor slot. Allow 10 FE and one heat per tick.", "Instale num espaço roxo de Sensor. Reserve 10 FE e um ponto de calor por tick."],
-      ["@sheep", "mecha_thermal_imaging", "success", "Pilot with charge. After up to 1½ seconds, nearby creatures glow through walls.", "Pilote com carga. Em até 1,5 segundo, as criaturas próximas brilham mesmo atrás de paredes."],
-      ["@sheep", "mecha_thermal_imaging", "warn", "The sensor reaches 32 blocks. Everyone can see the outlines, including the competition.", "O sensor alcança 32 blocos. Todos veem os contornos, inclusive a concorrência."]
+      ["@sheep", "mecha_thermal_imaging", "success", "Pilot with charge. Within 1½ seconds, creatures glow even through walls.", "Pilote com carga. Em até 1,5 s, as criaturas brilham até atrás de paredes."],
+      ["@sheep", "mecha_thermal_imaging", "warn", "It reaches 32 blocks. Everyone sees the outlines, including the competition.", "O sensor alcança 32 blocos. Todos veem os contornos, inclusive a concorrência."]
     ]
   },
   "mecha_ore_scanner": {
     "title": ["Finding ore underfoot", "Minério sob seus pés"],
-    "links": ["mecha_drill", "mecha_night_optics", "mecha_capacitor_bank"],
+    "links": ["mecha_drill", "mecha_night_optics", "mecha_capacitor_bank", "assembly_gantry"],
     "steps": [
-      ["assembly_gantry", "mecha_ore_scanner", "equip", "Install the Ore Scanner in a Sensor slot. At 50% Radius it reaches 16 blocks.", "Instale o Scanner de Minério num espaço de Sensor. Com Raio em 50%, o alcance é de 16 blocos."],
-      ["@mech", "mecha_ore_scanner", "show", "If needed, cycle to Ore Scanner with Secondary (Mouse 5 by default).", "Se preciso, selecione Scanner de Minério com Secundária (botão 5 do mouse por padrão)."],
-      ["@mech", "mecha_ore_scanner", "power", "Press Ability (R by default) to scan. At 50% the pulse costs 8,000 FE and adds 6 heat.", "Aperte Habilidade (R por padrão). Com Raio de 50%, a varredura custa 8.000 FE e gera 6 de calor."],
+      ["assembly_gantry", "mecha_ore_scanner", "equip", "Fit the scanner in a purple Sensor slot. Set Radius to 50% for 16 blocks.", "Instale o scanner no Sensor roxo. Ajuste Raio para 50% e alcance 16 blocos."],
+      ["@mech", "mecha_ore_scanner", "show", "In the cockpit, cycle to Ore Scanner with Secondary (Mouse 5) if needed.", "Na cabine, use Secundária (botão 5 do mouse) até chegar ao Scanner de Minério."],
+      ["@mech", "mecha_ore_scanner", "power", "Press Ability (R) to scan. At 50% it costs 8,000 FE and adds 6 heat.", "Aperte Habilidade (R) para buscar. A 50%, custa 8.000 FE e gera 6 de calor."],
       ["minecraft:iron_ore", "minecraft:raw_iron", "success", "Watch for sparks around the ore for five seconds. Only you see the survey.", "Observe as faíscas no minério por cinco segundos. Só você vê o resultado."]
     ]
   },
@@ -340,7 +340,7 @@
     "steps": [
       ["assembly_gantry", "mecha_target_lock", "equip", "Place Target Lock in a purple Sensor slot on the Gantry.", "Instale a Trava de Mira num espaço roxo de Sensor no Pórtico."],
       ["@mech", "mecha_target_lock", "power", "Board with power. The sensor starts automatically and draws 2 FE per tick.", "Pilote com a bateria carregada. O sensor liga sozinho e consome 2 FE por tick."],
-      ["@zombie", "mecha_target_lock", "show", "Your view drifts toward hostile mobs that pass close to the crosshair.", "A câmera se ajusta de leve quando uma criatura hostil se aproxima da mira."],
+      ["@zombie", "mecha_target_lock", "show", "Aim near a hostile mob within 24 blocks. The sensor nudges your view toward it.", "Mire perto de um inimigo a até 24 blocos. O sensor ajusta a mira na direção dele."],
       ["@mech", "cortex_coprocessor", "warn", "Already seeing that effect? Check your jar for a Cortex Coprocessor.", "Já percebeu esse efeito? Veja se há um Coprocessador Cortical no seu pote."]
     ]
   }

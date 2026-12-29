@@ -12,9 +12,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A spliced serum: genes at their potency, the stability it was made with, and (0.8.1) whether it was spliced over
- * heirloom stock (a pitcher pod in the catalyst slot: its rare mutations are twice as likely). Kept on a Serum Cassette
- * and in bodies.
+ * A Serum Cassette and an injected body store the same gene potencies, stability and heirloom
+ * flag. Splicing with a pitcher pod marks the serum as heirloom stock for rare mutation rolls.
  */
 public record Serum(List<Entry> genes, int stability, boolean heirloom) {
     public Serum(List<Entry> genes, int stability) {

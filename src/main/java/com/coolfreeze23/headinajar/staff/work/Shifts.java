@@ -1,17 +1,30 @@
 package com.coolfreeze23.headinajar.staff.work;
 
 import com.coolfreeze23.headinajar.Advance;
+import com.coolfreeze23.headinajar.airship.AirFreight;
+import com.coolfreeze23.headinajar.airship.ChiefHappiness;
 import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
+import com.coolfreeze23.headinajar.clarity.Memos;
+import com.coolfreeze23.headinajar.copper.Automation;
+import com.coolfreeze23.headinajar.copper.Commendation;
+import com.coolfreeze23.headinajar.copper.Mascot;
+import com.coolfreeze23.headinajar.copper.Scrip;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.item.HardHatItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.Band;
+import com.coolfreeze23.headinajar.staff.DeskDressing;
+import com.coolfreeze23.headinajar.staff.Grades;
+import com.coolfreeze23.headinajar.staff.Grievances;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffBlocks;
 import com.coolfreeze23.headinajar.staff.StaffCards;
 import com.coolfreeze23.headinajar.staff.StaffFile;
 import com.coolfreeze23.headinajar.staff.StaffShake;
 import com.coolfreeze23.headinajar.staff.StaffTable;
+import com.coolfreeze23.headinajar.staff.Strikes;
+import com.coolfreeze23.headinajar.staff.second.Broth;
+import com.coolfreeze23.headinajar.staff.second.Secondees;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -63,8 +76,6 @@ public final class Shifts {
      */
     private static final int[][] LINE = {{0, 2}, {-1, 1}, {1, 1}, {-2, 0}, {2, 0}, {-1, -1}, {1, -1}, {0, -2}, {-1, 0}, {1, 0}};
 
-    /** Where each worker last asked to walk (its failed tries count for that spot only). */
-    private static final Map<Mob, BlockPos> TARGET = new WeakHashMap<>();
     /** Thinks spent on the last stretch to a spot (by the move control, once the path is within reach). */
     private static final Map<Mob, Integer> STRETCH = new WeakHashMap<>();
     private static final int STRETCH_THINKS = 4;
@@ -294,7 +305,6 @@ public final class Shifts {
         d.rackSlot = slot;
         d.state = WorkerData.State.ON_JOB;
         d.status = status("on_job");
-        TARGET.remove(mob);
         WorkerLooks.changed(mob);
     }
 
@@ -534,7 +544,6 @@ public final class Shifts {
      * up on that spot ("Can't get there. Moving on.") and stands where it is.
      */
     static boolean walk(Mob mob, WorkerData d, BlockPos spot, AABB box) {
-        TARGET.put(mob, spot);
         if (near(mob, spot)) {
             STRETCH.remove(mob);
             if (!mob.getNavigation().isDone() || Movers.moving(mob)) WorkerPaths.stop(mob);
@@ -588,7 +597,7 @@ public final class Shifts {
     /** Whether it has not been paid today (a species that takes no wage is always paid). */
     public static boolean unpaid(Mob mob, Level level) {
         StaffFile f = Staff.of(mob);
-        return f != null && f.staff() && f.paidThrough < Staff.day(level) && !StaffTable.wage(com.coolfreeze23.headinajar.staff.second.Secondees.payType(mob)).none();
+        return f != null && f.staff() && f.paidThrough < Staff.day(level) && !StaffTable.wage(Secondees.payType(mob)).none();
     }
 
     /**
@@ -597,7 +606,7 @@ public final class Shifts {
      * with" (and the Nitwit) +2; villager staff restock their trades.
      */
     public static void dawn(TimeClockBlockEntity c, Mob mob) {
-        if (mob.level() instanceof ServerLevel level) dawn(c, mob, com.coolfreeze23.headinajar.copper.Mascot.find(level, c.getBlockPos()));
+        if (mob.level() instanceof ServerLevel level) dawn(c, mob, Mascot.find(level, c.getBlockPos()));
     }
 
     public static void dawn(TimeClockBlockEntity c, Mob mob, net.minecraft.world.level.block.entity.BlockEntity statue) {
@@ -608,55 +617,55 @@ public final class Shifts {
         long day = Staff.day(level);
         if (f.lastDawn >= day) return;
         f.lastDawn = day;
-        StaffTable.Wage wage = com.coolfreeze23.headinajar.staff.Grades.wage(mob);
+        StaffTable.Wage wage = Grades.wage(mob);
         // 0.8.4: in a Celebration week every wage costs one more item (the Mascot's raffle)
-        wage = com.coolfreeze23.headinajar.copper.Mascot.raffle(c, wage);
+        wage = Mascot.raffle(c, wage);
         boolean paid = f.paidThrough >= day || wage.none() || c.takeWage(wage);
         // 0.8.4: no wage in the drawer but Scrip: paid as far as the strike test goes, at a cost (Company Scrip)
-        boolean scrip = !paid && com.coolfreeze23.headinajar.copper.Scrip.pay(c, mob, f, day);
+        boolean scrip = !paid && Scrip.pay(c, mob, f, day);
         paid = paid || scrip;
         // 0.7.2: dawns gone unpaid in a row (the strike test) and since the last review (the slip)
-        if (paid) f.career.unpaidRun = 0;
-        else {
-            f.career.unpaidRun++;
-            f.career.unpaidSinceReview++;
-        }
         if (paid) {
+            f.career.unpaidRun = 0;
             f.paidThrough = Math.max(f.paidThrough, day);
-            StaffBlocks.adjust(f, scrip ? com.coolfreeze23.headinajar.copper.Scrip.morale(mob) : StaffBlocks.PAID);
+            StaffBlocks.adjust(f, scrip ? Scrip.morale(mob) : StaffBlocks.PAID);
             if (!scrip) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
             // 0.8.3: a happy ghast's snowball is thrown to it (Payday)
-            com.coolfreeze23.headinajar.airship.AirFreight.paid(c, mob, level);
+            AirFreight.paid(c, mob, level);
         } else {
+            f.career.unpaidRun++;
+            f.career.unpaidSinceReview++;
             StaffBlocks.adjust(f, StaffBlocks.UNPAID);
             level.sendParticles(ParticleTypes.SMOKE, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 6, 0.2, 0.1, 0.2, 0.01);
             ServerPlayer employer = level.getServer().getPlayerList().getPlayer(d.employer);
-            if (employer != null) com.coolfreeze23.headinajar.clarity.Memos.send(employer, com.coolfreeze23.headinajar.clarity.Memos.Memo.UNPAID_DAWN, Staff.name(f));
+            if (employer != null) Memos.send(employer, Memos.Memo.UNPAID_DAWN, Staff.name(f));
         }
         WorkTable.Spec spec = WorkTable.of(mob);
         if (spec != null && (spec.quirk("pleasant") || spec.quirk("nitwit"))) StaffBlocks.adjust(f, PLEASANT);
         // 0.8.3: a fed Chief Happiness Officer within 8
-        com.coolfreeze23.headinajar.airship.ChiefHappiness.dawn(level, mob.position(), null, f);
+        ChiefHappiness.dawn(level, mob.position(), null, f);
         // 0.8.4: an unhired copper golem moved items within 8 (the Headcount Question)
-        com.coolfreeze23.headinajar.copper.Automation.dawn(level, mob.position(), f);
+        Automation.dawn(level, mob.position(), f);
         // 0.8.2: Desk Dressing round its clock (plants, the buttonhole, and by id fireflies, eyeblossoms, cinnabar, sulfur)
-        com.coolfreeze23.headinajar.staff.DeskDressing.dawn(c, mob, f);
+        DeskDressing.dawn(c, mob, f);
         // 0.8.4: in uniform +2 (the Uniform Allowance); a commendation on the antenna +5 (the Poppy Commendation)
         Uniforms.dawn(mob, f);
-        com.coolfreeze23.headinajar.copper.Commendation.dawn(mob, f);
+        Commendation.dawn(mob, f);
         // 0.8.4: the Mascot's week (Crunch, Wellness) and the Employee of the Month
-        com.coolfreeze23.headinajar.copper.Mascot.morale(c, mob, f, statue);
+        Mascot.morale(c, mob, f, statue);
         f.lowDawns = f.morale < Band.DISENGAGED_AT ? f.lowDawns + 1 : 0;
         mob.setData(ModRegistry.STAFF, f);
         // 0.7.2: under 15 two dawns running files Form 66-G
-        com.coolfreeze23.headinajar.staff.Grievances.dawn(mob, f);
+        Grievances.dawn(mob, f);
         if (mob instanceof Villager v) v.restock();
     }
 
     /** A worker that missed its clock's dawn (not loaded then) has it now, if its clock has had today's. */
     static void catchUpDawn(TimeClockBlockEntity c, Mob mob) {
         StaffFile f = Staff.of(mob);
-        if (f != null && f.staff() && c.getLevel() != null && f.lastDawn < Staff.day(c.getLevel()) && c.lastDawn >= Staff.day(c.getLevel())) dawn(c, mob);
+        if (f == null || !f.staff() || c.getLevel() == null) return;
+        long day = Staff.day(c.getLevel());
+        if (f.lastDawn < day && c.lastDawn >= day) dawn(c, mob);
     }
 
     /** An unpaid worker at the clock takes today's wage if it is in the drawer now. */
@@ -664,11 +673,11 @@ public final class Shifts {
         StaffFile f = Staff.of(mob);
         if (f == null || !(mob.level() instanceof ServerLevel level)) return false;
         // 0.8.4: the Celebration's raffle costs a late wage its extra item too
-        if (!c.takeWage(com.coolfreeze23.headinajar.copper.Mascot.raffle(c, com.coolfreeze23.headinajar.staff.Grades.wage(mob)))) return false;
+        if (!c.takeWage(Mascot.raffle(c, Grades.wage(mob)))) return false;
         f.paidThrough = Staff.day(level);
         mob.setData(ModRegistry.STAFF, f);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 5, 0.25, 0.2, 0.25, 0);
-        com.coolfreeze23.headinajar.airship.AirFreight.paid(c, mob, level);
+        AirFreight.paid(c, mob, level);
         return true;
     }
 
@@ -687,7 +696,7 @@ public final class Shifts {
             level.sendParticles(ParticleTypes.HEART, mob.getX(), mob.getY() + mob.getBbHeight() + 0.2, mob.getZ(), 3, 0.3, 0.2, 0.3, 0);
         }
         // a seconded head's canister tops up from the clock's Broth tank (0.7.1)
-        com.coolfreeze23.headinajar.staff.second.Broth.punchedIn(c, mob);
+        Broth.punchedIn(c, mob);
     }
 
     private static boolean clericOnSite(TimeClockBlockEntity c, ServerLevel level) {
@@ -717,7 +726,7 @@ public final class Shifts {
             return;
         }
         // 0.7.2: a striker answers to its rep
-        if (com.coolfreeze23.headinajar.staff.Strikes.clockOf(mob) != null) {
+        if (Strikes.clockOf(mob) != null) {
             Refusals.deny(player, StaffShake.at(mob), "strike.striker");
             return;
         }
@@ -778,7 +787,6 @@ public final class Shifts {
         d.state = state;
         d.status = status(status);
         if (changed) {
-            TARGET.remove(mob);
             d.pathFails = 0;
             WorkerLooks.changed(mob);
         }

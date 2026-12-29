@@ -12,11 +12,8 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.util.Mth;
 
 /**
- * The Commute, for the one swapping: the old view pulls back and up out of the screen, one burst of static, and the new
- * view drops in from a little above with the field of view easing back. The wipe stays 10 ticks and control passes at
- * once (the server swaps on the key). A band of light sweeps up the screen going out into the body and down going
- * back into the glass, with the rising or falling static sound. Under the photosensitive option none of this plays:
- * the swap is the plain crossfade.
+ * Plays the local ten-tick swap effect. The sweep rises on entry to the body and falls on return to the
+ * jar. Control transfers immediately. Photosensitive mode uses a plain crossfade.
  */
 public final class CommuteFx {
     private static boolean up;

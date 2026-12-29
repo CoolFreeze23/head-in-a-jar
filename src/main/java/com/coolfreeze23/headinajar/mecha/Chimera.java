@@ -21,14 +21,9 @@ import net.minecraft.world.entity.projectile.Projectile;
 import java.util.List;
 
 /**
- * The Chimera's own: the Graft on the drive key. Its arms remember the last creature they hit, and which arm hit it,
- * for five seconds; a press in that window plays {@code graft_l} or {@code graft_r} (the arm comes up to its face, it
- * sniffs, gulps and swells), and at the clip's {@code graft:take} (tick 14) the creature's gene is taken as a
- * temporary Gene Port for sixty seconds: one Bio-Gel is spent from the hold or the pilot's pockets (it runs in the
- * veins, healing as Bio-Gel always has), the gene is named, and the veins run in the creature's blood colour for the
- * minute. A press with nothing tasted, a Legendary gene, no Bio-Gel or a graft still taking is refused: the
- * {@code graft_refused} recoil and a line. The three ordinary Gene Ports are untouched (never rejected, as ever); the
- * grafted gene is not one of them and is never saved.
+ * Remembers the last arm hit for five seconds. A successful Graft spends Bio-Gel at the clip's contact tick
+ * and borrows the target's gene for one minute. The graft is temporary and separate from the three saved Gene
+ * Ports.
  */
 public final class Chimera {
     /** The Graft's moment kinds (the low bits of the synced verb time): by the left arm, by the right, refused. */
@@ -82,14 +77,15 @@ public final class Chimera {
         return t >= 0 && (kind(m) == GRAFT_L || kind(m) == GRAFT_R) && t < GRAFT_TICKS;
     }
 
-    // --- what is grafted (synced: every client shows the veins and the pilot's HUD names it) ----------------------
+    // Synced graft data for vein colour and the pilot's HUD
 
     /** The grafted gene now, or null. */
     public static Gene grafted(MechaEntity m) {
         long g = m.graftAt();
         if (g < 0 || m.level().getGameTime() - g / 256 >= LASTS) return null;
         int ordinal = (int) (g & 255);
-        return ordinal < Gene.values().length ? Gene.values()[ordinal] : null;
+        Gene[] genes = Gene.values();
+        return ordinal < genes.length ? genes[ordinal] : null;
     }
 
     /** Seconds left of the grafted gene (0 when none). */
@@ -120,7 +116,7 @@ public final class Chimera {
         };
     }
 
-    /** A Graft takes no gene of this load or more (a vex's Phase, an evoker's Fang Line, a shulker's Levitation Bolt). */
+    /** Maximum load a non-Legendary gene can have and still be grafted. */
     public static final int GRAFT_MAX_LOAD = 3;
 
     /**
@@ -143,8 +139,6 @@ public final class Chimera {
         if (why.length > 1) why[1] = heavy && !legendary;
         return null;
     }
-
-    // --- the taste: the last creature an arm hit ------------------------------------------------------------
 
     /** A blow was dealt: if a Chimera's arm dealt it, the machine remembers what and with which arm. */
     public static void dealt(LivingEntity victim, DamageSource source) {
@@ -178,8 +172,6 @@ public final class Chimera {
         }
     }
 
-    // --- the drive key --------------------------------------------------------------------------------------
-
     /** The pilot pressed (true) or let go of the drive key: a press grafts or says why not (only the press acts). */
     public static void input(ServerPlayer pilot, boolean held) {
         if (!held || !(pilot.getVehicle() instanceof MechaEntity m) || m.getFirstPassenger() != pilot || !grafts(m)) return;
@@ -192,7 +184,6 @@ public final class Chimera {
         }
         String reason = null;
         Object[] args = {};
-        boolean[] legendary = {false, false};
         Gene gene = null;
         if (m.vent() > 0) reason = "mecha.graft.venting";
         else if (grafted(m) != null) {
@@ -200,10 +191,11 @@ public final class Chimera {
             args = new Object[]{secondsLeft(m)};
         } else if (m.tasted == null || now - m.tastedAt > TASTE) reason = "mecha.graft.nothing";
         else {
-            gene = geneOf(m.tasted, legendary);
+            boolean[] rejected = new boolean[2];
+            gene = geneOf(m.tasted, rejected);
             Component name = m.tasted.getDescription();
             if (gene == null) {
-                reason = legendary[0] ? "mecha.graft.legendary" : legendary[1] ? "mecha.graft.heavy" : "mecha.graft.no_genes";
+                reason = rejected[0] ? "mecha.graft.legendary" : rejected[1] ? "mecha.graft.heavy" : "mecha.graft.no_genes";
                 args = new Object[]{name};
             } else if (m.battery() < GRAFT_FE) {
                 reason = "mecha.graft.no_power";
@@ -254,7 +246,8 @@ public final class Chimera {
         long g = m.graftAt();
         if (g >= 0) {
             if (now - g / 256 >= LASTS) {
-                Gene gone = Gene.values()[(int) (g & 255) % Gene.values().length];
+                Gene[] genes = Gene.values();
+                Gene gone = genes[(int) (g & 255) % genes.length];
                 m.setGraft(-1, null, 0);
                 if (m.getFirstPassenger() instanceof ServerPlayer p) {
                     p.displayClientMessage(Component.translatable("hud.headinajar.graft_off", Component.translatable("gene.headinajar." + gone.id())), true);

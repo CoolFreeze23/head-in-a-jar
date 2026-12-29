@@ -94,7 +94,7 @@ public final class Mailroom {
         return level.isLoaded(pos) && Copper.isCopperChest(level.getBlockState(pos)) ? pos : null;
     }
 
-    /** Finds a golem's desk: the copper chest where it was built, else the nearest within 2 of there, else of where it stands. */
+    /** Search around the build site. Only golems without a recorded build site use their current position. */
     public static BlockPos findDesk(ServerLevel level, Mob mob) {
         CompoundTag data = mob.getPersistentData();
         BlockPos from = data.contains(BUILT_OVER) ? BlockPos.of(data.getLong(BUILT_OVER)) : mob.blockPosition();
@@ -186,13 +186,13 @@ public final class Mailroom {
             SoundEvent s = sound("block." + chest + (open ? ".open" : ".close"));
             if (s != null) return s;
         }
-        if (state.is(Blocks.TRAPPED_CHEST) || state.is(Blocks.CHEST)) return open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE;
         return open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE;
     }
 
     /** A copper chest with its own sound plays it as it is; a stand-in chest sound is a little higher. */
     private static float pitch(BlockState state) {
-        return Copper.isCopperChest(state) && sound("block.copper_chest.open") != null || state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST) ? 1f : 1.2f;
+        boolean copperSound = Copper.isCopperChest(state) && sound("block.copper_chest.open") != null;
+        return copperSound || state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST) ? 1f : 1.2f;
     }
 
     /** A vanilla sound by id, when this game has it. */

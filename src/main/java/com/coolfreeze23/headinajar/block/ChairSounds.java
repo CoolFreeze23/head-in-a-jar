@@ -76,18 +76,23 @@ public final class ChairSounds {
     public static void load() {
     }
 
+    private static String path(String id) {
+        String prefix = HeadInAJar.MOD_ID + ":";
+        return id.startsWith(prefix) ? id.substring(prefix.length()) : id;
+    }
+
     /** The registered event for a chair sound id ("headinajar:chair.servo" or "chair.servo"), or null. */
     public static SoundEvent byId(String id) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
+        String name = path(id);
         if (!name.startsWith("chair.")) return null;
-        DeferredHolder<SoundEvent, SoundEvent> holder = EVENTS.get(name.substring(6));
+        DeferredHolder<SoundEvent, SoundEvent> holder = EVENTS.get(name.substring("chair.".length()));
         return holder == null || !holder.isBound() ? null : holder.get();
     }
 
     /** The pitch to play an event at: the caller's pitch times a draw from the event's range. */
     public static float pitch(String id, float base, RandomSource random) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
-        float[] range = PITCH.get(name.startsWith("chair.") ? name.substring(6) : name);
+        String name = path(id);
+        float[] range = PITCH.get(name.startsWith("chair.") ? name.substring("chair.".length()) : name);
         if (range == null || range[0] == range[1]) return base;
         return base * (range[0] + random.nextFloat() * (range[1] - range[0]));
     }

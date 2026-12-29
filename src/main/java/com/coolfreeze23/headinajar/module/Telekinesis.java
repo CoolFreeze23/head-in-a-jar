@@ -37,16 +37,15 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import java.util.UUID;
 
 /**
- * The Telekinesis module: grab what you look at, carry it in front of the jar, set it down or throw it. Server side.
- * <p>
- * A held creature or item never has its saved NoGravity flag touched: the hold cancels gravity each tick it lasts, so
- * whatever ends the hold (a logout, a server stop, a portal, the holder's death) leaves something that simply falls.
- * <p>
- * Another player, their placed head or their idle body can be lifted only by a jar whose owner is on that player's
- * trust list ({@code /headoffice trust}). Every way a hold begins or ends sends one effect memo ({@link Fx}); what the
- * hold looks like while it lasts is drawn by each client from the synced held id.
+ * Server-side grab, carry, placement and throw. Cancel gravity each tick without changing the saved NoGravity
+ * flag so interrupted holds end safely.
+ *
+ * <p>Only trusted players may lift another player, their placed head or their idle body. {@link Fx} signals
+ * the start and end. Clients render the hold from the synced entity ID.
  */
 public final class Telekinesis {
+    private static final int GRAB_COST = 500;
+
     /** How a hold ended. */
     public enum Release { SET_DOWN, THROWN, NO_CHARGE, OUT_OF_RANGE, GONE }
 
@@ -60,7 +59,7 @@ public final class Telekinesis {
 
     /** Grabs the nearest thing on the player's line of sight; returns the held entity, or null after saying why not. */
     public static Entity grab(ServerPlayer player, JarState state) {
-        if (state.heldEntity() >= 0 || !canPay(state, 500)) return null;
+        if (state.heldEntity() >= 0 || !canPay(state, GRAB_COST)) return null;
         ServerLevel level = player.serverLevel();
         double range = Config.TELEKINESIS_RANGE.get();
         Vec3 eye = player.getEyePosition();
@@ -68,13 +67,13 @@ public final class Telekinesis {
         Vec3 end = eye.add(look.scale(range));
 
         BlockHitResult blockHit = level.clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-        double blockDist = blockHit.getType() == HitResult.Type.MISS ? range * range : blockHit.getLocation().distanceToSqr(eye);
+        double blockDistanceSqr = blockHit.getType() == HitResult.Type.MISS ? range * range : blockHit.getLocation().distanceToSqr(eye);
         AABB box = player.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1.0);
         // the first thing on the line, liftable or not, so a refused creature or player is answered rather than skipped
         // a jar that has just come out of its body stands inside it: the body is skipped unless nothing else is in
         // line and the jar looks down at it
-        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(player, eye, eye.add(look.scale(Math.sqrt(blockDist))), box,
-                e -> candidate(player, e) && !standingIn(player, e), blockDist);
+        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(player, eye, eye.add(look.scale(Math.sqrt(blockDistanceSqr))), box,
+                e -> candidate(player, e) && !standingIn(player, e), blockDistanceSqr);
         if (entityHit == null && player.getXRot() > 45) {
             for (HeadlessBody own : level.getEntitiesOfClass(HeadlessBody.class, player.getBoundingBox().inflate(0.5), b -> standingIn(player, b))) {
                 if (own.getBoundingBox().clip(eye, eye.add(look.scale(2))).isPresent() || own.getBoundingBox().contains(eye)) {
@@ -98,13 +97,13 @@ public final class Telekinesis {
             BlockState block = level.getBlockState(pos);
             String why = whyNot(player, level, pos, block);
             if (why != null) {
-                int look2 = switch (why) {
+                int refusalEffect = switch (why) {
                     case "tk.too_hard" -> Fx.WHY_HARD;
                     case "tk.machine" -> Fx.WHY_MACHINE;
                     case "tk.nothing" -> Fx.WHY_NOTHING;
                     default -> Fx.WHY_OTHER;
                 };
-                return fizzle(player, blockHit.getLocation(), -1, look2, why);
+                return fizzle(player, blockHit.getLocation(), -1, refusalEffect, why);
             }
             held = HeldBlockEntity.lift(level, pos, block);
             if (!level.addFreshEntity(held)) return null;
@@ -115,16 +114,16 @@ public final class Telekinesis {
         }
         if (held == null) return fizzle(player, eye.add(look.scale(4)), -1, Fx.WHY_NOTHING, "tk.nothing");
         state.setHeldEntity(held.getId());
-        state.spend(500);
+        state.spend(GRAB_COST);
         Fx.send(level, Fx.of(Fx.TK_GRAB, centre(held), null, player.getId(), held.getId(), 0));
         play(level, held.position(), FxSounds.TK_GRAB.get(), player);
         return held;
     }
 
     /** The grab fails out loud: the refusal line, the fizzle sound, and the line seen reaching out and curling back. */
-    private static Entity fizzle(ServerPlayer player, Vec3 at, int target, int look, String reason, Object... args) {
+    private static Entity fizzle(ServerPlayer player, Vec3 at, int target, int refusalEffect, String reason, Object... args) {
         Refusals.deny(player, reason, args);
-        Fx.send(player.serverLevel(), Fx.of(Fx.TK_FIZZLE, at, null, player.getId(), target, look));
+        Fx.send(player.serverLevel(), Fx.of(Fx.TK_FIZZLE, at, null, player.getId(), target, refusalEffect));
         play(player.serverLevel(), player.position(), FxSounds.TK_FIZZLE.get(), player);
         return null;
     }
@@ -258,11 +257,9 @@ public final class Telekinesis {
     private static final double MIN_CLEARANCE = 0.6;
 
     /**
-     * Where the held thing's feet are carried. Looking level, its feet are a little above the jar's eyes (a cow's about
-     * 0.7 of a block off the ground, a jar's eyes being half a block up) and it is far enough out that its top edge is no
-     * more than 20 degrees above the crosshair, so the jar sees all of what it holds; never nearer than keeps it out of
-     * the jar's face. Looking up lifts it, looking down lowers it, but never below {@link #MIN_CLEARANCE} over the
-     * ground beneath it. Bigger things sit farther out by the same rule; heavier ones hang a little lower.
+     * Position the load's feet along the player's look direction. When aiming level, allow enough distance
+     * to keep the top within 20 degrees of the crosshair. Heavy loads hang lower, subject to {@link
+     * #MIN_CLEARANCE} above the ground.
      */
     public static Vec3 holdPoint(Player player, Entity held) {
         double lift = 0.3 - 0.1 * heaviness(held);
@@ -299,7 +296,6 @@ public final class Telekinesis {
         };
         Fx.send(player.serverLevel(), Fx.of(kind, at, null, player.getId(), heldId, kind == Fx.TK_DROP ? code : 0));
         play(player.serverLevel(), at, FxSounds.TK_SET_DOWN.get(), player, why == Release.SET_DOWN ? 1f : 0.8f);
-        if (held == null) return;
         if (held instanceof HeldBlockEntity block) {
             block.drop(block.getDeltaMovement().scale(0.3), false);
         }

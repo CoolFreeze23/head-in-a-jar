@@ -30,9 +30,10 @@ final class BranchTerrain {
                 if (x == -1 || x == width || z == -1 || z == depth) {
                     int y = 12;
                     for (; y > -12; y--) {
-                        var state = level.getBlockState(at.above(y));
+                        BlockPos sample = at.above(y);
+                        var state = level.getBlockState(sample);
                         if (state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS) || state.is(Blocks.SNOW)) continue;
-                        if (!state.getCollisionShape(level, at.above(y)).isEmpty()) break;
+                        if (!state.getCollisionShape(level, sample).isEmpty()) break;
                     }
                     min = Math.min(min, y);
                     max = Math.max(max, y);
@@ -44,7 +45,11 @@ final class BranchTerrain {
                 footings++;
                 if (level.getBlockState(at.below()).is(Blocks.COBBLESTONE)) piers++;
                 int gap = 0;
-                while (gap < 12 && level.getBlockState(at.below(gap + 1)).getCollisionShape(level, at.below(gap + 1)).isEmpty()) gap++;
+                while (gap < 12) {
+                    BlockPos below = at.below(gap + 1);
+                    if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) break;
+                    gap++;
+                }
                 if (gap > 0) gaps++;
                 deepest = Math.max(deepest, gap);
                 for (int y = 1; y <= 3; y++) {

@@ -30,13 +30,11 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * The sniffer host (0.8.1): its Dig (vanilla's dig at its nose, through {@link SnifferDig}) and its Scent (every
- * suspicious block and sniffer egg within 32, counted by the server and outlined by the pilot's own client). Its
- * built-in Keen Nose (the gene's puffs off suspicious blocks, for the pilot) is drawn by the client
- * ({@code client.genes.GentleClient}) from the host file's {@code keen_nose} flag.
- * <p>
- * Cost: Scent reads the loaded chunks' block entities within its radius, and only the chunk sections whose palette
- * could hold a sniffer egg; it fires at most once in 30 s per body. A Scent's raised nose is one map entry for 2 s.
+ * Dig uses {@link SnifferDig} at the sniffer's nose. Scent counts suspicious blocks and eggs on the server,
+ * then the pilot's client outlines them. Keen Nose particles come from the client-side host flag.
+ *
+ * <p>Restrict Scent to loaded chunks. Check block entities for suspicious blocks and skip sections whose
+ * palette excludes eggs.
  */
 public final class SnifferHost {
     /** At most this many finds are counted or outlined. */
@@ -55,8 +53,6 @@ public final class SnifferHost {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(SnifferHost::tick);
     }
-
-    // --- Dig -----------------------------------------------------------------------------------------------------
 
     /** Dig: the body digs where its nose is, as a sniffer does. Null when it started, else the refusal. */
     static String dig(ServerPlayer pilot, Mob host, HostDefinition.Ability a) {
@@ -85,7 +81,7 @@ public final class SnifferHost {
 
     /** A sniffer host's dig cooldown: the ability's, or its {@code cooldown_full} at 100% sync. */
     static int cooldown(HostDefinition.Ability a, HostData data) {
-        return data.effectiveSync() >= 100 && a.params().containsKey("cooldown_full") ? (int) a.param("cooldown_full", a.cooldown()) : a.cooldown();
+        return data.effectiveSync() >= 100 ? (int) a.param("cooldown_full", a.cooldown()) : a.cooldown();
     }
 
     /**
@@ -122,8 +118,6 @@ public final class SnifferHost {
         }
         return 0;
     }
-
-    // --- Scent ---------------------------------------------------------------------------------------------------
 
     /** Scent: counts the finds within its radius and has the pilot's client outline them. Null when it fired. */
     static String scent(ServerPlayer pilot, Mob host, HostDefinition.Ability a) {

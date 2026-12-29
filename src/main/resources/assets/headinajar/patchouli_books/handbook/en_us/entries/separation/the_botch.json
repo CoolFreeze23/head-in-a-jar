@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Each cut adds 5%% wear, or 3%% with a hired Mason nearby.$(br2)$(l)Risk of a bad cut$()$(br)Up to 80%% = zero$(br)85%% = 10%%$(br)100%% = 40%%$(br2)A bad cut leaves the Collar Cam with 10%% less range for good."
+      "text": "Each cut adds 5%% wear, or 3%% with a hired Mason nearby.$(br2)$(l)Risk after your first cut$()$(br)Up to 80%% = zero$(br)85%% = 10%%$(br)100%% = 40%%$(br2)A botch costs the Collar Cam 10%% of its range for good."
     },
     {
       "type": "patchouli:crafting",

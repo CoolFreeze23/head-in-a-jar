@@ -38,22 +38,15 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * 0.8.4, the Downsizing Tank: a tall glass vat on Galvanic Pile power that draws the water out of a head through a dry
- * sponge until it is {@link Downsizing#RATIO} of its size, and re-jars it in a Reduced Jar ({@link Downsizing} does the
- * paperwork). A run takes {@value #TICKS} ticks at {@value #FE_PER_TICK} FE a tick, one dry Sponge (it comes out a Wet
- * Sponge; a furnace dries it, vanilla's rule) and one Saline Bottle (the new jar's 250 mB; the bottle comes back).
- * <p>
- * Two kinds of patient. A creature's jarred head goes in slot {@value #HEAD} and the run starts by itself. A player's own
- * head is admitted in person: a jar Uses the Tank and is stood in the vat ({@link #admit}); only you can put your own
- * head in, and the Tank never takes another player. Leaving the vat, logging out or breaking the Tank mid-run interrupts
- * it: the head comes out unchanged and the sponge keeps what it took (it comes out wet). At the end a player's surplus
- * module (the Reduced Jar has two slots) goes to slot {@value #OUT_MODULE}, or back to them if that is full.
- * <p>
- * Slots: {@value #HEAD} head, {@value #SPONGE} sponge, {@value #SALINE} saline in; {@value #OUT_HEAD} downsized head,
- * {@value #OUT_SPONGE} wet sponge, {@value #OUT_BOTTLE} empty bottle, {@value #OUT_MODULE} surplus module out. Saved:
- * the lab machine's save plus {@code Occupant} (the admitted player's UUID) while a player is in the vat. Synced for
- * drawing: the head in the vat (trimmed as every placed head is), whether it is the finished one, the sponge (none, dry,
- * wet) and the occupant, beside the kit's clock (the in-glass shrink is drawn from it).
+ * The Downsizing Tank shrinks a head to {@link Downsizing#RATIO} of its original size and seals it in a Reduced
+ * Jar. A run takes {@value #TICKS} ticks at {@value #FE_PER_TICK} FE per tick. It uses one dry sponge and one
+ * Saline Bottle, leaving a wet sponge and an empty bottle.
+ * <p>A creature head in slot {@value #HEAD} starts automatically. Players in jar form must enter the vat
+ * themselves through {@link #admit}. Leaving, logging out or breaking the tank interrupts the run. The head stays
+ * the same size and the sponge comes out wet. A Reduced Jar has two module slots, so any spare module goes to slot
+ * {@value #OUT_MODULE} or back to the player if the slot is full.
+ * <p>The tank saves the player UUID as {@code Occupant}. The client receives the trimmed head data, completion
+ * flag, sponge state and occupant. The kit clock drives the shrinking animation.
  */
 public class DownsizingTank extends LabMachine implements KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity {
     public static final int TICKS = 1200, FE_PER_TICK = 20, CAPACITY = 40_000;
@@ -139,8 +132,7 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
             return;
         }
         said = null;
-        if (!items.getStackInSlot(OUT_HEAD).isEmpty() || !place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), true)
-                || !place(OUT_BOTTLE, new ItemStack(Items.GLASS_BOTTLE), true)) {
+        if (!items.getStackInSlot(OUT_HEAD).isEmpty() || traysFull()) {
             stall = MachineMenu.OUTPUT_BLOCKED;
             return;
         }
@@ -169,7 +161,7 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
         ItemStack out = Downsizing.downsize(in, level);
         items.extractItem(HEAD, 1, false);
         place(OUT_HEAD, out, false);
-        spend(level);
+        consumeSupplies(level);
         progress = 0;
         finished(level, 0);
         Component who = label(out);
@@ -182,11 +174,22 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
         }
     }
 
+    private boolean traysFull() {
+        return !place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), true)
+                || !place(OUT_BOTTLE, new ItemStack(Items.GLASS_BOTTLE), true);
+    }
+
+    private void returnWetSponge(ServerLevel level) {
+        if (!place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), false)) {
+            Block.popResource(level, worldPosition.above(), new ItemStack(Items.WET_SPONGE));
+        }
+    }
+
     /** The sponge and the saline a finished run used: a Wet Sponge and an empty bottle out. */
-    private void spend(ServerLevel level) {
+    private void consumeSupplies(ServerLevel level) {
         items.extractItem(SPONGE, 1, false);
         items.extractItem(SALINE, 1, false);
-        if (!place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), false)) Block.popResource(level, worldPosition.above(), new ItemStack(Items.WET_SPONGE));
+        returnWetSponge(level);
         if (!place(OUT_BOTTLE, new ItemStack(Items.GLASS_BOTTLE), false)) Block.popResource(level, worldPosition.above(), new ItemStack(Items.GLASS_BOTTLE));
     }
 
@@ -195,7 +198,7 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
         ItemStack s = items.getStackInSlot(SPONGE);
         if (!s.is(Items.SPONGE)) return;
         items.extractItem(SPONGE, 1, false);
-        if (!place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), false)) Block.popResource(level, worldPosition.above(), new ItemStack(Items.WET_SPONGE));
+        returnWetSponge(level);
         level.playSound(null, worldPosition, SoundEvents.SPONGE_ABSORB, SoundSource.BLOCKS, 0.8f, 1.2f);
     }
 
@@ -239,7 +242,7 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
             refuse(player, why);
             return true;
         }
-        if (!place(OUT_SPONGE, new ItemStack(Items.WET_SPONGE), true) || !place(OUT_BOTTLE, new ItemStack(Items.GLASS_BOTTLE), true)) {
+        if (traysFull()) {
             refuse(player, "downsizing.trays_full");
             return true;
         }
@@ -307,7 +310,7 @@ public class DownsizingTank extends LabMachine implements KitMachine, software.b
     private void finishSelf(ServerLevel level, ServerPlayer p) {
         occupant = null;
         progress = 0;
-        spend(level);
+        consumeSupplies(level);
         List<ItemStack> surplus = Downsizing.downsize(p);
         for (ItemStack module : surplus) {
             if (!place(OUT_MODULE, module, false)) FormActions.give(p, module);

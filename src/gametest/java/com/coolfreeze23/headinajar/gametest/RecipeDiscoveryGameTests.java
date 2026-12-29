@@ -52,11 +52,7 @@ public class RecipeDiscoveryGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
     private static ServerPlayer player(GameTestHelper h) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        Vec3 at = h.absoluteVec(Vec3.atBottomCenterOf(FLOOR.north(3)));
-        player.moveTo(at.x, at.y, at.z, 0, 0);
-        return player;
+        return TestPlayers.protectedPlayer(h, FLOOR.north(3));
     }
 
     private static boolean earned(ServerPlayer player, String id) {

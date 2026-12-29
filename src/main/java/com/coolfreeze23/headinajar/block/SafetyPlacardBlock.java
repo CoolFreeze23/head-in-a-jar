@@ -48,11 +48,11 @@ public class SafetyPlacardBlock extends Block {
      * COLLEAGUES; THE IN-TRAY IS COPPER. They come after the induction notices.
      */
     public static final int[] COPPER = {27, 28, 29};
-    private static final int[] CYCLE = concat(concat(SHIPPED, ADDED), COPPER);
-    private static final int[] WITH_INDUCTION = concat(concat(concat(SHIPPED, ADDED), INDUCTION), COPPER);
+    private static final int[] CYCLE = concat(SHIPPED, ADDED, COPPER);
+    private static final int[] WITH_INDUCTION = concat(SHIPPED, ADDED, INDUCTION, COPPER);
 
-    private static int[] concat(int[] a, int[] b) {
-        return java.util.stream.IntStream.concat(java.util.Arrays.stream(a), java.util.Arrays.stream(b)).toArray();
+    private static int[] concat(int[]... parts) {
+        return java.util.Arrays.stream(parts).flatMapToInt(java.util.Arrays::stream).toArray();
     }
 
     /** The cycle in use: the induction notices only while a new arrival (the supplier's creatures) is registered. */
@@ -113,7 +113,8 @@ public class SafetyPlacardBlock extends Block {
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        return level.getBlockState(pos.relative(facing.getOpposite())).isFaceSturdy(level, pos.relative(facing.getOpposite()), facing);
+        BlockPos support = pos.relative(facing.getOpposite());
+        return level.getBlockState(support).isFaceSturdy(level, support, facing);
     }
 
     @Override

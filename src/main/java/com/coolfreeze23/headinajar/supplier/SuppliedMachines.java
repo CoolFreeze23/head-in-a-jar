@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.supplier;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.copper.Retirement;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
@@ -231,8 +232,9 @@ public final class SuppliedMachines {
     @SubscribeEvent
     public static void bundle(ItemStackedOnOtherEvent event) {
         ItemStack carried = event.getCarriedItem(), under = event.getStackedOnItem();
-        boolean head = carried.getItem() instanceof JarredHeadItem && under.is(BUNDLES) || under.getItem() instanceof JarredHeadItem && carried.is(BUNDLES);
-        if (!head) return;
+        boolean headAndBundle = (carried.getItem() instanceof JarredHeadItem && under.is(BUNDLES))
+                || (under.getItem() instanceof JarredHeadItem && carried.is(BUNDLES));
+        if (!headAndBundle) return;
         event.setCanceled(true);
         if (event.getPlayer() instanceof ServerPlayer player) Refusals.deny(player, "bundle.colleague");
     }
@@ -254,11 +256,15 @@ public final class SuppliedMachines {
         StaffFile f = Staff.of(mob);
         if (f == null || f.left != null || f.employer == null) return;
         if (!Hosts.isHost(mob) && !Workforce.isWorker(mob)) return;
-        String why = id.equals(CREAKING) ? creakingReason(level, mob) : statue(level, mob) ? "staff.headinajar.reason.retired" : null;
-        if (why == null) return;
-        // 0.8.4: a staff golem retires onto its statue with its file (Retirement); a host retires in place as before
-        if (why.endsWith(".retired") && com.coolfreeze23.headinajar.copper.Retirement.retire(level, mob, f)) return;
-        StaffEvents.close(level, mob, f, why, !why.endsWith(".retired"));
+        if (id.equals(CREAKING)) {
+            String reason = creakingReason(level, mob);
+            if (reason != null) StaffEvents.close(level, mob, f, reason, true);
+            return;
+        }
+        // A staff golem transfers its file to the statue. A host retires in place without a Condolence Card.
+        if (statue(level, mob) && !Retirement.retire(level, mob, f)) {
+            StaffEvents.close(level, mob, f, Retirement.REASON, false);
+        }
     }
 
     /** Whether a copper golem stands where a statue now is (the game places the statue, then lets the golem go). */

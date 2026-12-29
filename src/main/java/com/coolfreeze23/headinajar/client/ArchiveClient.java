@@ -4,7 +4,7 @@ import com.coolfreeze23.headinajar.registry.ArchiveRegistry;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** The archive's client side (0.8.2): the Mirror Image's look and its cost, the double vision. */
+/** Registers Mirror Image rendering and the double vision effect. */
 public final class ArchiveClient {
     private ArchiveClient() {
     }

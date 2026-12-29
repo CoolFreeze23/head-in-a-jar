@@ -4,6 +4,7 @@ import com.coolfreeze23.headinajar.heritage.Excavation;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -21,10 +22,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import javax.annotation.Nullable;
 
 /**
- * Owner decision 1 (0.8.2): archaeology's extras. Vanilla forgets which loot table a suspicious block came from at its
- * first brush; this keeps it (and saves it with the block), and as brushing completes, before the find drops, hands the
- * company the find and its site ({@link Excavation#completed}), so an extra item drops beside the find, never instead of
- * it. On the jump checklist: 26.2's {@code brushingCompleted} takes (ServerLevel, LivingEntity, ItemStack).
+ * Vanilla clears the loot table on the first brush. Save its id with the block so
+ * {@link Excavation#completed} can add site-specific extras before the vanilla find drops.
+ * When porting to 26.2, check the new {@code brushingCompleted(ServerLevel, LivingEntity, ItemStack)} signature.
  */
 @Mixin(BrushableBlockEntity.class)
 public abstract class BrushableFindMixin {
@@ -62,6 +62,6 @@ public abstract class BrushableFindMixin {
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void headinajar$load(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
-        if (tag.contains("headinajar_site", 8)) headinajar$table = ResourceLocation.tryParse(tag.getString("headinajar_site"));
+        if (tag.contains("headinajar_site", Tag.TAG_STRING)) headinajar$table = ResourceLocation.tryParse(tag.getString("headinajar_site"));
     }
 }

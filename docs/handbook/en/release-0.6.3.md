@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Updating](#updating)
 
-Every headless body now has a trick of its own, a chicken sawn without a jar runs about as chickens do, and a
-headless body can walk a Treadmill to make power for your machines.
+Every headless body has a trick of its own. Put one on a Treadmill to power your machines. Saw a chicken without a jar and you’ll have to catch it first.
 
 <img src="../../images/company_gym.gif" width="600" alt="The company gym: a headless cow, chicken, horse and spider walk in place on Treadmills in a row against a brick wall, under two Safety Placards showing &quot;A HEALTHY BODY IS A PRODUCTIVE BODY&quot;">
 
@@ -60,7 +59,7 @@ headless body can walk a Treadmill to make power for your machines.
 
 **The headless chicken**
 - It never runs more than 12 blocks out, and runs round ponds and pits.
-- Riding it, a lead or a Treadmill stops it. The server value `bodies.headlessChicken` turns it off.
+- Ride the chicken, attach a lead or put it on a Treadmill to stop it running. The server setting `bodies.headlessChicken` turns this behaviour off.
 - A chicken host from an older world runs round where it stands.
 - Watching one run for 10 seconds earns a hidden advancement.
 

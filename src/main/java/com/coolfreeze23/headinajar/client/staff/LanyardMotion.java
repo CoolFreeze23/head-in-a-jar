@@ -3,10 +3,9 @@ package com.coolfreeze23.headinajar.client.staff;
 import net.minecraft.util.Mth;
 
 /**
- * How the worn lanyard, its badge and a biped's arms move, as the art's reference maths has them
- * ({@code art/entity/lanyard/lanyard_motion.py}, ported as it is). Every time is in ticks of client render time (tick
- * plus partial tick), so nothing steps at 20 a second: the sway is a damped spring per angle, integrated in steps of at
- * most half a tick; the hire drop, the off-pop and the arms' unpin are curves of the time since their stamp.
+ * Samples lanyard and arm motion at game time plus the partial tick. Integrate each angular spring in
+ * steps of at most half a tick. Keep the hire, dismissal and unpin curves aligned with
+ * {@code art/entity/lanyard/lanyard_motion.py}.
  */
 public final class LanyardMotion {
     // the sway

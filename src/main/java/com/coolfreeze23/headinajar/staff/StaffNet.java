@@ -24,8 +24,8 @@ public final class StaffNet {
      * A placed head's file card, every line already decided by the server (in the viewer's own language once drawn: the
      * lines are translatable components). {@code card} holds:
      * <ul>
-     * <li>{@code Type} the creature's id, {@code VillagerData} (optional), {@code Jar} the jar's id: what draws the head;</li>
-     * <li>{@code Title} the staff number line, as a component (JSON);</li>
+     * <li>{@code Type} the creature's id, {@code VillagerData} and {@code Size} (optional), {@code Jar} the jar's id: what draws the head;</li>
+     * <li>{@code Title} the staff number line, as a component (JSON), and {@code TitleKey} for the localized title;</li>
      * <li>{@code Rows} a list of {@code {label, value}} components (JSON), in order;</li>
      * <li>{@code History} a list of components (JSON), oldest first, at most eight;</li>
      * <li>{@code Name} the given name as it stands (plain text), only when the viewer may rename it.</li>
@@ -42,7 +42,7 @@ public final class StaffNet {
         }
     }
 
-    /** A new name for the head at {@code pos}, typed on its file card (at most 64 bytes; the server keeps 16 characters). */
+    /** A new name for the head at {@code pos}, typed on its file card (the server keeps up to {@value StaffFile#NAME} characters). */
     public record Rename(BlockPos pos, String name) implements CustomPacketPayload {
         public static final Type<Rename> TYPE = new Type<>(HeadInAJar.id("staff_rename"));
         public static final StreamCodec<FriendlyByteBuf, Rename> CODEC = StreamCodec.composite(

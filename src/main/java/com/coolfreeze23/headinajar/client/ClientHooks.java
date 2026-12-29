@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Client-side pieces the network code calls, and the Neural Handshake: a ring closes on a target circle three times;
- * press the ability key as it lines up. Each hit is +3% starting sync, each miss 2 s of Nausea.
+ * Handles client messages and the three presses of the Neural Handshake. The ability key registers a
+ * press as the ring crosses the target.
  */
 public final class ClientHooks {
     private static final int ROUND_TICKS = com.coolfreeze23.headinajar.network.NeuralHandshake.ROUND_TICKS;

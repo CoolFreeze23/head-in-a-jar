@@ -12,7 +12,6 @@ Jarred Head block and the Safety Placard. Imported by gen_data.py after gen_p18_
   are drawn here from the language lines by art/machines/safety_placard/placard_text.py, one set per language
   (textures/placard/<lang>/notice_<n>.png); the client stitches the set for the language in use.
 """
-import json
 import os
 import sys
 

@@ -16,7 +16,6 @@ import com.coolfreeze23.headinajar.staff.second.RedundancyPackage;
 import com.coolfreeze23.headinajar.staff.second.SecondeeData;
 import com.coolfreeze23.headinajar.staff.second.Secondees;
 import com.coolfreeze23.headinajar.staff.second.Secondment;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -44,13 +43,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 import java.util.function.Consumer;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+
 /**
- * The Redundancy Package (plan 5.1 #10-#12): a seconded head survives every death of its body (one test per cause, so a
- * failure names it) and lands within 200 ticks as a placed Jarred Head (the item, in water) with its file kept plus one
- * line, the advancement given; it is lost only with no glass left, in the void, or coming down in lava (the Exit
- * Interview and the card). A package under a low ceiling tangles and still lands; one in flight survives a save. And
- * the jar's glass: what lands on the jar and what is the body's, and what a creeper 2 blocks off leaves of it. Every
- * test has the sky open over it (a test's own barrier roof would be a ceiling, and every package would tangle).
+ * Checks where the Redundancy Package lands after each cause of death. Within 200 ticks the head should
+ * land as a placed Jarred Head or drop as an item in water. Check the new history entry and the employer's
+ * advancement.
+ * A broken jar, the void and a landing in lava instead trigger an Exit Interview and a card.
+ * <p>
+ * Open sky keeps the test barrier from tangling every canopy. Separate cases cover a low ceiling, saving
+ * mid-flight and how much damage reaches the glass, including a creeper blast two blocks away.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -82,17 +85,6 @@ public class RedundancyPackageGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "pkg", AT.south(5));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
     /** The seated head as it should come back: its file and its stored creature, taken just before the body dies. */
@@ -198,7 +190,7 @@ public class RedundancyPackageGameTests {
         for (BlockPos p : BlockPos.betweenClosed(x0, y0, z0, x1, y1, z1)) h.setBlock(p, block);
     }
 
-    // --- every death of the body (plan 5.1 #10) -----------------------------------------------------------------------
+    // Causes of death
 
     @GameTest(template = "platform", skyAccess = true, timeoutTicks = 260)
     public static void aSecondedHeadSurvivesAZombieAttack(GameTestHelper h) {
@@ -358,7 +350,7 @@ public class RedundancyPackageGameTests {
         });
     }
 
-    // --- the flight (plan 5.1 #11, #12) -------------------------------------------------------------------------------
+    // Flight and landing
 
     /** Two blocks of air over the body: the canopy tangles, the package drops straight down, and the head still lands. */
     @GameTest(template = "platform", skyAccess = true, timeoutTicks = 200)
@@ -370,7 +362,7 @@ public class RedundancyPackageGameTests {
         long number = key(Staff.of(host));
         host.kill();
         RedundancyPackageEntity pkg = flying(h, number);
-        h.assertTrue(pkg != null, "no package");
+        h.assertTrue(pkg != null, "no package spawned under the low ceiling");
         h.assertTrue(pkg.state() == HopperNet.TANGLED, "the canopy opened under a two-block ceiling (state " + pkg.state() + ")");
         h.succeedWhen(() -> {
             JarredHeadBlockEntity block = placed(h, number);
@@ -390,7 +382,7 @@ public class RedundancyPackageGameTests {
         long number = key(Staff.of(host));
         Vec3 body = host.position();
         host.kill();
-        h.assertTrue(flying(h, number) != null, "no package");
+        h.assertTrue(flying(h, number) != null, "the package failed to spawn before the save test");
         h.runAfterDelay(40, () -> {
             RedundancyPackageEntity pkg = flying(h, number);
             h.assertTrue(pkg != null && !pkg.down(), "no package in flight at tick 40 (" + RedundancyPackage.events() + ")");
@@ -405,7 +397,7 @@ public class RedundancyPackageGameTests {
             h.succeedWhen(() -> {
                 JarredHeadBlockEntity block = placed(h, number);
                 if (block == null) throw new GameTestAssertException("no placed head yet");
-                // from 6 blocks up it comes down within 4 blocks of the body (plan 4)
+                // Measure horizontal drift from the original host, including the flight before the save.
                 Vec3 down = Vec3.atBottomCenterOf(block.getBlockPos());
                 double off = Math.sqrt((down.x - body.x) * (down.x - body.x) + (down.z - body.z) * (down.z - body.z));
                 h.assertTrue(off <= 4, "it came down " + off + " blocks from the body");

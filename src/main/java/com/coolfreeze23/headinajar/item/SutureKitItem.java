@@ -5,7 +5,6 @@ import com.coolfreeze23.headinajar.form.FormActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,10 +17,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Sews the head back on. A linked body carrying its own head holds use for 3 seconds; a jar uses the kit on its
- * own body or corpse.
- */
+/** A linked body holds use while carrying its head. A jar uses the kit on its own body or corpse. */
 public class SutureKitItem extends Item {
     public static final int USE_TICKS = 60;
 
@@ -33,7 +29,7 @@ public class SutureKitItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var state = FormActions.state(player);
         if (state.form() != Form.LINKED || !state.carryingHead()) {
-            // the button held on past a stitch that put the head back: the repeat of a held use, not a new try
+            // Ignore a held-use repeat after the final stitch restores the body.
             if (level.isClientSide && state.form() == Form.BODY && com.coolfreeze23.headinajar.client.SutureHold.held()) {
                 return InteractionResultHolder.pass(player.getItemInHand(hand));
             }

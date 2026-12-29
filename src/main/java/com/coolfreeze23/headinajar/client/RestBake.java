@@ -32,15 +32,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The baked rest pose, a kit feature for every machine. A machine whose moving parts all stand still (at rest, or held
- * open or up) has the renderer draw that pose once into quads, in the block's own space, cut at the top of its cell;
- * those quads join its block model (the lower cell's half here, the upper half in the machine's top cell) through
- * model data, so the chunk draws them like the rest of the machine and GeckoLib draws nothing. The moment anything
- * should move, the quads are dropped and GeckoLib draws again. Both hand-overs ask for the section to be rebuilt at
- * once, and the renderer keeps drawing until the chunk has meshed the baked pose and {@link #OVERLAP} frames more, so no frame shows the part
- * missing (the reverse hand-over shows the rest pose under the first frame of the moving one, where they coincide).
- * What is baked is exactly what the renderer would have drawn (the same pose code, hidden cubes and tints), so the
- * hand-over changes nothing but who draws it.
+ * Captures a still machine's moving parts as block quads using the renderer's pose, tints and hidden cubes.
+ * Tall machines split the mesh at the top of the lower cell. A pose change requests an immediate remesh.
+ * Keep rendering until the chunk has meshed the pose and {@link #OVERLAP} more frames have passed,
+ * so the change of renderer never leaves a gap.
  */
 public final class RestBake {
     /** Frames the renderer keeps drawing after it handed its pose to the chunk. */
@@ -106,13 +101,15 @@ public final class RestBake {
 
     /** Collects what a model draws, in quads of the block's own space (no light, no overlay). */
     public static final class Capture implements VertexConsumer {
+        // Position, packed colour, UV and normal.
+        private static final int STRIDE = 9;
         final List<float[]> quads = new ArrayList<>();
-        private float[] quad = new float[4 * 9];
+        private float[] quad = new float[4 * STRIDE];
         private int n;
 
         @Override
         public void addVertex(float x, float y, float z, int color, float u, float v, int overlay, int light, float nx, float ny, float nz) {
-            int o = n * 9;
+            int o = n * STRIDE;
             quad[o] = x;
             quad[o + 1] = y;
             quad[o + 2] = z;
@@ -124,7 +121,7 @@ public final class RestBake {
             quad[o + 8] = nz;
             if (++n == 4) {
                 quads.add(quad);
-                quad = new float[4 * 9];
+                quad = new float[4 * STRIDE];
                 n = 0;
             }
         }
@@ -180,7 +177,7 @@ public final class RestBake {
             // (the chunk's own shading differs, and a part would change shade at the hand-over)
             baker.setShade(false);
             baker.setHasAmbientOcclusion(false);
-            float[] kept = new float[8 * 9];
+            float[] kept = new float[8 * STRIDE];
             for (float[] q : quads) {
                 if (!cut) {
                     lower.add(quad(baker, sprite, q, 0, 1, 2, 3, 0));
@@ -202,15 +199,19 @@ public final class RestBake {
         private static int clip(float[] q, boolean below, float[] kept) {
             // A whole face on the seam belongs to one cell. The top of the lower part faces up,
             // the underside of the upper part faces down. Keep shared edges for crossing faces.
-            if (q[1] == 1 && q[10] == 1 && q[19] == 1 && q[28] == 1 && below != (q[7] >= 0)) return 0;
+            if (q[1] == 1 && q[STRIDE + 1] == 1 && q[2 * STRIDE + 1] == 1 && q[3 * STRIDE + 1] == 1 && below != (q[7] >= 0)) return 0;
             int k = 0;
             for (int i = 0; i < 4; i++) {
-                int j = (i + 1) % 4;
-                float da = below ? 1 - q[i * 9 + 1] : q[i * 9 + 1] - 1, db = below ? 1 - q[j * 9 + 1] : q[j * 9 + 1] - 1;
-                if (da >= 0) System.arraycopy(q, i * 9, kept, 9 * k++, 9);
+                int a = i * STRIDE, b = ((i + 1) % 4) * STRIDE;
+                float da = below ? 1 - q[a + 1] : q[a + 1] - 1;
+                float db = below ? 1 - q[b + 1] : q[b + 1] - 1;
+                if (da >= 0) System.arraycopy(q, a, kept, STRIDE * k++, STRIDE);
                 if (da > 0 && db < 0 || da < 0 && db > 0) {
                     float t = da / (da - db);
-                    for (int c = 0; c < 9; c++) kept[9 * k + c] = c == 3 ? q[i * 9 + 3] : q[i * 9 + c] + (q[j * 9 + c] - q[i * 9 + c]) * t;
+                    // Colour holds raw bits, so copy it instead of interpolating it as a float.
+                    for (int c = 0; c < STRIDE; c++) {
+                        kept[STRIDE * k + c] = c == 3 ? q[a + c] : q[a + c] + (q[b + c] - q[a + c]) * t;
+                    }
                     k++;
                 }
             }
@@ -230,12 +231,12 @@ public final class RestBake {
         }
 
         private static BakedQuad quad(QuadBakingVertexConsumer baker, TextureAtlasSprite sprite, float[] v, int a, int b, int c, int d, float shift) {
-            float nx = v[a * 9 + 6], ny = v[a * 9 + 7], nz = v[a * 9 + 8];
+            float nx = v[a * STRIDE + 6], ny = v[a * STRIDE + 7], nz = v[a * STRIDE + 8];
             baker.setDirection(Direction.getNearest(nx, ny, nz));
             float u0 = sprite.getU0(), du = sprite.getU1() - u0, v0 = sprite.getV0(), dv = sprite.getV1() - v0;
             float light = diffuse(nx, ny, nz);
             for (int i : new int[]{a, b, c, d}) {
-                int o = i * 9, color = Float.floatToRawIntBits(v[o + 3]);
+                int o = i * STRIDE, color = Float.floatToRawIntBits(v[o + 3]);
                 baker.addVertex(v[o], v[o + 1] + shift, v[o + 2])
                         .setColor(Math.round(((color >> 16) & 0xFF) * light), Math.round(((color >> 8) & 0xFF) * light), Math.round((color & 0xFF) * light),
                                 (color >>> 24) & 0xFF)
@@ -299,13 +300,13 @@ public final class RestBake {
     /** Every state of every kit machine, and of the top cell, gets the switch. */
     public static void wrap(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
-        for (Block block : KitMachines.blocks()) {
-            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, model) -> new SwitchModel(model, false));
-            }
-        }
-        for (BlockState state : ModRegistry.MACHINE_TOP.get().getStateDefinition().getPossibleStates()) {
-            models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, model) -> new SwitchModel(model, true));
+        for (Block block : KitMachines.blocks()) wrapStates(models, block, false);
+        wrapStates(models, ModRegistry.MACHINE_TOP.get(), true);
+    }
+
+    private static void wrapStates(Map<ModelResourceLocation, BakedModel> models, Block block, boolean upper) {
+        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+            models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, model) -> new SwitchModel(model, upper));
         }
     }
 

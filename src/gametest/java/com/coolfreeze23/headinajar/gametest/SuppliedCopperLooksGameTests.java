@@ -21,10 +21,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 
 /**
- * 0.8.4, the copper golem's looks with the supplier: a staff golem's carry is told to the games that see it (the same
- * payload as the happy ghast's net, its shape unchanged), so its hands show the real thing; a wild golem's own carry is
- * a vanilla hand item and is never sent. The looks themselves are proven on boards and films in the game. Registered
- * only when every new arrival is (as {@link SuppliedGameTests}).
+ * Checks the cargo data sent for a hired copper golem (0.8.4). A wild golem uses its vanilla hand item.
+ * This test covers the shared Cargo Net payload. Checking the rendered hands requires an in-game view.
+ * Like {@link SuppliedGameTests}, this runs only when all new arrivals are registered.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -45,15 +44,15 @@ public class SuppliedCopperLooksGameTests {
         Mob golem = SuppliedSpeciesGameTests.spawn(h, "copper_golem", FLOOR);
         ItemStack lanyard = new ItemStack(WorkRegistry.STAFF_LANYARD.get());
         boss.setItemInHand(InteractionHand.MAIN_HAND, lanyard);
-        h.assertTrue(Workforce.useLanyard(boss, lanyard, golem), "setup: the golem is hired");
+        h.assertTrue(Workforce.useLanyard(boss, lanyard, golem), "the Lanyard failed to hire the copper golem");
         h.assertTrue(CargoNet.now(golem).isEmpty(), "carrying nothing: empty hands");
         Workforce.data(golem).carried.add(new ItemStack(Items.COBBLESTONE, 20));
         Workforce.data(golem).carried.add(new ItemStack(Items.PAPER, 1));
         h.assertValueEqual(CargoNet.now(golem), List.of(new CargoNet.Load(Items.COBBLESTONE, 2), new CargoNet.Load(Items.PAPER, 0)),
                 "its hands show what it carries, the largest first");
         h.runAfterDelay(CargoNet.EVERY + 2, () -> {
-            h.assertValueEqual(CargoNet.told(golem), CargoNet.now(golem), "the load is told");
-            h.assertTrue(CargoNet.told(wild) == null, "the wild golem's never is");
+            h.assertValueEqual(CargoNet.told(golem), CargoNet.now(golem), "last load sent for the staff copper golem");
+            h.assertTrue(CargoNet.told(wild) == null, "the server sent a cargo update for a wild copper golem");
             Workforce.data(golem).carried.clear();
             h.runAfterDelay(CargoNet.EVERY + 2, () -> {
                 h.assertTrue(CargoNet.told(golem) == null, "set down: empty hands are told and forgotten");

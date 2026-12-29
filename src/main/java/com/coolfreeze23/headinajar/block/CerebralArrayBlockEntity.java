@@ -17,9 +17,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
- * The Cerebral Array: up to nine jarred heads make FE by thinking very hard about broth (1 mB of Nutrient Broth per head per
- * second). Five or more heads hold a Board Meeting: +10% output, and now and then a vote. A Dragon Head needs the Board Room
- * Core in the tenth slot. Power goes out to every neighbour that takes FE.
+ * Up to nine jarred heads generate FE from Nutrient Broth at a base cost of 1 mB per head per second. Five heads
+ * can hold a Board Meeting for a 10% output bonus and periodic votes. Only the first Dragon Head counts, and it
+ * needs a Board Room Core in slot ten to generate power.
  */
 public class CerebralArrayBlockEntity extends LabMachine implements com.coolfreeze23.headinajar.machine.KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity,
         com.coolfreeze23.headinajar.staff.Badged {
@@ -387,8 +387,10 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
         // carried on the casting vote counts)
         boolean walkout = carried && "union".equals(MOTIONS[voteMotion]) && level instanceof net.minecraft.server.level.ServerLevel server
                 && com.coolfreeze23.headinajar.staff.Strikes.boardCarried(server, worldPosition, ayes, nays) > 0;
-        String key = cast ? (walkout ? "array.headinajar.vote_casting_walkout" : carried ? "array.headinajar.vote_casting" : "array.headinajar.vote_abstained")
-                : walkout ? "array.headinajar.vote_walkout" : carried ? "array.headinajar.vote" : "array.headinajar.vote_lost";
+        String key;
+        if (walkout) key = cast ? "array.headinajar.vote_casting_walkout" : "array.headinajar.vote_walkout";
+        else if (carried) key = cast ? "array.headinajar.vote_casting" : "array.headinajar.vote";
+        else key = cast ? "array.headinajar.vote_abstained" : "array.headinajar.vote_lost";
         lastVote = key;
         String motionKey = "array.headinajar.motion." + MOTIONS[voteMotion];
         Component motion = voteMotion >= OPEN_MOTIONS ? com.coolfreeze23.headinajar.supplier.Lines.of(motionKey) : Component.translatable(motionKey);
@@ -463,9 +465,7 @@ public class CerebralArrayBlockEntity extends LabMachine implements com.coolfree
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override

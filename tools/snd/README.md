@@ -1,11 +1,69 @@
 # Head in a Jar sound pipeline
 
-Every new sound in the mod is synthesised in Python from a written recipe, layer by layer, and checked by measurement
-against the vanilla sound it will be heard beside. Nothing is recorded and nothing from another game or mod is copied
-in; where vanilla already does a material well (pouring liquid, bubble pops) the event refers to the vanilla file by
-name in `sounds.json`, so it ships nothing and follows the player's resource pack.
+The Workshop mix layers close recordings, designed mechanical effects and the mod's original synthesis.
+It keeps the timing of the existing voices, the company jingles, desk bell and feedback signals.
+The compiled game only needs the OGG files, event definitions and the usual mod dependencies.
 
-## Files
+DOLORES uses a [separate voice pipeline](../voice/README.md).
+
+## Rebuild the Workshop mix
+
+The build uses Python 3.11 or later, NumPy, SciPy, soundfile, and ffmpeg with libvorbis on PATH.
+Run from the root of the checkout. Gradle packages the checked-in assets directly.
+
+```
+python tools/snd/workshop.py
+python tools/snd/check_workshop.py
+```
+
+The renderer reads the premix from Git commit `498aa2a05ddbdf8894ed0641c782b40b4b4588ba`
+(0.8.6-rc.1) and combines it with `foley/*.flac`. Keep that revision accessible. In a shallow
+checkout, both scripts accept `--base PATH` pointing to an extracted RC1 `assets/headinajar`
+folder containing `sounds.json` and `sounds/`. Never use the rendered bank as its own premix.
+
+- To audition just a few changes, pass `--only chair.cut gantry.weld`. This leaves the event table alone.
+- Use a full render for changes to take counts, aliases or shared paths. It updates `workshop_routes.json`,
+  which `tools/gen_data.py` applies after the last event generator has run. Regenerating data preserves
+  subtitles, including those shared across multiple variants.
+- To test a clean render, supply `--out PATH` and then check it with `check_workshop.py --bank PATH`.
+  The output includes the unchanged signatures and legacy takes. The language files and credits come
+  from the checkout. The full renderer also refreshes the checkout's route table.
+- The checker verifies registered IDs, routing, English and Brazilian Portuguese subtitles, references,
+  source credits, peak headroom and timing. Any changed take must decode as finite mono 44.1 kHz Vorbis.
+  A routing or sample check cannot tell whether an action feels right. Listen in motion too.
+
+## Update subtitles without replacing the audio
+
+After editing the subtitles in the sound recipes, run both commands from the repository root.
+
+```sh
+python tools/snd/build.py --events-only
+python tools/gen_data.py
+```
+
+The first command rewrites `events.json` without rendering any audio. The second regenerates the game data,
+including the translated subtitles, and applies the Workshop routes. The existing Workshop takes stay in place.
+
+## Editing and listening
+
+`workshop.py` gives specific actions their own material combinations in `DETAIL`. The remaining
+families select materials in `materials()`. Timing offsets are measured from contact. For sustained
+sounds use a continuous source with the cue's loop flag or an entry in `BEDS`. Check the loop with
+headphones for a periodic click. Review the blade, latch, voice and drain together in both languages.
+For a mech, compare unloaded movement, hauling, a damaged limb and running down the battery.
+For machine rooms, listen on both sides of a solid wall and with more than six machines in earshot.
+
+Source names and credits are in [WORKSHOP-SOUNDS.txt](../../src/main/resources/META-INF/WORKSHOP-SOUNDS.txt).
+The source directory includes trimmed CC0 recordings and effects made with OpenAI Sound. The game
+loads the final mix. The raw recordings and Python tools stay out of the JAR.
+
+## Original synthesis recipes
+
+**Warning.** Running the full legacy sound build (`python tools/snd/build.py`) replaces the finished Workshop takes
+with the original RC1 premix. Building a single event or family also overwrites the corresponding audio. Use a separate checkout for recipe development. The Workshop renderer always uses
+the pinned original premix. To adopt a new premix, explicitly update the reference and validate all routes.
+
+### Recipe files
 
 | File | What it is |
 |---|---|
@@ -13,13 +71,13 @@ name in `sounds.json`, so it ships nothing and follows the player's resource pac
 | `recipes_feedback.py` | The feedback family: refused, done, warning, danger. |
 | `recipes_jar.py` | The bare jar: tink, glug. |
 | `recipes_chair.py` | The Separation Chair's operation, keyed to its animation. |
-| `build.py` | Rebuilds every file and `events.json` from the recipes; writes `events.json` as UTF-8 (no BOM) and refuses to write it if any text shows mojibake. Read it with `encoding='utf-8'`. |
+| `build.py` | Renders the original sounds and writes `events.json` as UTF-8 without a BOM. Use `--events-only` to skip rendering. The script rejects garbled text. Read the file with `encoding='utf-8'`. |
 | `measure.py` | Checks every file against its loudness class and its named vanilla reference; draws spectrogram pairs. |
-| `events.json` | Generated hand-off: each event's files, volume, pitch range, attenuation, category, timing and subtitles. |
+| `events.json` | Generated event list with files, volume, pitch range, attenuation, category, timing and subtitles. |
 
-## Running it
+### Running the original recipes
 
-Needs Python 3 with numpy and scipy, and ffmpeg (with libvorbis) on the PATH; `measure.py --spectro` also uses Pillow.
+Use Python 3 with NumPy and SciPy. Put ffmpeg with libvorbis on PATH. `measure.py --spectro` also uses Pillow.
 
 ```
 python tools/snd/build.py                     # every sound, then events.json
@@ -36,7 +94,7 @@ Output goes to `src/main/resources/assets/headinajar/sounds/<family>/<name>_<tak
 `1000 x take + crc32(event id) % 1000` and is encoded with ffmpeg's bit-exact flags, so a rebuild gives the same bytes.
 The older files directly in `sounds/` come from `tools/make_sounds.py` and are not touched here.
 
-## The rules every file meets
+### Original synthesis targets
 
 - Mono OGG Vorbis, 44.1 kHz, quality 5. Sample peak at or below -1 dBFS after decoding.
 - Starts and ends at silence: exactly zero at both ends before encoding; the last 50 ms at least 40 dB under the

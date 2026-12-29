@@ -13,10 +13,9 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Dev-only: a room of running machines, as the loop mix sees it, without building one: for a number of ticks, before the
- * mix runs, asks for {@code kinds} different machine loops in a ring 4 blocks round the player and ten identical
- * Centrifuge whines within 2 blocks of each other, through the real loop player and the real sound engine. The
- * {@code loops} verb then says how many play and how many are heard.
+ * Dev-only sound test. Request several machine loops in a ring four blocks from the player and ten
+ * identical Centrifuge loops in a row, 0.4 blocks apart. The {@code loops} command reports how many
+ * loops play and how many are audible. No machines need to be placed.
  */
 final class LoopProbe {
     private static final List<Supplier<SoundEvent>> KINDS = List.of(MachineSounds.MIXER_PADDLE::get, MachineSounds.PRINTER_WHIRR::get,

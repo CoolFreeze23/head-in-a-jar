@@ -251,7 +251,8 @@ public class MobilityGameTests {
             try {
                 int before = FormActions.state(p).charge();
                 h.assertTrue(Courier.book(p).equals("courier.headinajar.booked"), "could not book");
-                h.assertTrue(before - FormActions.state(p).charge() == JarState.maxCharge() / 5, "wrong fee");
+                h.assertTrue(before - FormActions.state(p).charge() == JarState.maxCharge() / 5,
+                        "Booking the courier should cost one fifth of the jar's maximum charge");
                 h.assertTrue(Courier.book(p).equals("courier.headinajar.on_its_way"), "booked twice");
                 h.assertTrue(Courier.deliver(p), "not delivered");
                 HeadlessBody arrived = h.getLevel().getEntitiesOfClass(HeadlessBody.class, p.getBoundingBox().inflate(4), b -> b.getUUID().equals(body.getUUID()))

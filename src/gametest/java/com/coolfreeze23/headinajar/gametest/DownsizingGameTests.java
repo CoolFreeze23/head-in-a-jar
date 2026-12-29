@@ -40,7 +40,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -52,28 +51,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.head;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.4, Downsizing beyond the Tank: a downsized player's jar and how it saves; old saves read as full size; the saw and
- * the Separation Chair with a downsized head; Rehydration at the Life Support Cradle for a creature's head and for a
- * player's own docked head (and breaking the Cradle mid-therapy); where a downsized rider sits on a small body.
- * {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Downsized players and heads outside the Tank. Check jar saves, legacy full-size defaults, saw and
+ * chair interactions, Cradle rehydration and seat position on small hosts.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class DownsizingGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ItemStack head(GameTestHelper h, EntityType<? extends Mob> type) {
-        Mob mob = type.create(h.getLevel());
-        ItemStack head = JarredHeadItem.of(mob);
-        mob.discard();
-        return head;
-    }
 
     private static LifeSupportCradleBlockEntity cradle(GameTestHelper h) {
         h.setBlock(FLOOR, ModRegistry.CRADLE.get());
@@ -108,7 +96,7 @@ public class DownsizingGameTests {
         return stages;
     }
 
-    // --- 3. a downsized player -------------------------------------------------------------------------------------
+    // Player jar and saved state
 
     /** Downsized: two slots (the third module handed back), 600 mB, 6 glass, the small hitbox; saved and loaded so. */
     @GameTest(template = "platform", timeoutTicks = 60)
@@ -121,11 +109,11 @@ public class DownsizingGameTests {
         h.assertTrue(refused == null, "a Life Support Jar refused: " + refused);
         List<ItemStack> surplus = Downsizing.downsize(p);
         h.assertTrue(state.reduced() && Downsizing.reduced(p), "not downsized");
-        h.assertValueEqual(state.slots(), Downsizing.SLOTS, "the slots");
+        h.assertValueEqual(state.slots(), Downsizing.SLOTS, "Module slots in a downsized jar");
         h.assertTrue(surplus.size() == 1 && surplus.get(0).is(ModRegistry.module(ModuleType.TELEKINESIS)), "the surplus module: " + surplus);
         h.assertTrue(state.module(2).isEmpty(), "the third slot still holds its module");
         h.assertValueEqual(state.maxSaline(), Downsizing.SALINE, "the saline it holds");
-        h.assertValueEqual(state.maxIntegrity(), Downsizing.INTEGRITY, "the glass");
+        h.assertValueEqual(state.maxIntegrity(), Downsizing.INTEGRITY, "Maximum integrity of a downsized jar");
         h.assertTrue(state.saline() <= Downsizing.SALINE && state.integrity() <= Downsizing.INTEGRITY, "its saline and glass are over the jar's");
         h.assertTrue(FormEvents.jarSize(state) == FormEvents.REDUCED_SIZE, "the size it is given");
         p.refreshDimensions();
@@ -141,7 +129,7 @@ public class DownsizingGameTests {
         done(h, p);
     }
 
-    // --- 4. old saves ---------------------------------------------------------------------------------------------
+    // Legacy saves
 
     /**
      * A player's state saved before Downsizing (no {@code reduced}) reads as full size; a jarred head with no
@@ -186,12 +174,12 @@ public class DownsizingGameTests {
         done(h, p);
     }
 
-    // --- 5. the saw and the Chair ---------------------------------------------------------------------------------
+    // Saw and Separation Chair
 
     /** The saw will not fill a Reduced Jar: the cat keeps its head. */
     @GameTest(template = "platform", timeoutTicks = 40)
     public static void theSawRefusesAReducedJar(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         Cat cat = h.spawn(EntityType.CAT, FLOOR.east(2));
         cat.setHealth(1);
         ItemStack reduced = new ItemStack(ModRegistry.REDUCED_JAR.get());
@@ -210,7 +198,7 @@ public class DownsizingGameTests {
     /** A downsized player in the Chair: their head goes into a Reduced Jar (drawn as one), and they stay downsized. */
     @GameTest(template = "platform", timeoutTicks = 320)
     public static void theChairCutsADownsizedHeadIntoAReducedJar(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR);
         JarState state = FormActions.state(p);
         state.setReduced(true);
         state.setSlots(Downsizing.SLOTS);
@@ -239,7 +227,7 @@ public class DownsizingGameTests {
         });
     }
 
-    // --- 6. Rehydration ---------------------------------------------------------------------------------------------
+    // Rehydration
 
     /**
      * A downsized cat's head: a full-size one is refused; admitted, four stages of saline, then out of the seat at full
@@ -328,7 +316,7 @@ public class DownsizingGameTests {
         h.assertValueEqual(Therapy.REHYDRATED, List.of("own"), "what was rehydrated");
         JarState state = FormActions.state(p);
         h.assertTrue(!state.reduced() && !Downsizing.reduced(p), "still downsized");
-        h.assertValueEqual(state.slots(), 3, "the slots");
+        h.assertValueEqual(state.slots(), 3, "Module slots after the Cradle restores the player's full size");
         h.assertTrue(!c.reduced() && p.getUUID().equals(c.owner()), "the docked head: reduced " + c.reduced());
         done(h, p, other);
     }
@@ -364,7 +352,7 @@ public class DownsizingGameTests {
         return p;
     }
 
-    // --- 7. where a rider sits ------------------------------------------------------------------------------------
+    // Rider position
 
     /**
      * A downsized rider on a cat sits at the cat's {@code neck_reduced} where its host file has one, else at its
@@ -372,7 +360,7 @@ public class DownsizingGameTests {
      */
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void aDownsizedRiderSitsAtTheSmallNeck(GameTestHelper h) {
-        ServerPlayer sawyer = SawTableGameTests.player(h, FLOOR.south(4));
+        ServerPlayer sawyer = TestPlayers.protectedPlayer(h, FLOOR.south(4));
         for (EntityType<? extends Mob> type : List.of(EntityType.CAT, EntityType.HORSE)) {
             Mob host = h.spawn(type, FLOOR);
             host.setHealth(1);

@@ -34,10 +34,8 @@ import java.util.List;
  */
 public class SurgicalSawItem extends Item {
     /**
-     * The saw takes a creature at this share of its health or less. Half, so every plain weapon from a fist to a diamond
-     * sword or axe leaves the common hosts (cow, pig, sheep, villager, skeleton, zombie) inside it for at least one hit
-     * before the hit that kills: a cow (10) goes 10, 5, dead to a stone sword, a sheep (8) 8, 4, dead to a wooden one.
-     * Only a first hit that kills outright leaves no window (a stone, iron or diamond axe on a sheep).
+     * The saw works at or below this fraction of maximum health. A nonlethal hit that leaves a creature at
+     * half health must qualify.
      */
     public static final float MAX_HEALTH_FRACTION = 0.5f;
     /** A host body is raised to this share of its health if it was lower when sawn. */

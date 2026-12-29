@@ -1,22 +1,16 @@
 package com.coolfreeze23.headinajar.mecha;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The wheeled skeleton's shared motion (the Wheelhouse, the Rover): what a client measures of a machine on wheels and
- * what code, not a clip, does to its bones. The wheels are spun from the distance each one rolls (the tyre on
- * {@code steer_*} never spins; only {@code wheel_*} does), the steering angle comes from the body's turn rate and its
- * speed, the body leans in the turn, each wheel station rides the ground under it, and the drive's clips (start, drive,
- * reverse, brake, bump) are chosen here from the measured motion. Plain arithmetic and block lookups, no client classes.
- * <p>
- * Signs are the model's (Blockbench's): {@code steer_*} y + is turned left, {@code wheel_*} x - is rolling forward,
- * {@code body} z + is left side down, {@code helm} z + is steering left. A value set in code on a GeckoLib bone takes
- * the same sign (the exported clips are in Bedrock's convention and GeckoLib turns them back).
+ * Derives Wheelhouse and Rover clips, steering, lean and suspension from measured motion. Spin only {@code
+ * wheel_*} bones and steer their parents according to speed and turn rate.
+ *
+ * <p>Use Blockbench signs when setting GeckoLib bones. Positive Y on {@code steer_*} and positive Z on {@code
+ * helm} turn left. Negative X on {@code wheel_*} rolls forward. Positive Z on {@code body} lowers the left
+ * side.
  */
 public final class Wheels {
     /** Above this measured speed (blocks a tick) the machine is driving. */
@@ -102,10 +96,10 @@ public final class Wheels {
             if (Math.abs(signed) < 1e-4) signed = 0;
             slowing = signed > 0.05 && signed < before - 0.004 * dt;
             double speed = Math.abs(signed);
-            drivePhase = (drivePhase + dt * Mth.clamp(speed / spec.driveDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
-            reversePhase = (reversePhase + dt * Mth.clamp(speed / spec.reverseDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
-            limpPhase = (limpPhase + dt * Mth.clamp(speed / spec.limpDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
-            rushPhase = (rushPhase + dt * Mth.clamp(speed / spec.rushDesign, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
+            drivePhase = MechaRig.Clip.advance(drivePhase, dt, speed, spec.driveDesign);
+            reversePhase = MechaRig.Clip.advance(reversePhase, dt, speed, spec.reverseDesign);
+            limpPhase = MechaRig.Clip.advance(limpPhase, dt, speed, spec.limpDesign);
+            rushPhase = MechaRig.Clip.advance(rushPhase, dt, speed, spec.rushDesign);
             long tick = (long) Math.floor(now);
             if (tick != lastTick) {
                 boolean first = lastTick == Long.MIN_VALUE;
@@ -188,17 +182,7 @@ public final class Wheels {
 
     /** The top of the ground under (x, z) against height y, within half a block either way (a wheel over a drop hangs). */
     static double height(Level level, double x, double y, double z) {
-        int bx = Mth.floor(x), bz = Mth.floor(z);
-        for (int by = Mth.floor(y + 0.5); by >= Mth.floor(y - 0.5); by--) {
-            BlockPos pos = new BlockPos(bx, by, bz);
-            BlockState state = level.getBlockState(pos);
-            if (state.isAir()) continue;
-            VoxelShape shape = state.getCollisionShape(level, pos);
-            if (shape.isEmpty()) continue;
-            double top = by + shape.max(net.minecraft.core.Direction.Axis.Y);
-            if (top <= y + 0.5 + 1e-6) return Mth.clamp(top - y, -0.5, 0.5);
-        }
-        return -0.5;
+        return Legs.groundOffset(level, x, y, z, 0.5);
     }
 
     /** A drive clip at a tick (the main controller's locomotion), or null when the machine stands still. */

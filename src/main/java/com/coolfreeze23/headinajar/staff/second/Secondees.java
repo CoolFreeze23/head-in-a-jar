@@ -56,7 +56,7 @@ public final class Secondees {
     /** Whose wage a worker draws: a seated head's species (the head is the one on the payroll), else its own. */
     public static EntityType<?> payType(Mob mob) {
         EntityType<?> head = headType(mob);
-        return head != null && seated(mob) ? head : mob.getType();
+        return head != null ? head : mob.getType();
     }
 
     /** Team sync (0 for anything that is not a seated secondee). */
@@ -107,7 +107,7 @@ public final class Secondees {
         if (cached != null) return cached;
         WorkTable.Spec head = WorkTable.of(headType);
         if (head == null) return null;
-        if (!profession.isEmpty() && head.professions().containsKey(profession)) head = head.professions().get(profession);
+        if (!profession.isEmpty()) head = head.professions().getOrDefault(profession, head);
         WorkTable.Spec body = WorkTable.ofSpecies(host);
         WorkTable.Spec merged = merge(head, body, host);
         MERGED.put(key, merged);

@@ -22,9 +22,9 @@ final class AssignmentsScene {
     private AssignmentsScene() {}
 
     static void assignments(SceneBuilder scene, SceneBuildingUtil util) {
-        scene.title("assignments", "One Clipboard, five more jobs");
+        scene.title("assignments", "More jobs for your Clipboard");
         scene.configureBasePlate(0, 0, 7);
-        scene.scaleSceneView(.84f);
+        OrientationPonder.frame(scene, .84f);
         scene.showBasePlate();
         var world = scene.world();
         var overlay = scene.overlay();
@@ -38,8 +38,8 @@ final class AssignmentsScene {
         scene.idle(8);
         world.showSection(util.select().position(clock), Direction.DOWN);
         scene.idle(14);
-        overlay.showText(overlayTicks(120)).independent(40)
-                .text("Bind to a clock. Mark stops, choose a job in the air and print with paper. Post the card here.");
+        overlay.showText(overlayTicks(120)).independent(ItemScene.captionY(40))
+                .text("Bind the Clipboard to the clock. Update marks. Use it in the air to print cards for the Job Rack.");
         overlay.showControls(util.vector().topOf(clock), Pointing.DOWN, overlayTicks(39)).rightClick().withItem(clipboard);
         scene.idle(39);
         overlay.showControls(util.vector().topOf(clock), Pointing.DOWN, overlayTicks(33)).withItem(new ItemStack(Items.PAPER));
@@ -49,8 +49,8 @@ final class AssignmentsScene {
         scene.idle(48);
 
         scene.addKeyframe();
-        overlay.showText(116).independent(40)
-                .text("Sorting needs one Pick-Up. Sneak-use a chest for Drop-Off and set its filter on the Clipboard.");
+        overlay.showText(116).independent(ItemScene.captionY(40))
+                .text("For Sorting, mark one Pick-Up. Sneak and mark a chest for Drop-Off. Set its filter to wheat.");
         world.showSection(util.select().position(source), Direction.DOWN);
         scene.idle(13);
         overlay.showOutline(PonderPalette.INPUT, source, util.select().position(source), 98);
@@ -70,8 +70,8 @@ final class AssignmentsScene {
         world.showSection(patch, Direction.DOWN);
         world.showSection(crops, Direction.DOWN);
         scene.idle(16);
-        overlay.showText(102).independent(40)
-                .text("Farming needs a Drop-Off and a field. Mark opposite corners with the Clipboard.");
+        overlay.showText(102).independent(ItemScene.captionY(40))
+                .text("For Farming, hire a villager. Mark a Drop-Off and opposite field corners.");
         overlay.showControls(util.vector().topOf(1, 2, 1), Pointing.DOWN, 29).rightClick().withItem(clipboard);
         scene.idle(33);
         overlay.showControls(util.vector().topOf(3, 2, 3), Pointing.DOWN, 29).rightClick().withItem(clipboard);
@@ -95,7 +95,7 @@ final class AssignmentsScene {
             sniffer.setSilent(true);
             return sniffer;
         });
-        overlay.showText(106).independent(40)
+        overlay.showText(106).independent(ItemScene.captionY(40))
                 .text("For Survey, hire a sniffer first. Mark diggable soil and a Drop-Off for its finds.");
         overlay.showControls(util.vector().topOf(2, 3, 2), Pointing.DOWN, 41).rightClick()
                 .withItem(new ItemStack(WorkRegistry.STAFF_LANYARD.get()));
@@ -109,6 +109,8 @@ final class AssignmentsScene {
         world.modifyEntity(nose, Entity::discard);
         world.hideSection(patch, Direction.UP);
         scene.idle(16);
+        // Hiding leaves the blocks in the level. The guard stands in the old field's corner.
+        world.setBlocks(patch, Blocks.AIR.defaultBlockState(), false);
         var guard = world.createEntity(level -> {
             var villager = new Villager(EntityType.VILLAGER, level);
             villager.moveTo(3.5, 1, 3.5, 145, 0);
@@ -117,8 +119,8 @@ final class AssignmentsScene {
             villager.setSilent(true);
             return villager;
         });
-        overlay.showText(overlayTicks(119)).independent(40)
-                .text("For Security, mark a patrol area or leave it blank. A hired villager can patrol the whole site.");
+        overlay.showText(overlayTicks(119)).independent(ItemScene.captionY(40))
+                .text("For Security, mark a patrol area for a hired villager. Clear all areas to patrol the whole site.");
         overlay.showOutline(PonderPalette.INPUT, "patrol", util.select().fromTo(2, 0, 1, 4, 0, 5), 42);
         scene.idle(46);
         overlay.showOutline(PonderPalette.OUTPUT, "site", util.select().fromTo(0, 0, 0, 6, 0, 6), 64);
@@ -127,8 +129,8 @@ final class AssignmentsScene {
 
         scene.addKeyframe();
         world.modifyEntity(guard, Entity::discard);
-        overlay.showText(overlayTicks(126)).independent(40)
-                .text("Contract Sorting needs Vanilla Backport. Hire a copper golem. Mark a regular chest for Drop-Off.");
+        overlay.showText(overlayTicks(126)).independent(ItemScene.captionY(40))
+                .text("For Contract Sorting with Vanilla Backport, hire a copper golem. Mark a plain chest for Drop-Off.");
         overlay.showOutline(PonderPalette.INPUT, clock, util.select().position(clock), 45);
         scene.idle(49);
         overlay.showOutline(PonderPalette.OUTPUT, drop, util.select().position(drop), 65);

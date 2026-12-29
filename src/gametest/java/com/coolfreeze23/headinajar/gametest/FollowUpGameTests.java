@@ -19,7 +19,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
@@ -32,9 +31,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Small repairs made after the earlier ones were tried in the game: a climb onto a host that fails after the head came
- * out of the satchel says so, and a parked mecha with its own generator settles its battery once a second.
+ * Check feedback after a failed host swap, boarding with a saw in hand and battery updates on a parked mecha.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -47,15 +47,6 @@ public class FollowUpGameTests {
         NeoForge.EVENT_BUS.addListener((EntityMountEvent e) -> {
             if (e.isMounting() && NO_MOUNT.contains(e.getEntityMounting().getUUID())) e.setCanceled(true);
         });
-    }
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
     }
 
     private static void done(GameTestHelper h, ServerPlayer... players) {

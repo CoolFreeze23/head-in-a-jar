@@ -8,7 +8,9 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 credits="Based on an idea posted to r/feedthebeast in 2020 and GlebTiK's unfinished Head In A Jar prototype."
-description='''${mod_description}'''
+description='''${mod_description}
+
+Contains AI-generated content, including code, assets, text, translations and DOLORES's voice.'''
 
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"

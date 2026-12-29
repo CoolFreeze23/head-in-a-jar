@@ -28,25 +28,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.util.List;
 
 /**
- * 0.8.4, the copper golem's looks on the client: what makes a hired copper golem read as a colleague and not a re-skinned
- * chest. Drawn by our own layer ({@link GolemLayer}) added to the golem's renderer, found by its entity type's id in
- * {@code AddLayers} (no class of the supplier's is named), and by poses set right after the golem model's own animation
- * ({@link GolemPoses}):
- * <ul>
- * <li>its staff fit (the lanyard, card, tie and rosette, the Hard Hat with the antenna through its crown, the picket card
- * held in front) is the staff look's own ({@code staff_fit/copper_golem.json}); the hat's bulb is lit by night here;</li>
- * <li>Tired Eyes: lids that come down a step each weathering stage, blinks slowed by stage, a Grievance's glare, the
- * glowing eyes cut to half-moons at night;</li>
- * <li>The Post, Visibly: what it carries ({@link CargoNet}, now sent for staff golems too) in both hands, held as a wild
- * golem holds its load;</li>
- * <li>Lean In ({@link Fx#GOLEM_LEAN}) and Nowhere to Put It ({@link Fx#GOLEM_SHRUG}), the chest moves a staff golem's own
- * brain no longer plays;</li>
- * <li>Head Down, Walking Fast ({@link Fx#SCAB}); Arms Out, or the Sit-In when it refuses ({@link Fx#WELLNESS}); the
- * Rollback Shimmer when the rod is struck ({@link Fx#WELLNESS_STRUCK});</li>
- * <li>Side-Eye: staff heads follow an unhired golem that walks past carrying something.</li>
- * </ul>
- * The stage is read from the golem's synced values ({@link Copper#stage}) and its texture from its own renderer, never by
- * file name. Without the supplier there is no copper golem, so none of this is ever drawn.
+ * Tracks staff golem cargo, weathering, gestures and attention to passing couriers. Register
+ * {@link GolemLayer} by entity ID so the golem mod remains optional. {@link GolemPoses} adjusts the
+ * model after its own animation. The staff layer handles the uniform.
  */
 public final class GolemLooks {
     public static final long NEVER = Long.MIN_VALUE / 4;

@@ -22,8 +22,7 @@ public class ClientSetup {
     public static final String CATEGORY = "key.categories.headinajar";
     public static final KeyMapping JAR_MENU = new KeyMapping("key.headinajar.jar_menu", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
-    // swap and secondary sit on keys no other common mod's default takes (Curios opens on G; a pack often moves it to
-    // K). A player's saved binding always wins over a default, so changing these moves nobody who already chose.
+    // Saved bindings take precedence over these defaults.
     public static final KeyMapping SWAP = new KeyMapping("key.headinajar.swap", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_HOME, CATEGORY);
     public static final KeyMapping SECONDARY = new KeyMapping("key.headinajar.secondary", KeyConflictContext.IN_GAME,
@@ -54,9 +53,7 @@ public class ClientSetup {
         MachineClient5.init(modBus);
         // the plinth's bowl and spoon (baked models and the tap curve), and the lines heads say over their jars
         PlinthBowl.init(modBus);
-        // the workforce (0.7.0): item looks, screens, layers
         com.coolfreeze23.headinajar.client.staff.WorkClient.init(modBus);
-        // strikes (0.7.2): the fit's sign and rosette keys and the picket sign models
         StrikeClient.init(modBus);
         NeoForge.EVENT_BUS.addListener(HeadSpeech::render);
         NeoForge.EVENT_BUS.addListener(HeadSpeech::loggedOut);
@@ -70,7 +67,7 @@ public class ClientSetup {
             }
         }));
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, com.coolfreeze23.headinajar.Config.CLIENT_SPEC);
-        // 0.8.4: the client's own options (the host fittings among them) from the mods list; the server's are not shown
+        // Only expose the client's own settings in the mods list.
         container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, (mod, parent) -> {
             for (net.neoforged.fml.config.ModConfig config : net.neoforged.fml.config.ModConfigs.getModConfigs(mod.getModId())) {
                 if (config.getSpec() == com.coolfreeze23.headinajar.Config.CLIENT_SPEC) {
@@ -88,14 +85,14 @@ public class ClientSetup {
         NeoForge.EVENT_BUS.addListener(PilotClient::cameraDistance);
         NeoForge.EVENT_BUS.addListener(com.coolfreeze23.headinajar.client.genes.NightShiftClient::movement); // Rampage: no sneaking on a streak
         com.coolfreeze23.headinajar.client.fx.FxClient.init(modBus);
-        com.coolfreeze23.headinajar.client.airship.GhastLooks.init(modBus); // 0.8.3: the company ghast's looks
-        com.coolfreeze23.headinajar.client.hostfit.HostFitClient.init(modBus); // 0.8.4: a jar fitted to its host's body
-        com.coolfreeze23.headinajar.client.copper.GolemLooks.init(modBus); // 0.8.4: the copper golem's looks
-        RootingOutlines.init(); // a pig's Rooting: outlines for its pilot alone (0.6.3)
-        ArchiveClient.init(modBus); // the archive (0.8.2): the Mirror Image and its double vision
-        PictogramClient.register(); // the pictures on containers (0.8.2)
-        com.coolfreeze23.headinajar.client.jars.JarsClient.init(modBus); // the jars and the Cradle (0.8.3)
-        com.coolfreeze23.headinajar.client.copper.CopperLooks.init(modBus); // the statues' and the furniture's looks (0.8.4)
+        com.coolfreeze23.headinajar.client.airship.GhastLooks.init(modBus);
+        com.coolfreeze23.headinajar.client.hostfit.HostFitClient.init(modBus);
+        com.coolfreeze23.headinajar.client.copper.GolemLooks.init(modBus);
+        RootingOutlines.init();
+        ArchiveClient.init(modBus);
+        PictogramClient.register();
+        com.coolfreeze23.headinajar.client.jars.JarsClient.init(modBus);
+        com.coolfreeze23.headinajar.client.copper.CopperLooks.init(modBus);
     }
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {

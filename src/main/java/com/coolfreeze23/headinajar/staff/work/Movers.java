@@ -286,24 +286,21 @@ public final class Movers {
         String family = family(mob);
         long now = mob.level().getGameTime();
         double pace = speed * walk(mob);
+        List<Vec3> points = List.of();
         switch (family) {
             case TELEPORT -> {
                 if (!teleport(mob, to, box)) return false;
-                ROUTES.put(mob, new Route(to, family, List.of(), pace, now));
-                return true;
             }
             case FLY_FREE, SQUID -> {
-                List<Vec3> points = straight(mob, to, box, SQUID.equals(family));
+                points = straight(mob, to, box, SQUID.equals(family));
                 if (points == null) return false;
-                ROUTES.put(mob, new Route(to, family, points, pace, now));
-                return true;
             }
             default -> {
                 if (!follow(mob, family, to, pace, box)) return false;
-                ROUTES.put(mob, new Route(to, family, List.of(), pace, now));
-                return true;
             }
         }
+        ROUTES.put(mob, new Route(to, family, points, pace, now));
+        return true;
     }
 
     /** Its species' walk, with a horse's own speed evened out. */
@@ -313,7 +310,7 @@ public final class Movers {
         if (mob instanceof Horse) {
             double base = mob.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
             if (base > 0.01) walk *= HORSE_SPEED / base;
-        } else if (mob instanceof Slime slime) {
+        } else if (mob instanceof Slime) {
             // a slime's speed grows with its size; every size hops at a size 2's pace
             double base = mob.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
             if (base > 0.01) walk *= SLIME_SPEED / base;
@@ -679,10 +676,12 @@ public final class Movers {
             if (!WorkerPaths.loaded(mob.level(), p)) continue;
             // a walker's point is a place to stand: open, with something under it
             if ((WALK.equals(family) || CLIMB.equals(family) || TELEPORT.equals(family)) && !standable(mob.level(), p)) continue;
-            if (from == null || v.distanceTo(from) >= away - 1) return p;
+            if (from == null) return p;
+            double distance = v.distanceTo(from);
+            if (distance >= away - 1) return p;
             // none far enough yet: keep the farthest that is at least further than it stands now
-            if (v.distanceTo(from) > bestAway) {
-                bestAway = v.distanceTo(from);
+            if (distance > bestAway) {
+                bestAway = distance;
                 best = p;
             }
         }

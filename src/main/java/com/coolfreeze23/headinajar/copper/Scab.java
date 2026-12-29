@@ -144,7 +144,10 @@ public final class Scab {
         if (!Copper.present()) return;
         if (Math.floorMod(now + c.getBlockPos().asLong(), (long) LOOK_TICKS) == 0) {
             List<Mob> seen = scabs(level, c);
-            if (inside == null && !seen.isEmpty()) INSIDE.put(c, inside = new HashMap<>());
+            if (inside == null && !seen.isEmpty()) {
+                inside = new HashMap<>();
+                INSIDE.put(c, inside);
+            }
             if (inside != null) {
                 for (Mob m : seen) {
                     if (inside.containsKey(m)) continue;

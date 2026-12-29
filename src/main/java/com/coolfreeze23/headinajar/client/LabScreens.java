@@ -8,8 +8,6 @@ import com.coolfreeze23.headinajar.menu.LabMenu;
 import com.coolfreeze23.headinajar.menu.MachineMenu;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,14 +34,12 @@ public final class LabScreens {
                         .button(104, 28, 56, 20, "gui.headinajar.rig.inject", LabMachines.InjectionRig.INJECT));
         // the Sequencer with its Staff Directory tab (DirectoryView)
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.DNA_SEQUENCER).get(), DirectoryView.TabbedSequencer::new);
-        event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.CEREBRAL_ARRAY).get(), (LabMenu menu, Inventory inv, Component title) -> {
-            var screen = new MachineScreen<>(menu, inv, title).energy(500_000)
+        event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.CEREBRAL_ARRAY).get(), (LabMenu menu, Inventory inv, Component title) ->
+                new MachineScreen<>(menu, inv, title).energy(500_000)
                     .gauge(104, 17, 12, 52, 2, com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.TANK, 0xFFC89A48, "gui.headinajar.broth")
                     .line(120, 18, "gui.headinajar.array.output", 1)
-                    .line(120, 30, "gui.headinajar.array.heads", 3);
-            screen.hideInventoryLabel();
-            return screen;
-        });
+                    .line(120, 30, "gui.headinajar.array.heads", 3)
+                    .hideInventoryLabel());
         event.register(ModRegistry.LAB_MENUS.get(LabMenu.Kind.GENE_SPLICER).get(), SplicerScreen::new);
     }
 
@@ -59,7 +55,7 @@ public final class LabScreens {
      */
     public static class SequencerScreen extends MachineScreen<LabMenu> {
         private static final String LETTERS = "ACGT";
-        private static final int[] COLOURS = {0xFF55C060, 0xFF3F9BE4, 0xFFE0B030, 0xFFE05050};
+        private static final int[] COLOURS = {0xFF236131, 0xFF155B92, 0xFF885405, 0xFF932837};
         private final List<Integer> calls = new ArrayList<>();
         private int seenSeed = -1;
         private EntityType<?> seenSpecies;
@@ -78,18 +74,19 @@ public final class LabScreens {
             super(menu, inventory, title);
             energy(40_000);
             arrow(46, 35, 1, LabMachines.Sequencer.TICKS);
-            inventoryLabelY = 10_000;
+            hideInventoryLabel();
         }
 
         @Override
         protected void init() {
             super.init();
-            addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.sequencer.auto"),
-                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LabMachines.Sequencer.AUTO)).bounds(leftPos + 22, topPos + 56, 40, 18).build());
+            addRenderableWidget(new ConsoleButton(leftPos + 22, topPos + 56, 40, 18,
+                    Component.translatable("gui.headinajar.sequencer.auto"),
+                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LabMachines.Sequencer.AUTO), true));
             for (int i = 0; i < 4; i++) {
                 int base = i;
-                addRenderableWidget(Button.builder(Component.literal(String.valueOf(LETTERS.charAt(i))), b -> call(base))
-                        .bounds(leftPos + 80 + i * 22, topPos + 56, 20, 18).build());
+                addRenderableWidget(new ConsoleButton(leftPos + 80 + i * 22, topPos + 56, 20, 18,
+                        Component.literal(String.valueOf(LETTERS.charAt(i))), b -> call(base), false));
             }
         }
 
@@ -134,7 +131,7 @@ public final class LabScreens {
         public boolean keyPressed(int key, int scan, int mods) {
             if (minecraft.options.keyInventory.isActiveAndMatches(com.mojang.blaze3d.platform.InputConstants.getKey(key, scan)))
                 return super.keyPressed(key, scan, mods);
-            int i = "ACGT".indexOf(Character.toUpperCase((char) key));
+            int i = LETTERS.indexOf(Character.toUpperCase((char) key));
             if (i >= 0 && key < 128) {
                 call(i);
                 return true;
@@ -156,7 +153,7 @@ public final class LabScreens {
             for (int i = 0; i < bases.length; i++) {
                 int x = INFO_X + i * 7, y = 20;
                 boolean done = i < calls.size(), next = i == calls.size();
-                int colour = done ? (calls.get(i) == bases[i] ? COLOURS[bases[i]] : 0xFF202020) : next && (System.currentTimeMillis() / 300) % 2 == 0 ? 0xFFFFFFFF : COLOURS[bases[i]] & 0x80FFFFFF;
+                int colour = done ? (calls.get(i) == bases[i] ? COLOURS[bases[i]] : 0xFF202020) : next && (com.coolfreeze23.headinajar.client.fx.Comfort.motion() == 0 || (System.currentTimeMillis() / 500) % 2 == 0) ? 0xFF111820 : COLOURS[bases[i]] & 0xC0FFFFFF;
                 g.drawString(font, String.valueOf(LETTERS.charAt(bases[i])), x, y, colour, false);
             }
             List<Gene> genes = com.coolfreeze23.headinajar.genetics.Samples.genes(stack);
@@ -189,18 +186,7 @@ public final class LabScreens {
      * its department in the title strip; a hovered gene name, and the stability, have tooltips.
      */
     public static class SplicerScreen extends MachineScreen<LabMenu> {
-        /** The department chips' sheet: 15 chips of 12 x 12 at (16 * i, 0), the Portuguese marks a row lower. */
-        private static final net.minecraft.resources.ResourceLocation CHIPS = com.coolfreeze23.headinajar.HeadInAJar.id("textures/gui/lab_chips.png");
-        /** The chips' order: the fourteen species departments, then The Board, the Temp Agency and General Staff. */
-        public static final List<String> DEPARTMENTS;
-
-        static {
-            List<String> d = new ArrayList<>(com.coolfreeze23.headinajar.staff.Staff.DEPARTMENTS);
-            d.add(com.coolfreeze23.headinajar.staff.Staff.BOARD);
-            d.add(com.coolfreeze23.headinajar.staff.Staff.TEMPS);
-            d.add(com.coolfreeze23.headinajar.staff.Staff.GENERAL);
-            DEPARTMENTS = List.copyOf(d);
-        }
+        public static final List<String> DEPARTMENTS = DirectoryView.CHIP_ORDER;
 
         private static final int ROW_Y = 15, ROW_H = 12, CHIP_X = 20, NAME_X = 47, NAME_W = 63;
         /** Each row's department (an index into {@link #DEPARTMENTS}), or -1 until the row has one. */
@@ -213,7 +199,7 @@ public final class LabScreens {
             super(menu, inventory, title);
             energy(40_000);
             arrow(116, 60, 1, LabMachines.Splicer.TICKS);
-            inventoryLabelY = 10_000;
+            hideInventoryLabel();
         }
 
         /** The genes at Draft (30%) or better in the team's library, in gene order. */
@@ -238,16 +224,21 @@ public final class LabScreens {
         /** The department {@code step} away from {@code from} (1 next, -1 back) that has a usable gene; -1 for none. */
         public static int stepDepartment(int from, int step) {
             int n = DEPARTMENTS.size();
+            int start = from < 0 ? (step > 0 ? -1 : 0) : from;
+            List<Gene> genes = usable();
             for (int i = 1; i <= n; i++) {
-                int d = Math.floorMod((from < 0 ? (step > 0 ? -1 : 0) : from) + step * i, n);
-                if (!usable(d).isEmpty()) return d;
+                int d = Math.floorMod(start + step * i, n);
+                String department = DEPARTMENTS.get(d);
+                for (Gene gene : genes) if (gene.department().equals(department)) return d;
             }
             return -1;
         }
 
         private Gene at(int slot) {
             int v = menu.data(2 + slot);
-            return v <= 0 || v > Gene.values().length ? null : Gene.values()[v - 1];
+            if (v <= 0) return null;
+            Gene[] genes = Gene.values();
+            return v > genes.length ? null : genes[v - 1];
         }
 
         /** The row's department: its gene's, else the one the chip last chose, else the first that has a usable gene. */
@@ -302,28 +293,26 @@ public final class LabScreens {
             super.init();
             for (int i = 0; i < 3; i++) {
                 int slot = i, y = topPos + ROW_Y + i * ROW_H;
-                addRenderableWidget(Button.builder(Component.literal("<"), b -> cycle(slot, -1)).bounds(leftPos + 33, y, 12, 12).build());
-                addRenderableWidget(Button.builder(Component.literal(">"), b -> cycle(slot, 1)).bounds(leftPos + 112, y, 12, 12).build());
+                addRenderableWidget(new ConsoleButton(leftPos + 33, y, 12, 12, Component.literal("<"), b -> cycle(slot, -1), false));
+                addRenderableWidget(new ConsoleButton(leftPos + 112, y, 12, 12, Component.literal(">"), b -> cycle(slot, 1), false));
             }
-            addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.splicer.splice"),
-                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LabMachines.Splicer.SPLICE)).bounds(leftPos + 128, topPos + 16, 40, 18).build());
+            addRenderableWidget(new ConsoleButton(leftPos + 128, topPos + 16, 40, 18,
+                    Component.translatable("gui.headinajar.splicer.splice"),
+                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LabMachines.Splicer.SPLICE), true));
         }
 
-        /** The row whose chip is under the mouse, or -1. */
+        private int rowAt(double mouseX, double mouseY, int x, int width) {
+            int left = leftPos + x;
+            if (!(mouseX >= left && mouseX < left + width)) return -1;
+            for (int row = 0; row < department.length; row++) {
+                int top = topPos + ROW_Y + row * ROW_H;
+                if (mouseY >= top && mouseY < top + ROW_H) return row;
+            }
+            return -1;
+        }
+
         private int chipAt(double mouseX, double mouseY) {
-            for (int i = 0; i < 3; i++) {
-                int x = leftPos + CHIP_X, y = topPos + ROW_Y + i * ROW_H;
-                if (mouseX >= x && mouseX < x + 12 && mouseY >= y && mouseY < y + 12) return i;
-            }
-            return -1;
-        }
-
-        private int nameAt(double mouseX, double mouseY) {
-            for (int i = 0; i < 3; i++) {
-                int x = leftPos + NAME_X - 1, y = topPos + ROW_Y + i * ROW_H;
-                if (mouseX >= x && mouseX < x + NAME_W + 2 && mouseY >= y && mouseY < y + 12) return i;
-            }
-            return -1;
+            return rowAt(mouseX, mouseY, CHIP_X, 12);
         }
 
         @Override
@@ -352,7 +341,7 @@ public final class LabScreens {
                     g.fill(x + 1, y + 1, x + 12, y + 12, 0xFFFFFFFF);
                     g.fill(x + 1, y + 1, x + 11, y + 11, 0xFF8B8B8B);
                 } else {
-                    g.blit(CHIPS, x, y, 16 * d, pt ? 16 : 0, 12, 12, 256, 32);
+                    DirectoryView.drawChip(g, x, y, d, pt);
                 }
                 if (hovered == i) {
                     g.fill(x - 1, y, x + 13, y + 1, 0xFFFFFFFF);
@@ -385,7 +374,7 @@ public final class LabScreens {
             for (int i = 0; i < 3; i++) {
                 Gene gene = at(i);
                 float potency = gene == null ? 0 : GeneArchive.potency(GeneArchive.clientLibrary.getOrDefault(gene, 0f));
-                int colour = gene == null ? 0x808080 : potency >= 1 ? 0x203878 : potency >= 0.75f ? 0x3870B0 : 0xA06010;
+                int colour = gene == null ? 0x808080 : potency >= 1 ? 0x203878 : potency >= 0.75f ? 0x235C90 : 0x814C11;
                 String name = gene == null ? "-" : geneName(gene);
                 String clipped = font.plainSubstrByWidth(name, NAME_W);
                 if (!clipped.equals(name)) clipped = font.plainSubstrByWidth(name, NAME_W - font.width(".")) + ".";
@@ -417,9 +406,10 @@ public final class LabScreens {
                         mouseX, topPos + ROW_Y + (row + 1) * ROW_H + 14);
                 return;
             }
-            int name = nameAt(mouseX, mouseY);
-            if (name >= 0 && at(name) != null) {
-                g.renderComponentTooltip(font, geneTooltip(font, at(name)), mouseX, mouseY);
+            int name = rowAt(mouseX, mouseY, NAME_X - 1, NAME_W + 2);
+            Gene gene = name < 0 ? null : at(name);
+            if (gene != null) {
+                g.renderComponentTooltip(font, geneTooltip(font, gene), mouseX, mouseY);
                 return;
             }
             int sx = leftPos + 127, sy = topPos + 35;
@@ -430,7 +420,10 @@ public final class LabScreens {
 
         private List<Gene> strand() {
             List<Gene> out = new ArrayList<>();
-            for (int i = 0; i < 3; i++) if (at(i) != null) out.add(at(i));
+            for (int i = 0; i < department.length; i++) {
+                Gene gene = at(i);
+                if (gene != null) out.add(gene);
+            }
             return out;
         }
 

@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Updating](#updating)
 
-All twenty-two company machines are rebuilt as working machines: their parts move when they work, each has its own
-sounds, and a lamp on its front says what it is doing. Most now stand two blocks tall.
+All 22 company machines have moving parts, distinct sounds and a front lamp that shows their status. Most now stand two blocks tall.
 
 <img src="../../images/machine_row.png" width="600" alt="The company machines standing in a row by day, the Separation Chair nearest, the rest running away into the distance">
 
@@ -45,8 +44,7 @@ sounds, and a lamp on its front says what it is doing. Most now stand two blocks
 
 ## Updating
 
-- Worlds from 0.3.0 load as they are. A machine placed under a block keeps working at one block tall and takes its
-  upper half within two seconds of the block above being cleared.
+- Worlds from 0.3.0 still load. A machine with a block directly above it keeps working at its old height. Clear that space and the top half appears within two seconds.
 - Bodies already in a Body Locker go to anyone, as before.
 
 <details><summary>Full details</summary>

@@ -6,13 +6,11 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Wear a bystander can read: where a machine has been hit and how badly it is damaged, from two things every client has,
- * its health and the bearings of its last few blows ({@link MechaEntity#hitBearings}, synced and saved; a Utility
- * Shell's are {@link com.coolfreeze23.headinajar.entity.ShellEntity#hitBearings}, saved and sent on an optional channel). At three
- * quarters, half and a quarter of its health a dent stage appears on the side it was hit from most; a side it was hit
- * from often enough besides shows one stage less. Below a quarter a walking frame limps on the leg of the side it was
- * hit from more (with power: the limp of a flat battery is its own). A machine never hit shows nothing, whatever its
- * health (an old world's machine starts clean); healing to full forgets the blows.
+ * Derives dents from health and recent hit bearings. The most frequently hit side shows the deepest dents and
+ * can determine a damaged walker's limp. A flat battery causes a separate limp.
+ *
+ * <p>Mecha sync {@link MechaEntity#hitBearings} directly. Shells send saved bearings on an optional channel.
+ * Machines without hit history start clean, and full repair clears the history.
  */
 public final class Wear {
     /** The machine's sides, as the dent sheets are laid out. */
@@ -75,7 +73,10 @@ public final class Wear {
 
     /** The side hit most, the newest blow breaking a tie; -1 if none is remembered. */
     public static int most(long bearings) {
-        int[] n = counts(bearings);
+        return most(bearings, counts(bearings));
+    }
+
+    private static int most(long bearings, int[] n) {
         int best = -1;
         for (int i = KEPT - 1; i >= 0; i--) {
             float d = at(bearings, i);
@@ -92,10 +93,10 @@ public final class Wear {
      */
     public static int[] stages(long bearings, float health, float max) {
         int[] out = new int[4];
-        int most = most(bearings);
         int stage = stage(health, max);
-        if (most < 0 || stage == 0) return out;
+        if (stage == 0 || bearings == 0) return out;
         int[] n = counts(bearings);
+        int most = most(bearings, n);
         for (int s = 0; s < 4; s++) {
             if (s == most) out[s] = stage;
             else if (n[s] >= 2) out[s] = stage - 1;
@@ -117,13 +118,13 @@ public final class Wear {
      * front or the back counts for the side it leaned to); the left when nothing tells them apart.
      */
     public static int limpSide(long bearings) {
-        double lean = 0;
         int[] n = counts(bearings);
+        if (n[RIGHT] != n[LEFT]) return n[RIGHT] > n[LEFT] ? 1 : 0;
+        double lean = 0;
         for (int i = 0; i < KEPT; i++) {
             float d = at(bearings, i);
             if (!Float.isNaN(d)) lean += Math.sin(Math.toRadians(d));
         }
-        if (n[RIGHT] != n[LEFT]) return n[RIGHT] > n[LEFT] ? 1 : 0;
         return lean > 1e-3 ? 1 : 0;
     }
 

@@ -36,16 +36,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
 /**
- * What a collared host wears at its neck, drawn after its body: the Secondment Collar (the brass ring, wide or compact
- * by the jar, with its broth canister on the back), the seated jarred head in the jar it went into, the Hard Hat on the
- * jar's lid (a secondee's head slot) and the staff badge clipped to the front of the collar. Exactly where a player's
- * jar sits on the same host ({@code Hosts.neck} turned by the body's yaw, as {@code HostControl.ridingPosition} has it),
- * and inside the body's own sag and sway ({@code HostFx}: this runs before its Post pops), so a rotting body carries its
- * jar down with it. The head looks where the host looks ({@code yHeadRot - yBodyRot}, within the jar's turn); out of
- * broth it sinks 2 px and hangs 15 degrees. An empty collar is the ring and canister alone; a collared host ridden by a
- * player's jar draws only the canister (the player's own ring is drawn round their jar).
- * <p>
- * Only creatures the server has said are collared ({@link SecondeeClient}) are touched: a map lookup for every other.
+ * Draws the Secondment Collar, jar, hat and badge at the host's neck. Stay inside the body transform so
+ * the jar follows decay and sway. A head without broth sinks two pixels and tips 15 degrees. Empty
+ * collars keep the ring and canister. A player riding the host supplies the ring, leaving only the
+ * canister here.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class SecondeeLayer {
@@ -193,11 +187,10 @@ public final class SecondeeLayer {
         if (dip > 0) {
             pose.pushPose();
             pose.translate(0, -TruffleRoot.DROP * dip, -TruffleRoot.REACH * dip);
-            JarredHeadRenderer.drawJar(s.head, s.villager, s.size, s.jar, pose, buffers, light, age, yaw, pitch + TruffleRoot.PITCH * dip, 1, extra);
-            pose.popPose();
-            return;
+            pitch += TruffleRoot.PITCH * dip;
         }
         JarredHeadRenderer.drawJar(s.head, s.villager, s.size, s.jar, pose, buffers, light, age, yaw, pitch, 1, extra);
+        if (dip > 0) pose.popPose();
     }
 
     /**

@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Abra o Sequenciador de DNA e escolha $(l)Cadastro$().$(br2)As 82 espécies vanilla ficam por setor. Mods ganham fileiras extras.$(br2)A equipe divide um cadastro. Se joga só, ele é todo seu."
+      "text": "Abra o Sequenciador de DNA e escolha $(l)Cadastro$().$(br2)As 82 espécies vanilla ficam por setor. Mods ganham fileiras extras.$(br2)O cadastro é da equipe. Joga só? É todo seu."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Colete$(), $(l:headinajar:staffing/saw)ponha no pote$(/l) ou $(l:headinajar:staffing/riding)monte$(/l) a espécie.$(br2)Aponte para ver sangue, coleta, genes, leituras, cargo e pote.$(br2)Vazios dão pistas. Três ficam em sigilo até o registro. Tente $(l:headinajar:research/fossil_record)fósseis$(/l).",
+      "text": "$(l)Colha uma amostra$(), $(l:headinajar:staffing/saw)ponha no pote$(/l) ou $(l:headinajar:staffing/riding)monte$(/l) a espécie.$(br2)Veja sangue, ferramenta, genes, leituras, cargo e pote.$(br2)Vazios dão pistas. Três ficam em sigilo até o registro. Tente $(l:headinajar:research/fossil_record)fósseis$(/l).",
       "title": "Ganhe o carimbo"
     },
     {

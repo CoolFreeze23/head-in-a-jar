@@ -31,14 +31,11 @@ import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
 /**
- * The Redundancy Package: a seconded head on its way down under its little gold canopy after its body died. Fired up
- * and back off the collar (or toward the nearest bank, out of lava), its canopy opens on the deploy's tick 20 (sooner,
- * played faster, for a short drop) unless there was no room overhead (then it is tangled and drops straight down), it
- * sinks at 0.08 a tick drifting with the launch, and it lands as a placed Jarred Head, file and grade kept (placed as
- * any block is, so claim and protection mods can say no). In water, or where the head may not be placed, the Jarred
- * Head item is left where it came down; in lava, or out of the world, the head is lost. Nothing hurts it, nothing burns
- * it, nobody picks it up, and it is saved with its chunk (a package in flight lands after a reload). Once down, the
- * folded canopy stays drawn where it came down for the fold's two seconds (three in water), then it is gone.
+ * Returns a seconded head after its host dies. The collar launches the package toward shore over lava. Limited
+ * clearance can shorten deployment or tangle the canopy. A saved package resumes its descent on reload.
+ *
+ * <p>Preserve the staff file and grade on placement. In water or when protection rules deny placement, drop
+ * the item instead. Lava and the void destroy the head.
  */
 public class RedundancyPackageEntity extends Entity {
     private static final EntityDataAccessor<Byte> STATE = SynchedEntityData.defineId(RedundancyPackageEntity.class, EntityDataSerializers.BYTE);
@@ -166,8 +163,6 @@ public class RedundancyPackageEntity extends Entity {
     private ServerPlayer employer() {
         return employer == null || !(level() instanceof ServerLevel server) ? null : server.getServer().getPlayerList().getPlayer(employer);
     }
-
-    // --- flight -------------------------------------------------------------------------------------------------------
 
     /** Three blocks of air over it: room for the canopy to open (the Golden Parachute's rule). */
     boolean room() {
@@ -298,8 +293,6 @@ public class RedundancyPackageEntity extends Entity {
         com.coolfreeze23.headinajar.client.Parachute.forget(getId());
     }
 
-    // --- nothing touches it -------------------------------------------------------------------------------------------
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         return false;
@@ -324,8 +317,6 @@ public class RedundancyPackageEntity extends Entity {
     public boolean canBeHitByProjectile() {
         return false;
     }
-
-    // --- saved with its chunk -----------------------------------------------------------------------------------------
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {

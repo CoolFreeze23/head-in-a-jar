@@ -6,19 +6,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
-import java.util.Locale;
-
 /**
- * The ability and secondary keys on a body's active genes (your own body, a host, a mecha): the gene fires, or the press
- * is answered with why not (no active gene and where one comes from; only one gene, on the other key; still recovering;
- * nothing to aim at).
+ * Dispatch Ability and Secondary to the active genes on the player's current body, host or mecha.
+ * If the action fails, tell the player why and identify the relevant key, gene or Injection Rig.
  */
 public final class GeneKeys {
     private GeneKeys() {
     }
 
     public static Component name(Gene gene) {
-        return Component.translatable("gene.headinajar." + gene.name().toLowerCase(Locale.ROOT));
+        return Component.translatable("gene.headinajar." + gene.id());
     }
 
     /** Presses key {@code which} (0 ability, 1 secondary) on {@code body}'s genes for {@code player}. */

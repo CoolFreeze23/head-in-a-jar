@@ -1,9 +1,15 @@
 package com.coolfreeze23.headinajar.staff;
 
+import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.JarredHeadBlockEntity;
+import com.coolfreeze23.headinajar.copper.Wellness;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.CondolenceCardItem;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.staff.work.Workforce;
+import com.coolfreeze23.headinajar.staff.work.jobs.Jobs;
+import com.coolfreeze23.headinajar.supplier.SuppliedMachines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +33,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * The register's events: the staff table loading, hosts from before 0.6.0 registered as they join a level, a creature
@@ -55,8 +60,8 @@ public final class StaffEvents {
     public static void joined(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob mob) || mob instanceof MechaEntity) return;
         // only hosts read from a save: a host or a shell made now is put on file by whatever made it
-        var worker = com.coolfreeze23.headinajar.staff.work.Workforce.data(mob);
-        if (worker != null) com.coolfreeze23.headinajar.staff.work.jobs.Jobs.restoreCarry(mob, worker);
+        var worker = Workforce.data(mob);
+        if (worker != null) Jobs.restoreCarry(mob, worker);
         if (!event.loadedFromDisk() || !Hosts.isHost(mob) || Staff.of(mob) != null) return;
         Staff.register(mob, null, "retro", false);
     }
@@ -89,12 +94,12 @@ public final class StaffEvents {
         if (Hosts.isHost(dead) && Hosts.data(dead).freshness <= 0 && source.is(DamageTypes.GENERIC_KILL)) return "staff.headinajar.reason.wastage";
         // 0.8.0: a creaking bound to a heart takes no harm; it dies only when its heart is broken (by a hand or a blast),
         // so whoever broke it, its heart was broken
-        if (dead instanceof net.minecraft.world.entity.Mob mob && !source.is(DamageTypes.GENERIC_KILL)
-                && com.coolfreeze23.headinajar.staff.work.Workforce.heartBound(mob)) return "staff.headinajar.reason.heart_broken";
+        if (dead instanceof Mob mob && !source.is(DamageTypes.GENERIC_KILL)
+                && Workforce.heartBound(mob)) return "staff.headinajar.reason.heart_broken";
         Entity killer = source.getEntity();
         if (killer != null && f.employer != null && f.employer.equals(killer.getUUID())) return "staff.headinajar.reason.management";
         // 0.8.4: struck at a Wellness Point (Incident 0031)
-        String wellness = com.coolfreeze23.headinajar.copper.Wellness.reason(dead);
+        String wellness = Wellness.reason(dead);
         if (wellness != null) return wellness;
         if (source.is(DamageTypes.FALL)) return "staff.headinajar.reason.fall";
         if (source.is(DamageTypes.LAVA)) return "staff.headinajar.reason.lava";
@@ -103,8 +108,9 @@ public final class StaffEvents {
                 || source.is(DamageTypes.HOT_FLOOR)) return "staff.headinajar.reason.burned";
         if (source.is(DamageTypes.DROWN)) return "staff.headinajar.reason.drowned";
         // 0.8.0: a nautilus left out of the water (by id: any other creature drying out is still a workplace incident)
-        if (source.is(DamageTypes.DRY_OUT) && com.coolfreeze23.headinajar.supplier.SuppliedMachines.NAUTILUS.equals(
-                com.coolfreeze23.headinajar.supplier.SuppliedMachines.id(dead))) return "staff.headinajar.reason.dried_out";
+        if (source.is(DamageTypes.DRY_OUT) && SuppliedMachines.NAUTILUS.equals(SuppliedMachines.id(dead))) {
+            return "staff.headinajar.reason.dried_out";
+        }
         if (source.is(DamageTypeTags.IS_EXPLOSION)) return "staff.headinajar.reason.explosion";
         if (killer instanceof LivingEntity living && killer != dead) return living.getName().getString();
         return "staff.headinajar.reason.other";
@@ -115,7 +121,7 @@ public final class StaffEvents {
         StaffFile f = Staff.of(dead);
         // a creature cut into a jar goes on as a head: it has not left
         if (f == null || f.left != null || swallowed(dead) || f.employer == null) return;
-        if (!Hosts.isHost(dead) && !com.coolfreeze23.headinajar.staff.work.Workforce.isWorker(dead)) return;
+        if (!Hosts.isHost(dead) && !Workforce.isWorker(dead)) return;
         close(level, dead, f, reason(dead, source, f), true);
     }
 
@@ -128,7 +134,7 @@ public final class StaffEvents {
         long day = Staff.day(level);
         f.left = new StaffFile.Left(day, why);
         f.note("left", day, why);
-        leaver.setData(com.coolfreeze23.headinajar.registry.ModRegistry.STAFF, f);
+        leaver.setData(ModRegistry.STAFF, f);
         exitInterview(level, leaver, f, why, card);
     }
 
@@ -145,7 +151,7 @@ public final class StaffEvents {
         ServerPlayer employer = level.getServer().getPlayerList().getPlayer(f.employer);
         if (employer != null) employer.sendSystemMessage(line);
         else StaffRegister.get(level.getServer()).hold(f.employer, Component.Serializer.toJson(line, level.registryAccess()));
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EXITS.add(f.employer + "|" + why + "|" + f.number);
+        if (HeadInAJar.TRACE) EXITS.add(f.employer + "|" + why + "|" + f.number);
         // HR's card, where it happened (lost with everything else in lava or the void)
         if (card) leaver.spawnAtLocation(CondolenceCardItem.of(f, day));
     }
@@ -169,7 +175,7 @@ public final class StaffEvents {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void card(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND || !event.getEntity().getMainHandItem().isEmpty() || !event.getEntity().isSecondaryUseActive()) return;
-        if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof com.coolfreeze23.headinajar.block.JarredHeadBlockEntity head)) return;
+        if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof JarredHeadBlockEntity head)) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getEntity() instanceof ServerPlayer player) StaffCards.open(player, head);

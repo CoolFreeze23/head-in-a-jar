@@ -6,8 +6,6 @@ Writes the saw's entity type tags (saw/*), the department tags (department/*), o
 (data/headinajar/headinajar/staff/<species>.json: its wage and its noise), the Condolence Card's item model, three
 advancements, and appends the Personnel and Pay entries to the handbook's Temporary Staffing chapter.
 """
-import json
-import os
 
 MC = 'minecraft:'
 
@@ -178,14 +176,14 @@ NAMES_PT = ['Cleide', 'Valdir', 'Rosângela', 'Josué', 'Marlene', 'Edivaldo', '
 LINES = [
     # the saw's refusals (Refusals: the refusal sound, the line, a head shake)
     ('refusal.headinajar.saw.baby', "Child labour is against company policy. Come back when it's grown.",
-     'Trabalho infantil é contra a política da empresa. Volte quando crescer.'),
+     'A empresa proíbe trabalho infantil. Volte quando a criatura crescer.'),
     ('refusal.headinajar.saw.jar_only.slime', 'A slime is all head. Bring a jar; there would be no body to keep.',
      'Um slime é só cabeça. Traga um pote; não sobraria corpo para guardar.'),
     ('refusal.headinajar.saw.jar_only.shulker',
      'The shulker is already a head in a box. Bring a jar; it will feel at home.',
      'O shulker já é uma cabeça numa caixa. Traga um pote; vai se sentir em casa.'),
     ('refusal.headinajar.saw.jar_only.vex', 'There is nothing inside a vex to keep but its head. Bring a jar.',
-     'Não há nada num vex para guardar além da cabeça. Traga um pote.'),
+     'Do obsessor só dá para guardar a cabeça. Traga um pote.'),
     ('refusal.headinajar.saw.jar_only.bee', 'A bee is mostly head and stripes. Bring a jar.',
      'Uma abelha é quase só cabeça e listras. Traga um pote.'),
     ('refusal.headinajar.saw.jar_only.small', 'Too small to keep a body. Bring a jar.',
@@ -354,17 +352,17 @@ ENTRIES = [
          ('text',
           'Jade shows anyone the number, department and employer; the name only to the employer and those they '
           'trust.$(br2)We do not lose staff. We occasionally misplace them.',
-          'O Jade mostra a todos a matrícula, o departamento e o empregador; o nome, só ao empregador e a quem ele '
-          'confia.$(br2)Não perdemos funcionários. Às vezes os extraviamos.'),
+          'O Jade mostra a todos a matrícula, o departamento e o empregador; o nome, só ao empregador e a quem ele dá '
+          'permissão.$(br2)Não perdemos funcionários. Às vezes os extraviamos.'),
          ('text',
           '$(k:key.sneak) and use a placed head with an empty hand: its file card opens, with its wage, jar, genes '
           'and last eight lines of history.$(br2)The employer, or anyone they trust, may rename it there.',
           '$(k:key.sneak) e use uma cabeça pousada com a mão vazia: a ficha abre, com salário, pote, genes e as oito '
-          'últimas linhas do histórico.$(br2)O empregador, ou quem ele confia, pode renomear ali.'),
+          'últimas linhas do histórico.$(br2)O patrão ou alguém de confiança pode mudar o nome ali.'),
          ('text',
           'Names take 16 characters; a blank keeps the old one. A staff name is not a name tag: the saw does not mind '
           'it.$(br2)Departments go by species: cows are Livestock, creepers Demolitions. Shells are Temp Agency.',
-          'Nomes levam 16 letras; em branco, fica o antigo. Nome de funcionário não é etiqueta: a serra não '
+          'Até 16 caracteres. Deixe em branco para manter o nome. Nome de funcionário não é etiqueta: a serra não '
           'liga.$(br2)O departamento vem da espécie: vacas na Pecuária, creepers em Demolições. Robôs, na Agência.'),
          ('text',
           'A head at a Cerebral Array sits on the Board while it is there.$(br2)A wild creature has a file but no '

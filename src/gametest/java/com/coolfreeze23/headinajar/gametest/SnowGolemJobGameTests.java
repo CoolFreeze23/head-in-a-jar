@@ -46,6 +46,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * 0.8.3, the snow golem's jobs (with or without the supplier): a lanyarded snow golem on a Farming card drops 8
  * snowballs into its clock's Pay Drawer at dawn, before the wages (one on another card drops none); the Cold Room, its
@@ -60,11 +62,6 @@ public class SnowGolemJobGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "Cold", new BlockPos(1, 6, 1));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {

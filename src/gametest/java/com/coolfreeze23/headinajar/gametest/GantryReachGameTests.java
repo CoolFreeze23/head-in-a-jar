@@ -18,10 +18,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Set;
 
 /**
- * The Assembly Gantry's arm reaches every frame: its upper arm and forearm telescope for the tall frames, so the tool
- * meets the Colossus's and the Executive's sockets up to their shoulders instead of striking an arc from the knees;
- * every contact is on its seat tick and no module shows before the arm has come to it; the telescopes are home at the
- * end of every clip and in every held pose.
+ * Compare the Gantry arm's position with each module's seating tick. On tall frames the arm telescopes
+ * to reach the shoulder sockets. Its extensions must retract at the end of each clip and in held poses.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -119,19 +117,22 @@ public class GantryReachGameTests {
         h.succeed();
     }
 
+    private static JsonObject gantryAnimations(GameTestHelper h) {
+        try (InputStream in = GantryReachGameTests.class.getResourceAsStream("/assets/headinajar/animations/block/gantry.animation.json")) {
+            h.assertTrue(in != null, "the Gantry's clips are missing");
+            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("Could not read the Gantry animation file", e);
+        }
+    }
+
     /**
      * The telescopes run out in the heavies' builds and are home at the end of every clip, so the held poses (stood off,
      * looking up) and the baked rest pose are the arm as it always was.
      */
     @GameTest(template = "platform")
     public static void theTelescopesComeHome(GameTestHelper h) {
-        JsonObject anims;
-        try (InputStream in = GantryReachGameTests.class.getResourceAsStream("/assets/headinajar/animations/block/gantry.animation.json")) {
-            h.assertTrue(in != null, "the Gantry's clips are missing");
-            anims = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException(e);
-        }
+        JsonObject anims = gantryAnimations(h);
         for (String heavy : new String[]{"build_colossus", "build_executive"}) {
             JsonObject bones = anims.getAsJsonObject(heavy).getAsJsonObject("bones");
             for (String bone : new String[]{"fore_t1", "fore_t2"}) {
@@ -155,13 +156,7 @@ public class GantryReachGameTests {
      */
     @GameTest(template = "platform")
     public static void theTelescopesAreHeard(GameTestHelper h) {
-        JsonObject anims;
-        try (InputStream in = GantryReachGameTests.class.getResourceAsStream("/assets/headinajar/animations/block/gantry.animation.json")) {
-            h.assertTrue(in != null, "the Gantry's clips are missing");
-            anims = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException(e);
-        }
+        JsonObject anims = gantryAnimations(h);
         for (var clip : anims.entrySet()) {
             JsonObject c = clip.getValue().getAsJsonObject();
             JsonObject bones = c.getAsJsonObject("bones");

@@ -59,7 +59,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -76,29 +75,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * No input that does nothing, no rule that contradicts itself. Each test takes the path the game takes: the key's packet
- * handler ({@code Network.action}), the click ({@code interactOn}, {@code useItemOn}, a menu button), a mob's own swing,
- * the player's and the block's ticks, a command through the dispatcher, the damage and effect events a shot raises.
+ * Checks interaction feedback and side effects through key payloads, clicks, menu buttons and commands.
+ * Combat cases also check what happens on the following ticks and which damage and effect events fire.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class RepairFourGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static JarState state(ServerPlayer p) {
         return FormActions.state(p);
@@ -416,7 +403,7 @@ public class RepairFourGameTests {
         p.setShiftKeyDown(true);
         p.rideTick();
         h.assertTrue(p.getVehicle() == bat, "sneak high in the air dropped the jar");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.too_high", "the line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.too_high", "dismount refusal at high altitude");
         bat.setOnGround(true);
         p.setShiftKeyDown(true);
         p.rideTick();
@@ -432,11 +419,11 @@ public class RepairFourGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.EMBALMING_FLUID.get()));
         p.interactOn(cow, InteractionHand.MAIN_HAND);
         h.assertValueEqual(p.getMainHandItem().getCount(), 1, "fluid left");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.embalm_laced", "the embalming line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.embalm_laced", "embalming refusal for a laced host");
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.NEURAL_LACE.get()));
         p.interactOn(cow, InteractionHand.MAIN_HAND);
         h.assertValueEqual(p.getMainHandItem().getCount(), 1, "lace left");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.lace_again", "the lace line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.lace_again", "refusal when fitting a second lace");
         done(h, p);
     }
 
@@ -463,21 +450,21 @@ public class RepairFourGameTests {
     public static void aHostsOwnGenesFireFromItsKeys(GameTestHelper h) {
         ServerPlayer p = player(h, FLOOR);
         // a body with no Ability of its own (a rabbit has no host file; 0.6.3 gave the cow Moo)
-        var cow = host(h, EntityType.RABBIT, FLOOR.east(), p);
-        giveGene(cow, Gene.GUARDIAN_EYE);
+        var rabbit = host(h, EntityType.RABBIT, FLOOR.east(), p);
+        giveGene(rabbit, Gene.GUARDIAN_EYE);
         FormActions.detach(p, 3);
-        h.assertTrue(FormActions.mountHost(p, cow), "could not board");
+        h.assertTrue(FormActions.mountHost(p, rabbit), "could not board");
         face(p, 0, -90);
         key(p, Network.Action.ABILITY);
         // the gene's own answer: it fired at nothing (without this fix the host's "no ability" was all there was)
-        h.assertValueEqual(Refusals.lastDelivered(p), "gene.no_target", "the cow's gene key");
+        h.assertValueEqual(Refusals.lastDelivered(p), "gene.no_target", "the rabbit's gene key");
         Zombie zombie = h.spawn(EntityType.ZOMBIE, FLOOR.east(4));
         zombie.setNoAi(true);
         Vec3 to = zombie.getEyePosition().subtract(p.getEyePosition());
         face(p, (float) (Math.atan2(-to.x, to.z) * 180 / Math.PI), (float) (-Math.atan2(to.y, to.horizontalDistance()) * 180 / Math.PI));
         float full = zombie.getHealth();
         key(p, Network.Action.ABILITY);
-        h.assertTrue(zombie.getHealth() < full, "the cow's Guardian Eye did not fire");
+        h.assertTrue(zombie.getHealth() < full, "the rabbit's Guardian Eye did not fire");
         done(h, p);
     }
 
@@ -705,7 +692,7 @@ public class RepairFourGameTests {
         m.setHealth(m.getMaxHealth() - 30);
         var menu = gantry.createMenu(1, p.getInventory(), p);
         h.assertFalse(menu.clickMenuButton(p, AssemblyGantryMenu.REPAIR), "Repair with no plating claimed success");
-        h.assertValueEqual(Refusals.lastDelivered(p), "gantry.no_plating", "the plating line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "gantry.no_plating", "Gantry repair refusal without plating");
         m.setHealth(m.getMaxHealth());
         h.assertFalse(menu.clickMenuButton(p, AssemblyGantryMenu.REPAIR), "Repair of a sound mecha claimed success");
         h.assertValueEqual(Refusals.lastDelivered(p), "gantry.nothing_to_repair", "the nothing-to-do line");
@@ -771,7 +758,7 @@ public class RepairFourGameTests {
             h.getLevel().getServer().getPlayerList().remove(p);
             h.assertTrue(withdrew && !rejected, "the rig played " + (rejected ? "a rejection" : "nothing") + " for a refusal");
             h.assertTrue(kept, "the cassette was used up");
-            h.assertValueEqual(said, "lab.rig.too_heavy", "the refusal");
+            h.assertValueEqual(said, "lab.rig.too_heavy", "rig refusal for an overweight load");
             h.succeed();
         });
     }

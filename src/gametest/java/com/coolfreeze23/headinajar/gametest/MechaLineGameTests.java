@@ -34,7 +34,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -45,28 +44,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The whole mecha line together: what holds across every frame and shell. A server without allow-flight keeps its
- * fliers connected while the mod holds them up; a parked machine makes no heat and never vents.
+ * Rules shared by frames and shells include flight checks on servers with flight disabled, heat
+ * while parked, pilot permissions and loading older saves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MechaLineGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static ItemStack module(MechaModule m) {
         ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
@@ -111,7 +99,7 @@ public class MechaLineGameTests {
         p.connection.tick();
     }
 
-    // --- 1. a server without allow-flight keeps its fliers ----------------------------------------------------------
+    // A server without allow-flight keeps its fliers
 
     @GameTest(template = "platform", timeoutTicks = 160)
     public static void aFlyingKiteKeepsItsPilotOnAServerWithoutFlight(GameTestHelper h) {
@@ -184,7 +172,7 @@ public class MechaLineGameTests {
         });
     }
 
-    // --- 2. a parked machine makes no heat and never vents -----------------------------------------------------------
+    // A parked machine makes no heat and never vents
 
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void aParkedMachineMakesNoHeatAndNeverVents(GameTestHelper h) {
@@ -211,7 +199,7 @@ public class MechaLineGameTests {
         });
     }
 
-    // --- 4. things that did nothing or contradicted themselves --------------------------------------------------------
+    // Trust, anchoring, signal range, overload and underwater ejection
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void telekinesisLiftsAMachineOnlyWithItsOwnersTrust(GameTestHelper h) {
@@ -331,7 +319,7 @@ public class MechaLineGameTests {
         });
     }
 
-    // --- 5. the Colossus leaves Siege by its clip, never in one tick ---------------------------------------------------
+    // Colossus animation when leaving Siege
 
     private static String clipNow(MechaEntity m, double at) {
         var choice = com.coolfreeze23.headinajar.mecha.HopperAnimation.main(m, new com.coolfreeze23.headinajar.mecha.HopperView(), at);
@@ -394,7 +382,7 @@ public class MechaLineGameTests {
         });
     }
 
-    // --- old worlds ---------------------------------------------------------------------------------------------------
+    // Old worlds
 
     /**
      * One of each of the eight frames and three shells, written the way a world saved before this line held them, loads
@@ -467,7 +455,7 @@ public class MechaLineGameTests {
         return tag;
     }
 
-    // --- 10. the Bulwark lifts what its pilot looks at ------------------------------------------------------------------
+    // The Bulwark lifts what its pilot looks at
 
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void theBulwarkGrabsWhatThePilotLooksAtBeforeItsBodyTurns(GameTestHelper h) {

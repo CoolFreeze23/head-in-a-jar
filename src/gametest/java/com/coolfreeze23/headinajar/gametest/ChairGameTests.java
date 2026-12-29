@@ -25,7 +25,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -38,28 +37,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The Separation Chair as a machine: its states and clock as a late observer reads them, the locked slots, the jar
- * left exactly where the chair draws it, the room it needs, and what it does when broken, abandoned or clicked.
+ * The Separation Chair's clock and slots, the space needed for the jar and the outcome of interrupted
+ * operations. A late observer reads the running operation from the chair's update tag.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ChairGameTests {
     private static final BlockPos CHAIR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static SeparationChairBlockEntity chair(GameTestHelper h, Direction facing) {
         h.setBlock(CHAIR, ModRegistry.SEPARATION_CHAIR.get().defaultBlockState().setValue(SeparationChairBlock.FACING, facing));
@@ -218,14 +206,15 @@ public class ChairGameTests {
                     pivot = new Vec3(-p.get(0).getAsDouble(), p.get(1).getAsDouble(), p.get(2).getAsDouble());
                 }
             }
+            if (pivot == null) return null;
             JsonObject anim = resource("/assets/headinajar/animations/block/separation_chair.animation.json");
             JsonObject keys = anim.getAsJsonObject("animations").getAsJsonObject("tray_out").getAsJsonObject("bones")
                     .getAsJsonObject("jar_tray").getAsJsonObject("position");
             String last = keys.keySet().stream().max(java.util.Comparator.comparingDouble(Double::parseDouble)).orElseThrow();
             var v = keys.getAsJsonObject(last).getAsJsonArray("vector");
             return pivot.add(-v.get(0).getAsDouble(), v.get(1).getAsDouble(), v.get(2).getAsDouble());
-        } catch (Exception e) {
-            return null;
+        } catch (java.io.IOException | RuntimeException e) {
+            throw new AssertionError("Could not read the chair jar_anchor or tray_out animation", e);
         }
     }
 
@@ -289,9 +278,12 @@ public class ChairGameTests {
             h.getLevel().destroyBlock(h.absolutePos(CHAIR), true);
         });
         h.runAfterDelay(115, () -> {
-            h.assertTrue(dropped(h, ModRegistry.LIFE_SUPPORT_JAR.get()) == 1, "jar lost");
-            h.assertTrue(dropped(h, ModRegistry.RELAY_GOGGLES.get()) == 1, "goggles lost");
-            h.assertTrue(dropped(h, ModRegistry.COLLAR_CAM.get()) == 1, "collar lost");
+            h.assertTrue(dropped(h, ModRegistry.LIFE_SUPPORT_JAR.get()) == 1,
+                    "Breaking the chair after the cut should drop exactly one Life Support Jar");
+            h.assertTrue(dropped(h, ModRegistry.RELAY_GOGGLES.get()) == 1,
+                    "Breaking the chair after the cut should drop exactly one pair of Relay Goggles");
+            h.assertTrue(dropped(h, ModRegistry.COLLAR_CAM.get()) == 1,
+                    "Breaking the chair after the cut should drop exactly one Collar Cam");
             h.assertTrue(FormActions.state(p).form() == Form.BODY, "patient half separated: " + FormActions.state(p).form());
             done(h, p);
         });

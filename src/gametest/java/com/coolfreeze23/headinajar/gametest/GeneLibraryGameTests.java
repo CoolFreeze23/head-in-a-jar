@@ -35,22 +35,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** 0.6.2's gene library: a gene for every natural creature, load limits, old samples, the Nitwit, the cow, pairs, the Splicer's ids. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+
+/** Species gene assignments, load limits, legacy samples, gene pairs, department picks and placard notices. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GeneLibraryGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-    /** The three vanilla creatures that carry no gene: never natural, or off the books. */
-    // 0.8.2: the giant and the illusioner carry the fossil genes; the zombie horse waits for Night Mare
+    /** Only the zombie horse lacks a gene. The giant and illusioner carry fossil genes. */
     private static final Set<EntityType<?>> NONE = Set.of(EntityType.ZOMBIE_HORSE);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
 
     /** The 82 vanilla creatures the company keeps a cell for (the Staff Directory's list). */
     private static List<EntityType<?>> vanillaCreatures() {
@@ -59,12 +53,6 @@ public class GeneLibraryGameTests {
             out.add(BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse(id)));
         }
         return out;
-    }
-
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        var holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new net.minecraft.gametest.framework.GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
     @GameTest(template = "platform")
@@ -107,7 +95,7 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform")
     public static void anOldCowSampleSequencesIntoRuminantGut(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.east(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(2));
         // a Blood Sample as 0.5.4 made it: species and quality, nothing else
         ItemStack old = new ItemStack(ModRegistry.BLOOD_SAMPLE.get());
         CompoundTag tag = new CompoundTag();
@@ -134,7 +122,7 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void aNitwitCarriesNoReadableGenes(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.east(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(2));
         Villager nitwit = h.spawn(EntityType.VILLAGER, FLOOR.west(2));
         nitwit.setVillagerData(nitwit.getVillagerData().setProfession(VillagerProfession.NITWIT));
         Villager idle = h.spawn(EntityType.VILLAGER, FLOOR.north(2));
@@ -177,7 +165,7 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void theCowApologyComesOnce(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.east(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(2));
         Cow first = h.spawn(EntityType.COW, FLOOR.west(2)), second = h.spawn(EntityType.COW, FLOOR.north(2));
         var pig = h.spawn(EntityType.PIG, FLOOR.south(2));
         ItemStack syringe = new ItemStack(ModRegistry.SYRINGE.get());
@@ -217,14 +205,14 @@ public class GeneLibraryGameTests {
 
     @GameTest(template = "platform")
     public static void aPickByDepartmentIsATodayPick(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.east(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(2));
         var archive = GeneArchive.get(h.getLevel().getServer());
         archive.add(GeneArchive.key(p), Gene.FETCH, 100);
         archive.add(GeneArchive.key(p), Gene.RUMINANT_GUT, 35);
         archive.add(GeneArchive.key(p), Gene.TONGUE, 20);
         h.setBlock(FLOOR, ModRegistry.GENE_SPLICER.get());
         var s = (LabMachines.Splicer) h.getBlockEntity(FLOOR);
-        // the screen sends PICK + slot x 100 + ordinal: Fetch is ordinal 88, the last the encoding holds below CLEAR (99)
+        // The screen sends PICK + slot x 100 + ordinal. Fetch keeps its original ordinal in slot two.
         h.assertValueEqual(Gene.FETCH.ordinal(), 88, "Fetch's ordinal");
         h.assertTrue(s.button(p, LabMachines.Splicer.PICK + 2 * 100 + Gene.FETCH.ordinal()), "a pick of ordinal 88 was refused");
         h.assertTrue(s.button(p, LabMachines.Splicer.PICK + Gene.RUMINANT_GUT.ordinal()), "a Draft gene was refused");

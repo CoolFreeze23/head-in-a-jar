@@ -1,6 +1,5 @@
 package com.coolfreeze23.headinajar.client;
 
-import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.form.Courier;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.menu.JarMenu;
@@ -15,7 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Module slots, charge and the feed slot. */
 public class JarScreen extends AbstractContainerScreen<JarMenu> {
-    private static final ResourceLocation BACKGROUND = HeadInAJar.id("textures/gui/jar.png");
+    private static final ResourceLocation BACKGROUND = ConsoleArt.panel("jar");
     /** The charge line and its bar, then the two buttons, all under the module row and clear of each other. */
     static final int CHARGE_Y = 50, BAR_X = 8, BAR_Y = 60, BAR_W = 132, BUTTON_Y = 67;
     private Button courier;
@@ -25,21 +24,20 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
         super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 166;
+        titleLabelY = 5;
     }
 
     @Override
     protected void init() {
         super.init();
-        courier = addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.courier"),
-                        b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, JarMenu.BUTTON_COURIER))
-                .bounds(leftPos + 8, topPos + BUTTON_Y, 74, 14)
-                .build());
+        courier = addRenderableWidget(new ConsoleButton(leftPos + 8, topPos + BUTTON_Y, 74, 14,
+                Component.translatable("gui.headinajar.courier"),
+                b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, JarMenu.BUTTON_COURIER), true));
         quote = null;
         updateCourier();
-        addRenderableWidget(Button.builder(Component.translatable("gui.headinajar.let_go"), b -> confirmLetGo())
-                .bounds(leftPos + 86, topPos + BUTTON_Y, 54, 14)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.headinajar.let_go.tooltip")))
-                .build());
+        Button release = addRenderableWidget(new ConsoleButton(leftPos + 86, topPos + BUTTON_Y, 54, 14,
+                Component.translatable("gui.headinajar.let_go"), b -> confirmLetGo(), false));
+        release.setTooltip(Tooltip.create(Component.translatable("gui.headinajar.let_go.tooltip")));
     }
 
     @Override
@@ -59,12 +57,11 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
     }
 
     private void confirmLetGo() {
-        var self = this;
         minecraft.setScreen(new ConfirmScreen(yes -> {
             if (yes && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, JarMenu.BUTTON_LET_GO);
             }
-            minecraft.setScreen(yes ? null : self);
+            minecraft.setScreen(yes ? null : this);
         }, Component.translatable("gui.headinajar.let_go.title"), Component.translatable("gui.headinajar.let_go.body")));
     }
 
@@ -72,23 +69,17 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         JarState state = menu.state();
-        // every module slot gets its own frame, so the first is as plain to see as the rest
-        for (int i = 0; i < JarState.MAX_SLOTS; i++) {
-            int x = leftPos + JarMenu.MODULE_X + i * 18 - 1, y = topPos + JarMenu.MODULE_Y - 1;
-            graphics.fill(x, y, x + 18, y + 18, 0xFF8B8B8B);
-            graphics.fill(x, y, x + 17, y + 1, 0xFF373737);
-            graphics.fill(x, y, x + 1, y + 17, 0xFF373737);
-            graphics.fill(x + 1, y + 17, x + 18, y + 18, 0xFFFFFFFF);
-            graphics.fill(x + 17, y + 1, x + 18, y + 18, 0xFFFFFFFF);
-        }
-        // shut slots past the jar's tier
+        // The panel carries the seven open sockets. Covered sockets follow the actual jar tier.
         for (int i = state.slots(); i < JarState.MAX_SLOTS; i++) {
             int x = leftPos + JarMenu.MODULE_X + i * 18;
             int y = topPos + JarMenu.MODULE_Y;
-            graphics.blit(BACKGROUND, x - 1, y - 1, 176, 0, 18, 18);
+            graphics.blit(ConsoleArt.CONTROLS, x - 1, y - 1, 18, 184, 18, 18);
         }
         float fraction = state.charge() / (float) state.chargeCapacity();
         ChargeHud.drawBar(graphics, leftPos + BAR_X, topPos + BAR_Y, BAR_W, fraction);
+        if (fraction > 0 && minecraft.level != null) {
+            ConsoleMotion.bubble(graphics, leftPos + 13, topPos + 36, 7, minecraft.level.getGameTime());
+        }
     }
 
     @Override
@@ -107,10 +98,11 @@ public class JarScreen extends AbstractContainerScreen<JarMenu> {
             default -> Component.empty();
         };
         // Keep the exact fee visible even when the server allows seven digits of charge.
-        if (font.width(charge) + font.width(cost) + 4 > BAR_W) charge = Component.literal(percent + "%");
+        int costWidth = font.width(cost);
+        if (font.width(charge) + costWidth + 4 > BAR_W) charge = Component.literal(percent + "%");
         graphics.drawString(font, charge, BAR_X, CHARGE_Y, 0x404040, false);
         int right = BAR_X + BAR_W;
-        graphics.drawString(font, cost, right - font.width(cost), CHARGE_Y, 0x274750, false);
+        graphics.drawString(font, cost, right - costWidth, CHARGE_Y, 0x274750, false);
         // (the inventory's own label would sit under the buttons; the inventory needs no caption)
     }
 

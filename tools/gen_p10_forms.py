@@ -11,20 +11,20 @@ REFUSALS = {
     'tk.nothing': ('Nothing in reach to lift. Look straight at it.', 'Nada ao alcance para erguer. Olhe direto para o alvo.'),
     'tk.machine': ('Machines and chests stay put. Lift a plain block.', 'Máquinas e baús não saem do lugar. Erga um bloco simples.'),
     'tk.too_hard': ('Too hard to budge. Pick something softer.', 'Duro demais para mexer. Escolha algo mais macio.'),
-    'tk.too_big': ('Too awkward to lift in one piece. Try a single block.', 'Desajeitado demais para erguer inteiro. Tente um bloco só.'),
+    'tk.too_big': ('That won\'t lift in one piece. Try a single block.', 'Não dá para erguer isso de uma vez. Tente um bloco só.'),
     'tk.protected': ("You may not move that here. It isn't yours to move.", 'Você não pode mover isso aqui. Não é seu.'),
     # keys with nothing behind them in this form (asked for by the client)
-    'swap.riding': ('Swap works from a jar or a body. Get down first.', 'A troca é só de pote ou de corpo. Desça primeiro.'),
-    'jar.menu_linked': ('The jar menu is with your head. Swap to it first.', 'O menu do pote está com sua cabeça. Troque para ela primeiro.'),
+    'swap.riding': ('Swap works from a jar or a body. Get down first.', 'Só dá para trocar no pote ou no corpo. Desça primeiro.'),
+    'jar.menu_linked': ('Switch to your head before opening the jar menu.', 'Volte à cabeça para abrir o menu do pote.'),
     'drive.linked': ('Your body has legs. Walk.', 'Seu corpo tem pernas. Ande.'),
     # portals: %s is the Head Satchel
     'portal.head_behind': ("Your body can't leave your head behind. Carry it in a %s.",
                            'Seu corpo não pode deixar a cabeça para trás. Leve-a numa %s.'),
     # bodies: %s is the owner's name
-    'body.riding': ('Get down first, then use your body as a jar.', 'Desça primeiro e depois use seu corpo como pote.'),
+    'body.riding': ('Return to your jar first. Then use your body.', 'Volte ao pote primeiro. Depois use seu corpo.'),
     'body.not_yours': ("That is %s's body. It is spoken for.", 'Esse é o corpo de %s. Já tem dono.'),
     'body.corpse_untrusted': ("%s's effects. They can let you in with /headoffice trust.",
-                              'Pertences de %s. A pessoa libera com /headoffice trust.'),
+                              'Pertences de %s. O dono dá acesso com /headoffice trust.'),
     'suture.not_yours': ('Only %s can be sewn back onto that body.', 'Só %s pode ser costurado de volta nesse corpo.'),
     # %s is the Suture Kit
     'suture.no_kit': ('No %s on you or in your effects. Make one, then try again.', 'Sem %s com você nem nos pertences. Faça um e tente de novo.'),
@@ -33,15 +33,15 @@ REFUSALS = {
     'head.full': ('The jar is full of saline. Keep the bottle for later.', 'O pote está cheio de soro. Guarde o frasco para depois.'),
     'head.intact': ('The glass is sound. Keep the patch for later.', 'O vidro está inteiro. Guarde o remendo para depois.'),
     # refills used in the air. %1$s is the Manipulator Arm (unused); %s the Cradle
-    'jar.refill_feed': ("No hands to pour it. Use the jar menu's feed slot.", 'Sem mãos para despejar. Use o espaço de recarga do menu do pote.'),
-    'jar.refill_linked': ('Your head is elsewhere. Use it on your head or its %s.', 'Sua cabeça está em outro lugar. Use na cabeça ou no %s dela.'),
+    'jar.refill_feed': ("No hands needed. Use the feed slot in the jar menu.", 'Use o espaço de recarga do menu do pote. Dispensa mãos.'),
+    'jar.refill_linked': ('Use this on your jar on the ground or in its %s.', 'Use este item no seu pote, no chão ou no %s.'),
     # the Head Satchel: %s is the sneak key
     'satchel.sneak': ('To set your head down, sneak (%s) and use the satchel.', 'Para pousar a cabeça, agache (%s) e use a bolsa.'),
-    'satchel.empty': ('The satchel is empty. Use your head to put it in.', 'A bolsa está vazia. Use sua cabeça para guardá-la.'),
+    'satchel.empty': ('Empty satchel. Use your head. The one in the jar.', 'Bolsa vazia. Use a cabeça. A que está no pote.'),
     'satchel.jar': ("A jar can't carry itself. Swap to your body first.", 'Um pote não carrega a si mesmo. Troque para o corpo primeiro.'),
     'satchel.whole': ('Your head is still on. The satchel is for afterwards.', 'Sua cabeça ainda está no lugar. A bolsa é para depois.'),
     # the Life Support Cradle: %s is the Head Satchel, or Cranial Saline
-    'cradle.empty': ('The Cradle is empty. Carry your head here in a %s and use it.', 'O Berço está vazio. Traga sua cabeça numa %s e use-o.'),
+    'cradle.empty': ('Bring your head in a %s. Use the Cradle empty-handed.', 'Traga a cabeça na %s. Use o Berço de mão vazia.'),
     'cradle.need_satchel': ('Your head is docked here. Bring a %s to take it out.', 'Sua cabeça está aqui. Traga uma %s para tirá-la.'),
     'cradle.full': ("The Cradle's tank is full. Keep the bottle.", 'O tanque do Berço está cheio. Guarde o frasco.'),
     'cradle.wrong_fluid': ('The Cradle takes %s only.', 'O Berço só aceita %s.'),

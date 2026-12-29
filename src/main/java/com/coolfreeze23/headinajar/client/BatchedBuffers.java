@@ -13,22 +13,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 0.8.4: one machine's many jars drawn in fewer batches. A jar asks for its frame's, its head's and its glass's render
- * types in turn, and the level's buffers end a batch (a draw) at each change: three draws a jar, 27 for a Cerebral
- * Array's nine. Here what the jars draw is kept and handed on when the machine is done: the solid parts (frames,
- * heads) one batch per render type, then the see-through parts (saline and glass, sorted as they are uploaded) in the
- * very batches they made before, one a jar, in the same order: sorted together across jars, the glass reads cloudier.
- * Only the solid parts change order, and they are drawn before any glass, so a head seen through another jar's glass
- * is drawn too. Every vertex goes to the same render type as written ({@link #flush}). One per render thread.
+ * Batch each machine's solid jar parts by render type before drawing any glass.
+ * Keep saline and glass in their original batches and order. Sorting them across jars makes the glass look cloudy.
+ * Use one instance per render thread and {@link #flush} after each machine.
  */
 public final class BatchedBuffers implements MultiBufferSource {
     /** Solid parts, one recorder per render type. */
     private final Map<RenderType, Recorder> byType = new LinkedHashMap<>();
-    /** See-through parts, one recorder per batch they made (a run of asks for one sorted type), in that order. */
+    /** Each consecutive run of the same sorted type gets its own recorder. */
     private final List<RenderType> seeTypes = new ArrayList<>();
     private final List<Recorder> seeThrough = new ArrayList<>();
     private int seeUsed;
-    /** The type asked for last (a sorted type asked for again straight after itself runs on in the same batch). */
+    /** An intervening solid request also breaks a run of sorted vertices. */
     private RenderType lastAsked;
 
     @Override
@@ -40,14 +36,15 @@ public final class BatchedBuffers implements MultiBufferSource {
         if (seeUsed == seeThrough.size()) {
             seeThrough.add(new Recorder());
             seeTypes.add(type);
+        } else {
+            seeTypes.set(seeUsed, type);
         }
-        seeTypes.set(seeUsed, type);
         Recorder r = seeThrough.get(seeUsed++);
         r.n = 0;
         return r;
     }
 
-    /** Hands what was kept to {@code out}: the solid parts one batch per type, then the see-through parts in turn; then empties itself. */
+    /** Replay solids first, then the ordered translucent batches. Reuse recorders for the next machine. */
     void flush(MultiBufferSource out) {
         for (Map.Entry<RenderType, Recorder> e : byType.entrySet()) {
             if (e.getValue().n > 0) e.getValue().replay(out.getBuffer(e.getKey()));
@@ -87,11 +84,7 @@ public final class BatchedBuffers implements MultiBufferSource {
 
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {
-            grow();
-            int a = n * F, b = n * I;
-            f[a] = x; f[a + 1] = y; f[a + 2] = z; f[a + 3] = 0; f[a + 4] = 0; f[a + 5] = 0; f[a + 6] = 1; f[a + 7] = 0;
-            i[b] = -1; i[b + 1] = OverlayTexture.NO_OVERLAY; i[b + 2] = 0;
-            n++;
+            addVertex(x, y, z, -1, 0, 0, OverlayTexture.NO_OVERLAY, 0, 0, 1, 0);
             return this;
         }
 

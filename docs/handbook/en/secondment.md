@@ -6,19 +6,17 @@ Match an employee’s skills to a body, build team sync and learn how to end the
 
 [The Secondment Collar](#the-secondment-collar) · [Head is skills, body is hardware](#head-is-skills-body-is-hardware) · [Team sync](#team-sync) · [Broth, rot and glass](#broth-rot-and-glass) · [The Redundancy Package](#the-redundancy-package) · [Unseating, and what else the collar takes](#unseating-and-what-else-the-collar-takes)
 
-*"Staff with excellent minds and no body may be seconded to a body with no mind."* A jarred mob head on a host's neck,
-in a brass collar, running the body for the company.
+*"Staff with excellent minds and no body may be seconded to a body with no mind."* A brass collar lets a jarred employee run a host body for the company.
 
 ![From beside a six-block stone-brick wall, a headless spider with a skeleton head in a jar on its brass collar climbs the wall's face to the top and stands on it, shooting arrows down at a creeper walking across the grass below; the creeper flashes red at each hit as it comes on toward the camera](../../images/secondment_climb.gif)
 
 ## The Secondment Collar
 
-Shaped: three Surgical Steel Ingots across the top; Neuro-Copper Wire, a Synapse Chip, Neuro-Copper Wire across the
-middle; a Surgical Steel Ingot, a Glass Bottle, a Surgical Steel Ingot across the bottom. With hands, **Use** it on a
-host (a body you sawed, printed or found headless): the ring clicks round the neck ("Collar fitted."). Then **Use** a
-Jarred Head on the collared host: the jar twists on and seals, the body braces, and it mumbles in the head's own voice
-("Jar locks on."). It is now a **secondee**: on your staff under the head's own Personnel File, and it looks for a Time
-Clock of yours with room within 16 blocks, as a hired worker does. Give it a Job Card.
+Fill the top row with Surgical Steel Ingots. Put a Synapse Chip between two Neuro-Copper Wires in the middle row and a Glass Bottle between two more Surgical Steel Ingots at the bottom.
+
+1. With hands, **Use** the collar on a headless body you sawed, printed or found. Listen for the click and look for “Collar fitted.”
+2. **Use** a Jarred Head on the collared host. The jar twists into place, the body braces and you hear the head’s voice. “Jar locks on.”
+3. Give the **secondee** a Job Card. It keeps the head’s Personnel File and looks for one of your Time Clocks with a vacancy within 16 blocks.
 
 | Case | What you are told |
 |---|---|

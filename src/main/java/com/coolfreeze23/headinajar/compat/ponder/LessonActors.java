@@ -54,13 +54,17 @@ final class LessonActors {
             var link = JarDemo.spawn(scene, feet);
             if (item.equals("hat_mount")) {
                 // The jar first appears for the mount. Seat the hat as the next equip icon arrives.
-                int mountTicks = Mth.clamp(55 + steps.get(1).text().length() * 2 / 3, 86, 112);
+                int mountTicks = steps.get(1).durationTicks();
                 scene.addInstruction(s -> s.resolveOptional(link).ifPresent(ref ->
                         ref.ifPresent(e -> s.addElement(new Helmet(e, mountTicks + 12 + 32)))));
             }
             scene.world().modifyEntity(link, entity -> {
                 var jar = (HeadJarEntity) entity;
                 switch (item) {
+                    // Square the jar to the ledge or water lane before it appears. Turning an
+                    // 11 px plate at 1.3x scale would sweep the corners through the stone.
+                    case "suction_cups", "charging_dock" -> jar.setYRot(-90);
+                    case "spider_legs", "water_jet" -> jar.setYRot(90);
                     case "compact_life_support_jar" -> jar.setCompact(true);
                     case "reduced_jar" -> jar.setReduced(true);
                     case "relay_goggles_mk2" -> jar.setGoggles(new ItemStack(ModRegistry.RELAY_GOGGLES_MK2.get()));

@@ -26,6 +26,7 @@ final class DispatchScene {
     static void dispatch(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("dispatch", "Hiring a Delivery Pig");
         scene.configureBasePlate(0, 0, 7);
+        OrientationPonder.frame(scene, 1f);
         scene.showBasePlate();
         BlockPos clock = util.grid().at(5, 1, 5);
         BlockPos pickup = util.grid().at(5, 1, 1);
@@ -46,7 +47,7 @@ final class DispatchScene {
             actor.yBodyRot = actor.yBodyRotO = actor.yHeadRot = actor.yHeadRotO = 145;
             return actor;
         });
-        scene.overlay().showText(overlayTicks(81)).independent(40)
+        scene.overlay().showText(overlayTicks(81)).independent(ItemScene.captionY(40))
                 .text("Hire an adult pig near your Time Clock with a Staff Lanyard.");
         scene.overlay().showControls(start, Pointing.UP, 38).rightClick()
                 .withItem(new ItemStack(WorkRegistry.STAFF_LANYARD.get()));
@@ -58,7 +59,7 @@ final class DispatchScene {
         scene.idle(30);
 
         scene.addKeyframe();
-        scene.overlay().showText(overlayTicks(86)).independent(40)
+        scene.overlay().showText(overlayTicks(86)).independent(ItemScene.captionY(40))
                 .text("Pigs work days. Stock the clock's Pay Drawer with one carrot per dawn.");
         scene.overlay().showOutline(PonderPalette.OUTPUT, clock, util.select().position(clock), 70);
         scene.overlay().showControls(util.vector().topOf(clock), Pointing.DOWN, 60).withItem(new ItemStack(Items.CARROT));
@@ -67,7 +68,7 @@ final class DispatchScene {
         scene.idle(23);
 
         scene.addKeyframe();
-        scene.overlay().showText(overlayTicks(90)).independent(40)
+        scene.overlay().showText(overlayTicks(90)).independent(ItemScene.captionY(40))
                 .text("Use a Clipboard on the clock, then on a stocked barrel to mark the Pick-Up.");
         scene.overlay().showControls(util.vector().topOf(clock), Pointing.DOWN, 32).rightClick().withItem(clipboard);
         scene.idle(30);
@@ -79,7 +80,7 @@ final class DispatchScene {
 
         scene.addKeyframe();
         scene.world().showSection(util.select().position(drop), Direction.DOWN);
-        scene.overlay().showText(overlayTicks(75)).independent(40)
+        scene.overlay().showText(overlayTicks(75)).independent(ItemScene.captionY(40))
                 .text("Sneak and use the Clipboard on a second barrel to mark the Drop-Off.");
         scene.idle(12);
         scene.overlay().showOutline(PonderPalette.OUTPUT, drop, util.select().position(drop), 70);
@@ -88,7 +89,7 @@ final class DispatchScene {
         scene.idle(63);
 
         scene.addKeyframe();
-        scene.overlay().showText(overlayTicks(85)).independent(40)
+        scene.overlay().showText(overlayTicks(85)).independent(ItemScene.captionY(40))
                 .text("Use the Clipboard in the air. Print a Hauling card with one sheet of paper.");
         Vec3 desk = util.vector().centerOf(3, 2, 2);
         scene.overlay().showControls(desk, Pointing.DOWN, overlayTicks(36)).rightClick().withItem(clipboard);
@@ -99,8 +100,8 @@ final class DispatchScene {
         scene.idle(26);
 
         scene.addKeyframe();
-        scene.overlay().showText(126).independent(40)
-                .text("Give the card to the pig. It carries one stack at a time.");
+        scene.overlay().showText(126).independent(ItemScene.captionY(40))
+                .text("Right-click the pig with the card. It hauls one stack at a time.");
         scene.overlay().showControls(start.add(0, .7, 0), Pointing.UP, 20).rightClick()
                 .withItem(new ItemStack(WorkRegistry.JOB_CARD.get()));
         scene.idle(22);
@@ -110,11 +111,7 @@ final class DispatchScene {
         face(scene, pig, util.vector().centerOf(pickup), 10);
         scene.world().modifyEntity(pig, e -> ((LessonPig) e).nod());
         scene.world().cycleBlockProperty(pickup, BarrelBlock.OPEN);
-        Vec3 source = util.vector().topOf(pickup);
-        var steel = scene.world().createItemEntity(source, Vec3.ZERO, new ItemStack(ModRegistry.SURGICAL_STEEL_BLOCK_ITEM.get(), 4));
-        scene.world().modifyEntity(steel, e -> e.setNoGravity(true));
-        arc(scene, steel, source, load.add(0, 1, 0));
-        scene.world().modifyEntity(steel, Entity::discard);
+        transferSteel(scene, util.vector().topOf(pickup), load.add(0, 1, 0));
         scene.world().modifyEntity(pig, e -> ((LessonPig) e).carry(true));
         scene.world().cycleBlockProperty(pickup, BarrelBlock.OPEN);
         scene.idle(4);
@@ -124,11 +121,7 @@ final class DispatchScene {
         scene.world().modifyEntity(pig, e -> ((LessonPig) e).nod());
         scene.world().cycleBlockProperty(drop, BarrelBlock.OPEN);
         scene.world().modifyEntity(pig, e -> ((LessonPig) e).carry(false));
-        var delivered = scene.world().createItemEntity(unload.add(0, 1, 0), Vec3.ZERO,
-                new ItemStack(ModRegistry.SURGICAL_STEEL_BLOCK_ITEM.get(), 4));
-        scene.world().modifyEntity(delivered, e -> e.setNoGravity(true));
-        arc(scene, delivered, unload.add(0, 1, 0), util.vector().topOf(drop).add(0, -.25, 0));
-        scene.world().modifyEntity(delivered, Entity::discard);
+        transferSteel(scene, unload.add(0, 1, 0), util.vector().topOf(drop).add(0, -.25, 0));
         scene.world().cycleBlockProperty(drop, BarrelBlock.OPEN);
         scene.world().modifyBlock(clock, s -> s.setValue(MachineLamp.LAMP, MachineLamp.READY), false);
         scene.effects().indicateSuccess(drop);
@@ -144,12 +137,16 @@ final class DispatchScene {
         scene.idle(turn + travel + 1);
     }
 
-    private static void arc(SceneBuilder scene, ElementLink<EntityElement> item, Vec3 from, Vec3 to) {
+    private static void transferSteel(SceneBuilder scene, Vec3 from, Vec3 to) {
+        var steel = new ItemStack(ModRegistry.SURGICAL_STEEL_BLOCK_ITEM.get(), 4);
+        var item = scene.world().createItemEntity(from, Vec3.ZERO, steel);
+        scene.world().modifyEntity(item, e -> e.setNoGravity(true));
         for (int i = 1; i <= 10; i++) {
             double t = i / 10d;
             Vec3 pos = from.lerp(to, t).add(0, 2 * t * (1 - t), 0);
             scene.world().modifyEntity(item, e -> e.setPos(pos));
             scene.idle(1);
         }
+        scene.world().modifyEntity(item, Entity::discard);
     }
 }

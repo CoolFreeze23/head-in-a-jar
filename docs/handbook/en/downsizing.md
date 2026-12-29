@@ -9,9 +9,7 @@ Use the tank to fit a smaller host, check the Reduced Jar’s limits, then rever
 *"Downsizing. The head is smaller; the company is not. Saline costs are down 40%. Wages are unchanged. Morale is a
 separate matter."* (DOLORES's memo, the first time you are admitted)
 
-A head is mostly water, and water costs money. The **Downsizing Tank** wrings a jarred head down to 60% of its size
-through a dry sponge, a creature's or your own, and the head stays that size everywhere it goes, in a **Reduced Jar**
-made to fit it, until a Life Support Cradle puts the water back. No other mod is needed.
+A head is mostly water, and water costs money. The **Downsizing Tank** uses a dry sponge to shrink a jarred head to 60% of its original size. It works on your head or a creature’s. The tank supplies a **Reduced Jar** to fit. The head stays small until a Life Support Cradle puts the water back. No other mod is needed.
 
 ## The Downsizing Tank
 

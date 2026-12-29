@@ -11,13 +11,10 @@ import net.neoforged.fml.ModList;
 import java.lang.reflect.Method;
 
 /**
- * Iris, looked up by name so that it stays optional: whether a shader pack is on, whether its shadow pass is being
- * drawn, and whether parked machines may be drawn from kept geometry under the pack in use. They may only under an Iris
- * and a pack they were checked with ({@link ParkedLook.ShaderPacks}); anything not found, not known or failing is the
- * ordinary drawing. What is relied on, read in Iris 1.8.12: a vertex buffer of the game's entity layout is built in the
- * pack's longer layout while a pack is on (so what is kept is what the ordinary path writes), the game's entity
- * programs are the pack's while it is on (its shadow programs in the shadow pass), and the pack reads every entity's
- * own values (its id, its hurt flash) from the vertices.
+ * Looks up Iris reflectively to keep it optional. Only reuse parked geometry with a verified Iris
+ * version, shader pack and render pass. Iris 1.8.12 extends the entity vertex layout and switches
+ * programs for shadows. Replay depends on preserving those vertices, including entity IDs and hurt
+ * effects. Fall back to the ordinary draw when any check fails.
  */
 final class IrisParked {
     private static final String PROGRAM = "net.irisshaders.iris.pipeline.programs.ExtendedShader";

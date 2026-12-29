@@ -25,12 +25,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * 0.8.4, seconded copper golems (4.17). A collared golem body takes any head at full rate (it is oil), carries 16 and
- * weathers as any golem does (its own tick runs on staff). Fully oxidised it may turn to a statue: the body is
- * discarded, not killed, so no death is heard and, before 0.8.4, the head and its file went with it. Now the body
- * <b>retires in place</b>: the head comes off its collar with "Retired in place" on its file and goes down to the
- * employer in a Redundancy Package from the statue's top, the collar is set down beside it, and the employer is told.
- * A golem that is staff itself (not a seated head) is retirement's business, not this.
+ * An oxidised copper golem can turn into a statue without dying. Watch for a discarded collared host at a statue
+ * so the seated head can retire in place. Send the head to its employer in a Redundancy Package and drop the
+ * collar separately. {@link Retirement} handles golems hired directly.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class SecondedGolems {

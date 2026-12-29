@@ -52,26 +52,16 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 0.8.3, the Graduate Scheme (3.5) and the ghastling's side of Grief to Joy (3.4). A ghastling born on company
- * premises (out of a Life Support Cradle, out of a dried ghast made of company tears, or out of one placed on its
- * placer's site) gets a staff number and a file at once, status Work Experience: not employed, not paid, not carded.
- * Its file reads where it came from ("Hydrated day 14, from the tears of Gerald (Ghast).").
- * <p>
- * <b>Shadowing.</b> Vanilla's ghastling follows temptation first, then the nearest visible player, then the nearest
- * adult in {@code #minecraft:followable_friendly_mobs} it can see (26.2 {@code HappyGhastAi}; the supplier's 1.21.1
- * copy keeps the order and the tag, with a range of 5 to 16 where 26.2 has 3 to 16). So while no player is in its sight
- * it follows the nearest adult on that list. Every {@value #CHECK} ticks of its childhood the company counts, without
- * reading its brain, who that adult is: the same test vanilla's sensors make (within 16, in sight, not a spectator; the
- * nearest grown creature of the tag it can see). A count is kept for each worker it was beside; a check with a player
- * in sight counts for nobody. Grown up, a ghastling that spent at least half its childhood ({@value #NEEDED} ticks)
- * beside one worker has learned that worker's job: it is on its file ("Shadowed Bessie (Cow), Farming"), and hired with
- * a Lanyard within a day ({@code Hatchery.GRACE}) it joins as an Associate (0.8.2's start for anything hatched on site)
- * and can do that job as well as its own. Zombies and golems are not on the list, so a ghastling beside a zombie in a
- * Hard Hat and a villager follows the villager.
- * <p>
- * The count lives on the ghastling ({@code headinajar_graduate} in its saved data); the level keeps the numbers of the
- * ghastlings it still looks in on ({@code headinajar_graduates}). Nothing here runs without the supplier: there is no
- * ghastling to file.
+ * Registers ghastlings born in a Cradle, from company tears or on a worksite. A Work Experience file records
+ * their origin without adding them to payroll.
+ *
+ * <p>Every {@value #CHECK} ticks, estimate whom the ghastling follows using vanilla visibility and the {@code
+ * minecraft:followable_friendly_mobs} tag. A visible player takes priority and gives no worker credit. Only
+ * the nearest eligible adult can earn credit. This avoids reading the supplier's AI state.
+ *
+ * <p>Shadowing one worker for {@value #NEEDED} ticks qualifies the graduate for that job if hired within
+ * {@code Hatchery.GRACE}. The ghastling saves its counts in {@code headinajar_graduate}. The level tracks
+ * active graduates in {@code headinajar_graduates}.
  */
 public final class Graduates {
     /** How often a level looks in on its graduates (ticks). */
@@ -102,8 +92,6 @@ public final class Graduates {
     static boolean onSite(ServerLevel level, BlockPos pos, UUID owner) {
         return !SiteIndex.get(level).around(pos, owner).isEmpty();
     }
-
-    // --- born -------------------------------------------------------------------------------------------------------
 
     /** A baby happy ghast joins the level where a marked dried ghast stood (vanilla puts it at the block's bottom centre). */
     static void joined(EntityJoinLevelEvent event) {
@@ -175,7 +163,7 @@ public final class Graduates {
         }
     }
 
-    // --- the nursery: shadowing and growing up ----------------------------------------------------------------------
+    // Nursery tracking and graduation
 
     static void left(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof AgeableMob baby)
@@ -385,8 +373,6 @@ public final class Graduates {
                 spec.move(), spec.attack(), spec.melee(), spec.quirks(), spec.card(), spec.water(), spec.professions());
     }
 
-    // --- visitors ---------------------------------------------------------------------------------------------------
-
     /**
      * A plinth head's dawn: a ghastling within {@value #VISITOR} that it can see is a visitor (+1, however many come):
      * "A visitor. How lovely." Returns whether it had one.
@@ -411,8 +397,6 @@ public final class Graduates {
                 net.minecraft.world.level.ClipContext.Fluid.NONE, m));
         return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS;
     }
-
-    // --- saved ------------------------------------------------------------------------------------------------------
 
     /** The graduates a level still looks in on (not yet grown). */
     static final class Nursery extends SavedData {

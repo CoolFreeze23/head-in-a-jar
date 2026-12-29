@@ -17,7 +17,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -62,8 +61,7 @@ public final class ClockNet {
 
         /** The species as a type (for its name and icon), or null. */
         public EntityType<?> type() {
-            ResourceLocation id = ResourceLocation.tryParse(species);
-            return id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
+            return speciesType(species);
         }
     }
 
@@ -181,11 +179,10 @@ public final class ClockNet {
         if (clock.getLevel() instanceof ServerLevel level) {
             Map<UUID, WorkerIndex.Entry> filed = clock.owner() == null ? Map.of() : byId(WorkerIndex.get(level.getServer()), clock.owner());
             for (UUID id : clock.roster()) {
-                Entity e = level.getEntity(id);
-                WorkerData d = e instanceof Mob ? Workforce.data(e) : null;
+                Mob mob = level.getEntity(id) instanceof Mob worker ? worker : null;
+                WorkerData d = mob == null ? null : Workforce.data(mob);
                 EntityType<?> type;
                 if (d != null) {
-                    Mob mob = (Mob) e;
                     StaffFile f = Staff.of(mob);
                     type = mob.getType();
                     String job = d.state == WorkerData.State.ON_JOB ? orEmpty(Order.jobOf(level, d)) : "";
@@ -194,8 +191,7 @@ public final class ClockNet {
                 } else {
                     WorkerIndex.Entry entry = filed.get(id);
                     String species = entry == null ? "" : entry.species;
-                    ResourceLocation rl = ResourceLocation.tryParse(species);
-                    type = rl == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
+                    type = speciesType(species);
                     // not in the world: on someone's shoulder (a parrot), or where Head Office last saw it
                     String status = Detail.onShoulder(level.getServer(), id) ? Shifts.status("shoulder") : Shifts.status("off_site");
                     rows.add(new Row(id, -1, entry == null ? 0 : entry.number, type == null ? Component.literal("?") : type.getDescription(), species,
@@ -203,7 +199,7 @@ public final class ClockNet {
                 }
                 if (type != null) {
                     StaffTable.Wage wage = d == null ? StaffTable.wage(type)
-                            : com.coolfreeze23.headinajar.staff.Grades.wage((Mob) e);
+                            : com.coolfreeze23.headinajar.staff.Grades.wage(mob);
                     wage = com.coolfreeze23.headinajar.copper.Mascot.raffle(clock, wage);
                     Item item = wage.item() != null ? wage.item() : wage.tag() == null ? null
                             : BuiltInRegistries.ITEM.getTag(wage.tag()).flatMap(s -> s.stream().findFirst()).map(h -> h.value()).orElse(null);
@@ -222,6 +218,11 @@ public final class ClockNet {
         Map<UUID, WorkerIndex.Entry> out = new java.util.HashMap<>();
         for (WorkerIndex.Entry e : index.of(owner)) out.put(e.id, e);
         return out;
+    }
+
+    private static EntityType<?> speciesType(String species) {
+        ResourceLocation id = ResourceLocation.tryParse(species);
+        return id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
     }
 
     private static String orEmpty(String s) {

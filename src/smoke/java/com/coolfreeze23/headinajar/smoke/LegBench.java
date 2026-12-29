@@ -6,10 +6,9 @@ import com.coolfreeze23.headinajar.mecha.ProceduralLegs;
 import net.minecraft.client.Minecraft;
 
 /**
- * {@code legbench N FRAMES}: times the Spider Walker's legs that find their own footing on this client, against the
- * world round the player: N walkers in a ring 4 blocks out, each walking a circle at the flat-out pace and turning,
- * stepped FRAMES times at three frames a tick, with each leg's two-bone solve as the renderer does it. Reports the mean
- * and the 99th percentile per walker per frame, in microseconds. Nothing in the world changes.
+ * {@code legbench N FRAMES} times foot placement and the two-bone solve for simulated Spider Walkers
+ * moving in circles near the player, at three frames per tick. After discarding the first tenth of the
+ * samples, report mean, median and p99 microseconds per walker per frame. The world stays unchanged.
  */
 final class LegBench {
     private LegBench() {

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Board$()$(br)Use the mecha as a jar, or while linked and carrying your head. Only the owner and trusted players may pilot it.$(br2)$(l)Leave$()$(br)Hold $(k:key.sneak) and $(k:key.headinajar.jar_menu) together for 1 s."
+      "text": "$(l)Board$()$(br)As a jar, use the mecha. Linked? Carry your head first. Only the owner and trusted players may pilot it.$(br2)$(l)Leave$()$(br)Hold $(k:key.sneak) and $(k:key.headinajar.jar_menu) together for 1 s."
     },
     {
       "type": "patchouli:text",

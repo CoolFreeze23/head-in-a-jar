@@ -9,11 +9,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
- * The camera service: shake as decaying trauma, short deterministic kicks, and field-of-view pulls, all applied in
- * {@link ViewportEvent} (the view-bobbing path is cancelled by other mods). Limits from the style guide: trauma 0-1
- * decaying 0.05 a tick, rotation trauma squared x 3 degrees, pitch and roll only, smooth noise; never roll while riding;
- * everything x {@link Comfort#motion()} (0 under the photosensitive option, then the 0-100% slider), and halved when
- * Camera Overhaul or Perception is loaded, since they shake the camera too.
+ * Applies shake, kicks and field-of-view changes through {@link ViewportEvent} so they survive cancelled
+ * view bobbing. Suppress roll while riding. Scale camera motion through {@link Comfort#motion()} and
+ * reduce it further alongside other camera mods.
  */
 public final class CameraDesk {
     private static float trauma, traumaO;

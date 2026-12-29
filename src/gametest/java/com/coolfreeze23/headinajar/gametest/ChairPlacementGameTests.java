@@ -26,7 +26,7 @@ public class ChairPlacementGameTests {
 
     @GameTest(template = "platform")
     public static void chairPreviewMatchesItemUseAndPatientLeft(GameTestHelper h) {
-        var player = SawTableGameTests.player(h, AT.east(3));
+        var player = TestPlayers.protectedPlayer(h, AT.east(3));
         var chair = ModRegistry.SEPARATION_CHAIR.get();
         BlockPos seat = h.absolutePos(AT);
         h.setBlock(AT.below(), Blocks.DIRT);
@@ -48,7 +48,7 @@ public class ChairPlacementGameTests {
             h.assertValueEqual(h.getBlockState(AT), site.state(), "real chair disagrees with preview " + look);
             h.setBlock(AT, Blocks.AIR);
         }
-        SawTableGameTests.done(h, player);
+        TestPlayers.done(h, player);
     }
 
     @GameTest(template = "platform")
@@ -76,7 +76,7 @@ public class ChairPlacementGameTests {
 
     @GameTest(template = "platform")
     public static void chairPreviewRespectsVanillaSwitchesAndIronTrapdoors(GameTestHelper h) {
-        var player = SawTableGameTests.player(h, AT.east(3));
+        var player = TestPlayers.protectedPlayer(h, AT.east(3));
         h.setBlock(AT.below(), Blocks.STONE);
         var pos = h.absolutePos(AT);
         var hit = new BlockHitResult(Vec3.atBottomCenterOf(pos.above()), Direction.UP, pos, false);
@@ -103,7 +103,7 @@ public class ChairPlacementGameTests {
             h.setBlock(AT.above(), Blocks.AIR);
             h.setBlock(AT, Blocks.AIR);
         }
-        SawTableGameTests.done(h, player);
+        TestPlayers.done(h, player);
     }
 
     @GameTest(template = "platform")

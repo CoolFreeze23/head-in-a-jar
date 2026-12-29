@@ -137,10 +137,9 @@ says "It gave blood a very long time ago."
 **DNA Sequencer:** four Surgical Steel Ingots, a Lens, two copper ingots, a Synapse Chip and redstone. A cash register,
 two blocks tall. Holds 40,000 FE (up to 2,000 FE a tick).
 
-Each read uses up one DNA Fraction. In the prerelease, call the bases yourself to earn [Fine Print](advancements.md#research-division). Auto reads still contribute to your research.
+Each read uses up one DNA Fraction. Call the bases yourself to earn [Fine Print](advancements.md#research-division). Auto reads still contribute to your research.
 
-- **Auto.** Press **Auto**: it reads one fraction every 10 seconds for 4,000 FE at 60% accuracy, and keeps going while
-  fractions arrive. Press **Auto** again to stop.
+- **Auto.** Press **Auto** to process one fraction every 10 seconds at 4,000 FE per read. Base accuracy is **60%**. A [Librarian](board.md#employee-mount) raises it to 75% unpaid or 90% paid. Auto keeps going as fractions arrive. Press it again to stop.
 - **Call the bases yourself.** Twelve letters scroll across the screen. Call each in turn with the **A**, **C**,
   **G** and **T** buttons (the same letters on the keyboard work while the screen is open). When the twelfth is in,
   the read happens at once for 4,000 FE: accuracy 50%, plus 50% scaled by how many you called right. "Called 11 of 12
@@ -154,9 +153,7 @@ rings. Anyone watching sees the keys you strike in the screen.
 
 > quality x accuracy x 25% / the number of genes the creature carries
 
-So an auto-read adds 15% of the sample's quality, a perfect call 25%. A quality-80 sample of a one-gene creature adds
-12% per auto-read: three reads to a Draft. A two-gene creature (a bat, a cave spider) splits it. A gene stops at
-100%. The screen shows the fraction's genes with your current percentage.
+With no Librarian, **Auto** earns 15% of the sample’s quality. A perfect manual read earns 25%. A quality-80 sample with one gene adds **12 percentage points** on Auto, enough for a Draft in three reads. If the creature has two genes, as a bat or cave spider does, each gets **6 points** instead. The screen shows progress for each gene up to 100%.
 
 | Library | Band | Gene works at | Stability cost |
 |---|---|---|---|

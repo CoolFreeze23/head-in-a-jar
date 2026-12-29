@@ -22,7 +22,6 @@ import com.coolfreeze23.headinajar.staff.work.Workforce;
 import com.coolfreeze23.headinajar.supplier.Supplier;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -58,19 +57,14 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * 0.8.3 flight with the supplier's happy ghast: the Rideshare (3.1) and the delivery plan's first proof, In-Flight
- * Delivery (3.17), what is left aboard keeping its seat, the Flight Deck (3.19), the Executive's Entourage (3.20) and the
- * Jar Barge (3.21). Registered only when every new arrival is (as {@link SuppliedGameTests} is), so a game without the
- * supplier runs exactly the old suite.
+ * Rideshare, In-Flight Delivery, the Flight Deck, the Executive's Entourage and the Jar Barge.
+ * Like {@link SuppliedGameTests}, this suite runs only when the supplier registers all new arrivals.
  * <p>
- * A ridden creature is moved by its driver's own client: the game's server leaves a player-driven ghast where it is and
- * waits for the client to say where it went. A {@link #driver} stands in for that client: a mock player that is "local"
- * (as the game's own {@code makeMockPlayer} is), so the server runs, for it, the same riding code the driver's client
- * runs ({@code LivingEntity.travelRidden}: the ghast's {@code getRiddenInput} from the driver's look and keys, then its
- * own flight).
+ * Normally the driver's client moves the ghast and sends the result to the server. The mock {@link #driver}
+ * reports itself as local so the server exercises the riding logic in {@link LivingEntity}, including the
+ * ghast's response to the driver's look direction and movement keys.
  * <p>
- * {@code platform32}: 32 x 10 x 32, the floor's top at helper y 5; {@code platform}: 15 x 6 x 15, the floor's top at
- * helper y 1.
+ * The floor is at helper y=5 on {@code platform32} and y=1 on {@code platform}.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -84,9 +78,12 @@ public class AirshipFlightGameTests {
         if (Supplier.delivered().size() == Supplier.NEW_ARRIVALS.size()) event.register(AirshipFlightGameTests.class);
     }
 
-    // --- setup ----------------------------------------------------------------------------------------------------------
+    // Setup
 
-    /** A survival mock player whose own client, so to speak, is this server: what it drives, the server moves. */
+    /**
+     * The game mode is Survival, but this mock still returns true from {@code isCreative()}.
+     * Its {@code isLocalPlayer()} override lets the server process rider input.
+     */
     static ServerPlayer driver(GameTestHelper h, String prefix, BlockPos at) {
         String name = prefix + NEXT.incrementAndGet();
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), name.substring(0, Math.min(16, name.length()))), false);
@@ -150,9 +147,7 @@ public class AirshipFlightGameTests {
     }
 
     static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
+        return TestPlayers.earned(h, p, id);
     }
 
     /** The player's tick as its connection would run it (a mock player's connection never ticks). */
@@ -161,23 +156,18 @@ public class AirshipFlightGameTests {
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     static double horizontal(Vec3 a, Vec3 b) {
         return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z));
     }
 
-    // --- 3.1 the Rideshare, and the delivery plan's first proof ----------------------------------------------------------
+    // Rideshare
 
     /**
-     * The delivery plan's proof: a jar flies a living ghast with no host code. Half one, the jar is the controlling
-     * passenger: a plain jar (form JAR, not HOSTED) Uses a harnessed adult ghast that has never been sawn, is seated
-     * first, and is what the ghast's own {@code getControllingPassenger} returns; the ghast has no host data at all
-     * (not a host, sync 0, no pilot by the mod's rules). Half two, the ghast's own riding code moves it under the jar's
-     * input: with no input it stays where it hovers; with the jar's forward key held and its look tilted up, the same
-     * ghast flies forward and climbs, along the jar's heading, every tick of it the ghast's own travel.
+     * Check that the jar controls the living ghast without turning it into a host. Compare 30 idle ticks
+     * with 50 ticks of forward input while the driver looks up. The ghast should move south and climb.
      */
     @GameTest(template = "platform32", timeoutTicks = 200)
     public static void aJarFliesALivingGhastWithNoHostCode(GameTestHelper h) {
@@ -187,7 +177,7 @@ public class AirshipFlightGameTests {
         p.setYRot(0);
         p.setXRot(-30);
         h.assertTrue(use(p, ghast).consumesAction(), "the jar's Use was not answered");
-        // half one: the jar is the controlling passenger, and nothing about the ghast is the mod's
+        // The jar sits in front and controls the ghast without starting a host link.
         h.assertTrue(p.getVehicle() == ghast && ghast.getFirstPassenger() == p, "the jar is not in the front seat");
         h.assertValueEqual(FormActions.state(p).form(), Form.JAR, "the jar's form aboard");
         h.assertTrue(ghast.getControllingPassenger() == p, "the ghast's own controller is " + ghast.getControllingPassenger());
@@ -289,7 +279,7 @@ public class AirshipFlightGameTests {
         done(h, p, second);
     }
 
-    // --- 3.17 In-Flight Delivery, and seats kept -------------------------------------------------------------------------
+    // In-Flight Delivery and passenger seats
 
     /** The Courier seats the body behind the jar (seat 2); with every seat taken it waits, then delivers beside it. */
     @GameTest(template = "platform32", timeoutTicks = 100)
@@ -376,7 +366,7 @@ public class AirshipFlightGameTests {
         done(h, p);
     }
 
-    // --- 3.19 the Flight Deck ----------------------------------------------------------------------------------------
+    // Flight Deck
 
     /** A Kite comes down onto a hovering happy ghast, rests on its top (the ghast holds still), and takes off again. */
     @GameTest(template = "platform32", timeoutTicks = 260)
@@ -404,7 +394,7 @@ public class AirshipFlightGameTests {
         });
     }
 
-    // --- 3.20 the Executive's Entourage ------------------------------------------------------------------------------
+    // Executive's Entourage
 
     /** Four ghasts tied to the Executive (a fifth refused, another frame refused); the jingle tells clients; Entourage. */
     @GameTest(template = "platform32", timeoutTicks = 120)
@@ -450,7 +440,7 @@ public class AirshipFlightGameTests {
         });
     }
 
-    // --- 3.21 the Jar Barge -----------------------------------------------------------------------------------------
+    // Jar Barge
 
     /** A jar in a boat on a happy ghast's lead is lifted with the boat (it is cargo, not the driver) and stays in it. */
     @GameTest(template = "platform32", timeoutTicks = 200)

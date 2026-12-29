@@ -11,7 +11,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:body_recall_beacon",
-      "text": "Com este módulo, fique no pote. Seu corpo vem a pé por 10 FE/t. Só na mesma dimensão e em chunks carregados. Para antes de lava, fogo ou queda de mais de 3 blocos.",
+      "text": "Instale o módulo no pote. O corpo vem a pé por 10 FE/t em chunks carregados da mesma dimensão. Para antes de lava, fogo ou quedas de mais de 3 blocos.",
       "title": "Farol de Chamado"
     }
   ]

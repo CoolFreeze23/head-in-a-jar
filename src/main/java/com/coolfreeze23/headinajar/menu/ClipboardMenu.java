@@ -21,17 +21,12 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The Clipboard's order screen: the job, the stops and areas, one ghost filter slot for each Drop-Off (and on a Sorting
- * order, eight more for the Drop-Off picked for them, 0.7.2), "Everything else", the name, Print. The order lives on the
- * held Clipboard (its data components, synced like any item), so the screen reads it from the hand; changes go to the
- * server by {@link #clickMenuButton} (the job, "Everything else", unmarking, Print), a ghost slot click (a filter: the
- * carried item's kind, or empty to clear), or {@code WorkerNet.Text} ORDER (the name, {@link #name}). The site's state
- * comes in a data slot.
- * <p>
- * Slots: 0 to {@link #GHOSTS}-1 are the filters, stop by stop (active only for a Drop-Off); then the player's
- * inventory (27) and hotbar (9); then (0.7.2) the {@link CardFilters#EXTRA} extra filters of the Drop-Off picked for
- * them on a Sorting order (active only while one is picked). The held Clipboard's hotbar slot cannot be picked up. The
- * picked Drop-Off is a data slot: the screen sets it at once and tells the server by the {@link #MORE} button.
+ * The held Clipboard stores the order in item components. Buttons edit the job and stops or print the order. Ghost
+ * slots copy the carried item type or clear a filter. {@code WorkerNet.Text} carries the order name.
+ * <p>The first {@link #GHOSTS} slots hold one filter per stop, active only for Drop-Offs. The player inventory and
+ * hotbar come next, with the held Clipboard locked in place. Sorting adds {@link CardFilters#EXTRA} filters for
+ * the selected Drop-Off. The screen updates its selection immediately and sends the {@link #MORE} button to the
+ * server.
  */
 public class ClipboardMenu extends AbstractContainerMenu {
     /** Ghost filter slots: one for each possible stop (the stop of the same index). */
@@ -151,12 +146,14 @@ public class ClipboardMenu extends AbstractContainerMenu {
             boolean on = !o.stops().get(i).everythingElse();
             // one "Everything else" an order: turning one on turns the others off
             ClipboardItem.edit(board, x -> {
-                java.util.List<Order.Stop> l = new java.util.ArrayList<>();
+                var stops = new java.util.ArrayList<Order.Stop>();
                 for (int k = 0; k < x.stops().size(); k++) {
                     Order.Stop s = x.stops().get(k);
-                    l.add(k == i ? s.withEverythingElse(on) : on && s.everythingElse() ? s.withEverythingElse(false) : s);
+                    if (k == i) s = s.withEverythingElse(on);
+                    else if (on && s.everythingElse()) s = s.withEverythingElse(false);
+                    stops.add(s);
                 }
-                return x.withStops(l);
+                return x.withStops(stops);
             });
             return true;
         }
@@ -164,9 +161,9 @@ public class ClipboardMenu extends AbstractContainerMenu {
             int i = id - UNMARK_STOP;
             if (i >= o.stops().size()) return false;
             ClipboardItem.edit(board, x -> {
-                java.util.List<Order.Stop> l = new java.util.ArrayList<>(x.stops());
-                l.remove(i);
-                return x.withStops(l);
+                var stops = new java.util.ArrayList<Order.Stop>(x.stops());
+                stops.remove(i);
+                return x.withStops(stops);
             });
             // the extras' annex follows its Drop-Off up the list, and goes with it
             int was = picked.get();
@@ -189,9 +186,9 @@ public class ClipboardMenu extends AbstractContainerMenu {
             int i = id - UNMARK_AREA;
             if (i >= o.areas().size()) return false;
             ClipboardItem.edit(board, x -> {
-                java.util.List<Order.Area> l = new java.util.ArrayList<>(x.areas());
-                l.remove(i);
-                return x.withAreas(l);
+                var areas = new java.util.ArrayList<Order.Area>(x.areas());
+                areas.remove(i);
+                return x.withAreas(areas);
             });
             return true;
         }
@@ -201,14 +198,15 @@ public class ClipboardMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int slotId, int button, ClickType type, Player p) {
-        if (slotId >= 0 && slotId < GHOSTS) {
-            // a ghost slot: the carried item's kind becomes the filter (nothing is taken), an empty hand clears it
-            if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) setFilter(slotId, button == 1 ? ItemStack.EMPTY : getCarried());
-            return;
-        }
-        if (slotId >= EXTRA_START && slotId < EXTRA_END) {
-            // an extra filter: the same, for the picked Drop-Off
-            if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) setExtra(slotId - EXTRA_START, button == 1 ? ItemStack.EMPTY : getCarried());
+        boolean primary = slotId >= 0 && slotId < GHOSTS;
+        boolean extra = slotId >= EXTRA_START && slotId < EXTRA_END;
+        if (primary || extra) {
+            // Ghost slots copy the carried item type without taking it. Right-click clears the filter.
+            if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) {
+                ItemStack filter = button == 1 ? ItemStack.EMPTY : getCarried();
+                if (primary) setFilter(slotId, filter);
+                else setExtra(slotId - EXTRA_START, filter);
+            }
             return;
         }
         super.clicked(slotId, button, type, p);

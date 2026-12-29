@@ -15,16 +15,15 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
 /**
- * A turret's shots keep its rule (never its owner's team, players unless the server allows it, pets, villagers or golems)
- * wherever they land: an arrow, a fireball, a splash, a snowball's chill and an evoker's fangs pass over whoever the
- * turret would never aim at. The shots carry their turret's position ({@link TurretPedestalBlockEntity#SHOT_TAG}).
+ * Recheck the firing turret's targeting rules on impact, including splash effects, snowball chill and evoker
+ * fangs. Tagged shots carry the turret position in {@link TurretPedestalBlockEntity#SHOT_TAG}.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class TurretShots {
     private TurretShots() {
     }
 
-    /** Whether this turret's shot may touch {@code e}: a turret that is gone is given the benefit of the doubt. */
+    /** Cancel the hit only if the firing turret is still loaded and would reject this target. */
     private static boolean spares(TurretPedestalBlockEntity turret, LivingEntity e) {
         return turret != null && !turret.mayTarget(e);
     }

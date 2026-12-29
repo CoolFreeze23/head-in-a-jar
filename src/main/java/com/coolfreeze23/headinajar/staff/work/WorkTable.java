@@ -12,16 +12,15 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * What each species does at work: the {@code work} object of its staff file ({@code data/<ns>/headinajar/staff/<species>.json},
- * beside its wage and noise; read by {@code StaffTable.Loader}). A species with no {@code work} object cannot be hired
- * ("HR has no job description for a %s yet.").
+ * {@code StaffTable.Loader} reads the {@code work} object from each species' staff file
+ * ({@code data/<ns>/headinajar/staff/<species>.json}). A species needs a work entry to be hired.
  * <pre>
  * "work": {
  *   "hire": true | "lanyard.creeper",            a refusal key under refusal.headinajar. instead of true
  *   "jobs": {"hauling": 1.25, "security": 1},     the jobs it can do and how fast (x1 base); a job absent cannot be done
  *   "cannot": {"sorting": "card.cannot.sorting_undead"},  the refusal for a job it cannot do (default card.cannot)
  *   "shift": "day" | "night" | "any",             its default shift ("any" starts on Day)
- *   "carry": 1, "carry_items": 16,                stacks it carries, and a cap on items (0: none)
+ *   "carry": 1, "carry_items": 16,                stack allowance and optional item limit (zero disables the item limit)
  *   "hands": true,                                 shearing, milking and holding a weapon need hands
  *   "walk": 1.0,                                   speed modifier passed to its navigation
  *   "move": "walk",                                movement family (Movers)
@@ -29,18 +28,18 @@ import java.util.Set;
  *   "melee": 3,                                    melee damage when it has no attack attribute
  *   "quirks": ["shy"],                             quirk ids (Quirks)
  *   "card": true,                                  false: works with no card (cat, ocelot, witch, bee)
- *   "water": false,                                works in water only (stops must be in or touching water)
+ *   "water": false,                                true requires stops in or touching water
  *   "professions": {"minecraft:farmer": {...}}     villagers: a profession's own fields over the species' ones
  * }
  * </pre>
  */
 public final class WorkTable {
     public static final String HAULING = "hauling", SORTING = "sorting", FARMING = "farming", SECURITY = "security";
-    /** 0.8.1: the sniffer's dig for the company ({@code jobs.Survey}); a nose reads it, nobody else. */
+    /** Survey requires a worker with a suitable nose. */
     public static final String SURVEY = "survey";
-    /** 0.8.4: the copper golem's own method ({@code jobs.ContractSorting}); offered only where the supplier registers the golem. */
+    /** Offer Contract Sorting only when the copper golem is registered. */
     public static final String CONTRACT_SORTING = "contract_sorting";
-    /** The jobs in the order screen's order (a card's look is its place here: new jobs go at the end). */
+    /** The job's index determines its card art. Append new jobs to keep existing cards recognisable. */
     public static final java.util.List<String> JOBS = java.util.List.of(HAULING, SORTING, FARMING, SECURITY, SURVEY, CONTRACT_SORTING);
 
     /** One species' (or profession's) work row. */
@@ -56,7 +55,7 @@ public final class WorkTable {
             return jobs.containsKey(job);
         }
 
-        /** The speed it does a job at (1 if it can do it with no listed aptitude, 0 if it cannot). */
+        /** Listed speed multiplier, or zero if this row omits the job. */
         public float speed(String job) {
             return jobs.getOrDefault(job, 0f);
         }
@@ -70,7 +69,7 @@ public final class WorkTable {
             return quirks.contains(id);
         }
 
-        /** Whether its kind burns by day (its default shift is Night). */
+        /** True for a night shift. Both "day" and "any" start on the day shift. */
         public boolean nightShift() {
             return "night".equals(shift);
         }
@@ -82,7 +81,8 @@ public final class WorkTable {
         /** Most items it may carry in one trip: {@code carry} stacks, capped by {@code carry_items}. */
         public int carryLimit(int stackSize) {
             int n = Math.max(0, carry) * Math.max(1, stackSize);
-            return carryItems > 0 ? Math.min(n == 0 ? carryItems : n, carryItems) : n;
+            if (carryItems <= 0) return n;
+            return n == 0 ? carryItems : Math.min(n, carryItems);
         }
     }
 
@@ -107,8 +107,7 @@ public final class WorkTable {
         Spec spec = of(mob.getType());
         if (spec == null || spec.professions().isEmpty() || !(mob instanceof VillagerDataHolder v)) return spec;
         var key = BuiltInRegistries.VILLAGER_PROFESSION.getKey(v.getVillagerData().getProfession());
-        Spec p = spec.professions().get(key.toString());
-        return p == null ? spec : p;
+        return spec.professions().getOrDefault(key.toString(), spec);
     }
 
     public static Spec of(EntityType<?> type) {
@@ -118,7 +117,11 @@ public final class WorkTable {
 
     // --- reading -----------------------------------------------------------------------------------------------------
 
-    /** Reads a {@code work} object; null for none. A profession reads over its species' row. */
+    /**
+     * A profession inherits missing fields from its species. Supplying jobs or quirks replaces
+     * the whole collection, while refusal keys override individual entries in {@code cannot}.
+     * An absent or malformed work object leaves the base row unchanged.
+     */
     public static Spec parse(JsonElement e, Spec base) {
         if (e == null || !e.isJsonObject()) return base;
         JsonObject o = e.getAsJsonObject();

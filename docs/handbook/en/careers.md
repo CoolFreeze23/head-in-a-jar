@@ -9,14 +9,15 @@ Check the next grade, run a review and deal with grievances before the workforce
 *"Noggin & Sons respects its staff's right to organise. Noggin & Sons is also keeping a list."* Living staff and
 secondees climb by tasks, may be promoted to the Board, and object when they are neglected.
 
-<img src="../../images/promotion.gif" width="420" alt="First person, a Surgical Saw in hand and an empty jar in the off hand, at a work site with a llama, a chest and a Time Clock: a working cow with a gold-edged staff badge turns round to face the camera and nods, teal and gold confetti bursts over its head and flutters down past its face, its head flies out of its neck toward the camera and into the jar in a white puff, and the headless body stays standing beside the llama">
+<img src="../../images/promotion.gif" width="420" alt="A cow with a gold-edged staff badge nods as confetti falls. The player uses a Surgical Saw to transfer its head to a jar. Its body stays beside the Time Clock.">
 
 ## Grades and the Performance Review
 
-Staff earn tasks at work (a haul trip, 8 crops or 4 animals, a hostile seen off, an hour on guard). Enough tasks make
-a grade due, and the Time Clock's Roster says "Review due" on its row. Press **Review** on that row with Paper in your
-inventory: one sheet becomes a **Performance Review**, the grade goes to the highest the tasks earn, and the worker
-gets +5 morale. Once a day per worker, by its employer or someone they trust. Hover the slip to read it.
+One hauling trip counts as a task. So does each batch of eight crops or four animals, each hostile mob driven off or each hour on guard. When a worker qualifies for a higher grade, the Time Clock’s Roster shows **Review due**.
+
+1. Bring a sheet of Paper to the Time Clock while the worker is nearby.
+2. Press **Review** on the worker’s row. The employer or someone they trust can do this once per worker per day.
+3. Hover over the **Performance Review** to read it. The worker moves to the highest grade earned and gains 5 morale, up to 100.
 
 | Grade | Benefits | Wage |
 | --- | --- | --- |
@@ -25,12 +26,18 @@ gets +5 morale. Once a day per worker, by its employer or someone they trust. Ho
 | **Senior Associate**<br>**Tasks** 300<br>**Badge** two stripes | **Work speed** x1.2<br>**Sorting filters a stop** 6<br>**Carry** half again | x1 |
 | **Team Lead**<br>**Tasks** 1,000<br>**Badge** a gold card and a navy tie | **Work speed** x1.3<br>**Sorting filters a stop** 9<br>**Carry** half again | x2 |
 
-A Team Lead makes staff of its site within 8 blocks work 10% faster (two do not add up). The rating on the slip: "Placed
-on a Performance Plan" if it filed a grievance since its last review, else "Exceeds Expectations" at 100 tasks or more
-and Engaged, "Meets Expectations" at 25 or more, else "Needs Improvement". Sorting cards printed from 0.7.2 open more
-filters per Drop-Off (the green **+** on the Clipboard); the Clipboard refuses to print one nobody on the site can read.
-Cards printed before keep working. A pictogram on a Drop-Off takes the first of its filters (see Pictogram Filing).
-Interns never strike.
+Staff work 10% faster within 8 blocks of a Team Lead from their site. A second Team Lead adds no further bonus. Interns never strike.
+
+**Reading the review.** The first matching rule determines the rating.
+
+| Worker’s record | Rating |
+| --- | --- |
+| Filed a grievance since the last review | Placed on a Performance Plan |
+| Completed at least 100 tasks and is Engaged | Exceeds Expectations |
+| Completed at least 25 tasks | Meets Expectations |
+| Everyone else | Needs Improvement |
+
+**Sorting cards.** Since 0.7.2, the green **+** on the Clipboard lets you add filters to a Drop-Off. The Clipboard refuses to print a card nobody at the site can read. Older cards still work. A pictogram uses the first filter at that Drop-Off (see Pictogram Filing).
 
 ## Promotion to the Board
 

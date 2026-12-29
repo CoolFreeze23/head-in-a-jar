@@ -570,8 +570,8 @@ def casing(m, name, x0, x1, z0, z1, y0, y1, step=1, mat='enamel', parent='static
     B = (x0..x1, z0+step..z1-step) with no top or bottom faces (they would z-fight A's). `rims` lists faces
     ('north', 'south', 'east', 'west') that get a raised 1 px rim, 1 px proud, round the face's border: the box face
     inside is the panel, set 1 px back from the rim. Returns the outer planes {face: plane of the panel}."""
-    a = m.box(name + '_a', [x0 + step, y0, z0], [x1 - step, y1, z1], mat, parent, part=name)
-    b = m.box(name + '_b', [x0, y0, z0 + step], [x1, y1, z1 - step], mat, parent, part=name, off=('up', 'down'))
+    m.box(name + '_a', [x0 + step, y0, z0], [x1 - step, y1, z1], mat, parent, part=name)
+    m.box(name + '_b', [x0, y0, z0 + step], [x1, y1, z1 - step], mat, parent, part=name, off=('up', 'down'))
     planes = {'north': z0, 'south': z1, 'west': x0, 'east': x1}
     spans = {'north': (x0 + step, x1 - step), 'south': (x0 + step, x1 - step), 'west': (z0 + step, z1 - step),
              'east': (z0 + step, z1 - step)}

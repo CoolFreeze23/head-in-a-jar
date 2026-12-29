@@ -18,7 +18,6 @@ import com.coolfreeze23.headinajar.registry.ModFluids;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffFile;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -35,10 +34,8 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -47,26 +44,16 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.util.List;
 
-/** Print-to-Order: the Body Printer's Template slot, its catalogue, its scaled costs, and what a printed host is. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Body Printer templates, specimen eligibility, scaled costs, refunds and the traits of printed hosts. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class PrintGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     private static final Item[] MATERIALS = {Items.ROTTEN_FLESH, Items.BONE_BLOCK, Items.REDSTONE_BLOCK, Items.SLIME_BALL};
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static BodyPrinterBlockEntity printer(GameTestHelper h, BlockPos at) {
         h.setBlock(at, ModRegistry.BODY_PRINTER.get());
@@ -104,12 +91,6 @@ public class PrintGameTests {
         return h.getLevel().getEntitiesOfClass(kind, new AABB(door(printer)).inflate(0.5));
     }
 
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new net.minecraft.gametest.framework.GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
-    }
-
     private static int count(GameTestHelper h, BlockPos around, Item item) {
         return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(around)).inflate(2)).stream()
                 .filter(e -> e.getItem().is(item)).mapToInt(e -> e.getItem().getCount()).sum();
@@ -141,7 +122,7 @@ public class PrintGameTests {
         return v.ok() ? "size " + v.size() : v.reason();
     }
 
-    // --- a print --------------------------------------------------------------------------------------------------
+    // A print
 
     @GameTest(template = "platform")
     public static void aCowTemplatePrintsACowHost(GameTestHelper h) {
@@ -218,7 +199,7 @@ public class PrintGameTests {
         h.succeed();
     }
 
-    // --- refusals, in the printer's order --------------------------------------------------------------------------
+    // Refusals, in the printer's order
 
     @GameTest(template = "platform")
     public static void aSpiderWillNotFitThroughTheDoor(GameTestHelper h) {
@@ -303,7 +284,7 @@ public class PrintGameTests {
         done(h, p);
     }
 
-    // --- what a printed host is --------------------------------------------------------------------------------------
+    // What a printed host is
 
     @GameTest(template = "platform")
     public static void aPrintedHostDropsNothingWhenItDies(GameTestHelper h) {
@@ -358,7 +339,7 @@ public class PrintGameTests {
         done(h, p);
     }
 
-    // --- old printers, own bodies, refunds, the licence ---------------------------------------------------------------
+    // Old printers, own bodies, refunds, the licence
 
     @GameTest(template = "platform")
     public static void anOldPrinterLoadsWithAnEmptyTemplateSlot(GameTestHelper h) {

@@ -39,7 +39,6 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -51,29 +50,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * What tells a player what they are and what to do next: the career ladder's steps, DOLORES's memos, the handbook's
- * written edition, and the names the rider's HUD shows. Each goes through the path the game itself takes: the player's
- * tick event, a real slot click, a real block placement, the advancement being awarded.
+ * Player guidance from career milestones, DOLORES memos, handbook pages and the rider's HUD.
+ * The triggers include player ticks, slot clicks, block placement and advancement awards.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ClarityGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** The server's once-a-second look, as the player's own tick event delivers it. */
     private static void second(ServerPlayer p) {
@@ -81,18 +69,12 @@ public class ClarityGameTests {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(p));
     }
 
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new net.minecraft.gametest.framework.GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
-    }
-
     private static int memos(ServerPlayer p, Memos.Memo memo) {
         // delivered, or waiting its turn (a memo less than a minute after the last waits)
         return Memos.told(p, memo);
     }
 
-    // --- the career ladder ------------------------------------------------------------------------------------
+    // The career ladder
 
     @GameTest(template = "platform")
     public static void ladderStepsFollowWhatThePlayerDoes(GameTestHelper h) {
@@ -327,7 +309,7 @@ public class ClarityGameTests {
         done(h, p);
     }
 
-    // --- DOLORES's memos --------------------------------------------------------------------------------------
+    // DOLORES's memos
 
     @GameTest(template = "platform")
     public static void memosComeOnceAtTheMomentsTheyAreAbout(GameTestHelper h) {
@@ -395,7 +377,7 @@ public class ClarityGameTests {
         done(h, p);
     }
 
-    // --- what the rider's HUD names, and the handbook -----------------------------------------------------------
+    // Rider HUD labels and handbook text
 
     @GameTest(template = "platform")
     public static void everyHostAbilityHasAName(GameTestHelper h) {
@@ -459,7 +441,7 @@ public class ClarityGameTests {
         h.succeed();
     }
 
-    // --- the first-day handbook never pushes aside what is in hand ---------------------------------------------------
+    // First-day handbook placement
 
     @GameTest(template = "platform")
     public static void theFirstDayHandbookLandsAwayFromTheHand(GameTestHelper h) {
@@ -485,7 +467,7 @@ public class ClarityGameTests {
         done(h, p, q);
     }
 
-    // --- a dud mutation, and the status command in the reader's own words ----------------------------------------
+    // Dud serum feedback and translated status messages
 
     @GameTest(template = "platform")
     public static void aDudSerumIsADudNotARejection(GameTestHelper h) {

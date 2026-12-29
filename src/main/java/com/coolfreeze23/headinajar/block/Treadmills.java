@@ -29,7 +29,7 @@ public final class Treadmills {
     private Treadmills() {
     }
 
-    /** The most any body steps up while on or beside a belt: the console end's wall is 1.5 blocks over the 6 px deck. */
+    /** The most any body steps up while on or beside a belt: the 24 px wall rises 18 px above the 6 px deck. */
     public static final float MAX_STEP = 1.0f;
 
     /**

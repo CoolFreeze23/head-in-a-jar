@@ -17,13 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What a change of form does on the player's own client.
- * <ul>
- * <li>Movement keys held when the form changes (a link break, a swap, the body dying, an eject, the operation, getting
- * on or off a host) don't carry into the new form: each reads as released until it is let go and pressed again.</li>
- * <li>Getting into one of the mod's bodies (a host, a shell, a mecha) shows how to get out of that one, with the
- * player's own keys, in place of vanilla's dismount hint.</li>
- * </ul>
+ * Suppresses movement keys held across a change of form until the player releases them. When boarding a
+ * host, shell or mecha, show the player's configured exit controls in the dismount hint.
  */
 public final class FormChangeClient {
     private static Form lastForm;

@@ -1,8 +1,11 @@
 package com.coolfreeze23.headinajar.gametest;
 
+import com.coolfreeze23.headinajar.HeadInAJar;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -15,9 +18,8 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Mock players with names of their own. The game's mock players all share one name, and a scoreboard team holds names,
- * so a team made of two of them would take in every mock player of every test running alongside. Otherwise these are
- * the game's mock players (survival, on an embedded connection).
+ * Server fixtures using survival game mode. Use {@link #at} for tests that need distinct scoreboard
+ * names. That fixture overrides {@code isCreative()} to return true even in survival mode.
  */
 final class TestPlayers {
     private static final AtomicInteger NEXT = new AtomicInteger();
@@ -25,7 +27,33 @@ final class TestPlayers {
     private TestPlayers() {
     }
 
-    /** A survival mock player named {@code prefix} and a number, standing at {@code at} (relative to the test). */
+    /** The standard mock with spawn protection cleared before the first hit. */
+    static ServerPlayer player(GameTestHelper h, BlockPos at) {
+        return player(h, at, 0, 0);
+    }
+
+    static ServerPlayer player(GameTestHelper h, BlockPos at, float yaw, float pitch) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.spawnInvulnerableTime = 0;
+        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
+        player.moveTo(v.x, v.y, v.z, yaw, pitch);
+        return player;
+    }
+
+    /** Keep the default spawn protection for tests that use the normal join state. */
+    static ServerPlayer protectedPlayer(GameTestHelper h, BlockPos at) {
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
+        player.moveTo(v.x, v.y, v.z, 0, 0);
+        return player;
+    }
+
+    /**
+     * Scoreboard teams store names. The standard mock shares its name across concurrent tests,
+     * so team tests need their own numbered players on embedded connections.
+     */
     static ServerPlayer at(GameTestHelper h, String prefix, BlockPos at) {
         String name = prefix + NEXT.incrementAndGet();
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), name.substring(0, Math.min(16, name.length()))), false);
@@ -48,5 +76,21 @@ final class TestPlayers {
         Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
         player.moveTo(v.x, v.y, v.z, 0, 0);
         return player;
+    }
+
+    static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
+        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
+        if (holder == null) throw new GameTestAssertException("no advancement " + id);
+        return p.getAdvancements().getOrStartProgress(holder).isDone();
+    }
+
+    /** Disconnect players without completing the test, e.g. in the middle of a sequence. */
+    static void leave(GameTestHelper h, ServerPlayer... players) {
+        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
+    }
+
+    static void done(GameTestHelper h, ServerPlayer... players) {
+        leave(h, players);
+        h.succeed();
     }
 }

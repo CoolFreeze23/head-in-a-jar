@@ -18,7 +18,6 @@ import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffTable;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import com.coolfreeze23.headinajar.supplier.Supplier;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -44,6 +43,9 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Map;
+
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
 
 /**
  * The new arrivals' species rows (0.8.0), with the creatures themselves: each one's blood, department, jar, title,
@@ -187,11 +189,6 @@ public class SuppliedSpeciesGameTests {
         h.assertTrue(no != null, "a " + BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()) + " was not refused");
         h.assertValueEqual(no[0], key, "the Lanyard's answer for a " + BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()));
         h.assertTrue(Language.getInstance().has("refusal.headinajar." + key), "the line " + key);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** Host files: where the jar sits on each body; the sulfur cube is all head and has none. */
@@ -348,11 +345,5 @@ public class SuppliedSpeciesGameTests {
         h.assertFalse(earned(h, p, "complete_census"), "the new arrivals are not the census");
         h.assertValueEqual(Memos.told(p, Memos.Memo.NEW_ARRIVAL), 1, "the memo comes once");
         done(h, p);
-    }
-
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 }

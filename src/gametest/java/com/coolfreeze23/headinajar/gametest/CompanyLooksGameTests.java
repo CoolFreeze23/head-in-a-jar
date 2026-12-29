@@ -23,9 +23,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 
 /**
- * 0.8.3, the company ghast's looks, the parts that hold without the supplier: what the Cargo Net shows of a carry (the
- * largest four, merged, a count bucket each), its payload read back as written, and nothing for a creature that is
- * not a happy ghast. The looks themselves are proven on boards and films in the game.
+ * Cargo Net stack merging, count buckets, payload round trips and happy ghast eligibility.
+ * These checks work without the supplier. In-game captures cover the rendering separately.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -35,9 +34,9 @@ public class CompanyLooksGameTests {
     @GameTest(template = "platform")
     public static void theNetShowsTheFourLargestStacks(GameTestHelper h) {
         h.assertValueEqual(CargoNet.bucket(1), 0, "one item: one copy");
-        h.assertValueEqual(CargoNet.bucket(8), 1, "up to 8");
-        h.assertValueEqual(CargoNet.bucket(9), 2, "9 to 32");
-        h.assertValueEqual(CargoNet.bucket(64), 3, "more");
+        h.assertValueEqual(CargoNet.bucket(8), 1, "Cargo Net display bucket for eight items");
+        h.assertValueEqual(CargoNet.bucket(9), 2, "Cargo Net display bucket for nine items");
+        h.assertValueEqual(CargoNet.bucket(64), 3, "Cargo Net display bucket for a stack of 64");
         List<CargoNet.Load> loads = CargoNet.of(List.of(new ItemStack(Items.WHEAT, 20), new ItemStack(Items.COBBLESTONE, 40), ItemStack.EMPTY,
                 new ItemStack(Items.CHEST, 1), new ItemStack(Items.COBBLESTONE, 30), new ItemStack(Items.OAK_LOG, 9), new ItemStack(Items.EGG, 3)));
         h.assertValueEqual(loads.size(), CargoNet.SHOWN, "four things show");
@@ -75,7 +74,6 @@ public class CompanyLooksGameTests {
         h.assertFalse(CompanyLooks.wearsBand(cow, WorkerLooks.colour(cow)), "a cow on staff wears no hi-vis band");
         h.assertFalse(CompanyLooks.slingsNet(cow, WorkerLooks.colour(cow), true), "and slings no net");
         h.assertTrue(CargoNet.now(cow).isEmpty(), "and its carry is never sent as a net");
-        h.getLevel().getServer().getPlayerList().remove(boss);
-        h.succeed();
+        TestPlayers.done(h, boss);
     }
 }

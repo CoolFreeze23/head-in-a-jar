@@ -1,9 +1,7 @@
 package com.coolfreeze23.headinajar.staff;
 
-import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.body.BodyServer;
-import com.coolfreeze23.headinajar.clarity.Memos;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.host.HostData;
@@ -36,16 +34,13 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The Roster's Promote, for a seconded Team Lead (book line 2336): a head on a collar has no neck of its own to saw, so
- * the Board sends for it. Its employer presses Promote on the Time Clock's roster with the secondee within
- * {@value Promotion#ROSTER_REACH} blocks of the clock; it walks to the clock, and the Promotion's own timeline runs
- * there (the offer, the staff turning to watch, the nod, the confetti, the jingle, the bell, the closing line). The
- * commit at tick {@value Promotion#COMMIT} is the collar's unclip: the head comes off through the secondment's own path
- * and goes to whoever pressed, its file marked promoted; the body stays where it stands, an empty collared host already
- * half synced (50 or more) and handshaken. No jar and no saw are spent: the head is already in its jar.
+ * An employer can summon a seconded Team Lead from the Time Clock roster within
+ * {@value Promotion#ROSTER_REACH} blocks. The worker walks to the clock for the usual ceremony.
+ * At tick {@value Promotion#COMMIT} the collar releases the jarred head to the employer. The
+ * body keeps its empty collar and training. This route requires neither a saw nor another jar.
  * <p>
- * Walks to the clock are a list per server, ticked from the level tick (no entity scan) and never saved: a server stop
- * or an unloaded candidate has spent nothing. While it walks, the secondee's brain yields to the walk (a hold).
+ * While walking, the candidate pauses its normal work. Walks are transient. If the server stops
+ * or the candidate unloads before arrival, the head stays on the collar.
  */
 public final class RosterPromotion {
     /** Close enough to the clock for the ceremony to begin, in blocks from the clock's foot. */
@@ -110,7 +105,7 @@ public final class RosterPromotion {
         }
         ServerLevel level = player.serverLevel();
         WALKING.add(new Walk(level, mob.getUUID(), player.getUUID(), at.immutable(), level.getGameTime()));
-        note(level, mob.getUUID(), "summoned");
+        Promotion.note(level, mob.getUUID(), "summoned");
         WorkerPaths.stop(mob);
         // a fresh errand: tries it ran out of on its last stop do not count against the walk
         d.pathFails = 0;
@@ -165,7 +160,7 @@ public final class RosterPromotion {
             } else if (level.getGameTime() - w.since > WALK_LIMIT || WorkerPaths.givenUp(d)) why = "walk";
             if (why != null) {
                 it.remove();
-                note(level, w.candidate, "cancelled " + why);
+                Promotion.note(level, w.candidate, "cancelled " + why);
                 if (mob != null) WorkerPaths.stop(mob);
                 if (player != null) player.displayClientMessage(Component.translatable("message.headinajar.promotion.cancelled"), true);
             }
@@ -177,18 +172,13 @@ public final class RosterPromotion {
             WorkerPaths.stop(mob);
             String why = Promotion.gate(player, mob, w.clock);
             if (why != null) {
-                note(level, w.candidate, "refused " + why);
+                Promotion.note(level, w.candidate, "refused " + why);
                 Refusals.deny(player, StaffShake.at(mob), why);
                 continue;
             }
             Promotion.Ceremony c = Promotion.start(player, mob);
             c.roster = true;
         }
-    }
-
-    private static void note(ServerLevel level, UUID candidate, String what) {
-        Promotion.HISTORY.add(level.getGameTime() + " " + candidate + " " + what);
-        if (Promotion.HISTORY.size() > 256) Promotion.HISTORY.remove(0);
     }
 
     /**
@@ -236,12 +226,7 @@ public final class RosterPromotion {
         mob.setXRot(0);
         Network.syncHost(mob);
         BodyServer.later(level, 30, () -> player.displayClientMessage(Component.translatable("message.headinajar.promotion.body", name), true));
-        Advance.grant(player, "promoted");
-        // the advancement also asks for a Board Meeting: one already held counts
-        var board = player.server.getAdvancements().get(com.coolfreeze23.headinajar.HeadInAJar.id("board_meeting"));
-        if (board != null && player.getAdvancements().getOrStartProgress(board).isDone()) Advance.grant(player, "board_meeting");
-        Memos.send(player, Memos.Memo.PROMOTION);
-        Promotion.note(c, "commit");
+        Promotion.recordPromotion(c, player);
         return true;
     }
 

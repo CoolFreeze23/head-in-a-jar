@@ -21,20 +21,20 @@ import net.minecraft.world.entity.player.Player;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.clarity.AdvancementGuide.earned;
+
 /**
- * DOLORES's pager: memos, each sent once to each player the first time the moment it is about happens (the
- * moments a new employee is most likely to be lost in, or about to lose something). A memo is one chat line with a link
- * to the handbook entry that says more; the reader's client plays one beep for it, and can switch memos off
- * ({@code memos} in the client config). Which memos a player has had is kept in the part of their data that survives
- * death, so a memo is never repeated.
+ * DOLORES sends a chat line with an optional handbook link and a beep or voice line.
+ * One-time memos survive player death. Use {@link #sendAgain} for repeatable notices.
+ * Players can silence the pager with the client config's {@code memos} option.
  */
 public final class Memos {
-    /** Remembered with the handbook flag: a bit per memo (the first 32 memos here, the rest in {@link #SENT_MORE}). */
+    /** Saved flags for memo ordinals 0 through 31. */
     public static final String SENT = "headinajar_memos";
-    /** 0.8.1: memo 32 onwards, a bit each from bit 0 (an int holds 32 bits, and the first is full). */
+    /** Saved flags for ordinals 32 through 63, starting at bit zero. */
     public static final String SENT_MORE = "headinajar_memos2";
 
-    /** The memos, in bit order (never reorder: the bits are saved). */
+    /** Keep this order stable across saves. Adding another memo requires a third set of flags. */
     public enum Memo {
         NO_HANDS("jar/no_hands"),
         HEAD_LEFT("life_support/saline"),
@@ -49,15 +49,12 @@ public final class Memos {
         DISENGAGED("staffing/pay"),
         FIRST_HEAD_DRAW("research/library"),
         FIRST_STATION_DRAW("research/library"),
-        // 0.6.2
         COW_APOLOGY("research/departments"),
         SPLICER_SORTED("research/splicing"),
         DIRECTORY_TEN("research/directory"),
         CENSUS("research/directory"),
         FIRST_SPECIES_PRINT("life_support/body_printer"),
-        // 0.6.3
         TREADMILL_POWERED("staffing/treadmill"),
-        // 0.7.0
         FIRST_HIRE("staffing/workforce"),
         FIRST_CLOCK("staffing/time_clock"),
         DETAIL_HOME("staffing/whistle"),
@@ -67,35 +64,29 @@ public final class Memos {
         PROMOTION("staffing/promotion"),
         GRIEVANCE("staffing/pay"),
         STRIKE("staffing/strikes"),
-        // 0.8.0
         NEW_ARRIVAL("research/directory"),
         UNSEATED("staffing/riding"),
         /** Sent each time it is due (staff can go missing again), so its bit is never set. */
         DISCONTINUED("staffing/personnel"),
-        // 0.8.1 (from here on the bits are kept in SENT_MORE)
         NOSE_FOR_TROUBLE("staffing/desk"),
+        // Ordinal 32 starts the second saved int (SENT_MORE).
         TALENT_SCOUT("staffing/desk"),
         HEAD_GARDENER("staffing/desk"),
         SURVEYING("staffing/workforce"),
         SNIFFER_HOST("staffing/riding"),
-        // 0.8.2, the Fossil Record and the Previous Tenants
         FOSSIL("research/fossil_record"),
         BIG_BONED("research/fossil_record"),
         DORIS_FIRST("appendix/history"),
         DORIS_FILE("appendix/history"),
-        // 0.8.2, Pictogram Filing and Hatched on Site
         /** The first pictogram glued to a Drop-Off (2.10). */
         PICTOGRAMS("staffing/workforce"),
         /** Staff No. 0000 hatched (2.11). */
         STAFF_ZERO("staffing/personnel"),
-        // 0.8.2, Desk Dressing
         EYEBLOSSOM("staffing/desk"),
-        // 0.8.3, flight
         /** The first ride in a happy ghast's front seat as a jar (3.1). */
         RIDESHARE("staffing/riding"),
         /** The first time the link takes the clouds (3.18). */
         CLOUD_COVER("separation/the_link"),
-        // 0.8.3, Grief to Joy and the Graduate Scheme
         /** A dried ghast crafted only of a Disengaged head's tears (3.4). */
         SAD_TEARS("staffing/desk"),
         /** The first ghastling hydrated from company tears (3.4). */
@@ -104,9 +95,8 @@ public final class Memos {
         GRADUATE_BORN("staffing/personnel"),
         /** A graduate first seen following a worker (3.5). */
         SHADOWING("staffing/personnel"),
-        // 0.8.3, Air Freight: the first happy ghast hired
+        /** The first happy ghast hired. */
         AIR_FREIGHT("staffing/workforce"),
-        // 0.8.4, the Copper Workforce (entries may change; the order may not)
         /** The first copper golem hired (4.1). */
         COPPER_HIRE("staffing/workforce"),
         /** The first dawn paid in Scrip (4.3). */
@@ -123,7 +113,7 @@ public final class Memos {
         MASCOT("staffing/time_clock"),
         /** The first Wellness Point marked (4.8). */
         WELLNESS("staffing/workforce"),
-        // 0.8.4, Downsizing: the first time a player is admitted to the Downsizing Tank
+        /** The player's first admission to the Downsizing Tank. */
         DOWNSIZING("life_support/downsizing_tank"),
         /** A choice across departments, with no single handbook destination. */
         NEXT_JOBS(""),
@@ -145,14 +135,11 @@ public final class Memos {
         }
     }
 
-    /**
-     * A memo whose moment can come round again (staff gone missing twice): never marked as had, and queued like any
-     * other, so it still keeps to one memo a minute.
-     */
     public static boolean canSendNow(ServerPlayer player) {
         return !MemoQueue.mustWait(player);
     }
 
+    /** Repeatable memos still respect the queue and cooldown, but never set a saved bit. */
     public static void sendAgain(ServerPlayer player, Memo memo, Object... args) {
         if (player instanceof net.neoforged.neoforge.common.util.FakePlayer) return;
         if (MemoQueue.mustWait(player)) MemoQueue.hold(player, memo, args);
@@ -228,12 +215,6 @@ public final class Memos {
         }
     }
 
-
-    private static boolean earned(ServerPlayer player, String id) {
-        var holder = player.server.getAdvancements().get(HeadInAJar.id(id));
-        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
-    }
-
     /** Only the first successful hand feed counts. A chair in place already explains the connection. */
     public static void firstPileFeed(ServerPlayer player) {
         if (!sent(player, Memo.PILE_BASE) && !resolved(player, Memo.PILE_BASE)) send(player, Memo.PILE_BASE);
@@ -275,7 +256,7 @@ public final class Memos {
         return 1 << (memo.ordinal() % 32);
     }
 
-    /** Whether a player has had a memo. */
+    /** True as soon as a one-time memo has been queued or delivered. */
     public static boolean sent(Player player, Memo memo) {
         return (player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getInt(field(memo)) & bit(memo)) != 0;
     }
@@ -289,8 +270,7 @@ public final class Memos {
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         kept.putInt(field(memo), kept.getInt(field(memo)) | bit(memo));
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
-        if (MemoQueue.mustWait(player)) MemoQueue.hold(player, memo, args);
-        else deliver(player, memo, args);
+        sendAgain(player, memo, args);
         return true;
     }
 
@@ -311,7 +291,7 @@ public final class Memos {
     public static MutableComponent line(Memo memo, Object... args) {
         if (memo == Memo.WELCOME || memo == Memo.LOST_HANDBOOK) args = new Object[]{Component.keybind("key.advancements")};
         MutableComponent text = Component.translatable("memo.headinajar.from").withStyle(ChatFormatting.GOLD)
-                .append(" ").append(com.coolfreeze23.headinajar.supplier.Lines.of(memo.key(), args).withStyle(ChatFormatting.WHITE));
+                .append(" ").append(Lines.of(memo.key(), args).withStyle(ChatFormatting.WHITE));
         if (!memo.entry.isEmpty() && Handbook.patchouli()) {
             String target = HeadInAJar.MOD_ID + ":" + memo.entry;
             text.append(" ").append(Component.translatable("memo.headinajar.link").withStyle(s -> s.withColor(ChatFormatting.AQUA)

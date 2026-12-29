@@ -12,10 +12,8 @@ import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import java.util.ArrayDeque;
 
 /**
- * The company ghast's whole-body motion, laid over its own renderer through the pose stack only (the pattern of
- * {@code client.fx.PoseFx}): the entourage's bob on the jingle's beat, and the squash, rebound and wobble of a caught
- * wage. Never while anyone rides it: moving the body would sink their feet into its top. Scaled down with everything
- * else under the reduced-motion setting.
+ * Applies the jingle bob and wage catch to the ghast's pose stack. Skip these offsets while ridden so
+ * the rider's feet stay on the harness. Respect reduced motion.
  */
 public final class GhastPoses {
     /** One entry per Pre this listener saw (true where it pushed), taken off by the matching Post. */

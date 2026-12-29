@@ -23,6 +23,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -69,8 +70,6 @@ public final class FormActions {
             com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 20, "head.cradle_returned");
         }
     }
-
-    // --- the Separation Chair -------------------------------------------------------------------
 
     /**
      * The chair's result: the player stands up as their own headless body, LINKED to a head that the chair leaves
@@ -140,8 +139,6 @@ public final class FormActions {
         }
     }
 
-    // --- swapping between body and head -------------------------------------------------------------
-
     /**
      * LINKED to JAR: the body is left standing and the player wakes up in their head, wherever it is.
      * Used by the Swap key and when the link breaks.
@@ -198,10 +195,8 @@ public final class FormActions {
     }
 
     /**
-     * Nausea (from the chair or the Suture Kit) is the body's: it stays with the body when the mind leaves it, and comes
-     * back when the mind steps in again. A jar keeping it drew the effect's purple motes inside its own small box, at its
-     * eye, as large flat shapes over the view. In tight spaces the jar can still wake inside the body, so the
-     * body gives off no motes either.
+     * Nausea stays with the body through a swap. Hide particles on an idle body because a jar can wake
+     * inside it and see the particles directly over the camera.
      */
     public static void moveNausea(net.minecraft.world.entity.LivingEntity from, net.minecraft.world.entity.LivingEntity to) {
         MobEffectInstance nausea = from.getEffect(MobEffects.CONFUSION);
@@ -349,10 +344,8 @@ public final class FormActions {
         return true;
     }
 
-    /** A LINKED player takes over their standing body: it disappears into them and its armour goes back on. */
-    public static void absorbBody(ServerPlayer player, HeadlessBody body) {
-        JarState state = state(player);
-        if (body.isRemoved() || !body.getUUID().equals(state.body())) return;
+    /** Return worn armour to its original slots, keeping anything the player put on in the meantime. */
+    private static void restoreArmor(ServerPlayer player, HeadlessBody body) {
         for (EquipmentSlot slot : BODY_ARMOR) {
             ItemStack worn = body.getItemBySlot(slot);
             if (worn.isEmpty()) continue;
@@ -361,6 +354,13 @@ public final class FormActions {
             player.setItemSlot(slot, worn.copy());
             body.setItemSlot(slot, ItemStack.EMPTY);
         }
+    }
+
+    /** A LINKED player takes over their standing body: it disappears into them and its armour goes back on. */
+    public static void absorbBody(ServerPlayer player, HeadlessBody body) {
+        JarState state = state(player);
+        if (body.isRemoved() || !body.getUUID().equals(state.body())) return;
+        restoreArmor(player, body);
         moveGenes(body, player);
         moveNausea(body, player);
         state.setBody(null);
@@ -371,11 +371,9 @@ public final class FormActions {
         if (seat != null && seat.level() == player.level() && player.getVehicle() == null) com.coolfreeze23.headinajar.airship.Airship.keepSeat(player, seat);
     }
 
-    // --- hosts ---------------------------------------------------------------------------------------
-
     /**
      * A jar climbs onto a host body and takes it over. A linked body carrying its own head leaves the body standing
-     * and moves into the host. Returns whether the jar is now HOSTED.
+     * and moves into the host. A successful mount enters HOSTED or, for a mecha, PILOT.
      */
     public static boolean mountHost(ServerPlayer player, net.minecraft.world.entity.Mob host) {
         JarState state = state(player);
@@ -439,8 +437,6 @@ public final class FormActions {
         player.refreshDimensions();
         Network.sync(player);
     }
-
-    // --- carrying and docking the head ----------------------------------------------------------------
 
     /** A LINKED player with a Head Satchel picks up their own placed head. */
     public static boolean pickUpHead(ServerPlayer player, HeadJarEntity head) {
@@ -537,8 +533,6 @@ public final class FormActions {
                 || com.coolfreeze23.headinajar.compat.Compat.wearsCurio(player, ModRegistry.HEAD_SATCHEL.get());
     }
 
-    // --- dying -----------------------------------------------------------------------------------
-
     /**
      * A LINKED body reached 0 health: not a death. The body becomes a corpse holding the player's things
      * (per config) and the player wakes up in their head with full health.
@@ -605,8 +599,6 @@ public final class FormActions {
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JAR_SHATTER.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
-    // --- putting the head back on -------------------------------------------------------------------
-
     /**
      * The Suture Kit: a LINKED player holding their own head, or a jar at its own body or corpse, becomes whole.
      * Goggles and collar come off a little worn.
@@ -627,14 +619,7 @@ public final class FormActions {
         } else if (state.form() == Form.JAR && body != null && player.getUUID().equals(body.ownerId())) {
             Telekinesis.release(player, state);
             player.teleportTo((net.minecraft.server.level.ServerLevel) body.level(), body.getX(), body.getY(), body.getZ(), body.getYRot(), player.getXRot());
-            for (EquipmentSlot slot : BODY_ARMOR) {
-                ItemStack worn = body.getItemBySlot(slot);
-                if (worn.isEmpty()) continue;
-                ItemStack current = player.getItemBySlot(slot);
-                if (!current.isEmpty()) give(player, current);
-                player.setItemSlot(slot, worn.copy());
-                body.setItemSlot(slot, ItemStack.EMPTY);
-            }
+            restoreArmor(player, body);
             if (body.isCorpse()) {
                 body.giveInventoryTo(player);
                 player.setHealth(Math.min(player.getMaxHealth(), 6));
@@ -676,14 +661,7 @@ public final class FormActions {
         JarState state = state(player);
         if (state.form() != Form.JAR || !player.getUUID().equals(body.ownerId()) || body.isCorpse()) return false;
         Telekinesis.release(player, state);
-        for (EquipmentSlot slot : BODY_ARMOR) {
-            ItemStack worn = body.getItemBySlot(slot);
-            if (worn.isEmpty()) continue;
-            ItemStack current = player.getItemBySlot(slot);
-            if (!current.isEmpty()) give(player, current);
-            player.setItemSlot(slot, worn.copy());
-            body.setItemSlot(slot, ItemStack.EMPTY);
-        }
+        restoreArmor(player, body);
         returnJar(player, state, false);
         state.setForm(Form.BODY);
         state.setBody(null);
@@ -756,10 +734,16 @@ public final class FormActions {
             if (!module.isEmpty()) give(player, module.copy());
             state.setModule(i, ItemStack.EMPTY);
         }
-        // a downsized head's jar is the Reduced Jar (the head stays small on its body, until it is rehydrated)
-        if (!sacrificeJar) give(player, new ItemStack(state.slots() > 5 ? ModRegistry.EXECUTIVE_JAR.get() : state.slots() > 3 ? ModRegistry.REINFORCED_JAR.get()
-                : state.reduced() ? ModRegistry.REDUCED_JAR.get() : state.compact() ? ModRegistry.COMPACT_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get()));
+        if (!sacrificeJar) give(player, new ItemStack(emptyJar(state)));
         state.setCompact(false);
+    }
+
+    private static Item emptyJar(JarState state) {
+        if (state.slots() > 5) return ModRegistry.EXECUTIVE_JAR.get();
+        if (state.slots() > 3) return ModRegistry.REINFORCED_JAR.get();
+        // A downsized head stays small on its body until rehydration.
+        if (state.reduced()) return ModRegistry.REDUCED_JAR.get();
+        return state.compact() ? ModRegistry.COMPACT_JAR.get() : ModRegistry.LIFE_SUPPORT_JAR.get();
     }
 
     public static void give(ServerPlayer player, ItemStack stack) {

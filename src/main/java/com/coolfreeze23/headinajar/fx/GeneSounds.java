@@ -6,9 +6,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
- * The 0.6.2 genes' sounds: each borrows a vanilla sound (sounds.json, from tools/gen_p39_dna.py) under an event of its
- * own, so a person who moos is subtitled "Colleague moos", not "Cow moos". The quirks ({@code gene.quirk.*}) are what a
- * gene costs its carrier in dignity; the client option {@code geneQuirks} mutes other people's.
+ * Gene events supply their own subtitles for both vanilla sounds and custom recordings.
+ * The client option {@code geneQuirks} can mute other players' {@code gene.quirk.*} events.
+ * See tools/gen_p39_dna.py for the original mappings.
  */
 public final class GeneSounds {
     /** Ruminant Gut's cost: you moo when hurt. */

@@ -7,16 +7,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:surgical_saw",
-      "text": "Use a serra com a criatura na metade da vida ou menos. É preciso ter mãos.$(br2)$(l)Outra mão$()$(br)Sem pote → $(l:headinajar:staffing/riding)corpo$(/l)$(br)Pote vazio → $(l:headinajar:staffing/desk)cabeça$(/l)"
+      "text": "Use a serra com a criatura na metade da vida ou menos. É preciso ter mãos.$(br2)$(l)Outra mão$()$(br)Sem pote → $(l:headinajar:staffing/riding)hospedeiro$(/l)$(br)Pote vazio → $(l:headinajar:staffing/desk)cabeça$(/l)"
     },
     {
       "type": "patchouli:text",
-      "text": "Use um Pote de Suporte Vital que comporte a cabeça. O corpo cai.$(br2)Estes vão inteiros e sempre exigem pote.$(br2)Slime, cubo de magma, shulker, vex, abelha, traça, endermite e girino.",
+      "text": "Use um Pote de Suporte Vital que comporte a cabeça. O corpo cai.$(br2)Estes vão inteiros e sempre exigem pote.$(br2)Slime, cubo de magma, shulker, obsessor, abelha, traça, endermite e girino.",
       "title": "4-S · Escolha"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Reforçado ou maior$()$(br)Warden, guardião-ancião, hoglin, zoglin e farejador.$(br2)$(l)Executivo$()$(br)Ghast e devastador.$(br2)$(l)Slime ou cubo de magma$()$(br)2 pede Reforçado. 4+ pede Executivo.",
+      "text": "$(l)Reforçado ou maior$()$(br)Sentinela, guardião-ancião, hoglin, zoglin e farejador.$(br2)$(l)Executivo$()$(br)Ghast e devastador.$(br2)$(l)Slime ou cubo de magma$()$(br)2 pede Reforçado. 4+ pede Executivo.",
       "title": "Cabeças grandes"
     },
     {

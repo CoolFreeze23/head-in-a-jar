@@ -29,7 +29,7 @@ MOD = os.path.abspath(os.path.join(HERE, '..'))
 ROOT = os.path.abspath(os.path.join(MOD, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'art', 'mecha', 'hopper', 'paint'))
 sys.path.insert(0, MOD)
-from paintlib import COL, SIDES, Sheet, rgba  # noqa: E402
+from paintlib import SIDES, Sheet, rgba  # noqa: E402
 import modules_more  # noqa: E402  (its MODULES table only)
 import modules_batch2  # noqa: E402  (its MODULES table only: the third batch)
 import modules_batch3  # noqa: E402  (its MODULES table only: the fourth batch)

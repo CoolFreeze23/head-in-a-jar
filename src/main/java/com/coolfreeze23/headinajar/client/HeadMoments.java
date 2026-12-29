@@ -3,19 +3,9 @@ package com.coolfreeze23.headinajar.client;
 import com.coolfreeze23.headinajar.block.JarredHeadBlockEntity;
 
 /**
- * The desk's moments on a placed head, as offsets on top of its turn (all 0 at rest; every curve starts and ends at 0
- * and is eased between its keys, read at the frame's partial tick, so nothing steps or snaps). Times in ticks from the
- * block event; pitch + is down, roll + leans to the head's left, forward + toward where it looks (px).
- * <ul>
- * <li>M1 the bell ({@link JarredHeadBlockEntity#EV_BELL}): a look-up, 9 degrees, up in 3 ticks, held 2, down by 10.</li>
- * <li>M2 the nod ({@link JarredHeadBlockEntity#EV_NOD}, a trade or a ring): as before, in {@code JarredHeadRenderer}.</li>
- * <li>M3 the wince ({@link JarredHeadBlockEntity#EV_WINCE}, blood drawn): 4 ticks, a flinch down, aside and back in 1,
- * eased out over 3.</li>
- * <li>M4 the ram ({@link JarredHeadBlockEntity#EV_RAM}, a goat): 9 ticks, head up and back 0.6 px over 2.5, a knock 1.5 px
- * forward and 20 degrees down in 1 (accelerating into the glass), a beat, back over 5.</li>
- * <li>M5 the admiring tilt ({@link JarredHeadBlockEntity#EV_ADMIRE}, a piglin; param = the inspection's ticks): down 14
- * and leaning 10 in 6 ticks, held for the inspection, back over 8.</li>
- * </ul>
+ * Samples bell, nod, wince, ram and inspection gestures as offsets from the placed head's current turn.
+ * Time is in ticks since the block event, including partial ticks. Positive pitch points down, positive
+ * roll leans left, and forward distance is in model pixels. Each gesture returns to zero.
  */
 public final class HeadMoments {
     /** The offsets now. */

@@ -18,21 +18,28 @@ professional about it.
   downsized is cut into a Reduced Jar whatever jar was loaded, and the loaded jar is spent all the same (see
   [The Reduced Jar](downsizing.md#the-reduced-jar)).
 - **Power** the chair with a [Galvanic Pile](power.md#galvanic-pile). Face the Pile and place the chair on the ground directly in front of its base. Watch the chair’s power bar. The Pile can read zero as it transfers energy. The chair needs **40,000 FE** by default, holds 50,000 and takes up to 2,000 FE a tick.
-- **Room** (left and right as the patient sits): the block to the left of the seat and the block above that (the tray: a jar can't even be loaded with them
-  blocked), the block in front and the two above it, the front-left block one and two up, and the space above the chair.
+- **Room.** Leave eight spaces clear. The tray slides out on the patient’s left, which is **your right when you face the seat**. If either tray space is blocked, the chair won’t accept the jar.
 
-**Before placing the chair in the prerelease**, hold it and aim at the floor. The arrow shows where the tray slides out. The bolt marks the Pile connection. A tick means the bases touch, even if the Pile is empty. Clear any blocks marked with a red X, including overhead.
+| Looking out from the seat | Spaces to clear |
+| --- | --- |
+| Left, for the tray | The block beside the seat and the one above it |
+| Straight ahead | The block in front of the seat and the two above it |
+| Diagonally ahead on the left | The two blocks **above** seat level. The bottom block can stay. |
+| Directly over the chair | The block just above the seat |
 
-**Use** sits you down and opens the console. **Sneak** and **Use** with empty hands opens it without sitting. Anyone
-clicking while someone is seated, and any jar, gets the console only. Only the seated patient can sign.
+**Before placing the chair**, hold it and aim at the floor. The arrow shows where the tray slides out. The bolt marks the Pile connection. A tick means the bases touch, even if the Pile is empty. Clear any blocks marked with a red X, including overhead.
 
-**In the prerelease**, the console points out one thing at a time, from a blocked tray to the last missing bottle of saline. If it flags the ceiling, clear the third block above the floor where it points, either straight ahead or diagonally left as you sit. Hover over a faded slot icon to see which part belongs there and how to load it.
+Press **Use** to sit down and open the console. To open it without sitting, press **Sneak + Use** with empty hands. If you’re in a jar or someone else is seated, you can still open the console. Only the seated patient can sign.
+
+Under **Next step**, the console points out one thing at a time, from a blocked tray to the last missing bottle of saline. If it flags the ceiling, clear the third block above the floor where it points, either straight ahead or diagonally left as you sit. Hover over a faded slot icon to see which part belongs there and how to load it.
 
 Once you’re seated and the chair is ready, hover over **Hold to sign** to see the cost, cancellation fee and any risk from the blade. Press it for two seconds to approve **Form 27-B**. Release the button or slide off it early and the pen lifts for free.
 
 ## What refuses
 
-These are DOLORES’s lines in **0.8.5**. In the prerelease, follow the next step on the console.
+If you see **Form pending**, hover over the button to find out what’s missing. Once you see **Ready to sign**, hover again to check the terms.
+
+For players on **0.8.5**, these were DOLORES’s replies.
 
 | Missing | She says |
 |---|---|
@@ -70,13 +77,13 @@ the Cradle." Your jar starts full of charge, saline and glass.
 
 ## Getting up before the cut
 
-**Sneak** before five seconds are up to cancel. You keep every part. The chair charges a quarter of the operation cost (**10,000 FE** by default). After five seconds the restraints hold. A patient who leaves the game after the cut is finished at once.
+**Sneak** before five seconds are up to cancel. You keep every part. The chair charges a quarter of the operation cost (**10,000 FE** by default). After five seconds the restraints hold. If you leave the game after the cut, the chair finishes the operation immediately.
 
-**In the prerelease**, if someone blocks the chair after you sign and it has to stop, you get the parts and power back. The cancellation fee is waived. DOLORES has identified the responsible block.
+If someone blocks the chair after you sign and it has to stop, you get the parts and power back. The cancellation fee is waived. DOLORES has identified the responsible block.
 
 ## Blade wear and the botch
 
-**In the prerelease**, your first separation is safe from a botch, even on a worn communal chair. It still wears the blade. On later visits, check the risk before signing.
+**Your first separation is safe from a botch**, even on a worn communal chair. It still wears the blade. On later visits, check the risk before signing.
 
 Each operation adds 5% blade wear (3% with a Mason on staff beside the chair). Above 80% the blade can botch: 10% odds
 at 85% wear, rising to 40% at 100%. With no Mason, the first 17 operations are always clean. A botch: DOLORES says
@@ -100,14 +107,14 @@ slider; the patient hears her muffled through the anaesthetic. Her refusals are 
 
 DOLORES usually announces a chat message with a beep. Most memos arrive once per player. She can page you again if another employee goes missing.
 
-**Prerelease.** Your first recipe is on the [handbook](book.md) tooltip. The welcome memo has been retired with full benefits.
+Your first recipe is on the [handbook](book.md) tooltip. The welcome memo has been retired with full benefits.
 
 | When | What she tells you |
 |---|---|
-| You lose the handbook on death before collecting steel | Craft a book with an unsmelted Surgical Steel Blend for another [handbook](book.md). In the prerelease, this reminder starts once you earn **Orientation Day**. |
-| First steel ingot | At a crafting table, show all recipes and search **27-B**. In the prerelease this also finds the [chair parts](first-week.md#day-1-surgical-steel-and-parts). |
-| First time you feed the Pile by hand | In the prerelease, if you still need to connect the [chair and Pile](power.md#galvanic-pile) in Survival, DOLORES sends a placement memo. With her voice enabled, you’ll hear a thank-you in your language. |
-| Once you are safe after the first operation | In the prerelease, expect one short overtime offer if any jobs remain. Hover over **Open Positions** in chat to see them. [Advancements](advancements.md) lists the goals. |
+| You lose the handbook on death before collecting steel | Craft a book with an unsmelted Surgical Steel Blend for another [handbook](book.md). This reminder starts once you earn **Orientation Day**. |
+| First steel ingot | At a crafting table, show all recipes and search **27-B**. This also finds the [chair parts](first-week.md#day-1-surgical-steel-and-parts). |
+| First time you feed the Pile by hand | If you still need to connect the [chair and Pile](power.md#galvanic-pile) in Survival, DOLORES sends a placement memo. With her voice enabled, you’ll hear a thank-you in your language. |
+| Once you are safe after the first operation | Expect one short overtime offer if any jobs remain. Hover over **Open Positions** in chat to see them. [Advancements](advancements.md) lists the goals. |
 | Linked, your head left behind (on the tray, set down or docked) | Try **Swap** near the chair and keep a Suture Kit handy. A Head Satchel saves saline on the road. A powered Cradle looks after your head at home. |
 | Linked, your set-down head under a quarter of its saline | When it runs out the glass cracks, then it is a real death: use Cranial Saline on it, or carry it. |
 | A jar with no Manipulator Arm | A jar has no hands; the company's machines answer you, nothing else will. Fit an Arm from the **Jar menu**: craft it with your hands on (3 iron ingots, redstone, a copper ingot) and keep it in your pocket. |

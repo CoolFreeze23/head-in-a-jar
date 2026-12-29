@@ -5,11 +5,9 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.item.QuantumItems;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.network.Network;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -20,7 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Phase 6 behaviour on players and bodies: Collar Cam upgrades, the Lacrimal Laser's cooldown, the Body Recall Beacon. */
+/** Server ticks for courier bookings, wheels, Collar Cam upgrades and body recall, plus laser activation. */
 public final class BoardEvents {
     public static final int LASER_COST = 1500, LASER_COOLDOWN = 20, RECALL_DRAIN = 10, WHEELS_DRAIN = 10;
     private static final String LASER_READY = "headinajar_laser_ready";
@@ -34,7 +32,7 @@ public final class BoardEvents {
         JarState state = FormActions.state(player);
         if (state.form().isJarred()) Courier.tick(player);
         else Courier.cancel(player);
-        if (state.form() == Form.JAR && state.wheels() && state.has(com.coolfreeze23.headinajar.module.ModuleType.WHEELS)
+        if (state.form() == Form.JAR && state.wheels() && state.has(ModuleType.WHEELS)
                 && player.getDeltaMovement().horizontalDistanceSqr() > 1e-4) {
             state.setCharge(state.charge() - WHEELS_DRAIN);
         }
@@ -42,15 +40,15 @@ public final class BoardEvents {
             // flat: the wheels fold away (they can't turn) and the jar is told how it still gets about
             state.setWheels(false);
             player.serverLevel().playSound(null, player.blockPosition(), com.coolfreeze23.headinajar.fx.HouseSounds.WHEELS_UP.get(),
-                    net.minecraft.sounds.SoundSource.PLAYERS, 1, 0.9f);
-            com.coolfreeze23.headinajar.network.Network.sync(player);
+                    SoundSource.PLAYERS, 1, 0.9f);
+            Network.sync(player);
             com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "jar.wheels_flat", Component.translatable("block.headinajar.charging_dock"),
                     Component.keybind("key.headinajar.drive"));
         }
         // the jar's charge running out: the company signs off politely, to its owner only
         boolean charged = state.charge() > 0;
         if (state.form().isJarred() && !charged && state.hadPower) {
-            player.playNotifySound(com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE_SHUTDOWN.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
+            player.playNotifySound(com.coolfreeze23.headinajar.fx.HouseSounds.JINGLE_SHUTDOWN.get(), SoundSource.PLAYERS, 1, 1);
         }
         state.hadPower = charged;
         if (state.form() != Form.LINKED || state.collar().isEmpty()) return;

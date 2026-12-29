@@ -12,9 +12,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 
 /**
- * Workers' poses, set after the model's own animation (every model class, so a zombie's arms are its own first):
- * bipeds (and a pillager, whose arms hang free) hold a carried crate in both hands, bring both hands to the chest to unpin the badge on Let go, and hold a
- * Job Card up to the face to read it; every other shape dips its head to a card (animals sniff it twice).
+ * Poses workers after the model's own animation. Bipeds raise their arms to carry crates, unpin badges
+ * or read Job Cards. Other workers dip their heads and animals sniff the card twice.
  */
 public final class StaffPoses {
     /** An enderman carrying holds its arms as vanilla's EndermanModel does for a carried block. */
@@ -56,10 +55,6 @@ public final class StaffPoses {
         return look.carry;
     }
 
-    /**
-     * An illager whose arms hang free (a pillager never crosses them) holds its crate in both hands as a biped does; one
-     * with crossed arms rests the crate on them, and one that carries nothing (evoker, illusioner) is left alone.
-     */
     /** A villager's (witch's, trader's) or an illager's folded arms back at their part's rest turn. */
     private static void restFoldedArms(EntityModel<?> model) {
         ModelPart arms = model instanceof net.minecraft.client.model.VillagerModel<?> v ? v.root().getChild("arms")
@@ -67,6 +62,7 @@ public final class StaffPoses {
         if (arms != null) arms.xRot = arms.getInitialPose().xRot;
     }
 
+    /** Only pose free arms. Illagers with crossed arms rest the crate on them. */
     private static void illager(IllagerModel<?> model, LivingEntity entity, WorkerLines.Look look, float pt) {
         StaffFit.Fit fit = StaffFit.of(entity.getType());
         if (fit == null || fit.crate() == null || fit.crate().frame() == null) return;

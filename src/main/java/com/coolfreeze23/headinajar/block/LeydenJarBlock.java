@@ -7,7 +7,6 @@ import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -16,14 +15,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Leyden Jar on the kit: a glass battery jar in a carrying cage, two cells tall. Its charge shows as lit cells in
- * three windows ({@code level} 0-4), the lamp says whether it is charging, and the knob sparks when it is full. It is
- * the same battery as before: nothing moves, so it has no renderer.
+ * This two-block battery shows its charge in three windows using {@code level} from 0 to 4. The lamp indicates
+ * charging and the knob sparks at full charge. The model needs no moving parts.
  */
 public class LeydenJarBlock extends PowerBlock<PowerBlockEntities.LeydenJar> implements TallMachine {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
@@ -67,11 +64,6 @@ public class LeydenJarBlock extends PowerBlock<PowerBlockEntities.LeydenJar> imp
     @Override
     public VoxelShape upperShapeNorth() {
         return UPPER;
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return LOWER;
     }
 
     @Override

@@ -53,33 +53,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
- * The Supervisor's Whistle (0.7.0): a detail of six and no more; Follow keeps four blocks and Hold holds; standing down
- * walks home or takes the shuttle; the catch-up shuttle; portals, five minutes away, logging out, dying; pets stay and
- * fighters fight; the shuttle never loads a chunk or makes two of anyone; the pets' gifts; a jar's Speaker Grille.
+ * Checks the Supervisor's Whistle (0.7.0), the six-member limit, Follow, Hold, standing down and the
+ * catch-up shuttle. Also covers pets, fighters, the Speaker Grille, portals, logout and death.
+ * The shuttle must leave unloaded chunks alone and never duplicate a worker.
  * <p>
- * {@code platform32}: 32 x 10 x 32, a grass floor whose top is helper y 5; creatures stand at y 6. Staff are hired with
- * the Lanyard (a flyer, whose movement family is not driven yet, straight through {@code Workforce.hire}) and put on
- * the detail with the Whistle's own Use (the EntityInteract event).
+ * On {@code platform32}, the grass is at helper y 5 and workers stand at y 6. Setup tries the Lanyard,
+ * falling back to {@code Workforce.hire} if it refuses. Whistle clicks go through the entity interaction event.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class WhistleGameTests {
     private static final int Y = 6;
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
-
     private static BlockPos at(int x, int z) {
         return new BlockPos(x, Y, z);
     }
 
-    /** A creature hired by {@code p} with a Lanyard (hostiles worn down to half first). */
+    /** Weaken hostiles to just below half health before trying to hire them. */
     private static <T extends Mob> T staff(GameTestHelper h, ServerPlayer p, EntityType<T> type, BlockPos at) {
         T mob = h.spawn(type, at);
         if (mob instanceof Enemy) mob.setHealth(mob.getMaxHealth() * 0.5f - 0.5f);
@@ -135,7 +129,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void aDetailTakesSixAndNoMore(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 4));
+        ServerPlayer p = protectedPlayer(h, at(16, 4));
         Cow[] cows = new Cow[7];
         for (int i = 0; i < 7; i++) cows[i] = staff(h, p, EntityType.COW, at(4 + i * 3, 12));
         for (int i = 0; i < 6; i++) {
@@ -156,7 +150,7 @@ public class WhistleGameTests {
         Cow stray = h.spawn(EntityType.COW, at(20, 20));
         whistleOn(p, stray);
         h.assertTrue("whistle.not_staff".equals(Refusals.lastDelivered(p)), "a stray cow was not refused: " + Refusals.lastDelivered(p));
-        ServerPlayer q = player(h, at(26, 4));
+        ServerPlayer q = protectedPlayer(h, at(26, 4));
         Cow theirs = staff(h, q, EntityType.COW, at(26, 20));
         whistleOn(p, theirs);
         h.assertTrue("staff.reports_to".equals(Refusals.lastDelivered(p)), "someone else's staff was not refused: " + Refusals.lastDelivered(p));
@@ -166,7 +160,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void followKeepsFourBlocks(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(16, 26));
         join(h, p, husk);
         long[] close = {-1};
@@ -184,7 +178,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 500)
     public static void holdHolds(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(16, 9));
         join(h, p, husk);
         blow(p, false);
@@ -204,7 +198,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 900)
     public static void standDownWalksHomeOrShuttles(GameTestHelper h) {
-        ServerPlayer p = player(h, at(28, 24));
+        ServerPlayer p = protectedPlayer(h, at(28, 24));
         TimeClockBlockEntity clock = clock(h, p, at(2, 2));
         // one 37 blocks from its clock (outside the site's box, within 48): it walks
         Husk near = staff(h, p, EntityType.HUSK, at(28, 28));
@@ -230,7 +224,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 300)
     public static void theCatchUpShuttleArrivesInFiveSeconds(GameTestHelper h) {
-        ServerPlayer p = player(h, at(26, 26));
+        ServerPlayer p = protectedPlayer(h, at(26, 26));
         Husk husk = staff(h, p, EntityType.HUSK, at(1, 1));
         join(h, p, husk);
         UUID id = husk.getUUID();
@@ -254,7 +248,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 300)
     public static void aDetailNeverFollowsThroughAPortal(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(16, 12));
         join(h, p, husk);
         // a member never changes dimension
@@ -276,7 +270,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 300)
     public static void fiveMinutesAwaySendsThemHome(GameTestHelper h) {
-        ServerPlayer p = player(h, at(29, 29));
+        ServerPlayer p = protectedPlayer(h, at(29, 29));
         TimeClockBlockEntity clock = clock(h, p, at(2, 2));
         Husk husk = staff(h, p, EntityType.HUSK, at(4, 4));
         clock.join(husk);
@@ -297,7 +291,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 300)
     public static void logOutHolds(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(16, 24));
         join(h, p, husk);
         h.getLevel().getServer().getPlayerList().remove(p);
@@ -313,7 +307,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void whenYouDieTheDetailGoesHome(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         TimeClockBlockEntity clock = clock(h, p, at(2, 2));
         Husk husk = staff(h, p, EntityType.HUSK, at(8, 8));
         clock.join(husk);
@@ -331,7 +325,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void petsDoNotFight(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(14, 10));
         Cat cat = staff(h, p, EntityType.CAT, at(16, 10));
         Wolf wolf = staff(h, p, EntityType.WOLF, at(18, 10));
@@ -354,7 +348,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 500)
     public static void fightersAttackWhatYouPointAt(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(14, 9));
         Spider spider = staff(h, p, EntityType.SPIDER, at(18, 9));
         join(h, p, husk, spider);
@@ -378,7 +372,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200)
     public static void fightersAnswerWhatHurtsYou(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(14, 9));
         Cat cat = staff(h, p, EntityType.CAT, at(18, 9));
         join(h, p, husk, cat);
@@ -394,7 +388,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200)
     public static void theShuttleHomeNeverLoadsAChunk(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Cow cow = staff(h, p, EntityType.COW, at(16, 10));
         BlockPos far = h.absolutePos(at(16, 10)).offset(-30000, 0, 30000);
         ServerLevel level = h.getLevel();
@@ -414,7 +408,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 600)
     public static void aShuttledMemberIsNeverDuplicated(GameTestHelper h) {
-        ServerPlayer p = player(h, at(24, 24));
+        ServerPlayer p = protectedPlayer(h, at(24, 24));
         TimeClockBlockEntity clock = clock(h, p, at(2, 2));
         // walled in 37 blocks from its clock: no way home on foot, so the shuttle takes it
         for (int x = 27; x <= 29; x++) for (int z = 27; z <= 29; z++) for (int y = Y; y <= Y + 2; y++) {
@@ -451,7 +445,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200)
     public static void aRecordWaitsForItsClockAndIsNeverLost(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         TimeClockBlockEntity clock = clock(h, p, at(4, 4));
         Husk husk = staff(h, p, EntityType.HUSK, at(20, 20));
         clock.join(husk);
@@ -482,7 +476,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void aConvertedMemberKeepsItsPlace(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Cow first = staff(h, p, EntityType.COW, at(14, 9));
         Husk husk = staff(h, p, EntityType.HUSK, at(18, 9));
         join(h, p, first, husk);
@@ -497,7 +491,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void recallShuttlesTheFarHome(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         TimeClockBlockEntity clock = clock(h, p, at(4, 4));
         Husk near = staff(h, p, EntityType.HUSK, at(8, 8));
         clock.join(near);
@@ -518,7 +512,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void aParrotRidesYourShoulder(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         // vanilla seats a shoulder rider only on a player standing on the ground (a test player is not ticked)
         p.setOnGround(true);
         Parrot parrot = staff(h, p, EntityType.PARROT, at(16, 7));
@@ -548,7 +542,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void aFoxBringsYouWhatItFinds(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Fox fox = staff(h, p, EntityType.FOX, at(16, 9));
         join(h, p, fox);
         Vec3 drop = h.absoluteVec(new Vec3(21.5, Y + 0.2, 12.5));
@@ -565,7 +559,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 400)
     public static void aWolfSitsByYourBody(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Wolf wolf = staff(h, p, EntityType.WOLF, at(16, 20));
         join(h, p, wolf);
         FormActions.detach(p, 3);
@@ -581,7 +575,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 300)
     public static void aCatKeepsCreepersOff(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Cat cat = staff(h, p, EntityType.CAT, at(16, 8));
         join(h, p, cat);
         Creeper creeper = h.spawn(EntityType.CREEPER, at(16, 11));
@@ -594,7 +588,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void awayDayForSixOutOfTheirSite(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         BlockPos far = h.absolutePos(at(16, 6)).offset(30000, 0, -30000);
         for (int i = 0; i < 6; i++) {
             Cow cow = staff(h, p, EntityType.COW, at(10 + i * 2, 10));
@@ -602,7 +596,7 @@ public class WhistleGameTests {
             join(h, p, cow);
         }
         h.succeedWhen(() -> {
-            h.assertTrue(SawTableGameTests.earned(h, p, "away_day"), "six out of their site did not earn Away Day");
+            h.assertTrue(TestPlayers.earned(h, p, "away_day"), "six out of their site did not earn Away Day");
             done(h, p);
         });
     }
@@ -611,7 +605,7 @@ public class WhistleGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100)
     public static void aJarWhistlesOnlyThroughASpeakerGrille(GameTestHelper h) {
-        ServerPlayer p = player(h, at(16, 6));
+        ServerPlayer p = protectedPlayer(h, at(16, 6));
         Husk husk = staff(h, p, EntityType.HUSK, at(16, 10));
         join(h, p, husk);
         FormActions.detach(p, 3);

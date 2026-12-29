@@ -54,21 +54,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * A strike as the client draws it (0.7.2). A worker the server marks as on the picket line ({@link WorkerNet#PICKET})
- * carries its sign: held up in the right hand (humanoids, the enderman, the iron golem: that arm put in the fit's pose
- * while it holds it), in folded arms (villagers, illagers, the witch), in a stick arm (the snow golem), or strapped
- * across the back with two cord straps in the employer's colour (everything else; a small card on small creatures). A
- * collared secondee has its sign taped to the side of its jar. The Union Rep ({@link WorkerNet#REP}) wears a red rosette
- * beside its badge. Where each goes is the species' fit (the optional {@code sign} and {@code lanyard.hang.rosette}
- * keys of {@code staff_fit/<species>.json}, read here by a reload listener of its own); a species with neither draws
- * nothing for it, and a sign model or texture that is not there draws nothing either.
- * <p>
- * The chant ({@link Fx#CHANT}, one per striker per chant at its first beat): two pumps in its 12 ticks, eased in and out.
- * Bipeds raise both arms (the sign arm lifts its sign a little), quadrupeds and everything else pitch the head up, a
- * collared secondee bobs its jar 1 px. The Time Clock's red pulse over its lamp's lens is drawn here too
- * ({@code TimeClockRenderer}).
- * <p>
- * Cost: a bit test for every worker drawn; per-entity chant state in a weak map, looked at only while a chant runs.
+ * Draws picket signs and Union Rep rosettes using each species' staff fit.
+ * Held signs follow the arm pose, strapped signs follow the back, and a collared worker's sign
+ * moves with its jar. A chant lifts arms, nods heads or bobs jars twice over the supplied duration.
+ * The Time Clock lamp pulses during a strike unless photosensitive mode keeps it steady.
  */
 public final class StrikeClient {
     /**
@@ -130,7 +119,7 @@ public final class StrikeClient {
         return out;
     }
 
-    /** The fit's reload listener and the eighteen sign models (one line in the client setup). */
+    /** Register the fit loader and a sign, board and card for every slogan. */
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(new Loader()));
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
@@ -401,12 +390,8 @@ public final class StrikeClient {
 
     /** The rosette on the collar, StaffBadge's way: the sheet's top row at y1, its left column at the larger x. */
     private static void collarRosette(VertexConsumer v, PoseStack.Pose m, float z, int light) {
-        float k = 1 / 16f;
-        int o = OverlayTexture.NO_OVERLAY;
-        vertex(v, m, COLLAR_ROSETTE_X1 * k, COLLAR_ROSETTE_Y1 * k, z * k, ROSETTE[0] * k, ROSETTE[1] * k, light, o);
-        vertex(v, m, COLLAR_ROSETTE_X1 * k, COLLAR_ROSETTE_Y0 * k, z * k, ROSETTE[0] * k, ROSETTE[3] * k, light, o);
-        vertex(v, m, COLLAR_ROSETTE_X0 * k, COLLAR_ROSETTE_Y0 * k, z * k, ROSETTE[2] * k, ROSETTE[3] * k, light, o);
-        vertex(v, m, COLLAR_ROSETTE_X0 * k, COLLAR_ROSETTE_Y1 * k, z * k, ROSETTE[2] * k, ROSETTE[1] * k, light, o);
+        StaffBadge.quad(v, m, COLLAR_ROSETTE_X0, COLLAR_ROSETTE_Y0, COLLAR_ROSETTE_X1, COLLAR_ROSETTE_Y1, z,
+                ROSETTE[0], ROSETTE[1], ROSETTE[2], ROSETTE[3], 0xFFFFFFFF, light);
     }
 
     // --- the Time Clock (TimeClockRenderer) -------------------------------------------------------------------------
@@ -431,26 +416,37 @@ public final class StrikeClient {
         lensBox(buffers.getBuffer(RenderType.eyes(InventoryMenu.BLOCK_ATLAS)), m, sprite, argb);
     }
 
-    /** The lens's five outer faces, a hair outside it, with the block model's UVs (sprite px of 16). */
-    private static void lensBox(VertexConsumer v, PoseStack.Pose m, TextureAtlasSprite s, int argb) {
+    /** The five exposed faces of the Time Clock lamp, shared by its cutout and glow passes. */
+    private static final LensFace[] LENS_FACES = lensFaces();
+
+    private static LensFace[] lensFaces() {
         float g = LENS_GROW;
         float x0 = (LENS_X0 - g - 8) / 16, x1 = (LENS_X1 + g - 8) / 16, y0 = (LENS_Y0 - g) / 16, y1 = (LENS_Y1 + g) / 16;
         float z0 = (LENS_Z0 - g - 8) / 16, z1 = (LENS_Z1 - 8) / 16;
-        // north (the front), east, west, up, down
-        lensFace(v, m, s, argb, new float[][]{{x1, y1, z0}, {x1, y0, z0}, {x0, y0, z0}, {x0, y1, z0}}, 1, 1, 3, 3, 0, 0, -1);
-        lensFace(v, m, s, argb, new float[][]{{x1, y1, z1}, {x1, y0, z1}, {x1, y0, z0}, {x1, y1, z0}}, 0, 1, 1, 3, 1, 0, 0);
-        lensFace(v, m, s, argb, new float[][]{{x0, y1, z0}, {x0, y0, z0}, {x0, y0, z1}, {x0, y1, z1}}, 3, 1, 4, 3, -1, 0, 0);
-        lensFace(v, m, s, argb, new float[][]{{x1, y1, z1}, {x1, y1, z0}, {x0, y1, z0}, {x0, y1, z1}}, 1, 0, 3, 1, 0, 1, 0);
-        lensFace(v, m, s, argb, new float[][]{{x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}, {x0, y0, z0}}, 3, 0, 5, 1, 0, -1, 0);
+        // North (front), east, west, up, down.
+        return new LensFace[]{
+                new LensFace(new float[][]{{x1, y1, z0}, {x1, y0, z0}, {x0, y0, z0}, {x0, y1, z0}}, 1, 1, 3, 3, 0, 0, -1),
+                new LensFace(new float[][]{{x1, y1, z1}, {x1, y0, z1}, {x1, y0, z0}, {x1, y1, z0}}, 0, 1, 1, 3, 1, 0, 0),
+                new LensFace(new float[][]{{x0, y1, z0}, {x0, y0, z0}, {x0, y0, z1}, {x0, y1, z1}}, 3, 1, 4, 3, -1, 0, 0),
+                new LensFace(new float[][]{{x1, y1, z1}, {x1, y1, z0}, {x0, y1, z0}, {x0, y1, z1}}, 1, 0, 3, 1, 0, 1, 0),
+                new LensFace(new float[][]{{x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}, {x0, y0, z0}}, 3, 0, 5, 1, 0, -1, 0)
+        };
     }
 
-    /** One face: corners top-left, bottom-left, bottom-right, top-right as seen from outside, the sprite's [u0, v0, u1, v1). */
-    private static void lensFace(VertexConsumer v, PoseStack.Pose m, TextureAtlasSprite s, int argb, float[][] c, float u0, float v0, float u1,
-                                 float v1, float nx, float ny, float nz) {
-        float[][] uv = {{u0, v0}, {u0, v1}, {u1, v1}, {u1, v0}};
-        for (int i = 0; i < 4; i++) {
-            v.addVertex(m, c[i][0], c[i][1], c[i][2]).setColor(argb).setUv(s.getU(uv[i][0] / 16f), s.getV(uv[i][1] / 16f))
-                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(m, nx, ny, nz);
+    private static void lensBox(VertexConsumer v, PoseStack.Pose m, TextureAtlasSprite sprite, int argb) {
+        for (LensFace face : LENS_FACES) face.draw(v, m, sprite, argb);
+    }
+
+    /** Corners run top-left, bottom-left, bottom-right, top-right as seen from outside. */
+    private record LensFace(float[][] corners, float u0, float v0, float u1, float v1, float nx, float ny, float nz) {
+        void draw(VertexConsumer buffer, PoseStack.Pose pose, TextureAtlasSprite sprite, int argb) {
+            for (int i = 0; i < corners.length; i++) {
+                float[] p = corners[i];
+                float u = i < 2 ? u0 : u1;
+                float v = i == 0 || i == 3 ? v0 : v1;
+                buffer.addVertex(pose, p[0], p[1], p[2]).setColor(argb).setUv(sprite.getU(u / 16f), sprite.getV(v / 16f))
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose, nx, ny, nz);
+            }
         }
     }
 

@@ -32,6 +32,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -96,7 +97,7 @@ public final class BodyWork {
     /** The foe a creeper body last said its line about (said once a foe). */
     private static final Map<Mob, UUID> TOLD = new WeakHashMap<>();
     /** A secondee with an attacking head and no arrows has clicked once (a turret's dry click), until it shoots again. */
-    private static final Map<Mob, Boolean> DRY = new WeakHashMap<>();
+    private static final Set<Mob> DRY = Collections.newSetFromMap(new WeakHashMap<>());
     /** Each 100% row, made once from its merged row (the merged rows are cached, so these are too). */
     private static final Map<WorkTable.Spec, WorkTable.Spec> FULL = new IdentityHashMap<>();
     /** What the brain has fired, by type (tests read it). */
@@ -257,14 +258,14 @@ public final class BodyWork {
 
     /** A seconded bow head with a foe and no arrows: one dry click from the jar (a turret's), then quiet until it shoots. */
     public static void dry(Mob mob) {
-        if (!Secondees.seated(mob) || DRY.put(mob, true) != null || !(mob.level() instanceof ServerLevel level)) return;
+        if (!Secondees.seated(mob) || !DRY.add(mob) || !(mob.level() instanceof ServerLevel level)) return;
         Vec3 jar = jar(mob);
         level.playSound(null, jar.x, jar.y, jar.z, com.coolfreeze23.headinajar.fx.HouseSounds.TURRET_DRY_CLICK.get(), SoundSource.NEUTRAL, 1, 1.2f);
     }
 
     /** Whether it has clicked dry and not shot since (tests). */
     public static boolean clickedDry(Mob mob) {
-        return DRY.containsKey(mob);
+        return DRY.contains(mob);
     }
 
     // --- between stops --------------------------------------------------------------------------------------------------
@@ -314,8 +315,9 @@ public final class BodyWork {
         boolean hop = Movers.TELEPORT.equals(move), fly = Movers.FLY_FREE.equals(move);
         // a body that flies by nature but whose kind is never hired (a bat: "no legs" for a lanyard, so its row walks)
         // flies as a ghast does, held in the box
-        if (Movers.WALK.equals(move) && Secondees.seated(mob) && Hosts.definition(mob) != null && Hosts.definition(mob).has("flight")) {
-            return Movers.FLY_FREE;
+        if (Movers.WALK.equals(move) && Secondees.seated(mob)) {
+            HostDefinition definition = Hosts.definition(mob);
+            if (definition != null && definition.has("flight")) return Movers.FLY_FREE;
         }
         if (!hop && !fly || !Secondees.seated(mob)) return move;
         Way w = WAY.get(mob);
@@ -354,19 +356,7 @@ public final class BodyWork {
 
     /** One item into what a worker carries: merged, or a new stack (six at most), within its carry limit in items. */
     static boolean intoTheCarry(WorkerData d, WorkTable.Spec spec, ItemStack one) {
-        int items = 0;
-        for (ItemStack s : d.carried) items += s.getCount();
-        if (items + one.getCount() > spec.carryLimit(one.getMaxStackSize())) return false;
-        for (ItemStack s : d.carried) {
-            if (ItemStack.isSameItemSameComponents(s, one) && s.getCount() + one.getCount() <= s.getMaxStackSize()) {
-                s.grow(one.getCount());
-                return true;
-            }
-        }
-        d.carried.removeIf(ItemStack::isEmpty);
-        if (d.carried.size() >= WorkerData.MAX_CARRIED) return false;
-        d.carried.add(one);
-        return true;
+        return d.tryCarry(spec, one);
     }
 
     // --- 100% ------------------------------------------------------------------------------------------------------------

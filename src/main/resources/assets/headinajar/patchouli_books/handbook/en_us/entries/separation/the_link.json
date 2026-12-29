@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)While in your body$()$(br)The bar shows signal, delay and distance. The arrow points to your head.$(br2)Your goggles give a full signal up to half their range. At the limit it hits zero. A carried head gets 100%%."
+      "text": "$(l)While in your body$()$(br)The bar shows signal and distance. The arrow points to your head.$(br2)Your goggles give a full signal up to half their range. At the limit it hits zero. A carried head gets 100%%."
     },
     {
       "type": "patchouli:text",
-      "text": "Water, deep rock, thunder, portals and Darkness weaken the link. Clicks can fail below 20%%. At 0%% for 5 s, you wake in the jar.$(br2)Swap $(k:key.headinajar.swap) to your head. Return above 20%%.",
+      "text": "Water, deep rock, thunder, portals and Darkness weaken the link. Clicks can fail below 20%%. At 0%% for 5 s, you wake in the jar.$(br2)Press $(k:key.headinajar.swap) to reach the jar. Return above 20%%.",
       "title": "Losing signal"
     }
   ]

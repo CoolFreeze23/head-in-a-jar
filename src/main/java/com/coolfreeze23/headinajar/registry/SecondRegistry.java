@@ -25,8 +25,8 @@ public final class SecondRegistry {
     public static final Supplier<AttachmentType<SecondeeData>> SECONDEE = ModRegistry.ATTACHMENTS.register("secondee",
             () -> AttachmentType.builder(SecondeeData::new).serialize(SecondeeData.CODEC, d -> d.collar).build());
 
-    public static final DeferredItem<Item> SECONDMENT_COLLAR = ModRegistry.tabbed(ModRegistry.ITEMS.register("secondment_collar",
-            () -> new SecondmentCollarItem(new Item.Properties().stacksTo(16))));
+    public static final DeferredItem<Item> SECONDMENT_COLLAR = ModRegistry.item("secondment_collar",
+            () -> new SecondmentCollarItem(new Item.Properties().stacksTo(16)));
 
     /** A seconded head on its way down after its body died: no gravity of its own, never hurt, never picked up. */
     public static final DeferredHolder<EntityType<?>, EntityType<RedundancyPackageEntity>> REDUNDANCY_PACKAGE = ModRegistry.ENTITIES.register("redundancy_package",
@@ -41,5 +41,6 @@ public final class SecondRegistry {
     }
 
     static void register(IEventBus bus) {
+        // Loading this class adds its entries to the shared registers before they attach to the bus.
     }
 }

@@ -4,7 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed)
 
-Telekinesis and the big moments are drawn properly now, and the game warns you before something costs you your head.
+A glowing line shows what you’re lifting with Telekinesis. Your jar warns you when the glass is close to breaking.
 
 <img src="../../images/telekinesis.gif" width="600" alt="Seen from behind and to one side, a jar lifts a cow on a glowing line, swings it round in front of itself and throws it">
 
@@ -12,8 +12,7 @@ Telekinesis and the big moments are drawn properly now, and the game warns you b
 
 - **Telekinesis you can see.** A held creature, item or block hangs in front of the jar on a glowing line and swings
   with its weight. The ability key sets it down, attack throws it.
-- **Effects for the big moments.** Swapping between body and head, the Lacrimal Laser, the arcs between linked Tesla
-  Nodes and a guardian turret's lock beam are drawn properly now, most with their own sounds.
+- **Light and sound.** Look for new effects when you swap between head and body, fire the Lacrimal Laser or link two Tesla Nodes. A guardian turret now shows its lock beam. Most of these effects have their own sounds.
 
   <img src="../../images/laser.gif" width="420" alt="Side on, close: a jar weeps a thin green beam onto a pig four blocks away, which flashes red; twice">
 

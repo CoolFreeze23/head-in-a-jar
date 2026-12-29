@@ -4,20 +4,15 @@
 
 [Novidades: a Sala de Correspondência e o golem no trabalho](#novidades-a-sala-de-correspondência-e-o-golem-no-trabalho) · [Novidades: salário e sindicato](#novidades-salário-e-sindicato) · [Novidades: aposentadoria, pensão e o Mascote](#novidades-aposentadoria-pensão-e-o-mascote) · [Novidades: o Programa de Bem-Estar](#novidades-o-programa-de-bem-estar) · [Novidades: cabeças no trabalho](#novidades-cabeças-no-trabalho) · [Novidades: genética](#novidades-genética) · [Novidades: o visual](#novidades-o-visual) · [Novidades: papelada](#novidades-papelada) · [Novidades: Enxugamento](#novidades-enxugamento) · [Mudanças](#mudanças) · [Corrigido](#corrigido) · [Atualizando](#atualizando)
 
-A empresa contratou o golem de cobre. Ninguém perguntou ao golem de cobre. Com o Vanilla Backport instalado, um golem
-de cobre que você construiu pode ser contratado para triar a correspondência a partir do próprio baú de cobre por uma
-pepita de cobre ao dia, protegido da ferrugem com favo de mel (esse é o pacote de benefícios inteiro) e, quando fica
-todo verde, aposentado como uma estátua que guarda a ficha e pergunta pela pensão. O sindicato reparou nos golens que
-trabalham de graça, o programa de bem-estar funciona à base de raio, e uma estátua ao lado do Relógio de Ponto agora
-define o clima da semana. Dá para distinguir um golem contratado de um selvagem: ele usa o crachá, um Capacete de Obra
-com um furo para a antena e os olhos cansados da idade dele. Parte disso não precisa de mod nenhum: o Auxílio Uniforme
-e três avisos novos na Placa de Segurança.
+A empresa contratou o golem de cobre. Ninguém perguntou ao golem de cobre.
 
-Da mesma reunião de orçamento saíram mais três coisas, e nenhuma precisa de outro mod: todo hospedeiro agora usa o
-pote num encaixe feito para o corpo dele; o Tanque de Enxugamento espreme uma cabeça em pote, a sua inclusive, até
-60%, para os funcionários pequenos que andavam carregando um pote maior do que eles; e toda cabeça agora tem o seu
-tamanho real no pote, as grandes numa Campânula de Excesso, sem custo para a empresa, e as máquinas que as empregam
-foram refeitas em volta delas.
+**Com o Vanilla Backport**, contrate um golem de cobre que você construiu para separar as cartas do próprio baú de cobre por uma pepita de cobre por dia. O favo de mel evita a ferrugem. Esse é o pacote de benefícios inteiro. Quando fica todo verde, o golem pode se aposentar como uma estátua que guarda a ficha e pergunta pela pensão.
+
+Procure o crachá, o Capacete de Obra com um furo para a antena e os olhos cansados. O sindicato reparou nos golens que trabalham de graça. O programa de bem-estar funciona à base de raios e uma estátua ao lado do Relógio de Ponto define o clima da semana.
+
+**Só com o Head in a Jar**, você ganha o Auxílio Uniforme e três avisos novos na Placa de Segurança.
+
+Na mesma reunião de orçamento, a empresa aprovou três mudanças para todos. Cada hospedeiro ganha um encaixe sob medida. O Tanque de Enxugamento reduz uma cabeça no pote, inclusive a sua, a 60% do tamanho original. As cabeças aparecem em tamanho real, com Campânulas de Excesso para as maiores e máquinas mais espaçosas para empregá-las. A empresa não paga pelas campânulas.
 
 <img src="../../images/hero.gif" width="560" alt="Hora dourada, o sol baixo sobre uma Sala de Correspondência: golens de cobre contratados, de crachá e Capacete de Obra amarelo, do cobre ao verde, levam a correspondência entre as mesas de cobre e uma fileira de baús, as tampas abrindo quando eles se debruçam; uma estátua de golem verde sentada junto ao Relógio de Ponto, à direita">
 
@@ -240,8 +235,8 @@ foram refeitas em volta delas.
   <img src="../../images/rehydration_head.gif" width="560" alt="Um Pote Reduzido é posto no Berço de Suporte Vital; em inglês, &quot;Admitted for Rehydration Therapy. Four stages back to the old size. Hold still.&quot; O painel do Berço conta as etapas de 1 a 4 de 4 enquanto o soro baixa, sai uma baforada de fumaça, &quot;Rehydrated to full size. The Reduced Jar is returned to stores.&quot;, e a cabeça aparece num pote de tamanho normal ao lado do Berço">
 
 - **Encaixes pequenos para funcionários pequenos.** Gatos, jaguatiricas, raposas, lobos, galinhas, aranhas de caverna,
-  morcegos, sapos e tartarugas (e, onde o fornecedor entrega, golens de cobre e náutilos) ganham cada um um encaixe
-  pequeno, cortado na medida do pé do Pote Reduzido. O do morcego é a Cúpula Sonar: o Departamento de Ecolocalização
+  morcegos, sapos e tartarugas (e, onde o fornecedor entrega, golens de cobre e náutilos) ganham encaixes
+  pequenos, cortados na medida do pé do Pote Reduzido. O do morcego é a Cúpula Sonar: o Departamento de Ecolocalização
   aparafusa um receptor onde ficava a cabeça e dá ao pote duas cornetas de latão. O náutilo ainda pergunta: Concha ou
   Boca. Cabeças inteiras continuam nos seus suportes de tamanho normal. Ninguém é encolhido para caber na mobília.
 
@@ -382,17 +377,9 @@ foram refeitas em volta delas.
 
 ## Atualizando
 
-- Mundos da 0.8.3 abrem sem nada perdido, com ou sem o Vanilla Backport; a cabeça de um gigante vinda de um deles é
-  desenhada reduzida na admissão, "antes dos registros". Um jogo 0.8.4 entra num servidor 0.8.3, desde que os dois
-  tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.3, mas ainda desenha o que o seu jogo desenha
-  sozinho: os encaixes de hospedeiro, as cabeças em tamanho real e as suas Campânulas de Excesso, os potes numa
-  prateleira, e o crachá e os olhos cansados de um golem de cobre contratado. As linhas de campânula e de admissão de uma cabeça na mão, e a
-  faixa de admissão no ícone, precisam de um servidor 0.8.4. Ele também senta onde a 0.8.3 põe quem monta, abaixo do encaixe que
-  desenha: em primeira pessoa, num cavalo ou num ghast com encaixe, você vê o lado de dentro da canga ou do Pescoço
-  de Vigia. Um jogo 0.8.3 não entra num servidor 0.8.4: para em "Conexão perdida" (o servidor tem três itens novos, o
-  Vale Noggin & Sons, o Certificado de Tempo de Casa e o Pote Reduzido; uma máquina nova, o Tanque de Enxugamento, com
-  a sua tela; dois tipos novos de dado de item, a ficha de um aposentado e a do Mascote; e um som novo, o tim do
-  Arquivo Vivo). Atualize os dois.
+- Mundos da 0.8.3 preservam o conteúdo com ou sem o Vanilla Backport. A cabeça de um gigante de um mundo antigo aparece reduzida na admissão, “antes dos registros”. Para jogar em grupo, instale o Vanilla Backport nos dois lados ou deixe ambos sem ele.
+- **Cliente 0.8.4 e servidor 0.8.3.** A conexão funciona. O cliente mostra os encaixes dos hospedeiros, as cabeças em tamanho real, as Campânulas de Excesso, os potes nas prateleiras e o crachá e os olhos cansados do golem de cobre contratado. As informações de campânula e admissão de uma cabeça na mão e a faixa de admissão no ícone exigem um servidor 0.8.4. O servidor antigo coloca você abaixo do encaixe. Em primeira pessoa, dá para ver por dentro a canga de um cavalo ou o Pescoço de Vigia de um ghast.
+- **Cliente 0.8.3 e servidor 0.8.4.** Aparece “Conexão perdida”. O servidor acrescenta o Vale Noggin & Sons, o Certificado de Tempo de Casa, o Pote Reduzido, o Tanque de Enxugamento com sua tela, as fichas do aposentado e do Mascote e o som do Arquivo Vivo. Atualize os dois lados.
 - Matrizes Cerebrais e Suportes de Funcionário antigos mantêm cada cabeça onde ela foi sentada, até uma campânula em
   qualquer cadeira. Onde o modelo maior não tem espaço, ele é desenhado através dos blocos no caminho; nada quebra nem
   cai. O estatuto vale a partir da próxima nomeação: uma Matriz nova precisa de três por três livres e quatro de

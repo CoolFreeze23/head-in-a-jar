@@ -19,7 +19,6 @@ import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.host.Unseating;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.SeparationChairMenu;
@@ -69,11 +68,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The plumbing (0.8.0) as it holds with or without a supplier: the slot adapter, the stamps on stored records (and that
- * a record written before stamps loads and saves exactly as it was), discontinued lines (a creature id this game has
- * never heard of), and every row of the Unseating Policy, reached by marking a rider as a lance's hit would. The tests
- * that need the supplier's copper chests, shelves and spears are {@link SuppliedPlumbingGameTests}.
- * {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Check slot adapters, version stamps, discontinued species and the Unseating Policy with or without
+ * the supplier. Older records must retain their data without gaining a stamp.
+ * {@link SuppliedPlumbingGameTests} covers the supplier's copper chests, shelves and spears.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -89,17 +86,12 @@ public class PlumbingGameTests {
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     /** Makes a host the way the saw does. */
     static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
+        return HostFixtures.host(h, type, at, sawyer);
     }
 
     /** A jar riding a fresh host of this type. */
@@ -146,7 +138,7 @@ public class PlumbingGameTests {
         Unseating.mark(target, by, by.getMainHandItem());
     }
 
-    // --- 1.4 the slot adapter ----------------------------------------------------------------------------------------
+    // Slot adapter
 
     /** What a creature wears is found by what it is, in whatever slot it is kept; hands are not worn. */
     @GameTest(template = "platform")
@@ -168,7 +160,7 @@ public class PlumbingGameTests {
         h.succeed();
     }
 
-    // --- 1.6 stored records ------------------------------------------------------------------------------------------
+    // Version stamps on stored records
 
     /** A head cut now carries this game's data version beside its record, and the record has no stamp in it. */
     @GameTest(template = "platform")
@@ -289,7 +281,7 @@ public class PlumbingGameTests {
         done(h, p);
     }
 
-    // --- 1.6 discontinued lines --------------------------------------------------------------------------------------
+    // Discontinued species
 
     static ItemStack discontinuedHead() {
         ItemStack item = new ItemStack(ModRegistry.JARRED_HEAD.get());
@@ -437,7 +429,7 @@ public class PlumbingGameTests {
         h.succeed();
     }
 
-    // --- 1.3 capability providers (the part that holds without a supplier) --------------------------------------------
+    // Container capabilities with and without a supplier
 
     /** The copper chests and the shelf are reached by id: exactly when they are registered. */
     @GameTest(template = "platform")
@@ -449,7 +441,7 @@ public class PlumbingGameTests {
         h.succeed();
     }
 
-    // --- 1.5 the Unseating Policy, row by row ------------------------------------------------------------------------
+    // Unseating Policy
 
     /** Pilot of a mecha: the restraint holds against a lance; an ordinary dismount (a tick later, no lance) is as before. */
     @GameTest(template = "platform", timeoutTicks = 40)
@@ -513,8 +505,8 @@ public class PlumbingGameTests {
         p.stopRiding();
         h.assertTrue(p.getVehicle() == null, "the jar held on");
         h.assertValueEqual(Unseating.lastSaid(p), "unseated", "the line");
-        h.assertValueEqual(FormActions.state(p).integrity(), 4, "the knock");
-        h.assertValueEqual(Memos.told(p, Memos.Memo.UNSEATED), memos + 1, "the memo");
+        h.assertValueEqual(FormActions.state(p).integrity(), 4, "Jar integrity after the lance dismount");
+        h.assertValueEqual(Memos.told(p, Memos.Memo.UNSEATED), memos + 1, "Unseated memo count after the lance dismount");
         h.assertTrue(p.position().distanceTo(cow.position()) < 3, "the jar is not beside the body");
         h.runAfterDelay(2, () -> {
             h.assertValueEqual(FormActions.state(p).form(), Form.JAR, "the jar's form");
@@ -585,7 +577,7 @@ public class PlumbingGameTests {
         h.runAfterDelay(1, () -> {
             q.stopRiding();
             h.assertTrue(q.getVehicle() == null && FormActions.state(q).integrity() == 5 && Unseating.lastSaid(q) == null, "last tick's lance still counted");
-            h.assertTrue(pig.isAlive(), "the pig");
+            h.assertTrue(pig.isAlive(), "The pig host died when the rider dismounted a tick after the lance hit");
             done(h, p, q);
         });
     }

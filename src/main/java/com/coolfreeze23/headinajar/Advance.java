@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Optional;
 
-/** Head Office's advancements: one trigger, {@code headinajar:event}, keyed by an event name that the code fires. */
+/** Head Office advancements share the {@code headinajar:event} trigger. Each criterion matches an event name. */
 public final class Advance {
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, HeadInAJar.MOD_ID);
     public static final DeferredHolder<CriterionTrigger<?>, Trigger> EVENT = TRIGGERS.register("event", Trigger::new);
@@ -30,12 +30,12 @@ public final class Advance {
         TRIGGERS.register(bus);
     }
 
-    /** Fires {@code event} for a player (safe to call with anything that isn't a real server player). */
+    /** Only connected server players can earn this advancement. */
     public static void grant(Object player, String event) {
         if (player instanceof ServerPlayer sp && sp.connection != null) EVENT.get().trigger(sp, event);
     }
 
-    /** Fires {@code event} for every player within {@code radius} of a spot. */
+    /** Fires {@code event} for players whose bounds overlap a box extending {@code radius} along each axis. */
     public static void nearby(Level level, Vec3 at, double radius, String event) {
         for (Player p : level.getEntitiesOfClass(Player.class, new AABB(at, at).inflate(radius))) grant(p, event);
     }

@@ -123,7 +123,7 @@ public final class HeadRegistry extends SavedData {
         setDirty();
     }
 
-    /** Moves a body's recorded position without marking a structural change. */
+    /** Save movement only for the registered body and only when its position changes. */
     public void moveBody(UUID player, UUID entity, Spot spot) {
         Body body = bodies.get(player);
         if (body != null && body.entity().equals(entity) && !body.spot().equals(spot)) {
@@ -140,7 +140,7 @@ public final class HeadRegistry extends SavedData {
         }
     }
 
-    /** Clears everything about a player who is whole again (or died for real). */
+    /** Clear head, body and pending loss when a player reattaches or dies. Trust survives both. */
     public void clear(UUID player) {
         heads.remove(player);
         lostHeads.remove(player);

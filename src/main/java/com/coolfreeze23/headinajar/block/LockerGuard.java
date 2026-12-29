@@ -17,15 +17,11 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A Body Locker holding someone's body is theirs to break: whoever checked it in, or someone they trust. Anyone else
- * breaking either of its cells is refused with one line and the locker stays (the game sends the block back to the
- * breaker's client). An empty locker, or one holding a body stored before owners were saved, breaks for anyone.
- * <p>
- * Holding the attack button on it breaks it over and over: the client digs on through the block that comes back and
- * sends a finished dig each time, but no new start. So the line is said once per hold: a refused break with no new
- * start of digging since the last refusal at the same locker is the same held button, and is refused without a word.
- * Letting go mid-dig (an abort) or pressing again (a start) is a new attempt and is answered. In creative the client
- * sends a start every few ticks while the button is held; one that soon after a refusal is the same hold too.
+ * Breaking either half of a locker requires permission and a readable host record. The depositor and trusted
+ * players have permission. Empty lockers and older records without an owner have no ownership restriction.
+ * <p>Send one refusal per held attack. Survival clients can repeat a failed break without sending a new start,
+ * while creative clients repeat starts every few ticks. Group creative starts at the same locker within
+ * {@value #CREATIVE_REPEAT} ticks. An abort ends the hold.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class LockerGuard {

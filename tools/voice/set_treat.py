@@ -4,7 +4,7 @@ System Python:  python -I set_treat.py CANDIDATE TREATMENT RAWDIR OUTDIR [fc ...
     e.g.  python -I set_treat.py voxcpm2 ringmod set_vox set_vox 1400
 Seeds are treat.py's: crc32(candidate, treatment, lang, line id).
 Writes <OUTDIR>\\<lang>\\<id>__<variant>.ogg and ..._muffled<fc>.ogg, and <OUTDIR>\\treat_log.json."""
-import os, glob, json, os, sys
+import glob, json, os, sys
 import numpy as np
 from scipy import signal
 

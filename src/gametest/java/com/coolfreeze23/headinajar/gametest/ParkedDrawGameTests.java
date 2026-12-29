@@ -18,7 +18,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -30,28 +29,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * A parked machine is drawn from geometry kept since it parked: when it counts as parked, and which changes make a new
- * look that must be built again (and which do not).
+ * A parked machine can reuse its geometry until a change in motion, equipment, lighting or shader
+ * data requires a rebuild.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ParkedDrawGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static List<ItemStack> slots(MechaFrame frame, MechaModule... mods) {
         List<ItemStack> slots = new ArrayList<>();
@@ -297,7 +285,7 @@ public class ParkedDrawGameTests {
         };
         h.assertTrue(changed.apply(b -> { }) == kept, "the same vertices hash differently");
         h.assertTrue(changed.apply(b -> b.put(3 * size + 35, (byte) 99)) == kept, "the padding byte (never written) counts");
-        h.assertTrue(changed.apply(b -> b.putFloat(5 * size, b.getFloat(5 * size) + 2e-6f)) == kept, "a millionth of a block counts");
+        h.assertTrue(changed.apply(b -> b.putFloat(5 * size, b.getFloat(5 * size) + 2e-6f)) == kept, "two millionths of a block count");
         h.assertFalse(changed.apply(b -> b.putShort(2 * size + 36, (short) 10101)) == kept, "another entity id is not seen");
         h.assertFalse(changed.apply(b -> b.putFloat(6 * size + 42, 0.25f)) == kept, "another middle of the texture is not seen");
         h.assertFalse(changed.apply(b -> b.put(7 * size + 52, (byte) (b.get(7 * size + 52) + 1))) == kept, "another tangent is not seen");

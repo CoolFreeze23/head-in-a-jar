@@ -28,7 +28,7 @@ A = 'advancements.headinajar.'
 # DIG: the shared dig (sniffer.SnifferDig). (key, en, pt).
 DIG_LINES = [
     (R + 'sniffer.soil', 'Sniffers dig soil: grass, dirt, moss or mud. Look at some.',
-     'Farejador cava solo: grama, terra, musgo ou lama. Procure um pouco.'),
+     'Farejador cava grama, terra, musgo ou lama. Mire no solo.'),
     (R + 'sniffer.sand', 'Sand is for the brush, not the nose.',
      'Areia é para o pincel, não para o focinho.'),
     (R + 'sniffer.remembers', 'It remembers digging there. Try fresh ground.',
@@ -154,10 +154,10 @@ DESK_LINES = [
     ('array.headinajar.motion.heritage', 'a heritage listing for the moss', 'tombar o musgo como patrimônio histórico'),
     ('array.headinajar.motion.gardens', 'restore the old gardens', 'restaurar os jardins de antigamente'),
     ('array.headinajar.vote_casting', '[Board Meeting] Motion: %s. Tied %s to %s. Carried on the casting vote of the oldest member.',
-     '[Reunião do Conselho] Moção: %s. Empate em %s a %s. Aprovada pelo voto de minerva do membro mais antigo.'),
+     '[Reunião do Conselho] Moção: %s. Empate em %s a %s. Aprovada pelo voto de Minerva do membro mais antigo.'),
     ('array.headinajar.vote_casting_walkout', '[Board Meeting] Motion: %s. Tied %s to %s. Carried on the casting vote of the oldest '
                                               'member. Staff are walking out.',
-     '[Reunião do Conselho] Moção: %s. Empate em %s a %s. Aprovada pelo voto de minerva do membro mais antigo. A equipe está saindo.'),
+     '[Reunião do Conselho] Moção: %s. Empate em %s a %s. Aprovada pelo voto de Minerva do membro mais antigo. A equipe entrou em greve.'),
     ('array.headinajar.vote_abstained', '[Board Meeting] Motion: %s. Tied %s to %s. Not carried. The oldest member abstained from progress.',
      '[Reunião do Conselho] Moção: %s. Empate em %s a %s. Rejeitada. O membro mais antigo se absteve do progresso.'),
 ]
@@ -225,7 +225,7 @@ WORK_LINES = [
     # the Survey card: its name, its line on the order screen, the Clipboard's and the worker's refusals
     (S + 'job.survey', 'Survey', 'Garimpo'),
     ('gui.headinajar.clipboard.job.survey', 'A nose digs an area for seeds. Finds go to a Drop-Off.',
-     'Um focinho cava a área por sementes. Achados vão à Entrega.'),
+     'Fareja e cava atrás de sementes. Leva os achados à Entrega.'),
     (R + 'survey.nobody', 'Nobody here can read a Survey card. It takes a nose.',
      'Ninguém aqui lê um cartão de Garimpo. Precisa de focinho.'),
     (R + 'survey.nose', 'Only a nose can read a Survey card.',

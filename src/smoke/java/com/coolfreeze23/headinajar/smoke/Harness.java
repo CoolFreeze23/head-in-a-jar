@@ -27,13 +27,22 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Real-input verbs for the smoke client. Every one of them goes through the same entry points GLFW's callbacks use
- * (KeyboardHandler.keyPress, MouseHandler.onPress/onScroll/onMove, KeyboardHandler.charTyped), so key mappings,
- * conflict contexts, open screens, crosshair targeting and NeoForge's input events all behave as for a real player.
+ * Scripted keyboard and mouse input for the hidden smoke client. Dispatch through the handlers used
+ * by GLFW callbacks so the game applies key bindings, screen focus and targeting rules.
+ * Helpers can also inspect widgets and inventory slots, queue actions or simulate mouse capture.
  */
 public final class Harness {
     /** GLFW key codes the harness holds down; InputConstants.isKeyDown reports them as down (Shift-click, Ctrl). */
     public static final Set<Integer> HELD_KEYS = ConcurrentHashMap.newKeySet();
+
+    private static final Map<String, String> BINDING_ALIASES = Map.of(
+            "menu", "key.headinajar.jar_menu", "wheels", "key.headinajar.drive",
+            "collar_zoom", "key.headinajar.zoom", "sneak", "key.sneak", "crouch", "key.sneak", "use", "key.use",
+            "attack", "key.attack", "forward", "key.forward", "back", "key.back");
+
+    private static final Map<String, String> KEY_ALIASES = Map.of(
+            "esc", "escape", "shift", "left.shift", "ctrl", "left.control", "control", "left.control",
+            "alt", "left.alt", "return", "enter");
 
     private final List<String> report;
     private final Observer observer;
@@ -64,6 +73,7 @@ public final class Harness {
     /** Runs due scheduled releases; called every client tick before the script. */
     void tick() {
         tick++;
+        if (scheduled.isEmpty()) return;
         List<Scheduled> due = new ArrayList<>();
         scheduled.removeIf(s -> {
             if (s.at <= tick) {
@@ -93,10 +103,7 @@ public final class Harness {
 
     static KeyMapping mapping(String name) {
         String n = name.toLowerCase(Locale.ROOT);
-        Map<String, String> alias = Map.of("menu", "key.headinajar.jar_menu", "wheels", "key.headinajar.drive",
-                "collar_zoom", "key.headinajar.zoom", "sneak", "key.sneak", "crouch", "key.sneak", "use", "key.use",
-                "attack", "key.attack", "forward", "key.forward", "back", "key.back");
-        String full = alias.getOrDefault(n, n);
+        String full = BINDING_ALIASES.getOrDefault(n, n);
         KeyMapping[] all = mc().options.keyMappings;
         for (String candidate : new String[]{full, "key." + full, "key.headinajar." + full}) {
             for (KeyMapping k : all) if (k.getName().equalsIgnoreCase(candidate)) return k;
@@ -160,9 +167,7 @@ public final class Harness {
 
     static int rawCode(String name) {
         String n = name.toLowerCase(Locale.ROOT);
-        Map<String, String> alias = Map.of("esc", "escape", "shift", "left.shift", "ctrl", "left.control", "control", "left.control",
-                "alt", "left.alt", "return", "enter");
-        n = alias.getOrDefault(n, n).replace('_', '.');
+        n = KEY_ALIASES.getOrDefault(n, n).replace('_', '.');
         InputConstants.Key key = InputConstants.getKey("key.keyboard." + n);
         return key == InputConstants.UNKNOWN ? -1 : key.getValue();
     }
@@ -457,8 +462,8 @@ public final class Harness {
                 return craft(a[1], a.length > 2 && a[2].matches("x[0-9]+") ? Integer.parseInt(a[2].substring(1)) : 1, script);
             }
             case "callstrand" -> {
-                // callstrand [GAP]: reads the strand the open DNA Sequencer screen shows (as a player reads it off the
-                // screen) and queues one real key press a base ("press a" ...), GAP ticks apart (default 4)
+                // Read the open Sequencer's strand from its menu data. Queue one key press per base,
+                // separated by GAP ticks (default 4). This bypasses visual reading of the screen.
                 int gap = a.length > 1 ? Integer.parseInt(a[1]) : 4;
                 if (!(mc.screen instanceof com.coolfreeze23.headinajar.client.LabScreens.SequencerScreen s)) {
                     report.add("callstrand -> no Sequencer screen open");

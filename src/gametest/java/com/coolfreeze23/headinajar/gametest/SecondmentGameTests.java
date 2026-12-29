@@ -45,6 +45,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * The Secondment Collar's interactions (0.7.1): fitting it only to a host, seating a jarred head (its file onto the
  * host, the body's kept), the heads that may not be seconded, unseating with file and grade kept, shears, a player's
@@ -59,11 +61,6 @@ public class SecondmentGameTests {
 
     private static ServerPlayer player(GameTestHelper h) {
         return TestPlayers.at(h, "second", FLOOR.south(3));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** A host made the saw's way (no jar in the off hand). */

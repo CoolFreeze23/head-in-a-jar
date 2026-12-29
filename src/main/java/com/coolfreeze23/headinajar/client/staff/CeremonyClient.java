@@ -10,10 +10,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Promotion's client side (0.7.2): the confetti over the candidate's head at the ceremony's tick 85, 60 flecks of
- * teal and gold paper thrown up over the head and fluttering down past it over nearly three seconds, lit by the world
- * (paper is not a light). Under the photosensitive option it is a single grey puff. The pattern comes from the memo's seed, so every client sees the
- * same throw. The cut that follows (the head into the jar, the body kept and shaking) is {@code HostFx}'s.
+ * Scatters teal and gold confetti above the promotion candidate. All clients use the event seed.
+ * Photosensitive mode replaces the burst with a single grey puff.
  */
 public final class CeremonyClient {
     /** How many flecks, and how long the whole throw lasts in ticks. */

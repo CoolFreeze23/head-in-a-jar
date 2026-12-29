@@ -44,9 +44,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 0.8.2, Pictogram Filing (2.10): a sherd on a marked Drop-Off, its refusals, its categories, Sorting by picture (one
- * filter, the nearer of two, zombies and Interns), Hieroglyphics, and nothing changed for a Drop-Off with no picture.
- * None of it needs the supplier. Workers are on the Redstone shift with the clock powered.
+ * Pictogram Filing on a powered Redstone shift. Check sherd placement, filter categories, sorting by
+ * distance and staff literacy, and Drop-Offs without pictures. These tests run without the supplier.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -54,7 +53,7 @@ public class PictogramGameTests {
     private static final BlockPos CLOCK = new BlockPos(16, 6, 22);
     private static final BlockPos FROM = new BlockPos(11, 6, 16), A = new BlockPos(21, 6, 14), B = new BlockPos(21, 6, 16), C = new BlockPos(21, 6, 18);
 
-    // --- set-up -------------------------------------------------------------------------------------------------------
+    // Pictogram fixtures
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "Filer", new BlockPos(1, 6, 1));
@@ -68,11 +67,7 @@ public class PictogramGameTests {
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
-        h.setBlock(CLOCK, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(CLOCK.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(CLOCK);
-        c.setOwner(owner);
-        return c;
+        return GameTestBlocks.clock(h, owner, CLOCK);
     }
 
     private static BarrelBlockEntity barrel(GameTestHelper h, BlockPos at, ItemStack... items) {
@@ -155,7 +150,7 @@ public class PictogramGameTests {
         return out;
     }
 
-    // --- on and off ---------------------------------------------------------------------------------------------------
+    // Applying and removing pictures
 
     @GameTest(template = "platform32")
     public static void aSherdGoesOnAMarkedDropOffAndComesBackOff(GameTestHelper h) {
@@ -172,7 +167,8 @@ public class PictogramGameTests {
         h.assertTrue(pic != null && pic.face() == Direction.NORTH && pic.item() == Items.MOURNER_POTTERY_SHERD, "the picture: " + pic);
         h.assertTrue(p.getMainHandItem().isEmpty(), "the sherd was not used");
         h.assertValueEqual(Pictograms.category(pic), "mourner", "the category");
-        h.assertTrue(com.coolfreeze23.headinajar.clarity.Memos.told(p, com.coolfreeze23.headinajar.clarity.Memos.Memo.PICTOGRAMS) == 1, "no memo");
+        h.assertTrue(com.coolfreeze23.headinajar.clarity.Memos.told(p, com.coolfreeze23.headinajar.clarity.Memos.Memo.PICTOGRAMS) == 1,
+                "Applying the sherd should trigger exactly one Pictograms memo");
         // one a container
         h.assertValueEqual(use(h, p, A, sherd("skull"), false), InteractionResult.FAIL, "a second sherd");
         h.assertValueEqual(Refusals.lastDelivered(p), "pictogram.one", "the refusal");
@@ -263,7 +259,7 @@ public class PictogramGameTests {
         done(h, p);
     }
 
-    // --- categories ---------------------------------------------------------------------------------------------------
+    // Categories
 
     @GameTest(template = "platform")
     public static void everySherdHasACategoryAndEachTakesItsOwn(GameTestHelper h) {
@@ -294,7 +290,7 @@ public class PictogramGameTests {
         h.succeed();
     }
 
-    // --- Sorting by picture -----------------------------------------------------------------------------------------
+    // Sorting by picture
 
     @GameTest(template = "platform32")
     public static void aPictureCountsAsOneFilter(GameTestHelper h) {
@@ -405,7 +401,7 @@ public class PictogramGameTests {
             h.assertTrue(count(miner, Items.COAL) == 6, "coal in the Miner: " + count(miner, Items.COAL));
             h.assertTrue(count(shelter, Items.OAK_LOG) == 6, "logs in the Shelter: " + count(shelter, Items.OAK_LOG));
             h.assertTrue(count(written, Items.OAK_LOG) == 0, "the zombie read the label");
-            h.assertTrue(SawTableGameTests.earned(h, p, "hieroglyphics"), "no Hieroglyphics");
+            h.assertTrue(TestPlayers.earned(h, p, "hieroglyphics"), "no Hieroglyphics");
             done(h, p, A, C);
         });
     }
@@ -429,12 +425,12 @@ public class PictogramGameTests {
         h.succeedWhen(() -> {
             h.assertTrue(count(sheaf, Items.WHEAT_SEEDS) == 5, "seeds in the Sheaf: " + count(sheaf, Items.WHEAT_SEEDS));
             h.assertTrue(count(rest, Items.SAND) == 5, "sand in everything else: " + count(rest, Items.SAND));
-            h.assertFalse(SawTableGameTests.earned(h, p, "hieroglyphics"), "a villager earned Hieroglyphics");
+            h.assertFalse(TestPlayers.earned(h, p, "hieroglyphics"), "a villager earned Hieroglyphics");
             done(h, p, A);
         });
     }
 
-    // --- old worlds ---------------------------------------------------------------------------------------------------
+    // Old worlds
 
     @GameTest(template = "platform32")
     public static void aDropOffWithNoPictureSortsAsBefore(GameTestHelper h) {

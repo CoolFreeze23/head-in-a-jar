@@ -16,7 +16,6 @@ import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.FormGuards;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.host.HostControl;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.JarMenu;
@@ -33,7 +32,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
@@ -54,11 +52,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * What a new player's playthrough ran into, repaired. Each test takes the path a real click, key or tick takes: the
- * interaction the client sends ({@code interactOn}, {@code useItemOn}, {@code useItem}), a payload's handler, a menu
- * button, the player and level ticks, the game's own damage.
- */
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
+/** Playthrough regressions triggered through player interactions, payloads, menu buttons, ticks and damage. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class PlaythroughRepairGameTests {
@@ -80,11 +77,6 @@ public class PlaythroughRepairGameTests {
     private static void placeAt(GameTestHelper h, ServerPlayer p, Vec3 relative, float yaw, float pitch) {
         Vec3 v = h.absoluteVec(relative);
         p.moveTo(v.x, v.y, v.z, yaw, pitch);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static JarState state(ServerPlayer p) {
@@ -119,22 +111,13 @@ public class PlaythroughRepairGameTests {
         h.assertTrue(FormActions.pickUpHead(p, head), "could not pick up own head");
     }
 
-    /** A sawn host, made the way the saw makes one. */
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
-    }
-
     private static void lookAt(ServerPlayer p, Vec3 at) {
         Vec3 to = at.subtract(p.getEyePosition());
         p.setYRot((float) (Math.atan2(to.z, to.x) * 180 / Math.PI) - 90);
         p.setXRot((float) -(Math.atan2(to.y, to.horizontalDistance()) * 180 / Math.PI));
     }
 
-    // --- 1. a held sneak doesn't carry from one form into the next ---------------------------------------------
+    // A held sneak doesn't carry from one form into the next
 
     @GameTest(template = "platform")
     public static void aSneakHeldToGetOnIsNotASneakToGetOff(GameTestHelper h) {
@@ -167,7 +150,7 @@ public class PlaythroughRepairGameTests {
         done(h, p);
     }
 
-    // --- 2. the Rover: fast, and a crash is one knock --------------------------------------------------------
+    // Rover speed and collision damage
 
     @GameTest(template = "platform")
     public static void aRoverIsFastNotFourTimesASprint(GameTestHelper h) {
@@ -211,7 +194,7 @@ public class PlaythroughRepairGameTests {
         });
     }
 
-    // --- 3. the Charging Dock charges; power is shared ---------------------------------------------------------
+    // Charging Dock contact and shared power
 
     @GameTest(template = "platform")
     public static void aJarStandingOnTheDockCharges(GameTestHelper h) {
@@ -322,7 +305,7 @@ public class PlaythroughRepairGameTests {
         });
     }
 
-    // --- 4. an unpowered Cradle says so ----------------------------------------------------------------------
+    // An unpowered Cradle says so
 
     @GameTest(template = "platform")
     public static void anUnpoweredCradleSaysWhatItLacks(GameTestHelper h) {
@@ -349,7 +332,7 @@ public class PlaythroughRepairGameTests {
         done(h, p, other);
     }
 
-    // --- 5. the corpse: its owner gets their things back --------------------------------------------------------
+    // Recovering items from a corpse
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theOwnerOpensTheirCorpseAfterLettingGo(GameTestHelper h) {
@@ -412,7 +395,7 @@ public class PlaythroughRepairGameTests {
         done(h, p);
     }
 
-    // --- 7. a jar that leaves a host by any route is a plain jar ------------------------------------------------
+    // A jar that leaves a host by any route is a plain jar
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void aJarOffItsHostByAnyRouteIsAPlainJar(GameTestHelper h) {
@@ -481,7 +464,7 @@ public class PlaythroughRepairGameTests {
         done(h, p);
     }
 
-    // --- 9. Telekinesis is the bare jar's -----------------------------------------------------------------------
+    // Telekinesis on foot and in a cockpit
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void telekinesisEndsInACockpitAndTheKeyIsTheMechas(GameTestHelper h) {
@@ -518,7 +501,7 @@ public class PlaythroughRepairGameTests {
         done(h, p);
     }
 
-    // --- 11. the pile says what went in -------------------------------------------------------------------------
+    // Fuel counts on the Galvanic Pile
 
     @GameTest(template = "platform")
     public static void thePileCountsWhatItWasFed(GameTestHelper h) {
@@ -532,7 +515,7 @@ public class PlaythroughRepairGameTests {
         done(h, p);
     }
 
-    // --- 12. the jar menu key pressed by a whole body says why ------------------------------------------------------
+    // Jar menu feedback while in a whole body
 
     @GameTest(template = "platform")
     public static void theJarMenuKeyAsAWholeBodySaysWhy(GameTestHelper h) {

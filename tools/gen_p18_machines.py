@@ -53,15 +53,15 @@ SOUND_FAMILIES = ('machine.', 'pile.', 'mixer.', 'centrifuge.', 'cradle.', 'prin
 
 LINES = {
     # an old two-cell machine under a see-through block: what is wrong, then what to do
-    'message.headinajar.machine.cut_off': ('%1$s stands cut off: %2$s above it is in the way. Clear the space above it and it stands at full height.',
-                                           '%1$s: a máquina está cortada, %2$s acima está no caminho. Libere o espaço acima e ela fica inteira.'),
+    'message.headinajar.machine.cut_off': ('%1$s can’t extend to full height. Remove the obstruction above it (%2$s).',
+                                           '%1$s não cabe na altura disponível. Retire o obstáculo acima da máquina (%2$s).'),
     'refusal.headinajar.machine.no_headroom': ('No headroom. Needs two blocks of height.',
                                                'Sem espaço acima. Precisa de dois blocos de altura.'),
     'refusal.headinajar.dock.empty': ('The Charging Dock is empty. Feed it from a %3$s or a cable.',
                                       'A Base de Recarga está vazia. Alimente com uma %3$s ou um cabo.'),
     'refusal.headinajar.lab.rig.hold_still': ('Hold still: the shot was called off. Nothing was used.',
                                               'Fique parado: a injeção foi cancelada. Nada foi gasto.'),
-    'refusal.headinajar.lab.rig.busy': ('The rig is giving a shot. Wait for it.', 'O injetor está aplicando uma injeção. Espere.'),
+    'refusal.headinajar.lab.rig.busy': ('The rig is giving a shot. Wait for it.', 'A Estação de Injeção está ocupada. Aguarde.'),
     'refusal.headinajar.pile.not_fuel': ('The Galvanic Pile burns %2$s and %3$s, not %1$s.',
                                          'A Pilha Galvânica queima %2$s e %3$s, não %1$s.'),
     'refusal.headinajar.mixer.nothing_to_fill': ('Not enough %2$s in the Saline Mixer to fill a %1$s.',

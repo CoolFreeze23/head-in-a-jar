@@ -18,10 +18,8 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.cache.object.GeoBone;
 
 /**
- * 0.8.4, the Downsizing Tank on the client: its clips (the gauge falling and the sponge swelling over the run, the brine
- * bubbling in the sight glass, a quiet idle while someone has the screen open, the refusal's kick), the head in the vat
- * shrinking from 1.0 to 0.6 with the run, a player's own jar shrinking the same way while it stands in the vat, and the
- * fizz off the brine drum.
+ * Animates the Downsizing Tank gauge, sponge and brine. Shrink the head and the player's jar from full
+ * scale to 60% as the run progresses. The open screen and refusals have their own clips.
  */
 public final class DownsizingTankClient {
     private DownsizingTankClient() {

@@ -12,17 +12,11 @@ import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
 /**
- * The body half of a mob's own mind, for a mob whose vanilla mind the mod has switched off (a host: {@code
- * HostAiMixin} cancels {@code Mob.serverAiStep}, so no sensing, goals, brain, navigation or controls run).
+ * Drive a mob on the server while {@code HostAiMixin} suppresses its usual AI step. The
+ * caller chooses a destination and calls {@link #tick} once per tick to run navigation and
+ * movement controls in vanilla order. Sensing, goals and the vanilla brain stay idle.
  * <p>
- * Whatever decides where the mob goes (the headless chicken's run, later a worker's brain) calls {@link #tick} once a
- * tick from that cancelled AI step, and steers with {@link #walkTo}, {@link #halt} and the mob's own controls
- * ({@code getLookControl().setLookAt}, {@code getJumpControl().jump()}). {@link #tick} moves the body the way vanilla
- * would: navigation, then the move, look and jump controls, in vanilla's order (Mob.serverAiStep). It does nothing
- * else: no sensing, no goals, no brain; the caller is the mind.
- * <p>
- * Path penalties a mind wants while it runs (water, lava) are set with {@link #avoid} and put back with
- * {@link #release}; they are not saved, so a reload drops them with the mind. Server side only.
+ * Pair temporary path penalties from {@link #avoid} with {@link #release}. Reloading clears them.
  */
 public final class MobMotor {
     /** Each driven mob's path penalties as they were before {@link #avoid} changed them. */
@@ -52,8 +46,10 @@ public final class MobMotor {
     public static boolean walkTo(Mob mob, BlockPos to, double speed, Predicate<Node> keep) {
         Path path = mob.getNavigation().createPath(to, 0);
         if (path == null || !path.canReach()) return false;
-        for (int i = 0; i < path.getNodeCount(); i++) {
-            if (keep != null && !keep.test(path.getNode(i))) return false;
+        if (keep != null) {
+            for (int i = 0; i < path.getNodeCount(); i++) {
+                if (!keep.test(path.getNode(i))) return false;
+            }
         }
         return mob.getNavigation().moveTo(path, speed);
     }

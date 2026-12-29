@@ -22,25 +22,12 @@ import java.util.WeakHashMap;
 import java.util.stream.Collectors;
 
 /**
- * The sniffer's dig, done the way vanilla's own brain does it, for a sniffer whose brain the company has switched off
- * (a host under a jar, a sniffer on staff): the company starts it and ends it; vanilla does the rest.
+ * Run a dig for a hosted or working sniffer while its usual brain is idle. Check the block
+ * under its nose, then enter vanilla's DIGGING state. Vanilla handles the animation, sounds
+ * and loot. At payout, one nearby item query collects the fresh drops for the listener.
  * <p>
- * What is vanilla's (1.21.1 {@code Sniffer} and {@code SnifferAi}, the same in 26.2): the dig spot is the block under
- * the sniffer's nose, 2.25 blocks ahead of it ({@code getHeadBlock().below()}); it must be in
- * {@code #minecraft:sniffer_diggable_block} (a supplier that adds pale moss adds it there); the sniffer must be an adult,
- * on the ground and out of water. {@link Sniffer#transitionTo} {@code DIGGING} lowers its front, plays its digging and
- * sends its {@code ENTITY_ACTION} game event every 10 ticks, and 120 ticks in, its own tick pays out
- * {@code gameplay/sniffer_digging} (a torchflower seed or a pitcher pod) at its nose. The dig lasts 160 ticks (the
- * shortest of vanilla's 160 to 180), then it rises for 40. Its memory is vanilla's own
- * {@code SNIFFER_EXPLORED_POSITIONS} brain memory (saved with the sniffer), kept as vanilla keeps it: the newest first,
- * the last 20 behind it.
- * <p>
- * What is the company's: the spot remembered is the block dug (vanilla's brain remembers where the sniffer stood, and
- * checks where its nose is; with the brain off, the nose's block is the one that means anything), and the cooldown is
- * the caller's, since vanilla's {@code SNIFF_COOLDOWN} is a brain memory that only counts down while the brain runs.
- * <p>
- * Cost: a dig is one entry in a weak map, ticked once a tick while it lasts; one item search (a 3-block box) at the
- * payout. Nothing runs for a sniffer that is not digging.
+ * Remember the block actually dug in {@code SNIFFER_EXPLORED_POSITIONS}. The caller tracks
+ * cooldown because the vanilla cooldown memory only advances while the brain is running.
  */
 public final class SnifferDig {
     /** How long the dig lasts (ticks): {@code SnifferAi.Digging(160, 180)}'s shortest. */
@@ -135,7 +122,7 @@ public final class SnifferDig {
     /** Whether this sniffer remembers digging at this block, in this dimension. */
     public static boolean remembers(Sniffer sniffer, BlockPos at) {
         GlobalPos here = GlobalPos.of(sniffer.level().dimension(), at);
-        return explored(sniffer).stream().anyMatch(here::equals);
+        return explored(sniffer).contains(here);
     }
 
     /** Remembers a dug block as vanilla does ({@code storeExploredPosition}): the newest first, the last 20 behind it. */
@@ -160,7 +147,7 @@ public final class SnifferDig {
         return null;
     }
 
-    /** Cuts a dig short (the caller's reason: a rider who left, a worker sent elsewhere). Nothing is remembered. */
+    /** Stops a dig when the rider leaves or the worker moves on. Spots already recorded at the rise stay in memory. */
     public static void stop(Sniffer sniffer) {
         Dig dig = DIGS.remove(sniffer);
         if (dig == null) return;

@@ -80,7 +80,7 @@ final class LessonPig extends Pig implements WorkerLines.Preview {
             } else if (age <= turnTicks + travelTicks) {
                 double t = LessonMotion.progress(age - turnTicks, travelTicks);
                 Vec3 next = from.lerp(destination, t);
-                // A pig's six-pixel legs need a shorter step than a biped. Drive phase AND swing
+                // A pig's six-pixel legs need a shorter step than a biped. Drive both phase and swing
                 // from this tick's displacement, without coasting after the last hoof lands.
                 stride = (float) Math.min(1, next.distanceTo(position()) * 7.2);
                 setPos(next);

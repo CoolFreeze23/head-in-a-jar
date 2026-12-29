@@ -18,7 +18,7 @@
     },
     "description": {
       "translate": "advancements.headinajar.crossing_the_line.description",
-      "fallback": "Have a strike name a copper golem that would not stop working"
+      "fallback": "Have strikers name a copper golem that kept working during the strike"
     },
     "frame": "task",
     "show_toast": true,

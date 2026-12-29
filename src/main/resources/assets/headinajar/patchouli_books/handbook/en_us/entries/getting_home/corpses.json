@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Use the corpse$() to open it. Your team and trusted players can too.$(br)/headoffice trust add$(br2)Linked body died? You wake in your head. Armour and items stay on the corpse. It takes no damage."
+      "text": "$(l)Use the corpse$() to open it. Your team and trusted players can too.$(br)/headoffice trust add Steve$(br2)Linked body died? You wake in your head. Armour and items stay on the corpse. It takes no damage."
     },
     {
       "type": "patchouli:text",

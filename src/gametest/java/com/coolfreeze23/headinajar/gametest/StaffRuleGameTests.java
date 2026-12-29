@@ -140,16 +140,15 @@ public class StaffRuleGameTests {
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
-    /** Hired through the Lanyard (a hostile worn to half its health first), with a Hard Hat against the sun. */
+    /** Try the Lanyard at half health for hostiles and protect zombies and skeletons from daylight. */
     static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, T mob) {
         if (mob instanceof Enemy) mob.setHealth(mob.getMaxHealth() / 2);
         if (!Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), mob)) {
-            // the Lanyard refuses a species whose movement family this build does not drive yet (the movers' part);
-            // the rule is what is tested here, so it is hired as the Lanyard would once that family is driven
+            // Unsupported movement is the only allowed reason to bypass the Lanyard here.
+            // Hire directly so the worker rules can run independently of movement.
             WorkTable.Spec spec = WorkTable.of(mob);
             h.assertTrue(spec != null && spec.refusal() == null && !Movers.canMove(mob, spec), "the Lanyard refused a " + mob.getType());
             Workforce.hire(p, mob);

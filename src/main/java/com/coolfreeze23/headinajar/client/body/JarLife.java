@@ -36,21 +36,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The jar's life support, readable by anyone who can see it, drawn inside the glass and on the lid only (the jar's
- * outline, size, lid and base are untouched):
- * <ul>
- * <li>the saline stands at its level in whole-pixel steps (the full jar is the fluid exactly as it always was; below that
- * fixed cubes of 6 down to 1 px, each with the fluid's own meniscus row on top; none when dry), tinting the head behind
- * it, never hiding it;</li>
- * <li>a lamp set flush into the lid's top face: steady green when charged, a slow amber pulse under a quarter, dark when
- * flat;</li>
- * <li>the glass is heard as it cracks past a half and a quarter of its integrity, and below a quarter it is heard
- * dripping from its base (heard only, {@link com.coolfreeze23.headinajar.fx.JarDrip}).</li>
- * </ul>
- * Built but switched off (each behind its own constant below): the surface's slosh, rising bubbles, chips and wet streaks
- * on failing glass, and drops with a wet patch under a cracked jar.
- * All of it comes from state the client already has: a player's synced jar state (saline, charge, integrity), or a
- * placed head's synced vitals.
+ * Shows synced saline in whole-pixel steps and charge on the lid lamp for worn and placed jars. Low
+ * charge pulses amber. Cracks and drips have audio cues. Slosh, bubbles, visible cracks and leaks each
+ * have a disabled flag below.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class JarLife {
@@ -241,7 +229,7 @@ public final class JarLife {
      * the tint's colour is what shows), with or without its bubbles.
      */
     public static void contents(PoseStack pose, MultiBufferSource buffers, int light, int overlay, int tint, ModelPart full,
-                                JarRenderer.Vitals v, float yaw, float age, net.minecraft.resources.ResourceLocation texture,
+                                JarRenderer.Vitals v, float yaw, float age, ResourceLocation texture,
                                 boolean withBubbles) {
         if (levels == null) bake();
         int h = levelPixels(v.saline());
@@ -295,13 +283,13 @@ public final class JarLife {
     /** The motion a jar's saline follows, one entity per jar (a jar player, a carrier, a placed head). */
     private static void follow(Entity e, int saline) {
         Slosh s = SLOSH.computeIfAbsent(e.getId(), k -> new Slosh());
-        Vec3 v = new Vec3(e.getX() - e.xo, e.getY() - e.yo, e.getZ() - e.zo);
-        Vec3 a = v.subtract(s.lastV);
-        s.lastV = v;
         if (s.lastSaline >= 0 && saline > s.lastSaline) s.risingTicks = 60;
         else if (s.risingTicks > 0) s.risingTicks--;
         s.lastSaline = saline;
         if (!SLOSH_SHOWN) return;
+        Vec3 v = new Vec3(e.getX() - e.xo, e.getY() - e.yo, e.getZ() - e.zo);
+        Vec3 a = v.subtract(s.lastV);
+        s.lastV = v;
         // a start, a stop or a knock pushes the surface against the change; a landing kicks it a little either way
         double land = a.y > 0.15 ? a.y : 0;
         s.vx += (float) (a.z * 140 + land * 30 * Mth.sin(e.tickCount));

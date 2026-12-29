@@ -6,9 +6,8 @@ Check the file paths, defaults and allowed values for each setting.
 
 [Server values](#server-values) · [Client values](#client-values)
 
-The server values are per world, in `serverconfig/headinajar-server.toml` inside the world folder. The client values
-are in `config/headinajar-client.toml`, and since 0.8.4 on a screen of their own too: Head in a Jar's **Config** button
-in the mods list, each option named and explained in English or Portuguese. The server values are not on it.
+- **For one world**, edit `serverconfig/headinajar-server.toml` inside that world’s folder.
+- **For your own game**, edit `config/headinajar-client.toml` or open **Mods → Head in a Jar → Config**. Available since 0.8.4, this screen explains the client settings in English or Brazilian Portuguese. Server settings stay in the world folder.
 
 ## Server values
 

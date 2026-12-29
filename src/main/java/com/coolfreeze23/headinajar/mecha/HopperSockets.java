@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Where a module hangs on an animated frame: the socket bones for each slot, by the model's convention. A slot's socket is {@code socket_<part>} (or {@code socket_<part>_l} and {@code _r} for a part on both
- * sides); a module model's top bones are named for where they hang ({@code mount}, or {@code mount_<part>}).
+ * Maps module roots ({@code mount} or {@code mount_<part>}) to frame bones named {@code socket_<part>}. Paired
+ * sockets use the {@code _l} and {@code _r} suffixes.
  */
 public final class HopperSockets {
     private HopperSockets() {

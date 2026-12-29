@@ -17,11 +17,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
- * The employee handbook: every new player is handed one on their first day (once, remembered across deaths and
- * dimensions), and a lost copy is crafted from a book and a Surgical Steel Blend. With Patchouli installed it is the
- * Patchouli book; without it, a plain written book whose pages are translated by each
- * reader's own client. The copy is whatever the loaded recipe makes, so the gift and the recipe can't disagree, and no
- * Patchouli class is ever touched (the Patchouli book is only an item id and a data component).
+ * Give each new player a handbook once, across deaths and dimensions. Copy the loaded replacement recipe so
+ * the first book matches future copies. Resolve Patchouli by registry ID with a written book as fallback.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Handbook {
@@ -54,8 +51,8 @@ public final class Handbook {
     }
 
     /**
-     * Set with the gift for a player who shows no sign of having worked here before (see {@link #veteran}): only they
-     * are eligible for the first-steel hint. A player handed the book before this flag existed never has it.
+     * Set only with the first gift to a player with no earlier career (see {@link #veteran}).
+     * Older players may instead qualify for the steel hint through their saved welcome memo.
      */
     public static final String NEW_EMPLOYEE = "headinajar_new_employee";
 
@@ -68,7 +65,7 @@ public final class Handbook {
         if (kept.getBoolean(GIVEN)) return false;
         ItemStack book = copy(player.server);
         if (book.isEmpty()) return false;
-        boolean carried = carries(player);
+        boolean carried = carries(player, book);
         kept.putBoolean(GIVEN, true);
         if (!carried && !veteran(player)) kept.putBoolean(NEW_EMPLOYEE, true);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
@@ -96,7 +93,10 @@ public final class Handbook {
 
     /** Whether the player carries a handbook already (either edition). */
     public static boolean carries(ServerPlayer player) {
-        ItemStack fresh = copy(player.server);
+        return carries(player, copy(player.server));
+    }
+
+    private static boolean carries(ServerPlayer player, ItemStack fresh) {
         var inventory = player.getInventory();
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack s = inventory.getItem(i);
@@ -108,7 +108,7 @@ public final class Handbook {
 
     /**
      * Signs that a player has worked here before: their head is off (any form but a whole body), or they have earned
-     * any of the company's visible advancements, including Orientation Day.
+     * a company advancement outside the workshop recipe unlocks.
      */
     public static boolean veteran(ServerPlayer player) {
         if (com.coolfreeze23.headinajar.form.FormActions.state(player).form() != com.coolfreeze23.headinajar.form.Form.BODY) return true;

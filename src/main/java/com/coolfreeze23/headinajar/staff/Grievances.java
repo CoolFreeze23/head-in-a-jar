@@ -35,13 +35,10 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Chapter 3's Grievance (Form 66-G) for every kind of staff on the payroll: under 15 morale at two dawns running files
- * one (the stamp and the sigh, a history line, the first-Grievance memo to the employer). Living staff stop work, turn
- * to the nearest solid face within 4 blocks and stand; a plinth head turns away from its facing and stops turning to
- * players; both hold it until morale is back to 40 ("Grievance withdrawn. Form 66-G has been shredded."). A cake that
- * ends one grants Let Them Eat Cake. The Employee Mount's villager is read from its pay record (its 3-day wall-facing is
- * the Grievance); only the bookkeeping is new there. No number of theirs is changed by the Grievance itself. With
- * {@code staff.morale} off there are no grievances.
+ * With morale enabled, two consecutive dawns below 15 morale open Form 66-G. Filing records
+ * the grievance and sends the employer a memo. Workers stop and face a nearby wall. Plinth
+ * heads turn away from players. The grievance closes when morale reaches 40.
+ * A cake that resolves it earns Let Them Eat Cake.
  */
 public final class Grievances {
     /** A grievance ends at this morale (Content). */
@@ -67,12 +64,12 @@ public final class Grievances {
 
     // --- filing --------------------------------------------------------------------------------------------------------
 
-    /** Whether this file's dawn files Form 66-G now. */
+    /** Check eligibility after updating morale and the consecutive low-dawn count. */
     static boolean files(StaffFile f) {
         return enabled() && f != null && f.staff() && !f.career.grievance && f.morale < Band.DISENGAGED_AT && f.lowDawns >= 2;
     }
 
-    /** Files it: the file's side (shared by every kind of staff). */
+    /** Update the shared personnel file before applying the worker or plinth reaction. */
     static void file(Level level, StaffFile f) {
         f.career.grievance = true;
         f.career.grievancesSinceReview++;
@@ -98,7 +95,6 @@ public final class Grievances {
             d.status = "staff.headinajar.status.grievance";
         }
         WorkerPaths.stop(mob);
-        // 0.8.3: a happy ghast's own line ("It is called a happy ghast. That is a job title, not a guarantee.")
         Workforce.sayNow(mob, Component.translatable(com.coolfreeze23.headinajar.airship.Airship.isHappyGhast(mob)
                 ? "staff.headinajar.say.ghast_grievance" : "staff.headinajar.say.grievance"));
         WorkerLooks.changed(mob);
@@ -161,11 +157,7 @@ public final class Grievances {
             return false;
         }
         if (!mob.getNavigation().isDone()) WorkerPaths.stop(mob);
-        Float yaw = WALL.get(mob);
-        if (yaw == null) {
-            yaw = wall(mob);
-            WALL.put(mob, yaw);
-        }
+        float yaw = WALL.computeIfAbsent(mob, Grievances::wall);
         mob.setYRot(yaw);
         mob.setYBodyRot(yaw);
         mob.setYHeadRot(yaw);

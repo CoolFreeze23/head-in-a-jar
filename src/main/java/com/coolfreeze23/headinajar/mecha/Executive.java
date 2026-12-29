@@ -12,10 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import java.util.List;
 
 /**
- * The Executive's own: the premium jingle on the drive key (it does not lift, it delegates), and what its four Gene Port
- * vials show. A press plays {@code drive_jingle} (both gloves tug the lapels, a nod, the vials pulse in turn) with the
- * jingle, and the machine stands still for it; a press while it plays is answered with a line. The vials show each
- * port's serum: filled by its load, coloured by its genes, dimmed while its active gene rests after firing.
+ * The premium jingle holds the Executive still while it plays. The four Gene Port vials show serum load and
+ * colour, and dim while an active gene cools down.
  */
 public final class Executive {
     /** The jingle's moment kind (the low bits of the synced verb time). */
@@ -82,8 +80,6 @@ public final class Executive {
         }
         m.setPortsResting(mask);
     }
-
-    // --- what a vial shows (both sides; the client draws it) ------------------------------------------------------
 
     /** How full port n's vial is, 0 (empty) to 1: its serum's load over a port's capacity. */
     public static float fill(MechaEntity m, int port) {

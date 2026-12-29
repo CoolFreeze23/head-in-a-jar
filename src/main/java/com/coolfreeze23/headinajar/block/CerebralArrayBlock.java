@@ -10,25 +10,24 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The Cerebral Array as a jury box of nine seats, each member in its real jar (0.8.4: three blocks by three); the gauge shows the broth. */
+/** A three-by-three jury box for nine jarred heads. The gauge shows the broth level. */
 public class CerebralArrayBlock extends KitMachineBlock<CerebralArrayBlockEntity> {
     public static final IntegerProperty BROTH = MachineLamp.level("broth");
 
     public CerebralArrayBlock(Properties properties) {
         super(properties, () -> ModRegistry.ARRAY_BE.get(), CerebralArrayBlockEntity::new, CerebralArrayBlockEntity::kitTick,
-                // 0.8.4, at true size: three blocks by three round its own cell (a large collision shape: the cells beside
-                // it collide with it; the four corner cells do not, which the engine does not look at)
+                // The shape reaches the four adjacent cells. The engine skips the diagonals in collision checks.
+                // Placement still needs clearance at all four corners.
                 Block.box(-16, 0, -16, 32, 16, 32),
                 Shapes.or(Block.box(-16, 0, -16, 32, 2, 0), Block.box(-16, 0, 0, 32, 15, 16), Block.box(-16, 0, 16, 32, 32, 32)));
     }
 
-    /** 0.8.4: the jury box at true size stands three blocks by three, centred on its block, and four high. */
+    /** Placement clearance extends one block in each horizontal direction and four blocks up from the base. */
     public static final int REACH = 1, HEIGHT = 4;
 
     /**
-     * 0.8.4: a new Array goes only where its whole box is clear (three by three, four high: every cell replaceable),
-     * and says so when it isn't. One already in a world keeps its place whatever stands round it: the box is drawn
-     * into its neighbours, nothing is broken or dropped.
+     * Check clearance around the base and top only when placing a new Array. Existing Arrays may overlap their
+     * neighbours without breaking them.
      */
     public static boolean roomFor(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
         for (int dy = 0; dy < HEIGHT; dy++) {
@@ -51,7 +50,7 @@ public class CerebralArrayBlock extends KitMachineBlock<CerebralArrayBlockEntity
             return null;
         }
         BlockState placed = super.getStateForPlacement(context);
-        // nor into another machine's drawn box (an Array's jury rows, a Mount's cubicle): those cells hold air
+        // Air can still contain part of a neighbouring Array or Mount. Check its outline too.
         if (placed != null && com.coolfreeze23.headinajar.machine.OversizeReach.crowds(context.getLevel(), context.getClickedPos(), placed)) {
             if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player)
                 com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "array.no_room");

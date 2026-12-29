@@ -16,8 +16,7 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> LINK_LOST = sound("link_lost");
     public static final DeferredHolder<SoundEvent, SoundEvent> LINK_RESTORED = sound("link_restored");
     /** A mecha powering up ends on the company jingle: heard 48 blocks off, like the jingle. */
-    public static final DeferredHolder<SoundEvent, SoundEvent> MECHA_BOOT = SOUNDS.register("mecha_boot",
-            () -> SoundEvent.createFixedRangeEvent(HeadInAJar.id("mecha_boot"), 48));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECHA_BOOT = fixedSound("mecha_boot", 48);
     public static final DeferredHolder<SoundEvent, SoundEvent> GENE_SPLICE = sound("gene_splice");
     public static final DeferredHolder<SoundEvent, SoundEvent> GENE_MUTATION = sound("gene_mutation");
     public static final DeferredHolder<SoundEvent, SoundEvent> ARRAY_MURMUR = sound("array_murmur");
@@ -29,8 +28,7 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> FEEDBACK_DONE = sound("feedback.done");
     public static final DeferredHolder<SoundEvent, SoundEvent> FEEDBACK_WARNING = sound("feedback.warning");
     /** A world alarm is heard 48 blocks off; a personal one is sent to its player only. */
-    public static final DeferredHolder<SoundEvent, SoundEvent> FEEDBACK_DANGER = SOUNDS.register("feedback.danger",
-            () -> SoundEvent.createFixedRangeEvent(HeadInAJar.id("feedback.danger"), 48));
+    public static final DeferredHolder<SoundEvent, SoundEvent> FEEDBACK_DANGER = fixedSound("feedback.danger", 48);
     /** A bare jar tapping what it can't take hold of. */
     public static final DeferredHolder<SoundEvent, SoundEvent> JAR_TINK = sound("jar.tink");
     /** A jar key with no module behind it: bubbles, and a layer of real water under them. */
@@ -39,6 +37,10 @@ public final class ModSounds {
 
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id(name)));
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> fixedSound(String name, int range) {
+        return SOUNDS.register(name, () -> SoundEvent.createFixedRangeEvent(HeadInAJar.id(name), range));
     }
 
     public static void register(IEventBus bus) {

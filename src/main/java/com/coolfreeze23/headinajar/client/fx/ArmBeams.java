@@ -18,30 +18,15 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The arm tools' rays and streams, drawn by every client from what it already has (the synced arm buttons, battery,
- * vent and what a Tractor Beam holds) and, for the arcs, from one memo per jump. Each one leaves from the muzzle on the
- * tool's own model as it was drawn this frame ({@code ModuleLayer} records it; the rest pose's wrist when the machine
- * was not drawn) and lands where the pilot looks, which is where the crosshair is ({@link ArmAim#end}).
- * <ul>
- * <li>Plasma Lance: a thin pilot line, then the beam swells to full width (6 ticks), burns with a boiling texture and a
- * slow width wobble (never a flash), sparks and smoke where it lands; on release it collapses from the muzzle toward
- * the target over 4 ticks.</li>
- * <li>Arc Cannon and Tesla Coil: a jagged arc per jump, white-cored with an amber fringe, each jump 2 ticks after the
- * last, living 4 ticks with one re-roll (every 6 under the photosensitive option); sparks and a ring on each creature.</li>
- * <li>Tractor Beam: three thin teal ribbons twisting in a helix from the emitter to what it holds (one turn per 2 blocks,
- * turning once a second), rings running down it at the grab, unwinding outward and fading at the release.</li>
- * <li>Flamethrower: puffs launched from the nozzle along the aim, glowing amber, cooling through red to grey smoke,
- * slowing and rising so the flame bends up and curls at its end, about 7 blocks out (what it sets alight).</li>
- * <li>Welding Torch: a short blue-white arc from the torch to what it works on, with sparks.</li>
- * </ul>
- * Nothing is done for machines farther than {@link #RANGE}; particles stop at 32 blocks and follow the particle setting;
- * the camera moves only through {@link CameraDesk} (the screen-shake slider, off under the photosensitive option).
+ * Draws the Plasma Lance, Arc Cannon, Tesla Coil, Tractor Beam, Flamethrower and Welding Torch from
+ * synced arm state and arc events. Use the muzzle recorded by {@code ModuleLayer} this frame or the
+ * resting wrist if the model was skipped. {@link ArmAim#end} supplies the pilot's target. Limit
+ * particles to nearby machines and route shake through {@link CameraDesk}.
  */
 public final class ArmBeams {
     /** Tools are drawn and sounded within this many blocks of the camera. */
@@ -65,7 +50,7 @@ public final class ArmBeams {
     private static final Map<MechaEntity, Arm[]> ARMS = new WeakHashMap<>();
 
     /** One jump of an arc, as the memo said. */
-    private record Hop(int mecha, int slot, Vec3 from, Vec3 to, int fromEntity, int toEntity, double start, int seed, int n) {
+    private record Hop(int slot, Vec3 from, Vec3 to, int fromEntity, int toEntity, double start, int seed, int n) {
     }
 
     private static final List<Hop> HOPS = new ArrayList<>();
@@ -120,9 +105,8 @@ public final class ArmBeams {
         if (mc.level == null) return;
         int arg = Math.round(fx.arg());
         int slot = arg % 64, n = arg / 64;
-        int mecha = n == 0 ? fx.entityA() : -1;
         double now = mc.level.getGameTime();
-        HOPS.add(new Hop(mecha, slot, fx.a(), fx.b(), fx.entityA(), fx.entityB(), now, fx.seed() + n * 7919, n));
+        HOPS.add(new Hop(slot, fx.a(), fx.b(), fx.entityA(), fx.entityB(), now, fx.seed() + n * 7919, n));
         Vec3 at = fx.b();
         RandomSource r = mc.level.random;
         // where it lands: sparks, a ring, the crackle of the jump
@@ -186,16 +170,17 @@ public final class ArmBeams {
 
     private static void tickArm(MechaEntity m, int side, MechaModule module, Arm a, double now, Minecraft mc) {
         boolean on = working(m, side, module);
+        boolean audible = !m.isSilent();
         int slot = ArmAim.slot(m, side);
         Vec3 muzzle = muzzle(m, slot, 1, now + 1);
         if (on && (!a.on || a.module != module)) {
             a.onAt = now;
-            if (module == MechaModule.PLASMA_LANCE) play(muzzle, ArmSounds.LANCE_IGNITE.get());
-            if (module == MechaModule.FLAMETHROWER) play(muzzle, ArmSounds.FLAME_IGNITE.get());
+            if (audible && module == MechaModule.PLASMA_LANCE) play(muzzle, ArmSounds.LANCE_IGNITE.get());
+            if (audible && module == MechaModule.FLAMETHROWER) play(muzzle, ArmSounds.FLAME_IGNITE.get());
         }
         if (!on && a.on) {
             a.offAt = now;
-            if (a.module == MechaModule.PLASMA_LANCE) play(muzzle, ArmSounds.LANCE_OUT.get());
+            if (audible && a.module == MechaModule.PLASMA_LANCE) play(muzzle, ArmSounds.LANCE_OUT.get());
         }
         a.on = on;
         a.module = module;
@@ -215,7 +200,7 @@ public final class ArmBeams {
         Object key = m.getId() * 8 + side;
         switch (module) {
             case PLASMA_LANCE -> {
-                SoundLoops.want(key, ArmSounds.LANCE_HUM.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
+                if (audible) SoundLoops.want(key, ArmSounds.LANCE_HUM.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
                 for (int i = 0; i < Comfort.particles(2); i++) {
                     FxParticle s = FxParticle.make(FxParticle.Look.SPARK, end, new Vec3(r.nextGaussian() * 0.12, 0.1 + r.nextDouble() * 0.15, r.nextGaussian() * 0.12));
                     if (s != null) s.color(FLAME).size(0.07f).gravity(0.7f).life(8 + r.nextInt(6)).add();
@@ -225,18 +210,20 @@ public final class ArmBeams {
                 if (m.getFirstPassenger() == mc.player && CameraDesk.trauma() < 0.1f) CameraDesk.shake(0.03f);
             }
             case FLAMETHROWER -> {
-                SoundLoops.want(key, ArmSounds.FLAME_ROAR.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
+                if (audible) SoundLoops.want(key, ArmSounds.FLAME_ROAR.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
                 flame(m, side, muzzle, end, r);
             }
             case WELDING_TORCH -> {
-                SoundLoops.want(key, ArmSounds.WELD_HISS.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
+                if (audible) SoundLoops.want(key, ArmSounds.WELD_HISS.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
                 Vec3 at = weldEnd(pilot, m, muzzle, 1);
                 for (int i = 0; i < Comfort.particles(2); i++) {
                     FxParticle s = FxParticle.make(FxParticle.Look.SPARK, at, new Vec3(r.nextGaussian() * 0.1, 0.06 + r.nextDouble() * 0.12, r.nextGaussian() * 0.1));
                     if (s != null) s.color(WELD_CORE).size(0.05f).gravity(0.8f).life(6 + r.nextInt(6)).add();
                 }
             }
-            case TRACTOR_BEAM -> SoundLoops.want(key, ArmSounds.TRACTOR_HUM.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
+            case TRACTOR_BEAM -> {
+                if (audible) SoundLoops.want(key, ArmSounds.TRACTOR_HUM.get(), SoundSource.NEUTRAL, muzzle, 1, 1);
+            }
             default -> {
             }
         }
@@ -251,9 +238,7 @@ public final class ArmBeams {
         Vec3 dir = end.subtract(nozzle);
         if (dir.lengthSqr() < 1e-4) return;
         dir = dir.normalize();
-        Vec3 p1 = dir.cross(new Vec3(0, 1, 0));
-        if (p1.lengthSqr() < 1e-4) p1 = new Vec3(1, 0, 0);
-        p1 = p1.normalize();
+        Vec3 p1 = perpendicular(dir);
         Vec3 p2 = dir.cross(p1).normalize();
         // the cone slider: 0 a narrow jet, 100 a wide spray (the same cone the server burns within)
         double cone = 0.95 - 0.25 * m.armSlider(side) / 100.0, spread = Math.tan(Math.acos(cone)) * 0.45;
@@ -275,6 +260,12 @@ public final class ArmBeams {
             FxParticle e = FxParticle.make(FxParticle.Look.MOTE, nozzle, dir.scale(0.8).add(r.nextGaussian() * 0.05, 0.05, r.nextGaussian() * 0.05));
             if (e != null) e.color(FLAME).size(0.04f).drag(0.9f).gravity(-0.1f).life(14).add();
         }
+    }
+
+    /** Start the cone or helix on the X axis when aiming nearly straight up or down. */
+    private static Vec3 perpendicular(Vec3 direction) {
+        Vec3 side = direction.cross(new Vec3(0, 1, 0));
+        return side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
     }
 
     /** A puff of lit smoke. */
@@ -334,8 +325,7 @@ public final class ArmBeams {
                 }
             }
         }
-        for (Iterator<Hop> it = HOPS.iterator(); it.hasNext(); ) {
-            Hop h = it.next();
+        for (Hop h : HOPS) {
             double age = now - h.start;
             if (age > ARC_LIFE) continue;
             Entity from = mc.level.getEntity(h.fromEntity), to = h.toEntity >= 0 ? mc.level.getEntity(h.toEntity) : null;
@@ -407,9 +397,7 @@ public final class ArmBeams {
         double length = d.length();
         if (length < 0.2) return;
         Vec3 dir = d.scale(1 / length);
-        Vec3 p1 = dir.cross(new Vec3(0, 1, 0));
-        if (p1.lengthSqr() < 1e-4) p1 = new Vec3(1, 0, 0);
-        p1 = p1.normalize();
+        Vec3 p1 = perpendicular(dir);
         Vec3 p2 = dir.cross(p1).normalize();
         double wide = held != null ? Math.min(1.2, held.getBbWidth()) : 0.6;
         double grow = Mth.clamp((now - a.heldAt) / 4, 0, 1);

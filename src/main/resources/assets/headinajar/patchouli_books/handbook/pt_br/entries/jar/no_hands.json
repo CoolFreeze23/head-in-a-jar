@@ -17,7 +17,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:manipulator_arm",
-      "text": "Minere à metade da velocidade. Cause meio dano. Gaste 200 FE por bloco ou golpe."
+      "text": "Minere à metade da velocidade e cause metade do dano. Gaste 200 FE por bloco ou golpe."
     }
   ]
 }

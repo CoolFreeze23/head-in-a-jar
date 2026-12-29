@@ -6,10 +6,8 @@ Consulte os arquivos, os valores padrão e os limites de cada opção.
 
 [Valores do servidor](#valores-do-servidor) · [Valores do cliente](#valores-do-cliente)
 
-Os valores do servidor são por mundo, em `serverconfig/headinajar-server.toml` dentro da pasta do mundo. Os valores do
-cliente ficam em `config/headinajar-client.toml` e, desde a 0.8.4, também numa tela própria: o botão **Configuração** do
-Head in a Jar na lista de mods, com cada opção nomeada e explicada em português ou inglês. Os valores do servidor não
-estão nela.
+- **Para um mundo**, edite `serverconfig/headinajar-server.toml` dentro da pasta desse mundo.
+- **Para o seu jogo**, edite `config/headinajar-client.toml` ou abra **Mods → Head in a Jar → Configuração**. Disponível desde a versão 0.8.4, essa tela explica as opções do cliente em português do Brasil ou inglês. As opções do servidor ficam na pasta do mundo.
 
 ## Valores do servidor
 

@@ -1,18 +1,16 @@
 package com.coolfreeze23.headinajar.staff;
 
 /**
- * The 0.7.2 moments' hooks on the game bus: the Promotion to the Board, grades and reviews, grievances and strikes. Each
- * part registers its own handlers here (the bus refuses a class with no {@code @SubscribeEvent} methods).
+ * Register the promotion, strike and grievance handlers in the order their holds should run.
  */
 public final class MomentsEvents {
     private MomentsEvents() {
     }
 
-    /** One line in {@code HeadInAJar}. */
     public static void register() {
         Promotion.register();
         RosterPromotion.register();
-        // a striker stands in the ring before anything else holds it (its hold is the first)
+        // A striker with an open grievance goes to the picket line before facing the wall.
         Strikes.register();
         Grievances.register();
     }

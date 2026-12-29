@@ -17,8 +17,8 @@ import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 /**
- * A machine with a screen built on the kit: a {@link MachineBlock} (facing, fluids, menu, drops) that is two cells
- * tall, wears the lamp, ticks on the client for its moving parts, and turns its shapes with its facing.
+ * Adds a lamp, a top cell, rotating shapes and client animation ticks to the menu and fluid handling in
+ * {@link MachineBlock}.
  */
 public abstract class KitMachineBlock<T extends BlockEntity> extends MachineBlock<T> implements TallMachine {
     private final VoxelShape lowerNorth, upperNorth;

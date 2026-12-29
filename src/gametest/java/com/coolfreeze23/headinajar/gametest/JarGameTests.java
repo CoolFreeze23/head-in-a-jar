@@ -32,26 +32,16 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class JarGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);   // standing on the platform floor
 
     private static ServerPlayer player(GameTestHelper h) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-        Vec3 at = h.absoluteVec(Vec3.atBottomCenterOf(FLOOR));
-        player.moveTo(at.x, at.y, at.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer player) {
-        h.getLevel().getServer().getPlayerList().remove(player);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer player) {
-        return FormActions.state(player);
+        return TestPlayers.protectedPlayer(h, FLOOR);
     }
 
     private static void fit(ServerPlayer player, ModuleType... types) {
@@ -116,8 +106,7 @@ public class JarGameTests {
         HeadlessBody body = body(h, owner);
         h.assertFalse(body.interact(thief, InteractionHand.MAIN_HAND).consumesAction(), "a stranger took the body");
         h.assertTrue(state(thief).form() == Form.JAR, "thief changed form");
-        h.getLevel().getServer().getPlayerList().remove(thief);
-        done(h, owner);
+        done(h, thief, owner);
     }
 
     @GameTest(template = "platform")

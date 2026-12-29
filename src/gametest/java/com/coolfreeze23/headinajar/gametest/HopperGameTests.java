@@ -7,7 +7,6 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
-import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.mecha.Hopper;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
 import com.coolfreeze23.headinajar.mecha.HopperNet;
@@ -18,8 +17,6 @@ import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -32,45 +29,26 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** The Hopper on GeckoLib: its synced moments and the clips they choose, the Pogo Protocol, the build, the parachute. */
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.module;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Hopper assembly and boarding, GeckoLib clip selection, Pogo Protocol, parachute deployment and landing. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HopperGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ItemStack module(MechaModule m) {
-        ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
-        MechaModuleItem.setSlider(stack, 50);
-        return stack;
-    }
 
     /** A Hopper with these modules in their slots, owned by {@code owner}, battery full. */
     private static MechaEntity hopper(GameTestHelper h, BlockPos at, UUID owner, MechaModule... mods) {
@@ -388,7 +366,7 @@ public class HopperGameTests {
     /** Every slot of the Hopper resolves to socket bones the shipped model has; each module model hangs by its mount. */
     @GameTest(template = "platform")
     public static void modulesResolveToSockets(GameTestHelper h) {
-        Set<String> bones = bones("hopper");
+        Set<String> bones = EntityModelAssets.bones("mecha/hopper");
         MechaFrame frame = MechaFrame.HOPPER;
         for (int i = 0; i < frame.totalSlots(); i++) {
             var sockets = HopperSockets.sockets(frame, i);
@@ -400,24 +378,13 @@ public class HopperGameTests {
         }
         String[][] modules = {{"drill", "ARM"}, {"jump_jets", "BACK"}, {"hydraulic_legs", "LEGS"}};
         for (String[] mod : modules) {
-            Set<String> mounts = bones("module/" + mod[0]);
+            Set<String> mounts = EntityModelAssets.bones("mecha/module/" + mod[0]);
             int slot = frame.firstIndex(MechaModule.Slot.valueOf(mod[1]));
             for (String s : HopperSockets.sockets(frame, slot)) {
                 h.assertTrue(mounts.contains(HopperSockets.mountOf(s)), mod[0] + " has no " + HopperSockets.mountOf(s) + " for " + s);
             }
         }
         h.succeed();
-    }
-
-    private static Set<String> bones(String model) {
-        Set<String> out = new HashSet<>();
-        var in = HopperGameTests.class.getResourceAsStream("/assets/headinajar/geo/entity/mecha/" + model + ".geo.json");
-        if (in == null) throw new AssertionError("no model " + model);
-        JsonObject geo = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-        for (var b : geo.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones")) {
-            out.add(b.getAsJsonObject().get("name").getAsString());
-        }
-        return out;
     }
 
     /** A Hopper as the previous version saved it (no new keys) loads with its modules, battery, heat and owner. */

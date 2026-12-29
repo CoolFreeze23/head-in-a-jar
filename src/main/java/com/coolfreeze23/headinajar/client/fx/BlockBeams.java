@@ -17,10 +17,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * Beams that belong to blocks, drawn from state the block's update tag already carries: the arc between linked Tesla
- * Nodes (with a bead running from sender to receiver while power flows) and a guardian turret's lock beam. They are
- * drawn in the kit's own pass with their own culling box, so a beam is never cut because one block is off screen or
- * hidden by a culling mod; the turret's render box covers its beam as well.
+ * Draws Tesla connections and guardian turret beams from synced block state. Cull each beam
+ * independently of its endpoints. A moving bead indicates the direction of power flow.
  */
 public final class BlockBeams {
     private static final Set<BlockEntity> LOADED = Collections.newSetFromMap(new WeakHashMap<>());
@@ -34,6 +32,9 @@ public final class BlockBeams {
     public static void unloaded(BlockEntity be) {
         LOADED.remove(be);
     }
+
+    // The coil hum and the arc request separate loops from the same node in one tick.
+    private record ArcKey(PowerBlockEntities.TeslaNode node) {}
 
     static Vec3 teslaTip(net.minecraft.core.BlockPos pos) {
         return Vec3.atCenterOf(pos).add(0, 0.42, 0);
@@ -54,7 +55,7 @@ public final class BlockBeams {
             if (be instanceof PowerBlockEntities.TeslaNode node && node.target() != null && node.linkedOnClient()) {
                 Vec3 a = teslaTip(node.getBlockPos()), b = teslaTip(node.target());
                 Vec3 mid = a.add(b).scale(0.5);
-                SoundLoops.want(node, FxSounds.TESLA_ARC.get(), SoundSource.BLOCKS, mid, node.flowing() ? 1f : 0.35f, node.flowing() ? 1f : 0.85f);
+                SoundLoops.want(new ArcKey(node), FxSounds.TESLA_ARC.get(), SoundSource.BLOCKS, mid, node.flowing() ? 1f : 0.35f, node.flowing() ? 1f : 0.85f);
                 if (node.flowing() && now % 8 == (node.getBlockPos().asLong() & 7)) {
                     for (Vec3 tip : new Vec3[]{a, b}) {
                         FxParticle s = FxParticle.make(FxParticle.Look.SPARK, tip, new Vec3((Math.random() - 0.5) * 0.15, 0.12, (Math.random() - 0.5) * 0.15));
@@ -111,9 +112,10 @@ public final class BlockBeams {
         int r = 64 + (int) (p2 * 191), g = 32 + (int) (p2 * 191), b = 128 - (int) (p2 * 64);
         Vec3[] pts = {from, from.lerp(to, 0.5), to};
         float scroll = (now + f.partialTick()) * 0.05f * (1 + progress);
-        guardianStrip(f, pts, (r << 16) | (g << 8) | b, 0.2f, scroll);
+        int beamColor = (r << 16) | (g << 8) | b;
+        guardianStrip(f, pts, beamColor, 0.2f, scroll);
         // and a faint glowing core so it reads at night
-        Beams.ribbon(f, pts, new Beams.Ribbon(FxColors.SCAN, (r << 16) | (g << 8) | b, 0.05f, 0.05f, 0.35f + 0.3f * progress, scroll), null);
+        Beams.ribbon(f, pts, new Beams.Ribbon(FxColors.SCAN, beamColor, 0.05f, 0.05f, 0.35f + 0.3f * progress, scroll), null);
         // brackets closing on the target over the lock: amber, then steady red for the last 10 ticks (never blinking)
         if (now % 4 == 0) {
             FxParticle ring = FxParticle.make(FxParticle.Look.RING, to, Vec3.ZERO);
@@ -131,9 +133,10 @@ public final class BlockBeams {
         for (int i = 0; i + 1 < pts.length; i++) {
             Vec3 p0 = pts[i].subtract(f.camera()), p1 = pts[i + 1].subtract(f.camera());
             double seg = p0.distanceTo(p1);
-            double dist = p0.add(p1).scale(0.5).length();
+            Vec3 midpoint = p0.add(p1).scale(0.5);
+            double dist = midpoint.length();
             float w = Math.max(width, (float) dist * Beams.MIN_WIDTH_PER_BLOCK * 2) / 2;
-            Vec3 s = p1.subtract(p0).cross(p0.add(p1).scale(0.5));
+            Vec3 s = p1.subtract(p0).cross(midpoint);
             if (s.lengthSqr() < 1e-9) continue;
             s = s.normalize().scale(w);
             float v0 = along * 0.5f - scroll, v1 = (float) (along + seg) * 0.5f - scroll;

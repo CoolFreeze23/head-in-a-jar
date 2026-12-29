@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "As a jar, plug in.$(br)Scroll for face.$(br)Keys 1–9 → 1–15$(br)0 off$(br)$(k:key.headinajar.ability) Pulse$(br)$(k:key.sneak) + $(k:key.headinajar.jar_menu) Unplug$(br2)Zombie pulses at 1 Hz. Villager ramps in 8 steps. Enderman needs eye contact."
+      "text": "As a jar, plug in.$(br)Scroll to pick a side.$(br)Keys 1–9 → 1–15$(br)0 off$(br)$(k:key.headinajar.ability) Pulse$(br)$(k:key.sneak) + $(k:key.headinajar.jar_menu) Unplug$(br2)Zombie pulses at 1 Hz. Villager ramps in 8 steps. Enderman needs eye contact."
     }
   ]
 }

@@ -130,10 +130,8 @@ public final class PrintCatalogue {
     }
 
     /**
-     * Everything about the template itself, in the order the printer reads it: the licence, a fraction at all, its
-     * quality, a player, a boss, a thick hide, a golem or spirit, a creature that is all head, a species this world does
-     * not have, too tall, too wide, then whether the species has a class. The doorstep's water is the booth's own check
-     * ({@link #needsWater}).
+     * Return the first refusal for this template or the approved species and material cost.
+     * The booth checks the doorstep separately with {@link #needsWater}.
      */
     public static Verdict model(ItemStack template, boolean licensed) {
         if (!licensed) return Verdict.no(null, 0, "printer.not_licensed");
@@ -144,14 +142,12 @@ public final class PrintCatalogue {
         if (com.coolfreeze23.headinajar.heritage.FossilRecord.fossil(template)) return Verdict.no(type, quality, "printer.fossil");
         if (quality < MIN_QUALITY) return Verdict.no(type, quality, "printer.poor", quality);
         if (type == EntityType.PLAYER) return Verdict.no(type, quality, "printer.player");
-        if (type != null) {
-            if (type == EntityType.ENDER_DRAGON || type == EntityType.WITHER || type.is(Tags.EntityTypes.BOSSES)) return Verdict.no(type, quality, "printer.boss");
-            if (type.is(BloodType.THICK_HIDE)) return Verdict.no(type, quality, "printer.licence");
-            BloodType blood = BloodType.of(type);
-            if (blood == BloodType.OIL || blood == BloodType.ECTO) return Verdict.no(type, quality, "printer.facilities");
-            if (type.is(SawTable.HEAD_ONLY)) return Verdict.no(type, quality, "printer.all_head", type.getDescription());
-        }
         if (type == null) return Verdict.no(null, quality, "lab.sequencer.unreadable");
+        if (type == EntityType.ENDER_DRAGON || type == EntityType.WITHER || type.is(Tags.EntityTypes.BOSSES)) return Verdict.no(type, quality, "printer.boss");
+        if (type.is(BloodType.THICK_HIDE)) return Verdict.no(type, quality, "printer.licence");
+        BloodType blood = BloodType.of(type);
+        if (blood == BloodType.OIL || blood == BloodType.ECTO) return Verdict.no(type, quality, "printer.facilities");
+        if (type.is(SawTable.HEAD_ONLY)) return Verdict.no(type, quality, "printer.all_head", type.getDescription());
         // 0.8.2: the sniffer is the one creature the company cannot print: it comes out of the ground
         if (type == EntityType.SNIFFER) return Verdict.no(type, quality, ANTIQUE);
         EntityDimensions box = type.getDimensions();

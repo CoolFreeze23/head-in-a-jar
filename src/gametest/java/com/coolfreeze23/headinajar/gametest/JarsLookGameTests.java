@@ -15,9 +15,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 0.8.3, the jars and the Cradle: the rules under the looks (the looks themselves are proven on boards and films).
- * They run without the supplier: the Cradle reads the therapy's key whoever writes it, and a tear's tag is a question
- * about the item alone. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Cradle therapy stages and donor tags on tears. These checks read synced data without requiring
+ * the supplier. In-game captures cover the rendering separately.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -40,7 +39,7 @@ public class JarsLookGameTests {
     public static void theCradleReadsTheTherapysStage(GameTestHelper h) {
         h.setBlock(AT, ModRegistry.CRADLE.get());
         if (!(h.getBlockEntity(AT) instanceof LifeSupportCradleBlockEntity c)) {
-            h.fail("no Cradle");
+            h.fail("missing Life Support Cradle block entity at " + AT);
             return;
         }
         long now = h.getLevel().getGameTime();

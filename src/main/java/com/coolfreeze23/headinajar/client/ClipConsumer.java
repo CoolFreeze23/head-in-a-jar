@@ -3,15 +3,12 @@ package com.coolfreeze23.headinajar.client;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 /**
- * Draws only the part of a model below (or above) a horizontal plane, by cutting each quad as it is drawn: real
- * geometry, so it survives batching, Sodium and Iris; nothing scaled, no shader, no scissor. The plane is a height in
- * the space the vertices arrive in (a block entity renderer's camera-relative world, where horizontal stays
- * horizontal). Quads come as four vertices through the one-call {@code addVertex}; a quad wholly on the kept side goes
- * straight on, one wholly on the other side is dropped, and one across the plane keeps 3 to 5 corners, sent on as one
- * or two quads. Nothing is allocated per vertex: the corners are held in small arrays.
+ * Clips incoming quads against a horizontal plane in camera-relative world space. A crossing quad leaves
+ * three to five corners, emitted as one or two quads. Reuse the corner arrays for every vertex. Callers
+ * must supply complete quads through the single-call {@code addVertex} overload.
  */
 public final class ClipConsumer implements VertexConsumer {
-    private static final int F = 9; // x y z u v nx ny nz, then the height above the kept side's edge
+    private static final int F = 9; // x y z u v nx ny nz, then signed distance (nonnegative on the kept side)
     private final VertexConsumer out;
     private final float plane;
     private final boolean keepBelow;
@@ -65,9 +62,10 @@ public final class ClipConsumer implements VertexConsumer {
             int j = (i + 1) % 4;
             float da = in[i * F + 8], db = in[j * F + 8];
             if (da >= 0) copy(i, k++);
-            if (da >= 0 != db >= 0) lerp(i, j, da / (da - db), k++);
+            if ((da >= 0) != (db >= 0)) lerp(i, j, da / (da - db), k++);
         }
         if (k < 3) return;
+        // Repeat the final corner of each triangle to keep the output in quads.
         emit(kept, keptInts, 0);
         emit(kept, keptInts, 1);
         emit(kept, keptInts, 2);

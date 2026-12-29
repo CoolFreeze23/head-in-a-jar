@@ -17,7 +17,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +41,7 @@ public final class LabMachines {
     // --- Centrifuge ----------------------------------------------------------------------------------
 
     /**
-     * Spins a Blood Sample into a DNA Fraction (same creature and quality) and a Plasma Vial. 3,000 FE over 8 s. A
+     * Spins a Blood Sample into a DNA Fraction (same creature and quality) and a Plasma Vial. 3,040 FE over 8 s. A
      * Fossilised Sample (0.8.2) spins into a fossil fraction of a creature fitting its site and its glass back, 3,000 FE
      * over 12 s; its creature is chosen as the spin starts, for the team of whoever last opened the machine (else the
      * fossil's finder's).
@@ -418,13 +417,18 @@ public final class LabMachines {
         }
 
         public static int correct(int seed, int encoded) {
+            return Integer.bitCount(correctMask(seed, encoded));
+        }
+
+        /** Bit i records whether the player called base i correctly, before any module bonus. */
+        private static int correctMask(int seed, int encoded) {
             int[] want = bases(seed);
-            int n = 0;
+            int mask = 0;
             for (int i = 0; i < BASES; i++) {
-                if ((encoded & 3) == want[i]) n++;
+                if ((encoded & 3) == want[i]) mask |= 1 << i;
                 encoded >>= 2;
             }
-            return n;
+            return mask;
         }
 
         @Override
@@ -475,14 +479,9 @@ public final class LabMachines {
             if (id >= CALL && id < CALL + (1 << 24)) {
                 if (!spend(COST)) return refuse(player, "lab.no_power", COST, Component.translatable("block.headinajar.galvanic_pile"));
                 // the register rings up the calls: one slot each, right or wrong (the seed is drawn again by the read)
-                int[] want = bases(seed);
-                int mask = 0, encoded = id - CALL;
-                for (int i = 0; i < BASES; i++) {
-                    if ((encoded & 3) == want[i]) mask |= 1 << i;
-                    encoded >>= 2;
-                }
+                int mask = correctMask(seed, id - CALL);
                 kit.event(EV_TALLY, mask);
-                int right = correct(seed, id - CALL);
+                int right = Integer.bitCount(mask);
                 // a jar with a Cortex Coprocessor gets one miscall forgiven
                 if (com.coolfreeze23.headinajar.form.FormActions.state(player).has(com.coolfreeze23.headinajar.module.ModuleType.CORTEX_COPROCESSOR)) {
                     right = Math.min(BASES, right + 1);
@@ -598,9 +597,7 @@ public final class LabMachines {
 
         @Override
         public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            CompoundTag tag = kit.syncTag();
-            tag.putBoolean("Synced", true);
-            return tag;
+            return kit.nonEmptySyncTag();
         }
 
         @Override
@@ -692,7 +689,7 @@ public final class LabMachines {
 
     /**
      * Splices up to three library genes (at least Draft, 30%) into a Serum Cassette. Takes Bio-Gel, a glass bottle and an
-     * optional catalyst; 20,000 FE over 60 s. The screen shows stability and mutation odds before you commit.
+     * optional catalyst at 17 FE per tick for 60 seconds. The screen shows stability and mutation odds before you commit.
      */
     public static class Splicer extends LabMachine implements com.coolfreeze23.headinajar.machine.KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity {
         public static final int TICKS = 1200, FE_PER_TICK = 17, MAX_LOAD = Genetics.Target.MECHA.loadCap;
@@ -946,8 +943,8 @@ public final class LabMachines {
 
         /** The catalyst's bonus, plus up to 10 for a Cleric on staff. */
         private int catalyst() {
-            int clerk = level == null ? 0 : Math.round(10 * HeadJobs.staff(level, worldPosition, "cleric"));
-            return Genetics.catalystBonus(items.getStackInSlot(SLOT_CATALYST)) + clerk;
+            int clericBonus = level == null ? 0 : Math.round(10 * HeadJobs.staff(level, worldPosition, "cleric"));
+            return Genetics.catalystBonus(items.getStackInSlot(SLOT_CATALYST)) + clericBonus;
         }
 
         private void refresh() {
@@ -1113,7 +1110,7 @@ public final class LabMachines {
          */
         public boolean start(ServerPlayer player) {
             if (patient != null) return refuse(player, "lab.rig.busy");
-            if (!ready(player)) return false;
+            if (readySerum(player) == null) return false;
             patient = player.getUUID();
             patientAt = player.position();
             shotAt = level.getGameTime();
@@ -1123,13 +1120,23 @@ public final class LabMachines {
             return true;
         }
 
-        /** What may stop a shot before it starts (a refusal each). */
-        private boolean ready(ServerPlayer player) {
+        /** Check again at the jab because the player, cassette or charge may have changed since the button press. */
+        private Serum readySerum(ServerPlayer player) {
             Form form = player.getData(ModRegistry.JAR_STATE).form();
-            if (form != Form.BODY && form != Form.LINKED) return refuse(player, "lab.rig.needs_body");
-            if (Serum.of(items.getStackInSlot(0)).isEmpty()) return refuse(player, "lab.rig.empty", Component.translatable("item.headinajar.serum_cassette"));
-            if (energy.getEnergyStored() < COST) return refuse(player, "lab.no_power", COST, Component.translatable("block.headinajar.galvanic_pile"));
-            return true;
+            if (form != Form.BODY && form != Form.LINKED) {
+                refuse(player, "lab.rig.needs_body");
+                return null;
+            }
+            var serum = Serum.of(items.getStackInSlot(0));
+            if (serum.isEmpty()) {
+                refuse(player, "lab.rig.empty", Component.translatable("item.headinajar.serum_cassette"));
+                return null;
+            }
+            if (energy.getEnergyStored() < COST) {
+                refuse(player, "lab.no_power", COST, Component.translatable("block.headinajar.galvanic_pile"));
+                return null;
+            }
+            return serum.get();
         }
 
         /** The show's server side: the patient checked every tick; the shot at {@link #JAB}; the lamp, the globe, the counter. */
@@ -1146,7 +1153,7 @@ public final class LabMachines {
                     rig.patient = null;
                 } else if (now - rig.shotAt >= JAB) {
                     rig.patient = null;
-                    Genetics.Result r = rig.ready(player) ? rig.inject(player) : null;
+                    Genetics.Result r = rig.inject(player);
                     if (r == null || r == Genetics.Result.FULL || r == Genetics.Result.TOO_HEAVY) {
                         // refused at the jab (full, too heavy, no power): nothing went in, so the needle withdraws as a
                         // called-off shot does, rather than playing a body's rejection; the refusal line said why
@@ -1221,9 +1228,7 @@ public final class LabMachines {
 
         @Override
         public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            CompoundTag tag = kit.syncTag();
-            tag.putBoolean("Synced", true);
-            return tag;
+            return kit.nonEmptySyncTag();
         }
 
         @Override
@@ -1266,23 +1271,11 @@ public final class LabMachines {
             return com.coolfreeze23.headinajar.client.MachineAnimations.now(this);
         }
 
-        /** The shot itself, at the jab (what Inject did at once before the show). */
+        /** Apply the shot at the jab. A failed readiness check spends nothing. */
         public Genetics.Result inject(ServerPlayer player) {
-            Form form = player.getData(ModRegistry.JAR_STATE).form();
-            if (form != Form.BODY && form != Form.LINKED) {
-                refuse(player, "lab.rig.needs_body");
-                return null;
-            }
-            var serum = Serum.of(items.getStackInSlot(0));
-            if (serum.isEmpty()) {
-                refuse(player, "lab.rig.empty", Component.translatable("item.headinajar.serum_cassette"));
-                return null;
-            }
-            if (energy.getEnergyStored() < COST) {
-                refuse(player, "lab.no_power", COST, Component.translatable("block.headinajar.galvanic_pile"));
-                return null;
-            }
-            Genetics.Result result = Genetics.inject(player, serum.get(), Genetics.Target.BODY, player.getRandom());
+            Serum serum = readySerum(player);
+            if (serum == null) return null;
+            Genetics.Result result = Genetics.inject(player, serum, Genetics.Target.BODY, player.getRandom());
             if (result == Genetics.Result.FULL || result == Genetics.Result.TOO_HEAVY) {
                 refuse(player, result == Genetics.Result.FULL ? "lab.rig.full" : "lab.rig.too_heavy");
                 return result;
@@ -1290,7 +1283,7 @@ public final class LabMachines {
             GeneticsItems.SerumItem.report(player, result);
             // the screen hides the action bar: say it over the screen too
             tell(player, Component.translatable("message.headinajar.inject." + result.name().toLowerCase(java.util.Locale.ROOT)));
-            if (result == Genetics.Result.OK || result == Genetics.Result.MUTATED) GeneticsItems.SerumItem.injected(player, serum.get(), player);
+            if (result == Genetics.Result.OK || result == Genetics.Result.MUTATED) GeneticsItems.SerumItem.injected(player, serum, player);
             spend(COST);
             items.extractItem(0, 1, false);
             com.coolfreeze23.headinajar.form.FormActions.give(player, new ItemStack(Items.GLASS_BOTTLE));

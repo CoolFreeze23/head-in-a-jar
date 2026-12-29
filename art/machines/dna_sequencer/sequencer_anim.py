@@ -187,7 +187,7 @@ def auto_beats(rate_of_tick, start=0):
     brown-out, 0 holding). Progress advances by it each tick; a beat fires on the tick progress crosses CALLS[i], and
     each beat then plays at full speed on the wall clock: in a brown-out the ringing comes further apart, it never
     slows down (M5). Returns (tick, call index) for each beat and the tick the read ends."""
-    p, t, beats, end = 0.0, start, [], None
+    p, t, beats = 0.0, start, []
     while p < 200 and t < start + 2000:
         q = p + rate_of_tick(t)
         for i, c in enumerate(CALLS):

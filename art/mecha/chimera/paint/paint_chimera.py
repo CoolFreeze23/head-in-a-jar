@@ -116,7 +116,6 @@ def dough(cube):
     faces and the upper rows, peach (f4) through the middle, a bone-1 fold along the foot of each face (where the
     lobe tucks under or meets the bars), bone 0 only on undersides. Every face is calm: no glints, no stipple."""
     for f in S.faces(cube):
-        top = S.cubes[cube]['frm'][1] + S.cubes[cube]['h']
         for c, r in f.each():
             x, y, z = f.world(c, r)
             if f.side == 'up':

@@ -18,16 +18,14 @@ import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
- * Goggles worn in a Curios head slot by an older version. Goggles count only on the jar, so no head slot is offered
- * for them any more, and Curios hands back whatever sat in a slot it no longer has: on the player's next tick, into the
- * inventory, dropping what does not fit at the player's feet, where a bare jar cannot pick it up and it would despawn.
- * So the hand-back is run here, as the player logs in: what fits goes into the inventory as Curios puts it, what does
- * not goes into the Ender Chest, and only what fits in neither is dropped, and then it never despawns. The player is
- * told where their goggles went. A creative player whose inventory is still full leaves the dropped goggles lying
- * (vanilla destroys whatever such a player touches and has no room for), so they wait at the feet in every game mode.
+ * Recover goggles from the retired Curios head slot on login, before Curios returns them on the next tick.
+ * A bare jar cannot pick up overflow drops. Try the Ender Chest first, keep any remaining drops alive,
+ * and tell the player where each kind of goggles went.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class OldHeadSlot {
@@ -39,7 +37,8 @@ public final class OldHeadSlot {
     /** Marks an item dropped by a hand-back: it never despawns, and a touch that would destroy it does not pick it up. */
     public static final String KEPT = HeadInAJar.MOD_ID + ":handed_back";
     /** Goggles put in the Ender Chest, and dropped, during the current hand-back. */
-    private static final Map<Item, Integer> TO_CHEST = new LinkedHashMap<>(), TO_FLOOR = new LinkedHashMap<>();
+    private static final Set<Item> TO_CHEST = new LinkedHashSet<>();
+    private static final Set<Item> TO_FLOOR = new LinkedHashSet<>();
 
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
@@ -65,8 +64,8 @@ public final class OldHeadSlot {
         goggles(player.getInventory()).forEach((item, count) -> {
             if (count > before.getOrDefault(item, 0)) tell(player, "inventory", item);
         });
-        TO_CHEST.keySet().forEach(item -> tell(player, "ender_chest", item));
-        TO_FLOOR.keySet().forEach(item -> tell(player, "floor", item));
+        TO_CHEST.forEach(item -> tell(player, "ender_chest", item));
+        TO_FLOOR.forEach(item -> tell(player, "floor", item));
         TO_CHEST.clear();
         TO_FLOOR.clear();
     }
@@ -77,7 +76,7 @@ public final class OldHeadSlot {
         if (player == null || !(event.getEntity() instanceof ItemEntity drop) || event.getLevel() != player.level()) return;
         ItemStack stack = drop.getItem().copy();
         ItemStack rest = player.getEnderChestInventory().addItem(stack.copy());
-        if (stack.getItem() instanceof RelayGogglesItem && rest.getCount() < stack.getCount()) TO_CHEST.merge(stack.getItem(), 1, Integer::sum);
+        if (stack.getItem() instanceof RelayGogglesItem && rest.getCount() < stack.getCount()) TO_CHEST.add(stack.getItem());
         if (rest.isEmpty()) {
             event.setCanceled(true);
             return;
@@ -85,7 +84,7 @@ public final class OldHeadSlot {
         drop.setItem(rest);
         drop.setUnlimitedLifetime();
         drop.getPersistentData().putBoolean(KEPT, true);
-        if (rest.getItem() instanceof RelayGogglesItem) TO_FLOOR.merge(rest.getItem(), 1, Integer::sum);
+        if (rest.getItem() instanceof RelayGogglesItem) TO_FLOOR.add(rest.getItem());
     }
 
     /**

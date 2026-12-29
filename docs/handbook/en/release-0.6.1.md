@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Placed heads go to work. Ring one and it talks; give it lunch and it does a desk job. Any head can keep watch from a
-Turret Pedestal, and every head gives a little blood once a day.
+Ring a head’s bell to hear it talk. Give it lunch to start a desk job. Any head can keep watch from a Turret Pedestal, and every head can give a little blood once a day.
 
 <img src="../../images/heads_rung.gif" width="600" alt="Walking along a row of placed heads on a stone ledge and ringing each with an empty hand: a chicken, a cow, a creeper, a blaze and a ghast in turn say a line over the jar (&quot;Moo. Is there a canteen?&quot;, the ghast &quot;Ooooooh. It is a snug fit.&quot;), and Jade gives each one's title: Timekeeper, Canteen Supervisor, Demolition (Probationary), Heating, Grief Counsellor">
 
@@ -44,8 +43,7 @@ Turret Pedestal, and every head gives a little blood once a day.
 
 ## Updating
 
-- Worlds from 0.6.0 load as they are. A trophy head does nothing new until it is fed or rung, except that a Leech
-  Jar beside it now draws it once a day.
+- Worlds from 0.6.0 still load. Trophy heads wait for you to ring the bell or serve lunch. A nearby Leech Jar can draw a sample once a day even before then.
 - A 0.6.1 game can join a 0.6.0 server; a 0.6.0 game cannot join a 0.6.1 server (new sounds). Update both.
 
 <details><summary>Full details</summary>

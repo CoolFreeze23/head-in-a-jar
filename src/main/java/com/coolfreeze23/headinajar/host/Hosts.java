@@ -14,10 +14,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -80,7 +78,8 @@ public final class Hosts {
     public static Map<ResourceLocation, Vec3> necks() {
         Map<ResourceLocation, Vec3> out = new HashMap<>();
         definitions.forEach((id, def) -> {
-            if (def.neckOffset() != null) out.put(id, def.neckOffset());
+            Vec3 offset = def.neckOffset();
+            if (offset != null) out.put(id, offset);
         });
         return out;
     }
@@ -101,7 +100,13 @@ public final class Hosts {
             if (small != null) return small.scale(host instanceof LivingEntity l ? l.getScale() : 1);
         }
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(host.getType());
-        Vec3 offset = host.level().isClientSide ? clientNecks.get(id) : definitions.get(id) == null ? null : definitions.get(id).neckOffset();
+        Vec3 offset;
+        if (host.level().isClientSide) {
+            offset = clientNecks.get(id);
+        } else {
+            HostDefinition def = definitions.get(id);
+            offset = def == null ? null : def.neckOffset();
+        }
         if (offset != null) return offset.scale(host instanceof LivingEntity l ? l.getScale() : 1);
         // default: humanoid-tall mobs carry the jar where the head was; others on top, a little forward
         float h = host.getBbHeight(), w = host.getBbWidth();

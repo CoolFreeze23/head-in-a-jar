@@ -16,17 +16,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 /**
- * The Kite, the company's air courier, on the server: its takeoff (a crouch, then the wings' first down-stroke lifts it
- * off at the takeoff clip's push), the climb the pilot holds (synced, so every client beats the wings to it), and the
- * Talon Lift on the drive key.
- * <p>
- * The Talon Lift takes creatures only. A press in the air picks the nearest creature just below and a little ahead,
- * under the weight limit; the talons close on it at the grab clip's tick 10 and from then on it hangs from the cargo
- * point under the hips, put there every tick after its own tick (never by a saved no-gravity flag, so whatever ends the
- * hold leaves a creature that simply falls). A press while carrying lets it go on the drop clip's tick 1. A carried
- * creature that touches the ground is set down there; one that snags on a block is let go. Every refused press plays the
- * refused grab (the talons snap shut on air and the machine shrugs) and says why. Every way out ends the hold: the
- * pilot leaving, the machine's death or removal, the load going away, venting or a flat battery.
+ * Syncs takeoff and climb with wing motion. Talon Lift targets a creature below and ahead of the Kite. After
+ * the grab, position the load under the hips after its own tick so gravity still works on release.
+ *
+ * <p>Release on pilot input, ground contact, obstruction, loss of power, venting or the removal of a
+ * participant.
  */
 public final class Kite {
     /** Server: which machine carries which load (looked up after each entity's own tick). */
@@ -100,8 +94,6 @@ public final class Kite {
         return t >= 0 && t < length((int) (lift & 3)) ? t : -1;
     }
 
-    // --- takeoff and climb ---------------------------------------------------------------------------------------
-
     /**
      * Whether the wings may lift the machine this tick (both sides: the pilot's client moves it). In the air always; on
      * the ground only once a takeoff's crouch has reached its push, so the machine leaves the ground on the clip's tick 8.
@@ -111,8 +103,6 @@ public final class Kite {
         long at = m.takeoffAt();
         return at >= 0 && m.level().getGameTime() - at >= TAKEOFF_PUSH;
     }
-
-    // --- the drive key ------------------------------------------------------------------------------------------
 
     /** The pilot pressed (true) or let go of the drive key. Only the press acts, and every press answers. */
     public static void input(ServerPlayer pilot, boolean held) {
@@ -202,8 +192,6 @@ public final class Kite {
         return null;
     }
 
-    // --- every server tick ----------------------------------------------------------------------------------------
-
     public static void serverTick(MechaEntity m) {
         if (!talons(m)) return;
         long now = m.level().getGameTime();
@@ -239,8 +227,7 @@ public final class Kite {
         }
         if (m.heldId() < 0) return;
         Entity load = m.level().getEntity(m.heldId());
-        if (load == null || !load.isAlive() || load.isRemoved() || load.level() != m.level() || pilot == null || load.isPassenger()
-                || load.distanceToSqr(m) > 64 || m.isDeadOrDying()) {
+        if (Bulwark.lostLoad(m, pilot, load)) {
             release(m, null);
             return;
         }
@@ -328,8 +315,6 @@ public final class Kite {
         load.hurtMarked = true;
     }
 
-    // --- where the load is ----------------------------------------------------------------------------------------
-
     /**
      * Where the load's feet go at {@code now}: drawn up from where it stood to hang under the hips over the grab's ticks
      * 10-13, its top at the cargo point, and there while carried. Shared by the server (which owns it) and every client
@@ -359,19 +344,6 @@ public final class Kite {
 
     /** Puts the load there, facing the way the machine flies, still and not falling. */
     public static void place(MechaEntity m, Entity load, Vec3 at) {
-        float yaw = m.yBodyRot;
-        load.setDeltaMovement(Vec3.ZERO);
-        load.fallDistance = 0;
-        if (load instanceof ServerPlayer sp && sp.connection != null) {
-            sp.teleportTo(at.x, at.y, at.z);
-        } else {
-            load.setPos(at.x, at.y, at.z);
-            load.setYRot(yaw);
-            if (load instanceof LivingEntity living) {
-                living.yBodyRot = yaw;
-                living.yHeadRot = yaw;
-            }
-        }
-        if (load instanceof Mob mob && !mob.level().isClientSide) mob.getNavigation().stop();
+        Bulwark.holdAt(load, at, m.yBodyRot);
     }
 }

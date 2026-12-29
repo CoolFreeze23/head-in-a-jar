@@ -7,9 +7,9 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
- * The arm tools' sounds, a hot frame cooling and a damaged one sparking. Every file carries its own loudness: played
- * at volume 1.0, pitch per play from {@link #pitch}. Files and subtitles are in sounds.json (tools/gen_p34_arms.py);
- * recipes in tools/snd/recipes_arms.py. Loops are played by the client for as long as the tool works.
+ * Arm tools, cooling and damage cues. The files set loudness, {@link #pitch} varies playback pitch and the
+ * client controls loops. See tools/gen_p34_arms.py for event definitions and tools/snd/recipes_arms.py for
+ * sound recipes.
  */
 public final class ArmSounds {
     /** At the press: the Arc Cannon's capacitor (its shot follows at the recoil's contact). */

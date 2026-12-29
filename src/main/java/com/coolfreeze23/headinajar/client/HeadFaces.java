@@ -11,15 +11,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * A mob's face at a specimen jar's own pixel size: the front of its head part, read from its texture and averaged
- * down to {@link #SIZE} x {@link #SIZE} texels, so a 3 px face is three real texels wide (nothing scaled below the
- * block's own pixel). Made once per texture, kept as a small texture of its own.
+ * Samples the front of a mob's head into a cached {@link #SIZE}-pixel square. Average the source texels
+ * so each pixel on the specimen jar corresponds to one texture pixel.
  */
 public final class HeadFaces {
     /** Texels across (and pixels drawn): the jar's glass is 4 px, the face sits inside it. */
     public static final int SIZE = 3;
     /** The face as read ({@link #OPEN}), with its eye row shut ({@link #SHUT}), and with its eyes turned aside ({@link #ASIDE}). */
     public static final int OPEN = 0, SHUT = 1, ASIDE = 2;
+    // The cache belongs to the textures and survives world changes.
     private static final Map<ResourceLocation, ResourceLocation[]> FACES = new HashMap<>();
     private static final ResourceLocation[] NONE = new ResourceLocation[3];
     private static int made;
@@ -93,10 +93,13 @@ public final class HeadFaces {
     private static float[] frontUv(ModelPart part) {
         RestBake.Capture capture = new RestBake.Capture();
         var saved = part.storePose();
-        part.setPos(0, 0, 0);
-        part.setRotation(0, 0, 0);
-        part.render(new com.mojang.blaze3d.vertex.PoseStack(), capture, 0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-        part.loadPose(saved);
+        try {
+            part.setPos(0, 0, 0);
+            part.setRotation(0, 0, 0);
+            part.render(new com.mojang.blaze3d.vertex.PoseStack(), capture, 0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+        } finally {
+            part.loadPose(saved);
+        }
         float[] best = null;
         double bestArea = 0;
         for (float[] q : capture.quads) {
@@ -117,7 +120,6 @@ public final class HeadFaces {
         return best;
     }
 
-    /** Leaving a world drops nothing: the faces belong to textures, not to the world. */
     private HeadFaces() {
     }
 }

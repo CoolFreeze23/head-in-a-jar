@@ -4,7 +4,7 @@
 
 Veja quem pode executar cada comando e o que ele altera.
 
-Tudo fica em `/headoffice`.
+A maioria dos comandos começa com `/headoffice`. Use `/headoffice status` para localizar a cabeça e o corpo. Os comandos marcados como **operadores** exigem nível de permissão 2 ou superior.
 
 ## Todos os comandos
 
@@ -15,16 +15,18 @@ Tudo fica em `/headoffice`.
 | `/headoffice trust list` | qualquer um | "Confiáveis: ..." |
 | `/headoffice courier quote` | qualquer um | Consulte o prazo e a taxa de graça. Depois do pedido, confira o tempo restante ou o motivo da espera. |
 | `/headoffice courier` | qualquer um, como pote ou num soquete | [Chame o Entregador](life-support.md#o-entregador) para buscar seu corpo ou cadáver. A taxa é de até um quinto da carga de um pote básico (20.000 FE por padrão). Funciona até com 0 FE. Repetir o comando consulta a entrega sem cobrar de novo. |
-| `/headoffice status` | qualquer um | A sua forma, a força da conexão, onde estão a sua cabeça e o seu corpo (no chão, num Berço, carregada; de pé ou cadáver), com dimensão e coordenadas, e a sua carga, no seu idioma. |
+| `/headoffice status` | qualquer um | Mostra sua forma, o sinal, a carga e a dimensão e as coordenadas de cada metade. Confira se a cabeça está no chão, no Berço ou com você e se o corpo ainda está de pé. |
 | `/headoffice status <player>` | operadores | O mesmo para outro jogador. |
 | `/headoffice separate <player>` | operadores | Tira a cabeça do jogador na hora, com um **Pote de Suporte Vital**, **Óculos Retransmissores Mk I** e **Câmera de Colar** novos. Sem cadeira, soro ou energia. |
 | `/headoffice restore <player>` | operadores | Põe a cabeça do jogador de volta no corpo (o corpo precisa estar carregado). |
 | `/headoffice downsize <player>` | operadores | Enxuga na hora a própria cabeça do jogador, onde ela estiver, como o Tanque de Enxugamento faria: os dois espaços de módulo de um Pote Reduzido, e qualquer módulo além deles devolvido. Uma cabeça já enxugada, ou num pote Reforçado ou Executivo: "Nada mudou para Steve". |
 | `/headoffice rehydrate <player>` | operadores | Devolve na hora a cabeça enxugada do jogador ao tamanho original, com três espaços de módulo. Uma cabeça em tamanho original: "Nada mudou para Steve". |
-| `/headoffice staff list [player]` | operadores | Uma linha por funcionário (número, nome, espécie, local, tarefa, situação), e quanto o pensamento dos funcionários custa ao servidor. |
-| `/headoffice staff recall <player>` | operadores | Todo funcionário desse jogador devolve o cartão ao quadro e volta ao seu relógio (pelo transporte da empresa, se estiver longe). |
-| `/headoffice staff pause` | operadores | Todo funcionário para onde está: "Todos os funcionários estão em pausa obrigatória." De novo: "De volta ao trabalho." Guardado com o mundo. |
+| `/headoffice staff list [player]` | operadores | Lista a matrícula, o nome, a espécie, o local, a tarefa e a situação de cada funcionário. Depois mostra quanto tempo de processamento a equipe consome no servidor. |
+| `/headoffice staff recall <player>` | operadores | Chama de volta aos Relógios de Ponto os funcionários do jogador que estão em áreas carregadas. Eles devolvem os Cartões de Tarefa pessoais se o quadro os aceitar e usam o transporte da empresa em viagens longas. Quem está de aviso prévio, em trânsito ou sem relógio fica de fora. |
+| `/headoffice staff pause` | operadores | Para todos os funcionários onde estiverem. Repita o comando para retomar o trabalho. O mundo salva o estado da pausa. |
+| `/headoffice restoregravity <target>` | operadores | Restaura a gravidade de uma entidade que ficou flutuando após o uso de Telecinese. Confira o alvo antes. O comando restaura a gravidade independentemente do que a desativou. |
+| `/headinajar_handbook <entry>` | qualquer jogador com Patchouli | Abre uma [página do manual](book.md#qual-edição-eu-tenho) no seu jogo, assim como o link nos memorandos da DOLORES. |
 
 ---
 
-← [Encontrar a próxima conquista](advancements.md) · [Manual do jogador](README.md) · [Configurar o mundo ou o cliente](configuration.md) →
+← [Ver o próximo progresso](advancements.md) · [Manual do jogador](README.md) · [Configurar o mundo ou o cliente](configuration.md) →

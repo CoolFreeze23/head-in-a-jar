@@ -110,7 +110,7 @@ public class RemoteShiftGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 75)
     public static void cradleReportsOccupancyAndSuppliesIncludingRemoval(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, HOME.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, HOME.south(2));
         var cradle = dock(h, p, HOME);
         readers(h);
         var fluid = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HOME), Direction.NORTH);
@@ -151,7 +151,7 @@ public class RemoteShiftGameTests {
         });
         h.runAfterDelay(40, () -> {
             assertReaders(h, 0);
-            SawTableGameTests.done(h, p);
+            TestPlayers.done(h, p);
         });
     }
 
@@ -198,7 +198,7 @@ public class RemoteShiftGameTests {
     @GameTest(template = "platform32")
     public static void travelExpensesNeedsARealPickupAndReturn(GameTestHelper h) {
         BlockPos near = BASE.south(2);
-        ServerPlayer miner = SawTableGameTests.player(h, near), visitor = SawTableGameTests.player(h, FAR.south());
+        ServerPlayer miner = TestPlayers.protectedPlayer(h, near), visitor = TestPlayers.protectedPlayer(h, FAR.south());
         dock(h, miner, BASE);
         collect(mine(h, miner, near), miner);
         arrive(h, miner, FAR);
@@ -218,13 +218,13 @@ public class RemoteShiftGameTests {
         h.assertValueEqual(miner.getInventory().countItem(Items.COAL), coal, "The company kept the sample");
         arrive(h, miner, near);
         h.assertValueEqual(miner.totalExperience, before + 25, "Standing at home collected a second reward");
-        SawTableGameTests.done(h, miner, visitor);
+        TestPlayers.done(h, miner, visitor);
     }
 
     @GameTest(template = "platform32")
     public static void redockingAndMissingSamplesDoNotQualifyButTheTripCanBeRetried(GameTestHelper h) {
         BlockPos near = BASE.south(2);
-        ServerPlayer p = SawTableGameTests.player(h, near);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, near);
         var cradle = dock(h, p, BASE);
         collect(mine(h, p, FAR), p);
         p.getInventory().add(new ItemStack(ModRegistry.HEAD_SATCHEL.get()));
@@ -240,6 +240,6 @@ public class RemoteShiftGameTests {
         collect(mine(h, p, FAR), p);
         arrive(h, p, near);
         h.assertTrue(earned(p), "An interrupted trip prevented retrying");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

@@ -40,14 +40,12 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 /**
  * Survey (0.8.1): a nose digs the card's area for the company and carries each find to the card's Drop-Off.
@@ -68,7 +66,7 @@ import java.util.stream.Collectors;
  * Each find delivered is a task, and so is each 10 minutes on the card.
  * <p>
  * Cost: the area is looked over (its blocks, a 16 by 16 field and its height) once a dig and at most every 200 ticks
- * when there is nothing fresh; between digs a walk to a new point every 10 to 30 seconds. Nothing else runs.
+ * when there is nothing fresh; between digs the worker waits 10 to 20 seconds at each stop. Nothing else runs.
  */
 public final class Survey {
     /** Ticks between two finds: vanilla's sniff cooldown ({@code SnifferAi}, 9,600). */
@@ -129,9 +127,7 @@ public final class Survey {
 
     /** Whether this creature can work a Survey card: a sniffer (of its own head or a sniffer's), or a truffle pig. */
     public static boolean reader(Mob mob) {
-        WorkTable.Spec spec = WorkTable.of(mob);
-        if (spec == null || !spec.can(WorkTable.SURVEY)) return false;
-        return mob instanceof Sniffer || truffle(mob);
+        return refusal(mob, WorkTable.of(mob)) == null;
     }
 
     /** Why this worker cannot take a Survey card (a refusal key), or null. */
@@ -171,7 +167,7 @@ public final class Survey {
     public static boolean remembers(Mob mob, BlockPos at) {
         if (mob instanceof Sniffer s) return SnifferDig.remembers(s, at);
         GlobalPos here = GlobalPos.of(mob.level().dimension(), at);
-        return explored(mob).stream().anyMatch(here::equals);
+        return explored(mob).contains(here);
     }
 
     /** A pig's memory, kept as a sniffer keeps its own: the newest first, the last 20 behind it. */
@@ -182,10 +178,10 @@ public final class Survey {
         }
         SecondeeData d = Secondees.data(mob);
         if (d == null) return;
-        List<GlobalPos> kept = d.explored.stream().limit(SnifferDig.MEMORY).collect(Collectors.toCollection(ArrayList::new));
-        kept.add(0, GlobalPos.of(mob.level().dimension(), at));
-        d.explored.clear();
-        d.explored.addAll(kept);
+        if (d.explored.size() > SnifferDig.MEMORY) {
+            d.explored.subList(SnifferDig.MEMORY, d.explored.size()).clear();
+        }
+        d.explored.add(0, GlobalPos.of(mob.level().dimension(), at));
     }
 
     /** Whether this block is somewhere this digger may dig on this card: fresh soil inside an area and the site. */
@@ -462,8 +458,8 @@ public final class Survey {
             List<ItemStack> got = level.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.SNIFFER_DIGGING).getRandomItems(params);
             for (ItemStack s : got) Farming.carry(mob, d, s);
             remember(mob, spot);
-            boolean doubled = cooldown(mob) == TRUFFLE_COOLDOWN;
-            d.surveyReady = level.getGameTime() + cooldown(mob);
+            int delay = cooldown(mob);
+            d.surveyReady = level.getGameTime() + delay;
             level.playSound(null, spot, SoundEvents.SNIFFER_DROP_SEED, SoundSource.NEUTRAL, 1, 1.2f);
             if (!got.isEmpty()) {
                 p.finds++;
@@ -471,7 +467,7 @@ public final class Survey {
                 ServerPlayer boss = employer(level, d);
                 if (boss != null) {
                     Advance.grant(boss, "truffle_season");
-                    if (doubled) Secondment.remark(boss, Secondment.TRUFFLE);
+                    if (delay == TRUFFLE_COOLDOWN) Secondment.remark(boss, Secondment.TRUFFLE);
                 }
             }
         }
@@ -483,14 +479,8 @@ public final class Survey {
         long now = level.getGameTime();
         ItemStack load = d.carried.get(0);
         if (p.dest == null) {
-            for (Order.Stop s : p.card.order().destinations(load, false)) {
-                if (Hauling.room(level, s, load) > 0) {
-                    p.dest = s;
-                    break;
-                }
-            }
+            p.dest = Jobs.dropOff(level, mob, d, p.card.order(), load);
             if (p.dest == null) {
-                Jobs.held(mob, d, p.card.order().destinations(load, false).isEmpty() ? "cant_get_there" : "drop_off_full");
                 p.retryAt = now + Jobs.RETRY_TICKS;
                 return;
             }
@@ -521,13 +511,7 @@ public final class Survey {
             p.retryAt = now + Jobs.RETRY_TICKS;
             return;
         }
-        for (int i = 0; i < d.carried.size(); i++) {
-            ItemStack s = d.carried.get(i);
-            if (!dest.accepts(s) && !dest.everythingElse()) continue;
-            ItemStack rest = ItemHandlerHelper.insertItemStacked(into, s.copy(), false);
-            if (rest.isEmpty()) d.carried.remove(i--);
-            else d.carried.set(i, rest);
-        }
+        Jobs.insertAccepted(d, dest, into);
         mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         p.dest = null;
         p.stand = null;

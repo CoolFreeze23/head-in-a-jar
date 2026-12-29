@@ -83,9 +83,6 @@ def run(g):
         'tractor_beam': [(6, 4, 9, 7), (5, 8, 10, 12)], 'rivet_gun': [(3, 7, 12, 8), (5, 9, 6, 11)], 'riot_shield': [(4, 3, 11, 12)],
         'night_optics': [(4, 6, 6, 8), (9, 6, 11, 8)], 'bio_scanner': [(5, 5, 10, 10)],
     }
-    import importlib.util
-    import os
-    spec = importlib.util.spec_from_file_location('gen_p4', os.path.join(os.path.dirname(__file__), 'gen_p4.py'))
     slots = {'hydraulic_legs': 'LEGS', 'spring_heels': 'LEGS', 'anchor_clamps': 'LEGS', 'aqua_fins': 'LEGS', 'jump_jets': 'BACK', 'rocket_pack': 'BACK',
              'glider_wings': 'BACK', 'cargo_hold': 'BACK', 'passenger_pod': 'BACK', 'radiator_fins': 'BACK', 'battery_rack': 'BACK',
              'galvanic_stack': 'CORE', 'combustion_kernel': 'CORE', 'armor_plating': 'TORSO', 'thorn_plating': 'TORSO', 'fire_suppression': 'TORSO',

@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hopper'))
 import chimera_geo as G  # noqa: E402
 import hopper_anim as HA  # noqa: E402
-from hopper_anim import k, R, P, S, snd, planted, lamps, const  # noqa: E402
+from hopper_anim import k, R, P, S, snd, planted, lamps  # noqa: E402
 
 HA.use_frame(G)
 HA.PARK_SENSOR = 35.0     # parked, the eye's stalk droops forward (the Hopper's chin sensor looks down at -20)

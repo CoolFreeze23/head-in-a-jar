@@ -137,13 +137,13 @@ public class JarredHeadItem extends Item {
         // its title, in gold under the name, where the reader's language has one for it
         EntityType<?> type = type(stack);
         if (type != null) {
-            CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-            String title = com.coolfreeze23.headinajar.block.HeadSpeak.titleKey(type, data == null ? new CompoundTag() : data.getUnsafe().getCompound("Entity"));
+            String title = com.coolfreeze23.headinajar.block.HeadSpeak.titleKey(type, entityTag(stack));
             if (net.minecraft.locale.Language.getInstance().has(title)) {
                 tooltip.add(Component.translatable("item.headinajar.jarred_head.title", Component.translatable(title)).withStyle(ChatFormatting.GOLD));
             }
         }
-        if (type == null && discontinued(stack)) {
+        boolean missingSpecies = type == null && discontinued(stack);
+        if (missingSpecies) {
             tooltip.add(Component.translatable("item.headinajar.jarred_head.discontinued",
                     com.coolfreeze23.headinajar.supplier.Records.speciesName(typeId(stack))).withStyle(ChatFormatting.RED));
         }
@@ -168,9 +168,9 @@ public class JarredHeadItem extends Item {
         var file = com.coolfreeze23.headinajar.staff.Staff.of(stack);
         // a discontinued model has no department on file any more (its row went with its creature): it says so
         if (file != null) tooltip.add(Component.translatable("item.headinajar.jarred_head.staff", com.coolfreeze23.headinajar.staff.Staff.number(file.number),
-                type == null && discontinued(stack) ? Component.translatable("item.headinajar.jarred_head.discontinued_department")
-                        : com.coolfreeze23.headinajar.staff.Staff.departmentName(com.coolfreeze23.headinajar.staff.Staff.department(type(stack)))).withStyle(ChatFormatting.GRAY));
+                missingSpecies ? Component.translatable("item.headinajar.jarred_head.discontinued_department")
+                        : com.coolfreeze23.headinajar.staff.Staff.departmentName(com.coolfreeze23.headinajar.staff.Staff.department(type))).withStyle(ChatFormatting.GRAY));
         // a discontinued model is not seated, so it is not told to be
-        if (!(type == null && discontinued(stack))) tooltip.add(Component.translatable("item.headinajar.jarred_head.how").withStyle(ChatFormatting.DARK_GRAY));
+        if (!missingSpecies) tooltip.add(Component.translatable("item.headinajar.jarred_head.how").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

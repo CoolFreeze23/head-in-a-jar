@@ -2,18 +2,19 @@ package com.coolfreeze23.headinajar.staff;
 
 import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Mob;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * What the 0.7.2 parts tell each other about a site and its staff, so no part reaches into another's classes: whether a
- * clock's site is on strike, who is striking or the Rep, who has a grievance open, and the holds on a worker's brain
- * (a part that holds a worker runs it this tick in place of its work). Each part sets its own hooks at registration;
- * until then everything answers "no".
+ * Shared rules for site events and staff status. The first hold to claim a worker runs its
+ * behaviour for that tick. Strike hooks remain inactive until registration. A grievance is
+ * read directly from the personnel file.
  */
 public final class SiteState {
     private SiteState() {
@@ -31,21 +32,22 @@ public final class SiteState {
         return f != null && f.career.grievance;
     };
     /** A striking site's demands as the Roster shows them, one line a striker (the strikes fill it). */
-    public static java.util.function.Function<TimeClockBlockEntity, List<net.minecraft.network.chat.Component>> demands = c -> List.of();
+    public static Function<TimeClockBlockEntity, List<Component>> demands = c -> List.of();
     /**
      * 0.8.4: lines the Roster shows under its staff whether or not the site is on strike (the Headcount Question's
      * automation line). Sent with the strike's demands; an older client shows them only during a strike.
      */
-    public static final List<java.util.function.Function<TimeClockBlockEntity, List<net.minecraft.network.chat.Component>>> ROSTER_NOTES = new ArrayList<>();
+    public static final List<Function<TimeClockBlockEntity, List<Component>>> ROSTER_NOTES = new ArrayList<>();
 
     /** The Roster's notes for a clock, after {@code first} (the strike's demands, or nothing). */
-    public static List<net.minecraft.network.chat.Component> withNotes(TimeClockBlockEntity clock, List<net.minecraft.network.chat.Component> first) {
+    public static List<Component> withNotes(TimeClockBlockEntity clock, List<Component> first) {
         if (ROSTER_NOTES.isEmpty()) return first;
-        List<net.minecraft.network.chat.Component> out = new ArrayList<>(first);
+        List<Component> out = new ArrayList<>(first);
         for (var f : ROSTER_NOTES) out.addAll(f.apply(clock));
         return out;
     }
-    /** Run for each clock right after its dawn (every worker on its roster has had theirs): the strike test. */
+
+    /** Run the strike test after every worker on the roster has completed its dawn update. */
     public static final List<Consumer<TimeClockBlockEntity>> AFTER_DAWN = new ArrayList<>();
 
     /** A hold on a worker's brain: true when it has run the worker this tick, in place of its work. */

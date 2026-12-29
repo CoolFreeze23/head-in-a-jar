@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-A damaged mecha now shows where it was hit and limps when it is nearly wrecked, the Assembly Gantry reaches the tall
-frames, and one rule decides who may pick up another player.
+A damaged mecha shows which side took the most hits. When it’s close to wrecked, it limps on that side. The Assembly Gantry can reach tall frames, and one rule now covers who can pick up another player.
 
 <img src="../../images/limp.gif" width="600" alt="From the front, a Bulwark dented along its left flank limps towards you, its left boot dragging and its left arm hanging">
 
@@ -38,8 +37,7 @@ frames, and one rule decides who may pick up another player.
 ## Updating
 
 - Worlds from 0.5.0 load as they are.
-- Client and server must both be on 0.5.1. A 0.5.0 game and a 0.5.1 server (or the other way round) decline to
-  connect, the disconnect screen naming Head in a Jar's channels as the mismatch.
+- Use **0.5.1 on both client and server**. Connecting to 0.5.0 in either direction fails. The disconnect screen identifies Head in a Jar’s channels as the mismatch.
 
 <details><summary>Full details</summary>
 

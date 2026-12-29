@@ -4,8 +4,7 @@
 
 [New](#new) · [Fixed](#fixed) · [Updating](#updating)
 
-The sniffer goes to work. Ride one as a host, hire one to dig for seeds, put its head on a turret or the Board. None of
-it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all in Minecraft 1.21.1.
+The sniffer goes to work. Ride one as a host, hire one to dig for seeds or give its head a place on a turret or the Board. Minecraft 1.21.1 already includes sniffers, their eggs, torchflowers and pitchers. No extra mod is required.
 
 ## New
 
@@ -51,9 +50,7 @@ it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all i
 
 ## Updating
 
-- 0.8.0 worlds load with nothing changed. A 0.8.1 game and a 0.8.0 server can join each other either way, as long as
-  both have Vanilla Backport or neither does. On a mixed pair the sniffer host's Dig and Scent and the Survey job only
-  work when both are 0.8.1, so update both.
+- Worlds from 0.8.0 still load. Clients and servers on 0.8.0 and 0.8.1 can connect in either direction if both have Vanilla Backport or both omit it. **Dig**, **Scent** and the **Survey** job require 0.8.1 on both sides.
 
 <details><summary>Full details</summary>
 

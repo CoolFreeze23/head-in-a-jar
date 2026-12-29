@@ -175,9 +175,13 @@ public final class Detail {
     /** Whether a worker is on a player's shoulder now (a parrot): the Roster's "On your shoulder". */
     public static boolean onShoulder(MinecraftServer server, UUID worker) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (shoulder(p.getShoulderEntityLeft(), worker) || shoulder(p.getShoulderEntityRight(), worker)) return true;
+            if (onEitherShoulder(p, worker)) return true;
         }
         return false;
+    }
+
+    private static boolean onEitherShoulder(ServerPlayer player, UUID worker) {
+        return shoulder(player.getShoulderEntityLeft(), worker) || shoulder(player.getShoulderEntityRight(), worker);
     }
 
     private static boolean shoulder(CompoundTag tag, UUID id) {
@@ -314,7 +318,7 @@ public final class Detail {
         List<UUID> roll = members(p);
         save(p, List.of(), mode(p));
         for (UUID id : roll) {
-            if (shoulder(p.getShoulderEntityLeft(), id) || shoulder(p.getShoulderEntityRight(), id)) {
+            if (onEitherShoulder(p, id)) {
                 // the parrot comes off the shoulder (and then finds it is no longer wanted)
                 ((com.coolfreeze23.headinajar.mixin.PlayerShoulderInvoker) p).headinajar$dropShoulders();
                 continue;
@@ -483,7 +487,7 @@ public final class Detail {
         MEMBERS.remove(mob);
         Pets.forget(mob);
         if (d.clock == null || mob.isRemoved()) return;
-        if (!Workforce.clockHere(mob, d) || mob.blockPosition().distSqr(d.clock.pos()) > WALK_HOME * WALK_HOME) {
+        if (tooFarToWalk(mob, d)) {
             if (shuttles()) Shuttle.home(mob, d);
         }
     }
@@ -645,7 +649,11 @@ public final class Detail {
         d.state = WorkerData.State.DETAIL;
         d.status = "staff.headinajar.status.detail";
         WorkerLooks.changed(mob);
-        if (!Workforce.clockHere(mob, d) || mob.blockPosition().distSqr(d.clock.pos()) > WALK_HOME * WALK_HOME) farHome(mob, d);
+        if (tooFarToWalk(mob, d)) farHome(mob, d);
+    }
+
+    private static boolean tooFarToWalk(Mob mob, WorkerData d) {
+        return !Workforce.clockHere(mob, d) || mob.blockPosition().distSqr(d.clock.pos()) > WALK_HOME * WALK_HOME;
     }
 
     /** Too far to walk: the shuttle, or (shuttle off) left where it is, off site. */

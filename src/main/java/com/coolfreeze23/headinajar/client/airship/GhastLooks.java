@@ -44,22 +44,10 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * 0.8.3, the company ghast's looks on the client: what tells a company happy ghast from a wild one across a valley.
- * Drawn by our own layer ({@link GhastLayer}) added to the happy ghast's renderer, found by its entity type's id in
- * {@code AddLayers} (no class of the supplier's is named), and by a whole-body pose ({@link GhastPoses}):
- * <ul>
- * <li>the Hi-Vis Band on every hired adult happy ghast, its stripes shining as the light falls;</li>
- * <li>the Tear Tracks while it has a grievance on file, run down its face as it is filed and faded over a minute when
- * it is settled (the plain ghast's moan, once, as it is filed);</li>
- * <li>the Executive Shades on every happy ghast on the leads of whoever plays the premium jingle ({@link Fx#JINGLE}),
- * all of them bobbing in step on the beat;</li>
- * <li>the Cargo Net under a hauling one, with what it carries ({@link CargoNet});</li>
- * <li>Payday Catch: its wage, a snowball, thrown to its face ({@link Fx#WAGE_THROW}) and caught with a squash and a
- * wobble, its coo pitched up;</li>
- * <li>the Jar Booster Seat under a jar driving it, the strap clicking shut as it boards.</li>
- * </ul>
- * The Lanyard, Ghast Size is the staff look's own (the happy ghast's staff fit). Without the supplier there is no happy
- * ghast, so none of this is ever drawn.
+ * Tracks the equipment and gestures of hired happy ghasts. Resolve the optional renderer by entity ID at
+ * layer registration. {@link GhastLayer} draws the reflective band, tears, shades, cargo net and booster
+ * seat. {@link GhastPoses} handles the beat and the recoil when a ghast catches its wage. The staff
+ * layer owns the lanyard.
  */
 public final class GhastLooks {
     public static final long NEVER = Long.MIN_VALUE / 4;
@@ -207,7 +195,7 @@ public final class GhastLooks {
                 it.remove();
                 caught(level, ghast);
             } else if ((now - f.thrownAt()) % 2 == 0) {
-                // a thin trail of snow behind it, so the throw reads at a yard's width (0.8.3 client pass)
+                // Trail the throw with snow every other tick so it stays visible at a distance.
                 Vec3 at = along(f, ghast, 0);
                 if (at != null) level.addParticle(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 0, -0.01, 0);
             }
@@ -267,7 +255,7 @@ public final class GhastLooks {
                     Math.cos(a) * 0.08, 0.06, Math.sin(a) * 0.08);
         }
         level.addParticle(ParticleTypes.SNOWFLAKE, m.x, m.y, m.z, 0, 0.02, 0);
-        // the puff: white clouds the size of the catch, so it reads beside a four-block face (0.8.3 client pass)
+        // Scale the puff to the four-block face.
         int puffs = Comfort.particles(5);
         for (int i = 0; i < puffs; i++) {
             double a = i * Math.PI * 2 / Math.max(1, puffs) + 0.4;
@@ -285,7 +273,7 @@ public final class GhastLooks {
         float u = (ghast.level().getGameTime() - f.thrownAt() + pt) / GhastMotion.FLIGHT;
         if (u < 0 || u >= 1) return null;
         Vec3 to = mouth(ghast, pt);
-        double rise = Math.max(f.from().y, to.y) - Math.min(f.from().y, to.y) + GhastMotion.ARC;
+        double rise = Math.abs(f.from().y - to.y) + GhastMotion.ARC;
         return f.from().lerp(to, u).add(0, GhastMotion.arcHeight(u, rise / 2), 0);
     }
 

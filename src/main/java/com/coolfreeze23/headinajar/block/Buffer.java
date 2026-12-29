@@ -2,7 +2,7 @@ package com.coolfreeze23.headinajar.block;
 
 import net.neoforged.neoforge.energy.EnergyStorage;
 
-/** An FE buffer that tells its block entity when it changes, and that the block itself can drain or fill directly. */
+/** FE storage that notifies the block entity only when the stored amount changes. */
 public class Buffer extends EnergyStorage {
     private final Runnable onChange;
 

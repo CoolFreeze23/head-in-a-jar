@@ -5,14 +5,11 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
-import com.coolfreeze23.headinajar.mecha.HopperSockets;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
-import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -22,7 +19,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.cache.texture.AutoGlowingTexture;
@@ -33,22 +29,22 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.util.RenderUtil;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /**
- * An animated mecha frame (the Hopper, the Bulwark) drawn by GeckoLib from its exported model: the real Life Support Jar and the
- * pilot's head at {@code jar_anchor} (with the jar's helmet and words), every fitted module at its socket from its own
- * model ({@link ModuleLayer}), the lit lamp caps through the glow mask.
- * <p>
- * A parked, unpiloted machine runs no controllers: it is given a parked pose recorded once from a machine that stood
- * still, and nothing is written to the bones at all while one parked machine after another is drawn.
+ * Draws animated mecha frames, the pilot's jar at {@code jar_anchor}, fitted modules via
+ * {@link ModuleLayer} and the lamp glow mask. Parked frames reuse a stationary pose. Consecutive parked
+ * draws can skip controller updates and bone writes.
  */
 public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
+    /** A display frame can show a jar on its real cockpit anchor without mounting a player. */
+    public interface PilotPreview {
+        boolean hasPreviewPilot();
+    }
+
     /**
      * The cheap path (on). Off = every machine animates every frame and the whole model is drawn a second time through
      * the glow mask, as the first version did; kept switchable so the two can be measured in one run.
@@ -119,10 +115,10 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             int glow = MechaWear.ventGlow(entity);
             var vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(getTextureLocation(entity)));
             PoseStack at = new PoseStack();
-            for (Object[] v : VENTS) {
-                at.last().pose().set(((PoseStack.Pose) v[0]).pose());
-                at.last().normal().set(((PoseStack.Pose) v[0]).normal());
-                super.renderCubesOfBone(at, (GeoBone) v[1], vc, 0xF000F0, OverlayTexture.NO_OVERLAY, glow);
+            for (Vent vent : VENTS) {
+                at.last().pose().set(vent.pose.pose());
+                at.last().normal().set(vent.pose.normal());
+                super.renderCubesOfBone(at, vent.bone, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, glow);
             }
             VENTS.clear();
         }
@@ -150,8 +146,11 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
     public void renderFinal(PoseStack pose, MechaEntity m, BakedGeoModel model, MultiBufferSource buffers, VertexConsumer buffer, float partialTick,
                             int light, int overlay, int colour) {
         ParkedDraw.pause();
-        super.renderFinal(pose, m, model, buffers, buffer, partialTick, light, overlay, colour);
-        ParkedDraw.resume();
+        try {
+            super.renderFinal(pose, m, model, buffers, buffer, partialTick, light, overlay, colour);
+        } finally {
+            ParkedDraw.resume();
+        }
     }
 
     /** A machine off screen whose line is not still shows its line. */
@@ -161,23 +160,22 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
         return com.coolfreeze23.headinajar.mecha.Skitter.out(m) && frustum.isVisible(new net.minecraft.world.phys.AABB(m.position(), m.anchor()).inflate(0.5));
     }
 
-    /**
-     * A Gene Port's serum is drawn in its serum's colour (the painted fill is a light grey to be multiplied), dimmed
-     * while its gene rests after firing, and lit up for a moment when it pulses (the clips' {@code gene:pulse:<n>}, or
-     * its gene firing).
-     */
-    /** The vent bones' poses kept this draw for their glow (pose, bone). */
-    private static final List<Object[]> VENTS = new ArrayList<>();
+    /** Save the pose at the vent bone so its later emissive pass uses the same transform. */
+    private record Vent(PoseStack.Pose pose, GeoBone bone) {}
+    private static final List<Vent> VENTS = new ArrayList<>();
 
     @Override
     public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour) {
-        // the pilot's own first-person eye sits inside these bones: they are not drawn for it
-        if (!eyeInside.isEmpty() && eyeInside.contains(bone.getName())) return;
-        // Patina's pass tints the frame's own cubes only: no vent glow kept twice, the Gene Ports keep their serum's colour
-        if (Patina.tinting && bone.getName().startsWith("gene_port_")) return;
+        String name = bone.getName();
+        if (!eyeInside.isEmpty() && eyeInside.contains(name)) return;
+        // Patina tints the hull. Gene ports retain their own serum colour and pulses.
+        boolean genePort = name.startsWith("gene_port_");
+        if (Patina.tinting && genePort) return;
         MechaEntity m = drawing;
-        if (m != null && !Patina.tinting && bone.getName().startsWith("vent_") && !bone.isHidden() && MechaWear.ventGlow(m) != 0) VENTS.add(new Object[]{pose.last().copy(), bone});
-        if (m != null && bone.getName().equals(MODELS.get(m.frame()).rig.hatBone) && (wearsHelmet(m) || pilotsEye(m))) {
+        if (m != null && !Patina.tinting && name.startsWith("vent_") && !bone.isHidden() && MechaWear.ventGlow(m) != 0) {
+            VENTS.add(new Vent(pose.last().copy(), bone));
+        }
+        if (m != null && name.equals(MODELS.get(m.frame()).rig.hatBone) && (wearsHelmet(m) || pilotsEye(m))) {
             // the jar wears the Hat Mount's helmet where the frame's own hat would sit: the hat is not drawn, its strut is
             int keep = MODELS.get(m.frame()).rig.hatKeeps;
             var cubes = bone.getCubes();
@@ -188,8 +186,8 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             }
             return;
         }
-        if (m != null && bone.getName().startsWith("gene_port_")) {
-            int n = bone.getName().charAt(bone.getName().length() - 1) - '0';
+        if (m != null && genePort) {
+            int n = name.charAt(name.length() - 1) - '0';
             float[] tint = GenePorts.tint(m, n, drawingPartial);
             colour = net.minecraft.util.FastColor.ARGB32.color(255, (int) (tint[0] * 255), (int) (tint[1] * 255), (int) (tint[2] * 255));
             if (tint[3] > 0) light = 0xF000F0;
@@ -373,16 +371,7 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             BakedGeoModel baked = getBakedModel(geo);
             if (baked != bonesOf) {
                 bonesOf = baked;
-                byName.clear();
-                List<GeoBone> list = new ArrayList<>();
-                ArrayDeque<GeoBone> todo = new ArrayDeque<>(baked.topLevelBones());
-                while (!todo.isEmpty()) {
-                    GeoBone b = todo.poll();
-                    byName.put(b.getName(), b);
-                    list.add(b);
-                    todo.addAll(b.getChildBones());
-                }
-                all = list.toArray(new GeoBone[0]);
+                all = ModuleLayer.indexBones(baked, byName);
                 for (String n : rig.tracked) if (byName.containsKey(n)) byName.get(n).setTrackingMatrices(true);
                 stillPose = null;
                 bonesStill = false;
@@ -398,12 +387,7 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
             if (still && stillPose != null) {
                 // nothing runs for a parked machine: the bones already hold (or are given once) the recorded parked pose
                 if (!bonesStill) {
-                    for (int i = 0; i < all.length; i++) {
-                        float[] p = stillPose[i];
-                        all[i].updateRotation(p[0], p[1], p[2]);
-                        all[i].updatePosition(p[3], p[4], p[5]);
-                        all[i].updateScale(p[6], p[7], p[8]);
-                    }
+                    ModuleLayer.restorePose(all, stillPose);
                     bonesStill = true;
                 }
                 // the vials' fill is the game's, never a clip's: set on every machine after its pose, parked or not
@@ -417,12 +401,7 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
                 m.view.stillFrames = 0;
             } else if (++m.view.stillFrames > 10) {
                 // this machine has shown the parked pose, fully settled, for ten frames: record it for every parked one
-                float[][] pose = new float[all.length][];
-                for (int i = 0; i < all.length; i++) {
-                    GeoBone b = all[i];
-                    pose[i] = new float[]{b.getRotX(), b.getRotY(), b.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ(), b.getScaleX(), b.getScaleY(), b.getScaleZ()};
-                }
-                stillPose = pose;
+                stillPose = ModuleLayer.capturePose(all);
             }
         }
 
@@ -565,6 +544,17 @@ public class HopperRenderer extends GeoEntityRenderer<MechaEntity> {
         /** The real jar and head, drawn by the jar's own code at {@code jar_anchor}, with what the jar carries. */
         private static void jar(PoseStack pose, MechaEntity m, GeoBone bone, MultiBufferSource buffers, float partialTick, int light) {
             if (bone.isHidden() || bone.getScaleY() < 0.01f) return;
+            if (m instanceof PilotPreview preview && preview.hasPreviewPilot()) {
+                var viewer = Minecraft.getInstance().player;
+                if (viewer == null) return;
+                pose.pushPose();
+                RenderUtil.translateToPivotPoint(pose, bone);
+                JarRenderer.draw(pose, buffers, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+                        viewer.getSkin().texture(), 0, 0, m.tickCount + partialTick, true, true,
+                        JarRenderer.shape(false), false, JarRenderer.Vitals.FULL);
+                pose.popPose();
+                return;
+            }
             if (!(m.getFirstPassenger() instanceof AbstractClientPlayer pilot) || !drawsPilot(pilot)) return;
             var mc = Minecraft.getInstance();
             // the pilot's own eyes sit above the jar: in first person they see the hoop and the world, not their own head

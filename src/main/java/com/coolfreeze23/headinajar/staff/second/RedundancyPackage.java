@@ -71,8 +71,11 @@ public final class RedundancyPackage {
     /** Why a head was lost, as the Exit Interview says it. */
     public static final String LAVA = "staff.headinajar.reason.lava", VOID = "staff.headinajar.reason.void";
 
-    /** The jar's glass before this tick's hits ({tick, glass}): a jar broken by the blow that kills its body was not "already gone". */
-    private static final Map<Mob, long[]> GLASS_BEFORE = new WeakHashMap<>();
+    /** Glass before the first hit of a tick. A killing blow may also have broken the jar. */
+    private record GlassBeforeHit(long tick, int glass) {
+    }
+
+    private static final Map<Mob, GlassBeforeHit> GLASS_BEFORE = new WeakHashMap<>();
     /** What tests read: each package fired, landed or lost, newest last. */
     private static final List<String> EVENTS = new ArrayList<>();
 
@@ -136,8 +139,8 @@ public final class RedundancyPackage {
 
     /** The jar's glass when the body died: as it was before this tick's hits on the jar. */
     static int glassAtDeath(Mob host, SecondeeData d) {
-        long[] before = GLASS_BEFORE.get(host);
-        return before != null && before[0] == host.level().getGameTime() ? (int) before[1] : d.glass;
+        GlassBeforeHit before = GLASS_BEFORE.get(host);
+        return before != null && before.tick() == host.level().getGameTime() ? before.glass() : d.glass;
     }
 
     /** Where the jar is: on the collar at the host's neck. */
@@ -267,8 +270,8 @@ public final class RedundancyPackage {
         if (amount <= 0 || d.glass <= 0 || !onTheJar(host, source)) return 0;
         int take = Math.min(d.glass, Mth.ceil(amount / DAMAGE_PER_GLASS));
         long now = host.level().getGameTime();
-        long[] before = GLASS_BEFORE.get(host);
-        if (before == null || before[0] != now) GLASS_BEFORE.put(host, new long[]{now, d.glass});
+        GlassBeforeHit before = GLASS_BEFORE.get(host);
+        if (before == null || before.tick() != now) GLASS_BEFORE.put(host, new GlassBeforeHit(now, d.glass));
         d.glass -= take;
         Vec3 at = jar(host);
         host.level().playSound(null, at.x, at.y, at.z, d.glass > 0 ? com.coolfreeze23.headinajar.fx.HouseSounds.JAR_KNOCK.get() : SoundEvents.GLASS_BREAK,

@@ -11,7 +11,6 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -137,7 +136,8 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
         // A restored locker snapshot may predate an already completed checkout. A matching
         // live body on the doorstep is the result of that checkout, never a reason to spawn a copy.
         Entity live = existing(server, entity);
-        if (live == null ? !server.addFreshEntity(entity) : !alreadyOut(server, entity, live)) return false;
+        boolean released = live == null ? server.addFreshEntity(entity) : alreadyOut(server, entity, live);
+        if (!released) return false;
         stored = null;
         storedOwner = null;
         return true;
@@ -180,7 +180,7 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
         Refusals.deny(player, Refuser.at(this), mayBreak(player) ? "locker.unknown" : "locker.not_yours_break", Component.literal(storedName));
     }
 
-    /** The locker is being broken (or blown up): what it holds walks out rather than vanishing with it. */
+    /** If the host cannot spawn, keep its record for a replacement locker at this position. */
     public void releaseOnBreak() {
         if (stored == null || !(level instanceof ServerLevel server)) return;
         if (!release(server)) {
@@ -208,8 +208,8 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
 
     /** The server's tick: what the kiosk shows (the lamp: waiting while it holds a body, ready when empty). */
     public static void kitTick(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, BlockState state, BodyLockerBlockEntity locker) {
-        locker.shownStored = locker.stored == null ? 0 : locker.stored.getString("id").contains("mecha") ? 2 : 1;
         locker.look = locker.stored == null ? "" : locker.stored.getString("id");
+        locker.shownStored = locker.stored == null ? 0 : locker.look.contains("mecha") ? 2 : 1;
         com.coolfreeze23.headinajar.machine.MachineLamp lamp = locker.stored != null ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT : com.coolfreeze23.headinajar.machine.MachineLamp.READY;
         locker.kit.tick(lamp, false, false, 0);
     }
@@ -253,9 +253,7 @@ public class BodyLockerBlockEntity extends BlockEntity implements com.coolfreeze
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override

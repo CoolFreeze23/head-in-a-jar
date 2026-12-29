@@ -10,9 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The walking mecha's sound events ("mecha.*", and a frame's own "mecha.<frame>.*" that replace them for it), played at volume 1.0 (the files carry their own loudness) with their
- * pitch range per play. Files, attenuation and subtitles are in sounds.json (tools/gen_p17_mecha.py, from the sound
- * hand-off tools/snd/events.json).
+ * Resolves {@code mecha.<frame>.*} overrides before shared {@code mecha.*} events. Files set loudness at
+ * volume 1.0. See tools/gen_p17_mecha.py and tools/snd/events.json for attenuation and subtitles.
  */
 public final class HopperSounds {
     private static final Map<String, float[]> PITCH = new HashMap<>();
@@ -56,7 +55,7 @@ public final class HopperSounds {
         };
         for (Object[] row : table) {
             String name = (String) row[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{(float) row[1], (float) row[2]});
         }
         // the Bulwark's own, heavier set (mecha.bulwark.*); what it lacks it borrows from the shared set above
@@ -73,7 +72,7 @@ public final class HopperSounds {
         };
         for (Object[] row : bulwark) {
             String name = "bulwark." + row[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{(float) row[1], (float) row[2]});
         }
         // the Colossus's and the Executive's own (mecha.colossus.*, mecha.executive.*); the rest they borrow from the Bulwark's
@@ -88,7 +87,7 @@ public final class HopperSounds {
         };
         for (Object[] row : heavy) {
             String name = (String) row[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{(float) row[1], (float) row[2]});
         }
         // the Wheelhouse's own set (mecha.wheelhouse.*): its engine, running gear and Rush Hour
@@ -108,7 +107,7 @@ public final class HopperSounds {
         };
         for (Object[] row : wheelhouse) {
             String name = "wheelhouse." + row[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{(float) row[1], (float) row[2]});
         }
         // the Chimera's own (mecha.chimera.*) and the Lunk's (mecha.lunk.*, a shell's, played by its own client code)
@@ -118,7 +117,7 @@ public final class HopperSounds {
         for (String[] set : new String[][]{chimera, lunk}) {
             for (String n : set) {
                 String name = (set == chimera ? "chimera." : "lunk.") + n;
-                EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+                registerVariable(name);
                 // the takes differ; a little pitch spread on the footfalls and the walk's knuckles only
                 PITCH.put(name, n.equals("knuckle") || n.equals("step_lunk") ? new float[]{0.94f, 1.06f} : new float[]{1, 1});
             }
@@ -127,7 +126,7 @@ public final class HopperSounds {
         // set down, played by its own client code (tools/snd/recipes_spider_walker.py)
         for (String n : new String[]{"pad"}) {
             String name = "spider_walker." + n;
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{0.94f, 1.06f});
         }
         // its horn carries 48 blocks
@@ -137,7 +136,7 @@ public final class HopperSounds {
         // a web nozzle): the same files under an event of its own, with its own subtitle (tools/gen_p30_mecha_merge.py)
         for (String[] alias : ALIASES) {
             String name = alias[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, PITCH.getOrDefault(alias[1], new float[]{1, 1}));
         }
         // the Kite's own (mecha.kite.*): wings, the lantern's lift floor, talons; the rest it borrows from the shared set
@@ -150,12 +149,17 @@ public final class HopperSounds {
         };
         for (Object[] row : kite) {
             String name = "kite." + row[0];
-            EVENTS.put(name, ModSounds.SOUNDS.register("mecha." + name, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id("mecha." + name))));
+            registerVariable(name);
             PITCH.put(name, new float[]{(float) row[1], (float) row[2]});
         }
         // the eject klaxon is heard 48 blocks off whatever the volume
         EVENTS.put("klaxon", ModSounds.SOUNDS.register("mecha.klaxon", () -> SoundEvent.createFixedRangeEvent(HeadInAJar.id("mecha.klaxon"), 48)));
         PITCH.put("klaxon", new float[]{1, 1});
+    }
+
+    private static void registerVariable(String name) {
+        String path = "mecha." + name;
+        EVENTS.put(name, ModSounds.SOUNDS.register(path, () -> SoundEvent.createVariableRangeEvent(HeadInAJar.id(path))));
     }
 
     /** Loads the class, so the events are registered with the mod's sound register. */
@@ -169,8 +173,7 @@ public final class HopperSounds {
 
     /** The registered event by name ("servo", "mecha.servo" or "headinajar:mecha.servo"), or null. */
     public static SoundEvent get(String id) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
-        if (name.startsWith("mecha.")) name = name.substring(6);
+        String name = bare(id);
         DeferredHolder<SoundEvent, SoundEvent> holder = EVENTS.get(name);
         return holder == null || !holder.isBound() ? null : holder.get();
     }
@@ -184,8 +187,14 @@ public final class HopperSounds {
     public static String resolve(MechaFrame frame, String id) {
         String name = bare(id);
         MechaRig rig = MechaRig.of(frame);
-        if (rig != null && !name.contains(".")) for (String set : rig.soundSets) if (EVENTS.containsKey(set + "." + name)) return set + "." + name;
-        if (rig != null && !EVENTS.containsKey(name) && rig.borrowed.containsKey(name)) return rig.borrowed.get(name);
+        if (rig == null) return name;
+        if (!name.contains(".")) {
+            for (String set : rig.soundSets) {
+                String candidate = set + "." + name;
+                if (EVENTS.containsKey(candidate)) return candidate;
+            }
+        }
+        if (!EVENTS.containsKey(name)) return rig.borrowed.getOrDefault(name, name);
         return name;
     }
 
@@ -201,8 +210,7 @@ public final class HopperSounds {
 
     /** The pitch to play at: the caller's pitch times a draw from the event's range. */
     public static float pitch(String id, float base, RandomSource random) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
-        if (name.startsWith("mecha.")) name = name.substring(6);
+        String name = bare(id);
         float[] range = PITCH.get(name);
         if (range == null || range[0] == range[1]) return base;
         return base * (range[0] + random.nextFloat() * (range[1] - range[0]));

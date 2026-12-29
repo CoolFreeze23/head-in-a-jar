@@ -21,11 +21,8 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import java.util.OptionalDouble;
 
 /**
- * The Clipboard's chalk: while this client's player holds a Clipboard (either hand) and the {@code staffChalk} client
- * option is on, its marks are outlined in the world for that player alone: each stop's block (a Pick-Up in warm chalk, a
- * Drop-Off in a cooler one), each area as a box on the level of its corners, a first corner waiting for its second (its
- * block and a peg on top), and the bound site's box, faintly. Nothing is kept or scanned: each frame reads the held
- * Clipboard's order and draws it.
+ * Draws the held Clipboard's stops, work areas, pending corner and site boundary when {@code staffChalk}
+ * is enabled. Read the order each frame so the outlines follow edits without a separate cache.
  */
 public final class ChalkOutlines {
     /** Chalk lines, hidden behind blocks as chalk on a wall would be. */

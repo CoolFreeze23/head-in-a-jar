@@ -17,11 +17,11 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * The machine kit's server and client plumbing, owned by each machine's block entity (composition, so a machine keeps
- * whatever base class it has). On the server the machine calls {@link #tick} once a tick with the lamp it wants, the
- * levels it shows, whether its job advanced and its progress; the kit holds each blockstate change at least
- * {@link #HOLD} ticks, keeps the clock and the work rate, counts the players with the screen open, places the hidden
- * top cell, and sends the small update tag only when something in it changed. Moments go as block events.
+ * Each machine delegates shared state to its own kit. The server calls {@link #tick} with lamp state and job
+ * progress. Lamp and gauge changes normally wait {@link #HOLD} ticks between updates, but a fault can light the
+ * lamp immediately.
+ * <p>The kit maintains the work clock, tracks open menus and manages the top cell. It sends an update only when
+ * the tag changes. One-off cues travel as block events.
  */
 public final class MachineKit {
     /** A lamp or level shown at least this long before it changes again (a re-mesh is cheap, but not every tick). */
@@ -102,7 +102,7 @@ public final class MachineKit {
         }
         clock(now, active, progress, advanced);
         if (now % 5 == 0) recountOpeners(server);
-        // blockstates: one setBlock for every change this tick
+        // Batch lamp and level changes into one setBlock call.
         BlockState state = be.getBlockState();
         BlockState next = state;
         if (state.hasProperty(MachineLamp.LAMP)) {
@@ -129,11 +129,15 @@ public final class MachineKit {
         levels.put(property, value);
     }
 
+    private void resetClock() {
+        anchorTime = -1;
+        anchorProgress = 0;
+        clockRate = 0;
+    }
+
     private void clock(long now, boolean active, int progress, boolean advanced) {
         if (!active) {
-            anchorTime = -1;
-            anchorProgress = 0;
-            clockRate = 0;
+            resetClock();
             return;
         }
         // re-anchored only when the client's own reckoning would be more than 2 ticks out: on a start, a stall, a
@@ -221,6 +225,13 @@ public final class MachineKit {
         return sends;
     }
 
+    /** Keep the update nonempty when the last visible field clears, so clients apply the reset. */
+    public CompoundTag nonEmptySyncTag() {
+        CompoundTag tag = syncTag();
+        tag.putBoolean("Synced", true);
+        return tag;
+    }
+
     /** The whole update tag: the kit's fields and the machine's own. Also what a late joiner gets with the chunk. */
     public CompoundTag syncTag() {
         CompoundTag tag = new CompoundTag();
@@ -247,9 +258,7 @@ public final class MachineKit {
             anchorProgress = tag.getInt("p0");
             clockRate = tag.getByte("cr");
         } else {
-            anchorTime = -1;
-            anchorProgress = 0;
-            clockRate = 0;
+            resetClock();
         }
         if (be instanceof KitMachine machine) machine.readSync(tag);
     }

@@ -39,11 +39,10 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * The Head Gardener (0.8.1): what a fed sniffer head does with its dawn find. Each find goes into a container touching
- * the plinth (as the allay's calls do); else, a seed, onto empty farmland within 4, planted; else by the bowl as before.
- * Engaged for seven dawns running, it finds a Snort Pottery Sherd once, and the count starts again. Everything it finds
- * carries a quiet "Found by" note (vanilla's custom data and lore: no new component), and paying a sniffer head its wage
- * with a seed it found itself earns the hidden advancement Self-Funding.
+ * At dawn, a fed sniffer head tries to store its find in a container beside the plinth.
+ * If storage fails, it tries to plant seeds nearby and leaves other finds by the bowl.
+ * Seven consecutive Engaged dawns earn a Snort Pottery Sherd and reset the streak.
+ * The "Found by" note identifies seeds that can earn Self-Funding when used as wages.
  */
 public final class HeadGardener {
     /** Engaged dawns in a row for the sherd. */
@@ -54,7 +53,6 @@ public final class HeadGardener {
     public static final String FOUND_BY = "headinajar_found_by";
     /** The hidden advancement's event. */
     public static final String SELF_FUNDING = "self_funding";
-    private static final String DESK = "desk.headinajar.sniffer.";
 
     private HeadGardener() {
     }

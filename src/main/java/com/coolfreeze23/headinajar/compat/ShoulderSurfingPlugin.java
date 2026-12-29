@@ -7,17 +7,11 @@ import com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingPlugin;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Shoulder Surfing Reloaded, when it is installed (named in shouldersurfing_plugin.json; never loaded otherwise). In a
- * mecha's cockpit or on an animated shell its camera sits as far back as the mod's own chase camera puts it, and the
- * camera stays coupled to the pilot's look, so the arms and the Pogo Protocol aim at the crosshair instead of where the
- * body last walked.
- * <p>
- * Coupled, Shoulder Surfing gives the player the camera's own rotation: the pilot's eye (the jar) then looks parallel to
- * the crosshair's line, beside and below it by the shoulder offset, so a blow, a Graft's taste or a toss went to what lay
- * half a block off the crosshair, and missed a small creature under it. Every client tick, after Shoulder Surfing's own
- * tick and before the player's look is sent, the pilot's look is turned onto the crosshair's target by Shoulder
- * Surfing's camera line (the machine itself is looked through), as Shoulder Surfing does for an uncoupled player who
- * attacks.
+ * Matches Shoulder Surfing's cockpit and shell views to the chase camera. Coupling the pilot's look to the
+ * camera keeps the directions parallel, but the shoulder offset still moves the aim off small targets.
+ *
+ * <p>After Shoulder Surfing updates the camera and before sending the player's rotation, aim from the jar at
+ * the crosshair target. Ignore the pilot's own vehicle when tracing the ray.
  */
 public class ShoulderSurfingPlugin implements IShoulderSurfingPlugin {
     /** After Shoulder Surfing's own handlers (they run in rising priority order, its last at 2000). */
@@ -66,11 +60,11 @@ public class ShoulderSurfingPlugin implements IShoulderSurfingPlugin {
     private static void offset(ComputeTargetCameraOffsetEvent event) {
         double back = com.coolfreeze23.headinajar.client.PilotClient.chaseNow();
         if (back <= 0) return;
-        var vehicle = net.minecraft.client.Minecraft.getInstance().player.getVehicle();
+        var player = net.minecraft.client.Minecraft.getInstance().player;
+        var vehicle = player.getVehicle();
         Vec3 now = event.getResult();
         // raised, so the crosshair's line passes over the machine, not through it: a little for a camera turning about the
         // pilot's eye (the Hopper), a third of the height and a margin for one turning about the machine's two thirds
-        var player = net.minecraft.client.Minecraft.getInstance().player;
         Vec3 pivot = com.coolfreeze23.headinajar.client.PilotClient.pivot(player, 1);
         double up;
         if (pivot == null) {

@@ -18,8 +18,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Leech Jar on the kit: a gumball machine whose globe holds a leech. It samples a creature beside it as before;
- * the vials it holds show in the pedestal's window ({@code samples} 0-3), and a use empties it into the player's hands.
+ * The Leech Jar shows stored samples in the pedestal window. The {@code samples} property tracks groups of three
+ * vials, from zero to three groups.
  */
 public class LeechJarBlock extends KitMachineBlock<LeechJarBlockEntity> {
     /** The vials in the window: none, then one for 1-3 samples, two for 4-6, three for 7-9. */
@@ -45,7 +45,7 @@ public class LeechJarBlock extends KitMachineBlock<LeechJarBlockEntity> {
         return MachineTopBlock.Kind.LEECH_JAR;
     }
 
-    /** Any use empties it (as before: no screen). */
+    /** Hand the samples to the player directly without opening a menu. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof LeechJarBlockEntity jar) jar.empty(player);

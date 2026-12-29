@@ -1,9 +1,14 @@
 package com.coolfreeze23.headinajar.genetics;
 
+import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,7 +16,10 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -27,7 +35,7 @@ public final class GeneEvents {
 
     /** Blazing Soul: landing from a fall of 3 or more sends a ring of flame strikes out to 4 blocks. */
     @SubscribeEvent
-    public static void fall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+    public static void fall(LivingFallEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide || event.getDistance() < 3 || !carries(e) || !GeneEffects.has(e, Gene.BLAZING_SOUL)) return;
         burst(e);
@@ -35,18 +43,19 @@ public final class GeneEvents {
     }
 
     public static void burst(LivingEntity e) {
-        var level = (net.minecraft.server.level.ServerLevel) e.level();
+        var level = (ServerLevel) e.level();
         for (int i = 0; i < 16; i++) {
             double a = i * Math.PI / 8;
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, e.getX() + Math.cos(a) * 3, e.getY() + 0.1, e.getZ() + Math.sin(a) * 3, 4, 0.2, 0.3, 0.2, 0.02);
+            level.sendParticles(ParticleTypes.FLAME, e.getX() + Math.cos(a) * 3, e.getY() + 0.1, e.getZ() + Math.sin(a) * 3, 4, 0.2, 0.3, 0.2, 0.02);
         }
         for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(4), o -> o != e && o != e.getVehicle())) {
             other.hurt(level.damageSources().onFire(), 4 * GeneEffects.scale(e));
             other.igniteForSeconds(4);
         }
-        level.playSound(null, e.blockPosition(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, e.getSoundSource(), 1.2f, 0.6f);
+        level.playSound(null, e.blockPosition(), SoundEvents.BLAZE_SHOOT, e.getSoundSource(), 1.2f, 0.6f);
     }
 
+    /** Include temporary grafts here so a Chimera with no installed serum still ticks and syncs. */
     private static boolean carries(LivingEntity e) {
         return e.hasData(ModRegistry.GENES) && e.getData(ModRegistry.GENES).effective();
     }
@@ -59,8 +68,8 @@ public final class GeneEvents {
 
     /** Dying, unloading, logging out or changing dimension: a Glow Cells light never stays behind. */
     @SubscribeEvent
-    public static void leave(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
-        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level) GeneEffects.left(event.getEntity(), level);
+    public static void leave(EntityLeaveLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level) GeneEffects.left(event.getEntity(), level);
     }
 
     /** The client builds a new player on a dimension change, without its genes: send them again (movement genes are client-side). */
@@ -90,7 +99,7 @@ public final class GeneEvents {
             }
             if (source.is(DamageTypeTags.IS_PROJECTILE)) event.setAmount(event.getAmount() * (1 - 0.3f * GeneEffects.s(victim, Gene.TURTLE_SHELL)));
             if (GeneEffects.has(victim, Gene.GLASS_JAW)) event.setAmount(event.getAmount() * 1.1f);
-            if (GeneEffects.has(victim, Gene.SLIME_BODY) && source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()) {
+            if (GeneEffects.has(victim, Gene.SLIME_BODY) && source.getDirectEntity() instanceof LivingEntity attacker && attacker == source.getEntity()) {
                 attacker.knockback(1.2, victim.getX() - attacker.getX(), victim.getZ() - attacker.getZ());
             }
         }
@@ -112,7 +121,7 @@ public final class GeneEvents {
     // In 1.21.1 Post runs after the actual health debit (including absorption) but before hurt
     // checks for death or a totem. Never consume Regrowth on a hit the victim survived.
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
-    public static void regrow(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+    public static void regrow(LivingDamageEvent.Post event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide || victim.getHealth() > 0 || event.getNewDamage() <= 0 || victim.isRemoved()
                 || !carries(victim) || !GeneEffects.has(victim, Gene.REGROWTH)) return;
@@ -147,13 +156,13 @@ public final class GeneEvents {
         if (clicked instanceof net.neoforged.neoforge.entity.PartEntity<?> part) clicked = part.getParent();
         if (!(clicked instanceof LivingEntity target)) return;
         var stack = event.getItemStack();
-        net.minecraft.world.InteractionResult result = null;
-        if (stack.getItem() instanceof com.coolfreeze23.headinajar.item.GeneticsItems.SyringeItem syringe) {
-            result = event.getEntity() instanceof ServerPlayer p ? syringe.draw(p, stack, target, event.getHand()) : net.minecraft.world.InteractionResult.SUCCESS;
-        } else if (stack.getItem() instanceof com.coolfreeze23.headinajar.item.GeneticsItems.SerumItem serum) {
-            result = event.getEntity() instanceof ServerPlayer p ? serum.inject(p, stack, target) : net.minecraft.world.InteractionResult.SUCCESS;
+        InteractionResult result = null;
+        if (stack.getItem() instanceof GeneticsItems.SyringeItem syringe) {
+            result = event.getEntity() instanceof ServerPlayer p ? syringe.draw(p, stack, target, event.getHand()) : InteractionResult.SUCCESS;
+        } else if (stack.getItem() instanceof GeneticsItems.SerumItem serum) {
+            result = event.getEntity() instanceof ServerPlayer p ? serum.inject(p, stack, target) : InteractionResult.SUCCESS;
         }
-        if (result != null && result != net.minecraft.world.InteractionResult.PASS) {
+        if (result != null && result != InteractionResult.PASS) {
             event.setCanceled(true);
             event.setCancellationResult(result);
         }

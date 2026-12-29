@@ -1,7 +1,9 @@
 package com.coolfreeze23.headinajar.genetics;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.clarity.Memos;
+import com.coolfreeze23.headinajar.supplier.Supplier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -12,7 +14,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +25,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -86,15 +89,22 @@ public final class Directory extends SavedData {
         }
 
         public Set<String> set(Stamp stamp) {
-            return java.util.Collections.unmodifiableSet(sets.get(stamp));
+            return Collections.unmodifiableSet(sets.get(stamp));
         }
 
         public boolean has(Stamp stamp, String species) {
             return sets.get(stamp).contains(species);
         }
 
+        private boolean hasAny(Collection<String> species) {
+            for (Set<String> stamped : sets.values()) {
+                if (!Collections.disjoint(stamped, species)) return true;
+            }
+            return false;
+        }
+
         public Map<String, String> filedBy() {
-            return java.util.Collections.unmodifiableMap(filedBy);
+            return Collections.unmodifiableMap(filedBy);
         }
 
         /** Species with any stamp, the [REDACTED] left out (they count for nothing). */
@@ -133,30 +143,30 @@ public final class Directory extends SavedData {
     private final Map<String, Book> books = new HashMap<>();
 
     public static Directory get(MinecraftServer server) {
-        // made the first time a world asks for it (a 0.6.1 world on its first 0.6.2 load): filled from the library
+        // Older worlds have a library but no directory. Seed the directory only on first access.
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(
                 () -> backfill(GeneArchive.get(server)), Directory::load, null), NAME);
     }
 
-    /** A key's book (an empty one is made for a key that has none yet). */
+    /** Returns the team's book, creating it on the first lookup. */
     public Book book(String key) {
         return books.computeIfAbsent(key, k -> new Book());
     }
 
     public Set<String> keys() {
-        return java.util.Collections.unmodifiableSet(books.keySet());
+        return Collections.unmodifiableSet(books.keySet());
     }
 
     /**
-     * Old saves: the library records reads of genes, not samples, so a species is marked sampled only when its gene
-     * has that species as its one source in this game (seven genes are shared, and a read of Gills could be any of
-     * five fish) and a read above 0. Jarred, ridden and hired start blank.
+     * The old library tracked gene reads. Infer a sample only from a positive read with a single
+     * registered source species. A shared gene such as Gills cannot tell us which fish supplied it.
+     * Leave the jarred, ridden and hired lists empty.
      */
     public static Directory backfill(GeneArchive archive) {
         Directory d = new Directory();
         Map<Gene, String> own = new EnumMap<>(Gene.class);
         for (Gene gene : Gene.values()) {
-            List<String> installed = gene.sources.stream().filter(Directory::exists).toList();
+            List<String> installed = gene.sources.stream().filter(Supplier::registered).toList();
             if (installed.size() == 1) own.put(gene, installed.get(0));
         }
         for (String key : archive.keys()) {
@@ -167,11 +177,6 @@ public final class Directory extends SavedData {
         }
         d.setDirty();
         return d;
-    }
-
-    private static boolean exists(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl != null && BuiltInRegistries.ENTITY_TYPE.containsKey(rl);
     }
 
     public static String id(EntityType<?> type) {
@@ -196,11 +201,12 @@ public final class Directory extends SavedData {
         Directory d = get(server);
         Book book = d.book(key);
         if (!book.sets.get(stamp).add(species)) return false;
-        book.filedBy.putIfAbsent(species, by == null ? "" : by);
+        String filer = by == null ? "" : by;
+        book.filedBy.putIfAbsent(species, filer);
         d.setDirty();
         for (ServerPlayer p : members(server, key)) {
             milestones(p, book);
-            send(p, book, species, stamp, by == null ? "" : by);
+            send(p, book, species, stamp, filer);
         }
         return true;
     }
@@ -216,29 +222,19 @@ public final class Directory extends SavedData {
         if (book.counted().size() >= TEN) Memos.send(p, Memos.Memo.DIRECTORY_TEN);
         Set<String> jarred = new LinkedHashSet<>(book.sets.get(Stamp.JARRED));
         jarred.removeAll(REDACTED);
-        if (jarred.size() >= HEADHUNTER) com.coolfreeze23.headinajar.Advance.grant(p, "headhunter");
+        if (jarred.size() >= HEADHUNTER) Advance.grant(p, "headhunter");
         if (book.sets.get(Stamp.SAMPLED).containsAll(ON_THE_BOOKS)) {
-            com.coolfreeze23.headinajar.Advance.grant(p, "complete_census");
+            Advance.grant(p, "complete_census");
             Memos.send(p, Memos.Memo.CENSUS);
         }
         // 0.8.0: the New Arrivals row has its own induction; the census stays the 77
-        List<String> arrivals = com.coolfreeze23.headinajar.supplier.Supplier.delivered();
+        List<String> arrivals = Supplier.delivered();
         if (!arrivals.isEmpty()) {
-            for (Set<String> s : book.sets.values()) {
-                if (s.stream().anyMatch(arrivals::contains)) {
-                    Memos.send(p, Memos.Memo.NEW_ARRIVAL);
-                    break;
-                }
-            }
-            if (book.sets.get(Stamp.SAMPLED).containsAll(arrivals)) com.coolfreeze23.headinajar.Advance.grant(p, "new_starters");
+            if (book.hasAny(arrivals)) Memos.send(p, Memos.Memo.NEW_ARRIVAL);
+            if (book.sets.get(Stamp.SAMPLED).containsAll(arrivals)) Advance.grant(p, "new_starters");
         }
         if (book.sets.get(Stamp.SAMPLED).containsAll(REDACTED)) Memos.send(p, Memos.Memo.SEALED_FILES);
-        for (Set<String> s : book.sets.values()) {
-            if (s.stream().anyMatch(REDACTED::contains)) {
-                com.coolfreeze23.headinajar.Advance.grant(p, "off_the_books");
-                break;
-            }
-        }
+        if (book.hasAny(REDACTED)) Advance.grant(p, "off_the_books");
     }
 
     /** A member back from away: what the team reached meanwhile, and the client's copy. */

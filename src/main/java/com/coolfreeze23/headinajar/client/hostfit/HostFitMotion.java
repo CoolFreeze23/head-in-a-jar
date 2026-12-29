@@ -15,19 +15,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 0.8.4: a fitting's own motion, for a fitting that is a mechanism rather than a strap (the ghasts' Lookout Neck): its
- * joints turned in code as the host floats and flies, as the ghast looks' tie swings. A piece's {@code motion} names
- * its joints (GeckoLib bones of the piece) and how each takes:
- * <ul>
- * <li>the float's slow nod ({@code bob}: degrees and period in ticks, about the joint's x) and roll ({@code sway});</li>
- * <li>a spring ({@code spring}: stiffness and damping a tick) that leans the joints against the host's travel
- * ({@code lean}: degrees per block a tick, back as it flies forward, aside as it slides) and its turn ({@code turn}:
- * degrees per degree a tick of the body's yaw), so the neck lags and settles;</li>
- * <li>per joint, {@code [pitch, roll, float, phase]}: its share of the spring's pitch and roll, of the float, and how
- * many ticks behind the float it is (the nod runs up the neck). A negative share keeps a cradle level.</li>
- * </ul>
- * The seat may ride one of the piece's bones ({@code seat.piece} and {@code seat.geo_bone}): its pivot as drawn, after
- * the motion, is caught for the jar. Client only; nothing synced.
+ * Animates a fitting's joints from its {@code motion} specification. Bob and sway use degrees and
+ * periods in ticks. A damped spring responds to travel and yaw velocity. Each joint's
+ * {@code [pitch, roll, float, phase]} scales these offsets and delays the oscillation in ticks. Negative
+ * weights can keep a cradle level. When the seat follows a piece, capture the animated pivot named by
+ * {@code seat.geo_bone}.
  */
 public final class HostFitMotion {
     public record Joint(float pitch, float roll, float bob, float phase) {

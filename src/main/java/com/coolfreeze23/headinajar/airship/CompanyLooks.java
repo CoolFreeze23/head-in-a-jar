@@ -2,9 +2,7 @@ package com.coolfreeze23.headinajar.airship;
 
 import net.minecraft.world.entity.Entity;
 
-/**
- * 0.8.3: who wears which of the company ghast's looks (the client draws them; the rules are here so they are tested).
- */
+/** Shared rules for choosing a company ghast's appearance. */
 public final class CompanyLooks {
     private CompanyLooks() {
     }

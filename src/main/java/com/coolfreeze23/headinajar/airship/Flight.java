@@ -28,18 +28,11 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * What 0.8.3 counts and notices while players fly, every server tick for every player:
- * <ul>
- * <li>3.1, <b>Commuter</b>: blocks flown as a jar in the front seat of a happy ghast it drives (500);</li>
- * <li>3.21, the Jar Barge: a jar in a boat that a happy ghast's lead has lifted off the ground or the water stays in it
- * (nothing tips a passenger out of a lifted boat), told so once a lift; hidden <b>Cargo Class</b> (100 blocks);</li>
- * <li>3.18, Head in the Clouds: the first time the link takes the cloud row, a memo; <b>Head in the Clouds</b> (linked,
- * your body flying in the cloud band, your head at least 48 blocks below it and out of the clouds, the link above
- * 50%); hidden <b>Headless Aviator</b> (linked, a happy ghast ridden into the cloud band);</li>
- * <li>3.19, the Flight Deck: a Kite that comes to rest on a happy ghast is told how to park, and <b>Flight Deck</b> is
- * earned when it takes off from it again.</li>
- * </ul>
- * The distances are kept with the player's data that survives death. Nothing here moves anything.
+ * Tracks flight milestones each server tick. Commuter counts the driver in the front seat, Cargo Class counts
+ * a jar in a lifted boat, and Flight Deck requires a Kite to take off after landing on a ghast.
+ *
+ * <p>Cloud milestones depend on the linked body and head positions. Flight distances survive death in player
+ * data. This observer never moves a rider or vehicle.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Flight {
@@ -118,15 +111,13 @@ public final class Flight {
      */
     public static boolean cargo(Boat boat) {
         return boat.getFirstPassenger() instanceof Player p && p.hasData(com.coolfreeze23.headinajar.registry.ModRegistry.JAR_STATE)
-                && FormActions.state(p).form() == Form.JAR && boat.getLeashHolder() != null && Airship.isHappyGhast(boat.getLeashHolder());
+                && FormActions.state(p).form() == Form.JAR && Airship.isHappyGhast(boat.getLeashHolder());
     }
 
     /** A boat held on a happy ghast's lead, off the ground and out of the water. */
     public static boolean liftedByGhast(Boat boat) {
-        return boat.getLeashHolder() != null && Airship.isHappyGhast(boat.getLeashHolder()) && !boat.onGround() && !boat.isInWater();
+        return Airship.isHappyGhast(boat.getLeashHolder()) && !boat.onGround() && !boat.isInWater();
     }
-
-    // --- 3.18 Head in the Clouds ------------------------------------------------------------------------------------
 
     private static void clouds(ServerPlayer player, JarState state, LivingEntity ghast) {
         Form form = state.form();
@@ -145,8 +136,6 @@ public final class Flight {
         double y = head.spot().pos().y;
         if (y <= player.getY() - HEAD_BELOW && y + 1 < Airship.CLOUD_BOTTOM) Advance.grant(player, "head_in_the_clouds");
     }
-
-    // --- 3.19 the Flight Deck ---------------------------------------------------------------------------------------
 
     /** The happy ghast this machine stands on (its feet on the ghast's top face, over it), or null. */
     public static LivingEntity deckUnder(Entity machine) {

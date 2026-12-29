@@ -4,7 +4,9 @@
 
 Check what each mod adds and which versions work with this release.
 
-None is needed. Each hook turns on only when its mod is there.
+[Install Head in a Jar 0.8.6](../../../README.md#install) on Minecraft Java 1.21.1 with **Java 21**, **NeoForge 21.1.206 or newer** and **GeckoLib 4.9.3 or a later 4.x**. We tested NeoForge 21.1.262 with GeckoLib 4.9.3. The JAR includes [Ponder](#ponder) and Flywheel. Create is optional.
+
+The minimum versions for these optional mods on Minecraft 1.21.1 are **JEI 19.0.0**, **Jade 15.0.0**, **Curios 9.0.0** and **Entity Model Features 3.0.0**.
 
 - **JEI:** an information page for every machine and most of the company's items: the Separation Chair, Life Support
   Cradle, Saline Mixer, Body Printer, Downsizing Tank, Galvanic Pile, Leyden Jar, Tesla Node, Surgical Wrench, Charging Dock, Relay Mast
@@ -14,24 +16,16 @@ None is needed. Each hook turns on only when its mod is there.
   and the Body Recall Beacon; the Surgical Saw, Syringe, Precision Syringe, Serum Cassette, Plasma Vial, Neural Lace
   and Embalming Fluid; the three Utility Shell chassis; the Entangled Pair, Quantum Knot, EMP Grenade and Jarred Head;
   and one shared page for all eight mecha frames. Every recipe shows up in JEI as usual.
-- **Jade:** six lines, each can be switched off in Jade's settings. A mecha's battery, heat and mass against its load
-  rating. A host's freshness and sync, and the abilities riding it would give, with the sync each opens at
-  ("Abilities: Teleport (50%) Teleport (further) (75%)"). Your own set-down head's saline and glass, shown to you
-  alone. Whose body or corpse this is. The genes any creature, player or mecha carries. The head working a Turret
-  Pedestal, Employee Mount or Neural Socket, and a villager's profession ("On staff: Librarian"). Since 0.8.4 a host
-  also names the fitting it wears ("Fitting: Equine Depot Yoke", "Fitting: Equine Depot Yoke, with Reducer Bushing"),
-  a placed downsized head says "Downsized: 60%", and a Downsizing Tank at work how far along it is ("Downsizing: 40%").
+- **Jade.** Point at a machine, creature or jar for a status report. Choose which details to show in Jade’s settings.
+  - **Mecha and hosts.** Check battery, heat and load on a mecha. On a host, check freshness, sync, abilities and their thresholds. A fitting such as “Equine Depot Yoke” also shows whether it has a Reducer Bushing.
+  - **Heads and bodies.** See who owns a body or corpse. Only you see the saline and glass levels on your own placed head. Check genes on a creature, player or mecha.
+  - **Staff and machines.** Identify the head at a Turret Pedestal, Employee Mount or Neural Socket, including a villager’s profession. Check a Downsizing Tank’s progress and the size of a downsized head.
 
   ![Two views with Jade: a headless enderman host with its freshness, sync and abilities; and your own set-down head with its saline and glass, the link bar under the box](../../images/jade.png)
 
-- **Curios:** the **Head Satchel** can be worn in the belt slot and counts as carried there. Goggles count only on
-  your jar, so the mod offers no Curios head slot for them (goggles left in one from an older world come back to
-  you when you join: into your inventory, or your Ender Chest if it is full, or at your feet, where they never
-  despawn and wait, in creative too, until you have room; a line in chat says where).
-- **Patchouli** (any version): the Employee Handbook as a Patchouli book, with recipe pages, and DOLORES's memos link to it.
-- **Entity Model Features**, and packs built on it such as **Fresh Animations** (player extension): they keep
-  animating you while you carry your head; only your arms stay on the jar. They do not animate a headless body, which
-  keeps its own waiting, fidgets and fall, and a host's head stays hidden on a re-modelled creature too.
+- **Curios.** Wear a **Head Satchel** in the belt slot to carry your head. Goggles work on the jar. If an older world left goggles in the former head slot, check chat when you join. They go to your inventory first, then your Ender Chest if the inventory is full. If both are full, the goggles wait at your feet without despawning, even in Creative.
+- **Patchouli** (any version). The Employee Handbook gains recipe pages. Click the handbook link in a memo from DOLORES to open the relevant entry.
+- **Entity Model Features** and compatible packs such as the **Fresh Animations** player extension keep animating you while you carry your head. Your arms stay on the jar. An idle headless body keeps its own waiting, fidgeting and falling animations. A host’s head stays hidden even if a pack changes the model.
 - **First-person arm mods** such as Punchy: while your head is in your arms, you see just your own two hands on the jar.
 - **Camera Overhaul** and **Perception:** with either installed, the mod's own camera shake is halved.
 - **Mobs that become hosts** (each needs its mod):
@@ -53,7 +47,7 @@ None is needed. Each hook turns on only when its mod is there.
 
 ## Ponder
 
-**[Paid Training · 0.8.6-rc.1](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1).** Each of the mod’s **190 items** has its own opening lesson. Hover over the item in your inventory and hold **W** or the key shown in its tooltip. Lessons only open on request.
+**[Paid Training · 0.8.6](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6).** Each of the mod’s **190 items** has its own opening lesson. Hover over the item in your inventory and hold **W** or the key shown in its tooltip. Lessons only open on request.
 
 - Use **Ponder’s arrows** to move between linked chapters. The timeline lets you replay a step.
 - Hover over the chapter count to see the route. Open **Recipe** where available and select a highlighted part to learn how to make it. Click the previous item's icon at bottom left to go back. **Esc** closes Ponder.
@@ -65,7 +59,7 @@ The chapters include **eight full demonstrations**. Start with an item below and
 | Start with | Full demonstration |
 | --- | --- |
 | Separation Chair | Put the Pile at the back, clear the tray and watch the power reach the chair. |
-| Relay Goggles | Load the four slots, sign Form 27-B and find your head. |
+| Relay Goggles Mk I | Load the four slots, sign Form 27-B and find your head. |
 | Head Satchel | Carry your jar or dock it in a powered Cradle. |
 | Manipulator Arm | Fit Wheels and an arm, charge up and drive to a chest. |
 | Staff Lanyard | Hire a pig, mark a route and send it on a delivery. |
@@ -73,16 +67,13 @@ The chapters include **eight full demonstrations**. Start with an item below and
 | Syringe | Turn a cow sample into a way to eat grass. |
 | Assembly Gantry | Fit the frame, legs and power supply for a Hopper. |
 
-The development JAR bundles Ponder and Flywheel. It needs NeoForge 21.1.206 or newer for Minecraft 1.21.1 and the usual GeckoLib dependency. No separate guide mod or Create installation is needed.
-
 ## Vanilla Backport (the supplier)
 
-Vanilla Backport brings creatures from newer Minecraft to 1.21.1 under
-their own names. Head Office calls it **the supplier**, and the supplier has not been told. It is optional: Head in a
-Jar never requires it, and without it the game plays exactly as 0.7.2 did. The version tested is **Vanilla Backport
-1.2.2** (with its Platform library 1.4.2) on NeoForge 1.21.1; older versions are refused at start-up.
+Vanilla Backport brings creatures from newer versions of Minecraft to 1.21.1. Head Office calls it **the supplier**. Nobody has told the supplier.
 
-With it installed:
+This integration is optional. If you install it, use **Vanilla Backport 1.2.2 or newer**. Head in a Jar rejects older versions at startup. We tested 1.2.2 with Platform 1.4.2 on NeoForge for Minecraft 1.21.1.
+
+Installing Vanilla Backport adds these features.
 
 - The creaking, happy ghast, copper golem, nautilus, zombie nautilus, camel husk, parched and sulfur cube each have a
   title, department, blood type, jar and their own refusals, instead of reading "General Staff"; seven of them can be
@@ -121,9 +112,8 @@ With it installed:
 - **Fittings** (0.8.4): every new arrival that can be a host is fitted like the rest (see [Host
   fittings](hosts.md#host-fittings)): the happy ghast's Rideshare Lookout Neck, the copper golem's hazard-striped deck, the
   nautilus's Shell or Mouth Mount, and small fittings for a downsized head on a copper golem or a nautilus.
-- Without it, 0.8.4 still brings the host fittings, Downsizing, heads at their true size, the Uniform Allowance and three
-  more placard notices,
-  and 0.8.3 the snow golem's jobs, tears that carry their donor, Head in the Clouds for any flier, the Tethered Post and its own placard notices.
+
+**Playing without Vanilla Backport?** The 0.8.4 host fittings, Downsizing, full-size heads, Uniform Allowance and three new notices still work. So do the 0.8.3 snow golem jobs, tear donor records, Head in the Clouds for any flier, the Tethered Post and that release’s placard notices.
 
 Everything is filed under the creatures' `minecraft:` names and loads only when they exist, so a world that drops the
 supplier keeps its heads as "Discontinued model" until it comes back.

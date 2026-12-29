@@ -40,9 +40,10 @@ public final class Config {
         B.pop().push("link");
     }
 
+    private static final List<Integer> DEFAULT_GOGGLE_RANGES = List.of(48, 160, 640);
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> GOGGLE_RANGES = B
             .comment("Neuro-link range in blocks for Relay Goggles Mk I, II and III.")
-            .defineList("goggleRanges", List.of(48, 160, 640), () -> 48, o -> o instanceof Integer i && i > 0);
+            .defineList("goggleRanges", DEFAULT_GOGGLE_RANGES, DEFAULT_GOGGLE_RANGES::getFirst, o -> o instanceof Integer i && i > 0);
     public static final ModConfigSpec.ConfigValue<String> PORTAL_RULE = B
             .comment("A linked body without its head at a portal: 'block' stops it, 'break' lets it through and the link breaks.")
             .define("portalRule", "block", o -> "block".equals(o) || "break".equals(o));
@@ -264,9 +265,9 @@ public final class Config {
     }
 
     public static int goggleRange(int tier) {
-        if (!SPEC.isLoaded()) return new int[]{48, 160, 640}[Math.max(0, Math.min(2, tier - 1))];
-        List<? extends Integer> ranges = GOGGLE_RANGES.get();
-        return ranges.isEmpty() ? 48 : ranges.get(Math.max(0, Math.min(ranges.size() - 1, tier - 1)));
+        List<? extends Integer> ranges = SPEC.isLoaded() ? GOGGLE_RANGES.get() : DEFAULT_GOGGLE_RANGES;
+        if (ranges.isEmpty()) return DEFAULT_GOGGLE_RANGES.getFirst();
+        return ranges.get(Math.clamp(tier - 1, 0, ranges.size() - 1));
     }
 
     public static <T> T get(ModConfigSpec.ConfigValue<T> value, T fallback) {

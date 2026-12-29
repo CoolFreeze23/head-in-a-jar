@@ -5,11 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LightLayer;
 
 /**
- * What a parked frame looks like, apart from where it stands. A parked machine (nobody aboard, nothing happening to it)
- * shows one settled pose, so a client may draw it from geometry kept since it last changed; this says when it is parked
- * and what its look depends on, so the kept geometry is used exactly while the look is the same and rebuilt the moment
- * any of it changes: the fitted modules, its light, its facing, the battery's lamps, its Gene Ports' vials, the Chimera's
- * grafted veins, its dents, and the shader pack it is drawn under. Nothing here is saved or sent.
+ * Determines when the client can reuse a parked frame's geometry. The cache key covers visible state such as
+ * modules, lighting, facing, lamps, vials, grafts, dents and the active shader pack. Nothing here is saved or
+ * sent.
  */
 public final class ParkedLook {
     private ParkedLook() {
@@ -27,7 +25,7 @@ public final class ParkedLook {
         return false;
     }
 
-    /** The light the game draws a mob in (block and sky light at its feet, packed as the renderer packs them). */
+    /** The light the game draws a mob in (block and sky light at its light probe, packed as the renderer packs them). */
     public static int light(MechaEntity m) {
         BlockPos pos = BlockPos.containing(m.getLightProbePosition(1));
         int block = m.isOnFire() ? 15 : m.level().getBrightness(LightLayer.BLOCK, pos);
@@ -50,9 +48,7 @@ public final class ParkedLook {
                       long ports, int graft, int extra, int dents, String pack) {
         /** The same look: equal in everything, the angles within a thousandth of a degree. */
         public boolean matches(Key o) {
-            return o != null && modules == o.modules && frame == o.frame && light == o.light && overlay == o.overlay && close(yaw, o.yaw)
-                    && close(roll, o.roll) && close(pitch, o.pitch) && scale == o.scale && lamps == o.lamps && ports == o.ports && graft == o.graft
-                    && extra == o.extra && dents == o.dents && java.util.Objects.equals(pack, o.pack);
+            return differs(o) == null;
         }
 
         /** The first thing that differs from another look, by name (for the harness's figures), or null if the same. */
@@ -104,11 +100,9 @@ public final class ParkedLook {
     }
 
     /**
-     * What a kept look's vertices say, to compare a check with what is kept. {@code size} is the bytes a vertex (36 for
-     * the game's entity layout; a shader pack's is longer). Each place to a 1024th of a block (where the camera stood
-     * when they were written moves them by a few millionths), everything else exactly: colour, the two texture
-     * coordinates, the light, the normal and whatever a shader pack adds after the game's 36 bytes (its entity ids, the
-     * middle of the texture, the tangent); the game's padding byte (35, never written) left out.
+     * Compare vertices using a stride of {@code size} bytes. Round positions to 1/1024 of a block to
+     * tolerate camera precision differences. Match the remaining bytes exactly, including shader
+     * extensions, except for the unused padding at offset 35.
      */
     public static long hash(java.nio.ByteBuffer b, int size) {
         long h = 1;
@@ -155,12 +149,9 @@ public final class ParkedLook {
     }
 
     /**
-     * When a kept look is checked again and when a machine whose look keeps changing is left to the ordinary drawing for a
-     * while (frames are the client's rendered frames). A kept look is drawn again the ordinary way once every
-     * {@link #VERIFY} frames, staggered by the machine's id, and compared with what is kept: anything the key does not
-     * cover is then caught within a few seconds. A machine rebuilt more than {@link #BURST} times within {@link #WINDOW}
-     * frames (its look changes nearly every frame: a flickering light, a shaking frame) is drawn the ordinary way for
-     * {@link #REST} frames.
+     * Stagger cache verification by entity ID every {@link Schedule#VERIFY} rendered frames. If rebuilds
+     * exceed {@link Schedule#BURST} within {@link Schedule#WINDOW} frames, use normal rendering for {@link
+     * Schedule#REST} frames.
      */
     public static final class Schedule {
         public static final int VERIFY = 240, BURST = 3, WINDOW = 120, REST = 600;

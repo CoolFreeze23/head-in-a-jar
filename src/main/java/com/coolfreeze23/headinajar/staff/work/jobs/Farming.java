@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.staff.work.jobs;
 
 import com.coolfreeze23.headinajar.staff.work.Order;
+import com.coolfreeze23.headinajar.staff.work.Quirks;
 import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerLooks;
@@ -11,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
@@ -33,7 +35,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -113,6 +114,13 @@ public final class Farming {
             stand = null;
             walk.reset();
             readyAt = 0;
+        }
+
+        /** Start the action on arrival. The caller resets the timer when the action ends. */
+        private boolean ready(long now, float pace) {
+            if (readyAt != 0) return now >= readyAt;
+            readyAt = now + Jobs.actionTicks(pace);
+            return false;
         }
 
         void clear() {
@@ -321,7 +329,7 @@ public final class Farming {
         return false;
     }
 
-    /** Whether a block is a crop ready to harvest (the plan's list). */
+    /** For cane and bamboo, target the base of a stack tall enough to leave one block growing. */
     static boolean ripe(Level level, BlockPos pos, BlockState s) {
         Block b = s.getBlock();
         if (b instanceof CropBlock crop) return crop.isMaxAge(s);
@@ -413,7 +421,7 @@ public final class Farming {
         unreserve(level, p);
         f.crops++;
         f.clear();
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        mob.swing(InteractionHand.MAIN_HAND);
         Jobs.working(d);
         if (was != d.carrying()) WorkerLooks.changed(mob);
     }
@@ -440,10 +448,11 @@ public final class Farming {
         }
         if (s.is(Blocks.SUGAR_CANE) || s.is(Blocks.BAMBOO)) {
             // from the top down to just above the bottom block, so nothing above pops off into the world
-            int top = pos.getY();
-            while (level.isLoaded(new BlockPos(pos.getX(), top + 1, pos.getZ())) && level.getBlockState(new BlockPos(pos.getX(), top + 1, pos.getZ())).is(b)) top++;
-            for (int y = top; y > pos.getY(); y--) {
-                BlockPos at = new BlockPos(pos.getX(), y, pos.getZ());
+            BlockPos top = pos;
+            for (BlockPos next = top.above(); level.isLoaded(next) && level.getBlockState(next).is(b); next = next.above()) {
+                top = next;
+            }
+            for (BlockPos at = top; at.getY() > pos.getY(); at = at.below()) {
                 BlockState piece = level.getBlockState(at);
                 drops.addAll(Block.getDrops(piece, level, at, null, mob, ItemStack.EMPTY));
                 level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -513,11 +522,7 @@ public final class Farming {
             return;
         }
         long now = level.getGameTime();
-        if (f.readyAt == 0) {
-            f.readyAt = now + Jobs.actionTicks(pace);
-            return;
-        }
-        if (now < f.readyAt) return;
+        if (!f.ready(now, pace)) return;
         int i = seedFor(level, d, p);
         f.clear();
         if (i < 0) return;
@@ -529,7 +534,7 @@ public final class Farming {
         seed.shrink(1);
         if (seed.isEmpty()) d.carried.remove(i);
         if (!d.carrying()) WorkerLooks.changed(mob);
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        mob.swing(InteractionHand.MAIN_HAND);
         Jobs.working(d);
     }
 
@@ -565,11 +570,7 @@ public final class Farming {
         }
         long now = level.getGameTime();
         mob.getLookControl().setLookAt(a, 30, 30);
-        if (f.readyAt == 0) {
-            f.readyAt = now + Jobs.actionTicks(pace);
-            return;
-        }
-        if (now < f.readyAt) return;
+        if (!f.ready(now, pace)) return;
         boolean was = d.carrying();
         if (f.kind == Kind.SHEAR && a instanceof Sheep sheep) {
             if (shears(d.tool) && sheep.isShearable(null, d.tool, level, at)) {
@@ -592,7 +593,7 @@ public final class Farming {
             }
         }
         f.clear();
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        mob.swing(InteractionHand.MAIN_HAND);
         Jobs.working(d);
         if (was != d.carrying()) WorkerLooks.changed(mob);
     }
@@ -649,50 +650,32 @@ public final class Farming {
             }
             return;
         }
-        if (f.readyAt == 0) {
-            f.readyAt = now + Jobs.actionTicks(pace);
-            return;
-        }
-        if (now < f.readyAt) return;
+        if (!f.ready(now, pace)) return;
         f.readyAt = 0;
         IItemHandler from = Jobs.handler(level, stop);
         boolean was = d.carrying();
-        boolean got = false;
+        Fetch fetch = f.fetch;
+        ItemStack got = ItemStack.EMPTY;
         if (from != null && !Jobs.catOn(level, stop.pos())) {
-            switch (f.fetch) {
-                case SHEARS -> {
-                    ItemStack s = extract(from, Farming::shears, 1);
-                    s = s.isEmpty() ? s : com.coolfreeze23.headinajar.staff.work.Quirks.taken(mob, d, s);
-                    if (!s.isEmpty()) {
-                        if (!d.tool.isEmpty()) carry(mob, d, d.tool);
-                        d.tool = s;
-                        got = true;
-                    }
-                }
-                case BUCKETS -> {
-                    ItemStack s = extract(from, x -> x.is(Items.BUCKET), Math.max(1, ANIMALS - f.shorn));
-                    s = s.isEmpty() ? s : com.coolfreeze23.headinajar.staff.work.Quirks.taken(mob, d, s);
-                    if (!s.isEmpty()) {
-                        carry(mob, d, s);
-                        got = true;
-                    }
-                }
-                case SEEDS -> {
-                    ItemStack s = extract(from, Farming::seed, Math.max(1, Math.min(64, f.bare.size())));
-                    s = s.isEmpty() ? s : com.coolfreeze23.headinajar.staff.work.Quirks.taken(mob, d, s);
-                    if (!s.isEmpty()) {
-                        carry(mob, d, s);
-                        got = true;
-                    }
-                }
-            }
+            got = switch (fetch) {
+                case SHEARS -> extract(from, Farming::shears, 1);
+                case BUCKETS -> extract(from, x -> x.is(Items.BUCKET), Math.max(1, ANIMALS - f.shorn));
+                case SEEDS -> extract(from, Farming::seed, Math.max(1, Math.min(64, f.bare.size())));
+            };
+            if (!got.isEmpty()) got = Quirks.taken(mob, d, got);
         }
-        if (!got) {
+        if (got.isEmpty()) {
             f.fetchFrom++;
             f.target = null;
             return;
         }
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        if (fetch == Fetch.SHEARS) {
+            if (!d.tool.isEmpty()) carry(mob, d, d.tool);
+            d.tool = got;
+        } else {
+            carry(mob, d, got);
+        }
+        mob.swing(InteractionHand.MAIN_HAND);
         f.fetch = null;
         f.clear();
         Jobs.working(d);
@@ -714,15 +697,8 @@ public final class Farming {
         long now = level.getGameTime();
         ItemStack load = d.carried.get(0);
         if (f.dest == null || !f.dest.accepts(load) && !f.dest.everythingElse()) {
-            f.dest = null;
-            for (Order.Stop s : f.card.order().destinations(load, false)) {
-                if (Hauling.room(level, s, load) > 0) {
-                    f.dest = s;
-                    break;
-                }
-            }
+            f.dest = Jobs.dropOff(level, mob, d, f.card.order(), load);
             if (f.dest == null) {
-                Jobs.held(mob, d, f.card.order().destinations(load, false).isEmpty() ? "cant_get_there" : "drop_off_full");
                 f.retryAt = now + Jobs.RETRY_TICKS;
                 return;
             }
@@ -741,11 +717,7 @@ public final class Farming {
             }
             return;
         }
-        if (f.readyAt == 0) {
-            f.readyAt = now + Jobs.actionTicks(pace);
-            return;
-        }
-        if (now < f.readyAt) return;
+        if (!f.ready(now, pace)) return;
         f.readyAt = 0;
         IItemHandler into = Jobs.handler(level, dest);
         if (into == null || Jobs.catOn(level, dest.pos())) {
@@ -755,14 +727,8 @@ public final class Farming {
             return;
         }
         // everything this Drop-Off takes goes in at once
-        for (int i = 0; i < d.carried.size(); i++) {
-            ItemStack s = d.carried.get(i);
-            if (!dest.accepts(s) && !dest.everythingElse()) continue;
-            ItemStack rest = ItemHandlerHelper.insertItemStacked(into, s.copy(), false);
-            if (rest.isEmpty()) d.carried.remove(i--);
-            else d.carried.set(i, rest);
-        }
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        Jobs.insertAccepted(d, dest, into);
+        mob.swing(InteractionHand.MAIN_HAND);
         f.dest = null;
         f.clear();
         if (!d.carrying()) {

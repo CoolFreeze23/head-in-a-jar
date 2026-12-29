@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:secondment_collar",
-      "text": "Use a Coleira de Destacamento num $(l:headinajar:staffing/saw)hospedeiro$(/l). Você precisa de mãos.$(br2)Encaixe a cabeça no pote. Ela assume e procura seu $(l:headinajar:staffing/time_clock)relógio$(/l)."
+      "text": "Use a Coleira de Destacamento num $(l:headinajar:staffing/saw)hospedeiro$(/l). Você precisa de mãos.$(br2)Encaixe o pote com a cabeça na coleira. Ela assume o controle e procura seu $(l:headinajar:staffing/time_clock)relógio$(/l)."
     },
     {
       "type": "patchouli:text",

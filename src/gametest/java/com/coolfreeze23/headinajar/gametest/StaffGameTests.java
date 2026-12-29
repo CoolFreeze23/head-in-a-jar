@@ -51,19 +51,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /** The Personnel File (0.6.0): numbers, the file travelling with a head, old worlds, stations unchanged, pay, leaving, memos. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class StaffGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
 
     private static ItemStack jarredHead(GameTestHelper h, EntityType<? extends Mob> type, VillagerProfession job) {
         Mob mob = h.spawn(type, FLOOR.above(3));
@@ -94,7 +89,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void theFirstCutNumbersTheCreature(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         SawTableGameTests.arm(p, ItemStack.EMPTY);
         Cow cow = SawTableGameTests.weak(h, EntityType.COW, FLOOR.east());
         int next = StaffRegister.get(h.getLevel().getServer()).peek();
@@ -103,14 +98,14 @@ public class StaffGameTests {
         h.assertTrue(f != null && f.number >= next, "the host has no number");
         h.assertTrue(p.getUUID().equals(f.employer), "the cutter is not the employer");
         h.assertValueEqual(f.history.get(f.history.size() - 1).k(), "host", "the history line");
-        h.assertTrue(SawTableGameTests.earned(h, p, "staff_number"), "Staff Number was not earned");
+        h.assertTrue(TestPlayers.earned(h, p, "staff_number"), "Staff Number was not earned");
         h.assertTrue(Memos.told(p, Memos.Memo.STAFF_NUMBER) == 1, "the first-number memo, told " + Memos.told(p, Memos.Memo.STAFF_NUMBER));
         done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void aSampledCreatureKeepsItsNumberWhenSawn(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         Cow cow = SawTableGameTests.weak(h, EntityType.COW, FLOOR.east());
         cow.setHealth(cow.getMaxHealth());
         ItemStack syringe = new ItemStack(ModRegistry.SYRINGE.get());
@@ -186,7 +181,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 80)
     public static void stationHeadsAreRegisteredWithNoNumberChanged(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(4));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(4));
         // a Cerebral Array with five legacy zombie heads and broth
         BlockPos at = FLOOR.east(2);
         h.setBlock(at, ModRegistry.CEREBRAL_ARRAY.get().defaultBlockState());
@@ -226,7 +221,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void theFileTravelsWithTheHead(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         var skeleton = SawTableGameTests.weak(h, EntityType.SKELETON, FLOOR.east());
         SawTableGameTests.arm(p, new ItemStack(ModRegistry.LIFE_SUPPORT_JAR.get()));
         p.interactOn(skeleton, InteractionHand.MAIN_HAND);
@@ -259,7 +254,7 @@ public class StaffGameTests {
     public static void aPlacedHeadLooksAtWhoeverSetItDown(GameTestHelper h) {
         for (Direction look : new Direction[]{Direction.SOUTH, Direction.EAST}) {
             BlockPos at = FLOOR.relative(look.getOpposite(), 2);
-            ServerPlayer p = player(h, at);
+            ServerPlayer p = protectedPlayer(h, at);
             p.setYRot(look.toYRot());
             p.setItemInHand(InteractionHand.MAIN_HAND, jarredHead(h, EntityType.COW, null));
             BlockPos abs = h.absolutePos(FLOOR.below());
@@ -276,8 +271,8 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void renameIsForTheEmployerAndTheTrusted(GameTestHelper h) {
-        ServerPlayer boss = player(h, FLOOR);
-        ServerPlayer stranger = player(h, FLOOR.east(1));
+        ServerPlayer boss = protectedPlayer(h, FLOOR);
+        ServerPlayer stranger = protectedPlayer(h, FLOOR.east(1));
         JarredHeadBlockEntity head = plinth(h, FLOOR.north(2), jarredHead(h, EntityType.COW, null));
         StaffBlocks.placed(head, boss);
         BlockPos pos = head.getBlockPos();
@@ -299,7 +294,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void theExitInterviewGoesOnlyToTheEmployer(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         SawTableGameTests.arm(p, ItemStack.EMPTY);
         Cow cow = SawTableGameTests.weak(h, EntityType.COW, FLOOR.east(2));
         p.interactOn(cow, InteractionHand.MAIN_HAND);
@@ -315,7 +310,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void reasonsForLeaving(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         Cow cow = h.spawn(EntityType.COW, FLOOR.east());
         Hosts.data(cow).host = true;
         StaffFile f = new StaffFile();
@@ -341,7 +336,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void aWildCreatureHasAFileButNoEmployer(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         Cow cow = h.spawn(EntityType.COW, FLOOR.east(2));
         Staff.sampled(cow, p);
         int n = Staff.of(cow).number;
@@ -393,14 +388,14 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void payingByHandHires(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(2));
         JarredHeadBlockEntity head = plinth(h, FLOOR, jarredHead(h, EntityType.COW, null));
         useOn(h, p, head, new ItemStack(Items.WHEAT, 4));
         StaffFile f = head.staff();
         h.assertTrue(f != null && f.staff() && f.morale == 60, "paying by hand did not hire it at 60: " + (f == null ? null : f.morale));
         h.assertTrue(p.getUUID().equals(f.employer), "the payer is not the employer");
         h.assertTrue(head.badge() >= 0, "no badge on a hired head");
-        h.assertTrue(SawTableGameTests.earned(h, p, "pay_grade"), "Pay Grade was not earned");
+        h.assertTrue(TestPlayers.earned(h, p, "pay_grade"), "Pay Grade was not earned");
         useOn(h, p, head, new ItemStack(Items.WHEAT, 4));
         h.assertValueEqual(Refusals.lastDelivered(p), "staff.paid_today", "paying twice in a day");
         useOn(h, p, head, new ItemStack(Items.CARROT, 4));
@@ -411,7 +406,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void aVillagerHeadStillTrades(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(2));
         JarredHeadBlockEntity head = plinth(h, FLOOR, jarredHead(h, EntityType.VILLAGER, VillagerProfession.FARMER));
         useOn(h, p, head, new ItemStack(Items.EMERALD, 4));
         h.assertTrue(p.containerMenu instanceof MerchantMenu, "an emerald on a villager head did not open its trades");
@@ -422,7 +417,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void dawnPayFromAChestBesideIt(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(2));
         JarredHeadBlockEntity head = plinth(h, FLOOR, jarredHead(h, EntityType.COW, null));
         h.setBlock(FLOOR.east(), Blocks.CHEST);
         var chest = (ChestBlockEntity) h.getBlockEntity(FLOOR.east());
@@ -448,7 +443,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void oneDawnAfterManyDaysAway(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(2));
         JarredHeadBlockEntity head = plinth(h, FLOOR, jarredHead(h, EntityType.COW, null));
         h.setBlock(FLOOR.east(), Blocks.CHEST);
         var chest = (ChestBlockEntity) h.getBlockEntity(FLOOR.east());
@@ -479,7 +474,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void theMountBandIsALabelOnly(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(3));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(3));
         h.setBlock(FLOOR, ModRegistry.DNA_SEQUENCER.get());
         BlockPos mAt = FLOOR.east();
         h.setBlock(mAt, ModRegistry.EMPLOYEE_MOUNT.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.EAST));
@@ -497,7 +492,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void memosWaitAMinuteApart(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         Memos.send(p, Memos.Memo.STAFF_NUMBER, "0001", "Cow");
         Memos.send(p, Memos.Memo.UNPAID_DAWN, "Bessie");
         h.assertTrue(Memos.history().contains(p.getUUID() + ":" + Memos.Memo.STAFF_NUMBER.name()), "the first memo did not go out");
@@ -513,7 +508,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform")
     public static void noMemoWhileAChairOperates(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR);
+        ServerPlayer p = protectedPlayer(h, FLOOR);
         BlockPos chair = h.absolutePos(FLOOR.east(3));
         com.coolfreeze23.headinajar.block.ChairQuiet.mark(h.getLevel(), chair, true);
         Memos.send(p, Memos.Memo.STAFF_NUMBER, "0001", "Cow");
@@ -526,7 +521,7 @@ public class StaffGameTests {
 
     @GameTest(template = "platform", batch = "staff_config")
     public static void moraleOffKeepsEveryoneContent(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.west(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.west(2));
         JarredHeadBlockEntity head = plinth(h, FLOOR, jarredHead(h, EntityType.COW, null));
         h.setBlock(FLOOR.east(), Blocks.CHEST);
         var chest = (ChestBlockEntity) h.getBlockEntity(FLOOR.east());

@@ -154,7 +154,7 @@ public final class StaffCommands {
 
     /**
      * One worker recalled: a personal card back in its rack, its task and any detail dropped, and back to its clock.
-     * Returns whether it was (a worker on notice, or with no clock, is left as it is).
+     * Returns whether it was (workers on notice, in transit or without a clock stay as they are).
      */
     public static boolean recall(Mob mob) {
         WorkerData d = Workforce.data(mob);

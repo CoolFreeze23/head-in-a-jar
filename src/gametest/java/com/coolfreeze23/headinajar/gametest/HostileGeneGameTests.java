@@ -54,9 +54,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The hostile creatures' genes (0.6.2): one test per gene that needs a mixin (vanilla changed for the carrier only),
- * the Rehabilitated discount, Undertow Stride's seabed speed, the balance fixes' numbers, and every gene ticking on a
- * cow host. Bodies and hosts take 70% of a gene's benefit, so a full-strength serum's +1 is +0.7 here.
+ * Hostile gene effects on carriers and unchanged vanilla behaviour for controls.
+ * Bodies and hosts receive 70% of the benefit, so a full-strength +1 effect becomes +0.7.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -70,7 +69,7 @@ public class HostileGeneGameTests {
             Gene.STONE_LUNGS};
 
     private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer p = SawTableGameTests.player(h, at);
+        ServerPlayer p = TestPlayers.protectedPlayer(h, at);
         p.spawnInvulnerableTime = 0;
         return p;
     }
@@ -112,7 +111,7 @@ public class HostileGeneGameTests {
         return before - victim.getHealth();
     }
 
-    // --- one per mixin ---------------------------------------------------------------------------------------------------
+    // One per mixin
 
     @GameTest(template = "platform")
     public static void undeathHealsOnHarmingAndShrugsOffPoison(GameTestHelper h) {
@@ -139,7 +138,7 @@ public class HostileGeneGameTests {
         zombie.hurt(dead.damageSources().playerAttack(dead), 1);
         zombie.setTarget(dead);
         h.assertTrue(zombie.getTarget() == dead, "a struck zombie still ignores the carrier");
-        SawTableGameTests.done(h, dead, alive);
+        TestPlayers.done(h, dead, alive);
     }
 
     @GameTest(template = "platform")
@@ -169,7 +168,7 @@ public class HostileGeneGameTests {
         call(Villager.class, "updateSpecialPrices", villager, sig, carrier);
         h.assertTrue(offers.get(0).getSpecialPriceDiff() >= 0 && offers.get(1).getSpecialPriceDiff() >= 0,
                 "the discount survived hitting a villager: " + offers.get(1).getSpecialPriceDiff());
-        SawTableGameTests.done(h, carrier, curer);
+        TestPlayers.done(h, carrier, curer);
     }
 
     @GameTest(template = "platform")
@@ -202,7 +201,7 @@ public class HostileGeneGameTests {
         h.assertTrue(friend.getTarget() == null, "a piglin that was not hit joined in");
         friend.setTarget(plain);
         h.assertTrue(friend.getTarget() == plain, "a piglin would not join in against a plain player");
-        SawTableGameTests.done(h, carrier, plain);
+        TestPlayers.done(h, carrier, plain);
     }
 
     @GameTest(template = "platform")
@@ -213,7 +212,7 @@ public class HostileGeneGameTests {
         h.assertFalse(PiglinAi.isWearingGold(plain), "piglins see gold on a plain player wearing none");
         plain.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.GOLDEN_HELMET));
         h.assertTrue(PiglinAi.isWearingGold(plain), "vanilla's golden helmet no longer counts");
-        SawTableGameTests.done(h, carrier, plain);
+        TestPlayers.done(h, carrier, plain);
     }
 
     @GameTest(template = "platform")
@@ -238,7 +237,7 @@ public class HostileGeneGameTests {
         h.assertValueEqual(Refusals.lastDelivered(brute), "gene.brute_strength.barter", "the barter refusal");
         h.assertTrue(piglin.getOffhandItem().isEmpty(), "the piglin took the brute's gold");
         h.assertFalse(brute.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100)), "Weakness took on a brute");
-        SawTableGameTests.done(h, brute, plain);
+        TestPlayers.done(h, brute, plain);
     }
 
     @GameTest(template = "platform")
@@ -262,10 +261,10 @@ public class HostileGeneGameTests {
         near(h, theirs.getDeltaMovement().length() / plainBefore, 1, "a plain player's pearl speed");
         mine.discard();
         theirs.discard();
-        SawTableGameTests.done(h, carrier, plain);
+        TestPlayers.done(h, carrier, plain);
     }
 
-    // --- numbers ---------------------------------------------------------------------------------------------------------
+    // Numbers
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void undertowWalksTheSeabedAtLandSpeed(GameTestHelper h) {
@@ -311,7 +310,7 @@ public class HostileGeneGameTests {
         Cow cow = dummy(h, FLOOR.south(2));
         float[] expected = {1, 1 + K, 1 + 2 * K, 1 + 3 * K, 1 + 3 * K};
         for (int i = 0; i < expected.length; i++) near(h, hit(cow, carrier.damageSources().playerAttack(carrier), 1), expected[i], "hit " + (i + 1));
-        SawTableGameTests.done(h, carrier);
+        TestPlayers.done(h, carrier);
     }
 
     @GameTest(template = "platform")
@@ -342,7 +341,7 @@ public class HostileGeneGameTests {
         int charge = net.minecraft.world.item.CrossbowItem.getChargeDuration(crossbow, gunner);
         h.assertValueEqual(drawTicks(gunner, crossbow, charge), (int) Math.ceil(charge * 0.6 - 1e-6), "Steady Aim's crossbow load");
         h.assertValueEqual(drawTicks(player(h, FLOOR.west(2)), new ItemStack(Items.BOW), 20), 20, "a plain player's bow draw");
-        SawTableGameTests.done(h, archer, gunner);
+        TestPlayers.done(h, archer, gunner);
     }
 
     /** Real ticks until {@code stack} has been drawn {@code full} ticks' worth, through the use events as vanilla runs them. */
@@ -375,7 +374,7 @@ public class HostileGeneGameTests {
         }
         h.assertTrue(cow.hasEffect(MobEffects.WEAKNESS) && cow.getEffect(MobEffects.WEAKNESS).getDuration() <= 60, "the cow is not weakened for 3 s");
         h.assertTrue(other.hasEffect(MobEffects.HUNGER) && !other.hasEffect(MobEffects.WEAKNESS), "the player is not made hungry");
-        SawTableGameTests.done(h, carrier, other);
+        TestPlayers.done(h, carrier, other);
     }
 
     @GameTest(template = "platform")
@@ -396,7 +395,7 @@ public class HostileGeneGameTests {
         int vanilla = 9600;
         h.assertTrue(carrier.hasEffect(MobEffects.MOVEMENT_SPEED), "the potion did nothing");
         near(h, carrier.getEffect(MobEffects.MOVEMENT_SPEED).getDuration(), Math.round(vanilla * (1 + 0.5f * K)), "the drunk potion's length");
-        SawTableGameTests.done(h, carrier, plain);
+        TestPlayers.done(h, carrier, plain);
     }
 
     @GameTest(template = "platform")
@@ -416,10 +415,10 @@ public class HostileGeneGameTests {
         float health = miner.getHealth();
         h.assertFalse(miner.hurt(miner.damageSources().inWall(), 2), "Stone Lungs suffocated");
         h.assertTrue(miner.getHealth() == health, "Stone Lungs lost health inside a wall");
-        SawTableGameTests.done(h, burglar, miner);
+        TestPlayers.done(h, burglar, miner);
     }
 
-    // --- every gene on a host --------------------------------------------------------------------------------------------
+    // Every gene on a host
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void everyHostileGeneTicksOnACowHost(GameTestHelper h) {
@@ -445,7 +444,7 @@ public class HostileGeneGameTests {
                 h.assertTrue(cow.tickCount - start[i] >= 190, HOSTILE[i] + "'s host stopped ticking");
                 h.assertTrue(Genetics.genes(cow).has(HOSTILE[i]), HOSTILE[i] + " left its host");
             }
-            SawTableGameTests.done(h, sawyer);
+            TestPlayers.done(h, sawyer);
         });
     }
 }

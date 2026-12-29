@@ -20,17 +20,14 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 0.8.4: what clients are told about company copper furniture they cannot otherwise know, the optional payload
- * {@code headinajar:copper_marks}: which statues are retired staff (and are owed a pension), and which statue is a
- * site's Mascot (and its week). A new payload, registered optional: a game on either side without it still connects,
- * and the server sends it only where the channel is open, so an older game draws plain statues. Sent as the pictures
- * are ({@code PictoNet}): a whole chunk's marks when a player is sent the chunk, and each change to the players who have
- * its chunk. The server side decides what is marked; the client keeps what it was told here, for the looks to read.
+ * The optional {@code headinajar:copper_marks} payload identifies retired staff, outstanding pensions and each
+ * site's Mascot and week. Send the marks with the chunk, then send individual changes to players tracking it. Only
+ * clients with the channel receive marks. Other clients see ordinary statues.
  */
 public final class CopperMarks {
     /** Mark kinds. {@link #NONE} takes a mark off. */
     public static final int NONE = 0, RETIREE = 1, MASCOT = 2;
-    /** {@link #RETIREE} bits: the grade in the low 2 bits (0 Associate .. 3 Team Lead), and owed (its pension unpaid). */
+    /** {@link #RETIREE} bits: the grade in the low 2 bits (0 Intern .. 3 Team Lead), and owed (its pension unpaid). */
     public static final int GRADE_MASK = 3, OWED = 4;
 
     private CopperMarks() {
@@ -131,7 +128,7 @@ public final class CopperMarks {
     /**
      * {@link #RETIREE} bits beside the grade and {@link #OWED}: the statue is also its site's Mascot; its week is then in
      * {@code (bits >> WEEK_SHIFT) & 3} and {@code link} is the Time Clock (a {@link #MASCOT} mark's week is its whole
-     * {@code bits}). The grade in {@link #GRADE_MASK} is {@code staff.Grades}' (0 Intern, 1 Associate, 2 Senior
+     * {@code bits}). The grade in {@link #GRADE_MASK} is from {@link com.coolfreeze23.headinajar.staff.Grades} (0 Intern, 1 Associate, 2 Senior
      * Associate, 3 Team Lead).
      */
     public static final int AS_MASCOT = 8, WEEK_SHIFT = 4;

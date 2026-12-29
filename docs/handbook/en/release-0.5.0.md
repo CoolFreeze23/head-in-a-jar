@@ -4,9 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-All eight mecha frames, the three Utility Shells and the Assembly Gantry are rebuilt and fully animated. Every sound
-has a subtitle, DOLORES pages you when something important happens, and the screen and the handbook say what is going
-on.
+All eight mecha frames, the three Utility Shells and the Assembly Gantry have new models and animations. Listen for a page from DOLORES, turn on subtitles for any sound or check the handbook for instructions.
 
 <img src="../../images/mecha_row.png" width="600" alt="All eleven standing on the grass in three ranks, fronts to the camera: at the back the Executive, Colossus and Wheelhouse; in the middle the Kite, Skitter, Chimera and Bulwark; in front the Spider Walker, Rover, Lunk and Hopper">
 
@@ -100,8 +98,7 @@ on.
 
 ## Updating
 
-- Worlds from 0.4.0 load as they are. Goggles left in the old Curios head slot come back to your inventory, Ender
-  Chest or feet.
+- Worlds from 0.4.0 still load. If you left goggles in the old Curios head slot, check your inventory, your Ender Chest and the ground at your feet.
 - Client and server must both be on 0.5.0.
 
 <details><summary>Full details</summary>

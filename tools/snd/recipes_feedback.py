@@ -87,7 +87,7 @@ SOUNDS = [
          ref=dict(event='block.crafter.craft', file='block__crafter__craft.ogg', vol=1.0, pitch=1.0),
          ref2=dict(event='block.vault.insert_item_fail', file='block__vault__insert_fail.ogg', vol=1.0, pitch=1.0),
          volume=1.0, pitch=[1.0, 1.0], attenuation=8, fixed_range=False, category='source of the refusal (BLOCKS for a machine, PLAYERS for the jar or a form, NEUTRAL for a mecha)',
-         subtitle_en='Noggin & Sons declines', subtitle_pt='Noggin & Sons lamenta',
+         subtitle_en='Noggin & Sons declines', subtitle_pt='Noggin & Sons recusa',
          muffled=False,
          play='At the thing that refused, on the click that was refused. Debounce 10 ticks per player and per reason; the bare jar plays it on the first refused click in 3 s only, then the action-bar line alone. Fixed pitch: the interval is the message; the three takes give the variety.'),
     dict(id='feedback.done', file='feedback/done', fn=done, takes=2, target=-28.0, cls='done chime',

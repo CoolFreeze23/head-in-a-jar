@@ -15,13 +15,13 @@ import java.security.MessageDigest;
 import java.util.Locale;
 
 /**
- * {@code chuteproof LABEL}: the A/B proof that the Golden Parachute over a player's jar draws exactly as it did before
- * the parachute was generalised to any entity. The same chutes (every state, a spread of ages, rates and partial ticks,
- * a steer to each side, the fold on land and in water) are drawn over this client's own player through the fixture
- * {@link ParachuteBefore} (the old class, renamed) and through today's {@link Parachute}, each into a recorder that
- * hashes every vertex's position, colour, texture, overlay, light and normal bits and the render types asked for. The
- * report says how many draws, vertices and clips were compared and whether every draw matched. Run it standing on the
- * ground (the flare), flying (descend, steer) and in third person looking down (the faint cloth).
+ * {@code chuteproof LABEL} compares the current Golden Parachute renderer with {@link ParachuteBefore}
+ * on the local player. Samples cover deployment, opening, tangling, steering both ways and folding on land
+ * and in water, at selected ages, rates and partial ticks.
+ * <p>
+ * Each draw compares clip descriptions, vertex counts and a digest of render types and vertex attributes.
+ * The report identifies the first difference if any sample fails. Run on the ground for the flare, in flight
+ * for descent and steering, and in third person looking down for the translucent cloth.
  */
 final class ChuteProof {
     private ChuteProof() {

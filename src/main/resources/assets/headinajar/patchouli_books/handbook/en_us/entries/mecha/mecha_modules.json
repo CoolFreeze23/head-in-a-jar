@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Kite only$()$(br)Spring Heels, Sprint Servos, Aqua Fins and Anchor Clamps cannot walk.$(br2)$(l)Power$()$(br)A Galvanic Stack generates 10 FE/t. A Capacitor Bank adds 500 kFE of storage.",
+      "text": "$(l)Kite only$()$(br)Spring Heels, Sprint Servos, Aqua Fins and Anchor Clamps fit the Kite. None replace walking legs.$(br2)$(l)Power$()$(br)A Galvanic Stack generates 10 FE/t. A Capacitor Bank adds 500 kFE of storage.",
       "title": "Kite & cores"
     },
     {

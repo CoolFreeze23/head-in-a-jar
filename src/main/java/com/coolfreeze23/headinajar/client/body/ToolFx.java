@@ -21,10 +21,8 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Tools in the hand, first person: the saw trembles and pushes through on the cut; a syringe rises, jabs, holds while
- * it draws and comes back; the Suture Kit's needle hand loops small circles while it stitches; the wrench turns a
- * quarter in three ratchet steps. All of it is a transform laid over the vanilla hand (nothing the server waits on),
- * and in third person the saw is held in both hands. Under the reduced-motion setting the motions are smaller.
+ * Adds first-person hand motion for cutting, sampling, suturing and ratcheting. The saw also uses a
+ * two-handed pose in third person. Reduced motion limits the transforms.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class ToolFx {
@@ -96,7 +94,7 @@ public final class ToolFx {
                 if (t >= 0 && t < 34) {
                     // raise, a careful jab (4 ticks), hold while it draws (20), withdraw
                     float raise = t < 4 ? smooth(t / 4) : t < 28 ? 1 : 1 - smooth((t - 28) / 6);
-                    float jab = t < 4 ? 0 : t < 8 ? (float) Math.pow((t - 4) / 4, 3) : t < 28 ? 1 : 1 - smooth((t - 28) / 6);
+                    float jab = t < 4 ? 0 : t < 8 ? (float) Math.pow((t - 4) / 4, 3) : raise;
                     float shake = t >= 8 && t < 28 ? Mth.sin(t * 5) * 0.004f : 0;
                     pose.translate(shake * k, 0.06f * raise * k, -0.16f * jab * k);
                     pose.mulPose(Axis.XP.rotationDegrees(-12 * raise * k));

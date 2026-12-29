@@ -87,8 +87,12 @@ public final class ModRegistry {
                     .serialize(com.coolfreeze23.headinajar.staff.StaffFile.CODEC, com.coolfreeze23.headinajar.staff.StaffFile::filed).build());
 
     // --- blocks ------------------------------------------------------------------------------
-    private static BlockBehaviour.Properties steel() {
+    static BlockBehaviour.Properties steel() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties placard() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(SoundType.METAL).noCollission();
     }
 
     // Salvageable desk model in abandoned branches. No block item or functioning machine to take home.
@@ -113,7 +117,7 @@ public final class ModRegistry {
     public static final DeferredBlock<ChargingDockBlock> CHARGING_DOCK = BLOCKS.register("charging_dock",
             () -> new ChargingDockBlock(steel().lightLevel(s -> 4).noOcclusion()));
 
-    // P2: Life Support
+    // Life Support
     private static net.minecraft.world.phys.shapes.VoxelShape box(double x0, double y0, double z0, double x1, double y1, double z1) {
         return Block.box(x0, y0, z0, x1, y1, z1);
     }
@@ -139,25 +143,23 @@ public final class ModRegistry {
                     com.coolfreeze23.headinajar.block.PowerBlockEntities.Station::jammer, box(1, 0, 1, 15, 16, 15),
                     null, com.coolfreeze23.headinajar.machine.MachineTopBlock.Kind.RELAY_MAST, false));
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.SafetyPlacardBlock> SAFETY_PLACARD = BLOCKS.register("safety_placard",
-            () -> new com.coolfreeze23.headinajar.block.SafetyPlacardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW)
-                    .strength(0.5f).sound(SoundType.METAL).noCollission()));
+            () -> new com.coolfreeze23.headinajar.block.SafetyPlacardBlock(placard()));
     /** 0.8.3: the placard's later notices (21 and on), a second block so the first one's block states never move; no item of its own. */
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.SafetyPlacardAddendumBlock> SAFETY_PLACARD_ADDENDUM = BLOCKS.register("safety_placard_addendum",
-            () -> new com.coolfreeze23.headinajar.block.SafetyPlacardAddendumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW)
-                    .strength(0.5f).sound(SoundType.METAL).noCollission()));
+            () -> new com.coolfreeze23.headinajar.block.SafetyPlacardAddendumBlock(placard()));
 
-    // P3: Hostile Takeover
+    // Hostile Takeover
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.JarredHeadBlock> JARRED_HEAD_BLOCK = BLOCKS.register("jarred_head",
             () -> new com.coolfreeze23.headinajar.block.JarredHeadBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.6f)
                     .sound(SoundType.GLASS).noOcclusion().dynamicShape()));
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.BodyLockerBlock> BODY_LOCKER =
             BLOCKS.register("body_locker", () -> new com.coolfreeze23.headinajar.block.BodyLockerBlock(steel().noOcclusion()));
 
-    // P4: Mecha Division
+    // Mecha Division
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.MachineBlock<com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity>> ASSEMBLY_GANTRY =
             BLOCKS.register("assembly_gantry", () -> new com.coolfreeze23.headinajar.block.AssemblyGantryBlock(steel().noOcclusion()));
 
-    // P5: Genetics Department
+    // Genetics Department
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.CentrifugeBlock> CENTRIFUGE = BLOCKS.register("centrifuge",
             () -> new com.coolfreeze23.headinajar.block.CentrifugeBlock(steel().noOcclusion()));
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.SequencerBlock> DNA_SEQUENCER = BLOCKS.register("dna_sequencer",
@@ -170,7 +172,7 @@ public final class ModRegistry {
             BLOCKS.register("leech_jar", () -> new com.coolfreeze23.headinajar.block.LeechJarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.6f)
                     .sound(SoundType.GLASS).noOcclusion()));
 
-    // P6: Board of Directors
+    // Board of Directors
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.TurretPedestalBlock> TURRET_PEDESTAL =
             BLOCKS.register("turret_pedestal", () -> new com.coolfreeze23.headinajar.block.TurretPedestalBlock(steel().noOcclusion()));
     public static final DeferredBlock<com.coolfreeze23.headinajar.block.EmployeeMountBlock> EMPLOYEE_MOUNT =
@@ -186,13 +188,11 @@ public final class ModRegistry {
             () -> new com.coolfreeze23.headinajar.block.DownsizingTankBlock(steel().noOcclusion()));
 
     // --- items -------------------------------------------------------------------------------
-    private static <T extends Item> DeferredItem<T> item(String name, Supplier<T> sup) {
-        DeferredItem<T> item = ITEMS.register(name, sup);
-        TAB_ORDER.add(item);
-        return item;
+    /** Register stock for the main tab. Conditional rewards and numbered records use their own tab events. */
+    static <T extends Item> DeferredItem<T> item(String name, Supplier<T> factory) {
+        return tabbed(ITEMS.register(name, factory));
     }
 
-    /** An item registered elsewhere (WorkRegistry) joins the Creative tab here. */
     static <T extends Item> DeferredItem<T> tabbed(DeferredItem<T> item) {
         TAB_ORDER.add(item);
         return item;
@@ -204,15 +204,12 @@ public final class ModRegistry {
 
     /** A machine two cells tall: placed only with headroom for its hidden top cell. */
     private static DeferredItem<BlockItem> tallItem(DeferredBlock<? extends Block> block) {
-        DeferredItem<BlockItem> item = ITEMS.register(block.getId().getPath(), () -> new com.coolfreeze23.headinajar.machine.TallMachineItem(block.get(), new Item.Properties()));
-        TAB_ORDER.add(item);
-        return item;
+        return item(block.getId().getPath(),
+                () -> new com.coolfreeze23.headinajar.machine.TallMachineItem(block.get(), new Item.Properties()));
     }
 
     private static DeferredItem<BlockItem> blockItem(DeferredBlock<? extends Block> block) {
-        DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(block);
-        TAB_ORDER.add(item);
-        return item;
+        return tabbed(ITEMS.registerSimpleBlockItem(block));
     }
 
     public static final DeferredItem<Item> SURGICAL_STEEL_BLEND = plain("surgical_steel_blend");
@@ -279,7 +276,7 @@ public final class ModRegistry {
     public static final DeferredItem<HeadSatchelItem> HEAD_SATCHEL = item("head_satchel", () -> new HeadSatchelItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<SutureKitItem> SUTURE_KIT = item("suture_kit", () -> new SutureKitItem(new Item.Properties().stacksTo(16)));
 
-    // P5
+    // Genetics Department
     public static final DeferredItem<BlockItem> CENTRIFUGE_ITEM = tallItem(CENTRIFUGE);
     public static final DeferredItem<BlockItem> DNA_SEQUENCER_ITEM = tallItem(DNA_SEQUENCER);
     public static final DeferredItem<BlockItem> GENE_SPLICER_ITEM = tallItem(GENE_SPLICER);
@@ -304,7 +301,7 @@ public final class ModRegistry {
     public static final DeferredItem<com.coolfreeze23.headinajar.item.GeneticsItems.SerumItem> SERUM_CASSETTE = item("serum_cassette", () -> new com.coolfreeze23.headinajar.item.GeneticsItems.SerumItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<com.coolfreeze23.headinajar.item.GeneticsItems.GeneWashItem> GENE_WASH = item("gene_wash", () -> new com.coolfreeze23.headinajar.item.GeneticsItems.GeneWashItem(new Item.Properties().stacksTo(16)));
 
-    // P6
+    // Board of Directors
     public static final DeferredItem<BlockItem> TURRET_PEDESTAL_ITEM = tallItem(TURRET_PEDESTAL);
     public static final DeferredItem<BlockItem> EMPLOYEE_MOUNT_ITEM = blockItem(EMPLOYEE_MOUNT);
     public static final DeferredItem<BlockItem> CEREBRAL_ARRAY_ITEM = tallItem(CEREBRAL_ARRAY);
@@ -503,15 +500,11 @@ public final class ModRegistry {
     }
 
     public static void register(IEventBus bus) {
-        // the workforce's entries (0.7.0) join these registers before they are handed over
+        // Initialize every contributing class before handing the shared registers to the bus.
         WorkRegistry.register(bus);
-        // and the secondment's (0.7.1)
         SecondRegistry.register(bus);
-        // and the archive's (0.8.2)
         ArchiveRegistry.register(bus);
-        // and the Mailroom's (0.8.4)
         MailRegistry.register(bus);
-        // and retirement's and the Mascot's (0.8.4)
         RetirementRegistry.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);

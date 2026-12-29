@@ -18,10 +18,8 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * The files a copper golem statue carries (a retiree's, the Mascot's) as data components on its block entity, read and
- * written without the supplier's class: any block entity standing in a statue block will do, since components are the
- * base class's. A statue is found by scanning the block entities of the loaded chunks a box touches (nothing here loads
- * a chunk: a statue in an unloaded chunk is not there until it is loaded again).
+ * Store retiree and Mascot files as components on the statue's block entity. Reading the base block entity avoids
+ * a dependency on the supplier class. Searches visit loaded chunks only.
  */
 public final class StatueFiles {
     private StatueFiles() {

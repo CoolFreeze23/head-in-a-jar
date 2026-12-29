@@ -6,12 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.LivingEntity;
 
-/** The client side of the gentler 0.6.2 genes (Roll Up, Puffer, the fleece, Keen Nose). */
+/** Keeps Roll Up and Puffer in sync with the server. */
 public final class LivestockClient {
     private LivestockClient() {
     }
 
-    /** A gene memo of this stream's kinds (see {@link Fx}). */
+    /** Mirrors the host shape and emits bubbles when a puffer deflates. */
     public static void fx(Fx fx) {
         var level = Minecraft.getInstance().level;
         if (level == null) return;

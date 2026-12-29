@@ -4,9 +4,7 @@
 
 [Novidades](#novidades) · [Corrigido](#corrigido) · [Atualizando](#atualizando)
 
-O farejador vai trabalhar. Monte num como hospedeiro, contrate um para cavar sementes, ponha a cabeça dele numa
-torreta ou no Conselho. Nada disso precisa de outro mod: o farejador, os ovos dele, a flor-tocha e a planta-jarro já
-estão no Minecraft 1.21.1.
+O farejador vai trabalhar. Monte nele como hospedeiro, contrate-o para desenterrar sementes ou dê à cabeça dele um posto numa torreta ou no Conselho. Farejadores, ovos, flores-tocha e plantas-jarro já fazem parte do Minecraft 1.21.1. Não precisa de outro mod.
 
 ## Novidades
 
@@ -57,9 +55,7 @@ estão no Minecraft 1.21.1.
 
 ## Atualizando
 
-- Mundos da 0.8.0 abrem sem nada mudado. Um jogo 0.8.1 e um servidor 0.8.0 se conectam nos dois sentidos, desde que
-  os dois tenham o Vanilla Backport ou nenhum tenha. Num par misturado, o Cavar e o Faro do farejador hospedeiro e o
-  trabalho de Garimpo só funcionam quando os dois estão na 0.8.1; atualize os dois.
+- Mundos da 0.8.0 continuam funcionando. Clientes e servidores nas versões 0.8.0 e 0.8.1 podem se conectar nos dois sentidos, desde que ambos tenham o Vanilla Backport ou ambos estejam sem ele. **Cavar**, **Faro** e o trabalho de **Garimpo** exigem a 0.8.1 nos dois lados.
 
 <details><summary>Todos os detalhes</summary>
 

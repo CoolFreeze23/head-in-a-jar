@@ -53,8 +53,8 @@ public class SeparationChairMenu extends AbstractContainerMenu {
         this.chair = chair;
         this.data = data;
         this.pos = chair == null ? BlockPos.ZERO : chair.getBlockPos();
-        ItemStackHandler items = chair == null ? new ItemStackHandler(4) : chair.items();
-        for (int i = 0; i < 4; i++) addSlot(new PartSlot(items, i, SLOT_XY[i][0], SLOT_XY[i][1]));
+        ItemStackHandler items = chair == null ? new ItemStackHandler(SLOT_XY.length) : chair.items();
+        for (int i = 0; i < SLOT_XY.length; i++) addSlot(new PartSlot(items, i, SLOT_XY[i][0], SLOT_XY[i][1]));
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) addSlot(new net.minecraft.world.inventory.Slot(inventory, col + row * 9 + 9, 8 + col * 18, 98 + row * 18));
         }
@@ -103,7 +103,7 @@ public class SeparationChairMenu extends AbstractContainerMenu {
     public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
         if (chair != null && player instanceof ServerPlayer sp && !chair.running()) {
             boolean jarIn = slotId == SeparationChairBlockEntity.SLOT_JAR && SeparationChairBlockEntity.validFor(SeparationChairBlockEntity.SLOT_JAR, getCarried())
-                    || type == net.minecraft.world.inventory.ClickType.QUICK_MOVE && slotId >= 4 && slotId < slots.size()
+                    || type == net.minecraft.world.inventory.ClickType.QUICK_MOVE && slotId >= SLOT_XY.length && slotId < slots.size()
                     && SeparationChairBlockEntity.validFor(SeparationChairBlockEntity.SLOT_JAR, slots.get(slotId).getItem());
             if (jarIn && chair.items().getStackInSlot(SeparationChairBlockEntity.SLOT_JAR).isEmpty() && chair.refuseJar(sp)) return;
         }
@@ -169,11 +169,11 @@ public class SeparationChairMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
-        if (index < 4) {
-            if (!moveItemStackTo(stack, 4, slots.size(), true)) return ItemStack.EMPTY;
+        if (index < SLOT_XY.length) {
+            if (!moveItemStackTo(stack, SLOT_XY.length, slots.size(), true)) return ItemStack.EMPTY;
         } else {
             boolean moved = false;
-            for (int i = 0; i < 4 && !moved; i++) {
+            for (int i = 0; i < SLOT_XY.length && !moved; i++) {
                 if (SeparationChairBlockEntity.validFor(i, stack)) moved = moveItemStackTo(stack, i, i + 1, false);
             }
             if (!moved) return ItemStack.EMPTY;

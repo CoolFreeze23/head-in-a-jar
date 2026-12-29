@@ -15,7 +15,7 @@ Treatments
   ringmod   30 Hz ring modulation (70% wet) on the voice, then the intercom chain.
   retro     8-bit-era voice chip: sample-and-hold to 11.025 kHz, 6-bit quantiser, then the intercom chain (for eSpeak NG).
 """
-import os, json, os, subprocess, sys, wave, zlib
+import os, subprocess, sys, wave, zlib
 import numpy as np
 from scipy import signal
 

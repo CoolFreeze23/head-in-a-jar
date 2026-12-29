@@ -33,7 +33,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Noggin & Sons declines",
-        "pt_br": "Noggin & Sons lamenta"
+        "pt_br": "Noggin & Sons recusa"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "At the thing that refused, on the click that was refused. Debounce 10 ticks per player and per reason; the bare jar plays it on the first refused click in 3 s only, then the action-bar line alone. Fixed pitch: the interval is the message; the three takes give the variety."
@@ -1056,7 +1056,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Jar tray slides out",
-        "pt_br": "Bandeja do pote desliza"
+        "pt_br": "Bandeja do pote desliza e sai"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Clip \"tray_out\", key 1: the slide runs 2-11 decelerating; chair.drawer_stop at key 11. Keyframe volume 1.0 (the file carries the loudness)."
@@ -1080,7 +1080,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Jar tray slides in",
-        "pt_br": "Bandeja do pote recolhe"
+        "pt_br": "Bandeja do pote se recolhe"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Clip \"tray_in\", key 1: the slide runs 2-12; chair.drawer_stop at key 12. Keyframe volume 1.0 (the file carries the loudness)."
@@ -2049,7 +2049,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Collar Cam ratchets",
-        "pt_br": "Catraca do colarinho estala"
+        "pt_br": "Câmera de Colar estala"
       },
       "clip_keys": "print keys 1000, 1002, 1004: printer.ratchet|0.5|1.0, 1.06, 1.12 -> volume 1.0, same pitches",
       "needs_patient_muffled_version": false,
@@ -2477,7 +2477,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Serum cassette pops up",
-        "pt_br": "Cassete de soro salta"
+        "pt_br": "Cartucho de soro salta"
       },
       "clip_keys": "finish_0/1/2 key T + 2: splicer.eject|0.6|1.0 -> splicer.eject|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3398,7 +3398,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tesla node perks up",
-        "pt_br": "Nó Tesla se anima"
+        "pt_br": "Nó de Tesla se anima"
       },
       "clip_keys": "perk key 0: tesla.perk|0.5|1.0 -> tesla.perk|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3445,7 +3445,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tesla node settles",
-        "pt_br": "Nó Tesla se acomoda"
+        "pt_br": "Nó de Tesla se acomoda"
       },
       "clip_keys": "perk key 31: tesla.settle|0.3|1.0 -> tesla.settle|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3493,7 +3493,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tesla arc links",
-        "pt_br": "Arco Tesla se conecta"
+        "pt_br": "Arco de Tesla se conecta"
       },
       "clip_keys": "link key 16: tesla.link_zap|0.6|1.0 -> tesla.link_zap|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3518,7 +3518,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tesla link breaks",
-        "pt_br": "Ligação Tesla se rompe"
+        "pt_br": "Ligação de Tesla se rompe"
       },
       "clip_keys": "unlink key 0: tesla.unlink|0.4|1.0 -> tesla.unlink|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3543,7 +3543,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tesla node winds down",
-        "pt_br": "Nó Tesla desacelera"
+        "pt_br": "Nó de Tesla desacelera"
       },
       "clip_keys": "stop key 0: tesla.wind_down|0.4|1.0 -> tesla.wind_down|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3567,7 +3567,7 @@
       "loop": true,
       "subtitle": {
         "en_us": "Tesla node hums",
-        "pt_br": "Nó Tesla zumbe"
+        "pt_br": "Nó de Tesla zumbe"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Looped client sound (a tickable sound instance with looping on, created once per node, at locator coil) while `sending`: volume = rate / 4 (0 to 1), pitch = 0.85 + 0.15 x rate / 4 (the brown-out's send_low is about volume 0.4, pitch 0.9), both chased (0.2 a tick, pitch at most 0.05 a tick); start at volume 0, stop when the volume falls under 0.01 (tesla.wind_down covers the end). Register with \"stream\": false. Seamless 2.0 s file (one turn of the ring at full rate), no fades in it."
@@ -3642,7 +3642,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Dock dings: full",
-        "pt_br": "Base toca: carga completa"
+        "pt_br": "Base apita: carga completa"
       },
       "clip_keys": "full key 10: dock.ding|0.6|1.0 -> dock.ding|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -3667,7 +3667,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Dock browns out",
-        "pt_br": "Base perde a força"
+        "pt_br": "Base sofre queda de tensão"
       },
       "clip_keys": "brownout key 0, occupy_low key 12: dock.fizzle|0.4|1.0 -> dock.fizzle|1.0|1.0",
       "needs_patient_muffled_version": false,
@@ -4771,7 +4771,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Turntable turns",
-        "pt_br": "Plataforma giratória gira"
+        "pt_br": "Plataforma começa a girar"
       },
       "clip_keys": "build, each turn (|0.6|1.0) and the presenting turn (|0.6|1.1); disassemble and repair key 2 (|0.6|1.0) -> volume 1.0, same pitches",
       "needs_patient_muffled_version": false,
@@ -5248,7 +5248,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Handshake note",
-        "pt_br": "Nota do aperto"
+        "pt_br": "Nota do Aperto de Mão Neural"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "One note per handshake step at pitch 1.0, 1.26, 1.5, 2.0 (C5, E5, G5, C6). No random pitch. The strike is at 3 ms; heard about 0.42 s at pitch 1.0 and half that at 2.0."
@@ -5272,7 +5272,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Handshake misses",
-        "pt_br": "Aperto falha"
+        "pt_br": "Aperto de Mão Neural falha"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "When a handshake ring is missed, at the player. The buzz starts at 3 ms (20 ms soft edge) and lasts 0.25 s."
@@ -5609,7 +5609,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Mecha lands heavily",
-        "pt_br": "Mecha aterrissa pesado"
+        "pt_br": "Mecha pousa com um baque"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Server on land_heavy tick 0 (land:heavy), with the dust ring. The frame groans 0.12-0.40 s after."
@@ -6215,7 +6215,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Arm dry-fires",
-        "pt_br": "Braço falha o disparo"
+        "pt_br": "Braço dispara em seco"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "dry_fire tick 7 (arm:dry:<side>), at the wrist, with the refusal line. Played for every refusal of an arm input, so it must never be skipped."
@@ -6963,7 +6963,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Wheelhouse rams",
-        "pt_br": "Rebocador abalroa"
+        "pt_br": "Casa sobre Rodas abalroa"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Server on rush:ram (rush_ram tick 0, the contact), at fx_buffer, with the dust and the camera trauma: the clang on the tick, the buffers 15-35 ms on, the ring rattling to 0.28 s."
@@ -7201,7 +7201,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Tyres scrub",
-        "pt_br": "Pneus arrastam"
+        "pt_br": "Pneus raspam no chão"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "turn 0 and 6 (every 0.3 s while it pivots); a different take each time. Keyframe volume 1.0 and pitch 1.0 (the file carries the loudness)."
@@ -7297,7 +7297,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Wheelhouse rises",
-        "pt_br": "Rebocador se ergue"
+        "pt_br": "Casa sobre Rodas se ergue"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "build 44 (the rise runs to 60): the settle lands at 0.62-0.70 s (tick 56-58, the heft drop). Keyframe volume 1.0 and pitch 1.0 (the file carries the loudness)."
@@ -7557,7 +7557,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Wheelhouse reverses",
-        "pt_br": "Rebocador dá ré"
+        "pt_br": "Casa sobre Rodas dá ré"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Code, once every 20 ticks while reversing (not a keyframe, so it keeps time at any speed). Fixed pitch (C6)."
@@ -9059,7 +9059,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Mecha lands heavily",
-        "pt_br": "Mecha aterrissa pesado"
+        "pt_br": "Mecha pousa com um baque"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Server on the contact tick of land_heavy (tick 0) and pogo_land (tick 0), with the dust ring. Random take and pitch."
@@ -9657,7 +9657,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Arm dry-fires",
-        "pt_br": "Braço falha o disparo"
+        "pt_br": "Braço dispara em seco"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "dry_fire tick 7 (arm:dry:<side>), at the wrist, with the refusal line. Played for every refusal of an arm input, so it must never be skipped."
@@ -9875,7 +9875,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Parachute folds",
-        "pt_br": "Paraquedas recolhe"
+        "pt_br": "Paraquedas se recolhe"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Code, at the jar, on the landing tick when the canopy collapses."
@@ -10744,7 +10744,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Jar wheels fold away",
-        "pt_br": "Rodas do pote recolhem"
+        "pt_br": "Rodas do pote se recolhem"
       },
       "needs_patient_muffled_version": false,
       "how_to_play": "Server, at the jar, on the tick the Wheels fold away. Clacks at 3, 103, 203, 303 ms (reverse order, 10 % higher than jar.wheels_down), the clamp release at 325-370 ms. Random pitch 0.95-1.05."
@@ -11222,7 +11222,7 @@
       "contact_offset_ticks": 0,
       "subtitle": {
         "en_us": "Dock lever thrown",
-        "pt_br": "Alavanca da doca puxada"
+        "pt_br": "Alavanca da base puxada"
       },
       "clip_keys": "occupy, occupy_low, topup key 0: dock.lever|0.4|1.0 -> dock.lever|1.0|1.0",
       "needs_patient_muffled_version": false,

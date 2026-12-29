@@ -6,16 +6,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Escolha até 3 $(l:headinajar:research/carriers)genes Rascunho$(/l). Ponha Biogel e garrafa. Aperte $(l)Emendar$(). Leva 60 s e cerca de 20 mil FE.$(br2)Estabilidade inicial 100. Genes gastam. $(l:headinajar:research/pairs)Pares$(/l) dão 10 ou tiram 15. Abaixo de 60 pode haver mutação."
+      "text": "Escolha de 1 a 3 $(l:headinajar:research/carriers)genes em Rascunho$(/l). Use Biogel e frasco de vidro. Aperte $(l)Emendar$(). Leva 60 s e uns 20 mil FE.$(br2)Genes reduzem a estabilidade inicial de 100. $(l:headinajar:research/pairs)Pares$(/l) dão 10 ou tiram 15. Abaixo de 60 há risco de mutação."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Estabilidade$()$(br)+5 Bola de slime$(br)+8 Semente de flor-tocha ou vagem$(br)+10 Ametista$(br)+20 Fragmento de eco$(br)+40 Estrela do Nether$(br2)Vagem dobra a chance de mutação rara.",
+      "text": "$(l)Estabilidade$()$(br)+5 Bola de slime$(br)+8 Semente de plantocha ou vagem$(br)+10 Ametista$(br)+20 Fragmento de eco$(br)+40 Estrela do Nether$(br2)Vagem dobra a chance de mutação rara.",
       "title": "Catalisadores"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Estação$() Corpo, 2 soros até 3.$(br)$(l)À mão$() Hospedeiro, 1 até 6. Mecha, 1 até 8 por Porta Genética.$(br2)Só mecha não rejeita sangue errado.$(br)Ativos$(br)$(k:key.headinajar.ability) $(k:key.headinajar.secondary)$(br)Use Lavagem Genética.",
+      "text": "$(l)Estação$() Corpo, 2 soros de até 3 cada.$(br)$(l)À mão$() Hospedeiro, 1 até 6. Mecha, 1 até 8 por Porta Genética.$(br)Sangue errado? Risco de rejeição, salvo em mechas.$(br)Ativos$(br)$(k:key.headinajar.ability) $(k:key.headinajar.secondary)$(br)Use Lavagem Genética.",
       "title": "Peso por soro"
     }
   ]

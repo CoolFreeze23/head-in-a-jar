@@ -40,25 +40,15 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * 4.5, the Headcount Question (0.8.4). An unhired copper golem doing vanilla's own sorting inside a Time Clock's site is
- * not staff, but the site counts it:
- * <ul>
- * <li>"moved items" is the golem's held stack changing ({@link LivingEquipmentChangeEvent} on its main hand: a stack
- * taken up, or a stack put down, whose count is the items moved), never the supplier's golem state; a golem off every
- * site is nobody's business, and a hired one is a colleague;</li>
- * <li>the site's owner gets the {@code AUTOMATION} memo the first time;</li>
- * <li>at dawn, living staff and plinth heads within {@link #REACH} of a golem that moved items since the last dawn lose
- * {@link #LOSS} morale a golem, at most {@link #CAP} ({@link #dawn}; {@code staff.automationMorale} turns this off and
- * keeps the rest);</li>
- * <li>the Roster says how many ({@link #rosterNotes});</li>
- * <li>every {@link #STUDY_DAWNS} loaded dawns of its clock, a site where golems moved anything gets DOLORES's Time and
- * Motion Study from the real counts (golems' items put down against staff's items delivered by Hauling and Sorting),
- * and Efficiency Savings when the golems are ahead;</li>
- * <li>a worker let go while a golem put things down by one of its card's Drop-Offs since the last dawn leaves with
- * "position automated" ({@link #letGoReason}).</li>
- * </ul>
- * Kept per level ({@code headinajar_automation}): each golem's last move (where, which day) and each site's tally. All
- * of it needs vanilla's copper golem: without the supplier nothing is counted and no file is written.
+ * Count main-hand activity by unhired copper golems inside Time Clock sites. Picking up a stack marks the golem as
+ * active. Only items put down count toward the site's delivery total, including partial stacks. Hired golems count
+ * as staff.
+ * <p>Each site compares golem deliveries with worker deliveries for the Time and Motion Study every
+ * {@link #STUDY_DAWNS} loaded dawns. The roster and first automation memo report activity to the employer. At
+ * dawn, nearby staff and plinth heads lose {@link #LOSS} morale per active golem up to {@link #CAP}, unless
+ * {@code staff.automationMorale} is disabled.
+ * <p>Save recent moves and site tallies per level. A recent delivery near a worker's Drop-Off can change the
+ * reason recorded by {@link #letGoReason} when the worker is let go.
  */
 public final class Automation {
     /** Morale lost at dawn a golem within reach, at most this much, within this many blocks. */
@@ -69,7 +59,7 @@ public final class Automation {
     public static final long WORKING_TICKS = 2400;
     /** How near a Drop-Off a golem put something down for the job to count as automated. */
     public static final double DROP_OFF_REACH = 3;
-    /** Puts kept a site, for the Let Go check. */
+    /** Maximum number of recent drop-offs kept per site for the Let Go check. */
     static final int PUTS = 64;
     /** A golem just loaded holds what it held when saved: its first ticks are not a move. */
     static final int SETTLE_TICKS = 5;
@@ -150,12 +140,14 @@ public final class Automation {
             for (Map.Entry<Long, Tally> e : this.sites.entrySet()) {
                 CompoundTag t = new CompoundTag();
                 t.putLong("Clock", e.getKey());
-                t.putInt("Golems", e.getValue().golems);
-                t.putInt("Staff", e.getValue().staff);
-                t.putInt("Dawns", e.getValue().dawns);
-                long[] flat = new long[e.getValue().puts.size() * 2];
+                Tally tally = e.getValue();
+                t.putInt("Golems", tally.golems);
+                t.putInt("Staff", tally.staff);
+                t.putInt("Dawns", tally.dawns);
+                // Each drop-off is stored as a pair of longs, packed block position followed by day.
+                long[] flat = new long[tally.puts.size() * 2];
                 int i = 0;
-                for (long[] p : e.getValue().puts) {
+                for (long[] p : tally.puts) {
                     flat[i++] = p[0];
                     flat[i++] = p[1];
                 }
@@ -298,15 +290,16 @@ public final class Automation {
         Component line = Lines.of(ahead ? "chat.headinajar.time_and_motion" : "chat.headinajar.time_and_motion_staff",
                 at.getX(), at.getY(), at.getZ(), golems, staff);
         ServerPlayer owner = c.owner() == null ? null : level.getServer().getPlayerList().getPlayer(c.owner());
-        List<ServerPlayer> told = new ArrayList<>();
         if (owner != null) {
             owner.sendSystemMessage(line);
-            told.add(owner);
             if (ahead) Advance.grant(owner, "efficiency_savings");
         } else if (c.owner() != null) {
             StaffRegister.get(level.getServer()).hold(c.owner(), Component.Serializer.toJson(line, level.registryAccess()));
         }
-        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(Vec3.atCenterOf(at)) <= 32 * 32)) if (!told.contains(p)) p.sendSystemMessage(line);
+        Vec3 center = Vec3.atCenterOf(at);
+        for (ServerPlayer nearby : level.getPlayers(p -> p.distanceToSqr(center) <= 32 * 32)) {
+            if (!nearby.equals(owner)) nearby.sendSystemMessage(line);
+        }
         note("study " + at.getX() + " " + at.getY() + " " + at.getZ() + " " + golems + " " + staff);
     }
 

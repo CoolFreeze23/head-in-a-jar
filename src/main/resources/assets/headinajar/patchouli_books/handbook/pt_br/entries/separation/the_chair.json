@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "De frente para a Pilha, ponha no chão junto à base ou use $(l:headinajar:facilities/sharing_power)outra fonte$(/l)."
+      "text": "De frente para a Pilha, encoste a cadeira na base ou use $(l:headinajar:facilities/sharing_power)outra fonte$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "Imagine que está sentado. Deixe espaço livre.$(br)$(li)Acima da cadeira.$(li)À esquerda e um bloco acima.$(li)À frente e os dois blocos acima.$(li)À frente e à esquerda, um e dois blocos acima.",
+      "text": "Da posição do paciente, deixe 8 blocos livres.$(br)$(li)1 acima do assento.$(li)2 à esquerda, a partir do chão.$(li)3 à frente, a partir do chão.$(li)À frente e à esquerda, 1 e 2 blocos acima.",
       "title": "Espaço da bandeja"
     },
     {
@@ -21,7 +21,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "De pé? Agache e use de mãos vazias.$(br2)Use para sentar. Segure o botão por 2 s para assinar. Aponte para ver o que falta.$(br2)Agache antes de 5 s para cancelar. Custa 10 kFE, sem perder peças.",
+      "text": "Agache e use de mão vazia para carregar.$(br)Use para sentar. Segure o botão por 2 s para assinar. Aponte para ver o que falta.$(br)Agache nos primeiros 5 s para cancelar. Perde 10 kFE, mantém as peças.",
       "title": "Formulário 27-B"
     },
     {
@@ -32,7 +32,7 @@
     {
       "type": "patchouli:text",
       "title": "Treine a troca",
-      "text": "Perto da cadeira, use $(k:key.headinajar.swap) para ir ao pote. Acima de 20%% de sinal, repita para voltar.$(br2)Bolsa para viajar. Berço para voltar em segurança. Leve o $(l:headinajar:getting_home/suture)Kit de Sutura$(/l)."
+      "text": "Perto da cadeira, use $(k:key.headinajar.swap) para ir ao pote. Acima de 20%% de sinal, repita para voltar.$(br2)Viaje com a cabeça na bolsa ou deixe-a no Berço em casa. Leve o $(l:headinajar:getting_home/suture)Kit de Sutura$(/l)."
     },
     {
       "type": "patchouli:crafting",

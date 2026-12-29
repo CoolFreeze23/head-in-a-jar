@@ -9,10 +9,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
- * A machine's running sound (the Centrifuge's whine, the Mixer's paddle, the Body Printer's carriage, the Jammer's
- * turbine, the Tesla Node's hum, the Array's urn): asked for every client tick of the machine with the volume and pitch
- * its moving part gives, and played through the shared loop mix ({@link SoundLoops}), which groups a room of identical
- * machines into one loop and keeps at most six loops heard. A volume under 0.02 lets the loop fade out.
+ * Requests a running machine's loop from {@link SoundLoops} each client tick. Stop renewing it below
+ * 0.02 volume or beyond 24 blocks so the mixer can fade it out.
  */
 public final class MachineLoopSound {
     /** Client tick of the machine: keep its loop at {@code volume} (0 lets it go) and {@code pitch}. */

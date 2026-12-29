@@ -18,7 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -28,26 +27,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 0.8.1: the leftovers from 0.8.0, each a rule. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
+/** 0.8.1 regressions for repeated pickup warnings and the department shown on a discontinued head. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ReleaseEightOneGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
     private static ServerPlayer player(GameTestHelper h) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(FLOOR));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
+        return TestPlayers.protectedPlayer(h, FLOOR);
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A bare jar sitting on several dropped items is told it has no hands once for each, not over and over. */
+    /** Two dropped items should trigger one or two pickup warnings in 120 ticks. */
     @GameTest(template = "platform", timeoutTicks = 140)
     public static void aJarOnDroppedItemsIsToldOncePerItem(GameTestHelper h) {
         ServerPlayer p = player(h);

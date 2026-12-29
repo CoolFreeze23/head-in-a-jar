@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:galvanic_pile",
-      "text": "Touch the machine with the lower half. Makes 20 FE/t. Stores 50 kFE."
+      "text": "Place the base against a machine. Generates 20 FE/t. Stores 50 kFE."
     },
     {
       "type": "patchouli:text",
-      "text": "Use fuel or a hopper. It takes all that fits from your hand. Split the stack first.$(br)$(l)FE per item$()$(li)Rotten flesh 4,000$(li)Spider eye 6,000$(li)Raw meat or fish 3,000$(br)10 rotten flesh give 40 kFE in 100 s.",
+      "text": "Feed the Pile by hand or hopper. It takes all it can hold. Split the stack first.$(br)$(l)FE per item$()$(li)Rotten flesh 4,000$(li)Spider eye 6,000$(li)Raw meat or fish 3,000$(br)10 rotten flesh give 40 kFE in 100 s.",
       "title": "Feed the Pile"
     }
   ]

@@ -13,10 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Server to client: every host data file. A ridden host is moved by its rider's own client, so that client has to know
- * whether the body flies, climbs, falls slowly or can't jump; and which abilities it has, for the HUD.
- */
+/** Sends host definitions to the rider's client for movement prediction and ability display. */
 public record HostFiles(Map<ResourceLocation, HostDefinition> files) implements CustomPacketPayload {
     public static final Type<HostFiles> TYPE = new Type<>(HeadInAJar.id("host_files"));
     public static final StreamCodec<RegistryFriendlyByteBuf, HostFiles> CODEC = StreamCodec.composite(

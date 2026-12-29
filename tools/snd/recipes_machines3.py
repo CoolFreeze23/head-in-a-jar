@@ -40,7 +40,7 @@ recorded speech in them.
 import numpy as np
 from nsynth import *
 from recipes_machines import small_tick, enamel_contact, cnoise, cband, loop_finish
-from recipes_machines2 import env_seg, release, smooth, knock, brass_ring, bell_modes
+from recipes_machines2 import env_seg, smooth, knock, brass_ring, bell_modes
 
 T = TICK
 
@@ -1335,7 +1335,7 @@ SOUNDS = [
     # ---- the Tesla Node
     ev(id='tesla.perk', file='tesla/perk', fn=tesla_perk, takes=2, target=-27.0, cls='servo-class (field charging)',
        kind=('servo', 0.35), fade_ms=20, hit_ms=3, ref=PISTON_IN, pitch=[0.97, 1.03],
-       subtitle_en='Tesla node perks up', subtitle_pt='Nó Tesla se anima',
+       subtitle_en='Tesla node perks up', subtitle_pt='Nó de Tesla se anima',
        clip_key='perk key 0: tesla.perk|0.5|1.0 -> tesla.perk|1.0|1.0',
        play='Tesla clip perk, key 0: the relay at 3 ms, the rising bwip with the ring\'s lift to 350 ms (tick 7), let go in 40 ms.' + KEY_NOTE),
     ev(id='tesla.look', file='tesla/look', fn=tesla_look, takes=2, target=-31.0, cls='servo-class rub (ball on the rim, soft)',
@@ -1344,7 +1344,7 @@ SOUNDS = [
        play='Tesla clip perk, key 7 (the code\'s look-round sweep runs ticks 6-32): the rub follows the sweep\'s speed, turns at 275 and 925 ms, eases to rest by 1.35 s. No subtitle (part of the perk).' + KEY_NOTE),
     ev(id='tesla.settle', file='tesla/settle', fn=tesla_settle, takes=2, target=-29.5, cls='tick-class (ring caught by its field)',
        kind='latch', fade_ms=12, hit_ms=3, ref=WOOD_TD_OPEN, pitch=[0.97, 1.03],
-       subtitle_en='Tesla node settles', subtitle_pt='Nó Tesla se acomoda',
+       subtitle_en='Tesla node settles', subtitle_pt='Nó de Tesla se acomoda',
        clip_key='perk key 31: tesla.settle|0.3|1.0 -> tesla.settle|1.0|1.0',
        play='Tesla clip perk, key 31 (the ring back on its field): the thum at 3 ms, the bounce caught again at 100 ms (tick 33).' + KEY_NOTE),
     ev(id='tesla.swing', file='tesla/swing', fn=tesla_swing, takes=2, target=-30.0, cls='servo-class rub (ball swinging round)',
@@ -1353,22 +1353,22 @@ SOUNDS = [
        play='Tesla clip link, key 0 (the code\'s aim spring swings the ball, ticks 0-15): the rub at the spring\'s speed, a tick where it turns back, a settle tick. No subtitle (tesla.link_zap carries it).' + KEY_NOTE),
     ev(id='tesla.link_zap', file='tesla/link_zap', fn=tesla_link_zap, takes=3, target=-25.0, cls='arc crackle (the link)',
        kind='latch', fade_ms=12, hit_ms=3, ref=VAULT_ACTIVATE, pitch=[0.94, 1.06], attenuation=12,
-       subtitle_en='Tesla arc links', subtitle_pt='Arco Tesla se conecta',
+       subtitle_en='Tesla arc links', subtitle_pt='Arco de Tesla se conecta',
        clip_key='link key 16: tesla.link_zap|0.6|1.0 -> tesla.link_zap|1.0|1.0',
        play='Tesla clip link, key 16 (start drawing the arc on this tick): the snap at 3 ms, the crackle and buzz 130-200 ms, the ring\'s jump caught at 53 ms (tick 17).' + KEY_NOTE),
     ev(id='tesla.unlink', file='tesla/unlink', fn=tesla_unlink, takes=2, target=-27.0, cls='servo-class (arc letting go)',
        kind='latch', fade_ms=20, hit_ms=3, ref=PISTON_IN, pitch=[0.97, 1.03],
-       subtitle_en='Tesla link breaks', subtitle_pt='Ligação Tesla se rompe',
+       subtitle_en='Tesla link breaks', subtitle_pt='Ligação de Tesla se rompe',
        clip_key='unlink key 0: tesla.unlink|0.4|1.0 -> tesla.unlink|1.0|1.0',
        play='Tesla clip unlink, key 0: the snap at 3 ms, the falling pew over 0.22-0.26 s, the relay at 30 ms.' + KEY_NOTE),
     ev(id='tesla.wind_down', file='tesla/wind_down', fn=tesla_wind_down, takes=2, target=-27.0, cls='servo (hum running down)',
        kind=('servo', 0.80), fade_ms=20, hit_ms=3, ref=PISTON_IN, pitch=[0.97, 1.03], attenuation=12,
-       subtitle_en='Tesla node winds down', subtitle_pt='Nó Tesla desacelera',
+       subtitle_en='Tesla node winds down', subtitle_pt='Nó de Tesla desacelera',
        clip_key='stop key 0: tesla.wind_down|0.4|1.0 -> tesla.wind_down|1.0|1.0',
        play='Tesla clip stop, key 0 (sending ends; stop tesla.hum at the same moment): the relay at 3 ms, the hum running down over about 0.8 s, the ring\'s fall caught at 240-250 ms (tick 5) and its bounce at 400 ms (tick 8).' + KEY_NOTE),
     ev(id='tesla.hum', file='tesla/hum', fn=tesla_hum, takes=1, target=-29.0, cls='hum/motor loop (the coil sending), at full rate',
        kind='loop', fade_ms=0, hit_ms=None, ref=BEACON_AMBIENT, finish=loop_finish, loop=True, attenuation=12,
-       pitch=[0.85, 1.0], subtitle_en='Tesla node hums', subtitle_pt='Nó Tesla zumbe',
+       pitch=[0.85, 1.0], subtitle_en='Tesla node hums', subtitle_pt='Nó de Tesla zumbe',
        play='Looped client sound (a tickable sound instance with looping on, created once per node, at locator coil) while `sending`: volume = rate / 4 (0 to 1), pitch = 0.85 + 0.15 x rate / 4 (the brown-out\'s send_low is about volume 0.4, pitch 0.9), both chased (0.2 a tick, pitch at most 0.05 a tick); start at volume 0, stop when the volume falls under 0.01 (tesla.wind_down covers the end). Register with "stream": false. Seamless 2.0 s file (one turn of the ring at full rate), no fades in it.'),
     # ---- the Charging Dock
     ev(id='dock.clack', file='dock/clack', fn=dock_clack, takes=3, target=-24.5, cls='slam (knife switch into its jaws)',
@@ -1383,12 +1383,12 @@ SOUNDS = [
        play='Dock clips vacate and full (key 8), vacate_low (6) and tap (7): the knock on the stop at 3 ms, the blade\'s ring, the bounce down again at about 200 ms. dock_anim.py currently names this event dock.thunk.' + KEY_NOTE),
     ev(id='dock.ding', file='dock/ding', fn=dock_ding, takes=1, target=-29.5, cls='blip (scale bell)',
        kind='stinger', fade_ms=40, hit_ms=3, ref=XYLO, pitch=[1.0, 1.0], attenuation=12,
-       subtitle_en='Dock dings: full', subtitle_pt='Base toca: carga completa',
+       subtitle_en='Dock dings: full', subtitle_pt='Base apita: carga completa',
        clip_key='full key 10: dock.ding|0.6|1.0 -> dock.ding|1.0|1.0',
        play='Dock clip full, key 10 (the switch tripped open, the jar full): one C6 bell from 3 ms, about 1.1 s, fixed pitch.' + KEY_NOTE),
     ev(id='dock.fizzle', file='dock/fizzle', fn=dock_fizzle, takes=2, target=-27.0, cls='servo-class (arc sputtering out)',
        kind=('servo', 0.80), fade_ms=25, hit_ms=3, ref=PISTON_IN, pitch=[0.97, 1.03],
-       subtitle_en='Dock browns out', subtitle_pt='Base perde a força',
+       subtitle_en='Dock browns out', subtitle_pt='Base sofre queda de tensão',
        clip_key='brownout key 0, occupy_low key 12: dock.fizzle|0.4|1.0 -> dock.fizzle|1.0|1.0',
        play='Dock clips brownout (key 0) and occupy_low (key 12): the snap at 3 ms, the sputtering buzz dying over 0.7 s, the blade\'s scrape 0.25-0.65 s, the smoke\'s puff at 400 ms (tick 8).' + KEY_NOTE),
     ev(id='dock.meter_tick', file='dock/meter_tick', fn=dock_meter_tick, takes=3, target=-32.0, cls='tick (soft, repeating)',

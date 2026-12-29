@@ -14,15 +14,12 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * The jar's three bars (charge, saline, glass) stand above the hotbar's right half, where the bottom of the chat also
- * reaches at the default chat width: a memo's lowest lines were drawn across the saline and glass bars. While the bars
- * show and the chat reaches over them, the chat stands on top of them instead, open or closed (so its lines do not
- * jump when it opens), and the mouse finds its lines where they are drawn ({@code ChatLiftMixin}).
+ * Keep open and closed chat above the jar bars. {@code ChatLiftMixin} applies the same offset to mouse input.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class ChatRoom {
     /** Vanilla's gap under the chat (ChatComponent's bottom margin). */
-    private static final int CHAT_BOTTOM = 40;
+    static final int CHAT_BOTTOM = 40;
     /** The lift the chat was last drawn with (what the mouse is matched against), and whether a pose is pushed now. */
     private static int drawnLift;
     private static boolean layerLifted, openLifted;
@@ -43,13 +40,7 @@ public final class ChatRoom {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void before(RenderGuiLayerEvent.Pre event) {
         if (!event.getName().equals(VanillaGuiLayers.CHAT)) return;
-        layerLifted = false;
-        int lift = lift();
-        drawnLift = lift;
-        if (lift <= 0) return;
-        event.getGuiGraphics().pose().pushPose();
-        event.getGuiGraphics().pose().translate(0, -lift, 0);
-        layerLifted = true;
+        layerLifted = pushLift(event.getGuiGraphics());
     }
 
     @SubscribeEvent
@@ -61,13 +52,15 @@ public final class ChatRoom {
 
     /** The open chat (drawn by the chat screen itself, not by the CHAT layer) is lifted the same way. */
     public static void beginOpen(GuiGraphics graphics) {
-        openLifted = false;
-        int lift = lift();
-        drawnLift = lift;
-        if (lift <= 0) return;
+        openLifted = pushLift(graphics);
+    }
+
+    private static boolean pushLift(GuiGraphics graphics) {
+        drawnLift = lift();
+        if (drawnLift <= 0) return false;
         graphics.pose().pushPose();
-        graphics.pose().translate(0, -lift, 0);
-        openLifted = true;
+        graphics.pose().translate(0, -drawnLift, 0);
+        return true;
     }
 
     public static void endOpen(GuiGraphics graphics) {
@@ -88,12 +81,15 @@ public final class ChatRoom {
         if (mc.options.chatVisibility().get() == net.minecraft.world.entity.player.ChatVisiblity.HIDDEN) return 0;
         ChatComponent chat = mc.gui.getChat();
         double scale = chat.getScale();
-        // the right edge of a line's backdrop, as ChatComponent draws it (4 in, the width, 8 of backdrop past the text)
-        int chatRight = (int) Math.ceil((Mth.ceil(chat.getWidth() / scale) + 12) * scale);
-        if (chatRight <= ChargeHud.barsLeft()) return 0;
+        if (backdropRight(chat, scale) <= ChargeHud.barsLeft()) return 0;
         int height = mc.getWindow().getGuiScaledHeight();
         int chatBottom = (int) Math.floor(Mth.floor((height - CHAT_BOTTOM) / scale) * scale);
         // one clear pixel between the lowest line's backdrop and the top bar's frame
         return Math.max(0, chatBottom - ChargeHud.barsTop() + 1);
+    }
+
+    /** ChatComponent offsets the line by four pixels and extends its backdrop eight pixels past the text. */
+    static int backdropRight(ChatComponent chat, double scale) {
+        return (int) Math.ceil((Mth.ceil(chat.getWidth() / scale) + 12) * scale);
     }
 }

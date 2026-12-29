@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Embarque$()$(br)Use o mecha como pote ou com a cabeça na bolsa e o elo ativo. Só o dono e quem tem a confiança dele podem pilotar.$(br2)$(l)Saída$()$(br)Segure $(k:key.sneak) e $(k:key.headinajar.jar_menu) juntos por 1 s."
+      "text": "$(l)Embarque$()$(br)Como pote, use o mecha. Com o elo ativo, leve a cabeça na bolsa. Só o dono e quem tem a confiança dele podem pilotar.$(br2)$(l)Saída$()$(br)Segure $(k:key.sneak) e $(k:key.headinajar.jar_menu) juntos por 1 s."
     },
     {
       "type": "patchouli:text",
@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(k:key.headinajar.ability) ativa o utilitário. $(k:key.headinajar.secondary) escolhe o próximo. Segure $(k:key.sneak) junto para usar os genes do mecha.$(br2)$(k:key.headinajar.swap) abre a carga.",
+      "text": "$(k:key.headinajar.ability) ativa o utilitário. $(k:key.headinajar.secondary) escolhe o próximo. Segure $(k:key.sneak) com uma dessas teclas para usar os genes do mecha.$(br2)$(k:key.headinajar.swap) abre a carga.",
       "title": "Funções e carga"
     }
   ]

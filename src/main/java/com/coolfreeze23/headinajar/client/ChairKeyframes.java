@@ -11,7 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector4f;
 import software.bernie.geckolib.animation.keyframe.event.CustomInstructionKeyframeEvent;
-import software.bernie.geckolib.animation.keyframe.event.KeyFrameEvent;
 import software.bernie.geckolib.animation.keyframe.event.ParticleKeyframeEvent;
 import software.bernie.geckolib.animation.keyframe.event.SoundKeyframeEvent;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -21,9 +20,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The chair's keyframe effects (small sounds and flourishes, on screen only). Every one is dropped if it comes more
- * than two ticks late, so a player who arrives half way through doesn't hear the whole past at once; nothing a
- * keyframe names can throw on the render thread.
+ * Plays local chair sounds and particles at the clip's locators. Discard cues more than two ticks late
+ * so a newly arrived viewer only hears the current operation.
  */
 public final class ChairKeyframes {
     /** Keyframe sounds are not heard further off than this. */
@@ -52,26 +50,22 @@ public final class ChairKeyframes {
     /** The bones whose world position the effects need (their matrices are tracked while drawn). */
     public static final String[] TRACKED = {"neck_anchor", "boom", "jar_anchor"};
 
-    private static boolean late(KeyFrameEvent<?, ?> event) {
-        return event.getAnimationTick() - event.getKeyframeData().getStartTick() > 2;
-    }
-
     public static void sound(SoundKeyframeEvent<SeparationChairBlockEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         SeparationChairBlockEntity chair = event.getAnimatable();
         Level level = chair.getLevel();
         if (level == null) return;
-        String[] parts = event.getKeyframeData().getSound().split("\\|");
+        String[] parts = MachineKeyframes.soundFields(event.getKeyframeData().getSound());
+        if (parts == null) return;
         String id = parts[0].trim();
         SoundEvent sound = ChairSounds.byId(id);
-        // a name no event has yet plays nothing (listed in the chair notes); never an exception here
         if (sound == null) return;
-        float volume = parts.length > 1 ? parse(parts[1], 1) : 1;
-        float pitch = parts.length > 2 ? parse(parts[2], 1) : 1;
+        float volume = MachineKeyframes.parameter(parts, 1, 1);
+        float pitch = MachineKeyframes.parameter(parts, 2, 1);
         Vec3 at = Vec3.atCenterOf(chair.getBlockPos());
         var player = Minecraft.getInstance().player;
         if (player == null || player.distanceToSqr(at) > SOUND_RANGE * SOUND_RANGE) return;
-        // the patient is in the silent second after the cut: the plonk and the ding are for the people watching
+        // Bystanders hear both cues during the patient's silent second after the cut.
         if ((id.endsWith("chair.ding") || id.endsWith("chair.plonk")) && player.getUUID().equals(chair.patient())
                 && ChairClock.elapsed(chair) < com.coolfreeze23.headinajar.block.ChairTimeline.BOOT_START) return;
         Map<String, Long> last = LAST.computeIfAbsent(chair, c -> new HashMap<>());
@@ -80,14 +74,6 @@ public final class ChairKeyframes {
         if (before != null && now - before < REPEAT_TICKS && now >= before) return;
         last.put(id, now);
         level.playLocalSound(at.x, at.y, at.z, sound, SoundSource.BLOCKS, volume, ChairSounds.pitch(id, pitch, level.random), false);
-    }
-
-    private static float parse(String s, float fallback) {
-        try {
-            return Float.parseFloat(s.trim());
-        } catch (NumberFormatException e) {
-            return fallback;
-        }
     }
 
     /** A locator's position in the world this frame: on its bone as last drawn, else from the rest pose. */
@@ -105,7 +91,7 @@ public final class ChairKeyframes {
     }
 
     public static void particle(ParticleKeyframeEvent<SeparationChairBlockEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         SeparationChairBlockEntity chair = event.getAnimatable();
         Level level = chair.getLevel();
         if (level == null) return;
@@ -129,14 +115,14 @@ public final class ChairKeyframes {
 
     /** Timeline instructions: {@code fx:<what>:<locator>:<count>}, read into a fixed table and nothing else. */
     public static void instruction(CustomInstructionKeyframeEvent<SeparationChairBlockEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         SeparationChairBlockEntity chair = event.getAnimatable();
         Level level = chair.getLevel();
         if (level == null) return;
         for (String line : event.getKeyframeData().getInstructions().split(";")) {
             String[] p = line.trim().split(":");
             if (p.length < 3 || !p[0].equals("fx")) continue;
-            int count = p.length > 3 ? (int) parse(p[3], 1) : 1;
+            int count = (int) MachineKeyframes.parameter(p, 3, 1);
             Vec3 at = locator(chair, p[2]);
             if (p[1].equals("bubbles")) spawn(level, ParticleTypes.BUBBLE_POP, at, Math.min(count, 8), 0.12);
         }

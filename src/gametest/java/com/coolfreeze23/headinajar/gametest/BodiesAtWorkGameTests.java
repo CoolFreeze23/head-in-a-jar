@@ -22,7 +22,6 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -30,31 +29,19 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * 0.6.3, Bodies at work: the headless chicken's run (driven by the mod's MobMotor while its own mind is off) and Safety
- * Placard notice 12. The Treadmill's tests are TreadmillGameTests, the tricks' TrickGameTests.
- * <p>
- * {@code platform32}: 32 x 10 x 32, dirt under a grass floor; the floor's top is helper y 5, a chicken stands at y 6.
+ * The mod's MobMotor moves a headless chicken while its AI is off. The chicken stands at helper y=6 on
+ * the grass floor of {@code platform32}. This suite also checks Safety Placard notice 12.
+ * See {@link TreadmillGameTests} and {@link TrickGameTests} for the other body behaviours.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BodiesAtWorkGameTests {
     private static final BlockPos CENTRE = new BlockPos(16, 6, 16);
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A chicken sawn without a jar, the way a player does it. */
     private static Chicken chicken(GameTestHelper h, BlockPos at, ServerPlayer sawyer) {

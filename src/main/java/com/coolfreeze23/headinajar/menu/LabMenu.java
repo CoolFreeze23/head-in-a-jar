@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.menu;
 
+import com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity;
 import com.coolfreeze23.headinajar.block.LabMachine;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
@@ -7,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
@@ -15,7 +17,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.util.Locale;
 
-/** The menu for every genetics machine; the kind says where its slots go and how many numbers it syncs. */
+/** Each genetics machine supplies its slot layout and synced data count through {@link Kind}. */
 public class LabMenu extends MachineMenu {
     public enum Kind {
         /** in: blood sample; out: DNA fraction, plasma vial. Data: energy, progress */
@@ -73,27 +75,27 @@ public class LabMenu extends MachineMenu {
      * (the slot's own check then keeps it out, as for anything it does not take).
      */
     @Override
-    public void clicked(int slotId, int button, net.minecraft.world.inventory.ClickType type, Player player) {
+    public void clicked(int slotId, int button, ClickType type, Player player) {
         if (kind == Kind.CEREBRAL_ARRAY && player instanceof ServerPlayer server
-                && machine(player) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a) {
+                && machine(player) instanceof CerebralArrayBlockEntity a) {
             String why = galleryRefusal(a, slotId, button, type, player);
             if (why != null) com.coolfreeze23.headinajar.feedback.Refusals.deny(server, com.coolfreeze23.headinajar.feedback.Refuser.at(a), why);
         }
         super.clicked(slotId, button, type, player);
     }
 
-    private String galleryRefusal(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int slotId, int button,
-                                  net.minecraft.world.inventory.ClickType type, Player player) {
-        int seats = com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS;
+    private String galleryRefusal(CerebralArrayBlockEntity a, int slotId, int button,
+                                  ClickType type, Player player) {
+        int seats = CerebralArrayBlockEntity.HEAD_SLOTS;
         if (slotId < 0 || slotId >= slots.size()) return null;
-        if (slotId < seats && type == net.minecraft.world.inventory.ClickType.PICKUP) return a.seatRefusal(slotId, getCarried());
-        if (slotId < seats && type == net.minecraft.world.inventory.ClickType.SWAP && button >= 0 && button < 9)
+        if (slotId < seats && type == ClickType.PICKUP) return a.seatRefusal(slotId, getCarried());
+        if (slotId < seats && type == ClickType.SWAP && button >= 0 && button < 9)
             return a.seatRefusal(slotId, player.getInventory().getItem(button));
-        if (slotId >= kind.slots.length && type == net.minecraft.world.inventory.ClickType.QUICK_MOVE) {
+        if (slotId >= kind.slots.length && type == ClickType.QUICK_MOVE) {
             // shift-clicked in: a belled head goes to the Gallery or nowhere
             var stack = slots.get(slotId).getItem();
-            if (com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.belled(stack))
-                return a.seatRefusal(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.GALLERY, stack);
+            if (CerebralArrayBlockEntity.belled(stack))
+                return a.seatRefusal(CerebralArrayBlockEntity.GALLERY, stack);
         }
         return null;
     }

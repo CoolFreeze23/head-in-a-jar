@@ -13,12 +13,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * What the company keeps on a living creature it has hired with a Staff Lanyard (attachment {@code headinajar:worker}):
- * who employs it, which Time Clock it belongs to, where it is in its day, its shift, the card it holds, what it is
- * carrying, and what to give back when it leaves. No attachment: not a worker (old saves need nothing). The number,
- * name, morale and history are on its Personnel File ({@code headinajar:staff}), as for any creature on file.
- * <p>
- * The fields below the codec are not saved: they belong to the brain's current task and are rebuilt after a load.
+ * The {@code headinajar:worker} attachment stores employment, site, shift, card and inventory
+ * state. The worker rebuilds tasks and paths after loading. Identity, morale and history live
+ * in the separate {@code headinajar:staff} personnel file.
  */
 public final class WorkerData {
     /** Where a worker is in its day. Saved by name, so the order may change. */
@@ -179,6 +176,23 @@ public final class WorkerData {
     public boolean carrying() {
         for (ItemStack s : carried) if (!s.isEmpty()) return true;
         return false;
+    }
+
+    /** Accept the whole stack if it fits the species' item limit and can merge or use one free slot. */
+    public boolean tryCarry(WorkTable.Spec spec, ItemStack one) {
+        int items = 0;
+        for (ItemStack s : carried) items += s.getCount();
+        if (items + one.getCount() > spec.carryLimit(one.getMaxStackSize())) return false;
+        for (ItemStack s : carried) {
+            if (ItemStack.isSameItemSameComponents(s, one) && s.getCount() + one.getCount() <= s.getMaxStackSize()) {
+                s.grow(one.getCount());
+                return true;
+            }
+        }
+        carried.removeIf(ItemStack::isEmpty);
+        if (carried.size() >= MAX_CARRIED) return false;
+        carried.add(one);
+        return true;
     }
 
     /** Forgets the current task (a new card, a recall, a shift's end). */

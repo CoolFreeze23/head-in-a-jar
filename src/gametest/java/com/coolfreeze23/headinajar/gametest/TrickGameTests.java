@@ -22,7 +22,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -40,14 +39,12 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
@@ -61,25 +58,14 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /** 0.6.3, Bodies at work: every vanilla host body's trick, fired on its own body, and the numbers behind them. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class TrickGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A host made the way the saw makes one, healed up and at {@code sync}. */
     private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer, float sync) {
@@ -141,7 +127,7 @@ public class TrickGameTests {
         Cow cow = host(h, EntityType.COW, FLOOR.east(), p, 60);
         h.spawn(EntityType.PIG, FLOOR.west(3));
         h.assertFalse(HostAbilities.use(p, cow, false), "Moo fired with nobody to herd");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_herd", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_herd", "Moo refusal with no herd nearby");
         done(h, p);
     }
 
@@ -176,7 +162,7 @@ public class TrickGameTests {
         sheep.setSheared(true);
         Hosts.data(sheep).primaryCooldown = 0;
         h.assertFalse(HostAbilities.use(p, sheep, false), "a shorn host shed");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.shed_bare", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.shed_bare", "Shed refusal after the wool is gone");
         done(h, p);
     }
 
@@ -260,7 +246,7 @@ public class TrickGameTests {
         h.assertTrue(piglin.getOffhandItem().is(Items.GOLD_INGOT), "the piglin is not holding the ingot");
         Hosts.data(piglin).primaryCooldown = 0;
         h.assertFalse(HostAbilities.use(p, piglin, false), "a second barter while one is due");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.barter_busy", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.barter_busy", "Barter refusal while a trade is in progress");
         h.assertValueEqual(count(p, Items.GOLD_INGOT), 1, "an ingot spent on a refused barter");
         long due = Hosts.data(piglin).barterDue;
         h.runAfterDelay(100, () -> h.assertTrue(piglin.getOffhandItem().is(Items.GOLD_INGOT) && Hosts.data(piglin).barterDue == due, "paid early"));
@@ -303,7 +289,7 @@ public class TrickGameTests {
         ServerPlayer p = player(h, FLOOR);
         Piglin piglin = host(h, EntityType.PIGLIN, FLOOR.east(), p, 60);
         h.assertFalse(HostAbilities.use(p, piglin, false), "Barter fired without gold");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_gold", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_gold", "Barter refusal without gold");
         h.assertTrue(piglin.getOffhandItem().isEmpty() && Hosts.data(piglin).barterDue == 0, "a refused barter started");
         done(h, p);
     }
@@ -313,7 +299,7 @@ public class TrickGameTests {
         ServerPlayer p = player(h, FLOOR.west(3));
         var strider = host(h, EntityType.STRIDER, FLOOR, p, 60);
         h.assertFalse(HostAbilities.use(p, strider, false), "Warm Up turned on off lava");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.warm_up_lava", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.warm_up_lava", "Warm Up refusal away from lava");
         h.setBlock(new BlockPos(7, 0, 7), Blocks.STONE);
         h.setBlock(new BlockPos(7, 1, 7), Blocks.LAVA);
         h.runAfterDelay(5, () -> {
@@ -398,7 +384,7 @@ public class TrickGameTests {
         ServerPlayer p = player(h, FLOOR);
         var cat = host(h, EntityType.CAT, FLOOR, p, 60);
         h.assertFalse(HostAbilities.use(p, cat, false), "Hiss fired with no creepers");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_creepers", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_creepers", "Hiss refusal without nearby creepers");
         Creeper creeper = h.spawn(EntityType.CREEPER, FLOOR.south(3));
         creeper.setTarget(p);
         creeper.setSwellDir(1);
@@ -447,7 +433,7 @@ public class TrickGameTests {
         var golem = host(h, EntityType.IRON_GOLEM, FLOOR.east(2), p, 80);
         p.getInventory().add(new ItemStack(Items.IRON_INGOT));
         h.assertFalse(HostAbilities.use(p, golem, true), "Mend fired at full health");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.mend_full", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.mend_full", "Mend refusal at full health");
         h.assertValueEqual(count(p, Items.IRON_INGOT), 1, "iron spent at full health");
         golem.setHealth(50);
         h.assertTrue(HostAbilities.use(p, golem, true), "Mend refused: " + Refusals.lastDelivered(p));
@@ -455,7 +441,7 @@ public class TrickGameTests {
         h.assertValueEqual(count(p, Items.IRON_INGOT), 0, "iron left");
         Hosts.data(golem).secondaryCooldown = 0;
         h.assertFalse(HostAbilities.use(p, golem, true), "Mend fired without iron");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_iron", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_iron", "Mend refusal without iron");
         done(h, p);
     }
 
@@ -474,7 +460,7 @@ public class TrickGameTests {
         stranger.setOrderedToSit(true);
         stranger.setInSittingPose(true);
         h.assertFalse(HostAbilities.use(p, host, true), "Howl fired with no wolves of yours");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_wolves", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_wolves", "Howl refusal without eligible wolves");
         Wolf mine = h.spawn(EntityType.WOLF, new BlockPos(12, 2, 12));
         mine.setTame(true, false);
         mine.setOwnerUUID(p.getUUID());
@@ -504,7 +490,7 @@ public class TrickGameTests {
         nether.addFreshEntity(dolphin);
         try {
             h.assertFalse(HostAbilities.use(p, dolphin, true), "Treasure Sense found something in the Nether");
-            h.assertValueEqual(Refusals.lastDelivered(p), "host.no_treasure", "the refusal");
+            h.assertValueEqual(Refusals.lastDelivered(p), "host.no_treasure", "Treasure Sense refusal in the Nether");
         } finally {
             dolphin.discard();
         }
@@ -526,7 +512,7 @@ public class TrickGameTests {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, ChunkEvent.Load.class, counter);
         try {
             h.assertFalse(HostAbilities.use(p, dolphin, true), "Treasure Sense found treasure where there is none");
-            h.assertValueEqual(Refusals.lastDelivered(p), "host.no_treasure", "the refusal");
+            h.assertValueEqual(Refusals.lastDelivered(p), "host.no_treasure", "Treasure Sense refusal when no treasure is loaded");
             chunk.setStartForStructure(structure, new StructureStart(structure, chunk.getPos(), 0,
                     new PiecesContainer(List.of(new BuriedTreasurePieces.BuriedTreasurePiece(chest)))));
             Hosts.data(dolphin).secondaryCooldown = 0;
@@ -547,7 +533,7 @@ public class TrickGameTests {
         // a body with no host file (as a modded creature has): no Ability and no Secondary
         var rabbit = host(h, EntityType.RABBIT, FLOOR.east(), p, 90);
         h.assertFalse(HostAbilities.use(p, rabbit, false), "a body with no file did a trick");
-        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_ability", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "host.no_ability", "ability refusal for a host with no trick");
         // a file naming a type nobody knows says the same, with the body's name
         var cow = host(h, EntityType.COW, FLOOR.west(), p, 90);
         String said = HostTricks.fire(p, cow, new HostDefinition.Ability("juggle", 60, Map.of()));

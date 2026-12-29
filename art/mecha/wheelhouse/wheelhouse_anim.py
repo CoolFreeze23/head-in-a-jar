@@ -31,8 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'hopper'))
 import wheelhouse_geo as G  # noqa: E402
-import hopper_anim as HA  # noqa: E402
-from hopper_anim import k, R, P, S, lamp, const, value_at, keyframe, bake, snd, nid  # noqa: E402,F401
+from hopper_anim import k, R, P, S, lamp, const, keyframe, bake, snd, nid  # noqa: E402
 
 MODEL = os.path.join(HERE, 'wheelhouse.bbmodel')
 T = 20.0
@@ -803,19 +802,24 @@ BRAKE_LIT = {'brake': 16}
 
 
 def build_anims(model, baked=False):
+    return assemble_clips(model, clips(), baked, spin=SPIN, wheel_radius=G.WHEEL_R, brake_lit=BRAKE_LIT)
+
+
+def assemble_clips(model, tracks, baked, *, spin, wheel_radius, brake_lit):
+    """Wheelhouse and Rover share the exporter but have different wheels and preview cues."""
     groups = {g['name']: g['uuid'] for g in model['groups']}
     anims = []
-    for name, clip in clips():
+    for name, clip in tracks:
         clip = copy.deepcopy(clip)
         vents_to_z(clip)
-        if baked and name in SPIN:
+        if baked and name in spin:
             for c in CORNERS:
                 ch = clip['bones'].setdefault('wheel_' + c, {})
                 if 'rotation' not in ch:
-                    ch['rotation'] = [k(t, R(x=round(-math.degrees(SPIN[name](t) / G.WHEEL_R), 2)))
+                    ch['rotation'] = [k(t, R(x=round(-math.degrees(spin[name](t) / wheel_radius), 2)))
                                       for t in range(0, clip['length'] + 1)]
-        if baked and BRAKE_LIT.get(name):
-            clip['bones']['lamp_brake'] = {'scale': lamp([(0, 1), (BRAKE_LIT[name], 0)])}
+        if baked and brake_lit.get(name):
+            clip['bones']['lamp_brake'] = {'scale': lamp([(0, 1), (brake_lit[name], 0)])}
         elif baked:
             clip['bones'].setdefault('lamp_brake', {'scale': lamp([(0, 0)])})
         animators = {}

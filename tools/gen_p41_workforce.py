@@ -220,7 +220,7 @@ LINES = [
     ('staff.headinajar.status.detail', 'On secondment', 'Em destacamento'),
     ('staff.headinajar.status.shoulder', 'On your shoulder', 'No seu ombro'),
     ('staff.headinajar.status.break', 'On break', 'Em pausa'),
-    ('staff.headinajar.status.notice', 'Serving notice', 'Cumprindo aviso'),
+    ('staff.headinajar.status.notice', 'Serving notice', 'Cumprindo aviso prévio'),
     ('staff.headinajar.reason.restructuring', 'restructuring', 'reestruturação'),
     ('staff.headinajar.another_employer', 'another employer', 'outro empregador'),
     # the clock's screen
@@ -233,9 +233,9 @@ LINES = [
     ('gui.headinajar.clipboard.print', 'Print', 'Imprimir'),
     # the Lanyard
     ('refusal.headinajar.lanyard.baby', "Child labour is against company policy. Come back when it's grown.",
-     'Trabalho infantil é contra a política da empresa. Volte quando crescer.'),
-    ('refusal.headinajar.lanyard.not_ready', 'The candidate is not ready to listen. Wear it down to half its health first.',
-     'O candidato não está pronto para ouvir. Deixe-o com metade da vida antes.'),
+     'A empresa proíbe trabalho infantil. Volte quando a criatura crescer.'),
+    ('refusal.headinajar.lanyard.not_ready', 'The candidate won\'t listen yet. Get its health down to half or less.',
+     'O candidato não quer ouvir. Reduza a vida dele à metade ou menos.'),
     ('refusal.headinajar.lanyard.poach', 'Already employed by %s. Poaching staff is against policy.',
      'Já trabalha para %s. Roubar funcionários é contra a política.'),
     ('refusal.headinajar.lanyard.village_golem', 'Already employed by the village. We do not poach from the public sector.',
@@ -248,11 +248,11 @@ LINES = [
      'Um creeper só explode uma vez. O RH está criando uma vaga para ele.'),
     ('refusal.headinajar.lanyard.no_legs', 'This candidate has no legs and no prospects.', 'Este candidato não tem pernas nem futuro.'),
     ('refusal.headinajar.lanyard.vex', 'There is nothing to a vex but intention. HR cannot hire intention.',
-     'Um vex é só intenção. O RH não contrata intenção.'),
+     'Um obsessor é só intenção. O RH não contrata intenção.'),
     ('refusal.headinajar.lanyard.shulker', 'Shulkers do not commute.', 'Shulker não pega condução.'),
     ('refusal.headinajar.lanyard.player', 'Colleagues are hired by HR, not by lanyard.', 'Colegas são contratados pelo RH, não por crachá.'),
     ('refusal.headinajar.lanyard.headcount', 'Headcount frozen: %s staff on file. Let someone go first.',
-     'Quadro congelado: %s na ficha. Dispense alguém antes.'),
+     'Quadro congelado: %s funcionários. Dispense alguém antes.'),
     ('refusal.headinajar.lanyard.disabled', 'Staffing is not licensed on this server.', 'Contratações não são permitidas neste servidor.'),
     ('refusal.headinajar.lanyard.no_hostiles', 'Head Office does not hire hostiles on this server.',
      'A Matriz não contrata hostis neste servidor.'),
@@ -268,11 +268,11 @@ LINES = [
     ('refusal.headinajar.staff.already_let_go', '%s has already been let go. The paperwork is with HR.',
      '%s já foi dispensado. A papelada está com o RH.'),
     # the clock
-    ('refusal.headinajar.clock.untrusted', "This clock is %s's. Ask them to trust you.", 'Este relógio é de %s. Peça para confiarem em você.'),
+    ('refusal.headinajar.clock.untrusted', "This clock is %s's. Ask them to trust you.", 'O relógio é de %s. Peça que confie em você.'),
     ('refusal.headinajar.clock.full', 'Site full: %s staff. Open another site with a second Time Clock.',
-     'Local lotado: %s. Abra outro local com outro Relógio de Ponto.'),
+     'Local lotado (%s). Abra outro com um segundo Relógio de Ponto.'),
     ('refusal.headinajar.clock.too_close', 'Too close to another site. Clocks need %s blocks between them.',
-     'Outro local perto demais. Relógios pedem %s blocos entre si.'),
+     'Muito perto de outro local. Deixe %s blocos entre os relógios.'),
     ('refusal.headinajar.clock.disabled', 'Staffing is not licensed on this server. The clock just keeps time.',
      'Contratações não são permitidas neste servidor. O relógio só marca a hora.'),
     # the Clipboard and cards
@@ -280,11 +280,11 @@ LINES = [
      'Fora do local. Paradas ficam a até %s blocos do relógio.'),
     ('refusal.headinajar.clipboard.not_yours', "That chest isn't yours to order about. Ask its owner.",
      'Esse baú não está sob suas ordens. Fale com o dono.'),
-    ('refusal.headinajar.clipboard.no_paper', 'No paper to print on. Bring paper.', 'Sem papel para imprimir. Traga papel.'),
+    ('refusal.headinajar.clipboard.no_paper', 'Bring one sheet of paper per Job Card.', 'Traga uma folha de papel por Cartão de Tarefa.'),
     ('refusal.headinajar.clipboard.too_big', 'The area is too big: a field is at most 16 by 16.',
      'A área é grande demais: um campo tem no máximo 16 por 16.'),
-    ('refusal.headinajar.clipboard.unbound', 'Bind the clipboard to a Time Clock first: use it on the clock.',
-     'Vincule a prancheta a um Relógio de Ponto antes: use-a no relógio.'),
+    ('refusal.headinajar.clipboard.unbound', 'Use the Clipboard on your Time Clock to register the site.',
+     'Use a Prancheta no Relógio de Ponto para registrar o local.'),
     ('refusal.headinajar.clipboard.empty', 'Nothing on this order yet. Mark a stop first.', 'Nada neste pedido ainda. Marque uma parada antes.'),
     ('refusal.headinajar.clipboard.field_drop_off', 'A field needs a Drop-Off for the harvest.',
      'Um campo precisa de uma Entrega para a colheita.'),
@@ -310,7 +310,7 @@ LINES = [
     ('refusal.headinajar.hard_hat.not_staff', 'Hard hats are issued to staff.', 'Capacetes de obra são para funcionários.'),
     ('message.headinajar.hard_hat.first', 'Health and Safety thanks you.', 'A Saúde e Segurança agradece.'),
     # the Whistle
-    ('refusal.headinajar.whistle.full', 'Your detail is full: %s. Stand one down.', 'Sua equipe está cheia: %s. Dispense um.'),
+    ('refusal.headinajar.whistle.full', 'Detail full (%s). Whistle at a member to send them back.', 'Equipe cheia (%s). Use o Apito em um membro para liberá-lo.'),
     ('refusal.headinajar.whistle.jar', "A jar can't whistle. It has tried.", 'Pote não sabe assobiar. Já tentou.'),
     ('refusal.headinajar.whistle.not_staff', 'Only staff answer the whistle.', 'Só funcionário atende ao apito.'),
     ('message.headinajar.grille', 'The grille whistles for you.', 'A grade assobia por você.'),
@@ -348,8 +348,8 @@ LINES = [
     ('subtitles.headinajar.staff.punch_in', 'Staff punches in', 'Funcionário bate o ponto'),
     ('subtitles.headinajar.staff.clock_bell', 'Clock bell dings', 'Sino do relógio toca'),
     ('subtitles.headinajar.staff.card_printed', 'Job Card printed', 'Cartão de Tarefa impresso'),
-    ('subtitles.headinajar.staff.whistle', 'Whistle blows', 'Apito sopra'),
-    ('subtitles.headinajar.staff.whistle_twice', 'Whistle blows twice', 'Apito sopra duas vezes'),
+    ('subtitles.headinajar.staff.whistle', 'Whistle blows', 'Apito soa'),
+    ('subtitles.headinajar.staff.whistle_twice', 'Whistle blows twice', 'Apito soa duas vezes'),
     ('subtitles.headinajar.staff.lanyard_on', 'Lanyard fitted', 'Crachá colocado'),
     ('subtitles.headinajar.staff.lanyard_off', 'Lanyard comes off', 'Crachá retirado'),
 ]
@@ -357,7 +357,7 @@ LINES = [
 # Floating stop lines over a worker for 5 s (staff.headinajar.say.<id>): wrapped at 200 px, two lines at most.
 SAY = [
     ('no_card', 'Nothing on the rack for me.', 'Nada no quadro para mim.'),
-    ('no_tool', 'Out of %s. Bring tools to the Pick-Up.', 'Acabou %s. Traga ferramentas para a Coleta.'),
+    ('no_tool', 'Out of %s. Bring tools to the Pick-Up.', 'Sem %s. Traga ferramentas para a Coleta.'),
     ('no_arrows', 'Out of arrows. Bring arrows to the Pick-Up.', 'Acabaram as flechas. Traga flechas para a Coleta.'),
     ('cant_get_there', "Can't get there. Moving on.", 'Não consigo chegar lá. Seguindo em frente.'),
     ('drop_off_full', 'Drop-off full. Waiting.', 'Entrega cheia. Esperando.'),
@@ -390,7 +390,7 @@ SAY_ARGS = {
 # Lines each part of the work adds: (key, en, pt). An action-bar line with %s gets an ACTION_BAR_ARGS row.
 MORE_SITE = [
     ('refusal.headinajar.clock.recall_detail', '%s is out on a detail. Ask whoever holds the whistle.',
-     '%s está em destacamento. Fale com quem tem o apito.'),
+     '%s está numa equipe. Fale com quem tem o apito.'),
     ('refusal.headinajar.clock.not_here', '%s is not within earshot of the clock. HR has left a note.',
      '%s não está ao alcance do relógio. O RH deixou um recado.'),
     ('refusal.headinajar.clock.rack_cards_only', 'The rack takes Job Cards. Nothing else, however hard you push.',
@@ -444,22 +444,22 @@ MORE_JOBS = [  # jobs: the Clipboard, Job Cards, the four jobs
      'Este pedido já tem %s áreas. Desmarque uma antes.'),
     ('refusal.headinajar.clipboard.not_staff', 'Only staff take orders. Hire it first with a Staff Lanyard.',
      'Só funcionário recebe ordens. Contrate antes com um Crachá.'),
-    ('refusal.headinajar.clipboard.on_detail', '%s is on a detail. Stand it down with the Whistle first.',
-     '%s está em destacamento. Dispense-o com o Apito antes.'),
+    ('refusal.headinajar.clipboard.on_detail', 'Use the Whistle to take %s off your detail first.',
+     'Primeiro, use o Apito em %s para retirá-lo da equipe.'),
     ('refusal.headinajar.clipboard.not_their_site', "This site is %s's. %s reports to %s.", 'Este local é de %s. %s responde a %s.'),
     ('refusal.headinajar.clipboard.already_here', '%s already works at this site.', '%s já trabalha neste local.'),
     ('refusal.headinajar.clipboard.needs_both', 'A haul needs a Pick-Up and a Drop-Off. Mark both.',
      'Transporte precisa de Coleta e Entrega. Marque as duas.'),
     ('refusal.headinajar.clipboard.one_pick_up', 'Sorting empties one Pick-Up. Unmark the others.',
      'A Triagem esvazia uma Coleta só. Desmarque as outras.'),
-    ('refusal.headinajar.clipboard.no_field', 'Farming needs a field: use two corner blocks.',
-     'Lavoura precisa de um campo: use dois blocos de canto.'),
+    ('refusal.headinajar.clipboard.no_field', 'Mark opposite corners of the field with the Clipboard.',
+     'Marque dois cantos opostos do campo com a Prancheta.'),
     # cards
     ('refusal.headinajar.card.blank', 'This card is blank. Print one with a Clipboard.', 'Este cartão está em branco. Imprima um na Prancheta.'),
     ('refusal.headinajar.card.no_site', '%s has no site yet. Assign it with a Clipboard first.',
-     '%s ainda não tem local. Lote-o com a Prancheta antes.'),
+     '%s está sem local. Atribua um com a Prancheta.'),
     ('refusal.headinajar.card.how', "Put the card in a Time Clock's Job Rack, or give it to one worker.",
-     'Ponha no Quadro de Tarefas de um Relógio, ou entregue a um funcionário.'),
+     'Ponha o cartão no Quadro de Tarefas do Relógio ou dê a um funcionário.'),
     # tooltips
     ('tooltip.headinajar.clipboard.unbound', 'Not bound to a site. Use it on a Time Clock.', 'Sem local. Use num Relógio de Ponto.'),
     ('tooltip.headinajar.job_card.blank', 'Blank. Print one with a Clipboard.', 'Em branco. Imprima um na Prancheta.'),
@@ -472,7 +472,7 @@ MORE_JOBS = [  # jobs: the Clipboard, Job Cards, the four jobs
     ('gui.headinajar.clipboard.job', 'Job', 'Tarefa'),
     ('gui.headinajar.clipboard.stops', 'Stops', 'Paradas'),
     ('gui.headinajar.clipboard.areas', 'Areas', 'Áreas'),
-    ('gui.headinajar.clipboard.name', 'Order name', 'Nome do pedido'),
+    ('gui.headinajar.clipboard.name', 'Order name', 'Nome da ordem'),
     ('gui.headinajar.clipboard.filter', 'Filter: put an item here. Empty: anything.', 'Filtro: ponha um item aqui. Vazio: qualquer coisa.'),
     ('gui.headinajar.clipboard.everything_else', 'Everything else goes here', 'Todo o resto vem para cá'),
     ('gui.headinajar.clipboard.unmark', 'Unmark', 'Desmarcar'),
@@ -490,7 +490,7 @@ MORE_JOBS = [  # jobs: the Clipboard, Job Cards, the four jobs
     ('gui.headinajar.clipboard.paper', 'Paper: %s', 'Papel: %s'),
     ('gui.headinajar.clipboard.job.hauling', 'Carries from Pick-Ups to Drop-Offs, by filter.', 'Leva das Coletas para as Entregas, por filtro.'),
     ('gui.headinajar.clipboard.job.sorting', 'Empties one Pick-Up into the Drop-Offs by filter.', 'Esvazia uma Coleta nas Entregas, por filtro.'),
-    ('gui.headinajar.clipboard.job.farming', 'Harvests and replants a field, shears and milks a pen.', 'Colhe e replanta um campo, tosquia e ordenha.'),
+    ('gui.headinajar.clipboard.job.farming', 'Harvests and replants a field, shears and milks a pen.', 'Colhe e replanta. Tosquia e ordenha no cercado.'),
     ('gui.headinajar.clipboard.job.security', 'Patrols an area or the whole site. Sees off hostiles.', 'Patrulha uma área ou o local. Expulsa hostis.'),
 ]
 # the jobs' action-bar lines with arguments
@@ -762,7 +762,7 @@ RULES_LINES = [
     ('refusal.headinajar.hard_hat.already', '%s already has a hard hat. Policy is one a head.',
      '%s já tem capacete. A norma é um por cabeça.'),
     ('staff.headinajar.status.unloaded', 'Out of reach (not loaded)', 'Fora de alcance (não carregado)'),
-    ('command.headinajar.staff.header', '%s: %s staff on file.', '%s: %s na ficha.'),
+    ('command.headinajar.staff.header', '%s: %s staff on file.', '%s: %s na equipe.'),
     ('command.headinajar.staff.none', '%s has no staff on file.', '%s não tem funcionários na ficha.'),
     ('command.headinajar.staff.nobody', 'Nobody employs anyone. Head Office finds this restful.',
      'Ninguém emprega ninguém. A Matriz acha isso relaxante.'),
@@ -916,14 +916,14 @@ WORKFORCE_ENTRIES = [
           'Use a Staff Lanyard on a living creature to hire it. It stops, looks at you and stands $(l)awaiting '
           'assignment$() until a Time Clock of yours within 16 blocks takes it.',
           'Use um Crachá de Funcionário numa criatura viva para contratá-la. Ela para, olha para você e fica '
-          '$(l)aguardando designação$() até um Relógio de Ponto seu a 16 blocos a receber.'),
+          '$(l)aguardando designação$() até que um Relógio de Ponto seu, a até 16 blocos, a aceite.'),
          ('text',
           'Its own mind is off: it never despawns, attacks nobody and works for you with its temperament kept as a '
           'quirk.$(br2)Hostiles first need wearing down to half their health. Babies, bosses, hosts, creepers, fish, '
           'bats, vexes and shulkers are not hired.',
-          'A mente dela fica desligada: não some, não ataca ninguém e trabalha para você com o temperamento mantido '
-          'como mania.$(br2)Hostis precisam antes cair a metade da vida. Filhotes, chefões, hospedeiros, creepers, '
-          'peixes, morcegos, vexes e shulkers não são contratados.'),
+          'Não some nem ataca. Trabalha para você e mantém o temperamento '
+          'como mania.$(br2)Reduza a vida dos hostis à metade. Filhotes, chefões, hospedeiros, creepers, '
+          'peixes, morcegos, obsessores e shulkers ficam de fora.'),
          ('text',
           "Someone else's pet or staff, and a village's iron golem, are not yours to poach. A golem you built is."
           '$(br2)A player employs 24 at most; a clock takes 8.',
@@ -1055,12 +1055,12 @@ WORKFORCE_ENTRIES = [
      ]},
 ]
 JEI_WORKFORCE = {
-    'headinajar:staff_lanyard': ('Use it on a living creature to hire it. Hostiles at half their health or less.',
-                                 'Use numa criatura viva para contratá-la. Hostis com metade da vida ou menos.'),
-    'headinajar:time_clock': ('Makes a site 16 blocks out: staff punch in, take Job Cards and are paid at dawn from its drawer.',
-                              'Cria um local de 16 blocos: a equipe bate o ponto, pega Cartões e recebe ao amanhecer da gaveta.'),
+    'headinajar:staff_lanyard': ('Use on a living creature to hire it. Hostile creatures must be at half health or less.',
+                                 'Use numa criatura viva para contratá-la. Criaturas hostis precisam estar com metade da vida ou menos.'),
+    'headinajar:time_clock': ('Site radius of 16 blocks. Staff clock in, take Job Cards and get paid from the Pay Drawer at dawn.',
+                              'O local tem raio de 16 blocos. A equipe bate o ponto, pega Cartões de Tarefa e recebe pela Gaveta de Pagamento ao amanhecer.'),
     'headinajar:clipboard': ('Binds to a Time Clock, marks Pick-Ups, Drop-Offs and areas, and prints Job Cards on paper.',
-                             'Vincula a um Relógio de Ponto, marca Coletas, Entregas e áreas, e imprime Cartões em papel.'),
+                             'Vincule a Prancheta a um Relógio de Ponto. Marque Coletas, Entregas e áreas e imprima Cartões de Tarefa em papel.'),
 }
 
 

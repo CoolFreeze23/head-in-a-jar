@@ -22,9 +22,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Mirror Image (0.8.2, the illusioner's active gene, load 4: hosts and mecha): two decoys of you stand either side of you
- * for five seconds, and every hostile within reach that had you in mind turns on them instead, as does any that sets its
- * mind on you while they stand. A decoy that is touched is gone. Numbers in {@link GeneNumbers}.
+ * Mirror Image creates a decoy on either side of the carrier. Nearby hostiles that target
+ * the carrier switch to a decoy, including those already in pursuit. Contact dispels a decoy.
+ * See {@link GeneNumbers} for reach and duration.
  */
 public final class MirrorImages {
     /** The decoys standing for each body (server side). */

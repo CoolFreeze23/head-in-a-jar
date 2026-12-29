@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Com $(l:headinajar:staffing/sync)50%% de sincronia$(/l), aperte $(k:key.headinajar.ability).$(br2)$(l)Corrida$() Cavalo, burro, mula, jaguatirica.$(br)$(l)Investida$() Camelo, golfinho, cabra, devastador.$(br)$(l)Bote$() Lobo, raposa, phantom.",
+      "text": "Com $(l:headinajar:staffing/sync)50%% de sincronia$(/l), aperte $(k:key.headinajar.ability).$(br2)$(l)Corrida$() Cavalo, burro, mula, jaguatirica.$(br)$(l)Investida$() Camelo, golfinho, cabra, devastador.$(br)$(l)Bote$() Lobo, raposa, espectro.",
       "title": "9-H · Habilidade"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Rugido$() Urso-polar$(br)$(l)Tinta$() Lulas$(br)$(l)Sonar$() Morcego$(br)$(l)Vento$() Breeze$(br)$(l)Ovo$() Galinha$(br)$(l)Poção$() Bruxa$(br)$(l)Estrondo$() Warden$(br2)Veja $(l:headinajar:staffing/every_body)outros truques$(/l).",
+      "text": "$(l)Rugido$() Urso-polar$(br)$(l)Tinta$() Lulas$(br)$(l)Sonar$() Morcego$(br)$(l)Vento$() Vórtice$(br)$(l)Ovo$() Galinha$(br)$(l)Poção$() Bruxa$(br)$(l)Estrondo$() Sentinela$(br2)Veja $(l:headinajar:staffing/every_body)outros truques$(/l).",
       "title": "Outras habilidades"
     }
   ]

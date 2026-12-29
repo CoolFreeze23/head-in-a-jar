@@ -5,7 +5,6 @@ import com.coolfreeze23.headinajar.genetics.CopperGenes;
 import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.GeneSet;
 import com.coolfreeze23.headinajar.genetics.Genetics;
-import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
@@ -36,26 +35,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 import java.util.Map;
 
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.serum;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.4, the copper golem's genes (4.9), without the supplier: Filing Instinct files a new kind into a pocket and tops up
- * a stack already carried; Patina gains a level a day unhurt to four and loses it all to any hit; lightning heals a
- * carrier 4 and neither hurts nor burns it, once per bolt; Heritage Metal pairs and adds its armour; and nothing older
- * moved (the genes' places, a gene set saved without Patina).
+ * Filing Instinct, Patina and Heritage Metal work without the optional copper golem.
+ * The last test checks gene ordinals and loads a gene set saved before Patina existed.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class CopperGeneGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     private static final double EPS = 1e-3;
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static Serum serum(Gene... genes) {
-        return new Serum(java.util.Arrays.stream(genes).map(g -> new Serum.Entry(g, 1f)).toList(), 100);
-    }
 
     private static void inject(GameTestHelper h, net.minecraft.world.entity.LivingEntity e, Genetics.Target target, Gene... genes) {
         Genetics.Result r = Genetics.inject(e, serum(genes), target, new LegacyRandomSource(1) {
@@ -93,7 +84,7 @@ public class CopperGeneGameTests {
         return m == null ? 0 : m.amount();
     }
 
-    // --- Filing Instinct ---------------------------------------------------------------------------------------------
+    // Filing Instinct
 
     /**
      * A new kind goes to the first empty pocket, not an empty hotbar slot; more of a kind already carried tops up its
@@ -134,7 +125,7 @@ public class CopperGeneGameTests {
         done(h, p, plain);
     }
 
-    // --- Patina ------------------------------------------------------------------------------------------------------
+    // Patina
 
     /**
      * A host gains a level each day it goes unhurt (0.7 armour at a host's 70%), stops at four, and any hit sets it back
@@ -216,7 +207,7 @@ public class CopperGeneGameTests {
         });
     }
 
-    // --- Heritage Metal ----------------------------------------------------------------------------------------------
+    // Heritage Metal
 
     /** Patina with Golem Frame is Heritage Metal: +10 stability, as every pair, and 1 more armour (0.7 in a host). */
     @GameTest(template = "platform", timeoutTicks = 40)
@@ -239,7 +230,7 @@ public class CopperGeneGameTests {
         });
     }
 
-    // --- old things --------------------------------------------------------------------------------------------------
+    // Gene ordinals and older saves
 
     /** The genes keep their places; the two new ones are at the end; a gene set saved without Patina reads and saves as before. */
     @GameTest(template = "platform")
@@ -250,7 +241,7 @@ public class CopperGeneGameTests {
         h.assertValueEqual(Gene.CLOUD_NINE.ordinal(), 91, "Cloud Nine's ordinal");
         h.assertValueEqual(Gene.FILING_INSTINCT.ordinal(), 92, "Filing Instinct's ordinal");
         h.assertValueEqual(Gene.PATINA.ordinal(), 93, "Patina's ordinal");
-        h.assertValueEqual(Gene.values().length, 94, "genes");
+        h.assertValueEqual(Gene.values().length, 94, "Gene count after adding Filing Instinct and Patina");
         h.assertTrue(Gene.FILING_INSTINCT.load == 1 && Gene.FILING_INSTINCT.stability == 5 && Gene.FILING_INSTINCT.category == Gene.Category.METABOLISM
                 && !Gene.FILING_INSTINCT.active, "Filing Instinct's numbers");
         h.assertTrue(Gene.PATINA.load == 2 && Gene.PATINA.stability == 10 && Gene.PATINA.category == Gene.Category.DEFENCE && !Gene.PATINA.active,

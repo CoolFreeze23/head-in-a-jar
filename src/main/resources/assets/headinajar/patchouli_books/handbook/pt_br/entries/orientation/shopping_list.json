@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "1 lingote primeiro. Busque 27-B. Total com bolsa.$(li)29 lingotes de ferro$(li)14 lingotes de cobre$(li)24 carvões minerais ou vegetais$(li)21 pós de redstone$(li)4 fragmentos de ametista",
+      "text": "Funda 1 lingote de aço. Busque 27-B. Inclui aço e bolsa.$(li)29 lingotes de ferro$(li)14 lingotes de cobre$(li)24 carvões minerais ou vegetais$(li)21 pós de redstone$(li)4 fragmentos de ametista",
       "title": "Formulário 1-A"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A filial tem 4 fragmentos de ametista e o quiosque, 2 bolas de slime. Favo de mel veda potes e kits. Use uma tesoura para cortar erva marinha no lugar da alga.$(br2)Tudo na Superfície.",
+      "text": "No barril da filial há 4 fragmentos de ametista. No do quiosque, 2 bolas de slime. Favo de mel veda potes e kits. Use uma tesoura para cortar erva marinha no lugar da alga.$(br2)Tudo na Superfície.",
       "title": "Primeiras peças"
     },
     {

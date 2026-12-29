@@ -10,10 +10,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
- * Whether a gene may change a block: Phase's arrival, Bulldoze's trampling, Snow Trail's snow and Ruminant Gut's grazing
- * all ask here, the way Telekinesis asks before it lifts a block (the player may build there, the level lets them
- * interact, and no protection mod cancels a break posted for them). A body with nobody behind it (a host walking on its
- * own) follows the mob griefing rule.
+ * Check block changes from Phase, Bulldoze, Snow Trail and Ruminant Gut. Require a loaded
+ * block inside the world border. Use the acting player's build and interaction permissions
+ * and honour cancelled break events. Unpiloted bodies follow the mob griefing rule.
  */
 public final class GeneClaims {
     private GeneClaims() {

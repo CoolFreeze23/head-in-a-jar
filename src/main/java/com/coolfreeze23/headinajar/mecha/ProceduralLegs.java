@@ -9,24 +9,17 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Legs that find their own footing: each pad stays where it was put down while the body moves on, and steps when it
- * has been left too far behind. A pad's home is its rest point under the body; it steps when it is further from home
- * than the trigger radius (small standing, large at speed), to the ground found under its home pushed ahead along the
- * motion (and round with the turn). Legs step in two alternating sets: a leg lifts only while its neighbours in front,
- * behind and across are down, just after they land, and a beat after the other legs of its own set lifted, so the sets
- * ripple instead of hopping. A step is an eased arc from where the pad lifted to where its target is now (the target is
- * followed all the way down), higher for a longer step and for a step up. The body's height follows the ground under
- * the pads and it leans with the plane through them. On a wall the body is turned onto it (front up the face, belly to
- * it) and the pads go where the turned body puts them: on the face, stepping up it as the body rises, or still on the
- * ground at its foot; past the top they reach over onto the new ground.
+ * Client-side footing for a moving rig. Keep planted pads fixed until their distance from rest exceeds the
+ * speed-dependent threshold. Stagger steps between alternating sets so adjacent legs stay planted.
+ * Follow each landing target through the arc, including turns, wall climbs and the transition over a ledge.
+ * Fit the body height and tilt to the resulting foot positions.
  * <p>
  * The technique is TheCymaera's procedural spider (github.com/TheCymaera/minecraft-spider: trigger and comfort
  * zones, diagonal sets, cooldowns, look-ahead, the scan for ground, the body following its feet), rebuilt here for a
  * GeckoLib model: the solving is the rig's own two-bone knee-up solver ({@link Legs#solve}).
  * <p>
- * It runs on the client only, frame by frame, from the entity's drawn position; nothing here changes how the machine
- * moves. Positions are world blocks; the model's own frame (px, x right +, z front -, y up from the feet) only at the
- * edges. Plain arithmetic and block lookups.
+ * Work in world blocks until converting to model pixels (X right, negative Z forward, Y up from the feet).
+ * Only the rendered pose changes.
  */
 public final class ProceduralLegs {
     /**
@@ -198,12 +191,7 @@ public final class ProceduralLegs {
         if (!striding) {
             // the clip has the legs: once its share is all, the pads follow it, so the code takes over from where they are
             if (st.weight == 0) {
-                for (int i = 0; i < n; i++) {
-                    Leg l = st.legs[i];
-                    toWorld(clipFeet[i], x, y, z, cos, sin, l.foot);
-                    l.swinging = false;
-                    l.sinceBegin = l.sinceStop = 99;
-                }
+                followClip(st, clipFeet, x, y, z, cos, sin);
                 st.bodyY = y;
                 st.offY = st.offPitch = st.offRoll = 0;
             }
@@ -220,7 +208,7 @@ public final class ProceduralLegs {
             dx = -lx;
             dz = -lz;
         }
-        for (int i = 0; i < n; i++) target(rig, st, st.legs[i], i, level, x, y, z, cos, sin, wall, dx, dz, r, sf);
+        for (int i = 0; i < n; i++) target(rig, st, st.legs[i], i, level, x, y, z, cos, sin, wall, dx, dz, r);
         for (int i = 0; i < n; i++) {
             Leg l = st.legs[i];
             l.sinceBegin += dt;
@@ -240,11 +228,11 @@ public final class ProceduralLegs {
                         if (sf > 0.05) st.wind -= WIND;
                     }
                 } else if (canStep(rig, st, g, r, sf)) {
-                    begin(l, st, sf, speed, limp && i == 0);
+                    begin(l, sf, speed, limp && i == 0);
                 }
             }
         }
-        body(rig, st, x, y, z, cos, sin, wall, dx, dz, dt, sf);
+        body(rig, st, x, y, z, cos, sin, wall, dt);
         double wk = 1 - Math.exp(-dt / 1.2);
         st.windShown += (st.wind - st.windShown) * wk;
         if (Math.abs(st.wind) > 3600) {
@@ -263,12 +251,7 @@ public final class ProceduralLegs {
             for (int i = 0; i < n; i++) st.legs[i] = new Leg();
         }
         double cos = Mth.cos(yaw * Mth.DEG_TO_RAD), sin = Mth.sin(yaw * Mth.DEG_TO_RAD);
-        for (int i = 0; i < n; i++) {
-            Leg l = st.legs[i];
-            toWorld(clipFeet[i], x, y, z, cos, sin, l.foot);
-            l.swinging = false;
-            l.sinceBegin = l.sinceStop = 99;
-        }
+        followClip(st, clipFeet, x, y, z, cos, sin);
         st.lastX = x;
         st.lastY = y;
         st.lastZ = z;
@@ -278,21 +261,30 @@ public final class ProceduralLegs {
         st.init = true;
     }
 
+    private static void followClip(State st, double[][] clipFeet, double x, double y, double z, double cos, double sin) {
+        for (int i = 0; i < st.legs.length; i++) {
+            Leg l = st.legs[i];
+            toWorld(clipFeet[i], x, y, z, cos, sin, l.foot);
+            l.swinging = false;
+            l.sinceBegin = l.sinceStop = 99;
+        }
+    }
+
     /** Leg i's home and the target it would step to now. */
     private static void target(Rig rig, State st, Leg l, int i, Terrain level, double x, double y, double z, double cos, double sin,
-                               Direction wall, double dx, double dz, double r, double sf) {
+                               Direction wall, double dx, double dz, double r) {
         double rx = rig.restX()[i], rz = rig.restZ()[i];
         int was = l.mode;
         boolean onWall = false;
         // on a wall every pad goes where the turned body puts it: on the face, or at its foot on the ground
         if (wall != null) onWall = wallTarget(rig, st, l, level, x, y, z, cos, sin, wall, dx, dz, rx, rz, r);
-        if (!onWall) groundTarget(rig, st, l, i, level, x, y, z, cos, sin, rx, rz, r, sf, wall != null);
+        if (!onWall) groundTarget(rig, st, l, i, level, x, y, z, cos, sin, rx, rz, r, wall != null);
         l.mode = onWall ? WALL : GROUND;
         if (l.mode != was && !l.swinging) l.sinceStop = 99;
     }
 
     private static void groundTarget(Rig rig, State st, Leg l, int i, Terrain level, double x, double y, double z, double cos, double sin,
-                                     double rx, double rz, double r, double sf, boolean climbing) {
+                                     double rx, double rz, double r, boolean climbing) {
         double[] w = new double[3];
         toWorld(rx, 0, rz, x, y, z, cos, sin, w);
         copy(w, l.home);
@@ -422,13 +414,13 @@ public final class ProceduralLegs {
         return g < 0 || g >= rig.count() ? null : st.legs[rig.gait()[g]];
     }
 
-    /** Whether the leg at gait index g may lift now (Cymaera's walking rule). */
     /** Whether a pad wants to step: left further than the radius from home, or off the surface its target is on. */
     private static boolean wants(Leg l, double r) {
         if (tangential(l.foot, l.home, l.n) * 16 > r) return true;
         return Math.abs(dot(sub(l.foot, l.target), l.n)) * 16 >= 3;
     }
 
+    /** Whether the leg at gait index g may lift now (Cymaera's walking rule). */
     static boolean canStep(Rig rig, State st, int g, double r, double sf) {
         double cross = Mth.lerp(sf, CROSS_SLOW, CROSS_FAST), same = Mth.lerp(sf, SAME_SLOW, SAME_FAST);
         Leg l = st.legs[rig.gait()[g]];
@@ -437,13 +429,14 @@ public final class ProceduralLegs {
         if (!wants(l, r) || there) return false;
         if (!l.targetGrounded) return true;
         Leg front = gaitLeg(rig, st, g - 2), back = gaitLeg(rig, st, g + 2), across = gaitLeg(rig, st, g % 2 == 0 ? g + 1 : g - 1);
-        for (Leg a : new Leg[]{front, back, across}) {
+        Leg[] neighbours = {front, back, across};
+        for (Leg a : neighbours) {
             if (a == null) continue;
             if (a.swinging && a.targetGrounded) return false;
         }
         // left far behind: it goes as soon as its neighbours are down, cooldowns or not
         if (away > r + EMERGENCY) return true;
-        for (Leg a : new Leg[]{front, back, across}) {
+        for (Leg a : neighbours) {
             if (a == null) continue;
             if (a.targetGrounded && a.sinceStop < cross) return false;
             // fairness: a neighbour left further behind goes first (else one set can starve a leg of the other)
@@ -457,7 +450,7 @@ public final class ProceduralLegs {
         return true;
     }
 
-    private static void begin(Leg l, State st, double sf, double speed, boolean dragged) {
+    private static void begin(Leg l, double sf, double speed, boolean dragged) {
         l.swinging = true;
         l.t = 0;
         l.sinceBegin = 0;
@@ -485,7 +478,7 @@ public final class ProceduralLegs {
         double[] d = sub(l.aim, l.start);
         double dn = dot(d, l.n);
         double et = easeInOutSine(p);
-        double en = dn > 0 ? 1 - Math.pow(1 - p, 2.5) : easeInOutSine(p);
+        double en = dn > 0 ? 1 - Math.pow(1 - p, 2.5) : et;
         l.arc = 4 * p * (1 - p);
         for (int k = 0; k < 3; k++) {
             double normal = l.n[k] * dn;
@@ -500,8 +493,7 @@ public final class ProceduralLegs {
     }
 
     /** The body: its height over the pads' ground, its lean with the plane through them (or onto the wall). */
-    private static void body(Rig rig, State st, double x, double y, double z, double cos, double sin, Direction wall, double dx, double dz,
-                             double dt, double sf) {
+    private static void body(Rig rig, State st, double x, double y, double z, double cos, double sin, Direction wall, double dt) {
         int n = rig.count();
         double sx = 0, sz = 0, sh = 0, sxx = 0, szz = 0, sxz = 0, sxh = 0, szh = 0, lifted = 0, wallL = 0, wallR = 0;
         int m = 0, wl = 0, wr = 0;

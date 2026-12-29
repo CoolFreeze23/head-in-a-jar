@@ -13,12 +13,14 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.Mth;
 
 /**
- * Dev-only: the Personnel File and the chat over the jar's bars, without a server that fills cards in.
+ * Dev-only Personnel File fixtures and chat layout checks.
  * <ul>
- * <li>{@code card cow|villager|slime [norename]}: opens a full test card (eight history lines, a 16-character name, the
- * longest rows the file has), in English or, when the game's language is Portuguese, in Portuguese;</li>
- * <li>{@code chatlift}: reports the bars' place, the chat's right edge and the lift; {@code chatlift mouse} puts the
- * cursor on the middle of the lowest chat line where it is drawn; {@code chatlift off|on} the dev switch.</li>
+ * <li>{@code card cow|villager|slime|ravager|ghast [norename]} opens a synthetic card in English or
+ * Portuguese with a long name and eight history entries.</li>
+ * <li>{@code chatlift} reports the jar's bars, chat bounds and vertical offset.
+ * Use {@code chatlift off|on} to toggle the offset for comparison.</li>
+ * <li>{@code chatlift mouse} moves the cursor to the lowest line of text.
+ * {@code chatlift link} searches the lowest four lines for a clickable span and moves the cursor there.</li>
  * </ul>
  */
 final class StaffProbe {
@@ -65,7 +67,7 @@ final class StaffProbe {
                 tag.putString("Type", "minecraft:ghast");
                 tag.putInt("Intake", 15);
                 name = "Wailing Wendell";
-                species = pt ? "Ghast" : "Ghast";
+                species = "Ghast";
             }
             default -> {
                 tag.putString("Type", "minecraft:cow");

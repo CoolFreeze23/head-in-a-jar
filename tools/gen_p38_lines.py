@@ -140,7 +140,7 @@ BELLS = {
         ('Baa.', 'I am not a cardigan. Yet.', 'Mééé.', 'Ainda não sou um suéter.'),
     ],
     'chicken': [
-        ('Bawk.', 'It is twenty past.', 'Cocó.', 'Já são e vinte.'),
+        ('Bawk.', 'It is twenty past.', 'Cocó.', 'Já deu a hora. Faz vinte minutos.'),
         ('Bawk.', 'You are late. I have noted it.', 'Cocó.', 'Você bateu o ponto atrasado.'),
         ('Bawk.', 'Lunch is at noon. It is not noon.', 'Cocó.', 'Almoço é ao meio-dia. Não é meio-dia.'),
         ('Bawk.', 'Every hour, on the hour. Like a professional.', 'Cocó.', 'De hora em hora. Como uma profissional.'),
@@ -273,7 +273,7 @@ BELLS = {
     ],
     'ocelot': [
         ('...', 'Do not.', '...', 'Nem vem.'),
-        ('...', 'Still not your cat.', '...', 'Continua não sendo seu gato.'),
+        ('...', 'Still not your cat.', '...', 'Continuo sem ser seu gato.'),
         ('...', 'We have not been introduced.', '...', 'Não fomos apresentados.'),
     ],
     'polar_bear': [
@@ -287,7 +287,7 @@ BELLS = {
         ('Braaains.', 'I would like to discuss my pension.', 'Cérebrooos.', 'Quero falar da minha aposentadoria.'),
         ('Braaains.', 'I have been here since before the company.', 'Cérebrooos.',
          'Trabalho aqui desde antes da empresa.'),
-        ('Braaains.', 'Is it lunch? It feels like lunch.', 'Cérebrooos.', 'Já é almoço? Parece almoço.'),
+        ('Braaains.', 'Is it lunch? It feels like lunch.', 'Cérebrooos.', 'Já é hora do almoço? Parece hora do almoço.'),
         ('Braaains.', 'Knock knock.', 'Cérebrooos.', 'Toc, toc.'),
     ],
     'husk': [
@@ -320,7 +320,7 @@ BELLS = {
     'bogged': [
         ('...', 'Mind the mould.', '...', 'Cuidado com o mofo.'),
         ('...', 'I am not unwell. I am seasoned.', '...', 'Não estou doente. Estou curtido.'),
-        ('...', 'Report the mushrooms to Facilities. Not me.', '...', 'Os cogumelos são com as Instalações. Não comigo.'),
+        ('...', 'Report the mushrooms to Facilities. Not me.', '...', 'Avise Instalações sobre os cogumelos. Não a mim.'),
     ],
     'skeleton_horse': [
         ('...', 'Deliveries after dark only.', '...', 'Entregas só depois que escurece.'),
@@ -378,7 +378,7 @@ BELLS = {
     ],
     'strider': [
         ('Brrr.', 'Is the heating on?', 'Brrr.', 'O aquecedor está ligado?'),
-        ('Brrr.', 'Two hours each way. On lava.', 'Brrr.', 'Duas horas de condução. Sobre lava.'),
+        ('Brrr.', 'Two hours each way. On lava.', 'Brrr.', 'Duas horas por trecho. Sobre lava.'),
         ('Brrr.', 'I am purple with cold. HR says it suits me.', 'Brrr.', 'Estou roxo de frio. O RH disse que combina.'),
     ],
     'breeze': [
@@ -399,7 +399,7 @@ BELLS = {
     'cave_spider': [
         ('Hss.', 'Is it meant to be blinking?', 'Sss.', 'Era para estar piscando?'),
         ('Hss.', 'I have escalated it.', 'Sss.', 'Já escalei para o sênior.'),
-        ('Hss.', 'I will need admin rights.', 'Sss.', 'Vou precisar da senha de administrador.'),
+        ('Hss.', 'I will need admin rights.', 'Sss.', 'Vou precisar de permissão de administrador.'),
     ],
     'silverfish': [
         ('Skrt.', 'I was here first.', 'Skrt.', 'Eu cheguei primeiro.'),
@@ -484,7 +484,7 @@ BELLS = {
     ],
     # Marine Division
     'squid': [
-        ('...', 'Toner is low.', '...', 'Acabou o toner.'),
+        ('...', 'Toner is low.', '...', 'O toner está acabando.'),
         ('...', 'I print in black. Only black.', '...', 'Imprimo em preto. Só em preto.'),
         ('...', 'Who printed four hundred pages?', '...', 'Quem imprimiu quatrocentas páginas?'),
     ],
@@ -578,7 +578,7 @@ COMPLAINTS = {
         'chair': ('I do not even get a stall.', 'Nem uma baia eu ganho.'),
     },
     'mooshroom': {
-        'smell': ('Who keeps microwaving my mushrooms?', 'Quem fica esquentando meus cogumelos?'),
+        'smell': ('Who keeps microwaving my mushrooms?', 'Quem põe meus cogumelos no micro-ondas?'),
         'broth': ('The stew is cold again. It is my stew.', 'O ensopado esfriou de novo. É o meu ensopado.'),
     },
     'pig': {
@@ -613,7 +613,7 @@ COMPLAINTS = {
     },
     'bee': {
         'overtime': ('Is this overtime? It is always overtime.', 'Isso é hora extra? Sempre é hora extra.'),
-        'view': ('I had a meadow at my last job.', 'No meu último emprego eu tinha um jardim.'),
+        'view': ('I had a meadow at my last job.', 'No meu último emprego eu tinha um prado.'),
     },
     'parrot': {
         'manager': ('Speak to the manager. Speak to the manager.', 'Chama o gerente. Chama o gerente.'),
@@ -657,7 +657,7 @@ COMPLAINTS = {
         'view': ('I had the whole road at my last job.', 'No meu último emprego eu tinha a estrada inteira.'),
     },
     'camel': {
-        'broth': ('The broth is cold again. And half of it is wasted.', 'O caldo esfriou de novo. E que desperdício.'),
+        'broth': ('The broth is cold again. And half of it is wasted.', 'O caldo esfriou de novo. Metade foi pelo ralo.'),
         'view': ('I had a desert at my last job. A lovely desert.', 'No meu último emprego eu tinha um deserto inteiro.'),
     },
     'enderman': {
@@ -695,7 +695,7 @@ COMPLAINTS = {
         'chair': ('I do not even get left alone.', 'Nem sossego eu ganho.'),
     },
     'polar_bear': {
-        'smell': ('Who keeps microwaving fish? Bring it here cold.', 'Quem esquenta peixe? Traga frio.'),
+        'smell': ('Who keeps microwaving fish? Bring it here cold.', 'Quem esquenta peixe? O meu eu quero frio.'),
         'view': ('I had an iceberg at my last job.', 'No meu último emprego eu tinha um iceberg.'),
     },
     # Night Shift
@@ -772,7 +772,7 @@ COMPLAINTS = {
         'overtime': ('Is this overtime? My commute is overtime.', 'Isso é hora extra? A condução já é hora extra.'),
     },
     'breeze': {
-        'smell': ('Who keeps microwaving fish? I will clear the air.', 'Quem esquenta peixe? Eu espalho o cheiro.'),
+        'smell': ('Who keeps microwaving fish? I will clear the air.', 'Quem esquenta peixe? Eu arejo a sala.'),
         'view': ('I had ventilation at my last job.', 'No meu último emprego tinha ventilação.'),
     },
     'snow_golem': {
@@ -814,7 +814,7 @@ COMPLAINTS = {
     },
     # Legal
     'evoker': {
-        'union': ('I am talking to the union. I drafted their contract.', 'Vou ao sindicato. Fui eu que redigi o estatuto.'),
+        'union': ('I am talking to the union. I drafted their contract.', 'Vou ao sindicato. Fui eu que redigi o contrato deles.'),
         'manager': ('I would like to speak to the manager. In writing.', 'Quero falar com o gerente. Por escrito.'),
     },
     'vindicator': {
@@ -878,7 +878,7 @@ COMPLAINTS = {
         'manager': ('I would like to speak to the manager. Up close.', 'Quero falar com o gerente. Bem de perto.'),
     },
     'dolphin': {
-        'view': ('I had a shipwreck at my last job.', 'No meu último emprego eu tinha um naufrágio.'),
+        'view': ('I had a shipwreck at my last job.', 'No meu último emprego eu tinha um navio afundado.'),
         'smell': ('Who keeps microwaving fish? Not without me.', 'Quem esquenta peixe? Sem mim, não.'),
     },
     'turtle': {
@@ -944,7 +944,7 @@ ALARMS = {
     'panda': ('Mmm!', 'Team building is cancelled.', 'Hmm!', 'A dinâmica foi cancelada.'),
     'bee': ('Bzz!', 'Visitor with no badge.', 'Bzz!', 'Visitante sem crachá.'),
     'parrot': ('Squawk!', 'Your visitor is hostile.', 'Currupaco!', 'Sua visita é hostil.'),
-    'armadillo': ('...!', 'Hazard. Roll up.', '...!', 'Perigo. Todo mundo enrolado.'),
+    'armadillo': ('...!', 'Hazard. Roll up.', '...!', 'Perigo. Hora de virar uma bola.'),
     'sniffer': ('Hfff!', 'I smell trouble.', 'Fffff!', 'Sinto cheiro de encrenca.'),
     'frog': ('Croak!', 'Outlook: hostile.', 'Croac!', 'Previsão: hostil.'),
     'tadpole': ('...!', 'Help. I am an intern.', '...!', 'Socorro. Sou estagiário.'),
@@ -955,7 +955,7 @@ ALARMS = {
     'trader_llama': ('Mrrp!', 'Is that my employer? No.', 'Mrrp!', 'É o meu patrão? Não.'),
     'camel': ('Hmmph!', 'Dust on the horizon.', 'Hmpf!', 'Poeira no horizonte.'),
     'enderman': ('Vwoorp!', 'It looked at me.', 'Vuorp!', 'Ele olhou para mim.'),
-    'endermite': ('Skrr!', 'Someone newer than me.', 'Skrr!', 'Chegou alguém mais novo que eu.'),
+    'endermite': ('Skrr!', 'Someone newer than me.', 'Skrr!', 'Alguém com menos tempo de casa que eu.'),
     'shulker': ('...!', 'Intruder. Filed.', '...!', 'Intruso. Arquivado.'),
     'allay': ('La-la!', "Someone's here! Not a friend!", 'Lá-lá!', 'Chegou alguém! Não é amigo!'),
     'iron_golem': ('...!', 'Threat. Protecting.', '...!', 'Ameaça. Protegendo.'),
@@ -977,12 +977,12 @@ ALARMS = {
     'strider': ('Brrr!', 'Hostile. Is it warm, at least?', 'Brrr!', 'Hostil. Pelo menos é quente?'),
     'breeze': ('Whoosh!', 'Something has blown in.', 'Vuuush!', 'O vento trouxe visita.'),
     'spider': ('Hsss!', 'Intrusion detected on the network.', 'Ssss!', 'Invasão detectada na rede.'),
-    'cave_spider': ('Hss!', 'The light is blinking red.', 'Sss!', 'A luz está piscando vermelho.'),
+    'cave_spider': ('Hss!', 'The light is blinking red.', 'Sss!', 'A luz está piscando em vermelho.'),
     'silverfish': ('Skrt!', 'Pest. Not me. Another one.', 'Skrt!', 'Praga. Não eu. Outra.'),
     'bat': ('EEP!', 'Something to report. At last.', 'IIC!', 'Algo a relatar. Finalmente.'),
     'piglin': ('Hrmf!', 'Intruder. No gold on it.', 'Hrmf!', 'Intruso. Sem ouro nenhum.'),
     'piglin_brute': ('HRMF!', 'NOT on the list.', 'HRMF!', 'NÃO está na lista.'),
-    'hoglin': ('Hrnk!', 'Charge. Somebody charge it.', 'Ronc!', 'Avança. Alguém avança.'),
+    'hoglin': ('Hrnk!', 'Charge. Somebody charge it.', 'Ronc!', 'Avançar. Alguém avance.'),
     'wither_skeleton': ('Sssss!', 'Overdue account approaching.', 'Sssss!', 'Devedor se aproximando.'),
     'vindicator': ('Hrrm!', 'Redundancy in sight.', 'Hrrm!', 'Desligamento à vista.'),
     'pillager': ('Hrmph!', 'Hostile bid.', 'Hrmph!', 'Oferta hostil.'),
@@ -1034,9 +1034,9 @@ DESK_PLAIN = {
     'warden.log_empty': ('Nothing logged. It approves.', 'Nada registrado. Ele aprova.'),
     'warden.log_join': (', ', ', '),  # between two entries of the log
     # the frog, a minute before rain or thunder; everyone within 16
-    'frog.rain': ('Frog head croaks: rain is due within the minute.', 'Sapo coaxando, chuva chegando: em um minuto.'),
+    'frog.rain': ('Frog head croaks: rain is due within the minute.', 'Sapo coaxando, chuva chegando em até um minuto.'),
     'frog.thunder': ('Frog head croaks: thunder is due within the minute.',
-                     'Sapo coaxando, trovoada chegando: em um minuto.'),
+                     'Sapo coaxando, trovoada chegando em até um minuto.'),
     # shears on a mooshroom head
     'mooshroom.shears': ('It keeps its mushrooms. They are load-bearing.', 'Os cogumelos ficam. São estruturais.'),
     # the ghast's first tear ever (once per head)
@@ -1045,7 +1045,7 @@ DESK_PLAIN = {
     # what each job does, in a word, for Jade's desk status row and the handbook (no arguments)
     'status.villager': ('Reads its best offer for an emerald.', 'Lê a melhor oferta por uma esmeralda.'),
     'status.cow': ('It knows a good broth.', 'Entende de caldo.'),
-    'status.sheep': ('Wool once a day. Takes dye.', 'Lã uma vez por dia. Aceita tinta.'),
+    'status.sheep': ('Wool once a day. Takes dye.', 'Lã uma vez por dia. Aceita corante.'),
     'status.mooshroom': ('Stew once a day.', 'Ensopado uma vez por dia.'),
     'status.chicken': ('Keeps the hours.', 'Bate as horas.'),
     'status.cat': ('Creepers keep their distance.', 'Creepers mantêm distância.'),
@@ -1053,16 +1053,16 @@ DESK_PLAIN = {
     'status.ghast': ('Its sorrow is a renewable resource.', 'A tristeza dele é um recurso renovável.'),
     'status.piglin': ('Barters, one gold ingot at a time.', 'Faz escambo, um lingote de ouro por vez.'),
     'status.allay': ('Recovers %s.', 'Recupera: %s.'),  # the item it holds
-    'status.allay_empty': ('Use an item on it to give it something to find.',
-                           'Use um item nele para ter o que procurar.'),
+    'status.allay_empty': ('Use an item on it to show it what to find.',
+                           'Use um item nele para mostrar o que deve procurar.'),
     'status.frog': ('Forecasting.', 'Prevendo o tempo.'),
-    'status.squid': ('Ink once a day, for a glass bottle.', 'Tinta uma vez por dia, por um frasco.'),
+    'status.squid': ('Ink once a day, for a glass bottle.', 'Tinta uma vez por dia, em troca de um frasco de vidro.'),
     'status.goat': ('Horns left: %s.', 'Chifres restantes: %s.'),  # 0 to 2
     'status.sniffer': ('It found something. It always does.', 'Achou alguma coisa. Sempre acha.'),
     'status.iron_golem': ('Security presence.', 'Presença da Segurança.'),
     'status.evoker': ('Legal has reviewed your sheep.', 'O Jurídico analisou a sua ovelha.'),
     'status.warden': ('Logging every sound within 16 blocks.', 'Registrando todo som num raio de 16 blocos.'),
-    'status.zombie': ('Answers the door.', 'Atende a porta.'),
+    'status.zombie': ('Answers the door.', 'Atende à porta.'),
     'status.unfed': ('Not on lunch. It looks at you.', 'Sem almoço. Só olha para você.'),
 }
 # The warden's log, by vanilla vibration frequency (1-15): (en one, en many, pt one, pt many); many has %s, the count.

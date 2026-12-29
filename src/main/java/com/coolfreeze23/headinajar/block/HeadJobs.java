@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
-/** What jarred heads do for a living: which head is which, what a head earns in a Cerebral Array, and villager staff. */
+/** Resolves station jobs, Cerebral Array output and staffing bonuses for jarred heads. */
 public final class HeadJobs {
     /** FE/t of a Dragon Head in a Cerebral Array with a Board Room Core. Only one Dragon Head counts: the chair at the head of the table. */
     public static final int DRAGON_HEAD = 300;
@@ -34,13 +34,11 @@ public final class HeadJobs {
         return HeadInfo.of(stack).profession();
     }
 
-    // --- the stations: what the staff row says, and the old tables for a row that does not say -----------------------
+    // Station defaults apply when a species or its corresponding field is missing from the staff table.
 
     /**
-     * The attacks a head can make on a Turret Pedestal (a staff row's {@code turret}), and {@link #LOOKOUT} for none:
-     * arrows (plain, Slowness, Poison, Weakness), a fireball, the guardian's laser, the creeper's pulse, a bite, a
-     * snowball, a splash of Weakness, a line of fangs. 0.8.1: {@link #NOSE}, a Lookout that also smells through walls (the
-     * sniffer); like {@link #LOOKOUT} it is no attack.
+     * Values for the {@code turret} field. {@link #LOOKOUT} and {@link #NOSE} raise alarms without attacking. The
+     * sniffer also detects hostiles through walls.
      */
     public static final String LOOKOUT = "lookout", BOW = "bow", BOW_SLOWNESS = "bow_slowness", BOW_POISON = "bow_poison",
             BOW_WEAKNESS = "bow_weakness", FIREBALL = "fireball", LASER = "laser", PULSE = "pulse", BITE = "bite", SNOWBALL = "snowball",
@@ -66,13 +64,13 @@ public final class HeadJobs {
         return type != null && NOSE.equals(turretAttack(type));
     }
 
-    /** A head's attack on a Turret Pedestal ({@link #LOOKOUT} for none): its staff row's, else the old table's. */
+    /** Prefer the turret setting in the staff table when present. */
     public static String turretAttack(EntityType<?> type) {
         var row = com.coolfreeze23.headinajar.staff.StaffTable.row(type);
         return row != null && row.turret() != null ? row.turret() : turretTable(type);
     }
 
-    /** The turret table as it was before the staff rows said (a creature with no row, or a row that does not say). */
+    /** Default turret behaviour. Unlisted species keep watch. */
     public static String turretTable(EntityType<?> type) {
         if (type == EntityType.SKELETON) return BOW;
         if (type == EntityType.STRAY) return BOW_SLOWNESS;
@@ -98,13 +96,13 @@ public final class HeadJobs {
         return type != null && !NO_PROGRAM.equals(socketProgram(type));
     }
 
-    /** A head's Neural Socket program ({@link #NO_PROGRAM} for none): its staff row's, else the old table's. */
+    /** Use the socket program in the staff table when present. */
     public static String socketProgram(EntityType<?> type) {
         var row = com.coolfreeze23.headinajar.staff.StaffTable.row(type);
         return row != null && row.socket() != null ? row.socket() : socketTable(type);
     }
 
-    /** The socket table as it was before the staff rows said. */
+    /** Default Neural Socket program. Unlisted species have no program. */
     public static String socketTable(EntityType<?> type) {
         if (type == EntityType.ZOMBIE || type == EntityType.HUSK || type == EntityType.DROWNED) return BEAT;
         if (type == EntityType.VILLAGER) return COUNT;
@@ -118,14 +116,14 @@ public final class HeadJobs {
         return arrayOutput(type(stack));
     }
 
-    /** FE/t a jarred head of this creature makes in a Cerebral Array (0 for none): its staff row's, else the old table's. */
+    /** Base FE per tick for a species, including any staff table override. */
     public static int arrayOutput(EntityType<?> type) {
         if (type == null) return 0;
         var row = com.coolfreeze23.headinajar.staff.StaffTable.row(type);
         return row != null && row.array() != null ? row.array() : arrayTable(type);
     }
 
-    /** The Array table as it was before the staff rows said. */
+    /** Default Cerebral Array output for species without a configured rate. */
     public static int arrayTable(EntityType<?> type) {
         if (type == null) return 0;
         if (type == EntityType.ZOMBIE || type == EntityType.HUSK || type == EntityType.DROWNED) return 20;

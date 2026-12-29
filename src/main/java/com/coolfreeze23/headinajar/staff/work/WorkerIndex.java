@@ -98,7 +98,7 @@ public final class WorkerIndex extends SavedData {
         return byEmployer;
     }
 
-    /** A worker hired, or seen where it is now (cheap: only marks the data dirty when the block it stands on changed). */
+    /** Mark the index dirty only when the staff number, species or last known block changes. */
     public void seen(UUID employer, UUID worker, int number, String species, GlobalPos where) {
         Entry e = entry(employer, worker);
         if (e.number == number && e.species.equals(species) && where.equals(e.where)) return;

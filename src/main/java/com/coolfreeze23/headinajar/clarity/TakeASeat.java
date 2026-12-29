@@ -13,9 +13,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
- * "Take a Seat": a Separation Chair touching a fed Galvanic Pile (one with fuel in it or power made). Earned when the
- * second of the two conditions comes true by the player's hand, in whichever order: the chair placed against a fed
- * pile, or a pile fed (or placed) beside a chair.
+ * Award Take a Seat to the player who completes the pair. The chair must touch a Galvanic Pile
+ * with fuel or stored energy. Either block can be placed first.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class TakeASeat {
@@ -34,7 +33,7 @@ public final class TakeASeat {
         }
     }
 
-    /** The press has two cells, but PowerBlockEntities.share sends FE only from its base. */
+    /** Check the neighbours of the pile's base, where it delivers power. */
     public static void pileChanged(ServerPlayer player, BlockGetter level, BlockPos pile) {
         if (!fed(level, pile)) return;
         for (Direction d : Direction.values()) {

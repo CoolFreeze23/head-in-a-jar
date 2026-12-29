@@ -8,9 +8,8 @@ import org.joml.Vector3f;
 import software.bernie.geckolib.cache.object.GeoBone;
 
 /**
- * What a frame's Gene Port vials show, drawn after the clips (which never key the serum bones): each port's serum stands
- * as high as its load fills the port, in its serum's colour, dimmed while its gene rests after firing, and lit for a
- * moment when it pulses (the clips' {@code gene:pulse:<n>}, or the gene firing). An empty port shows no serum.
+ * Sets serum height, colour and brightness after animation. The clips leave the serum bones alone.
+ * Resting genes dim and a pulse briefly lights the matching port.
  */
 public final class GenePorts {
     /** How long a pulse lights a vial (ticks), and how dim a resting one is. */

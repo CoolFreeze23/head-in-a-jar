@@ -19,9 +19,7 @@ levantamento e, quando necessário, da reestruturação. Toda estrutura tem um m
 O **Pórtico de Montagem** monta, desmonta, repara e carrega mechas. O mecha fica **em cima do bloco**: o Pórtico é a
 plataforma.
 
-- **Receita** (bancada de trabalho, com formato): 2 Fio de Neurocobre, 1 Chip Sináptico, 2 Lingote de Aço Cirúrgico,
-  1 Bigorna e 3 **Placa de Mecha** (linha de cima fio, chip, fio; linha do meio aço, bigorna, aço; linha de baixo três
-  placas).
+- **Receita.** Na bancada, coloque 1 Chip Sináptico entre 2 Fios de Neurocobre na fileira de cima. No meio, ponha 1 Bigorna entre 2 Lingotes de Aço Cirúrgico. Preencha a fileira de baixo com 3 **Placas de Mecha**.
 - **Energia:** armazena 100.000 FE e recebe até 5.000 FE por tick de qualquer lado. Não fornece nada.
 - **Automação:** um funil ou cano pode manter abastecido o espaço de Placa de Mecha por cima ou pelos lados. Os espaços
   de estrutura e de módulos são só seus.
@@ -32,10 +30,9 @@ verde quando ele tem 10.000 FE ou mais, âmbar enquanto há uma estrutura estaci
 enquanto monta, repara, desmonta ou carrega, fraca e pulsante quando falta energia, apagada quando vazio, e vermelha
 quando recusa. Abra a tela e a cabeça se ergue e olha para você.
 
-**Placa de Mecha** sai de 2 em 2 a partir de 8 Lingote de Aço Cirúrgico em volta de 1 Bloco de Ferro. Vai no Pórtico,
-na maioria das estruturas e em muitos módulos, e é com ela que se remenda um mecha (veja *Dano e reparo*).
+Cerque 1 Bloco de Ferro com 8 Lingotes de Aço Cirúrgico para fazer 2 **Placas de Mecha**. Você vai precisar de placas para o Pórtico, a maioria das estruturas, muitos módulos e os consertos (veja *Dano e reparo*).
 
-**Use** o Pórtico para abrir a tela. Na prévia, o Pórtico indica uma etapa por vez. Se pedir pernas, passe o cursor sobre a instrução para ver quais módulos permitem andar. Um contorno vermelho indica um módulo no lugar errado.
+**Use** o Pórtico para abrir a tela. O Pórtico indica uma etapa por vez. Se pedir pernas, passe o cursor sobre a instrução para ver quais módulos permitem andar. Um contorno vermelho indica um módulo no lugar errado.
 
 - A estrutura vai no espaço de cima à esquerda, a Placa de Mecha logo abaixo. Depois vêm até 16 espaços de módulo, em
   fileiras de seis. Só ficam abertos tantos espaços quantos a estrutura tiver; o resto fica cinza. Cada espaço aberto
@@ -47,18 +44,11 @@ na maioria das estruturas e em muitos módulos, e é com ela que se remenda um m
 - **<** e **>** escolhem um espaço de módulo (contornado em amarelo). **-** e **+** movem o controle deslizante desse
   módulo em 10%, de 0 a 100% (módulos novos começam em 50%). A regulagem fica guardada no próprio módulo. Um módulo sem
   controle: "... não tem ajuste. Escolha outro módulo."
-- **Montar** gasta 10.000 FE: uma sirene, o braço recua e se afasta, e meio segundo depois o mecha **se monta sozinho
-  em cima do Pórtico** enquanto o braço avança e solda cada módulo no lugar, numa chuva de faíscas, à medida que ele
-  chega (num Colosso ou num Executivo o braço é telescópico: o braço e o antebraço deslizam para fora sobre aço tão
-  grosso quanto o próprio braço para alcançar os ombros, com um curso hidráulico na ida e na volta; um Colosso recebe
-  por último o ponto de fixação do ombro esquerdo, depois que o prato giratório vira esse ombro para o braço). O prato
-  giratório gira a estrutura para alcançar o lado de lá e depois a vira de frente para quem apertou Montar: dez
-  segundos para a maioria das estruturas, onze para uma Quimera, doze para um Executivo e dezesseis para um Colosso,
-  cada módulo instalado encaixando na sua vez ("Módulo encaixa"). O dono é você. A bateria começa com o que sobrar no
-  Pórtico depois dos 10.000 FE, até o tamanho da bateria, então um mecha novo tem no máximo 90.000 FE. Uma estrutura que
-  guardou soros de um mecha anterior (uma Quimera, um Executivo ou qualquer estrutura que tinha uma Porta de
-  Biointegração) os devolve ao lugar. Montado acima da trava, você é avisado: "807/350 kg: pesado demais para andar.
-  Tire um módulo." Entrar antes de a montagem terminar pula o resto dela.
+- **Montar** custa **10.000 FE**. A sirene toca e o braço recua. Meio segundo depois o mecha começa a se montar sobre o Pórtico. O braço solda cada módulo à medida que ele entra no lugar (“Módulo encaixa”).
+- **Observe a plataforma.** Ela gira a estrutura para o braço alcançar o outro lado e, no fim, deixa o mecha de frente para você. Para o Colosso e o Executivo, o braço hidráulico se estende até os ombros. O ponto de fixação do ombro esquerdo do Colosso entra por último.
+- **Tempo de montagem.** A maioria das estruturas leva 10 segundos. A Quimera leva 11, o Executivo leva 12 e o Colosso leva 16. Entrar antes do fim pula o restante da animação. O mecha pertence a quem apertou **Montar**.
+- **Carga inicial.** A bateria recebe a energia que sobra no Pórtico após a montagem, até o limite da bateria. Um Pórtico cheio fornece até **90.000 FE** nessa etapa. A Quimera, o Executivo e as estruturas que tinham uma Porta de Biointegração também recuperam os soros guardados.
+- **O mecha não anda?** Confira o aviso de carga. “807/350 kg: pesado demais para andar. Tire um módulo.”
 - **Desmontar** (três segundos de braço trabalhando com uma chave inglesa, terminando em "Mecha desmontado") devolve o
   mecha da plataforma aos espaços: estrutura, módulos com suas regulagens e eventuais soros (guardados na estrutura, cuja
   dica diz "Guarda N soros"). A carga da bateria volta para o Pórtico, o quanto couber nos seus 100.000 FE; o resto se
@@ -106,16 +96,12 @@ Estruturas e módulos usados no ar avisam que vão no Pórtico.
 
 ## Seu primeiro mecha
 
-O mecha mais barato que anda:
+O Saltador é o mecha mais barato que anda.
 
-1. Um **Pórtico de Montagem**, com energia, com pelo menos 10.000 FE (mais, se você quiser que a bateria comece com
-   alguma coisa). O Chip Sináptico dele leva quartzo do Nether, então primeiro vem uma viagem ao Nether.
-2. Uma **Estrutura do Saltador**: 1 Câmera de Colar, 2 Placa de Mecha, 3 Servo (Câmera de Colar no meio da linha de
-   cima; placa, servo, placa na linha do meio; servos nos cantos de baixo).
-3. **Pernas Hidráulicas**: 2 Servo, 4 Placa de Mecha. Uma estrutura montada sobre pernas precisa de pernas que andem, ou
-   o Pórtico recusa.
-4. Opcional, mas recomendável: uma **Pilha Galvânica Compacta** (energia, sempre) e um **Braço Broca** (algo para fazer
-   com as mãos, que você não tem mais).
+1. Abasteça o **Pórtico de Montagem** com pelo menos 10.000 FE. Forneça mais energia para sair com alguma carga na bateria. O Chip Sináptico do Pórtico leva quartzo do Nether.
+2. Faça uma **Estrutura do Saltador**. Coloque 1 Câmera de Colar no centro da fileira de cima, um Servo entre 2 Placas de Mecha na fileira do meio e um Servo em cada canto de baixo. São 3 Servos para a estrutura.
+3. Faça as **Pernas Hidráulicas** com 2 Servos e 4 Placas de Mecha. O Pórtico só monta o Saltador se ele tiver pernas que permitam andar.
+4. Vale a pena instalar uma **Pilha Galvânica Compacta** para manter a bateria carregada e um **Braço Broca** para ter o que fazer com as mãos, que você não tem mais.
 
 Estrutura no lugar, módulos no lugar, **Montar**. O Saltador se monta sozinho em cima do Pórtico e continua carregando
 enquanto estiver sobre ele. Entre e ele inicializa: um autoteste, o jingle da empresa e "AUTOTESTE ... OK. N módulos
@@ -394,7 +380,7 @@ movem outro jogador se esse jogador confiar no piloto (`/headoffice trust add`) 
 
 ## Portas Genéticas
 
-**Na prévia**, depois de ler o DNA manualmente e de montar um mecha ou entrar em um, passe o cursor sobre um espaço vazio de **Torso** no Pórtico. Se ainda não tiver uma **Porta de Biointegração** instalada, a dica explica a troca. Você ganha espaço para mais um soro e perde 20% da capacidade da bateria.
+Depois de ler o DNA manualmente e de montar um mecha ou entrar em um, passe o cursor sobre um espaço vazio de **Torso** no Pórtico. Se ainda não tiver uma **Porta de Biointegração** instalada, a dica explica a troca. Você ganha espaço para mais um soro e perde 20% da capacidade da bateria.
 
 **Antes de remontar**, conte os soros salvos na estrutura. Cada um precisa de uma Porta Genética. Se você tirou a Porta de Biointegração, reinstale-a. Os soros continuam na estrutura ao melhorar o Baluarte para Colosso ou o Colosso para Executivo.
 
@@ -556,7 +542,7 @@ ao alcance. Mire em algo." e "Esse braço ainda está recarregando. Um instante.
 
 Um utilitário que não consegue pagar: "Lança-Mísseis precisa de 4 kFE. Carregue no Pórtico de Montagem."
 
-**Prévia.** Coloque ou abra um Pórtico de Montagem para liberar as receitas. Monte um mecha ou entre em um para ganhar [Divisão de Mechas](advancements.md#divisão-de-mechas).
+Coloque ou abra um Pórtico de Montagem para liberar as receitas. Monte um mecha ou entre em um para ganhar [Divisão de Mechas](advancements.md#divisão-de-mechas).
 
 Outras conquistas incluem **Subindo na Carreira** (monte um
 mecha), **Sala da Diretoria** (entre na cabine), **Presidente do Conselho** (construa um Executivo), **Pesada É a

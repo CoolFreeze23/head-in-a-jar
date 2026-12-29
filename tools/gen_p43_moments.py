@@ -59,14 +59,14 @@ LINES = [
     (S + 'rating.plan', 'Placed on a Performance Plan', 'Colocado em Plano de Desempenho'),
 
     # the Review's refusals and answers
-    (R + 'review.today', '%s was reviewed today. Let them settle.', '%s já foi avaliado hoje. Deixe assentar.'),
+    (R + 'review.today', '%s was reviewed today. Let them settle.', '%s já foi avaliado hoje. Dê um tempo.'),
     (R + 'review.paper', 'No paper for the review. Bring paper.', 'Sem papel para a avaliação. Traga papel.'),
-    (R + 'review.untrusted', "Reviews come from %s's manager, or someone they trust.", 'Avaliações vêm do gestor de %s ou de quem ele confia.'),
+    (R + 'review.untrusted', "Reviews come from %s's manager, or someone they trust.", 'Só o gestor de %s ou alguém de confiança dele pode avaliar.'),
     (R + 'review.away', '%s is not within reach of the clock. Reviews are done in person.',
      '%s não está perto do relógio. Avaliação é cara a cara.'),
     (M + 'review.raised', 'Review filed: %s is now %s.', 'Avaliação arquivada: %s agora é %s.'),
     (M + 'review.same', 'Review filed: %s stays %s.', 'Avaliação arquivada: %s continua %s.'),
-    (R + 'print.grade', 'This card needs a %s (%s filters a stop).', 'Este cartão pede um %s (%s filtros por parada).'),
+    (R + 'print.grade', '%s needed for %s filters per stop.', 'Este cartão pede um %s (%s filtros por parada).'),
 
     # the Promotion to the Board
     (R + 'promotion.below', '%s is graded %s. The Board takes Team Leads.', '%s é %s. O Conselho só aceita Líderes de Equipe.'),
@@ -109,9 +109,9 @@ LINES = [
     (R + 'strike.let_go', 'Not during industrial action. Settle the strike first.', 'Não durante a greve. Resolva a greve primeiro.'),
     (R + 'strike.striker', "I'm on strike. Talk to the rep.", 'Estou em greve. Fale com o representante.'),
     (R + 'strike.gift', 'The rep is not taking gifts. The rep is taking demands.', 'O representante não aceita presentes. Aceita reivindicações.'),
-    (R + 'strike.short', 'Back pay short: %s still owed. Put it in the Pay Drawer.', 'Faltam atrasados: %s. Coloque na Gaveta de Pagamento.'),
+    (R + 'strike.short', 'Back pay still due. Put %s in the Pay Drawer.', 'Salário em atraso. Ponha %s na Gaveta de Pagamento.'),
     (R + 'strike.cards', 'The site is on strike. Cards go back in the rack when it is settled.',
-     'O posto está em greve. Cartões só depois do acordo.'),
+     'Local em greve. Após o acordo, devolva os cartões ao quadro.'),
     (M + 'strike.demands', 'Back pay: %s, %s, %s. And cake.', 'Atrasados: %s, %s, %s. E bolo.'),
     (M + 'strike.demands_more', 'Back pay: %s, %s and more (on the roster). And cake.', 'Atrasados: %s, %s e mais (no quadro). E bolo.'),
     (M + 'strike.demands_cake', 'Back pay: settled. Now the cake.', 'Atrasados: pagos. Agora o bolo.'),
@@ -119,7 +119,7 @@ LINES = [
     ('chat.headinajar.strike', '[Strike] Staff at the site at %s, %s, %s have walked out.', '[Greve] A equipe do posto em %s, %s, %s cruzou os braços.'),
     ('chat.headinajar.strike_collapsed', 'The strike collapsed. Nobody feels good about it.', 'A greve acabou sozinha. Ninguém se sente bem com isso.'),
     ('array.headinajar.vote_walkout', '[Board Meeting] Motion: %s. Carried %s to %s. Staff are walking out.',
-     '[Reunião do Conselho] Moção: %s. Aprovada por %s a %s. A equipe está saindo.'),
+     '[Reunião do Conselho] Moção: %s. Aprovada por %s a %s. A equipe entrou em greve.'),
     (S + 'rep', 'Union Rep', 'Representante Sindical'),
     (S + 'say.chant.0', 'What do we want? Dental!', 'O que a gente quer? Dentista!'),
     (S + 'say.chant.1', 'Warmer broth now!', 'Caldo quente já!'),
@@ -131,7 +131,7 @@ LINES = [
     # the roster's strike section
     ('gui.headinajar.time_clock.strike', 'ON STRIKE', 'EM GREVE'),
     ('gui.headinajar.time_clock.demands', 'Demands: back pay, then cake', 'Reivindicações: atrasados, depois bolo'),
-    ('gui.headinajar.time_clock.back_pay', '%s: %s dawns unpaid, owed %s', '%s: %s amanheceres sem salário, devendo %s'),
+    ('gui.headinajar.time_clock.back_pay', '%s: %s dawns unpaid, owed %s', '%s sem salário há %s dias. A receber %s'),
     ('gui.headinajar.time_clock.review', 'Review', 'Avaliar'),
     ('gui.headinajar.time_clock.promote', 'Promote', 'Promover'),
     ('gui.headinajar.time_clock.grade', 'Grade', 'Cargo'),
@@ -220,11 +220,11 @@ MORE_REVIEWS = [      # grades, the Review, the slip, the roster's buttons, the 
     # the Roster's career (the Review and Promote buttons are pictures: their words are in the tooltips)
     ('gui.headinajar.time_clock.grade_line', 'Grade: %s', 'Cargo: %s'),
     ('gui.headinajar.time_clock.review_due_line', 'Review due: the tasks say %s', 'Avaliação pendente: as tarefas dizem %s'),
-    ('gui.headinajar.time_clock.reviewed_today', 'Reviewed today. Let them settle.', 'Avaliado hoje. Deixe assentar.'),
+    ('gui.headinajar.time_clock.reviewed_today', 'Reviewed today. Let them settle.', 'Já avaliado hoje. Dê um tempo.'),
     ('gui.headinajar.time_clock.review_away', 'Out of reach. Reviews are done in person.', 'Fora de alcance. Avaliação é cara a cara.'),
     ('gui.headinajar.time_clock.review_hint',
-     'One Paper from your pockets becomes the slip. The grade goes to the highest the tasks earn. +5 morale. Once a day.',
-     'Uma folha de Papel do seu bolso vira a ficha. O cargo vai ao mais alto que as tarefas pagam. +5 de moral. Uma vez por dia.'),
+     'Costs one sheet of paper. Awards the highest grade earned by tasks and +5 morale. Once a day.',
+     'Gasta uma folha de papel. Concede o maior cargo que as tarefas permitem e +5 de moral. Uma vez por dia.'),
     ('gui.headinajar.time_clock.promote_hint',
      'Team Leads only. A seconded one is promoted here, at the clock. The rest go to the Board by the Surgical Saw.',
      'Só Líderes de Equipe. Um destacado é promovido aqui, no relógio. Os outros vão ao Conselho pela Serra Cirúrgica.'),
@@ -233,13 +233,13 @@ MORE_REVIEWS = [      # grades, the Review, the slip, the roster's buttons, the 
      'More filters for this Drop-Off, nine in all. Staff read as many as their grade allows: Intern 1, Associate 3, Senior 6, Team Lead 9.',
      'Mais filtros para esta Entrega, nove ao todo. Cada um lê quantos o cargo deixa: Estagiário 1, Associado 3, Sênior 6, Líder 9.'),
     ('gui.headinajar.clipboard.extras', 'More filters for %s', 'Mais filtros para %s'),
-    ('gui.headinajar.clipboard.extra', 'An extra filter. Interns stop reading after the first.', 'Filtro extra. Estagiário para de ler no primeiro.'),
+    ('gui.headinajar.clipboard.extra', 'An extra filter. Interns stop reading after the first.', 'Filtro extra. Estagiários só leem o primeiro.'),
     (R + 'clipboard.more_sorting', 'Extra filters are for Sorting. Hauling takes what it is given.',
      'Filtro extra é coisa de Triagem. Transporte leva o que vier.'),
     (R + 'clipboard.more_drop_off', 'Extra filters go on a Drop-Off. A Pick-Up gives everything away.',
      'Filtro extra vai numa Entrega. A Coleta entrega tudo.'),
     (R + 'clipboard.filters_full', 'Nine filters on this Drop-Off. HR has run out of boxes.', 'Nove filtros nesta Entrega. O RH ficou sem caixinhas.'),
-    ('tooltip.headinajar.job_card.filters', 'Filters a stop: up to %s', 'Filtros por parada: até %s'),
+    ('tooltip.headinajar.job_card.filters', 'Up to %s filters per stop', 'Filtros por parada: até %s'),
 ]
 MORE_CEREMONY = []    # the ceremony's client side, the roster's Promote for secondees, the voice
 MORE_STRIKES = [      # strikes, the ring, the Rep, the Board's motion
@@ -384,7 +384,7 @@ MOMENTS_ENTRIES = [
           'inventory: one sheet becomes the slip, and the grade jumps to the highest the tasks earn.$(br2)+5 morale, '
           'once a day.',
           'Com as tarefas feitas, o Quadro mostra "Avaliação pendente". Aperte $(l)Avaliar$() na linha com Papel no '
-          'inventário: uma folha vira a ficha, e o cargo vai ao mais alto que as tarefas pagam.$(br2)+5 de moral, uma '
+          'inventário: uma folha vira a ficha e o funcionário assume o maior cargo que conquistou.$(br2)+5 de moral, uma '
           'vez por dia.'),
          ('form', ('Form 50-G: Grades', 'Formulário 50-G'),
           'Associate: 10% faster, 3 filters a stop$(br)Senior: 20% faster, 6 filters, carries half again$(br)Team '
@@ -431,32 +431,32 @@ MOMENTS_ENTRIES = [
          ('text',
           'At dawn a site strikes if half its staff that can strike, two at least, are under 40 morale, or two have '
           'gone unpaid two dawns running. Interns, wolves and Nitwits are not counted.',
-          'No amanhecer, um posto entra em greve se metade de quem pode fazer greve, dois no mínimo, está abaixo de 40 '
-          'de moral, ou se dois ficaram dois amanheceres sem salário. Estagiários, lobos e Palermas não contam.'),
+          'Ao amanhecer, há greve no local se metade de quem pode fazer greve, dois no mínimo, está abaixo de 40 '
+          'de moral, ou se dois passaram duas manhãs seguidas sem salário. Estagiários, lobos e Palermas não contam.'),
          ('text',
           'The strikers stand in a ring round the clock with picket signs. The clock pulses red. They chant. Nothing '
           'is broken and nobody is hurt.$(br2)The $(l)Union Rep$() wears a red rosette.',
-          'Os grevistas fazem uma roda em volta do relógio, com cartazes. O relógio pisca vermelho. Eles entoam. '
+          'Os grevistas fazem uma roda em volta do relógio, com cartazes. O relógio pisca vermelho. Gritam palavras de ordem. '
           'Nada quebra e ninguém se fere.$(br2)O $(l)Representante$() usa uma roseta vermelha.'),
          ('text',
           '$(l)Use$() the Rep with an empty hand for the demands: each striker\'s wage for every dawn it went unpaid, '
           'up to 7. Put it in the Pay Drawer, then $(l)Use$() a cake on the Rep. Everyone goes back at Content.',
-          '$(l)Use$() o Representante de mão vazia para ouvir as reivindicações: o salário de cada grevista por '
-          'amanhecer sem paga, até 7. Ponha na Gaveta de Pagamento e $(l)use$() um bolo no Representante.'),
+          '$(l)Use$() o Representante com a mão vazia. Cada grevista exige um salário por '
+          'amanhecer sem paga, até 7. Abasteça a Gaveta de Pagamento e $(l)use$() um bolo no Representante. Todos voltam satisfeitos.'),
          ('text',
           'Left alone three loaded days, a strike collapses: everyone at 20. No strike in a world\'s first week, and '
           'none at that clock for three days after.$(br2)If the Board really carries "unionise" near a site that '
           'qualifies, it walks out at once.',
-          'Largada três dias carregada, a greve acaba sozinha: todos com 20. Nenhuma greve na primeira semana do '
+          'Após três dias com a área carregada, a greve acaba. Moral em 20. Nenhuma greve na primeira semana do '
           'mundo, nem nesse relógio por três dias depois.$(br2)Se o Conselho aprovar de verdade "formar um sindicato" perto '
-          'de um posto elegível, ele sai na hora.'),
+          'de um local apto, há greve imediata.'),
      ],
      'note': ('Noggin & Sons respects its staff\'s right to organise. Noggin & Sons is also keeping a list.',
               'A Noggin & Sons respeita o direito de organização. A Noggin & Sons também mantém uma lista.')},
 ]
 JEI_MOMENTS = {
-    'headinajar:performance_review': ('Printed from Paper at the Time Clock\'s Roster. Hover to read it.',
-                                      'Impressa de Papel no Quadro do Relógio de Ponto. Passe o mouse para ler.'),
+    'headinajar:performance_review': ('Use paper to print a review from the Time Clock’s Roster. Hover to read it.',
+                                      'Use papel para imprimir uma avaliação no Quadro de Pessoal do Relógio de Ponto. Passe o cursor para ler.'),
 }
 # the morale page's Form 40-M: the Grievance is no longer a label
 GRIEVANCE_FORM = (

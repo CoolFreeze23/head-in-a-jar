@@ -34,10 +34,10 @@ REFUSALS = {
                   'Sua cabeça ainda está no lugar. A Cadeira de Separação resolve.'),
     # the drive key on foot
     'drive.body': ('Nothing to drive on foot. Drive is for jars and mecha.',
-                   'Nada para dirigir a pé. Isso é para potes e mechas.'),
+                   'A pé não dá para dirigir. Só no pote ou num mecha.'),
     # Repair pressed on a dented mecha with the plating slot empty: %s Mecha Plating
     'gantry.no_plating': ('Nothing to mend it with. Put %s in the plating slot.',
-                          'Nada para consertar. Ponha %s no espaço de placas.'),
+                          'Falta material. Ponha %s no espaço de placas.'),
     # Repair pressed on a mecha (%s) with full health and a full battery
     'gantry.nothing_to_repair': ('%s is in perfect order. Nothing to repair.',
                                  '%s está em perfeita ordem. Nada a consertar.'),
@@ -49,11 +49,11 @@ WARNINGS = {
     'jar.wheels_flat': ('Wheels flat: folded away. Charge at a %1$s, or %2$s to roll.',
                         'Rodinhas sem carga: recolhidas. Carregue numa %1$s ou %2$s para rolar.'),
     # a bow head fitted in a Turret Pedestal with no arrows in a container under or beside it: %s a chest
-    'turret.no_arrows': ('No arrows in reach. Put a %s of them under it.',
-                         'Sem flechas ao alcance. Ponha um %s delas embaixo.'),
+    'turret.no_arrows': ('Out of arrows. Stock a %s beside or below the turret.',
+                         'Sem flechas. Abasteça um %s ao lado ou sob a torreta.'),
     # a creeper head fitted in a Turret Pedestal: its one blast uses the head up
-    'turret.creeper_once': ('A creeper head goes off once and is spent. Choose the spot.',
-                            'Cabeça de creeper explode uma vez e acabou. Escolha o lugar.'),
+    'turret.creeper_once': ('One blast consumes the creeper head. Choose the site carefully.',
+                            'A explosão consome a cabeça de creeper. Escolha bem o local.'),
 }
 
 # (key, en, pt)

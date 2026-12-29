@@ -15,10 +15,9 @@ import net.minecraft.world.item.component.CustomData;
 import java.util.List;
 
 /**
- * What every sample is, wherever it was drawn: its species' genes (none for a Nitwit's: HR has checked twice), and what
- * a draw files (DOLORES's apology to the cow, the Staff Directory's "sampled" stamp). Every sample source calls
- * {@link #drawn} once its sample exists: the Syringe and the bloodless tools, the Hemo-Syringe, a placed or station
- * head (the Living Library), the Leech Jar (no player).
+ * Resolve the genes in a sample and record the draw. Each collection tool calls {@link #drawn}
+ * once it has created the sample, even when a Leech Jar collects it without a player.
+ * Nitwits have no genes on file. HR has checked twice.
  */
 public final class Samples {
     /** On a Blood Sample or DNA Fraction drawn from a Nitwit: it carries no readable genes. The Centrifuge copies it. */

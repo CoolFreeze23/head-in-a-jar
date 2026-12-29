@@ -7,11 +7,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Golden Parachute: a pilot fired clear of a machine that is about to go. One entry point for every way a pilot is
- * thrown clear (the hull dropping under a tenth, or anything else that must get the jar out before the end): the
- * frame's own eject moment where it has one (the klaxon, the restraint blown, the clip timed so its tick 4 is the
- * hand-over), the jar out of the cockpit, thrown clear, slowed, and the canopy's deploy started for everyone who sees it.
- * The canopy itself is {@link HopperNet}'s (its states) and the client's {@code Parachute} (its model and clips).
+ * Shared emergency ejection path. Align the cockpit handoff with the frame's eject clip, throw the jar clear
+ * and start its descent. {@link HopperNet} distributes canopy state for client playback.
  */
 public final class GoldenParachute {
     private GoldenParachute() {

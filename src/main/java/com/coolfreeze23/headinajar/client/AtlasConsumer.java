@@ -10,12 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
 /**
- * Draws a model painted on its own sheet into the block atlas's shared buffers, so every machine's moving parts (and
- * a jar's glass and frame) go to the GPU together at the end of the frame instead of one draw call each: a buffer
- * source draws the last batch every time a different texture asks for a buffer, and those fixed block-atlas buffers
- * are the ones it keeps open. The sheet must be in the block atlas (the machines' sheets are, being their baked
- * models' too; the jar's, the goggles' and the collar's are added by {@code atlases/blocks.json}); UVs over the sheet
- * are moved onto its place in the atlas.
+ * Map sheet UVs onto a block-atlas sprite so models share the atlas buffers across texture changes.
+ * The sprite must be in the atlas, either via a baked model or an entry in {@code atlases/blocks.json}.
  */
 public final class AtlasConsumer implements VertexConsumer {
     private final VertexConsumer out;

@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Confira de mão vazia. Montado gera sem avançar.$(br2)Recusam voadores, nadadores, ghasts, lavagantes, slimes, cubos de magma, robôs, mechas, golens de ferro, devastadores, wardens, hoglins e zoglins.",
+      "text": "Consulte sem itens. Monte para gerar.$(br2)Sem voadores, nadadores, marchadores, slimes, cubos de magma, robôs, mechas, golens de ferro, devastadores, sentinelas, hoglins e zoglins. Ghast não treina.",
       "title": "Parou?"
     }
   ]

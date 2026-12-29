@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Your staff now have careers. They earn grades by working, get promoted to the Board in a short ceremony, file
-grievances when they are neglected, and go on strike when a whole site is.
+Staff earn promotions by completing tasks and attending a Performance Review. They can join the Board in a short ceremony, file grievances over neglect and go on strike when it affects the whole site.
 
 ## New
 
@@ -36,7 +35,7 @@ grievances when they are neglected, and go on strike when a whole site is.
 
   <img src="../../images/spider_walker_legs.gif" width="420" alt="Side by side, the same Spider Walker run before (left) and after (right): it walks up to a stone wall, climbs its face and over the top, and goes down a flight of stone steps onto a stone floor; on the left the legs swing in a fixed rhythm whatever is under them, on the right each foot reaches for the block beneath it, the legs fold up the wall and step down the stairs one by one">
 
-- **This page in Brazilian Portuguese:** [README.pt-BR.md](../../../README.pt-BR.md).
+- The project README is now [available in Brazilian Portuguese](../../../README.pt-BR.md).
 - Seven advancements, five memos, three handbook entries and two Safety Placard notices ("STRIKES WILL BE MET WITH
   CAKE", "CAKE RESOLVES MOST GRIEVANCES").
 
@@ -56,8 +55,7 @@ grievances when they are neglected, and go on strike when a whole site is.
 ## Updating
 
 - A 0.7.2 game can join a 0.7.1 server; a 0.7.1 game cannot join a 0.7.2 server. Update both.
-- Staff hired before 0.7.2 start as Interns with the tasks they have done, so a long-serving worker may be "Review
-  due" on day one.
+- Staff hired before 0.7.2 start as Interns and keep their completed tasks. A long-serving employee may show “Review due” on day one.
 
 <details><summary>Full details</summary>
 

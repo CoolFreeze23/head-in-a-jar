@@ -7,6 +7,7 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.createmod.ponder.api.scene.PonderStoryBoard;
+import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.createmod.ponder.foundation.ui.PonderButton;
 import net.createmod.ponder.foundation.ui.PonderUI;
@@ -16,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -31,10 +33,30 @@ import java.util.Objects;
 
 /** Client-only. The manifest is compiled alongside the NBT, with no scene worlds retained between visits. */
 public final class OrientationPonder implements PonderPlugin {
-    record Step(String focus, int x, int z, String icon, String cue, String text) {}
+    record Step(String focus, int x, int z, String icon, String cue, String text, int readingLength) {
+        /** Allow time for the longer translation, including the fades, without desynchronizing actors. */
+        int durationTicks() {
+            int length = Math.max(text.length(), readingLength);
+            return Math.max(Mth.clamp(55 + length * 2 / 3, 86, 112), 12 + (length * 5 + 3) / 4);
+        }
+
+        /** Warning icons can refer to alternative equipment. Only install parts shown in a fitting step. */
+        boolean fitsGantryPart() {
+            return focus.equals("assembly_gantry") && !cue.equals("warn");
+        }
+    }
+
     record Chapter(String group, String title, List<String> links, List<String> pages, List<Step> steps) {}
     record Group(String icon, String title, String description) {}
     record Guide(Map<String, Group> groups, Map<String, Chapter> items, Map<String, List<String>> tourLinks) {}
+
+    /** Keep the back row and raised cockpit below the title at high GUI scales. */
+    static void frame(SceneBuilder scene, float scale) {
+        int height = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+        float compact = Mth.clamp((300 - height) / 60f, 0, 1);
+        scene.scaleSceneView(scale * (1 - .20f * compact));
+        scene.setSceneOffsetY(-.72f * compact);
+    }
 
     // Ponder adds five ticks at each end of showText and showControls. Budget those
     // fades plus two clear ticks inside the existing window so the next instruction
@@ -124,7 +146,7 @@ public final class OrientationPonder implements PonderPlugin {
         private final List<Component> contents = new ArrayList<>();
 
         Shortcut(PonderUI ui, int slot) {
-            super(0, ui.width < 410 ? 62 : 30);
+            super(0, 24);
             this.ui = ui;
             this.slot = slot;
             // Catnip otherwise places the tooltip under the following buttons in the row.
@@ -154,7 +176,10 @@ public final class OrientationPonder implements PonderPlugin {
             var targets = links.stream().filter(k -> !k.equals(subject)).toList();
             visible = active = slot < targets.size();
             if (!visible) return;
-            setX(ui.width - 28 * (targets.size() - slot) - (ui.width < 410 ? 0 : 22));
+            // The native title occupies x=58..238. Wrap at the right edge before reaching it.
+            int columns = ui.width < 360 ? 2 : targets.size();
+            setX(ui.width - 28 * (columns - slot % columns) - (ui.width < 410 ? 0 : 22));
+            setY(ui.width < 360 ? 6 + 28 * (slot / columns) : 24);
             String item = targets.get(slot);
             var stack = icon(item);
             showing(stack);

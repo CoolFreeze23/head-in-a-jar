@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** The Jar menu: module slots, a feed slot for redstone, and the "Let go" button. */
+/** Jar modules, life support supplies, redstone, Courier bookings and the "Let go" button. */
 public class JarMenu extends AbstractContainerMenu {
     public static final int BUTTON_LET_GO = 0, BUTTON_COURIER = 1;
     public static final int MODULE_X = 26;
@@ -92,19 +92,24 @@ public class JarMenu extends AbstractContainerMenu {
         return state;
     }
 
+    private static boolean isRefill(ItemStack stack) {
+        return stack.is(ModRegistry.SALINE_BOTTLE.get()) || stack.is(ModRegistry.GLASS_PATCH.get());
+    }
+
+    /** FE per item for redstone, 1 for accepted refills and 0 for anything else. */
     public static int chargeValue(ItemStack stack) {
-        if (stack.is(ModRegistry.SALINE_BOTTLE.get()) || stack.is(ModRegistry.GLASS_PATCH.get())) return 1;
+        if (isRefill(stack)) return 1;
         if (stack.is(Items.REDSTONE)) return 5_000;
         if (stack.is(Items.REDSTONE_BLOCK)) return 45_000;
         return 0;
     }
 
-    /** Turns redstone in the feed slot into charge while the jar has room. */
+    /** Apply refills directly. Only redstone supplies charge. */
     private void feedCharge() {
         if (player.level().isClientSide) return;
         ItemStack stack = feed.getItem(0);
-        if (stack.is(ModRegistry.SALINE_BOTTLE.get()) || stack.is(ModRegistry.GLASS_PATCH.get())) {
-            while (!stack.isEmpty() && player instanceof net.minecraft.server.level.ServerPlayer sp && LifeSupport.refill(sp, state, stack.getItem())) stack.shrink(1);
+        if (isRefill(stack)) {
+            while (!stack.isEmpty() && player instanceof ServerPlayer sp && LifeSupport.refill(sp, state, stack.getItem())) stack.shrink(1);
             return;
         }
         int value = chargeValue(stack);

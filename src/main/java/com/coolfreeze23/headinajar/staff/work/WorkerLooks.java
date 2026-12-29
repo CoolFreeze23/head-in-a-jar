@@ -118,7 +118,10 @@ public final class WorkerLooks {
         m.name = nameKey(mob);
         double range = Math.max(2, mob.getType().clientTrackingRange()) * 16 + 16;
         for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(mob) < range * range) send(mob, p);
+            if (p.distanceToSqr(mob) < range * range && WorkerNet.hears(p)) {
+                // The badge and gear are shared. Resolve the name for this viewer only.
+                PacketDistributor.sendToPlayer(p, new WorkerNet.Look(mob.getId(), m.colour, m.bits, name(mob, p)));
+            }
         }
     }
 

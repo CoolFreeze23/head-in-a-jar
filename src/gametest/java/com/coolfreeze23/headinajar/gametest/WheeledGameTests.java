@@ -37,7 +37,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -51,6 +50,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
  * The wheeled skeleton: the Wheelhouse (Rush Hour on the drive key, pressed through the drive payload's handler; its
  * drive, steering and clips from what a client measures; the bench) and the Rover (boarding and getting off by the
@@ -60,20 +62,6 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public class WheeledGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 4);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** Built ground under the test: the platform is grass, which is off-road for a tug. */
     private static void road(GameTestHelper h) {

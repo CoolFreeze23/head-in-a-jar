@@ -117,7 +117,6 @@ def plays(reg, fields):
     for p, src in java_files():
         cls = os.path.basename(p)[:-5]
         lines = src.split('\n')
-        own = fields.get(cls, {})
         for i, line in enumerate(lines):
             s = line.strip()
             if s.startswith('*') or s.startswith('//') or s.startswith('/*'):

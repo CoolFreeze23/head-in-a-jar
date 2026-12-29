@@ -28,10 +28,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 0.8.4: a Use on the outline of a block that stands out past its cell (the Cerebral Array's jury box, three blocks by
- * three; the Employee Mount's cubicle, two tall) reaches the server as the client sends it, through vanilla's own
- * {@code handleUseItemOn} (mixin.OversizeUseMixin); a click off the outline, and any click on any other block, is
- * judged exactly as vanilla judges it. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Use the packet handler to test clicks beyond a block's cell on the Cerebral Array and Employee Mount.
+ * Off-outline clicks and other blocks must still follow vanilla rules.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -113,7 +111,7 @@ public class OversizeUseGameTests {
         // the lamp's post, 1.25 above the cell's centre: with an empty hand the Mount says it takes villagers only
         use(p, mount, Vec3.atLowerCornerOf(mount).add(0.5, 1.75, 0.375), Direction.NORTH);
         h.assertValueEqual(Refusals.lastDelivered(p), "mount.needs_villager", "what the Mount said to a Use on its cubicle's top");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
@@ -130,7 +128,7 @@ public class OversizeUseGameTests {
         h.assertTrue(OversizeReach.box(h.getLevel(), h.absolutePos(FLOOR.east(2)), p) == null, "the Turret Pedestal is taken as standing out of its cell");
         h.setBlock(FLOOR.east(4), ModRegistry.JARRED_HEAD_BLOCK.get());
         h.assertTrue(OversizeReach.box(h.getLevel(), h.absolutePos(FLOOR.east(4)), p) == null, "a jarred head's block is taken as standing out of its cell");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** Stands {@code p} with its eye at {@code eye} (absolute) looking at {@code target}; what its crosshair finds. */
@@ -178,7 +176,7 @@ public class OversizeUseGameTests {
         // a look at nothing of ours is vanilla's: the floor in the open
         BlockPos floor = h.absolutePos(FLOOR.west(4).below());
         found(h, look(p, Vec3.atLowerCornerOf(floor).add(0.5, 2.62, -1.5), Vec3.atLowerCornerOf(floor).add(0.5, 1.0, 0.5)), floor, "a look at the floor");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /**

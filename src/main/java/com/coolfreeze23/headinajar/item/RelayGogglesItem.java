@@ -34,8 +34,7 @@ public class RelayGogglesItem extends Item {
         tooltip.add(Component.translatable("tooltip.headinajar.help.goggles").withStyle(ChatFormatting.GRAY));
         tooltip.add((tier >= 4 ? Component.translatable("item.headinajar.quantum_goggles.range")
                 : Component.translatable("item.headinajar.relay_goggles.range", (int) range())).withStyle(ChatFormatting.GRAY));
-        com.coolfreeze23.headinajar.item.QuantumItems.entangled(stack).ifPresent(id ->
-                tooltip.add(Component.translatable("item.headinajar.entangled_shard.id", id.toString().substring(0, 8)).withStyle(ChatFormatting.LIGHT_PURPLE)));
+        QuantumItems.addPairId(stack, tooltip);
         if (TooltipHelp.details(context, flag, tooltip)) {
             tooltip.add(Component.translatable("tooltip.headinajar.help.goggles.swap").withStyle(ChatFormatting.GRAY));
         }

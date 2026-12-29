@@ -42,12 +42,15 @@ public final class RustProofing {
     /** Jade reads whether a golem is waxed at most this often (it writes the whole golem to find out). */
     static final int JADE_TICKS = 20;
 
-    /** A use the golem's own interaction is about to answer: who, with what, and how it stood. */
-    private record Pending(ServerPlayer player, boolean axe, boolean waxed, int stage) {
+    /** The player and the golem's condition before its own interaction runs. */
+    private record Pending(ServerPlayer player, boolean waxed, int stage) {
+    }
+
+    private record WaxReading(long tick, boolean waxed) {
     }
 
     private static final Map<Mob, Pending> PENDING = new WeakHashMap<>();
-    private static final Map<Mob, long[]> WAXED = new WeakHashMap<>();
+    private static final Map<Mob, WaxReading> WAXED = new WeakHashMap<>();
     /** Tests: each outcome, "number:what", newest last. */
     public static final List<String> HISTORY = new ArrayList<>();
 
@@ -84,7 +87,7 @@ public final class RustProofing {
             refuse(event, player, golem, "rust_proofing.nothing_to_scrape");
             return;
         }
-        PENDING.put(golem, new Pending(player, axe, waxed, stage));
+        PENDING.put(golem, new Pending(player, waxed, stage));
     }
 
     private static void refuse(PlayerInteractEvent.EntityInteract event, ServerPlayer player, Mob golem, String reason) {
@@ -136,10 +139,10 @@ public final class RustProofing {
     /** Whether a golem is waxed, as Jade asks it (read again at most once a second). */
     public static boolean waxedNow(Mob golem) {
         long now = golem.level().getGameTime();
-        long[] seen = WAXED.get(golem);
-        if (seen != null && now - seen[0] >= 0 && now - seen[0] < JADE_TICKS) return seen[1] != 0;
+        WaxReading seen = WAXED.get(golem);
+        if (seen != null && now - seen.tick() >= 0 && now - seen.tick() < JADE_TICKS) return seen.waxed();
         boolean waxed = Copper.isWaxed(golem);
-        WAXED.put(golem, new long[]{now, waxed ? 1 : 0});
+        WAXED.put(golem, new WaxReading(now, waxed));
         return waxed;
     }
 

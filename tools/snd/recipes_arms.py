@@ -18,8 +18,8 @@ Takes differ by construction (per-take tables of frequency scale, band, timing a
 """
 import numpy as np
 
-from nsynth import (SR, TICK, tt, buf, place, mix, norm, bandpass, lowpass, highpass, sweep_bandpass, noise,
-                    exp_env, noise_burst, sweep_sine, modal, osc_harm, tooth, strike, thunk, iron_body, relay_click,
+from nsynth import (SR, TICK, tt, buf, place, mix, norm, bandpass, lowpass, sweep_bandpass, noise,
+                    exp_env, noise_burst, sweep_sine, modal, tooth, strike, thunk, iron_body, relay_click,
                     speed_curve, motor, finish)
 from recipes_fx import loop_noise, seam_on_zero, loop_through_finish, harmonic_loop, LOOP_N, LOOP_S
 

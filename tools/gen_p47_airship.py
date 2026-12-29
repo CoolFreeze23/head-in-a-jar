@@ -58,7 +58,7 @@ RIDE_LINES = [
     (R + 'rideshare.someone_else', 'That ghast is giving someone else a lift. Ask them to trust you.',
      'Esse ghast já está dando carona. Peça ao motorista que confie em você.'),
     (R + 'rideshare.on_shift', 'That ghast is on the clock. Staff are not company cars.',
-     'Esse ghast está batendo ponto. Funcionário não é carro da firma.'),
+     'Esse ghast está de serviço. Funcionário não é carro da firma.'),
     ('memo.headinajar.rideshare', 'A happy ghast has agreed to carry you. It has not signed anything. Please keep it that way.',
      'Um ghast feliz aceitou carregar você. Ele não assinou nada. Que continue assim: a felicidade dele não tem contrato.'),
     (A + 'commuter.title', 'Commuter', 'Carona Corporativa'),
@@ -112,7 +112,7 @@ FREIGHT_LINES = [
     (D + 'snow_golem.two', 'Two snowballs. It is cold today. It is thriving.', 'Duas bolas de neve. Hoje está frio. Ele está prosperando.'),
     (D + 'snow_golem.melting', 'It is melting. Slowly. Professionally.', 'Está derretendo. Devagar. Com profissionalismo.'),
     (D + 'status.snow_golem', 'Makes the day\'s snowball for a container it touches.',
-     'Faz a bola de neve do dia para um baú encostado.'),
+     'Faz a bola de neve do dia para um recipiente adjacente.'),
     # the Tethered Post
     (S + 'say.tethered', 'Every member of staff has a line manager. Some have a line.',
      'Todo funcionário responde a alguém. Alguns respondem a um poste.'),
@@ -165,9 +165,9 @@ CHO_LINES = [
      'The Chief Happiness Officer has spoken to %1$s. %1$s is fine now. Please do not ask how.',
      'O Diretor de Felicidade conversou com %1$s. %1$s está bem agora. Por favor, não pergunte como.'),
     (D + 'happy_ghast.cheer', '%s has been cheered up. HR is not asking how.', '%s foi animado. O RH prefere não saber como.'),
-    (D + 'ghast.spared', 'The Grief Counsellor still cries. It cries less.', 'O Conselheiro de Luto ainda chora. Chora menos.'),
-    (D + 'status.happy_ghast', 'Keeps everyone within 8 cheerful. Ring with a snowball.',
-     'Mantém todo mundo a 8 blocos animado. Toque com uma bola de neve.'),
+    (D + 'ghast.spared', 'The Grief Counsellor still cries. It cries less.', 'O Apoio ao Luto ainda chora. Chora menos.'),
+    (D + 'status.happy_ghast', 'Cheers everyone within 8 blocks. Ring the bell with a snowball.',
+     'Anima todos num raio de 8 blocos. Toque a campainha com uma bola de neve.'),
 ]
 for _n, (_en, _eh, _pt, _ph) in enumerate(CHO_BELLS, 1):
     CHO_LINES.append((f'bell.headinajar.minecraft.happy_ghast.{_n}.noise', _en, _pt))
@@ -199,8 +199,8 @@ TEARS_LINES = [
     (S + 'donor.named', '%s (%s)', '%s (%s)'),
     ('lore.headinajar.donation', 'From the tears of %s', 'Feito das lágrimas de %s'),
     # the ghastling's file and the Counsellor's
-    (S + 'history.hydrated', 'Hydrated day %s, from the tears of %s.', 'Hidratado no dia %s, das lágrimas de %s.'),
-    (S + 'history.hydrated.plain', 'Hydrated on site, day %s.', 'Hidratado em pleno expediente, dia %s.'),
+    (S + 'history.hydrated', 'Hydrated day %s, from the tears of %s.', 'Hidratado no dia %s com as lágrimas de %s.'),
+    (S + 'history.hydrated.plain', 'Hydrated on site, day %s.', 'Hidratado no local de trabalho no dia %s.'),
     (S + 'history.gave_rise', 'Gave rise to No. %s, day %s.', 'Deu origem ao Nº %s, dia %s.'),
     # the Counsellor's first happy line, at the dawn after its ghastling grows up
     ('desk.headinajar.ghast.joy.noise', 'Ooooooh.', 'Uuuuuuh.'),
@@ -216,7 +216,7 @@ TEARS_LINES = [
      'os pontos.'),
     (A + 'turning_that_frown.title', 'Turning That Frown', 'Sorria, Você Está Sendo Hidratado'),
     (A + 'turning_that_frown.description', 'Raise a ghastling to adulthood from the tears of one Grief Counsellor',
-     'Crie um ghastling até a idade adulta com as lágrimas de um só Apoio ao Luto'),
+     'Crie um ghastling até a idade adulta com as lágrimas de um só funcionário do Apoio ao Luto'),
 ]
 TEARS_ARGS = {}
 
@@ -256,7 +256,7 @@ GRAD_LINES = [
     (M + 'therapy.hatched', 'Your new colleague is ready. It is a little damp.', 'Seu novo colega está pronto. Está um pouco úmido.'),
     (M + 'therapy.interrupted', 'Therapy interrupted. It will have to start again.', 'Terapia interrompida. Vai ter que começar tudo de novo.'),
     (S + 'history.cradle', 'Rehydrated in a Life Support Cradle day %s, from the tears of %s.',
-     'Reidratado num Berço de Suporte Vital no dia %s, das lágrimas de %s.'),
+     'Reidratado num Berço de Suporte Vital no dia %s com as lágrimas de %s.'),
     (S + 'history.cradle.plain', 'Rehydrated in a Life Support Cradle, day %s. A little damp.',
      'Reidratado num Berço de Suporte Vital, dia %s. Um pouco úmido.'),
     ('memo.headinajar.graduate_born',
@@ -306,8 +306,8 @@ def _grad(EN, PT, write, shaped):
 # the steam, the hum; the dried ghast's fraction; the ghastling's sample), block/LabMachines.Centrifuge,
 # item/GeneticsItems.Syringe, fx/GeneSounds.HUM. The hum is a new sound (tools/snd/recipes_airship.py).
 CLOUD_GENE = ('cloud_nine', 'Cloud Nine', 'Nas Nuvens',
-              'In rain, snow or the cloud band, 1 health every 2 s in a mecha, every 3 s in a body or host. The happy ghast\'s.',
-              'Na chuva, na neve ou na faixa das nuvens, 1 de vida a cada 2 s num mecha, a cada 3 s num corpo ou hospedeiro. É do ghast feliz.',
+              'The happy ghast’s gene restores 1 health in rain, snow or the cloud layer. Every 2 s in a mecha, every 3 s in a body or host.',
+              'Na chuva, na neve ou entre as nuvens, o gene do ghast feliz recupera 1 de vida a cada 2 s num mecha ou 3 s num corpo ou hospedeiro.',
               'Cost: you hum when it rains. It is the company jingle. You do not know the words. There are no words.',
               'Custo: você cantarola quando chove. É o jingle da empresa. Você não sabe a letra. Não tem letra.')
 CLOUD_PAIRS = (
@@ -382,13 +382,13 @@ TIER3_LINES = [
      'Lotação esgotada a bordo. O Entregador entrega quando você pousar; ele não faz baldeação.'),
     # 3.18 Head in the Clouds
     ('memo.headinajar.cloud_cover', 'Staff are reminded that the link is measured in a straight line, and up is a direction.',
-     'Lembramos que o link é medido em linha reta, e para cima também conta. O céu não é o limite: é a distância.'),
+     'Lembramos que a distância da conexão é medida em linha reta, e para cima também conta. O céu não é o limite. É a distância.'),
     (A + 'head_in_the_clouds.title', 'Head in the Clouds', 'Cabeça nas Nuvens'),
     (A + 'head_in_the_clouds.description', 'Fly linked through the clouds with your head far below, the link above 50%%',
      'Voe vinculado pelas nuvens com a cabeça lá embaixo, o link acima de 50%%'),
     (A + 'headless_aviator.title', 'Headless Aviator', 'Aviador Sem Cabeça'),
     (A + 'headless_aviator.description', 'Ride a happy ghast into the clouds while linked',
-     'Suba às nuvens num ghast feliz, vinculado'),
+     'Com o corpo conectado, suba às nuvens num ghast feliz'),
     # 3.19 the Flight Deck
     (M + 'flight_deck.landed', 'Kites are reminded to land on the ghast, not in it.',
      'Lembramos às Pipas que se pousa no ghast, e não dentro dele.'),

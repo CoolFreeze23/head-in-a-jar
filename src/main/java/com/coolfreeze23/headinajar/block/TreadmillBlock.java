@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.block;
 
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
+import com.coolfreeze23.headinajar.machine.TallMachine;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -45,10 +46,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * The Corporate Wellness Treadmill: a belt two cells long, placed like a bed. The foot is where the player clicked and
- * holds the block entity (it makes and pushes the FE); the head lies away from the player and carries the console and
- * the Wellness Meter. {@code FACING} points from the foot to the head; a walker stands on the belt at the seam, facing
- * the head. Breaking either half takes the other with it and drops one Treadmill (the foot's loot).
+ * The Treadmill spans two blocks. The foot at the placement point holds the generator and drops the item.
+ * {@code FACING} points toward the console at the head. The walker stands on the seam facing the console. Breaking
+ * either half removes both.
  */
 public class TreadmillBlock extends BaseEntityBlock {
     public static final MapCodec<TreadmillBlock> CODEC = simpleCodec(TreadmillBlock::new);
@@ -79,8 +79,8 @@ public class TreadmillBlock extends BaseEntityBlock {
 
     static {
         for (Direction d : Direction.Plane.HORIZONTAL) {
-            HEAD_SHAPES.put(d, turn(HEAD_NORTH, d));
-            HEAD_COLLISIONS.put(d, turn(HEAD_COLLISION_NORTH, d));
+            HEAD_SHAPES.put(d, TallMachine.rotate(HEAD_NORTH, d));
+            HEAD_COLLISIONS.put(d, TallMachine.rotate(HEAD_COLLISION_NORTH, d));
         }
     }
 
@@ -97,21 +97,6 @@ public class TreadmillBlock extends BaseEntityBlock {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, Part.FOOT)
                 .setValue(RUNNING, false).setValue(DIAL, 0));
-    }
-
-    /** A shape modelled facing north, turned to face {@code d}. */
-    private static VoxelShape turn(VoxelShape north, Direction d) {
-        VoxelShape[] out = {Shapes.empty()};
-        north.forAllBoxes((x0, y0, z0, x1, y1, z1) -> {
-            VoxelShape box = switch (d) {
-                case SOUTH -> Shapes.box(1 - x1, y0, 1 - z1, 1 - x0, y1, 1 - z0);
-                case EAST -> Shapes.box(1 - z1, y0, x0, 1 - z0, y1, x1);
-                case WEST -> Shapes.box(z0, y0, 1 - x1, z1, y1, 1 - x0);
-                default -> Shapes.box(x0, y0, z0, x1, y1, z1);
-            };
-            out[0] = Shapes.or(out[0], box);
-        });
-        return out[0].optimize();
     }
 
     /** The foot of the belt this cell belongs to (itself for the foot). */

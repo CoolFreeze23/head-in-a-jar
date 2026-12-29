@@ -29,7 +29,6 @@ import com.coolfreeze23.headinajar.staff.work.Shifts;
 import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
-import com.coolfreeze23.headinajar.staff.work.jobs.ContractSorting;
 import com.coolfreeze23.headinajar.supplier.Equipment;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -54,8 +53,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -63,12 +60,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.mark;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * The Mailroom (0.8.4) with the supplier's own golem, chests and shelves: real staff working a copper chest and a shelf
- * through ordinary printed cards (the release's proof 1), a copper golem hired with its Home Desk and on Contract Sorting
- * (vanilla's rule, the lean, the shrug), the rung by stage, Company Scrip at dawn and by hand, the Inbox, the Poppy
- * Commendation, and a seconded golem body that turns to a statue. Registered only where the copper golem is, so a game
- * without the supplier runs exactly the old suite. {@code platform32}: the floor's top is helper y 5.
+ * These tests register only when the copper golem is present. Check hauling between copper chests and
+ * shelves, Contract Sorting, Company Scrip, Inbox delivery, commendations and retirement as a statue.
+ * The floor of {@code platform32} is at helper y=5.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -80,7 +78,7 @@ public class MailroomGameTests {
         if (Copper.present()) event.register(MailroomGameTests.class);
     }
 
-    // --- set-up -------------------------------------------------------------------------------------------------------
+    // Mailroom fixtures
 
     static Block block(String id) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElseThrow(() -> new GameTestAssertException("not registered: " + id));
@@ -97,11 +95,6 @@ public class MailroomGameTests {
         return p;
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     /** A clock in daylight (its own time), registered as a site: staff hired near it join it by themselves. */
     private static TimeClockBlockEntity dayClock(GameTestHelper h, ServerPlayer owner) {
         h.setBlock(CLOCK, WorkRegistry.TIME_CLOCK.get().defaultBlockState().setValue(TimeClockBlock.FACING, Direction.SOUTH));
@@ -114,11 +107,7 @@ public class MailroomGameTests {
 
     /** A clock powered from below: workers put on the Redstone shift work at once. */
     private static TimeClockBlockEntity poweredClock(GameTestHelper h, ServerPlayer owner) {
-        h.setBlock(CLOCK, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(CLOCK.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(CLOCK);
-        c.setOwner(owner);
-        return c;
+        return GameTestBlocks.clock(h, owner, CLOCK);
     }
 
     private static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, EntityType<T> type, BlockPos at) {
@@ -127,17 +116,6 @@ public class MailroomGameTests {
         if (mob instanceof IronGolem golem) golem.setPlayerCreated(true);
         h.assertTrue(Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), mob), "setup: could not hire a " + type + ": " + Refusals.lastDelivered(p));
         return mob;
-    }
-
-    private static boolean mark(GameTestHelper h, ServerPlayer p, ItemStack board, BlockPos rel, boolean sneak) {
-        BlockPos pos = h.absolutePos(rel);
-        p.setShiftKeyDown(sneak);
-        try {
-            return ClipboardItem.mark(p, h.getLevel(), board, pos, Direction.UP, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
-        } finally {
-            p.setShiftKeyDown(false);
-        }
     }
 
     /** Prints the board's order and takes the card out of the player's inventory (null: refused). */
@@ -168,7 +146,7 @@ public class MailroomGameTests {
         return holder != null && p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
-    // --- proof 1: staff see copper chests and shelves -------------------------------------------------------------------
+    // Copper chests and shelves
 
     /**
      * Two villagers on a site in daylight, each with an ordinary Hauling card printed from the Clipboard and posted on the
@@ -215,7 +193,7 @@ public class MailroomGameTests {
         });
     }
 
-    // --- 4.1 the Mailroom ------------------------------------------------------------------------------------------------
+    // Mailroom sorting
 
     /**
      * A golem built over a copper chest is hired: the chest is its Home Desk. On Contract Sorting it takes from the desk
@@ -294,7 +272,7 @@ public class MailroomGameTests {
         done(h, p);
     }
 
-    // --- 4.3 Company Scrip ---------------------------------------------------------------------------------------------
+    // Company Scrip
 
     /**
      * A zombie whose wage is missing takes Scrip from the drawer at dawn: paid (no unpaid run), 3 morale down. A golem
@@ -332,7 +310,7 @@ public class MailroomGameTests {
         done(h, p);
     }
 
-    // --- 4.20 the Inbox ------------------------------------------------------------------------------------------------
+    // Inbox
 
     /** Sneak + Use on a copper Drop-Off makes it the site's Inbox; a haul with a full Drop-Off goes into it. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32", timeoutTicks = 1200)
@@ -369,7 +347,7 @@ public class MailroomGameTests {
         });
     }
 
-    // --- 4.18 the Poppy Commendation -----------------------------------------------------------------------------------
+    // Poppy Commendation
 
     /**
      * A staff iron golem holds a poppy out to a staff copper golem; it goes on the antenna (+5 at dawn). A Hard Hat is
@@ -406,7 +384,7 @@ public class MailroomGameTests {
         });
     }
 
-    // --- 4.17 seconded golems ------------------------------------------------------------------------------------------
+    // Seconded golems
 
     /** A golem body with a head seated turns to a statue: the head goes into the post, the collar is set down. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32", timeoutTicks = 200)

@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.entity.MechaEntity;
+import com.coolfreeze23.headinajar.mecha.DriveSound;
 import com.coolfreeze23.headinajar.mecha.HopperSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -15,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector4f;
 import software.bernie.geckolib.animation.keyframe.event.CustomInstructionKeyframeEvent;
-import software.bernie.geckolib.animation.keyframe.event.KeyFrameEvent;
 import software.bernie.geckolib.animation.keyframe.event.ParticleKeyframeEvent;
 import software.bernie.geckolib.animation.keyframe.event.SoundKeyframeEvent;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -25,22 +25,16 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The walking mecha's keyframe effects, on screen only: servo and latch sounds, steam and sparks at the clip's locators,
- * and the footfalls (the block's own step sound, a metal layer and dust from the block underfoot at the planted foot).
- * The moments that matter to everyone (the pogo's launch and landing, the vent blast, the eject, the collapse) are played
- * by the server instead. Every effect more than two ticks late is dropped, so a late arrival hears no burst of the past.
+ * Plays walker servo, latch and footstep cues at model locators. The block under a planted foot supplies
+ * its step sound and dust. The server handles launch, landing, venting, ejection and collapse. Skip
+ * local effects more than two ticks late.
  */
 public final class HopperKeyframes {
     private static final double RANGE = 24;
     private static final int REPEAT_TICKS = 2;
     private static final Map<MechaEntity, Map<String, Long>> LAST = new WeakHashMap<>();
 
-
     private HopperKeyframes() {
-    }
-
-    private static boolean late(KeyFrameEvent<?, ?> event) {
-        return event.getAnimationTick() - event.getKeyframeData().getStartTick() > 2;
     }
 
     private static boolean near(MechaEntity m) {
@@ -64,17 +58,20 @@ public final class HopperKeyframes {
     }
 
     public static void sound(SoundKeyframeEvent<MechaEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         MechaEntity m = event.getAnimatable();
         if (!near(m)) return;
-        String[] parts = event.getKeyframeData().getSound().split("\\|");
+        String[] parts = MachineKeyframes.soundFields(event.getKeyframeData().getSound());
+        if (parts == null) return;
         String id = parts[0].trim();
-        float volume = parts.length > 1 ? parse(parts[1], 1) : 1, pitch = parts.length > 2 ? parse(parts[2], 1) : 1;
+        float volume = MachineKeyframes.parameter(parts, 1, 1);
+        float pitch = MachineKeyframes.parameter(parts, 2, 1);
         play(m, m.position().add(0, 1.4, 0), id, volume, pitch);
     }
 
     /** Plays a mecha sound here unless the same one just played from this machine; an unknown name plays nothing. */
     static void play(MechaEntity m, Vec3 at, String id, float volume, float pitch) {
+        if (m.isSilent()) return;
         SoundEvent sound = HopperSounds.get(m.frame(), id);
         if (sound == null) return;
         Level level = m.level();
@@ -88,7 +85,7 @@ public final class HopperKeyframes {
     }
 
     public static void particle(ParticleKeyframeEvent<MechaEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         MechaEntity m = event.getAnimatable();
         if (!near(m)) return;
         Vec3 at = locator(m, event.getKeyframeData().getLocator());
@@ -109,11 +106,12 @@ public final class HopperKeyframes {
 
     /** Timeline instructions: footfalls, taps, light and heavy landings, sparks. Server moments are ignored here. */
     public static void instruction(CustomInstructionKeyframeEvent<MechaEntity> event) {
-        if (late(event)) return;
+        if (MachineKeyframes.late(event)) return;
         MechaEntity m = event.getAnimatable();
         if (!near(m)) return;
         for (String line : event.getKeyframeData().getInstructions().split(";")) {
             String[] p = line.trim().split(":");
+            if (p.length == 0) continue;
             if (p[0].equals("horn")) {
                 // the boot's beep-beep
                 play(m, locator(m, "fx_hull"), "horn", 1, 1);
@@ -123,7 +121,7 @@ public final class HopperKeyframes {
             switch (p[0]) {
                 case "step" -> step(m, p[1]);
                 case "stomp" -> {
-                    // the boot's satisfied stamp at the end of the boot
+                    // Final stamp in the startup clip.
                     Vec3 at = locator(m, p[1].startsWith("l") ? "fx_step_l" : "fx_step_r");
                     play(m, at, "stomp", 1, 1);
                     dust(m, at, 5);
@@ -157,7 +155,7 @@ public final class HopperKeyframes {
                     }
                 }
                 case "gene" -> {
-                    if (p.length > 2 && p[1].equals("pulse")) GenePorts.pulse(m, (int) parse(p[2], -1));
+                    if (p.length > 2 && p[1].equals("pulse")) GenePorts.pulse(m, (int) MachineKeyframes.parameter(p, 2, -1));
                 }
                 case "build" -> {
                     // the ribbon cut at the end of the commissioning: a burst of gold
@@ -215,9 +213,11 @@ public final class HopperKeyframes {
      * no dust; {@code grip} every pad taking hold of a wall.
      */
     static void pads(MechaEntity m, String[] legs, String which, java.util.function.BiFunction<MechaEntity, String, Vec3> locate) {
-        boolean drag = which.endsWith("_drag");
+        boolean drag = which.endsWith("_drag"), flat = m.battery() <= 0;
+        float impact = DriveSound.impact(flat, drag);
+        float pitch = DriveSound.stepPitch(flat, m.heldId() >= 0, drag);
         if (which.equals("light") || which.equals("grip")) {
-            play(m, locate.apply(m, "fx_hull"), which.equals("grip") ? "servo_catch" : "step_light", 1, 1.2f);
+            play(m, locate.apply(m, "fx_hull"), which.equals("grip") ? "servo_catch" : "step_light", impact, 1.2f * pitch);
             return;
         }
         for (String part : which.split("_")) {
@@ -225,14 +225,17 @@ public final class HopperKeyframes {
             Vec3 at = locate.apply(m, "fx_foot_" + part);
             BlockPos below = BlockPos.containing(at.x, at.y - 0.2, at.z);
             BlockState state = m.level().getBlockState(below);
-            if (state.isAir()) below = BlockPos.containing(at.x, m.getY() - 0.2, at.z);
-            state = m.level().getBlockState(below);
+            if (state.isAir()) {
+                below = BlockPos.containing(at.x, m.getY() - 0.2, at.z);
+                state = m.level().getBlockState(below);
+            }
             if (!state.isAir()) {
                 SoundType type = state.getSoundType(m.level(), below, m);
-                m.level().playLocalSound(at.x, at.y, at.z, type.getStepSound(), SoundSource.NEUTRAL, type.getVolume() * 0.15f, type.getPitch() * 1.4f, false);
+                if (!m.isSilent()) m.level().playLocalSound(at.x, at.y, at.z, type.getStepSound(), SoundSource.NEUTRAL,
+                        type.getVolume() * 0.15f * impact, type.getPitch() * 1.4f * pitch, false);
                 spawn(m.level(), new BlockParticleOption(ParticleTypes.BLOCK, state), new Vec3(at.x, at.y + 0.05, at.z), 1, 0.15);
             }
-            play(m, at, drag ? "step_drag" : "step_light", 1, 1.1f);
+            play(m, at, drag ? "step_drag" : "step_light", drag ? 1 : impact, 1.1f * pitch);
         }
     }
 
@@ -250,13 +253,17 @@ public final class HopperKeyframes {
         boolean quake = which.endsWith("_quake"), quiet = which.endsWith("_quiet"), heavy = which.endsWith("_heavy") || quake;
         BlockPos below = BlockPos.containing(at.x, m.getY() - 0.2, at.z);
         BlockState state = m.level().getBlockState(below);
-        if (!state.isAir()) {
+        boolean flat = m.battery() <= 0;
+        float impact = DriveSound.impact(flat, drag);
+        float pitch = DriveSound.stepPitch(flat, m.heldId() >= 0, drag);
+        if (!state.isAir() && !m.isSilent()) {
             SoundType type = state.getSoundType(m.level(), below, m);
             m.level().playLocalSound(at.x, at.y, at.z, type.getStepSound(), SoundSource.NEUTRAL,
-                    type.getVolume() * (light ? 0.1f : quake ? 0.4f : heavy ? 0.3f : quiet ? 0.12f : 0.2f), type.getPitch() * (quake ? 0.8f : heavy ? 0.9f : 1.2f), false);
+                    type.getVolume() * impact * (light ? 0.1f : quake ? 0.4f : heavy ? 0.3f : quiet ? 0.12f : 0.2f),
+                    type.getPitch() * pitch * (quake ? 0.8f : heavy ? 0.9f : 1.2f), false);
         }
-        play(m, at, light ? "step_light" : quake ? "step_quake" : quiet ? "step_quiet" : heavy ? "step_heavy" : "step", 1, 1);
-        if (drag) play(m, at, "step_drag", 1, 1);
+        play(m, at, light ? "step_light" : quake ? "step_quake" : quiet ? "step_quiet" : heavy ? "step_heavy" : "step", impact, pitch);
+        if (drag) play(m, at, "step_drag", 1, pitch);
         if (quake) {
             ring(m, at, 8);
             HopperClient.shake(m, 0.25f, 10);
@@ -288,14 +295,6 @@ public final class HopperKeyframes {
         for (int i = 0; i < count; i++) {
             level.addParticle(type, at.x + (random.nextDouble() - 0.5) * spread * 2, at.y + random.nextDouble() * spread,
                     at.z + (random.nextDouble() - 0.5) * spread * 2, (random.nextDouble() - 0.5) * 0.05, 0.03, (random.nextDouble() - 0.5) * 0.05);
-        }
-    }
-
-    private static float parse(String s, float fallback) {
-        try {
-            return Float.parseFloat(s.trim());
-        } catch (NumberFormatException e) {
-            return fallback;
         }
     }
 }

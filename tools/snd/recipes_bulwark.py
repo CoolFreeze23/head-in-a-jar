@@ -18,8 +18,7 @@ chain, the gentle saturation for the crashes, and the reference definitions).
 import numpy as np
 from nsynth import *
 from recipes_mecha import circ_noise, finish_loop, soft
-from recipes_mecha import (PISTON_IN, PISTON_OUT, FIZZ, TRAPDOOR_CLOSE, DOOR_CLOSE, DOOR_OPEN, DISP_FAIL, SHELF,
-                           GOLEM_STEP)
+from recipes_mecha import (PISTON_IN, PISTON_OUT, FIZZ, TRAPDOOR_CLOSE, DOOR_CLOSE, DOOR_OPEN, DISP_FAIL, GOLEM_STEP)
 
 T = TICK
 
@@ -885,7 +884,7 @@ SOUNDS = [
        play='Server on land tick 0 (land:light).'),
     ev('land_heavy', fn=land_heavy, takes=2, target=-15.0, cls='heavy impact', kind=('step', 0.50), fade_ms=30,
        hit_ms=3, ref=MACE, pitch=[0.96, 1.04], attenuation=32,
-       subtitle_en='Mecha lands heavily', subtitle_pt='Mecha aterrissa pesado',
+       subtitle_en='Mecha lands heavily', subtitle_pt='Mecha pousa com um baque',
        play='Server on land_heavy tick 0 (land:heavy), with the dust ring. The frame groans 0.12-0.40 s after.'),
     # ---- servos and hydraulics
     ev('servo', fn=bservo, takes=3, target=-27.0, cls='servo', kind=('servo', 6 * T), fade_ms=20, hit_ms=3,
@@ -976,7 +975,7 @@ SOUNDS = [
        subtitle_en='Mecha takes a hit', subtitle_pt='Mecha leva um golpe',
        play='The Bulwark\'s hurt sound (getHurtSound), on the hit, with the hurt clip. Random take, pitch 0.94-1.06.'),
     ev('dry_fire', fn=dry_fire, takes=3, target=-28.5, cls='tick (dry click)', kind='click', fade_ms=10, hit_ms=3,
-       ref=DISP_FAIL, pitch=[0.95, 1.05], subtitle_en='Arm dry-fires', subtitle_pt='Braço falha o disparo',
+       ref=DISP_FAIL, pitch=[0.95, 1.05], subtitle_en='Arm dry-fires', subtitle_pt='Braço dispara em seco',
        play='dry_fire tick 7 (arm:dry:<side>), at the wrist, with the refusal line. Played for every refusal of an arm input, so it must never be skipped.'),
     ev('rattle', fn=rattle, takes=3, target=-27.0, cls='rattle (servo class)', kind='latch', fade_ms=12, hit_ms=3,
        ref=EQUIP_CHAIN, pitch=[0.94, 1.06], subtitle_en=None, subtitle_pt=None,

@@ -6,8 +6,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A block entity built on the machine kit. It owns a {@link MachineKit} (lamp, levels, clock, rate, openers, the
- * update tag, block events, the top cell) and adds its own few synced fields. See the kit's notes for an example.
+ * Each block entity owns a {@link MachineKit} for shared state. Implementations supply their machine-specific sync
+ * fields, client animation tick and refusal feedback.
  */
 public interface KitMachine extends Refuser {
     MachineKit kit();

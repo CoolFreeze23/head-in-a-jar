@@ -41,8 +41,8 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * The Staff Directory (0.6.2): the hooks that stamp a species for a team (or a lone player), the backfill from an old
- * library, its own saved data beside the gene library, the milestones for the whole team, and its optional payload.
+ * The Staff Directory tracks species for a team or a solo player. These tests cover legacy library
+ * backfill, separate saved data, team milestones and the optional network payload.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -71,7 +71,7 @@ public class DirectoryGameTests {
         if (board.getPlayerTeam(name) != null) board.removePlayerTeam(board.getPlayerTeam(name));
     }
 
-    // --- the hooks -------------------------------------------------------------------------------------------------
+    // The hooks
 
     /**
      * A Syringe's draw files "sampled", the saw's cut into a jar files "jarred", boarding a host files "ridden"; a Leech
@@ -142,10 +142,10 @@ public class DirectoryGameTests {
         } finally {
             disband(h, name);
         }
-        SawTableGameTests.done(h, p, q, r);
+        TestPlayers.done(h, p, q, r);
     }
 
-    // --- old saves -----------------------------------------------------------------------------------------------
+    // Old saves
 
     /**
      * An old library marks "sampled" only for a species whose gene has no other source in this game and a read above 0:
@@ -212,12 +212,12 @@ public class DirectoryGameTests {
         h.succeed();
     }
 
-    // --- milestones ----------------------------------------------------------------------------------------------
+    // Milestones
 
     /**
-     * Ten species with any stamp bring DOLORES's memo, 25 jarred Headhunter, all 77 on the books sampled Complete Census
-     * and its memo, a [REDACTED] filed Off the Books: to every online member of the team, never to a player outside it.
-     * The [REDACTED] count for nothing. A member who joins later gets what the team reached when they log in.
+     * At ten species the team gets a memo. Jarring 25 earns Headhunter and sampling all 77 listed species
+     * earns Complete Census. [REDACTED] samples count toward Off the Books and the sealed files memo.
+     * Check that other teams receive nothing and late joiners catch up on login.
      */
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void milestonesGoToTheWholeTeam(GameTestHelper h) {
@@ -236,25 +236,25 @@ public class DirectoryGameTests {
             h.assertTrue(Memos.told(p, Memos.Memo.DIRECTORY_TEN) == 1 && Memos.told(q, Memos.Memo.DIRECTORY_TEN) == 1, "ten species did not bring the memo to both");
 
             for (int i = 0; i < 24; i++) Directory.file(server, key, type(books.get(i)), Stamp.JARRED, "p");
-            h.assertFalse(SawTableGameTests.earned(h, p, "headhunter"), "24 jarred earned Headhunter");
+            h.assertFalse(TestPlayers.earned(h, p, "headhunter"), "24 jarred earned Headhunter");
             Directory.file(server, key, type(books.get(24)), Stamp.JARRED, "p");
-            h.assertTrue(SawTableGameTests.earned(h, p, "headhunter") && SawTableGameTests.earned(h, q, "headhunter"), "25 jarred did not earn Headhunter for both");
+            h.assertTrue(TestPlayers.earned(h, p, "headhunter") && TestPlayers.earned(h, q, "headhunter"), "25 jarred did not earn Headhunter for both");
 
             for (int i = 9; i < books.size() - 1; i++) Directory.file(server, key, type(books.get(i)), Stamp.SAMPLED, "p");
-            h.assertFalse(SawTableGameTests.earned(h, p, "complete_census"), "76 sampled earned Complete Census");
+            h.assertFalse(TestPlayers.earned(h, p, "complete_census"), "76 sampled earned Complete Census");
             Directory.file(server, key, type(books.get(0)), Stamp.SAMPLED, "p");
-            h.assertFalse(SawTableGameTests.earned(h, p, "complete_census"), "a species sampled twice counted twice");
+            h.assertFalse(TestPlayers.earned(h, p, "complete_census"), "a species sampled twice counted twice");
             // jarring the last one is not sampling it
             Directory.file(server, key, type(books.get(books.size() - 1)), Stamp.JARRED, "p");
-            h.assertFalse(SawTableGameTests.earned(h, p, "complete_census"), "a jarred species counted as sampled");
+            h.assertFalse(TestPlayers.earned(h, p, "complete_census"), "a jarred species counted as sampled");
             Directory.file(server, key, type(books.get(books.size() - 1)), Stamp.SAMPLED, "q");
             for (ServerPlayer m : List.of(p, q)) {
-                h.assertTrue(SawTableGameTests.earned(h, m, "complete_census"), "all 77 sampled did not earn Complete Census for " + m.getScoreboardName());
+                h.assertTrue(TestPlayers.earned(h, m, "complete_census"), "all 77 sampled did not earn Complete Census for " + m.getScoreboardName());
                 h.assertTrue(Memos.told(m, Memos.Memo.CENSUS) == 1, "the census memo did not reach " + m.getScoreboardName());
             }
-            h.assertFalse(SawTableGameTests.earned(h, p, "off_the_books"), "Off the Books came without a [REDACTED]");
+            h.assertFalse(TestPlayers.earned(h, p, "off_the_books"), "Off the Books came without a [REDACTED]");
             Directory.file(server, key, EntityType.GIANT, Stamp.SAMPLED, "p");
-            h.assertTrue(SawTableGameTests.earned(h, p, "off_the_books") && SawTableGameTests.earned(h, q, "off_the_books"), "filing a giant did not earn Off the Books for both");
+            h.assertTrue(TestPlayers.earned(h, p, "off_the_books") && TestPlayers.earned(h, q, "off_the_books"), "filing a giant did not earn Off the Books for both");
 
             Directory.file(server, key, EntityType.ILLUSIONER, Stamp.SAMPLED, "q");
             Directory.file(server, key, EntityType.ZOMBIE_HORSE, Stamp.JARRED, "p");
@@ -262,33 +262,33 @@ public class DirectoryGameTests {
             Directory.file(server, key, EntityType.ZOMBIE_HORSE, Stamp.SAMPLED, "p");
             Directory.login(q);
             for (ServerPlayer m : List.of(p, q)) {
-                h.assertTrue(Memos.told(m, Memos.Memo.SEALED_FILES) == 1, "sealed file resolution missing or repeated");
+                h.assertTrue(Memos.told(m, Memos.Memo.SEALED_FILES) == 1, "sealed file resolution missing or repeated for " + m.getScoreboardName());
             }
             h.assertTrue(Memos.told(r, Memos.Memo.SEALED_FILES) == 0, "the resolution went to another team");
             // nothing reached the player outside the team
-            h.assertTrue(Memos.told(r, Memos.Memo.DIRECTORY_TEN) == 0 && !SawTableGameTests.earned(h, r, "headhunter")
-                    && !SawTableGameTests.earned(h, r, "complete_census") && !SawTableGameTests.earned(h, r, "off_the_books"), "a player outside the team was rewarded");
-            // the [REDACTED] count for nothing: nine species and all three of them are nine
+            h.assertTrue(Memos.told(r, Memos.Memo.DIRECTORY_TEN) == 0 && !TestPlayers.earned(h, r, "headhunter")
+                    && !TestPlayers.earned(h, r, "complete_census") && !TestPlayers.earned(h, r, "off_the_books"), "a player outside the team was rewarded");
+            // the three [REDACTED] species do not count toward the ten-species memo
             String alone = GeneArchive.key(r);
             for (int i = 0; i < 9; i++) Directory.file(server, alone, type(books.get(i)), Stamp.SAMPLED, "r");
             for (String id : Directory.REDACTED) Directory.file(server, alone, type(id), Stamp.JARRED, "r");
             h.assertTrue(Memos.told(r, Memos.Memo.DIRECTORY_TEN) == 0, "the [REDACTED] counted towards ten");
-            h.assertTrue(SawTableGameTests.earned(h, r, "off_the_books"), "a lone player's [REDACTED] did not earn Off the Books");
+            h.assertTrue(TestPlayers.earned(h, r, "off_the_books"), "a lone player's [REDACTED] did not earn Off the Books");
 
             // a member who joins the team later is brought up to date at login
             h.getLevel().getScoreboard().addPlayerToTeam(late.getScoreboardName(), h.getLevel().getScoreboard().getPlayerTeam(name));
-            h.assertFalse(SawTableGameTests.earned(h, late, "headhunter"), "setup: the late member already has Headhunter");
+            h.assertFalse(TestPlayers.earned(h, late, "headhunter"), "setup: the late member already has Headhunter");
             Directory.login(late);
-            h.assertTrue(SawTableGameTests.earned(h, late, "headhunter") && SawTableGameTests.earned(h, late, "complete_census")
-                    && SawTableGameTests.earned(h, late, "off_the_books"), "a member who joined later was not brought up to date at login");
+            h.assertTrue(TestPlayers.earned(h, late, "headhunter") && TestPlayers.earned(h, late, "complete_census")
+                    && TestPlayers.earned(h, late, "off_the_books"), "a member who joined later was not brought up to date at login");
             h.assertTrue(Memos.told(late, Memos.Memo.DIRECTORY_TEN) == 1 && Memos.told(late, Memos.Memo.CENSUS) == 1, "the late member's memos");
         } finally {
             disband(h, name);
         }
-        SawTableGameTests.done(h, p, q, r, late);
+        TestPlayers.done(h, p, q, r, late);
     }
 
-    // --- joining ---------------------------------------------------------------------------------------------------
+    // Joining
 
     /**
      * The Directory's payload is optional: a game without it (0.6.1's channels at this version) connects either way; a
@@ -333,7 +333,6 @@ public class DirectoryGameTests {
         var buf = new RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), h.getLevel().registryAccess());
         Directory.Sync.CODEC.encode(buf, msg);
         h.assertValueEqual(Directory.Sync.CODEC.decode(buf), msg, "the payload after a round trip");
-        h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, p);
     }
 }

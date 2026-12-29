@@ -8,14 +8,14 @@ Junte os materiais, ligue a cadeira e vá do primeiro lingote ao primeiro mecha.
 
 ## Dia 1: Aço Cirúrgico e peças
 
-1. **Faça uma mistura.** Junte **1 lingote de ferro, 1 farinha de osso e 1 carvão mineral ou vegetal** em qualquer ordem na grade do inventário. Pegue a **Mistura de Aço Cirúrgico**. Na prévia, isso abre a aba [Dia de Integração](advancements.md).
+1. **Faça uma mistura.** Junte **1 lingote de ferro, 1 farinha de osso e 1 carvão mineral ou vegetal** em qualquer ordem na grade do inventário. Pegue a **Mistura de Aço Cirúrgico**. Isso abre a aba [Dia de Integração](advancements.md).
 2. **Pegue o aço.** Funda a mistura na fornalha por 10 segundos ou no alto-forno por 5 segundos. Pegue o **Lingote de Aço Cirúrgico** para liberar a cadeira e as peças.
-3. **Encontre a cadeira.** Abra o livro de receitas na **bancada**. Mostre **todas as receitas**, mesmo que ainda faltem ingredientes, e procure **27-B**. Na prévia, a busca também mostra **Cabeçote de Excisão**, **Console da Cabine**, **Servo**, **Bloco de Aço Cirúrgico**, **Fio de Neurocobre** e **Lente**. Na **0.8.5**, procure cada peça pelo nome.
+3. **Encontre a cadeira.** Abra o livro de receitas na **bancada**. Mostre **todas as receitas**, mesmo que ainda faltem ingredientes, e procure **27-B**. A busca também mostra **Cabeçote de Excisão**, **Console da Cabine**, **Servo**, **Bloco de Aço Cirúrgico**, **Fio de Neurocobre** e **Lente**.
 4. **Faça três Servos.** A cadeira usa dois, já contando o do Cabeçote de Excisão. Reserve o terceiro para a Câmera de Colar. Para fazer a Lente comum, coloque um fragmento de ametista entre dois blocos de vidro.
 
-**Precisa de ajuda?** Na prévia, passe o cursor sobre o [manual](book.md) para ver a receita. No modo Sobrevivência, o lingote de ferro mostra a mesma dica até você liberar a receita da Cadeira de Separação. Segure **Shift** quando uma dica oferecer mais detalhes. Abra [Progressos](advancements.md) com **L** por padrão. A [DOLORES](chair.md#memorandos-da-dolores) ensina os novatos a procurar a cadeira quando pegam o aço. Para repor o manual, junte um livro e uma mistura **antes de fundi-la**.
+**Precisa de ajuda?** Passe o cursor sobre o [manual](book.md) para ver a receita. No modo Sobrevivência, o lingote de ferro mostra a mesma dica até você liberar a receita da Cadeira de Separação. Segure **Shift** quando uma dica oferecer mais detalhes. Abra [Progressos](advancements.md) com **L** por padrão. A [DOLORES](chair.md#memorandos-da-dolores) ensina os novatos a procurar a cadeira quando pegam o aço. Para repor o manual, junte um livro e uma mistura **antes de fundi-la**.
 
-**Procurando o mod no Criativo?** Na prévia, aperte **E** e use **>** acima do inventário até encontrar o ícone de pote. Com apenas Cabeça no Pote e suas dependências, ele fica na página 2. A aba principal reúne o catálogo inteiro. Outras sete abas organizam a oficina, os potes, os sinais, o pessoal, a genética, a garagem e os equipamentos de mecha. Passe o cursor sobre um item do mod e segure **W** para ver como funciona.
+**Procurando o mod no Criativo?** Aperte **E** e use **>** acima do inventário até encontrar o ícone de pote. Com apenas Cabeça no Pote e suas dependências, ele fica na página 2. A aba principal reúne o catálogo inteiro. Outras sete abas organizam a oficina, os potes, os sinais, o pessoal, a genética, a garagem e os equipamentos de mecha. Passe o cursor sobre um item do mod e segure **W** para ver como funciona.
 
 **Quer testar a cadeira?** A primeira fileira da aba principal traz Pilha Galvânica, carne podre, Cadeira de Separação, Pote de Suporte Vital, Óculos Retransmissores Mk I, Câmera de Colar, Soro Craniano, Kit de Sutura e Bolsa de Cabeça. Pegue dez carnes podres e quatro frascos de soro para uma operação. As quatro fileiras seguintes trazem itens para cuidar do pote, contratar funcionários, pesquisar e montar mechas.
 
@@ -45,7 +45,7 @@ A conta inclui o **primeiro lingote**, a Bolsa de Cabeça, a Pilha Galvânica e 
 | **Fio de Neurocobre** (faz 4) | lingote de cobre, redstone, lingote de cobre em linha |
 | **Lente** | vidro, fragmento de ametista, vidro em linha |
 | **Servo** | um pistão em cima; lingote, fio, lingote embaixo |
-| **Chip Sináptico** | quartzo, fio, quartzo; lingote de ouro, lápis-lazúli, lingote de ouro embaixo (necessário a partir do Dia 7: quartzo do Nether) |
+| **Chip Sináptico** | quartzo, fio, quartzo; lingote de ouro, lápis-lazúli, lingote de ouro embaixo (use quartzo do Nether para esta melhoria do Dia 7) |
 
 ## Dia 2: energia e soro
 
@@ -57,7 +57,7 @@ A conta inclui o **primeiro lingote**, a Bolsa de Cabeça, a Pilha Galvânica e 
 
 **Bagagem de Mão** registra o pote, os óculos e a Câmera de Colar mesmo se você pegar cada peça separadamente. Usar os materiais não apaga o progresso. Reserve quatro frascos de soro à parte.
 
-**Antes de assinar**, faça uma [prova grátis](gear.md#os-potes) na prévia. A pé e com a cabeça no lugar, segure o pote vazio e aperte **Agachar + Usar** numa bancada com o bloco de cima livre.
+**Antes de assinar**, faça uma [prova grátis](gear.md#os-potes). A pé e com a cabeça no lugar, segure o pote vazio e aperte **Agachar + Usar** numa bancada com o bloco de cima livre.
 
 Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mais três lingotes de ferro, um de cobre e um pó de redstone.
 
@@ -76,9 +76,7 @@ Antes da cirurgia, você também pode preparar um **Braço Manipulador** com mai
    **Cadeira de Separação** (lã branca, Cabeçote de Excisão, lã branca; lingote, lã branca, lingote; Console da Cabine,
    servo, alavanca).
 2. De frente para a Pilha Galvânica, coloque a cadeira no chão, bem em frente à base da Pilha. A cadeira fica virada para você.
-3. Mantenha a sala livre (esquerda do ponto de vista do paciente sentado): o bloco à esquerda do assento e o de cima
-   dele (a bandeja do pote), o bloco da frente e os dois acima dele, o bloco da frente à esquerda a um e a dois de
-   altura, e o espaço acima da cadeira.
+3. **Confira os [oito espaços em volta do assento](chair.md#do-que-ela-precisa).** De frente para a cadeira, deixe espaço à sua direita para a bandeja. Confira o teto em frente ao assento e na diagonal à sua direita. A cúpula passa pelos dois pontos.
 4. Aperte **Usar** na cadeira para sentar. Coloque o pote, os óculos, a Câmera de Colar e quatro frascos de soro. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia. Quando a cadeira atingir **40.000 FE** (uns 100 segundos com dez carnes podres), pressione **Segure e assine** por dois segundos.
 5. Para cancelar depois de assinar, aperte **Agachar** antes de completar cinco segundos. Você fica com as peças. A taxa é um quarto do custo da operação (**10.000 FE** por padrão). Depois de cinco segundos, não dá mais para cancelar.
 
@@ -89,8 +87,8 @@ aponta para a sua cabeça.
 
 ## Dia 5: convivendo com isso
 
-- **Pegue sua cabeça.** Com a Bolsa de Cabeça no corpo, aperte **Usar** no seu pote. De mão vazia, você o abraça na
-  frente do corpo; segurando qualquer coisa, ele vai para as costas. Uma cabeça carregada sempre tem conexão perfeita e
+- **Pegue sua cabeça.** Com a Bolsa de Cabeça no inventário, aperte **Usar** no seu pote. De mão vazia, você o abraça.
+  Se estiver segurando um item, você leva o pote nas costas. Uma cabeça carregada sempre tem conexão perfeita e
   não bebe soro.
 - **Quer pôr a cabeça no chão?** Selecione a Bolsa de Cabeça na barra de atalhos e aperte **Agachar + Usar**.
 - **Ou acople-a** num Berço de Suporte Vital, cheio de soro e com energia. Uma cabeça acoplada fica segura e sempre
@@ -104,11 +102,11 @@ aponta para a sua cabeça.
 
 ## Dia 6: quando dá errado
 
-Perdeu o sinal? Ao acordar no pote, procure o corpo. Aperte **V** por padrão para tombar o pote e rolar devagar, mesmo sem módulos. Com o módulo opcional **Rodinhas**, a mesma tecla baixa as rodas para andar à metade da velocidade de caminhada. O [Entregador](life-support.md#o-entregador) mostra o prazo e a taxa no **Menu do pote**. Tem resgate até com 0 FE.
+Perdeu o sinal? Ao acordar no pote, procure o corpo. Aperte **V** por padrão para tombar o pote e rolar devagar, mesmo sem módulos. Com o módulo opcional **Rodinhas** e um pouco de carga, a mesma tecla baixa as rodas para andar à metade da velocidade de caminhada. O [Entregador](life-support.md#o-entregador) mostra o prazo e a taxa no **Menu do pote**. Tem resgate até com 0 FE.
 
 - **Corpo vivo.** Aperte **Trocar** com o sinal acima de 20% ou use um Kit de Sutura no corpo para recolocar a cabeça.
 - **Cadáver.** Desmonte e, como pote, aperte **Usar** normalmente no próprio cadáver. Se houver um kit em qualquer um dos dois inventários, ele será usado automaticamente. Você recebe o pote vazio de volta.
-- **Sem kit.** Os pertences se abrem. Pegue os materiais e monte o kit ou [sacrifique o pote](life-support.md#sutura-de-emergência). Para confirmar o sacrifício, feche o inventário, esvazie as duas mãos e use **Agachar + Usar** no mesmo cadáver em até 15 segundos após a abertura. Os módulos ficam com você.
+- **Sem kit.** O inventário do cadáver se abre. Pegue os materiais e monte o kit ou [sacrifique o pote](life-support.md#sutura-de-emergência). Para confirmar o sacrifício, feche o inventário, esvazie as duas mãos e use **Agachar + Usar** no mesmo cadáver em até 15 segundos após a abertura. Os módulos ficam com você.
 - **Desistir** no Menu do pote causa uma morte de verdade. Você renasce inteiro. O RH registra isso em outro formulário.
 
 ## Dia 7: e agora
@@ -124,15 +122,10 @@ A separação libera mais módulos do pote e os três chassis de serviço. Eles 
 | Chip Sináptico e cada nível de óculos | Melhorias do vínculo e depois o Nó Quântico |
 | Pórtico de outra pessoa | As mesmas estruturas e peças básicas do seu próprio Pórtico |
 
-**Procurando emprego?** Na prévia, passe o cursor sobre **Vagas Abertas** no memorando de horas extras da DOLORES para ver os trabalhos pendentes. [Dia de Integração](advancements.md) mostra quais ações contam para cada carreira.
+**Procurando emprego?** Passe o cursor sobre **Vagas Abertas** no memorando de horas extras da DOLORES para ver os trabalhos pendentes. [Dia de Integração](advancements.md) mostra quais ações contam para cada carreira.
 
-- **Pegue um corpo emprestado.** Faça uma **Serra Cirúrgica**, deixe uma criatura com metade da vida ou menos e serre a
-  cabeça dela. Como pote, aperte **Usar** no corpo em pé para subir nele. Veja
-  [Aquisição Hostil](hosts.md).
-- **Construa um mecha.** **Placa de Mecha** (8 lingotes em volta de um bloco de ferro, faz 2), um **Pórtico de
-  Montagem**, uma **Estrutura do Saltador** e **Pernas Hidráulicas**, 10 kFE, Montar, e veja ele se construir sozinho
-  na plataforma; entre como pote e segure **V** por padrão para sair pulando feito pula-pula. Uma **Pilha Galvânica
-  Compacta** o mantém carregado. Veja [Divisão de Mechas](mecha.md).
+- **Pegue um corpo emprestado.** Deixe a mão secundária vazia. Use a **Serra Cirúrgica** numa criatura que possa virar hospedeiro e esteja com metade da vida ou menos. Assuma o controle do pote e aperte **Usar** no corpo em pé para subir nele. Veja [Aquisição Hostil](hosts.md).
+- **Construa um mecha.** Cerque um bloco de ferro com oito Lingotes de Aço Cirúrgico para fazer duas **Placas de Mecha**. Coloque a **Estrutura do Saltador** e as **Pernas Hidráulicas** no **Pórtico de Montagem**. Forneça pelo menos **10.000 FE** e aperte **Montar**. Entre na cabine com o pote e segure **V** por padrão para sair pulando. A **Pilha Galvânica Compacta** mantém a bateria carregada. Veja [Divisão de Mechas](mecha.md).
 - **Monte o laboratório.** Seringa, Centrífuga, Sequenciador de DNA, Emendador de Genes, Estação de Injeção. Veja
   [Departamento de Genética](genetics.md).
 - **Ponha cabeças para trabalhar.** Serre uma cabeça com um Pote de Suporte Vital vazio na outra mão. Veja

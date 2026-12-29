@@ -29,13 +29,9 @@ import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 
 /**
- * The copper golem's looks that are drawn (its poses are {@link GolemPoses}'): the eyelids (Tired Eyes), the hat's lamp,
- * what it carries in its hands (The Post, Visibly), and the Rollback Shimmer's flash and the old stage fading off. The
- * staff fit (lanyard, hat, picket card) is drawn by the staff layer from {@code staff_fit/copper_golem.json}.
- * <p>
- * Every piece here is drawn in the golem model's own part space, so it moves with the head and arms as posed; sizes are
- * in model pixels. The lids are drawn with the golem's own texture (a texel of its forehead and one of its brow), so a lid
- * is always the stage's own copper, under any resource pack that keeps the golem's sheet layout.
+ * Draws eyelids, lamp, cargo and the fading copper layer after {@link GolemPoses} sets the pose. Attach
+ * each piece in model pixels relative to the head or arms. Sample the forehead and brow for lids that
+ * match the current weathering texture. The staff layer owns the uniform.
  */
 public class GolemLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     static final ResourceLocation LAMP = HeadInAJar.id("textures/entity/copper_looks/golem_lamp.png");
@@ -164,8 +160,7 @@ public class GolemLayer<T extends LivingEntity, M extends EntityModel<T>> extend
     /** The bulb lit through the hat (a miner's lamp): a faint lens by day, full in the dark. */
     private static void lamp(PoseStack pose, MultiBufferSource buffers, float dark) {
         float glow = Math.max(GolemMotion.LAMP_DAY, dark);
-        int c = (int) (glow * 255);
-        int argb = 0xFF000000 | c << 16 | c << 8 | c;
+        int argb = grey(glow);
         VertexConsumer v = buffers.getBuffer(RenderType.eyes(LAMP));
         PoseStack.Pose m = pose.last();
         float k = 1 / 16f, z = LAMP_Z * k;

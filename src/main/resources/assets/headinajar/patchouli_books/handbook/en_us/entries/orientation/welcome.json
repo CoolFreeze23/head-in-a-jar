@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mix 1 iron ingot, bone meal and coal or charcoal. Smelt the blend. Pick up the steel ingot.$(br2)At a crafting table, show all recipes. Search $(l)27-B$() for the chair.$(br2)For later, see the $(l:headinajar:orientation/shopping_list)Shopping List$(/l)."
+      "text": "Mix 1 iron ingot, bone meal and coal or charcoal. Smelt the blend. Pick up the steel ingot.$(br2)At a crafting table, show all recipes. Search $(l)27-B$() for the chair.$(br2)For totals, see the $(l:headinajar:orientation/shopping_list)Shopping List$(/l)."
     },
     {
       "type": "patchouli:text",
@@ -16,7 +16,7 @@
     {
       "type": "patchouli:text",
       "title": "Find a recipe",
-      "text": "At the table, search one part at a time.$(li)Neuro-Copper Wire$(li)Lens$(li)Servo$(li)Excision Head$(li)Booth Console$(br2)Use the plain Lens. One amethyst shard between two glass blocks."
+      "text": "At the crafting table, search for 27-B.$(li)Neuro-Copper Wire$(li)Lens$(li)Servo$(li)Excision Head$(li)Booth Console$(br2)Use the plain Lens. One amethyst shard between two glass blocks."
     },
     {
       "type": "patchouli:text",

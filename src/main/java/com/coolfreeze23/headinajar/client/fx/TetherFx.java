@@ -23,10 +23,9 @@ import java.util.Iterator;
 import java.util.Map;
 
 /**
- * Telekinesis, drawn from what every watcher already has: the holder's synced {@code heldEntity}. A teal tether runs
- * from the head in the jar to the held thing through a control point on a damped spring (it bows behind as the jar
- * turns and overshoots when it stops); the held thing wears a faint shell, hangs with some weight and hums. The memos
- * (grab, throw, set down, drop, fizzle) only say how a hold began or ended.
+ * Tracks telekinesis from the holder's synced {@code heldEntity}. A spring lets the tether lag behind
+ * turns and settle after a stop. Grab, throw, drop and fizzle events describe transitions while synced
+ * state sustains the hold.
  */
 public final class TetherFx {
     enum Mode { HOLD, THROWN, SET_DOWN, DROPPED, FIZZLE }
@@ -245,7 +244,8 @@ public final class TetherFx {
             }
             if (t.heldEnd == null) t.heldEnd = t.fizzleTo != null ? t.fizzleTo : holder.getEyePosition();
             if (t.heldEndO == null) t.heldEndO = t.heldEnd;
-            spring(t, start(holder, 1), t.mode == Mode.THROWN && t.modeAge > 2 ? start(holder, 1) : t.heldEnd);
+            Vec3 origin = start(holder, 1);
+            spring(t, origin, t.mode == Mode.THROWN && t.modeAge > 2 ? origin : t.heldEnd);
             t.shellO = t.shell;
             float want = t.mode == Mode.HOLD && t.age > 5 ? 1 : 0;
             t.shell += Mth.clamp(want - t.shell, -1 / 8f, 1 / 6f);
@@ -307,7 +307,7 @@ public final class TetherFx {
         double len = a.distanceTo(b);
         float slack = t.mode == Mode.SET_DOWN || t.mode == Mode.DROPPED && t.modeAge > (t.why == Fx.DROP_CHARGE ? 12 : 4) ? 1 : 0;
         Vec3 rest = mid.subtract(0, len * (0.06 + 0.35 * slack), 0);
-        if (t.ctrl == null) t.ctrl = t.ctrlO = rest;
+        if (t.ctrl == null) t.ctrl = rest;
         t.ctrlO = t.ctrl;
         double k = slack > 0 ? 6 : 40, c = 2 * 0.7 * Math.sqrt(k), dt = 0.05 / 4;
         for (int i = 0; i < 4; i++) {
@@ -350,7 +350,7 @@ public final class TetherFx {
                     } else {
                         // power travelling down the line, two pulses a second from the head to the held thing
                         for (int k = 0; k < 2; k++) {
-                            double along = ((t0(t) + pt) % 20 + k * 10) % 20 / 20.0;
+                            double along = ((t.age + pt) % 20 + k * 10) % 20 / 20.0;
                             Beams.bead(f, Beams.along(pts, along), FxColors.SIGNAL_PALE, 0.16f, 0.9f);
                         }
                     }
@@ -523,8 +523,7 @@ public final class TetherFx {
      */
     static Vec3 start(Entity holder, float pt) {
         Vec3 eye = holder.getEyePosition(pt);
-        var mc = Minecraft.getInstance();
-        if (holder == mc.player && mc.options.getCameraType().isFirstPerson()) {
+        if (mine(holder)) {
             return eye.add(holder.getViewVector(pt).scale(0.35)).subtract(0, 0.22, 0);
         }
         return eye;
@@ -534,10 +533,6 @@ public final class TetherFx {
         Vec3 p = e.getPosition(pt);
         double h = e instanceof ItemEntity ? 0.25 : e.getBbHeight() / 2;
         return p.add(0, h, 0);
-    }
-
-    private static int t0(Tether t) {
-        return t.age;
     }
 
     private static boolean mine(Entity holder) {

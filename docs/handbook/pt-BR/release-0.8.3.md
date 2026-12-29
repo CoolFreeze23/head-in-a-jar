@@ -4,12 +4,11 @@
 
 [Novidades](#novidades) · [Mudanças](#mudanças) · [Corrigido](#corrigido) · [Atualizando](#atualizando)
 
-A empresa adquiriu o ghast feliz. Ninguém avisou o ghast feliz. Com o Vanilla Backport instalado, um ghast feliz agora
-pode carregar um pote, fazer frete por uma bola de neve ao dia, animar um departamento inteiro de dentro de um pote e
-ser criado a partir das lágrimas de um colega triste num Berço de Suporte Vital. Dá para distinguir um ghast da firma
-de um selvagem do outro lado do vale: ele usa a faixa, o crachá e, se fez por merecer, uma gravata. Parte disso não
-precisa de mod nenhum: o golem de neve vai trabalhar, as lágrimas lembram quem as chorou, um mourão de cerca vira chefe
-direto e a Placa de Segurança ganha três avisos novos.
+A empresa adquiriu o ghast feliz. Ninguém avisou o ghast feliz.
+
+**Com o Vanilla Backport**, crie um ghast feliz a partir das lágrimas de um colega triste num Berço de Suporte Vital. Ele pode carregar um pote, fazer frete por uma bola de neve por dia ou animar um departamento inteiro de dentro de um pote. Do outro lado do vale, dá para reconhecer o ghast da firma pela faixa, pelo crachá e, se fez por merecer, pela gravata.
+
+**Só com o Head in a Jar**, o golem de neve vai trabalhar, as lágrimas lembram quem as chorou, um mourão de cerca vira chefe direto e a Placa de Segurança ganha três avisos.
 
 <img src="../../images/hero_dusk.gif" width="480" alt="Entardecer sobre um campo plano: uma fileira de ghasts felizes no ar, da esquerda para a direita um com arreio particular, depois três ghasts da firma com as faixas laranja e os crachás verde-azulados (o primeiro com uma rede de carga embaixo, o do meio um Líder de Equipe com cartão dourado e gravata azul-marinho), depois um selvagem; o céu fica vermelho e escurece, e com a noite as faixas dos ghasts da firma mostram listras brancas finas brilhando nas laterais, enquanto o selvagem e o de arreio continuam apagados">
 
@@ -176,12 +175,9 @@ direto e a Placa de Segurança ganha três avisos novos.
 
 ## Atualizando
 
-- Mundos da 0.8.2 abrem sem nada mudado, com ou sem o Vanilla Backport. Um jogo 0.8.3 entra num servidor 0.8.2,
-  desde que os dois tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.2 (a placa volta do último
-  aviso para o primeiro, as lágrimas não levam doador e um ghast feliz contratado não faz Frete Aéreo), mas já veste
-  os ghasts felizes contratados daquele servidor com a Faixa Refletiva e o crachá. Um jogo 0.8.2 não entra num
-  servidor 0.8.3: para em "Conexão perdida" (o servidor tem um bloco novo, um tipo novo de dado de item, o doador
-  das lágrimas, e um som novo, o jingle cantarolado do Nas Nuvens). Atualize os dois.
+- Mundos da 0.8.2 continuam funcionando com ou sem o Vanilla Backport. Para jogar em grupo, instale o Vanilla Backport nos dois lados ou deixe ambos sem ele.
+- **Cliente 0.8.3 e servidor 0.8.2.** A conexão funciona. A placa alterna entre os avisos antigos, as lágrimas não registram o doador e os ghasts felizes contratados não fazem Frete Aéreo. O cliente já mostra a Faixa Refletiva e o crachá.
+- **Cliente 0.8.2 e servidor 0.8.3.** Aparece “Conexão perdida”. O servidor tem um bloco novo, dados sobre o doador de cada lágrima e um som novo, a vinheta cantarolada de Nas Nuvens. Atualize os dois lados.
 - Tudo o que envolve o ghast feliz precisa do Vanilla Backport, que continua opcional. Sem ele, a 0.8.3 joga como a
   0.8.2 mais os serviços do golem de neve, lágrimas que levam o doador (e a etiqueta de papel), Cabeça nas Nuvens para
   qualquer coisa que voe, o Mourão da Cerca e os avisos novos da placa.

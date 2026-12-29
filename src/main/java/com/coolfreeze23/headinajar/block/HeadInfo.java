@@ -12,8 +12,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * What a jarred head in a slot is: its creature, a villager's profession and the villager data a renderer needs. Read
- * once from the item, without copying the stored mob, and kept until the slot holds a different stack.
+ * Reads species, profession and rendering data without copying the entire stored mob. A slot can retain these
+ * details in {@link Cache} until its stack changes.
  */
 public record HeadInfo(EntityType<?> type, String profession, CompoundTag villagerData, String jar, int size, boolean promoted) {
     public static final HeadInfo NONE = new HeadInfo(null, "", null, HeadInfo.LIFE_SUPPORT, 0, false);
@@ -51,7 +51,8 @@ public record HeadInfo(EntityType<?> type, String profession, CompoundTag villag
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Type"));
         EntityType<?> type = id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
         if (type == null) return NONE;
-        CompoundTag villager = tag.getCompound("Entity").contains("VillagerData") ? tag.getCompound("Entity").getCompound("VillagerData") : null;
+        CompoundTag stored = tag.getCompound("Entity");
+        CompoundTag villager = stored.contains("VillagerData") ? stored.getCompound("VillagerData") : null;
         String profession = "";
         if (type == EntityType.VILLAGER && villager != null) {
             String job = villager.getString("profession");
@@ -59,7 +60,6 @@ public record HeadInfo(EntityType<?> type, String profession, CompoundTag villag
             profession = colon < 0 ? job : job.substring(colon + 1);
         }
         // a slime's or magma cube's size as drawn (its record saves one less), 0 for anything else
-        CompoundTag stored = tag.getCompound("Entity");
         int size = (type == EntityType.SLIME || type == EntityType.MAGMA_CUBE) && stored.contains("Size") ? stored.getInt("Size") + 1 : 0;
         // promoted to the Board (0.7.2): read from its file once per stack; never sent to clients (the slots' sync tag is trimmed)
         com.coolfreeze23.headinajar.staff.StaffFile file = com.coolfreeze23.headinajar.staff.Staff.fromHeadTag(tag);
@@ -89,8 +89,8 @@ public record HeadInfo(EntityType<?> type, String profession, CompoundTag villag
     }
 
     /**
-     * The slots as clients see them: a jarred head is sent as its creature and villager data only, not the whole stored
-     * mob (clients only draw it). Other items go as they are.
+     * Clients need only the creature type, jar, villager data and size to draw a head.
+     * Other items keep all their data.
      */
     public static CompoundTag syncTag(ItemStackHandler items, HolderLookup.Provider registries) {
         ItemStackHandler shown = new ItemStackHandler(items.getSlots());

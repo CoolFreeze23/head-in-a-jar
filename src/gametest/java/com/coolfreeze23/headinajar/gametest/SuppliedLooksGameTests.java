@@ -25,9 +25,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 
 /**
- * 0.8.3, the company ghast's looks with the supplier: who gets the Hi-Vis Band and the Cargo Net (a happy ghast on
- * staff; never a wild one, never a ghastling), and the net's load as the server reads it from the carry and keeps it
- * told. Registered only when every new arrival is (as {@link SuppliedGameTests}).
+ * Checks when a hired happy ghast should show the Hi-Vis Band and Cargo Net (0.8.3).
+ * The server tracks the last reported load and clears it when the net empties.
+ * Like {@link SuppliedGameTests}, this runs only when all new arrivals are registered.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -50,7 +50,7 @@ public class SuppliedLooksGameTests {
         Mob ghast = SuppliedSpeciesGameTests.spawn(h, "happy_ghast", FLOOR);
         ItemStack lanyard = new ItemStack(WorkRegistry.STAFF_LANYARD.get());
         boss.setItemInHand(InteractionHand.MAIN_HAND, lanyard);
-        h.assertTrue(Workforce.useLanyard(boss, lanyard, ghast), "setup: the happy ghast is hired");
+        h.assertTrue(Workforce.useLanyard(boss, lanyard, ghast), "the Lanyard failed to hire the happy ghast");
         int colour = WorkerLooks.colour(ghast);
         h.assertTrue(CompanyLooks.wearsBand(ghast, colour), "on staff: the hi-vis band");
         h.assertFalse(CompanyLooks.slingsNet(ghast, colour, (WorkerLooks.bits(ghast) & WorkerNet.CARRYING) != 0), "carrying nothing: no net");
@@ -62,7 +62,7 @@ public class SuppliedLooksGameTests {
                 "the net shows what it carries, the largest first");
         // the server keeps the last load it told (checked every 10 ticks), and forgets it when the net empties
         h.runAfterDelay(CargoNet.EVERY + 2, () -> {
-            h.assertValueEqual(CargoNet.told(ghast), CargoNet.now(ghast), "the load is told");
+            h.assertValueEqual(CargoNet.told(ghast), CargoNet.now(ghast), "last load sent for the hired happy ghast");
             Workforce.data(ghast).carried.clear();
             h.runAfterDelay(CargoNet.EVERY + 2, () -> {
                 h.assertTrue(CargoNet.told(ghast) == null, "an empty net is told and forgotten");

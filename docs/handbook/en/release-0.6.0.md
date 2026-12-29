@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Updating](#updating)
 
-The Surgical Saw now says why it will not cut, every creature's head shows in its jar, and every creature the company
-touches gets a staff file. Heads can be put on the payroll and wear the company's badge.
+The Surgical Saw explains why it refuses a cut. Jars show the heads inside, and first contact with a creature opens a staff file. Put a head on the payroll and it wears the company badge.
 
 <img src="../../images/cerebral_array.gif" width="600" alt="A Cerebral Array with its rack of nine heads (a pig's and a creeper's among them) in their small jars, the gavel on top lifting and dropping">
 
@@ -50,7 +49,7 @@ touches gets a staff file. Heads can be put on the payroll and wear the company'
 
 ## Updating
 
-- Worlds from 0.5.4 load as they are. Heads in them appear in jars that looked empty.
+- Worlds from 0.5.4 still load. Jars that looked empty now show the heads they already held.
 - A 0.6.0 game can join a 0.5.4 server; a 0.5.4 game cannot join a 0.6.0 server. Update both.
 
 <details><summary>Full details</summary>

@@ -32,6 +32,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * What clients are told about a collared host (0.7.1, the optional payload {@code headinajar:secondee}): the payload
  * survives its codec, its steps are the sight glass's and the glass's, it goes out when a collar is fitted, a head
@@ -42,11 +44,6 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public class SecondeeLookGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A host made the saw's way (no jar in the off hand). */
     private static <T extends Mob> T host(GameTestHelper h, ServerPlayer p, EntityType<T> type, BlockPos at) {

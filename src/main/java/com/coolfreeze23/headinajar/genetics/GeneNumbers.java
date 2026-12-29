@@ -1,9 +1,8 @@
 package com.coolfreeze23.headinajar.genetics;
 
 /**
- * Every number of the 0.6.2 genes in one place, so a balance pass is one file. Times are in ticks. Where a gene's
- * number is "scaled" it works at 70% in bodies and hosts and 100% in mecha ({@link GeneEffects#scale}); the ones
- * marked "unscaled" are thresholds that must be whole to work at all.
+ * Gene balance values. Durations are in ticks. {@link GeneEffects#scale} applies scaled values
+ * at 70% for bodies and hosts and at full strength for mecha. Unscaled values apply equally to all.
  */
 public final class GeneNumbers {
     private GeneNumbers() {
@@ -16,7 +15,7 @@ public final class GeneNumbers {
     public static final int RUMINANT_GRAZE_TICKS = 60;
     /** Ruminant Gut: wheat eaten as an instant bite gives this much hunger. */
     public static final int RUMINANT_WHEAT_FOOD = 1;
-    /** Ruminant Gut: a host standing on grass grazes back this much freshness (percent) every so many ticks: holds off rot. */
+    /** Freshness percentage points restored to a host grazing on grass each interval. */
     public static final float RUMINANT_HOST_GRAZE = 2f;
     public static final int RUMINANT_HOST_TICKS = 1200;
     /** Stew Glands: a small flower is 1 hunger; its stew effect lasts this many times vanilla's (saturation flowers: 1x). */
@@ -34,12 +33,12 @@ public final class GeneNumbers {
     public static final int FLEECE_REGROW = 6000;
     public static final int FLEECE_WOOL_MIN = 1, FLEECE_WOOL_MAX = 3;
     /**
-     * Fleece's cost: fire burns this much harder while fleeced, and lasts this share longer (the burning-time
-     * attribute: 8 s of fire becomes 10).
+     * Fleece multiplies incoming fire damage and adds a fraction to burning time.
+     * The duration bonus turns eight seconds of fire into ten.
      */
     public static final float FLEECE_FIRE_HARDER = 1.25f;
     public static final double FLEECE_FIRE_LONGER = 0.25;
-    /** Mountain Hooves: step height added and a safe fall this many blocks more (both unscaled: a full block, 7 blocks), off while sneaking. */
+    /** Mountain Hooves: unscaled step and safe fall bonuses. Sneaking disables the step bonus. */
     public static final double HOOVES_STEP = 0.4;
     public static final double HOOVES_SAFE_FALL = 4;
 
@@ -64,15 +63,15 @@ public final class GeneNumbers {
     public static final float ARCTIC_SLOW_SHARE = 0.5f;
     public static final double ARCTIC_SWIM = 0.3;
     public static final float ARCTIC_HOT_EXHAUSTION = 0.5f;
-    /** Roll Up: sneak still this long to curl; damage taken while curled (60% less); a scute every so often. */
+    /** Roll Up sets the time spent sneaking in place, the damage fraction taken and the interval between scutes. */
     public static final int ROLL_UP_STILL = 20;
     public static final float ROLL_UP_DAMAGE = 0.4f;
     public static final int ROLL_UP_SCUTE_TICKS = 24000;
     /** Roll Up's cost: hurt while standing still, you curl anyway for this long. */
     public static final int ROLL_UP_FLINCH = 40;
-    /** Keen Nose: creatures within this many blocks leave a trail; brushable blocks within this many puff; checked every so often. */
+    /** Keen Nose scan radii for creatures and brushable blocks, followed by the scan interval. */
     public static final int NOSE_CREATURES = 24, NOSE_BLOCKS = 12, NOSE_EVERY = 40;
-    /** Keen Nose: sneak still this long on grass, moss or dirt: one time in this many, a seed; once per this many ticks. */
+    /** Seed digging requires sneaking in place. Odds are one in NOSE_DIG_ODDS per attempt. */
     public static final int NOSE_DIG_STILL = 100, NOSE_DIG_ODDS = 5, NOSE_DIG_COOLDOWN = 12000;
     /** Mimicry: a hostile out of sight within this many blocks is imitated, once every so often. */
     public static final int MIMICRY_RANGE = 32, MIMICRY_EVERY = 160;

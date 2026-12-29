@@ -1,6 +1,10 @@
 package com.coolfreeze23.headinajar.copper;
 
+import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.item.ClipboardItem;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
+import com.coolfreeze23.headinajar.staff.work.CardFilters;
 import com.coolfreeze23.headinajar.staff.work.Order;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
@@ -71,7 +75,7 @@ public final class Inbox {
         BlockPos pos = d == null ? null : at(level, d.clock);
         if (pos == null || !pos.equals(dest.pos())) return;
         Workforce.say(mob, "copper.inbox");
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("delivered " + pos.toShortString());
+        if (HeadInAJar.TRACE) EVENTS.add("delivered " + pos.toShortString());
     }
 
     /**
@@ -87,20 +91,20 @@ public final class Inbox {
         Order.Stop stop = o.stopAt(pos);
         if (!pos.equals(inbox) && (!player.isSecondaryUseActive() || stop == null || !stop.dropOff()
                 || !Copper.isCopperChest(level.getBlockState(pos)))) return null;
-        if (!com.coolfreeze23.headinajar.item.ClipboardItem.mayChangeSite(player, level, site, pos) || !claimAllows.getAsBoolean()) {
-            return com.coolfreeze23.headinajar.feedback.Refusals.deny(player, "clipboard.not_yours");
+        if (!ClipboardItem.mayChangeSite(player, level, site, pos) || !claimAllows.getAsBoolean()) {
+            return Refusals.deny(player, "clipboard.not_yours");
         }
         if (pos.equals(inbox)) {
             set(level, site, null);
-            if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("closed " + pos.toShortString());
+            if (HeadInAJar.TRACE) EVENTS.add("closed " + pos.toShortString());
             return said(player, level, pos, "message.headinajar.copper.inbox_closed");
         }
-        List<Order.Stop> l = new ArrayList<>(o.stops());
-        l.remove(stop);
-        board.set(WorkRegistry.ORDER.get(), o.withStops(l));
-        com.coolfreeze23.headinajar.staff.work.CardFilters.tidy(board);
+        List<Order.Stop> remaining = new ArrayList<>(o.stops());
+        remaining.remove(stop);
+        board.set(WorkRegistry.ORDER.get(), o.withStops(remaining));
+        CardFilters.tidy(board);
         set(level, site, pos);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("marked " + pos.toShortString());
+        if (HeadInAJar.TRACE) EVENTS.add("marked " + pos.toShortString());
         return said(player, level, pos, inbox != null ? "message.headinajar.copper.inbox_moved" : "message.headinajar.copper.inbox");
     }
 

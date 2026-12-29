@@ -1,6 +1,9 @@
 package com.coolfreeze23.headinajar.staff;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.HeadJobs;
+import com.coolfreeze23.headinajar.staff.second.Secondees;
+import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +19,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The staff table: per species, its wage (an item or an item tag and a count, or none) and its noise (the word it says
@@ -54,11 +59,11 @@ public final class StaffTable {
      * none); {@code socket}, its Neural Socket program ({@code none} for none). Each is null when the row does not say,
      * and {@code HeadJobs} then answers from its own table.
      */
-    public record Row(Wage wage, String noise, int bells, String desk, ResourceLocation alarm, java.util.Set<String> dislikes,
-                      Map<String, Integer> lines, com.coolfreeze23.headinajar.staff.work.WorkTable.Spec work,
+    public record Row(Wage wage, String noise, int bells, String desk, ResourceLocation alarm, Set<String> dislikes,
+                      Map<String, Integer> lines, WorkTable.Spec work,
                       Integer array, String turret, String socket) {
         public Row(Wage wage, String noise) {
-            this(wage, noise, 0, null, null, java.util.Set.of(), Map.of(), null, null, null, null);
+            this(wage, noise, 0, null, null, Set.of(), Map.of(), null, null, null, null);
         }
     }
 
@@ -129,45 +134,48 @@ public final class StaffTable {
         return rows.size();
     }
 
-    static Row parse(JsonObject o) {
-        Wage wage = Wage.NONE;
-        JsonElement w = o.get("wage");
-        if (w != null && w.isJsonObject()) {
-            JsonObject wo = w.getAsJsonObject();
-            int count = wo.has("count") ? Math.max(1, wo.get("count").getAsInt()) : 1;
-            if (wo.has("item")) {
-                ResourceLocation id = ResourceLocation.tryParse(wo.get("item").getAsString());
-                Item item = id == null ? null : BuiltInRegistries.ITEM.getOptional(id).orElse(null);
-                if (item != null) wage = new Wage(item, null, count);
-            } else if (wo.has("tag")) {
-                ResourceLocation id = ResourceLocation.tryParse(wo.get("tag").getAsString());
-                if (id != null) wage = new Wage(null, TagKey.create(Registries.ITEM, id), count);
-            }
+    private static Wage parseWage(JsonElement value) {
+        if (value == null || !value.isJsonObject()) return Wage.NONE;
+        JsonObject wage = value.getAsJsonObject();
+        int count = wage.has("count") ? Math.max(1, wage.get("count").getAsInt()) : 1;
+        if (wage.has("item")) {
+            ResourceLocation id = ResourceLocation.tryParse(wage.get("item").getAsString());
+            Item item = id == null ? null : BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+            return item == null ? Wage.NONE : new Wage(item, null, count);
         }
+        if (wage.has("tag")) {
+            ResourceLocation id = ResourceLocation.tryParse(wage.get("tag").getAsString());
+            if (id != null) return new Wage(null, TagKey.create(Registries.ITEM, id), count);
+        }
+        return Wage.NONE;
+    }
+
+    static Row parse(JsonObject o) {
+        Wage wage = parseWage(o.get("wage"));
         int bells = o.has("bells") ? Math.max(0, o.get("bells").getAsInt()) : 0;
         String desk = o.has("desk") ? o.get("desk").getAsString() : null;
         ResourceLocation alarm = o.has("alarm") ? ResourceLocation.tryParse(o.get("alarm").getAsString()) : null;
-        java.util.Set<String> dislikes = new java.util.HashSet<>();
+        Set<String> dislikes = new HashSet<>();
         if (o.has("dislikes") && o.get("dislikes").isJsonArray()) for (JsonElement d : o.getAsJsonArray("dislikes")) dislikes.add(d.getAsString());
         Map<String, Integer> lines = new HashMap<>();
         if (o.has("lines") && o.get("lines").isJsonObject()) {
             for (var e : o.getAsJsonObject("lines").entrySet()) lines.put(e.getKey(), Math.max(0, e.getValue().getAsInt()));
         }
         // what it does at work, if HR has a job description for it (0.7.0)
-        var work = com.coolfreeze23.headinajar.staff.work.WorkTable.parse(o.get("work"), null);
+        var work = WorkTable.parse(o.get("work"), null);
         // what its head does at the stations (0.8.0); a row that does not say leaves it to HeadJobs' own table
         Integer array = o.has("array") ? Math.max(0, o.get("array").getAsInt()) : null;
         String turret = o.has("turret") ? o.get("turret").getAsString() : null;
-        if (turret != null && !com.coolfreeze23.headinajar.block.HeadJobs.TURRET_ATTACKS.contains(turret)) {
+        if (turret != null && !HeadJobs.TURRET_ATTACKS.contains(turret)) {
             HeadInAJar.LOGGER.warn("Staff row {}: no turret attack called {}; its head keeps watch instead", o.get("entity"), turret);
-            turret = com.coolfreeze23.headinajar.block.HeadJobs.LOOKOUT;
+            turret = HeadJobs.LOOKOUT;
         }
         String socket = o.has("socket") ? o.get("socket").getAsString() : null;
-        if (socket != null && !com.coolfreeze23.headinajar.block.HeadJobs.SOCKET_PROGRAMS.contains(socket)) {
+        if (socket != null && !HeadJobs.SOCKET_PROGRAMS.contains(socket)) {
             HeadInAJar.LOGGER.warn("Staff row {}: no Neural Socket program called {}; its head runs none", o.get("entity"), socket);
-            socket = com.coolfreeze23.headinajar.block.HeadJobs.NO_PROGRAM;
+            socket = HeadJobs.NO_PROGRAM;
         }
-        return new Row(wage, o.has("noise") ? o.get("noise").getAsString() : "", bells, desk, alarm, java.util.Set.copyOf(dislikes), Map.copyOf(lines), work,
+        return new Row(wage, o.has("noise") ? o.get("noise").getAsString() : "", bells, desk, alarm, Set.copyOf(dislikes), Map.copyOf(lines), work,
                 array, turret, socket);
     }
 
@@ -193,7 +201,7 @@ public final class StaffTable {
                 }
             });
             rows = Map.copyOf(out);
-            com.coolfreeze23.headinajar.staff.second.Secondees.forget();
+            Secondees.forget();
             HeadInAJar.LOGGER.info("Loaded {} staff table rows", out.size());
         }
     }

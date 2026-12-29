@@ -41,9 +41,9 @@ LINES = [
     ('jade.headinajar.intake', 'Reduced on intake: %s%%', 'Reduzida na admissão: %s%%'),
     ('staff.headinajar.history.intake', 'Reduced on intake day %s: %s%%.', 'Reduzida na admissão no dia %s: %s%%.'),
     (R + 'therapy.intake', 'Rehydration declined. Reduction on intake is final. Stores has nothing bigger.',
-     'Reidratação recusada. A redução na admissão é definitiva.'),
+     'Reidratação negada. A redução na admissão é definitiva. Não há pote maior.'),
     (R + 'downsizing.oversize', 'The %s exceeds standard enclosure. Not downsized further.',
-     'A cabeça de %s excede o invólucro padrão. Não é enxugada.'),
+     '%s excede o invólucro padrão. Sem nova redução.'),
     ('staff.headinajar.complaint.intake', 'I came in bigger than this.', 'Eu entrei maior que isso.'),
 ]
 ARGS = {

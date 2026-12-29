@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
@@ -121,16 +120,20 @@ final class Security {
     /**
      * The hostile it is after: the one it was fighting while it is alive, inside the box and still fair game (one that
      * dies or leaves counts as seen off; one that leaves gets the line), else the nearest allowed hostile within 16
-     * inside the box that one of its nearest three it can see. Null: none.
+     * inside the box that it can see among the first three candidates. Null: none.
      */
     private static LivingEntity target(ServerLevel level, Mob mob, UUID owner, AABB box) {
         UUID was = TARGET.get(mob);
         if (was != null) {
-            Entity e = level.getEntity(was);
-            if (e instanceof LivingEntity t && t.isAlive() && box.contains(t.position()) && FriendOrFoe.mayTarget(owner, level, t)) return t;
+            LivingEntity current = level.getEntity(was) instanceof LivingEntity e && e.isAlive() ? e : null;
+            boolean onSite = current != null && box.contains(current.position());
+            if (onSite && FriendOrFoe.mayTarget(owner, level, current)) return current;
             TARGET.remove(mob);
-            if (e instanceof LivingEntity t && t.isAlive() && !box.contains(t.position())) Workforce.say(mob, "not_our_problem");
-            if (!(e instanceof LivingEntity t) || !t.isAlive() || !box.contains(t.position())) Jobs.taskDone(mob);
+            // Losing permission to attack a target still on site does not complete the task.
+            if (!onSite) {
+                if (current != null) Workforce.say(mob, "not_our_problem");
+                Jobs.taskDone(mob);
+            }
             WorkerPaths.stop(mob);
         }
         AABB look = mob.getBoundingBox().inflate(SIGHT).intersect(box);
@@ -192,7 +195,8 @@ final class Security {
             for (int slot = 0; slot < from.getSlots() && got.isEmpty(); slot++) {
                 ItemStack seen = from.extractItem(slot, 64, true);
                 if (seen.isEmpty() || !seen.is(ItemTags.ARROWS)) continue;
-                got = from.extractItem(slot, Math.min(seen.getCount(), spec.carryLimit(seen.getMaxStackSize()) > 0 ? spec.carryLimit(seen.getMaxStackSize()) : 64), false);
+                int limit = spec.carryLimit(seen.getMaxStackSize());
+                got = from.extractItem(slot, Math.min(seen.getCount(), limit > 0 ? limit : 64), false);
             }
         }
         if (!got.isEmpty()) got = com.coolfreeze23.headinajar.staff.work.Quirks.taken(mob, d, got);

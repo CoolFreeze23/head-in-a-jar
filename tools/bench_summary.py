@@ -27,7 +27,6 @@ def read(path):
     if os.path.isdir(path):
         path = os.path.join(path, "report.txt")
     out = {}
-    tq = {}
     last = None
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:

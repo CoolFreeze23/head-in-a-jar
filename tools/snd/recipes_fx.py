@@ -18,8 +18,8 @@ Takes differ by construction (per-take tables of frequency scale, decays, length
 import numpy as np
 from scipy import signal
 
-from nsynth import (SR, TICK, tt, buf, place, mix, norm, bandpass, lowpass, highpass, sweep_bandpass, noise,
-                    exp_env, noise_burst, sweep_sine, relay_click, bubble, crackle)
+from nsynth import (SR, TICK, tt, buf, place, norm, bandpass, lowpass, sweep_bandpass, noise,
+                    noise_burst, sweep_sine, relay_click, bubble, crackle)
 
 T = TICK
 LOOP_S = 2.0

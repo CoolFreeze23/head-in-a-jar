@@ -49,6 +49,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
  * 0.8.3, Grief to Joy (3.4) and Cloud Nine (3.6), the parts that need no supplier: the Grief Counsellor's dawn tears and
  * a Weeping Glands tear carry their donor (the component, the name, the mood, stacks split by donor), who gave most of
@@ -59,14 +62,6 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public class TearDonorGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
 
     private static JarredHeadBlockEntity fedGhast(GameTestHelper h, ServerPlayer p, BlockPos at) {
         Mob mob = h.spawn(EntityType.GHAST, FLOOR.above(4));
@@ -99,7 +94,7 @@ public class TearDonorGameTests {
     /** The Counsellor's dawn tear names it, by its staff number; a Disengaged dawn's two tears are a separate stack. */
     @GameTest(template = "platform")
     public static void theCounsellorsTearsCarryTheirDonor(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity ghast = fedGhast(h, p, FLOOR);
         StaffFile f = ghast.staff();
         DeskJobs.dawn(h.getLevel(), ghast.getBlockPos(), ghast, f);
@@ -132,7 +127,7 @@ public class TearDonorGameTests {
     /** A Weeping Glands tear names whoever wears the gene. */
     @GameTest(template = "platform")
     public static void aWeepingGlandsTearCarriesItsWearer(GameTestHelper h) {
-        ServerPlayer sawyer = player(h, FLOOR.west(4));
+        ServerPlayer sawyer = protectedPlayer(h, FLOOR.west(4));
         Cow cow = h.spawn(EntityType.COW, FLOOR);
         cow.setHealth(1);
         h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), cow, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME, "setup: the saw");
@@ -192,7 +187,7 @@ public class TearDonorGameTests {
     /** Cloud Nine heals in the cloud band (192.33 to 196.33) and not on the ground in clear weather. */
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void cloudNineHealsInTheCloudBand(GameTestHelper h) {
-        ServerPlayer sawyer = player(h, FLOOR.west(4));
+        ServerPlayer sawyer = protectedPlayer(h, FLOOR.west(4));
         Cow up = h.spawn(EntityType.COW, FLOOR);
         Cow down = h.spawn(EntityType.COW, FLOOR.east(3));
         for (Cow c : List.of(up, down)) {

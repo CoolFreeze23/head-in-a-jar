@@ -16,12 +16,15 @@ import org.lwjgl.glfw.GLFW;
 import java.util.List;
 
 /**
- * A jar in a Neural Socket: scroll picks a face, number keys set its level (1-9 as 1 to 15, 0 off), the ability key pulses
- * it, the secondary key steps to the next face, sneak + the jar menu key unplugs. The HUD shows every face's output and
- * input and what the socket reads.
+ * Handles Neural Socket controls and shows each face's input and output. Scroll or use the secondary key
+ * to select a face. Number keys set power and zero switches it off. The ability key pulses the face.
+ * Sneak and use the jar menu key to disconnect.
  */
 public final class SocketClient {
-    /** Outputs (6), inputs (6), item count, tank fill, tank capacity; from the server. */
+    private static final int FACES = 6;
+    private static final int ITEMS = 2 * FACES, TANK_FILL = ITEMS + 1, TANK_CAPACITY = ITEMS + 2;
+
+    /** Server status contains output and input levels for each face, then item and tank totals. */
     public static List<Integer> status = List.of();
     private static int face;
 
@@ -38,13 +41,13 @@ public final class SocketClient {
     }
 
     public static void nextFace() {
-        face = (face + 1) % 6;
+        face = (face + 1) % FACES;
     }
 
     @SubscribeEvent
     public static void scroll(InputEvent.MouseScrollingEvent event) {
         if (!socketed() || Minecraft.getInstance().screen != null) return;
-        face = Math.floorMod(face + (event.getScrollDeltaY() > 0 ? -1 : 1), 6);
+        face = Math.floorMod(face + (event.getScrollDeltaY() > 0 ? -1 : 1), FACES);
         event.setCanceled(true);
     }
 
@@ -70,6 +73,10 @@ public final class SocketClient {
         }
     }
 
+    private static int level(int index) {
+        return status.size() > index ? status.get(index) : 0;
+    }
+
     public static void hud(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (!socketed() || mc.options.hideGui) return;
@@ -78,16 +85,16 @@ public final class SocketClient {
         y += 12;
         for (Direction d : Direction.values()) {
             int i = d.get3DDataValue();
-            int out = status.size() > i ? status.get(i) : 0, in = status.size() > 6 + i ? status.get(6 + i) : 0;
+            int out = level(i), in = level(FACES + i);
             boolean selected = i == face;
             g.drawString(mc.font, Component.translatable("hud.headinajar.socket.face", Component.translatable("direction.headinajar." + d.getName()), out, in),
                     x + (selected ? 6 : 0), y, selected ? 0xFFFFFF60 : 0xFFC0C0C0);
             if (selected) g.drawString(mc.font, ">", x, y, 0xFFFFFF60);
             y += 10;
         }
-        if (status.size() >= 15) {
-            g.drawString(mc.font, Component.translatable("hud.headinajar.socket.items", status.get(12)), x, y + 2, 0xFFA0E0A0);
-            if (status.get(14) > 0) g.drawString(mc.font, Component.translatable("hud.headinajar.socket.tank", status.get(13), status.get(14)), x, y + 12, 0xFFA0C0E0);
+        if (status.size() > TANK_CAPACITY) {
+            g.drawString(mc.font, Component.translatable("hud.headinajar.socket.items", status.get(ITEMS)), x, y + 2, 0xFFA0E0A0);
+            if (status.get(TANK_CAPACITY) > 0) g.drawString(mc.font, Component.translatable("hud.headinajar.socket.tank", status.get(TANK_FILL), status.get(TANK_CAPACITY)), x, y + 12, 0xFFA0C0E0);
         }
         g.drawString(mc.font, Component.translatable("hud.headinajar.socket.keys", ClientSetup.ABILITY.getTranslatedKeyMessage(), ClientSetup.SECONDARY.getTranslatedKeyMessage()), x, y + 26, 0xFF808080);
     }

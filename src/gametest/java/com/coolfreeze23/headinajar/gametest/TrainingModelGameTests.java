@@ -54,7 +54,7 @@ public class TrainingModelGameTests {
 
     @GameTest(template = "platform")
     public static void onlyMatchingSamplesRunTheShowEvenAfterTraining(GameTestHelper h) {
-        ServerPlayer player = SawTableGameTests.player(h, FIRST.east(2).north(2));
+        ServerPlayer player = TestPlayers.protectedPlayer(h, FIRST.east(2).north(2));
         for (Room room : Room.values()) {
             h.setBlock(FIRST.east(room.ordinal()), ModRegistry.TRAINING_MODEL.get().defaultBlockState()
                     .setValue(TrainingModelBlock.ROOM, room)
@@ -71,7 +71,7 @@ public class TrainingModelGameTests {
         });
         h.runAfterDelay(6, () -> {
             checkEvents(h, player, 1);
-            SawTableGameTests.done(h, player);
+            TestPlayers.done(h, player);
         });
     }
 

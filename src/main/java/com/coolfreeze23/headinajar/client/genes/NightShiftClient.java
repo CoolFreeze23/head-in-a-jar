@@ -5,7 +5,7 @@ import com.coolfreeze23.headinajar.genetics.HostileGenes;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 
-/** The client side of the hostile creatures' 0.6.2 genes: Rampage's streak, during which you cannot sneak. */
+/** Handles Rampage effects and suppresses sneaking during a streak. */
 public final class NightShiftClient {
     /** The local player's game time at which its Rampage streak ends (it cannot sneak until then). */
     private static long streakUntil = Long.MIN_VALUE;
@@ -13,7 +13,7 @@ public final class NightShiftClient {
     private NightShiftClient() {
     }
 
-    /** A gene memo of this stream's kinds (see {@link Fx}). */
+    /** Starts the no-sneak timer only for the player who triggered Rampage. */
     public static void fx(Fx fx) {
         Minecraft mc = Minecraft.getInstance();
         if (fx.kind() == HostileGenes.FX_RAMPAGE && mc.player != null && mc.level != null && fx.entityA() == mc.player.getId()) {

@@ -22,7 +22,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -39,10 +38,8 @@ import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 
 /**
- * The kit's renderer: the big shape is the block's baked model (the chunk draws it), this draws only the moving
- * parts and the contents. The idle rule: a resting machine draws its parts and contents within 32 blocks and nothing
- * beyond; an awake one within its view distance (48). Code-driven bones are written absolutely, every frame, for the
- * instance being drawn (bones are shared by every machine of a kind).
+ * The chunk draws each machine's baked body. This renderer adds moving parts and nearby contents.
+ * Machines of the same type share bones, so each pose sets their transforms absolutely.
  */
 public class MachineRenderers {
     /** Beyond this a resting machine draws nothing of its own (its baked body stays). */
@@ -172,12 +169,12 @@ public class MachineRenderers {
             return -1;
         }
 
-        /** Cubes of {@code bone} not drawn for this machine this frame (a bit per cube index). */
         /** How far (blocks) the contents are drawn: {@link #CONTENT_DISTANCE}, or as far as the machine for one whose contents are the point of it. */
         protected double contentDistance() {
             return CONTENT_DISTANCE;
         }
 
+        /** Cubes of {@code bone} not drawn for this machine this frame (a bit per cube index). */
         protected int hiddenCubes(T machine, GeoBone bone) {
             return 0;
         }
@@ -250,9 +247,7 @@ public class MachineRenderers {
             pose.translate(0.5, 0, 0.5);
             rotateBlock(getFacing(machine), pose);
             this.modelRenderTranslations = new org.joml.Matrix4f(pose.last().pose());
-            for (GeoBone bone : model.topLevelBones()) restPose(bone);
-            pose(machine, (Model<T>) getGeoModel(), 0);
-            heldPose(machine, (Model<T>) getGeoModel());
+            applyRestPose(machine, model, 0);
             for (GeoBone bone : model.topLevelBones()) {
                 renderRecursively(pose, machine, bone, null, null, capture, false, 0, 0, OverlayTexture.NO_OVERLAY, -1);
             }
@@ -299,9 +294,7 @@ public class MachineRenderers {
             }
             rotateBlock(getFacing(machine), pose);
             this.modelRenderTranslations = new org.joml.Matrix4f(pose.last().pose());
-            for (GeoBone bone : model.topLevelBones()) restPose(bone);
-            pose(machine, (Model<T>) getGeoModel(), partialTick);
-            heldPose(machine, (Model<T>) getGeoModel());
+            applyRestPose(machine, model, partialTick);
             if (buffer == null) {
                 if (renderType == null) return;
                 buffer = buffers.getBuffer(renderType);
@@ -330,6 +323,13 @@ public class MachineRenderers {
             bone.setPosZ(s.getOffsetZ() + posZ);
         }
 
+        private void applyRestPose(T machine, BakedGeoModel model, float partialTick) {
+            for (GeoBone bone : model.topLevelBones()) restPose(bone);
+            Model<T> geoModel = (Model<T>) getGeoModel();
+            pose(machine, geoModel, partialTick);
+            heldPose(machine, geoModel);
+        }
+
         private static void restPose(GeoBone bone) {
             var s = bone.getInitialSnapshot();
             bone.setRotX(s.getRotX());
@@ -355,29 +355,18 @@ public class MachineRenderers {
         public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour) {
             int hidden = animatable == null ? 0 : hiddenCubes(animatable, bone);
             int tint = animatable == null ? -1 : cubeTint(animatable, bone);
-            if (tint != -1) {
-                // one cube of the bone tinted (a spool's thread): the cubes drawn in turn, that one in its colour
-                if (bone.isHidden()) return;
-                int i = 0;
-                for (GeoCube cube : bone.getCubes()) {
-                    int index = i++;
-                    if ((hidden & (1 << index)) != 0) continue;
-                    pose.pushPose();
-                    renderCube(pose, cube, buffer, light, overlay, index == (tint >>> 24) ? (0xFF000000 | (tint & 0xFFFFFF)) : colour);
-                    pose.popPose();
-                }
-                return;
-            }
-            if (hidden == 0) {
+            if (tint == -1 && hidden == 0) {
                 super.renderCubesOfBone(pose, bone, buffer, light, overlay, colour);
                 return;
             }
             if (bone.isHidden()) return;
             int i = 0;
             for (GeoCube cube : bone.getCubes()) {
-                if ((hidden & (1 << i++)) != 0) continue;
+                int index = i++;
+                if ((hidden & (1 << index)) != 0) continue;
+                int cubeColour = tint != -1 && index == (tint >>> 24) ? 0xFF000000 | (tint & 0xFFFFFF) : colour;
                 pose.pushPose();
-                renderCube(pose, cube, buffer, light, overlay, colour);
+                renderCube(pose, cube, buffer, light, overlay, cubeColour);
                 pose.popPose();
             }
         }
@@ -558,7 +547,7 @@ public class MachineRenderers {
 
     static class Centrifuge extends Base<LabMachines.Centrifuge> {
         private static final ResourceLocation BALANCE = HeadInAJar.id("textures/block/machine/centrifuge_balance.png");
-        private static final String[] HANGERS = {"hanger_n", "hanger_e", "hanger_s", "hanger_w"};
+        private static final java.util.List<String> HANGERS = java.util.List.of("hanger_n", "hanger_e", "hanger_s", "hanger_w");
 
         Centrifuge() {
             // the tubes at 60 degrees reach 10.9 px
@@ -611,7 +600,7 @@ public class MachineRenderers {
         protected int hiddenCubes(LabMachines.Centrifuge c, GeoBone bone) {
             String name = bone.getName();
             if (!name.startsWith("hanger_")) return 0;
-            int index = java.util.Arrays.asList(HANGERS).indexOf(name);
+            int index = HANGERS.indexOf(name);
             return index >= 0 && index >= c.samples() ? (1 << 2) | (1 << 3) : 0;
         }
 
@@ -684,8 +673,8 @@ public class MachineRenderers {
 
         /** The last stage's sheet stays up while the blanket is flung (the flump on tick 15 of the fling), then the blank. */
         private static int chartAfterFling(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c) {
-            software.bernie.geckolib.animation.AnimationController<?> a = c.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get("dock");
-            if (a instanceof com.coolfreeze23.headinajar.machine.KitController<?> k && "fling".equals(k.clip())
+            var k = MachineAnimations.controller(c, "dock");
+            if (k != null && "fling".equals(k.clip())
                     && MachineAnimations.now(c) - k.mark < 15) return 4;
             return 0;
         }
@@ -894,9 +883,6 @@ public class MachineRenderers {
     // --- Gene Splicer --------------------------------------------------------------------------------------------
 
     static class Splicer extends Base<LabMachines.Splicer> {
-        /** The thread's colour by the gene's category (movement, defence, senses, offence, metabolism, legendary, mutation). */
-        private static final int[] CATEGORY = {0x5FA8D3, 0x8E9BA6, 0xB48AD8, 0xD9534F, 0x7CB342, 0xE8B931, 0x9C3FB0};
-
         Splicer() {
             super("gene_splicer", -12, 0, -9, 11, 32, 9);
         }
@@ -934,7 +920,7 @@ public class MachineRenderers {
             int gene = s.spool(name.charAt(6) - '1');
             if (gene <= 0 || gene > com.coolfreeze23.headinajar.genetics.Gene.values().length) return -1;
             int category = com.coolfreeze23.headinajar.genetics.Gene.values()[gene - 1].category.ordinal();
-            return (1 << 24) | CATEGORY[Math.min(category, CATEGORY.length - 1)];
+            return (1 << 24) | MachineRenderers3.categoryColour(category);
         }
 
         private static final double[][] AT = {{6, 13, 6}, {-4, 13, 6}};

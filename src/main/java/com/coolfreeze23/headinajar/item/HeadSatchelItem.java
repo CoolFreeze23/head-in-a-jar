@@ -40,9 +40,12 @@ public class HeadSatchelItem extends Item {
         var state = FormActions.state(player);
         if (!player.isShiftKeyDown() || state.form() != Form.LINKED || !state.carryingHead()) {
             if (player instanceof ServerPlayer server) {
-                String why = state.form() == Form.LINKED ? (state.carryingHead() ? "satchel.sneak" : "satchel.empty")
-                        : state.form().isDecapitated() ? "satchel.jar" : "satchel.whole";
-                Refusals.deny(server, why, net.minecraft.network.chat.Component.keybind("key.sneak"));
+                String why = switch (state.form()) {
+                    case BODY -> "satchel.whole";
+                    case LINKED -> state.carryingHead() ? "satchel.sneak" : "satchel.empty";
+                    default -> "satchel.jar";
+                };
+                Refusals.deny(server, why, Component.keybind("key.sneak"));
             }
             return InteractionResultHolder.pass(stack);
         }

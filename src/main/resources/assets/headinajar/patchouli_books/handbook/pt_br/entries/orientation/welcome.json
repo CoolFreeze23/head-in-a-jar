@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Junte 1 lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o aço.$(br2)Na bancada, mostre todas as receitas. Busque $(l)27-B$() para achar a cadeira.$(br)Para depois, a $(l:headinajar:orientation/shopping_list)Lista de Compras$(/l)."
+      "text": "Junte 1 lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o aço.$(br2)Na bancada, mostre todas as receitas. Busque $(l)27-B$() para achar a cadeira.$(br)Veja a $(l:headinajar:orientation/shopping_list)Lista de Compras$(/l)."
     },
     {
       "type": "patchouli:text",
@@ -16,12 +16,12 @@
     {
       "type": "patchouli:text",
       "title": "Veja as receitas",
-      "text": "Busque uma peça por vez na bancada.$(li)Fio de Neurocobre$(li)Lente$(li)Servo$(li)Cabeçote de Excisão$(li)Console da Cabine$(br2)Use a Lente comum. Um fragmento de ametista entre dois blocos de vidro."
+      "text": "Na bancada, busque 27-B.$(li)Fio de Neurocobre$(li)Lente$(li)Servo$(li)Cabeçote de Excisão$(li)Console da Cabine$(br2)Use a Lente comum. Um fragmento de ametista entre dois blocos de vidro."
     },
     {
       "type": "patchouli:text",
       "title": "Filiais fechadas",
-      "text": "Procure o pote âmbar em campos ou matas. Abra o barril. Escove o cascalho para achar o estandarte.$(br2)Aperte o botão da frente para ouvir uma ficha. A filial tem outra ligação. O quiosque só tem uma."
+      "text": "Procure placas de pote âmbar em campos ou matas. Abra o barril. Escove o cascalho para achar o estandarte.$(br2)Aperte o botão da frente para ouvir uma ficha. A filial tem outra ligação. O quiosque só tem uma."
     }
   ]
 }

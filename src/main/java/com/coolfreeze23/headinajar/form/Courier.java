@@ -319,9 +319,7 @@ public final class Courier {
         here.sendParticles(ParticleTypes.CLOUD, to.x, player.getY() + 1, to.z, 20, 0.4, 0.8, 0.4, 0.02);
         here.playSound(null, BlockPos.containing(to), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1, 1.2f);
         // a corpse is not walked into with the Swap key: it takes the Suture Kit
-        player.displayClientMessage(record.corpse()
-                ? Component.translatable("courier.headinajar.delivered_corpse", Component.translatable("item.headinajar.suture_kit"))
-                : Component.translatable("courier.headinajar.delivered"), false);
+        player.displayClientMessage(deliveryMessage(record, 0), false);
         return true;
     }
 
@@ -396,11 +394,18 @@ public final class Courier {
         here.sendParticles(ParticleTypes.FALLING_WATER, at.x, at.y + 0.4, at.z, 16, 0.3, 0.5, 0.3, 0);
         here.sendParticles(ParticleTypes.SPLASH, at.x, at.y - 0.4, at.z, 12, 0.3, 0.1, 0.3, 0.1);
         here.playSound(null, BlockPos.containing(at), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1, 1.2f);
-        player.displayClientMessage(seat <= 0
-                ? (record.corpse() ? Component.translatable("courier.headinajar.delivered_corpse", Component.translatable("item.headinajar.suture_kit"))
-                        : Component.translatable("courier.headinajar.delivered"))
-                : record.corpse() ? Component.translatable("courier.headinajar.seated_corpse", seat, Component.translatable("item.headinajar.suture_kit"))
-                        : Component.translatable("courier.headinajar.seated", seat), false);
+        player.displayClientMessage(deliveryMessage(record, seat), false);
         return true;
+    }
+
+    private static Component deliveryMessage(HeadRegistry.Body record, int seat) {
+        if (seat <= 0) {
+            return record.corpse()
+                    ? Component.translatable("courier.headinajar.delivered_corpse", Component.translatable("item.headinajar.suture_kit"))
+                    : Component.translatable("courier.headinajar.delivered");
+        }
+        return record.corpse()
+                ? Component.translatable("courier.headinajar.seated_corpse", seat, Component.translatable("item.headinajar.suture_kit"))
+                : Component.translatable("courier.headinajar.seated", seat);
     }
 }

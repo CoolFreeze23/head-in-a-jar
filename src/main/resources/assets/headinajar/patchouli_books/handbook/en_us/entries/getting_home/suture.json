@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Use a Suture Kit$()$(br)Head in bag? Hold $(k:key.use) for 3 s.$(br)As a jar, use it on your body or corpse.$(br2)Keep your modules, empty jar, worn goggles and collar. A corpse gives back your gear. You feel dizzy."
+      "text": "$(l)Use a Suture Kit$()$(br)Head in bag? Hold $(k:key.use) for 3 s.$(br)As a jar, use it on your body or corpse.$(br2)Keep your modules, empty jar, worn goggles and Collar Cam. A corpse gives back your gear. You feel dizzy."
     }
   ]
 }

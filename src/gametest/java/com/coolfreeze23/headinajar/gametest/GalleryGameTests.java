@@ -24,23 +24,16 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.head;
+
 /**
- * 0.8.4, the Board's Gallery (the Cerebral Array at true size, CerebralArrayBlockEntity#seatRefusal): a head in an
- * Overflow Bell sits in the back row's centre seat and nowhere else, one at a time, and while it sits the seats beside
- * it are withdrawn; each refusal is said. An Array saved before 0.8.4 keeps every head where it was. A new Array needs
- * its box clear, a new Employee Mount the cell above it. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * A Cerebral Array seats one Overflow Bell in the centre of its back row and blocks the adjacent seats.
+ * Arrays saved before 0.8.4 retain their occupants. New Arrays and Employee Mounts need clearance.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GalleryGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ItemStack head(GameTestHelper h, EntityType<? extends Mob> type) {
-        Mob mob = type.create(h.getLevel());
-        ItemStack head = JarredHeadItem.of(mob);
-        mob.discard();
-        return head;
-    }
 
     private static CerebralArrayBlockEntity array(GameTestHelper h) {
         h.setBlock(FLOOR, ModRegistry.CEREBRAL_ARRAY.get());
@@ -59,7 +52,7 @@ public class GalleryGameTests {
 
     @GameTest(template = "platform")
     public static void aBelledHeadSitsOnlyInTheGallery(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.east(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(3));
         CerebralArrayBlockEntity a = array(h);
         h.assertTrue(CerebralArrayBlockEntity.belled(head(h, EntityType.WITCH)), "a witch's head does not come in a bell");
         h.assertFalse(CerebralArrayBlockEntity.belled(head(h, EntityType.ZOMBIE)), "a zombie's head comes in a bell");
@@ -81,12 +74,12 @@ public class GalleryGameTests {
         for (int i = 0; i < CerebralArrayBlockEntity.HEAD_SLOTS; i++) {
             if (i != CerebralArrayBlockEntity.GALLERY) h.assertTrue(b.items().getStackInSlot(i).isEmpty(), "the shift-clicked bell went to seat " + i);
         }
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void aSecondBelledHeadIsRefused(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.east(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(3));
         CerebralArrayBlockEntity a = array(h);
         a.items().setStackInSlot(CerebralArrayBlockEntity.GALLERY, head(h, EntityType.WITCH));
         LabMenu menu = menu(a, p);
@@ -99,18 +92,18 @@ public class GalleryGameTests {
         h.assertValueEqual(JarredHeadItem.type(a.items().getStackInSlot(CerebralArrayBlockEntity.GALLERY)), EntityType.WITCH, "the Gallery's bell");
         h.assertValueEqual(JarredHeadItem.type(menu.getCarried()), EntityType.RAVAGER, "the second bell left the cursor");
         // by shift-click, the same
-        ServerPlayer q = SawTableGameTests.player(h, FLOOR.west(3));
+        ServerPlayer q = TestPlayers.protectedPlayer(h, FLOOR.west(3));
         q.getInventory().setItem(0, head(h, EntityType.RAVAGER));
         LabMenu other = menu(a, q);
         other.clicked(other.slots.size() - 9, 0, ClickType.QUICK_MOVE, q);
         h.assertValueEqual(Refusals.lastDelivered(q), "array.gallery_taken", "the refusal for a shift-clicked second bell");
         h.assertTrue(q.getInventory().getItem(0).is(ModRegistry.JARRED_HEAD.get()), "the shift-clicked bell left the inventory");
-        SawTableGameTests.done(h, p, q);
+        TestPlayers.done(h, p, q);
     }
 
     @GameTest(template = "platform")
     public static void theSeatsBesideTheBellAreWithdrawn(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.east(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(3));
         CerebralArrayBlockEntity a = array(h);
         a.items().setStackInSlot(CerebralArrayBlockEntity.GALLERY, head(h, EntityType.WITCH));
         h.assertTrue(a.withdrawn(CerebralArrayBlockEntity.WING_L) && a.withdrawn(CerebralArrayBlockEntity.WING_R), "the seats beside the bell are not withdrawn");
@@ -131,7 +124,7 @@ public class GalleryGameTests {
         offer(menu, p, head(h, EntityType.WITCH), CerebralArrayBlockEntity.GALLERY);
         h.assertTrue(a.items().getStackInSlot(CerebralArrayBlockEntity.GALLERY).isEmpty(), "the bell sat with a seat beside it taken");
         h.assertValueEqual(Refusals.lastDelivered(p), "array.gallery_elbows", "the refusal for no elbow room");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /**
@@ -141,7 +134,7 @@ public class GalleryGameTests {
      */
     @GameTest(template = "platform")
     public static void anOldArrayKeepsEveryHeadWhereItWas(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.east(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.east(3));
         CerebralArrayBlockEntity old = array(h);
         EntityType<?>[] seats = {EntityType.WITCH, EntityType.ZOMBIE, EntityType.RAVAGER, null, EntityType.SKELETON, EntityType.PIGLIN,
                 EntityType.CREEPER, EntityType.WITCH, EntityType.HUSK};
@@ -166,12 +159,12 @@ public class GalleryGameTests {
         h.assertValueEqual(JarredHeadItem.type(menu.getCarried()), EntityType.WITCH, "the bell in the front row came out");
         menu.clicked(CerebralArrayBlockEntity.WING_L, 0, ClickType.QUICK_MOVE, p);
         h.assertTrue(old.items().getStackInSlot(CerebralArrayBlockEntity.WING_L).isEmpty(), "the head beside the Gallery bell did not come out");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void aNewArrayNeedsItsBoxClear(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(4));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(4));
         BlockPos below = h.absolutePos(FLOOR.below());
         // a post where the front-left seat would stand
         h.setBlock(FLOOR.east().north(), Blocks.OAK_FENCE);
@@ -183,12 +176,12 @@ public class GalleryGameTests {
         h.setBlock(FLOOR.east().north(), Blocks.AIR);
         item.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(below).add(0, 0.5, 0), Direction.UP, below, false)));
         h.assertBlockPresent(ModRegistry.CEREBRAL_ARRAY.get(), FLOOR);
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void aNewMountNeedsTheCellAboveIt(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         BlockPos below = h.absolutePos(FLOOR.below());
         h.setBlock(FLOOR.above(), Blocks.STONE);
         ItemStack item = new ItemStack(ModRegistry.EMPLOYEE_MOUNT_ITEM.get());
@@ -199,6 +192,6 @@ public class GalleryGameTests {
         h.setBlock(FLOOR.above(), Blocks.AIR);
         item.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(below).add(0, 0.5, 0), Direction.UP, below, false)));
         h.assertBlockPresent(ModRegistry.EMPLOYEE_MOUNT.get(), FLOOR);
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

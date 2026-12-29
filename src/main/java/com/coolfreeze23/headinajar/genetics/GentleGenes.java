@@ -8,7 +8,6 @@ import com.coolfreeze23.headinajar.fx.GeneSounds;
 import com.coolfreeze23.headinajar.host.HostData;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.network.Network;
-import com.coolfreeze23.headinajar.registry.ModRegistry;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -81,15 +80,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import static com.coolfreeze23.headinajar.genetics.GeneEffects.carries;
+import static com.coolfreeze23.headinajar.genetics.GeneEffects.has;
 import static com.coolfreeze23.headinajar.genetics.GeneNumbers.*;
 
 /**
- * The 0.6.2 genes of the gentler creatures (livestock, the field office, the trader, the allay): food, fleece,
- * hooves, pollen, coats, curling up, noses, mimicry, tails, puffing, dusk and fetching. Numbers in {@link GeneNumbers}.
- * <p>
- * Food, bows, trades and armour work through a player's own systems, so those parts are players only; everything else
- * works on a player's body, a host and a mecha alike. A carrier's working state (curled, puffed, dancing) lives in a
- * small record per body and side; the client's copy of the curl and the puff is what the server's memos say.
+ * Passive traits from livestock, field creatures, traders and allays. Food interactions use
+ * the player's own hunger system. Track temporary effects such as curling, puffing and dancing
+ * per carrier. The server sends curl and puff changes to the client. See {@link GeneNumbers}.
  */
 public final class GentleGenes {
     private GentleGenes() {
@@ -129,14 +127,6 @@ public final class GentleGenes {
 
     /** Saved on the body: when it next sheds a scute (Roll Up) and when its nose may next find a seed (Keen Nose). */
     static final String SCUTE_AT = "headinajar_scute_at", NOSE_READY = "headinajar_nose_ready";
-
-    private static boolean has(LivingEntity e, Gene g) {
-        return GeneEffects.has(e, g);
-    }
-
-    private static boolean carries(Entity e) {
-        return e instanceof LivingEntity && e.hasData(ModRegistry.GENES) && !e.getData(ModRegistry.GENES).isEmpty();
-    }
 
     /** Whether a Fleece carrier's fleece has grown and is working now. */
     public static boolean fleeced(LivingEntity e) {
@@ -185,7 +175,7 @@ public final class GentleGenes {
         var add = AttributeModifier.Operation.ADD_VALUE;
         var base = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
         var total = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
-        // Mountain Hooves: whole numbers or nothing (a step of 0.88 climbs no block), so not scaled; off while sneaking
+        // Mountain Hooves grants full step height and safe fall distance. Sneaking disables only the step.
         boolean hooves = on && has(e, Gene.MOUNTAIN_HOOVES);
         GeneEffects.set(e, Attributes.STEP_HEIGHT, "mountain_hooves", hooves && !e.isShiftKeyDown() ? HOOVES_STEP : 0, add);
         GeneEffects.set(e, Attributes.SAFE_FALL_DISTANCE, "mountain_hooves", hooves ? HOOVES_SAFE_FALL : 0, add);
@@ -626,7 +616,10 @@ public final class GentleGenes {
     }
 
     /** What a player's food stood at when they began eating, for Stew Glands' half-filling stews. */
-    private static final Map<Player, float[]> MEAL_START = new WeakHashMap<>();
+    private record MealStart(int food, float saturation) {
+    }
+
+    private static final Map<Player, MealStart> MEAL_START = new WeakHashMap<>();
 
     // --- the events ----------------------------------------------------------------------------------------------
 
@@ -681,7 +674,7 @@ public final class GentleGenes {
         @SubscribeEvent
         public static void startEating(LivingEntityUseItemEvent.Start event) {
             if (event.getEntity() instanceof ServerPlayer p && carries(p) && has(p, Gene.STEW_GLANDS)) {
-                MEAL_START.put(p, new float[]{p.getFoodData().getFoodLevel(), p.getFoodData().getSaturationLevel()});
+                MEAL_START.put(p, new MealStart(p.getFoodData().getFoodLevel(), p.getFoodData().getSaturationLevel()));
             }
         }
 
@@ -703,10 +696,10 @@ public final class GentleGenes {
             if (has(p, Gene.SWINE_APPETITE) && item.is(Items.ROTTEN_FLESH)) data.eat(SWINE_ROTTEN_EXTRA, 0.1f);
             if (has(p, Gene.POLLINATOR) && item.is(Items.HONEY_BOTTLE)) data.eat(POLLINATOR_HONEY_EXTRA, 0.1f);
             if (has(p, Gene.STEW_GLANDS) && (item.is(Items.MUSHROOM_STEW) || item.is(Items.SUSPICIOUS_STEW))) {
-                float[] before = MEAL_START.remove(p);
+                MealStart before = MEAL_START.remove(p);
                 if (before != null) {
-                    int gained = Math.max(0, data.getFoodLevel() - (int) before[0]);
-                    float sat = Math.max(0, data.getSaturationLevel() - before[1]);
+                    int gained = Math.max(0, data.getFoodLevel() - before.food());
+                    float sat = Math.max(0, data.getSaturationLevel() - before.saturation());
                     data.setFoodLevel(data.getFoodLevel() - Math.round(gained * (1 - STEW_STEW_SHARE)));
                     data.setSaturation(Math.max(0, Math.min(data.getFoodLevel(), data.getSaturationLevel() - sat * (1 - STEW_STEW_SHARE))));
                 }
@@ -734,18 +727,17 @@ public final class GentleGenes {
             ItemStack stack = event.getItemStack();
             boolean sneak = player.isShiftKeyDown();
             SuspiciousEffectHolder flower = stack.is(ItemTags.SMALL_FLOWERS) ? SuspiciousEffectHolder.tryGet(stack.getItem()) : null;
-            int bite = 0;
-            boolean mine;
-            if (flower != null && has(player, Gene.STEW_GLANDS)) mine = true;
-            else if (sneak && stack.is(Items.BOWL) && has(player, Gene.STEW_GLANDS)) mine = true;
-            else if (stack.is(Items.WHEAT) && has(player, Gene.RUMINANT_GUT)) mine = (bite = RUMINANT_WHEAT_FOOD) > 0;
-            else if ((stack.is(Items.BAMBOO) || stack.is(Items.SUGAR_CANE)) && has(player, Gene.BAMBOO_DIET)) mine = (bite = BAMBOO_FOOD) > 0;
-            else mine = sneak && (stack.is(Items.SHEARS) || stack.getItem() instanceof DyeItem) && has(player, Gene.FLEECE);
-            if (!mine) return;
+            boolean useStewGlands = (flower != null || sneak && stack.is(Items.BOWL)) && has(player, Gene.STEW_GLANDS);
+            int food = 0;
+            if (!useStewGlands) {
+                if (stack.is(Items.WHEAT) && has(player, Gene.RUMINANT_GUT)) food = RUMINANT_WHEAT_FOOD;
+                else if ((stack.is(Items.BAMBOO) || stack.is(Items.SUGAR_CANE)) && has(player, Gene.BAMBOO_DIET)) food = BAMBOO_FOOD;
+                else if (!sneak || !fleeceTool(stack) || !has(player, Gene.FLEECE)) return;
+            }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             if (!(player instanceof ServerPlayer p)) return;
-            if (flower != null && has(p, Gene.STEW_GLANDS)) {
+            if (flower != null && useStewGlands) {
                 eatFlower(p, stack, flower);
             } else if (stack.is(Items.BOWL)) {
                 ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
@@ -753,16 +745,11 @@ public final class GentleGenes {
                 FormActions.give(p, stew);
                 p.getCooldowns().addCooldown(Items.BOWL, STEW_BOWL_COOLDOWN);
                 p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.MOOSHROOM_MILK, p.getSoundSource(), 1, 1);
-            } else if (bite > 0) {
+            } else if (food > 0) {
                 if (!p.canEat(false)) Refusals.deny(p, "gene.full");
-                else bite(p, stack, bite);
-            } else if (stack.is(Items.SHEARS)) {
-                if (!fleeced(p)) Refusals.deny(p, "gene.fleece.shorn");
-                else shear(p, p, stack, event.getHand());
-            } else if (stack.getItem() instanceof DyeItem dye) {
-                if (!fleeced(p)) Refusals.deny(p, "gene.fleece.shorn");
-                else if (Genetics.genes(p).fleeceColour == dye.getDyeColor().getId()) Refusals.deny(p, "gene.fleece.dyed");
-                else dye(p, p, stack, dye.getDyeColor());
+                else bite(p, stack, food);
+            } else {
+                useFleeceTool(p, p, stack, event.getHand());
             }
         }
 
@@ -780,7 +767,7 @@ public final class GentleGenes {
                 return;
             }
             ItemStack stack = event.getItemStack();
-            if (!(stack.is(Items.SHEARS) || stack.getItem() instanceof DyeItem)) return;
+            if (!fleeceTool(stack)) return;
             if (!(event.getTarget() instanceof LivingEntity target) || !carries(target) || !has(target, Gene.FLEECE)) return;
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -790,13 +777,21 @@ public final class GentleGenes {
                 Refusals.deny(p, "gene.fleece.untrusted");
                 return;
             }
+            useFleeceTool(p, target, stack, event.getHand());
+        }
+
+        private static boolean fleeceTool(ItemStack stack) {
+            return stack.is(Items.SHEARS) || stack.getItem() instanceof DyeItem;
+        }
+
+        private static void useFleeceTool(ServerPlayer p, LivingEntity target, ItemStack stack, InteractionHand hand) {
             if (!fleeced(target)) {
                 Refusals.deny(p, "gene.fleece.shorn");
             } else if (stack.getItem() instanceof DyeItem dye) {
                 if (Genetics.genes(target).fleeceColour == dye.getDyeColor().getId()) Refusals.deny(p, "gene.fleece.dyed");
                 else dye(target, p, stack, dye.getDyeColor());
             } else {
-                shear(target, p, stack, event.getHand());
+                shear(target, p, stack, hand);
             }
         }
 

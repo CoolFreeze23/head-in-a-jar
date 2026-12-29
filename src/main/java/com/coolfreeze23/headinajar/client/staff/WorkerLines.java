@@ -35,10 +35,9 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * On the client: workers' looks (the loop's colour and what it is doing, by entity id, as the server sends them), their
- * floating stop lines (5 seconds over the head, wrapped at 200 px into two lines at most, drawn as heads' lines are),
- * and the nameplate: the given name over the worker the viewer looks at within 8 blocks, as vanilla draws a name tag
- * (the client option {@code staffNameplates} hides it; the lines stay, they are the worker's answers).
+ * Tracks worker appearance by entity ID and draws speech in at most two lines of 200 pixels. Show a
+ * nameplate for the worker under the crosshair within eight blocks. Disabling {@code staffNameplates}
+ * leaves speech visible.
  */
 public final class WorkerLines {
     /** How long a line stays up, the last ticks over which it fades, how far it is drawn, how it wraps. */
@@ -118,12 +117,12 @@ public final class WorkerLines {
         LOOKS.put(msg.entity(), l);
     }
 
-    /** A creature's worker look, or null for one that is not staff (as far as this client was told). */
     /** A local actor may supply its own uniform without touching the live server's entity IDs. */
     public interface Preview {
         Look uniform();
     }
 
+    /** Returns the preview uniform or the synced staff look, if available in this level. */
     public static Look look(Entity e) {
         if (e instanceof Preview preview) return preview.uniform();
         if (heardIn == null || e.level() != heardIn) return null;
@@ -245,7 +244,6 @@ public final class WorkerLines {
                 }
             }
         }
-        boolean drew = false;
         for (Placed p : placed) {
             Wrapped w = p.wrapped;
             org.joml.Vector3f up = view.up;
@@ -270,9 +268,8 @@ public final class WorkerLines {
                 font.drawInBatch(w.rows.get(i), rx, ry, text, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
             }
             pose.popPose();
-            drew = true;
         }
-        if (drew) buffers.endBatch();
+        if (!placed.isEmpty()) buffers.endBatch();
     }
 
     /** The gap left between two lines stacked one over the other (blocks). */

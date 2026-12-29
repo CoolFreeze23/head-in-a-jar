@@ -45,9 +45,7 @@ def main():
         tex['uuid'] = str(uuid.uuid4())
         tex['id'] = str(len(m['textures']))
         ti = len(m['textures'])
-        # module UVs are in the module's own 64x64 resolution; the frame's project resolution may differ, so scale
-        sx = m['resolution']['width'] / mm['resolution']['width']
-        sy = m['resolution']['height'] / mm['resolution']['height']
+        # Each module keeps its texture and its own UV coordinates.
         m['textures'].append(tex)
         mgroups = {g['uuid']: g for g in mm['groups']}
         mel = {e['uuid']: e for e in mm['elements']}
@@ -70,7 +68,6 @@ def main():
                             e['from'], e['to'], e['origin'] = add(e['from'], piv), add(e['to'], piv), add(e['origin'], piv)
                             for f in e['faces'].values():
                                 f['texture'] = ti
-                                pass  # UVs stay in the module texture's own uv_width/uv_height
                             e['box_uv'] = False
                         else:
                             e['position'] = add(e['position'], piv)

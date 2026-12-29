@@ -12,9 +12,8 @@ import software.bernie.geckolib.model.GeoModel;
 import java.util.Map;
 
 /**
- * A controller whose clip and tick come from synced state every frame, never from where GeckoLib happened to start it:
- * a player who arrives late, or loads the chunk half way through, sees the machine exactly where everyone else does.
- * The predicate calls {@link #show} with the clip and the tick into it (within the clip's length), or {@link #none}.
+ * Seeks to a synced clip and tick each frame so late arrivals see the current pose. The predicate calls {@link
+ * #show} with a tick inside the clip or {@link #none} to clear it.
  */
 public class SeekingController<T extends GeoAnimatable> extends AnimationController<T> {
     private String clip;
@@ -29,8 +28,9 @@ public class SeekingController<T extends GeoAnimatable> extends AnimationControl
         double before = seek;
         seek = Math.max(0, tick);
         // a loop's phase wrapped (or a clip was sought back): its keyframe effects fire again on the new pass
-        if (name.equals(clip) && seek < before - 0.5) resetEffects();
-        if (!name.equals(clip)) {
+        boolean sameClip = name.equals(clip);
+        if (sameClip && seek < before - 0.5) resetEffects();
+        if (!sameClip) {
             clip = name;
             transitionLength = blend;
             forceAnimationReset();

@@ -63,15 +63,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.2, Desk Dressing (2.12): everything placed near a member of staff that moves its dawn morale, as one family with
- * one cap. The delivery plan's proof is {@link #everyBonusOnOneHeadGivesFive}, {@link #penaltiesApplyInFullOnTopOfTheCap}
- * (a plinth head) and {@link #aSiteWorkerIsCappedAtFiveToo} (a Time Clock's staff): each runs a real dawn for a dressed
- * member of staff and an undressed one beside it, and the difference is the dressing.
+ * Compare dawn morale with and without desk decorations on both plinth heads and Time Clock staff.
+ * Bonuses share a +5 cap. Penalties apply in full.
  * <p>
- * The supplier's rows (fireflies, eyeblossoms, cinnabar, sulfur) are block tags of optional entries: each test of them
- * checks the rule when the id is registered, and that the row is simply absent when it is not, so the class passes with
- * and without the supplier. {@code platform32}: 32 x 10 x 32, dirt under a grass floor; the floor's top is helper y 5.
+ * Fireflies, eyeblossoms, cinnabar and sulfur use optional block tags. The tests check each rule if
+ * its block is registered and check that the row is absent otherwise. The grass floor of
+ * {@code platform32} is at helper y=5.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -80,14 +81,10 @@ public class DeskDressingGameTests {
     private static final BlockPos A = new BlockPos(7, 6, 7), B = new BlockPos(25, 6, 25);
 
     private static ServerPlayer player(GameTestHelper h) {
-        return SawTableGameTests.player(h, new BlockPos(16, 6, 16));
+        return TestPlayers.protectedPlayer(h, new BlockPos(16, 6, 16));
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
-
-    // --- set-ups --------------------------------------------------------------------------------------------------------
+    // Desk and staff fixtures
 
     private static JarredHeadBlockEntity plinth(GameTestHelper h, BlockPos at, EntityType<? extends Mob> type) {
         ItemStack head = JarredHeadItem.of(type.create(h.getLevel()));
@@ -143,15 +140,6 @@ public class DeskDressingGameTests {
         return BuiltInRegistries.BLOCK.containsKey(key) ? BuiltInRegistries.BLOCK.get(key) : null;
     }
 
-    /** A Time Clock of {@code owner}'s, powered (the Redstone shift runs). */
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
-    }
-
     /** A creature hired with the Lanyard and joined to the clock, at this grade. */
     private static <T extends Mob> T worker(GameTestHelper h, ServerPlayer p, TimeClockBlockEntity clock, EntityType<T> type, BlockPos at, int grade) {
         T mob = h.spawn(type, at);
@@ -181,7 +169,7 @@ public class DeskDressingGameTests {
         return WorkerNet.flower(WorkerLooks.bits(mob));
     }
 
-    // --- the proof: the cap holds at +5 ---------------------------------------------------------------------------------
+    // The +5 bonus cap
 
     /**
      * Every bonus a plinth head can have, stacked on one sniffer head: its family photo (Snort, +3), a potted torchflower
@@ -304,7 +292,7 @@ public class DeskDressingGameTests {
         done(h, p);
     }
 
-    // --- each row alone -------------------------------------------------------------------------------------------------
+    // Individual decorations
 
     /** A cow head dressed with one thing against a plain cow head: the rows and the difference at a real dawn. */
     private static void alone(GameTestHelper h, Row row, java.util.function.BiConsumer<ServerPlayer, JarredHeadBlockEntity> dress) {
@@ -312,10 +300,10 @@ public class DeskDressingGameTests {
         JarredHeadBlockEntity dressed = hired(h, p, A, EntityType.COW), plain = hired(h, p, B, EntityType.COW);
         dress.accept(p, dressed);
         int withIt = dawn(h, dressed), without = dawn(h, plain);
-        h.assertValueEqual(last(dressed).rows(), Set.of(row), "the rows");
+        h.assertValueEqual(last(dressed).rows(), Set.of(row), "Dawn should report only the decoration under test");
         h.assertValueEqual(withIt - without, row.value, "the dressed dawn against the plain one");
-        if (row == Row.ANCIENT) h.assertTrue(SawTableGameTests.earned(h, p, DeskDressing.GREEN_FINGERS), "no Green Fingers");
-        if (row == Row.PHOTO) h.assertTrue(SawTableGameTests.earned(h, p, DeskDressing.FAMILY_VALUES), "no Family Values");
+        if (row == Row.ANCIENT) h.assertTrue(TestPlayers.earned(h, p, DeskDressing.GREEN_FINGERS), "no Green Fingers");
+        if (row == Row.PHOTO) h.assertTrue(TestPlayers.earned(h, p, DeskDressing.FAMILY_VALUES), "no Family Values");
         done(h, p);
     }
 
@@ -368,7 +356,7 @@ public class DeskDressingGameTests {
         done(h, p);
     }
 
-    // --- Family Photos --------------------------------------------------------------------------------------------------
+    // Family Photos
 
     @GameTest(template = "platform")
     public static void thePhotoKindTable(GameTestHelper h) {
@@ -436,7 +424,7 @@ public class DeskDressingGameTests {
         h.assertValueEqual(head.photo(), h.absolutePos(A.east(3)).asLong(), "the photo's spot");
         CompoundTag sent = head.getUpdateTag(h.getLevel().registryAccess());
         h.assertValueEqual(sent.getLong("Photo"), h.absolutePos(A.east(3)).asLong(), "the spot clients are told");
-        h.assertTrue(SawTableGameTests.earned(h, p, DeskDressing.FAMILY_VALUES), "no Family Values");
+        h.assertTrue(TestPlayers.earned(h, p, DeskDressing.FAMILY_VALUES), "no Family Values");
         // the ex's picture is the one it cannot stop looking at
         pot(h, A.west(2), Items.HEARTBREAK_POTTERY_SHERD);
         DeskDressing.look(h.getLevel(), head.getBlockPos(), head);
@@ -511,7 +499,7 @@ public class DeskDressingGameTests {
         });
     }
 
-    // --- the brush ------------------------------------------------------------------------------------------------------
+    // The brush
 
     @GameTest(template = "platform32")
     public static void theBrushDustsAHeadOnceADay(GameTestHelper h) {
@@ -551,7 +539,8 @@ public class DeskDressingGameTests {
         h.assertValueEqual(brush.getDamageValue(), 1, "the brush's wear on a host");
         // a machine (a Utility Shell)
         ShellEntity shell = h.spawn(ModRegistry.LUNK.get(), A.east(4));
-        h.assertValueEqual(DeskDressing.brushBody(p, brush, shell, InteractionHand.MAIN_HAND), InteractionResult.SUCCESS, "the shell");
+        h.assertValueEqual(DeskDressing.brushBody(p, brush, shell, InteractionHand.MAIN_HAND), InteractionResult.SUCCESS,
+                "Brushing the shell should succeed");
         h.assertTrue(DeskDressing.history().contains(shell.getUUID() + "|machine"), "the shell was not cared for");
         // your own headless body, through the interaction
         HeadlessBody body = new HeadlessBody(ModRegistry.HEADLESS_BODY.get(), h.getLevel());
@@ -578,11 +567,11 @@ public class DeskDressingGameTests {
         done(h, p);
     }
 
-    // --- the buttonhole -------------------------------------------------------------------------------------------------
+    // The buttonhole
 
     @GameTest(template = "platform32")
     public static void theButtonholeIsForYourOwnTeamLeadOnceADay(GameTestHelper h) {
-        ServerPlayer p = player(h), stranger = SawTableGameTests.player(h, new BlockPos(20, 6, 16));
+        ServerPlayer p = player(h), stranger = TestPlayers.protectedPlayer(h, new BlockPos(20, 6, 16));
         TimeClockBlockEntity c = clock(h, p, A);
         Mob lead = worker(h, p, c, EntityType.COW, A.east(2), Grades.TEAM_LEAD);
         Mob intern = worker(h, p, c, EntityType.PIG, A.west(2), Grades.INTERN);
@@ -626,7 +615,7 @@ public class DeskDressingGameTests {
         });
     }
 
-    // --- the rows by id (the supplier's) --------------------------------------------------------------------------------
+    // Optional blocks from the supplier
 
     @GameTest(template = "platform32")
     public static void theSuppliersRowsAreThereOnlyWithTheirBlocks(GameTestHelper h) {
@@ -719,7 +708,7 @@ public class DeskDressingGameTests {
         Dawn d = last(head);
         h.assertTrue(d.has(Row.WATCHED), "not watched at dawn: " + d.rows());
         h.assertValueEqual(moved - plain, d.total(), "the dawn against the plain head");
-        h.assertTrue(Memos.told(p, Memos.Memo.EYEBLOSSOM) > 0, "no memo");
+        h.assertTrue(Memos.told(p, Memos.Memo.EYEBLOSSOM) > 0, "The player did not receive the Eyeblossom memo");
         // had: the next dawn, with nobody watching overnight, is not watched
         if (closed != null) h.assertTrue(d.has(Row.PLANT), "a closed eyeblossom is not a plant: " + d.rows());
         dawn(h, head);
@@ -781,7 +770,7 @@ public class DeskDressingGameTests {
         done(h, p);
     }
 
-    // --- old worlds -----------------------------------------------------------------------------------------------------
+    // Old worlds
 
     /**
      * A head saved by 0.8.1 (no dressing on its desk, no photo in its update) loads with its morale as it was, and with
@@ -824,7 +813,7 @@ public class DeskDressingGameTests {
         h.assertValueEqual(new Dawn(EnumSet.of(Row.BUTTONHOLE)).total(), 5, "a buttonhole alone is the cap");
         h.assertValueEqual(new Dawn(EnumSet.of(Row.BUTTONHOLE, Row.DUSTED)).total(), 5, "a buttonhole and a dusting");
         h.assertValueEqual(new Dawn(EnumSet.of(Row.BUTTONHOLE, Row.WATCHED)).total(), 2, "a buttonhole and an eyeblossom");
-        h.assertValueEqual(Dawn.NONE.total(), 0, "nothing");
+        h.assertValueEqual(Dawn.NONE.total(), 0, "An undecorated desk should contribute zero morale");
         h.succeed();
     }
 }

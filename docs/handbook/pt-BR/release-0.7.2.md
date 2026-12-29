@@ -4,8 +4,7 @@
 
 [Novidades](#novidades) · [Mudanças](#mudanças) · [Corrigido](#corrigido) · [Atualizando](#atualizando)
 
-Sua equipe agora tem carreira. Ela ganha cargos trabalhando, é promovida ao Conselho numa cerimônia curta, abre queixas
-quando é negligenciada e entra em greve quando um local inteiro é.
+Os funcionários sobem de cargo conforme completam tarefas e passam pela Avaliação de Desempenho. Podem entrar para o Conselho numa cerimônia curta, abrir queixas por falta de cuidados e entrar em greve quando o problema atinge o local inteiro.
 
 ## Novidades
 
@@ -41,7 +40,7 @@ quando é negligenciada e entra em greve quando um local inteiro é.
 
   <img src="../../images/spider_walker_legs.gif" width="420" alt="Lado a lado, o mesmo percurso de um Andador Aranha antes (à esquerda) e depois (à direita): ele anda até um muro de pedra, escala a face e passa por cima, e desce um lance de degraus de pedra até um piso de pedra; à esquerda as pernas balançam num ritmo fixo, seja o que for que haja embaixo delas; à direita cada pé procura o bloco abaixo dele, as pernas se dobram parede acima e descem a escada degrau por degrau">
 
-- **Esta página, agora em português do Brasil.** A versão em inglês está em [README.md](README.md).
+- A página inicial do projeto ganhou uma versão em português do Brasil. Consulte a [página original em inglês](../../../README.md) ou o [manual em português](README.md).
 - Sete conquistas, cinco memorandos, três entradas no manual e dois avisos novos de Placa de Segurança ("GREVES SERÃO
   RECEBIDAS COM BOLO", "BOLO RESOLVE A MAIORIA DAS QUEIXAS").
 
@@ -63,8 +62,7 @@ quando é negligenciada e entra em greve quando um local inteiro é.
 
 - Um jogo 0.7.2 consegue entrar num servidor 0.7.1; um jogo 0.7.1 não consegue entrar num servidor 0.7.2. Atualize os
   dois.
-- Funcionários contratados antes da 0.7.2 começam como Estagiários com as tarefas que já fizeram, então um funcionário
-  antigo pode aparecer com "Avaliação pendente" já no primeiro dia.
+- Quem entrou antes da 0.7.2 começa como Estagiário e mantém as tarefas já concluídas. Um veterano pode aparecer com “Avaliação pendente” logo no primeiro dia.
 
 <details><summary>Todos os detalhes</summary>
 

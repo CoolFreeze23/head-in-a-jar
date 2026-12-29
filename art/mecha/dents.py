@@ -903,7 +903,6 @@ def render(geo, img, view, scale=6):
     ys = [p[2] for p in pts]
     w, h = int((max(xs) - min(xs) + 2) * scale), int((max(ys) - min(ys) + 2) * scale)
     out = Image.new('RGBA', (w, h), (58, 62, 70, 255))
-    zbuf = {}
     for d, x, y, c in sorted(pts, key=lambda q: -q[0]):
         X, Y = int((x - min(xs) + 0.5) * scale), int((y - min(ys) + 0.5) * scale)
         out.paste(c, (X - scale // 2, Y - scale // 2, X - scale // 2 + scale, Y - scale // 2 + scale))
@@ -922,7 +921,6 @@ def preview(frame, sheet, tiles, out_dir):
                 img.putpixel((x, y), c)
             row.append(render(geo, img, side))
         rows.append(row)
-    w = sum(r.width for r in rows[0]) + 30
     sheet_w = max(sum(i.width for i in r) + 30 for r in rows)
     total = Image.new('RGBA', (sheet_w, sum(r[0].height + 10 for r in rows)), (20, 20, 24, 255))
     y = 0

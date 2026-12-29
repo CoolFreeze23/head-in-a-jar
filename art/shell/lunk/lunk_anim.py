@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(MECHA, 'bulwark'))
 sys.path.insert(0, os.path.join(MECHA, 'hopper'))
 import lunk_geo as G  # noqa: E402
 import bulwark_anim as BA  # noqa: E402
-from hopper_anim import k, R, P, S, snd, const  # noqa: E402
+from hopper_anim import k, R, P, snd, const  # noqa: E402
 
 BA.use_frame(G)
 J = G.SEAT_Y

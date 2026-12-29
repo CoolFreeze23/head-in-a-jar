@@ -14,12 +14,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The copper golem's texture at each stage, found by path, never by a file name of ours: the golem's own renderer
- * names the unaffected sheet (a stand-in golem's {@code getTextureLocation}), and each later stage is whichever of
- * the two namings sits beside it in the loaded resources (26.2's {@code copper_golem_exposed.png}, the supplier's
- * {@code exposed_copper_golem.png}, {@link LookFrames#stageTextures}). The statue is drawn with the same four sheets,
- * so its closed eyes and a Records Clerk's head take the stage's own copper under any resource pack. Found once a
- * resource load.
+ * Resolves all four weathering textures once per resource reload. Ask a stand-in golem's renderer for
+ * the base sheet and probe both stage naming conventions beside it. Statues and clerk heads reuse these
+ * sheets to match the active resource pack.
  */
 public final class CopperTextures {
     private static final Map<ResourceLocation, ResourceLocation[]> STAGES = new HashMap<>();

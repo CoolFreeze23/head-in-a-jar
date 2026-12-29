@@ -5,22 +5,26 @@ import com.coolfreeze23.headinajar.block.JarredHeadBlockEntity;
 import com.coolfreeze23.headinajar.block.PowerBlockEntities;
 import com.coolfreeze23.headinajar.block.SafetyPlacardBlock;
 import com.coolfreeze23.headinajar.block.TreadmillBlock;
+import com.coolfreeze23.headinajar.block.TreadmillBlockEntity;
 import com.coolfreeze23.headinajar.compat.ponder.OrientationPonder.Chapter;
 import com.coolfreeze23.headinajar.compat.ponder.OrientationPonder.Step;
 import com.coolfreeze23.headinajar.machine.MachineLamp;
 import com.coolfreeze23.headinajar.machine.TallMachine;
+import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.foundation.PonderScene;
+import net.createmod.ponder.foundation.element.PonderElementBase;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -42,6 +46,13 @@ import static com.coolfreeze23.headinajar.compat.ponder.OrientationPonder.icon;
 final class ItemScene {
     private ItemScene() {}
 
+    /** Ponder anchors independent panels nine pixels above the requested line on a centred 200 px canvas. */
+    static int captionY(int requested) {
+        var window = Minecraft.getInstance().getWindow();
+        int top = window.getGuiScaledWidth() < 360 ? 62 : 51;
+        return Math.max(requested, top + 9 - Math.floorDiv(window.getGuiScaledHeight() - 200, 2));
+    }
+
     static void show(SceneBuilder scene, SceneBuildingUtil util, String item, Chapter chapter) {
         var icons = chapter.steps().stream().map(Step::icon).toList();
         var actors = new HashMap<String, ElementLink<EntityElement>>();
@@ -56,7 +67,7 @@ final class ItemScene {
         boolean onDeck = item.equals("mecha_plating") || item.equals("assembly_gantry");
         if (large) scale = !onDeck && positions.containsKey("@mech")
                 && LessonActors.height("@mech", item, icons, chapter.links()) < 3 ? .81f : .70f;
-        scene.scaleSceneView(scale);
+        OrientationPonder.frame(scene, scale);
         scene.showBasePlate();
         scene.idle(9);
         // Show the approaching feet on the open side of the wall. Keep the delivery lane
@@ -127,6 +138,8 @@ final class ItemScene {
                     if (first) scene.world().showSection(util.select().fromTo(1, 1, 2, 5, 1, 4), Direction.DOWN);
                     feet = feet.add(0, .5, 0);
                 }
+                // Keep the wide jar's side pipe one pixel forward of the dock's rear column.
+                if (item.equals("charging_dock") && name.equals("@jar")) feet = feet.add(0, 0, -1 / 16d);
                 if (name.equals("@jar") && (item.equals("life_support_jar") || item.equals("compact_life_support_jar")))
                     feet = Vec3.atBottomCenterOf(positions.get("minecraft:crafting_table").above());
                 if (first && name.equals("@mech")) {
@@ -184,7 +197,7 @@ final class ItemScene {
                     section = Workpiece.section(scene, util, item, pos, first);
                 if (first) {
                     if (switch (item) {
-                        case "saline_mixer", "relay_mast", "downsizing_tank", "centrifuge", "tesla_node" -> name.equals(item);
+                        case "saline_mixer", "downsizing_tank", "centrifuge", "tesla_node" -> name.equals(item);
                         case "surgical_wrench" -> name.equals("tesla_node");
                         default -> false;
                     }) {
@@ -198,13 +211,22 @@ final class ItemScene {
                         jar.load(data);
                     });
                 }
+                if (item.equals("relay_mast") && name.equals(item) && step.cue().equals("power")) {
+                    var pile = pos.south();
+                    scene.world().showSection(util.select().fromTo(pile, pile.above()), Direction.DOWN);
+                }
+                if (name.equals("signal_jammer") && step.cue().equals("power"))
+                    beside(scene, util, pos.south(), ModRegistry.GALVANIC_PILE.get().defaultBlockState()
+                            .setValue(MachineLamp.LAMP, MachineLamp.WORK));
+                if (name.equals("treadmill") && step.icon().equals("leyden_jar"))
+                    beside(scene, util, pos.east(), ModRegistry.LEYDEN_JAR.get().defaultBlockState());
                 if (first || step.cue().equals("warn"))
                     scene.overlay().showOutline(tint(step), name, section, first ? 23 : 45);
             }
             if (first) scene.idle(actor ? 8 : 14);
 
             Vec3 target = feet.add(0, Math.min(2.25, height * .65), 0);
-            int ticks = Mth.clamp(55 + step.text().length() * 2 / 3, 86, 112);
+            int ticks = step.durationTicks();
             if (name.equals("@sheep") && (item.equals("collar_thermal_overlay") || item.equals("mecha_thermal_imaging"))) {
                 // Ponder doesn't run the world's entity-outline shader. Trace the animal's
                 // bounds on the scene layer so a viewer can still follow the scan.
@@ -212,27 +234,16 @@ final class ItemScene {
                 scene.overlay().chaseBoundingBoxOutline(PonderPalette.OUTPUT, name, bounds, ticks);
             }
             var caption = scene.overlay().showText(overlayTicks(ticks + 4)).colored(tint(step));
-            if (step.cue().equals("move")) caption.independent(40);
+            if (step.cue().equals("move")) caption.independent(captionY(40));
             else caption.pointAt(target);
             caption.text(step.text());
             var stack = icon(step.icon());
             boolean click = step.cue().equals("use") || step.cue().equals("sneak");
-            boolean emptyHand = switch (name) {
-                // Context icons can stand for an installed module, a form, or an item in the
-                // inventory. A control hint, in contrast, shows exactly what belongs in hand.
-                case "downsizing_tank", "body_locker", "neural_socket", "@shell" -> true;
-                case "safety_placard" -> step.icon().equals("safety_placard");
-                case "jarred_head" -> step.icon().equals("personnel_record");
-                case "minecraft:chest" -> step.icon().equals("manipulator_arm");
-                case "@host", "@mech" -> step.icon().equals("life_support_jar");
-                case "@jar" -> step.icon().equals("head_satchel") && step.cue().equals("use");
-                case "life_support_cradle" -> item.equals("reduced_jar");
-                default -> false;
-            };
             if (click) {
-                Pointing side = item.equals("executive_frame") ? Pointing.RIGHT : Pointing.DOWN;
+                boolean compact = Minecraft.getInstance().getWindow().getGuiScaledHeight() < 280;
+                Pointing side = compact || item.equals("executive_frame") ? Pointing.RIGHT : Pointing.DOWN;
                 var controls = scene.overlay().showControls(target.add(0, .52, 0), side, 58).rightClick();
-                if (!emptyHand) controls.withItem(stack);
+                if (!needsEmptyHand(item, step)) controls.withItem(stack);
                 if (step.cue().equals("sneak")) controls.whileSneaking();
             }
             int stepIndex = i;
@@ -249,12 +260,14 @@ final class ItemScene {
                 var link = actors.get(name);
                 if (step.cue().equals("move"))
                     marks.put(name, LessonMotion.play(scene, link, item, name, feet, positions));
+                if (item.equals("signal_jammer") && name.equals("@player") && step.cue().equals("show"))
+                    station(scene, positions.get("signal_jammer"), true, false, null);
                 if (step.icon().equals("staff_lanyard") && (name.equals("@pig") || name.equals("@worker")) && click)
                     scene.world().modifyEntity(link, e -> ((LessonPig) e).hire(true));
                 if (step.icon().equals("hard_hat") && name.equals("@zombie"))
                     scene.world().modifyEntity(link, e -> ((LivingEntity) e).setItemSlot(EquipmentSlot.HEAD, stack.copy()));
             } else {
-                operate(scene, pos, step, positions);
+                operate(scene, pos, step, positions, marks);
                 // Keep the same host and motion track through storage and retrieval.
                 if (item.equals("body_locker") && name.equals("body_locker") && actors.containsKey("@host"))
                     scene.world().modifyEntity(actors.get("@host"), e -> e.setInvisible(step.cue().equals("use")));
@@ -275,6 +288,20 @@ final class ItemScene {
         scene.markAsFinished();
     }
 
+    /** The caption may describe an installed part or form even when the player clicks empty-handed. */
+    private static boolean needsEmptyHand(String item, Step step) {
+        return switch (step.focus()) {
+            case "downsizing_tank", "body_locker", "neural_socket", "@shell" -> true;
+            case "safety_placard" -> step.icon().equals("safety_placard");
+            case "jarred_head" -> step.icon().equals("personnel_record");
+            case "minecraft:chest" -> step.icon().equals("manipulator_arm");
+            case "@host", "@mech" -> step.icon().equals("life_support_jar");
+            case "@jar" -> step.icon().equals("head_satchel") && step.cue().equals("use");
+            case "life_support_cradle" -> item.equals("reduced_jar");
+            default -> false;
+        };
+    }
+
     private static PonderPalette tint(Step step) {
         return switch (step.cue()) {
             case "warn" -> PonderPalette.RED;
@@ -285,8 +312,27 @@ final class ItemScene {
         };
     }
 
-    private static void operate(SceneBuilder scene, BlockPos pos, Step step, Map<String, BlockPos> positions) {
+    /** These supporting machines extend above the original one-block schematic. */
+    private static void beside(SceneBuilder scene, SceneBuildingUtil util, BlockPos pos, BlockState lower) {
+        scene.addInstruction(s -> {
+            s.getWorld().setBlock(pos, lower, 3);
+            s.getWorld().setBlock(pos.above(), TallMachine.topState(lower), 3);
+        });
+        scene.world().showSection(util.select().fromTo(pos, pos.above()), Direction.DOWN);
+    }
+
+    private static void operate(SceneBuilder scene, BlockPos pos, Step step, Map<String, BlockPos> positions,
+                                Map<String, Vec3> marks) {
         String focus = step.focus();
+        if (focus.startsWith("relay_mast") || focus.equals("signal_jammer")) {
+            boolean second = focus.equals("relay_mast_mk2");
+            boolean active = step.cue().equals("success") || (second && step.cue().equals("power"));
+            BlockPos next = second ? positions.get("relay_mast") : positions.get("relay_mast_mk2");
+            if (second && step.cue().equals("power")) station(scene, next, true, true, pos);
+            if (marks.containsKey("@player")) next = BlockPos.containing(marks.get("@player"));
+            station(scene, pos, active || step.cue().equals("power"), active, next);
+            return;
+        }
         boolean working = step.cue().equals("power") || step.cue().equals("feed");
         if (working || step.cue().equals("success") || step.cue().equals("take")) {
             for (BlockPos p : List.of(pos, pos.above())) scene.world().modifyBlock(p, state -> {
@@ -302,17 +348,8 @@ final class ItemScene {
                     step.cue().equals("use") ? SafetyPlacardBlock.next(SafetyPlacardBlock.notice(state)) : 0), false);
         if (focus.equals("treadmill") && working) {
             for (BlockPos p : List.of(pos, pos.north()))
-                scene.world().modifyBlock(p, state -> state.setValue(TreadmillBlock.RUNNING, true), false);
-        }
-        if (focus.startsWith("relay_mast") || focus.equals("signal_jammer")) {
-            scene.world().modifyBlockEntity(pos, PowerBlockEntities.Station.class, station -> {
-                var state = new CompoundTag();
-                state.putBoolean("on", !step.cue().equals("warn"));
-                state.putBoolean("carry", !focus.equals("signal_jammer"));
-                state.putBoolean("jam", focus.equals("signal_jammer"));
-                state.putLong("aim", positions.getOrDefault("@player", pos.west(4)).asLong());
-                station.readSync(state);
-            });
+                scene.world().modifyBlock(p, state -> state.setValue(TreadmillBlock.RUNNING, true)
+                        .setValue(TreadmillBlock.DIAL, TreadmillBlockEntity.dial(10)), false);
         }
         if (focus.equals("charging_dock") && positions.containsKey("tesla_node#2")) {
             scene.overlay().showBigLine(PonderPalette.OUTPUT, positions.get("tesla_node").above().getCenter(),
@@ -323,11 +360,49 @@ final class ItemScene {
             BlockPos start = positions.get("tesla_node");
             for (var p : List.of(start, pos)) scene.world().modifyBlockEntity(p, PowerBlockEntities.TeslaNode.class, node -> {
                 var state = new CompoundTag();
-                state.putLong(p.equals(start) ? "to" : "from", (p.equals(start) ? pos : start).asLong());
-                state.putBoolean("send", p.equals(start));
+                boolean sender = p.equals(start);
+                state.putLong(sender ? "to" : "from", (sender ? pos : start).asLong());
+                state.putBoolean("send", sender);
                 node.readSync(state);
             });
             scene.overlay().showBigLine(PonderPalette.OUTPUT, start.above().getCenter(), pos.above().getCenter(), 40);
         }
+    }
+
+    /** Mirror Station.kitTick in the schematic. A powered, idle station has a green lamp. */
+    private static void station(SceneBuilder scene, BlockPos pos, boolean powered, boolean active, BlockPos next) {
+        MachineLamp lamp = active ? MachineLamp.WORK : powered ? MachineLamp.READY : MachineLamp.OFF;
+        for (var p : List.of(pos, pos.above()))
+            scene.world().modifyBlock(p, b -> b.hasProperty(MachineLamp.LAMP)
+                    ? b.setValue(MachineLamp.LAMP, lamp) : b, false);
+        scene.addInstruction(s -> {
+            if (!(s.getWorld().getBlockEntity(pos) instanceof PowerBlockEntities.Station station)) return;
+            boolean rise = powered != station.powered();
+            boolean turn = active && !station.carrying();
+            var state = new CompoundTag();
+            state.putBoolean("on", powered);
+            state.putBoolean("carry", active && station.mast());
+            state.putBoolean("jam", active && !station.mast());
+            if (active && station.mast() && next != null) state.putLong("aim", next.asLong());
+            station.readSync(state);
+            if (!station.mast()) return;
+            // Seed the parked bearing so the first real aim swings the dish instead of snapping.
+            if (Float.isNaN(station.yaw)) station.yaw = station.yawFrom = station.yawTo = 0;
+            if (!powered) station.poweredAt = s.getWorld().getGameTime() - 20;
+            if (!rise && !turn) return;
+            // The world clock can be paused. Keep the renderer's native tilt and turn curves
+            // on scene time for their full duration, including the settle after a 180° swing.
+            s.addElement(new PonderElementBase() {
+                int age;
+
+                @Override
+                public void tick(PonderScene scene) {
+                    if (age >= 41) return;
+                    long start = scene.getWorld().getGameTime() - ++age;
+                    if (rise) station.poweredAt = start;
+                    if (turn) station.turnAt = start;
+                }
+            });
+        });
     }
 }

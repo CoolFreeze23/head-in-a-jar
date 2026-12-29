@@ -75,19 +75,19 @@ CORE_LINES = [
      'Precisa de uma esponja seca. A água tem que ir para algum lugar.'),
     (R + 'downsizing.wet_sponge', 'That sponge is full. Dry it first.', 'Essa esponja já está cheia. Seque antes.'),
     (R + 'downsizing.seconded', 'That head is out on secondment. Downsize it when it is back.',
-     'Essa cabeça está cedida. Enxugue quando voltar.'),
+     'Cabeça em destacamento. Enxugue quando voltar.'),
     (R + 'downsizing.no_head', 'Only a head in a jar is downsized. Bring one.', 'Só se enxuga cabeça em pote. Traga uma.'),
     (R + 'saw.reduced_jar', 'Reduced Jars are issued, not filled. Use the Downsizing Tank.',
      'Pote Reduzido é emitido, não enchido. Use o Tanque de Enxugamento.'),
     (R + 'therapy.not_yours', 'That head is not yours to rehydrate. It must ask in person.',
-     'Essa cabeça não é sua para reidratar. Ela tem que pedir pessoalmente.'),
+     'A cabeça não é sua. Ela precisa pedir a reidratação pessoalmente.'),
     (R + 'therapy.full_size', 'That head is already its full size. Therapy is not a perk.',
      'Essa cabeça já está no tamanho original. Terapia não é benefício.'),
     # messages (action bar)
     (M + 'downsizing.admitted', 'Admitted for Downsizing. About a minute. Please remain still.',
      'Internado para Enxugamento. Cerca de um minuto. Favor não se mexer.'),
     (M + 'downsizing.done_self', 'Downsized. Your head is 60% of what it was. Your hat fits loosely.',
-     'Enxugado. Sua cabeça tem 60% do que tinha. O chapéu ficou folgado.'),
+     'Enxugamento feito. Cabeça a 60% do tamanho original. Chapéu folgado.'),
     (M + 'downsizing.done', '%s downsized. Wages unchanged. Saline is not.', '%s enxugado. O salário é o mesmo. O soro, não.'),
     (M + 'downsizing.surplus', 'One module surplus to requirements. Returned to stores.',
      'Um módulo excedente. Devolvido ao almoxarifado.'),
@@ -112,8 +112,8 @@ CORE_LINES = [
     ('memo.headinajar.downsizing',
      'Downsizing. The head is smaller; the company is not. Saline costs are down 40%. Wages are unchanged. '
      'Morale is a separate matter.',
-     'Enxugamento. A empresa enxugou o quadro. Desta vez, literalmente. O soro caiu 40%. O salário é o mesmo. '
-     'O moral é outro assunto.'),
+     'Enxugamento. A empresa enxugou o quadro. Desta vez, literalmente. O gasto com soro caiu 40%. O salário é o '
+     'mesmo. O moral é outro assunto.'),
     # an operator's tools
     ('command.headinajar.downsized', '%s is downsized', '%s foi enxugado'),
     ('command.headinajar.rehydrated', '%s is rehydrated', '%s foi reidratado'),
@@ -148,8 +148,8 @@ def _core(EN, PT, write, shaped):
 TANK_LINES = [
     ('block.headinajar.downsizing_tank', 'Downsizing Tank', 'Tanque de Enxugamento'),
     ('block.headinajar.downsizing_tank.desc',
-     'Draws the water out of a head through a dry sponge. The head comes out at 60% and stays there.',
-     'Tira a água de uma cabeça por uma esponja seca. A cabeça sai com 60% e fica assim.'),
+     'A dry sponge shrinks the head to 60% of its original size until rehydration.',
+     'A esponja seca reduz a cabeça a 60% do tamanho original até a reidratação.'),
     ('block.headinajar.downsizing_tank.desc2',
      'Takes a head in a Life Support or Compact Jar. Undone only by Rehydration at a Life Support Cradle.',
      'Aceita cabeça em Pote de Suporte Vital ou Compacto. Só se desfaz com Reidratação no Berço de Suporte Vital.'),
@@ -189,10 +189,10 @@ TANK_ENTRY = {
          'dois encaixes de módulo (o terceiro volta ao almoxarifado), 600 mB de soro e vidro fino. A gerência não '
          'é enxugada. A Reidratação no Berço de Suporte Vital desfaz.'),
     ]}
-TANK_JEI = ('Downsizes a head in a Life Support or Compact Jar to 60%, through a dry sponge, with Cranial Saline and '
-            'power. A jar on its own uses it to be downsized itself.',
-            'Enxuga para 60% uma cabeça em Pote de Suporte Vital ou Compacto, por uma esponja seca, com Soro Craniano '
-            'e energia. Um pote sozinho usa o Tanque para se enxugar.')
+TANK_JEI = ('With a dry sponge, Cranial Saline and power, the tank shrinks a head in a Life Support Jar or Compact '
+            'Jar to 60% of its original size. In your jar, use the tank to downsize yourself.',
+            'Com esponja seca, Soro Craniano e energia, o tanque reduz a cabeça num Pote de Suporte Vital ou Compacto '
+            'a 60% do tamanho original. No controle do pote, use o tanque para encolher a própria cabeça.')
 
 
 def _merge_values(write, tag, values):

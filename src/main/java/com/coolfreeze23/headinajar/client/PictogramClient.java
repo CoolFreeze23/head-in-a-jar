@@ -27,13 +27,12 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 import org.joml.Vector3f;
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 
 /**
- * The pictures on containers (2.10), drawn: each sherd's own decorated-pot picture, a small clay plaque on the face it
- * was glued to, lit by the block in front of it. What this game knows comes from {@link PictoNet}: a chunk's pictures
- * with the chunk, and each change; they are forgotten with the chunk, the level and the connection.
+ * Draws containers' sherd pictures as clay plaques lit by the block in front of each face.
+ * {@link PictoNet} sends chunk snapshots and individual changes. Unloading the chunk or leaving
+ * the level discards its pictures.
  */
 public final class PictogramClient {
     /** The plaque: a pot side's own shape (14 by 16), at five eighths of the face's height. */
@@ -83,11 +82,10 @@ public final class PictogramClient {
     }
 
     private static void forget(ChunkPos chunk) {
-        Iterator<PictoNet.Entry> it = SHOWN.values().iterator();
-        while (it.hasNext()) {
-            BlockPos p = it.next().pos();
-            if (p.getX() >> 4 == chunk.x && p.getZ() >> 4 == chunk.z) it.remove();
-        }
+        SHOWN.values().removeIf(entry -> {
+            BlockPos pos = entry.pos();
+            return pos.getX() >> 4 == chunk.x && pos.getZ() >> 4 == chunk.z;
+        });
     }
 
     private static void unloaded(ChunkEvent.Unload event) {

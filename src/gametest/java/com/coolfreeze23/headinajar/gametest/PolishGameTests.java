@@ -21,8 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -31,7 +29,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
 
-/** Phase 7, integrations and polish: language parity, advancements, sounds, optional mods absent, the modded genes. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Language parity, advancement triggers, sound registration, optional mod absence and modded genes. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class PolishGameTests {
@@ -39,20 +40,6 @@ public class PolishGameTests {
     private static final List<String> ADVANCEMENTS = List.of("root", "signed", "separated", "link_lost", "botched", "headless_horseman", "periscope", "hosted",
             "synced", "stockroom", "contingency", "out_for_blood", "spliced", "mutated", "synergy", "chimera", "legendary", "assembled", "parachute", "frequent_flyer", "heavy_head",
             "chairman", "staffed", "board_meeting", "brain_trust", "socket_pulse");
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static void give(LivingEntity e, Gene gene) {
         var set = e.getData(ModRegistry.GENES);

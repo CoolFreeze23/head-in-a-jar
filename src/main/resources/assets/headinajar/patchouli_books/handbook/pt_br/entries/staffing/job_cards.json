@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Dê o cartão a alguém ou ponha no Quadro de Tarefas.$(br2)Quem está livre pega o primeiro cartão que sabe fazer com menos gente. Um cartão ocupa oito pessoas. Oito dão um para cada.",
+      "text": "Dê o cartão a um funcionário ou ponha no Quadro de Tarefas.$(br2)Quem está livre pega o primeiro cartão compatível com menos gente. Um cartão ocupa oito. Com oito, cada um pega o seu.",
       "title": "Dar trabalho"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Garimpo$() Marque até 16 × 16 para o farejador cavar.$(br2)$(l)Triagem Terceirizada$() Com Vanilla Backport, o golem de cobre usa a própria mesa.$(br2)Zumbi lê figuras. Marque a Entrega com um caco.",
+      "text": "$(l)Garimpo$() Marque até 16 × 16 para o farejador cavar.$(br2)$(l)Triagem Terceirizada$() Com Vanilla Backport, o golem de cobre usa a própria mesa.$(br2)Zumbi lê figuras. Entrega com caco de cerâmica.",
       "title": "Especialistas"
     },
     {

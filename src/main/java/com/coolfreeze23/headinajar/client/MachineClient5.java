@@ -5,7 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 
-/** The fifth batch's client setup: its renderers, the placard notices' sprite source and the picket signs' (0.7.2). */
+/** Registers Neural Socket and Leech Jar renderers and the placard and picket sign sprite sources. */
 public final class MachineClient5 {
     private MachineClient5() {
     }

@@ -1,5 +1,6 @@
 package com.coolfreeze23.headinajar.mecha;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -7,11 +8,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * What one animated frame brings to the shared animated-mecha code, as data: its clips (name, length, loop), the walk's
- * design speeds (the playback divisors), the build's seat ticks, the bones its effects read, its lamp caps, its
- * locators, how far its drawing reaches past the hitbox, its signature verb on the drive key, and whether it has its
- * own sound set ({@code mecha.<frame>.<name>}, falling back to the shared {@code mecha.<name>}). A new frame is a new
- * entry here plus its model, sheet and clip file; the choosing, drawing and effects code is shared.
+ * Per-frame data for shared animation, rendering and effects. A rig defines clip timing, design speeds,
+ * assembly contacts, attachment points, bounds and the drive action. Frame sounds fall back from {@code
+ * mecha.<frame>.<name>} to {@code mecha.<name>}.
  */
 public final class MechaRig {
     /** A clip of the model: its name, length in ticks, and whether it loops. */
@@ -19,6 +18,25 @@ public final class MechaRig {
         public static Clip of(String name, int length, boolean loop) {
             return new Clip(name, length, loop, loop ? software.bernie.geckolib.animation.RawAnimation.begin().thenLoop(name)
                     : software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold(name));
+        }
+
+        /** Reads the comma-separated "name ticks[L]" entries used by mecha and shell rigs. L marks a loop. */
+        public static Map<String, Clip> parseTable(String table) {
+            Map<String, Clip> clips = new HashMap<>();
+            for (String entry : table.trim().split("\\s*,\\s*")) {
+                String[] fields = entry.split(" ");
+                String name = fields[0];
+                String ticks = fields[1];
+                boolean loop = ticks.endsWith("L");
+                int length = Integer.parseInt(loop ? ticks.substring(0, ticks.length() - 1) : ticks);
+                clips.put(name, of(name, length, loop));
+            }
+            return clips;
+        }
+
+        /** Advance a looping gait by the measured speed relative to its authored speed. */
+        static double advance(double phase, double dt, double speed, double design) {
+            return (phase + dt * Mth.clamp(speed / design, 0.25, 2.5)) % PHASE_WRAP;
         }
 
         /** A tick inside the clip: wrapped for a loop, held just short of the end otherwise. */
@@ -50,7 +68,7 @@ public final class MechaRig {
     public final Object[][] unboardSounds;
     /** This frame has its own sound set ({@code mecha.<id>.<name>}). */
     public final boolean ownSounds;
-    private final Map<String, Clip> clips = new HashMap<>();
+    private final Map<String, Clip> clips;
     public final Map<String, Locator> locators = new HashMap<>();
     /** Whose own sounds a name is looked up in first, in order ({@code mecha.<set>.<name>}), before the shared set. */
     public String[] soundSets;
@@ -88,14 +106,7 @@ public final class MechaRig {
         this.unboardSounds = unboardSounds;
         this.ownSounds = ownSounds;
         this.soundSets = ownSounds ? new String[]{id} : new String[0];
-        // "name length[L]" pairs: L marks a loop
-        for (String entry : clipTable.trim().split("\\s*,\\s*")) {
-            String[] p = entry.split(" ");
-            boolean loop = p[1].endsWith("L");
-            String name = p[0];
-            int length = Integer.parseInt(loop ? p[1].substring(0, p[1].length() - 1) : p[1]);
-            clips.put(name, Clip.of(name, length, loop));
-        }
+        this.clips = Clip.parseTable(clipTable);
         for (Object[] l : locators) this.locators.put((String) l[0], new Locator((String) l[1], new Vec3((double) l[2], (double) l[3], (double) l[4])));
     }
 
@@ -296,14 +307,12 @@ public final class MechaRig {
         COLOSSUS.soundSets = new String[]{"colossus", "bulwark"};
         EXECUTIVE.soundSets = new String[]{"executive", "bulwark"};
         // walk_c carries the hips 4 px (Colossus) and 2 px (Executive) over the rest pose: gathered over 10 ticks, not popped
-        COLOSSUS.roles("walk", "walk_c");
-        EXECUTIVE.roles("walk", "walk_c");
         COLOSSUS.walkBlend = 10;
+        EXECUTIVE.walkBlend = 10;
         // the pilot is the head in the jar: in first person it looks out from the jar's eyes (between the towers; under
         // the Executive's valance), not from a standing player's eye height a block above the lid
         COLOSSUS.firstPersonEye = JAR_EYES;
         EXECUTIVE.firstPersonEye = JAR_EYES;
-        EXECUTIVE.walkBlend = 10;
     }
 
     /**

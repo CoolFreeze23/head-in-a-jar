@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "headinajar:separation_chair",
-      "text": "Face the Pile. Place on the ground at its base or use $(l:headinajar:facilities/sharing_power)other power$(/l)."
+      "text": "Face the Pile. Set the chair beside its base or use $(l:headinajar:facilities/sharing_power)other power$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "Stand where the patient sits. Leave these blocks clear.$(br2)$(li)Above the chair.$(li)Left of the seat and one above that.$(li)In front and two above it.$(li)Front left, one and two blocks up.",
+      "text": "From the seat, keep 8 blocks clear.$(br2)$(li)1 above the seat.$(li)2 on your left, starting at floor level.$(li)3 in front, from the floor up.$(li)Front left, 1 and 2 blocks up.",
       "title": "Room for the tray"
     },
     {
@@ -21,18 +21,18 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Sneak and Use empty-handed to load it standing.$(br2)Use to sit. Hold the sign button for 2 s. Stuck? Hover over it.$(br2)Sneak before 5 s to cancel. Lose 10 kFE, keep the parts.",
+      "text": "Sneak and use the chair empty-handed to load it without sitting.$(br2)Use to sit. Hold the button for 2 s to sign. Stuck? Hover over it.$(br2)Sneak in the first 5 s to cancel. Lose 10 kFE, keep the parts.",
       "title": "Form 27-B"
     },
     {
       "type": "patchouli:text",
-      "text": "After 12 s, check the left tray or an empty Cradle within 3 blocks.$(br2)With a Head Satchel in your inventory, Use your jar to carry it. Select the satchel and Sneak + Use to set it down.",
+      "text": "After 12 s, check the left tray or an empty Cradle within 3 blocks.$(br2)With a Head Satchel in your inventory, press Use on your jar to pick it up. Select the satchel and Sneak + Use to set it down.",
       "title": "Collect your head"
     },
     {
       "type": "patchouli:text",
       "title": "A practice swap",
-      "text": "Stay by the chair. Press $(k:key.headinajar.swap) to reach the jar. Above 20%% signal, press it again to return.$(br2)Carry for range. Dock at home for safety. Pack a $(l:headinajar:getting_home/suture)Suture Kit$(/l)."
+      "text": "Stay by the chair. Press $(k:key.headinajar.swap) to reach the jar. Above 20%% signal, press it again to return.$(br2)Carry your head for range. Dock it at home for safety. Pack a $(l:headinajar:getting_home/suture)Suture Kit$(/l)."
     },
     {
       "type": "patchouli:crafting",

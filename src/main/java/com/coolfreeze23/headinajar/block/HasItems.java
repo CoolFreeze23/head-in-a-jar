@@ -6,7 +6,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public interface HasItems {
     ItemStackHandler items();
 
-    /** Items the machine has taken in but not yet turned into anything; they drop too when it is broken. */
+    /**
+     * Return ingredients already removed from the slots for an unfinished job. These drop with the machine
+     * contents.
+     */
     default java.util.List<net.minecraft.world.item.ItemStack> consumed() {
         return java.util.List.of();
     }

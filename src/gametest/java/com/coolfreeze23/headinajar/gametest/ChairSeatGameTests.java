@@ -22,11 +22,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
-/**
- * Sitting down in the Separation Chair by a click: a click that cannot seat the player says so, a seat left behind by
- * an earlier try never stands in the way, and someone already on one of the company's machines is told to get down.
- * Clicks go through the game's own use path.
- */
+/** Use the normal block interaction to check seating, stale seats and feedback for players already riding. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ChairSeatGameTests {
@@ -80,8 +76,7 @@ public class ChairSeatGameTests {
         h.assertTrue(p.getVehicle() == null, "seated after all");
         h.assertValueEqual(said, "chair.no_seat", "what the click said");
         h.assertTrue(seats(h).isEmpty(), "a seat was left in the chair");
-        h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, p);
     }
 
     /** Ten players in turn, each with an empty seat left in the chair before the click: every one sits, one seat at a time. */
@@ -111,7 +106,6 @@ public class ChairSeatGameTests {
         h.assertValueEqual(Refusals.lastDelivered(p), "chair.riding", "what the click said");
         h.assertTrue(p.getVehicle() == elsewhere, "the click pulled the rider off");
         p.stopRiding();
-        h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, p);
     }
 }

@@ -23,7 +23,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -35,30 +34,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The arm tools at work, through the arm buttons' payload handler: a ray leaves the tool on the arm's own side, not the
- * pilot's eye, and lands where the pilot looks; the Arc Cannon's shot and the Hydraulic Fist's blow wait for their arm
- * clip's contact; the arc jumps two ticks apart; a Tractor Beam's hold is synced to every watcher; each tool is worked
- * with the verb of its kind (a guard jolts when a blow lands on it); a machine below a quarter of its health limps.
+ * Arm input goes through the payload handler. These tests check where each tool aims, when a hit lands
+ * relative to its animation, how watchers see a Tractor Beam hold and when a damaged machine limps.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ArmVerbGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     /** A machine of {@code frame} with these modules (each in the first free slot of its kind), full battery, facing south. */
     private static MechaEntity mecha(GameTestHelper h, MechaFrame frame, BlockPos at, UUID owner, MechaModule... mods) {
@@ -406,17 +392,26 @@ public class ArmVerbGameTests {
      */
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void eachToolIsWorkedByItsKind(GameTestHelper h) {
-        h.assertTrue(HopperAnimation.verb(MechaModule.DRILL) == HopperAnimation.Verb.SPIN, "drill");
-        h.assertTrue(HopperAnimation.verb(MechaModule.CHAINSAW) == HopperAnimation.Verb.SPIN, "chainsaw");
-        h.assertTrue(HopperAnimation.verb(MechaModule.RIVET_GUN) == HopperAnimation.Verb.RECOIL, "rivet gun");
-        h.assertTrue(HopperAnimation.verb(MechaModule.ARC_CANNON) == HopperAnimation.Verb.RECOIL, "arc cannon");
-        h.assertTrue(HopperAnimation.verb(MechaModule.PLASMA_LANCE) == HopperAnimation.Verb.SUSTAIN, "lance");
-        h.assertTrue(HopperAnimation.verb(MechaModule.FLAMETHROWER) == HopperAnimation.Verb.SUSTAIN, "flamethrower");
-        h.assertTrue(HopperAnimation.verb(MechaModule.TRACTOR_BEAM) == HopperAnimation.Verb.SUSTAIN, "tractor");
-        h.assertTrue(HopperAnimation.verb(MechaModule.HYDRAULIC_FIST) == HopperAnimation.Verb.STRIKE, "fist");
-        h.assertTrue(HopperAnimation.verb(MechaModule.HEMO_SYRINGE) == HopperAnimation.Verb.STRIKE, "syringe");
-        h.assertTrue(HopperAnimation.verb(MechaModule.RIOT_SHIELD) == HopperAnimation.Verb.GUARD, "shield");
-        h.assertTrue(HopperAnimation.verb(MechaModule.MANIPULATOR_HAND) == HopperAnimation.Verb.GUARD, "hand");
+        h.assertTrue(HopperAnimation.verb(MechaModule.DRILL) == HopperAnimation.Verb.SPIN, "The drill should spin");
+        h.assertTrue(HopperAnimation.verb(MechaModule.CHAINSAW) == HopperAnimation.Verb.SPIN, "The chainsaw should spin");
+        h.assertTrue(HopperAnimation.verb(MechaModule.RIVET_GUN) == HopperAnimation.Verb.RECOIL,
+                "The rivet gun should recoil");
+        h.assertTrue(HopperAnimation.verb(MechaModule.ARC_CANNON) == HopperAnimation.Verb.RECOIL,
+                "The Arc Cannon should recoil");
+        h.assertTrue(HopperAnimation.verb(MechaModule.PLASMA_LANCE) == HopperAnimation.Verb.SUSTAIN,
+                "The Plasma Lance should sustain its beam");
+        h.assertTrue(HopperAnimation.verb(MechaModule.FLAMETHROWER) == HopperAnimation.Verb.SUSTAIN,
+                "The flamethrower should sustain its flame");
+        h.assertTrue(HopperAnimation.verb(MechaModule.TRACTOR_BEAM) == HopperAnimation.Verb.SUSTAIN,
+                "The Tractor Beam should sustain its hold");
+        h.assertTrue(HopperAnimation.verb(MechaModule.HYDRAULIC_FIST) == HopperAnimation.Verb.STRIKE,
+                "The Hydraulic Fist should strike");
+        h.assertTrue(HopperAnimation.verb(MechaModule.HEMO_SYRINGE) == HopperAnimation.Verb.STRIKE,
+                "The syringe should use the strike animation");
+        h.assertTrue(HopperAnimation.verb(MechaModule.RIOT_SHIELD) == HopperAnimation.Verb.GUARD,
+                "The Riot Shield should guard");
+        h.assertTrue(HopperAnimation.verb(MechaModule.MANIPULATOR_HAND) == HopperAnimation.Verb.GUARD,
+                "The Manipulator Hand should use the guard animation");
         ServerPlayer p = player(h, FLOOR);
         ServerPlayer hitter = player(h, FLOOR.east(3).south(2));
         MechaEntity m = mecha(h, MechaFrame.HOPPER, FLOOR.east(3), p.getUUID(), MechaModule.HYDRAULIC_LEGS, MechaModule.PLASMA_LANCE,

@@ -9,7 +9,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** The workforce on the client: item looks (a Job Card's printed job, the Whistle at the lips), the Time Clock's screen and layers. */
+/**
+ * Registers workforce screens, renderer layers, equipment models and the Job Card and Whistle item
+ * properties.
+ */
 public final class WorkClient {
     private WorkClient() {
     }

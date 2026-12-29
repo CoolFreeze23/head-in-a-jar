@@ -22,19 +22,11 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * 0.8.4, The Copper Workforce. The copper golem, its statue, the copper chest, the shelf and the copper lantern exist
- * only when the supplier registers them, so everything here is keyed to their {@code minecraft:} ids and tags and
- * answers "no" when they are absent: a game without them plays as 0.8.3.
- * <p>
- * The golem's weathering is read without naming the supplier's class:
- * <ul>
- * <li>its stage is vanilla's {@link WeatheringCopper.WeatherState}, a synced value, found among the entity's synced
- * values by its type ({@link #stage}), on either side;</li>
- * <li>its timer is in its save tag (26.2's {@code next_weather_age}: -2 waxed, -1 not yet set, else the game time of the
- * next stage, so an unloaded golem catches up a stage a tick when it is next loaded); read it only now and then
- * ({@link #isWaxed}).</li>
- * </ul>
- * The statue's pose and facing are read from its block state by property name ({@link #pose}), never by the signal.
+ * Find optional copper blocks and entities by their {@code minecraft:} IDs and tags. This keeps the mod loadable
+ * when the supplier is absent.
+ * <p>Read the golem's synced {@link WeatheringCopper.WeatherState} on either side. Checking wax requires the saved
+ * {@code next_weather_age} tag, so do it sparingly. A value of -2 means waxed, -1 means unset and other values
+ * give the game time of the next stage. Read statue pose and facing by block state property name.
  */
 public final class Copper {
     public static final ResourceLocation COPPER_GOLEM = ResourceLocation.withDefaultNamespace("copper_golem");
@@ -68,7 +60,7 @@ public final class Copper {
 
     /** Vanilla's copper golem (never Friends & Foes', which is a different creature with its own rows). */
     public static boolean isGolem(Entity e) {
-        return e != null && COPPER_GOLEM.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));
+        return e != null && isGolemType(e.getType());
     }
 
     /** The copper nugget, when this game has one (1.21.1 does not). */
@@ -136,7 +128,9 @@ public final class Copper {
     public static int statueStage(BlockState state) {
         if (!isStatue(state)) return -1;
         String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return path.contains("oxidized") ? 3 : path.contains("weathered") ? 2 : path.contains("exposed") ? 1 : 0;
+        if (path.contains("oxidized")) return 3;
+        if (path.contains("weathered")) return 2;
+        return path.contains("exposed") ? 1 : 0;
     }
 
     /** Whether a type is vanilla's copper golem (a seated secondee's pay type, a species read from a row). */
@@ -144,8 +138,7 @@ public final class Copper {
         return type != null && COPPER_GOLEM.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type));
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static String valueName(BlockState state, Property p) {
+    private static <T extends Comparable<T>> String valueName(BlockState state, Property<T> p) {
         return p.getName(state.getValue(p));
     }
 }

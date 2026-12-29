@@ -23,7 +23,6 @@ import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -37,12 +36,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 0.7.0, how workers get about (staff/work/Movers): one of each movement family's species reaches a stop 16 blocks away
- * inside its site's box, and the blocks a second each one walks, flies, hops, swims or paddles at (the work table's
- * {@code walk} numbers are tuned from these: about 1.5 to 2.5, horses a quarter more; nobody sprints).
+ * Checks worker movement within a site, including paths to stops 16 blocks away, obstacles and random targets.
+ * Timed trips target 1.5 to 2.5 blocks per second, with both limits raised by a quarter for horses.
+ * Each bound has a tolerance of 0.05 blocks per second.
  * <p>
- * {@code site34}: 34 x 18 x 34, dirt under a grass floor; the grass top is helper y 5 (a mob stands at y 5), a clock at
- * (17, 5, 17) has its whole 33 x 33 box inside. The stops are chests at x 25, the workers start at x 9.
+ * On {@code site34} the workers stand at helper y 5. The clock at (17, 5, 17) keeps its full 33 by 33
+ * site inside the template. The standard lanes run from x 9 to chests at x 25.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -53,16 +52,11 @@ public class StaffMoverGameTests {
     static final double SLOWEST = 1.5, FASTEST = 2.5, HORSE = 1.25;
 
     static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
-        p.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        p.moveTo(v.x, v.y, v.z, 0, 0);
-        return p;
+        return TestPlayers.protectedPlayer(h, at);
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     /** The box of a site whose clock stands at {@code clock} (helper coordinates). */
@@ -111,8 +105,8 @@ public class StaffMoverGameTests {
     }
 
     /**
-     * Asks for each trip every tick (as a job asks every think; the ration holds it to one plan a 40 ticks) until every
-     * worker is at its stop, then (when {@code timed}) checks each one's blocks a second against the aim.
+     * Request each unfinished trip every tick. The path planner still limits how often it replans.
+     * Timed trips measure speed from the first successful plan to arrival.
      */
     static void travel(GameTestHelper h, AABB box, List<Trip> trips, boolean timed, ServerPlayer... players) {
         // a piglin measured in the Overworld would zombify on the way (a quirk with tests of its own)

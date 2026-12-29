@@ -8,8 +8,7 @@ Start with a Galvanic Pile. Add charging, saline production and a Cradle when yo
 
 ![The company machines standing in a row by day, the Separation Chair nearest, the rest running away into the distance](../../images/machine_row.png)
 
-Every Noggin & Sons machine is a working machine now: parts that move when it works, sounds of its own (all
-subtitled), and a **lamp** on its front that tells you how it is getting on.
+Check the **lamp** on the front of a Noggin & Sons machine to see what it’s doing. Watch the moving parts or turn on subtitles to identify each machine by sound.
 
 | Lamp | Means |
 |---|---|
@@ -60,7 +59,7 @@ they held is kept.
 
 Face the Pile and place the [chair](chair.md#what-it-needs) on the ground directly in front of its base. Leave room on the patient’s left for the tray. Watch the chair’s power bar. The Pile can read zero while transferring energy.
 
-**In the prerelease**, aim at the ground while holding the chair. A tick beside the bolt confirms contact with the Pile. A red X marks a block to clear.
+Aim at the ground while holding the chair. A tick beside the bolt confirms contact with the Pile. A red X marks a block to clear.
 
 - It burns 20 FE a tick into its own 50,000 FE store, and shares it evenly, up to 1,000 FE a tick each, among the
   machines touching its lower half. **Use** it with an empty hand to see its charge and fuel.
@@ -182,6 +181,7 @@ with a turbine on top.
 - Holds 4,000 mB of water, 4,000 mB of saline and 20,000 FE (up to 1,000 FE a tick). **Use** it to open its screen.
   **Use** a water bucket on it to pour the water in, an empty bucket to take 1,000 mB of saline out. Glass bottles in
   its bottle slot fill at 250 mB each. Pipes put water in and take saline out.
+- Hover over a gauge to read the amount and capacity. When the panel says **Glass bottle in the top right**, add empty bottles there. Collect the filled bottles on the right.
 - Mixing, the caps on the sugar, kelp and redstone canisters lift in turn and drop a dose, the paddle turns and the
   saline bubbles. Bottling, the tap is pulled and saline runs into the bottle. A flag goes up when bottles are ready.
   The tank and the water sight glass show how full they are.

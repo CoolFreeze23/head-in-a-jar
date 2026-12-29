@@ -4,14 +4,12 @@
 
 Use as legendas para distinguir um aviso de sinal de uma máquina que terminou o serviço.
 
-O mod traz sons próprios, e cada um tem legenda em inglês e em português do Brasil. Nenhum pega mais emprestada a legenda
-de outra coisa: onde o mod ainda toca um som do jogo, é sob um nome que diz o que você ouve (nada de abelhas, sinalizadores
-ou bigornas fazendo as vezes). Abaixo, os sons são chamados pelas legendas.
+As legendas abaixo estão disponíveis em português do Brasil e inglês. Mesmo quando a máquina usa um som conhecido do Minecraft, a legenda descreve a ação.
 
-- **A Cadeira de Separação**, em cada etapa da operação, de "Cancela desce" a "Cabeça cai no soro", e a **DOLORES**, que
-  conduz você em voz alta, em inglês ou em português do Brasil (o idioma em que o seu jogo estiver). O paciente a ouve
-  abafada. O volume dela é o controle Voz/Fala em Música e Sons, e `doloresVoice` na configuração do cliente a desliga;
-  as falas dela continuam aparecendo na tela. Um memorando dela chega com "DOLORES manda um memorando".
+**Sons da oficina · 0.8.6.** Repare na batida da lâmina contra o metal, no mergulho da cabeça no soro e nos estalos da solda no Pórtico de Montagem. A mixagem combina gravações, efeitos gerados com o OpenAI Sound e os sons sintetizados originais do mod. [Créditos de som em inglês](../../../src/main/resources/META-INF/WORKSHOP-SOUNDS.txt) · [Voz da DOLORES gerada pelo VoxCPM2 nos dois idiomas (texto em inglês)](../../../tools/voice/README.md)
+
+- **Cadeira de Separação.** Acompanhe a operação de “Cancela desce” até “Cabeça cai no soro”. A legenda “DOLORES manda um memorando” indica que chegou uma mensagem no chat.
+- **DOLORES.** Ela fala em português do Brasil ou inglês, conforme o idioma do jogo. A anestesia abafa a voz dela para o paciente. Ajuste o volume de **Voz/Fala** em **Música e Sons** ou defina `doloresVoice` como `false` na configuração do cliente para manter só o texto.
 - **A vinheta da empresa** ("Vinheta da Noggin & Sons") quando uma operação termina e quando a Impressora de Corpos
   termina um corpo; uma operação malfeita ganha "Vinheta desafina"; e quando o seu pote fica sem carga, só você ouve
   "Vinheta se despede". A "Sineta de balcão toca" depois do corte da serra, de um embalsamamento e de uma sutura.

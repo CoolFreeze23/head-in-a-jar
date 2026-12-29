@@ -21,7 +21,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -32,10 +31,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Living Library: a placed head, or a head at a station, gives one sample a day to the right sampling tool, with no
- * harm done. 70 to 95, or 50 to 75 for a trophy or a head whose bowl is empty. The tool's own range does not apply.
- * Only its employer and those they trust may draw from a head with an employer. Also: the heads near a place, for the
- * desk jobs that look at their neighbours once a day.
+ * The Living Library lets a placed or stationed head give one sample per day. An employed head accepts draws only
+ * from its employer or trusted players. Quality ranges from 70 to 95, or 50 to 75 for a trophy or a head with an
+ * empty bowl, regardless of the sampling tool. Desk jobs also use this class to find nearby heads.
  */
 public final class HeadDonor {
     public static final int MIN = 70, MAX = 95, HUNGRY = 20, BANK = 7;
@@ -94,6 +92,15 @@ public final class HeadDonor {
         return f == null || f.employer == null || com.coolfreeze23.headinajar.form.HeadRegistry.get(player).trusts(f.employer, player);
     }
 
+    private static boolean refuseDraw(ServerPlayer player, Refuser refuser, StaffFile file,
+                                      GeneticsItems.SyringeItem tool, EntityType<?> type) {
+        if (!mayDraw(player, file)) {
+            Refusals.deny(player, refuser, "staff.not_yours", Staff.name(file), Staff.employer(file));
+            return true;
+        }
+        return wrongTool(player, tool, type) != null && toolRefused(player, refuser);
+    }
+
     /** The sample, the tool's wear, the jab, and the counts every draw keeps (Out for Blood). */
     private static void take(ServerPlayer player, ItemStack tool, InteractionHand hand, EntityType<?> type, int quality, BlockPos at,
                              net.minecraft.nbt.CompoundTag creature) {
@@ -120,11 +127,7 @@ public final class HeadDonor {
         EntityType<?> type = head.entityType();
         Refuser refuser = Refuser.at(head);
         StaffFile f = head.staff();
-        if (!mayDraw(player, f)) {
-            Refusals.deny(player, refuser, "staff.not_yours", Staff.name(f), Staff.employer(f));
-            return true;
-        }
-        if (wrongTool(player, tool, type) != null) return toolRefused(player, refuser);
+        if (refuseDraw(player, refuser, f, tool, type)) return true;
         long day = Staff.day(level);
         if (head.libraryDay == day) {
             Refusals.deny(player, refuser, "library.rested");
@@ -164,11 +167,7 @@ public final class HeadDonor {
         if (type == null) return false;
         Refuser refuser = Refuser.at(station);
         StaffFile f = Staff.of(head);
-        if (!mayDraw(player, f)) {
-            Refusals.deny(player, refuser, "staff.not_yours", Staff.name(f), Staff.employer(f));
-            return true;
-        }
-        if (wrongTool(player, tool, type) != null) return toolRefused(player, refuser);
+        if (refuseDraw(player, refuser, f, tool, type)) return true;
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
         if (day(head) == day) {
@@ -204,11 +203,7 @@ public final class HeadDonor {
         if (type == null) return false;
         Refuser refuser = Refuser.at(host);
         StaffFile f = Staff.of(host);
-        if (!mayDraw(player, f)) {
-            Refusals.deny(player, refuser, "staff.not_yours", Staff.name(f), Staff.employer(f));
-            return true;
-        }
-        if (wrongTool(player, tool, type) != null) return toolRefused(player, refuser);
+        if (refuseDraw(player, refuser, f, tool, type)) return true;
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
         if (day(head) == day) {
@@ -231,7 +226,8 @@ public final class HeadDonor {
         ServerLevel level = player.serverLevel();
         long day = Staff.day(level);
         boolean any = false;
-        String refused = null;
+        boolean denied = false;
+        EntityType<?> wrongToolFor = null;
         for (int i = 0; i < CerebralArrayBlockEntity.HEAD_SLOTS; i++) {
             ItemStack head = array.items.getStackInSlot(i);
             if (!head.is(ModRegistry.JARRED_HEAD.get())) continue;
@@ -241,14 +237,14 @@ public final class HeadDonor {
             if (day(head) == day) continue;
             StaffFile f = Staff.of(head);
             if (!mayDraw(player, f)) {
-                refused = "not_yours";
+                denied = true;
                 continue;
             }
             // the wrong tool for this director: the next one may take it (the line says what this one needs)
             BloodType blood = BloodType.of(type);
             boolean right = tool.kind().draws(blood);
             if (!right || type.is(BloodType.THICK_HIDE) && !tool.bosses()) {
-                if (refused == null) refused = "tool:" + i;
+                if (wrongToolFor == null) wrongToolFor = type;
                 continue;
             }
             drawStation(player, stack, hand, array, head, type, day);
@@ -256,9 +252,10 @@ public final class HeadDonor {
         }
         Refuser refuser = Refuser.at(array);
         if (!any) return false;
-        if (refused == null) Refusals.deny(player, refuser, "library.board_rested");
-        else if (refused.equals("not_yours")) Refusals.deny(player, refuser, "library.board_not_yours");
-        else if (wrongTool(player, tool, JarredHeadItem.type(array.items.getStackInSlot(Integer.parseInt(refused.substring(5))))) != null) toolRefused(player, refuser);
+        // A permission refusal takes priority over the first mismatched tool.
+        if (denied) Refusals.deny(player, refuser, "library.board_not_yours");
+        else if (wrongToolFor == null) Refusals.deny(player, refuser, "library.board_rested");
+        else if (wrongTool(player, tool, wrongToolFor) != null) toolRefused(player, refuser);
         return true;
     }
 

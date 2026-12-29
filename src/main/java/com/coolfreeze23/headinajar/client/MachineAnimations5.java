@@ -7,7 +7,7 @@ import com.coolfreeze23.headinajar.machine.KitController.Choice;
 import com.coolfreeze23.headinajar.machine.MachineKit;
 import software.bernie.geckolib.animation.AnimatableManager;
 
-/** The fifth batch's clips and when they play (the rules of {@link MachineAnimations}). */
+/** Selects Neural Socket and Leech Jar clips using the timing rules in {@link MachineAnimations}. */
 public final class MachineAnimations5 {
     private MachineAnimations5() {
     }

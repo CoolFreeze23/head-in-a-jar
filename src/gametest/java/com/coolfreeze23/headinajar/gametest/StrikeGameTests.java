@@ -70,6 +70,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * The Strike (0.7.2): Interns never strike; a strike starts at dawn by low morale or by unpaid dawns, never in the first
  * week, never with {@code staff.strikes} or {@code staff.morale} off, never in the cool-down; the Board's honest
@@ -110,11 +112,6 @@ public class StrikeGameTests {
 
     private static ServerPlayer boss(GameTestHelper h, BlockPos at) {
         return TestPlayers.at(h, "picket", at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** A Time Clock facing south owned by {@code owner}, off shift, its strike rules reading day 20. */

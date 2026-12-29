@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
@@ -132,10 +133,7 @@ public final class HeadSpeak {
         return complaint(type, null, random);
     }
 
-    /**
-     * As above, for a head in this jar: 0.8.4, a downsized head has one complaint more, "I used to be bigger than this."
-     * (a full-size head draws as it always did).
-     */
+    /** A reduced head can complain about its size. Giants also get a separate chance to complain about intake. */
     public static Component[] complaint(EntityType<?> type, String jar, net.minecraft.util.RandomSource random) {
         if (com.coolfreeze23.headinajar.form.Downsizing.reduced(jar) && random.nextInt(COMPLAINTS.size() + 1) == COMPLAINTS.size()) {
             return new Component[]{noise(type), Component.translatable("staff.headinajar.complaint.downsized")};
@@ -145,8 +143,7 @@ public final class HeadSpeak {
             return new Component[]{noise(type), Component.translatable("staff.headinajar.complaint.intake")};
         }
         String id = COMPLAINTS.get(random.nextInt(COMPLAINTS.size()));
-        String key = StaffTable.lines(type, "complaint." + id) > 0 ? "complaint.headinajar." + path(type) + "." + id : "staff.headinajar.complaint." + id;
-        return new Component[]{noise(type), Component.translatable(key)};
+        return complaintLine(type, id);
     }
 
     /** 0.8.4: the complaint about automation, made by staff who can see a copper golem at work ({@code staff.headinajar.complaint.<id>}). */
@@ -160,12 +157,17 @@ public final class HeadSpeak {
         return complaint(type, null, random, automation);
     }
 
-    /** As above, for a head in this jar (a downsized head's own complaint among the others). */
+    /** Use the jar-specific complaints when the head skips the automation line. */
     public static Component[] complaint(EntityType<?> type, String jar, net.minecraft.util.RandomSource random, boolean automation) {
         boolean golem = com.coolfreeze23.headinajar.copper.Copper.COPPER_GOLEM.equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type));
         if (!automation || golem || random.nextInt(3) != 0) return complaint(type, jar, random);
-        String key = StaffTable.lines(type, "complaint." + AUTOMATION) > 0 ? "complaint.headinajar." + path(type) + "." + AUTOMATION
-                : "staff.headinajar.complaint." + AUTOMATION;
+        return complaintLine(type, AUTOMATION);
+    }
+
+    private static Component[] complaintLine(EntityType<?> type, String id) {
+        String key = StaffTable.lines(type, "complaint." + id) > 0
+                ? "complaint.headinajar." + path(type) + "." + id
+                : "staff.headinajar.complaint." + id;
         return new Component[]{noise(type), Component.translatable(key)};
     }
 
@@ -178,8 +180,10 @@ public final class HeadSpeak {
         return new Component[]{Component.translatable("goodbye.headinajar.default"), null};
     }
 
-    /** The goodbyes floating where a plinth stood, and when each goes (server). */
-    private static final java.util.List<Object[]> GOODBYES = new java.util.ArrayList<>();
+    private record Goodbye(Entity display, long expiresAt) {
+    }
+
+    private static final java.util.List<Goodbye> GOODBYES = new java.util.ArrayList<>();
     public static final String GOODBYE_TAG = "headinajar_goodbye";
 
     /**
@@ -201,12 +205,12 @@ public final class HeadSpeak {
         tags.add(net.minecraft.nbt.StringTag.valueOf(GOODBYE_TAG));
         tag.put("Tags", tags);
         var at = net.minecraft.world.phys.Vec3.atBottomCenterOf(pos).add(0, JarredHeadBlockEntity.SAY_HEIGHT, 0);
-        net.minecraft.world.entity.Entity e = EntityType.loadEntityRecursive(tag, level, en -> {
+        Entity e = EntityType.loadEntityRecursive(tag, level, en -> {
             en.moveTo(at.x, at.y, at.z, 0, 0);
             return en;
         });
         if (e == null || !level.addFreshEntity(e)) return;
-        GOODBYES.add(new Object[]{e, level.getGameTime() + JarredHeadBlockEntity.SAY_TICKS});
+        GOODBYES.add(new Goodbye(e, level.getGameTime() + JarredHeadBlockEntity.SAY_TICKS));
     }
 
     /** Server, each tick: goodbyes whose five seconds are up go. */
@@ -214,9 +218,9 @@ public final class HeadSpeak {
         if (GOODBYES.isEmpty()) return;
         long now = level.getGameTime();
         GOODBYES.removeIf(g -> {
-            net.minecraft.world.entity.Entity e = (net.minecraft.world.entity.Entity) g[0];
+            Entity e = g.display();
             if (e.level() != level) return false;
-            if (now < (long) g[1] && !e.isRemoved()) return false;
+            if (now < g.expiresAt() && !e.isRemoved()) return false;
             e.discard();
             return true;
         });

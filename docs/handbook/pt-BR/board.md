@@ -14,14 +14,11 @@ para retirá-la.
 
 ![Um Pedestal de Torreta segurando o pote de uma cabeça de blaze na sua morsa de latão gira até um zumbi a nove blocos e atira; as bolas de fogo fazem um arco, o zumbi pega fogo e cai](../../images/turret_vise.gif)
 
-*Um Pedestal de Torreta girando para um zumbi: encaixe uma cabeça de criatura no pote e dê energia.*
+*O Pedestal de Torreta gira na direção de um zumbi. Encaixe uma Cabeça no Pote no pedestal e ligue a energia.*
 
-**Pedestal de Torreta:** um funil entre duas lingotes de ouro, um ejetor entre Lingotes de Aço Cirúrgico, redstone
-embaixo entre mais dois lingotes. Um suporte de canhão de latão, com dois blocos de altura.
+O **Pedestal de Torreta** tem dois blocos de altura. Na fileira de cima, coloque um funil entre dois lingotes de ouro. No meio, ponha um ejetor entre dois Lingotes de Aço Cirúrgico. Embaixo, coloque redstone entre mais dois Lingotes de Aço Cirúrgico.
 
-Encaixe uma cabeça de criatura no pote e o pedestal guarda 16 blocos em volta do jeito que aquela criatura lutava.
-Funciona com FE: 1 FE/t enquanto vigia, 10 FE/t enquanto tem um alvo. Comporta 40.000 FE (até 2.000 FE por tick). Sem
-cabeça, não consome nada.
+Instale uma **Cabeça no Pote** no pedestal para vigiar um raio de 16 blocos. A cabeça usa os ataques da criatura. O pedestal consome **1 FE/t** em vigília e **10 FE/t** enquanto tem um alvo. Retire a cabeça para interromper o consumo. O pedestal armazena 40.000 FE e recebe até 2.000 FE por tique.
 
 
 | Cabeça | Ataque | A cada |
@@ -145,8 +142,8 @@ só: deixa a Cabeça de Dragão assumir a presidência.
 
 *Um aldeão no seu Suporte de Funcionário pega o telefone para reclamar.*
 
-**Suporte de Funcionário:** quatro Lingotes de Aço Cirúrgico e duas lingotes de ferro: um lingote de aço em cada canto
-de cima, uma lingote de ferro entre dois de aço na fileira do meio, uma lingote de ferro embaixo, no centro. Uma baia
+**Suporte de Funcionário:** quatro Lingotes de Aço Cirúrgico e dois lingotes de ferro: um lingote de aço em cada canto
+de cima, um lingote de ferro entre dois de aço na fileira do meio, um lingote de ferro embaixo, no centro. Uma baia
 de dois blocos de altura: mesa, divisória, telefone, carimbo e luminária, o aldeão no pote de verdade. Precisa do
 bloco de cima livre: "Sem espaço acima. Precisa de dois blocos de altura."
 

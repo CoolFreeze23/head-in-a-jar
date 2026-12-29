@@ -21,7 +21,6 @@ Value plan:
   winding shows; four green eyes on a dark visor and two amber reflectors in the glowmask.
 """
 import argparse
-import math
 import os
 import sys
 

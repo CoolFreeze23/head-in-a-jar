@@ -65,8 +65,7 @@ D = 'dolores.headinajar.pairing.'
 MAIL_LINES = [
     (MEMO + 'copper_hire', 'You have hired a copper golem. It sorts for a living and asks for one copper nugget a day. '
      'Please do not tell the others what it costs.',
-     'Você contratou um golem de cobre. Ele organiza por profissão e pede uma pepita de cobre por dia. '
-     'Por favor, não conte aos outros quanto ele custa.'),
+     'Você contratou um golem de cobre. Ele vive de fazer triagem e pede uma pepita de cobre por dia. Não conte aos outros quanto ele custa.'),
     # the Home Desk (copper/Mailroom), said over the golem at hire
     (S + 'say.copper.desk', '"Tink." (HR translates: "My desk is the copper chest at %s, %s, %s.")',
      '"Tim." (O RH traduz: "Minha mesa é o baú de cobre em %s, %s, %s.")'),
@@ -83,20 +82,18 @@ MAIL_LINES = [
      '"Clom." (O RH traduz: "Eu cheguei antes dos baús.")'),
     # Contract Sorting (staff/work/jobs/ContractSorting): its name, its line on the order screen, and the refusals
     (S + 'job.contract_sorting', 'Contract Sorting', 'Triagem Terceirizada'),
-    ('gui.headinajar.clipboard.job.contract_sorting', 'Copper golems only. Copper chests in, chests out: same item, '
-     'else an empty chest. Free. Please keep this from the Librarians.',
-     'Só golens de cobre. Baús de cobre entram, baús saem: mesmo item, senão baú vazio. De graça. Não contem aos '
-     'Bibliotecários.'),
+    ('gui.headinajar.clipboard.job.contract_sorting', "Copper golems sort from copper chests into a chest with the same item or an empty one. Free. Don't tell the Librarians.",
+     'Golens de cobre tiram do baú de cobre e levam a outro com o mesmo item ou vazio. De graça. Não contem aos Bibliotecários.'),
     (R + 'card.contract_sorting', '%s cannot sort by looking. It needs labels.',
-     '%s não sabe triar só de olhar. Precisa de etiquetas.'),
+     '%s não sabe separar só de olhar. Precisa de etiquetas.'),
     (R + 'copper.contract.absent', 'Contract Sorting needs copper golems. This company has never met one.',
      'A Triagem Terceirizada exige golens de cobre. A empresa nunca viu um.'),
-    (R + 'copper.contract.no_drop_off', 'Contract Sorting needs a chest to deliver to. Sneak + Use one.',
-     'A Triagem Terceirizada precisa de um baú de entrega. Agache + Use num.'),
+    (R + 'copper.contract.no_drop_off', 'Sneak and use a chest to mark a Contract Sorting Drop-Off.',
+     'Agache e use um baú para marcar a Entrega da Triagem Terceirizada.'),
     (R + 'copper.contract.chests', 'Contract Sorting delivers to chests. The golem is very clear on this.',
      'A Triagem Terceirizada entrega em baús. O golem foi bem claro nisso.'),
-    (R + 'copper.contract.copper', 'The in-tray is copper. The golems will not look anywhere else.',
-     'A caixa de entrada é de cobre. Os golens não olham em outro lugar.'),
+    (R + 'copper.contract.copper', 'Pick-Ups must be copper chests. The golems won\'t look elsewhere.',
+     'Só vale baú de cobre para Coleta. Os golens não olham em outro lugar.'),
     (R + 'copper.contract.nobody', 'Contract Sorting is for copper golems. This site has none.',
      'A Triagem Terceirizada é para golens de cobre. Este local não tem nenhum.'),
     (S + 'say.copper.nowhere', '"Tonk." (HR translates: "There is no chest for this. There should be one.")',
@@ -105,7 +102,7 @@ MAIL_LINES = [
      'Nenhuma caixa de entrada de cobre aqui. Não olho em outro lugar.'),
     # the antenna: the Hard Hat drilled, and one thing on it at a time
     (M + 'copper.drilled', 'Policy 4.1 now covers antennae. Facilities drilled a hole.',
-     'A Norma 4.1 agora cobre antenas. A Manutenção fez um furo.'),
+     'A Norma 4.1 agora cobre antenas. O setor de Instalações fez um furo.'),
     (R + 'copper.antenna_taken', 'One thing on the antenna at a time. Policy 4.1, as amended.',
      'Uma coisa por vez na antena. Norma 4.1, com emendas.'),
     # the Poppy Commendation (copper/Commendation)
@@ -316,14 +313,13 @@ def _clerk(EN, PT, write, shaped):
 ARCHIVE_LINES = [
     (MEMO + 'on_leave', '%s has been placed on leave. On leave, staff cost nothing and do nothing. '
      'It is the most efficient they will ever be.',
-     '%s foi colocado de licença. De licença, o funcionário não custa nada e não faz nada. '
-     'É o mais eficiente que ele jamais será.'),
+     '%s entrou de licença. De licença, o funcionário não custa nada e não faz nada. É o auge da eficiência.'),
 ]
 ARCHIVE_LINES += [
     (M + 'archive.shelved', 'On leave: %s. Ring again when it is back at its desk.',
      'De licença: %s. Toque de novo quando voltar à mesa.'),
     (M + 'archive.board', '%s is on leave. The Board would like it back.',
-     '%s está de licença. A Diretoria quer de volta.'),
+     '%s está de licença. O Conselho pede a volta.'),
     (M + 'archive.back', '%s is back from leave. It picks up where it left off.',
      '%s voltou da licença. Continua de onde parou.'),
     (R + 'archive.no_lunch', 'Heads on leave do not take lunch. HR checked.',
@@ -500,11 +496,11 @@ UNION_LINES = [
      'Antiferrugem é benefício, não acordo.'),
     # the advancements
     (A + 'efficiency_savings.title', 'Efficiency Savings', 'Ganhos de Eficiência'),
-    (A + 'efficiency_savings.description', 'Have a Time and Motion Study find the copper golems ahead',
-     'Tenha um Estudo de Tempos e Movimentos com os golens de cobre na frente'),
+    (A + 'efficiency_savings.description', 'Have copper golems move more items than staff in a Time and Motion Study',
+     'Faça os golens de cobre moverem mais itens que a equipe no Estudo de Tempos e Movimentos'),
     (A + 'crossing_the_line.title', 'Crossing the Line', 'Furando o Piquete'),
-    (A + 'crossing_the_line.description', 'Have a strike name a copper golem that would not stop working',
-     'Tenha uma greve apontando um golem de cobre que não parava de trabalhar'),
+    (A + 'crossing_the_line.description', 'Have strikers name a copper golem that kept working during the strike',
+     'Faça os grevistas apontarem um golem de cobre que continuou trabalhando durante a greve'),
     (A + 'closed_shop.title', 'Closed Shop', 'Todo Mundo Sindicalizado'),
     (A + 'closed_shop.description', 'Settle a strike after hiring the copper golem it named',
      'Encerre uma greve depois de contratar o golem de cobre que ela apontou'),
@@ -582,7 +578,7 @@ RETIRE_LINES = [
      'a estátua tira uma pepita de cobre de pensão da Gaveta de Pagamento a cada amanhecer, e um machado a traz de volta.'),
     # Rust-Proofing
     (R + 'rust_proofing.already', '%s is already rust-proofed. Benefits do not stack.',
-     '%s já é à prova de ferrugem. O pacote não acumula.'),
+     '%s já tem antiferrugem. Benefícios não se acumulam.'),
     (R + 'rust_proofing.nothing_to_scrape', '%s is as fresh as copper gets. Nothing to scrape but morale.',
      '%s está novinho em folha. Só daria para raspar o moral.'),
     (M + 'rust_proofing.enrolled', '%s is enrolled in Rust-Proofing. +10 morale. It will never retire.',
@@ -592,7 +588,7 @@ RETIRE_LINES = [
     (M + 'rust_proofing.exfoliated', '%s has been exfoliated. -5 morale. Nobody asked for the spa day.',
      '%s foi esfoliado. -5 de moral. Ninguém pediu o dia de spa.'),
     (S + 'history.rust_proofed', 'Enrolled in Rust-Proofing, day %s.', 'Entrou no plano Antiferrugem no dia %s.'),
-    (S + 'history.rust_proofing_withdrawn', 'Rust-Proofing withdrawn, day %s.', 'Proteção contra ferrugem retirada no dia %s.'),
+    (S + 'history.rust_proofing_withdrawn', 'Rust-Proofing withdrawn, day %s.', 'Saiu do plano Antiferrugem no dia %s.'),
     ('jade.headinajar.rust_proofed', 'Benefits: rust-proofing', 'Benefícios: proteção contra ferrugem'),
     # Retirement
     (S + 'history.retired', 'Retired, day %s. Became a statue of itself.', 'Aposentou-se no dia %s. Virou uma estátua de si mesmo.'),
@@ -607,8 +603,8 @@ RETIRE_LINES = [
     ('item.headinajar.long_service_certificate.record', 'No. %s · %s · %s · day %s', 'Nº %s · %s · %s · dia %s'),
     (R + 'lanyard.retired', '%s is retired. An axe will bring it back; HR will not.',
      '%s está aposentado. Um machado o traz de volta; o RH, não.'),
-    (R + 'retired.let_go', '%s is retired, not employed. Again to forget it: the pension stops.',
-     '%s está aposentado. De novo para esquecê-lo: a pensão acaba.'),
+    (R + 'retired.let_go', '%s retired. Repeat within 10 s to erase file and end pension.',
+     '%s se aposentou. Repita em até 10 s para excluir ficha e pensão.'),
     (M + 'retirement.recalled', '%s is back from retirement. 30 morale. Its file was kept warm.',
      '%s voltou da aposentadoria. 30 de moral. A ficha ficou guardada.'),
     (M + 'retirement.forgotten', '%s is forgotten. The pension stops; the badge goes back to HR.',
@@ -671,14 +667,15 @@ def _retire(EN, PT, write, shaped):
 # ---------------------------------------------------------------------------------------------------------------
 # MASCOT (4.7).
 MASCOT_LINES = [
-    (MEMO + 'mascot', 'Morale is set by the statue. Please do not move the statue. The statue nearest a Time Clock (within 4) '
-     'sets the week at dawn by its pose: standing, business as usual; running, Crunch Week; sitting, Wellness Week; '
-     'star, Celebration. Sneak with the Clipboard on it to name an Employee of the Month.',
-     'O moral é definido pela estátua. Por favor, não mexa na estátua. A estátua mais perto de um Relógio de Ponto (até 4) '
-     'define a semana ao amanhecer pela pose: em pé, expediente normal; correndo, Semana da Correria; sentada, Semana do '
-     'Bem-Estar; estrela, Celebração. Agachado com a Prancheta nela, nomeie um Funcionário do Mês.'),
-    (R + 'mascot.not_mascot', "That statue is not this site's Mascot. Only the one nearest the clock is.",
-     'Essa estátua não é o Mascote do local. Só a mais perto do relógio é.'),
+    (MEMO + 'mascot', 'The statue sets morale. Please do not move the statue. At dawn the nearest statue within 4 blocks of a Time '
+     'Clock sets the week. Standing means business as usual, running means Crunch Week, sitting means Wellness Week '
+     'and a star means Celebration. Sneak and use the Clipboard on it to name an Employee of the Month.',
+     'A estátua define o moral. Por favor, não mexa na estátua. Ao amanhecer, a estátua mais próxima do Relógio de '
+     'Ponto, num raio de 4 blocos, define a semana. Em pé, expediente normal. Correndo, Semana da Correria. Sentada, '
+     'Semana do Bem-Estar. Em estrela, Celebração. Para nomear um Funcionário do Mês, agache e use a Prancheta na '
+     'estátua.'),
+    (R + 'mascot.not_mascot', "Only the statue nearest the clock is this site's Mascot.",
+     'Só a estátua mais perto do relógio é o Mascote do local.'),
     (R + 'mascot.nobody', 'Nobody on the roster to honour. The Mascot waits.',
      'Ninguém na lista para homenagear. O Mascote espera.'),
     (R + 'mascot.striker', 'Everyone is on strike, %s included. Strikers are not eligible.',
@@ -689,12 +686,12 @@ MASCOT_LINES = [
      'Funcionário do Mês: vago. O moral respira aliviado.'),
     (S + 'mascot.week.standing', 'The Mascot by the clock at %s %s %s stands. Business as usual.',
      'O Mascote do relógio em %s %s %s está em pé. Expediente normal.'),
-    (S + 'mascot.week.sitting', 'The Mascot by the clock at %s %s %s sits. Wellness Week: +2 a dawn, a tenth slower.',
-     'O Mascote do relógio em %s %s %s sentou. Semana do Bem-Estar: +2 por dia, um décimo mais lento.'),
-    (S + 'mascot.week.running', 'The Mascot by the clock at %s %s %s runs. Crunch Week: a tenth faster, -2 a dawn.',
-     'O Mascote do relógio em %s %s %s corre. Semana da Correria: um décimo mais rápido, -2 por dia.'),
-    (S + 'mascot.week.star', 'The Mascot by the clock at %s %s %s is a star. Celebration: no strikes; wages raffled.',
-     'O Mascote do relógio em %s %s %s é estrela. Celebração: sem greves; salários rifados.'),
+    (S + 'mascot.week.sitting', 'The Mascot by the clock at %s %s %s sits. Wellness Week: +2 morale each dawn, a tenth slower.',
+     'O Mascote do relógio em %s %s %s se sentou. Semana do Bem-Estar: +2 de moral ao amanhecer, um décimo mais devagar.'),
+    (S + 'mascot.week.running', 'The Mascot by the clock at %s %s %s runs. Crunch Week: a tenth faster, -2 morale each dawn.',
+     'O Mascote do relógio em %s %s %s corre. Semana da Correria: um décimo mais depressa, -2 de moral ao amanhecer.'),
+    (S + 'mascot.week.star', 'The Mascot by the clock at %s %s %s is a star. Celebration: no new strikes. The raffle costs one extra item per wage.',
+     'O Mascote do relógio em %s %s %s é uma estrela. Celebração: sem novas greves. A rifa custa um item a mais por salário.'),
     (S + 'say.employee_again', '%s again.', '%s de novo.'),
     ('jade.headinajar.mascot', 'Mascot: %s', 'Mascote: %s'),
     ('jade.headinajar.mascot.week.standing', 'business as usual', 'expediente normal'),

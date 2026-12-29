@@ -8,8 +8,7 @@ import net.minecraft.world.entity.Mob;
 import java.util.UUID;
 
 /**
- * What the company hears when a sniffer's nose finds trouble, from any post (the Turret Pedestal, Security, a seconded
- * head): the first-find memo and the advancement for a hostile it could not see.
+ * Share Nose for Trouble reports across the Turret Pedestal, Security and seconded heads.
  */
 public final class NoseReports {
     private NoseReports() {
@@ -21,9 +20,8 @@ public final class NoseReports {
     private static final java.util.List<String> FOUND = new java.util.ArrayList<>();
 
     /**
-     * A sniffer working for {@code employer} has smelt {@code target}; {@code unseen} when it had no line of sight to
-     * it (behind a wall, or invisible). For an unseen find its employer, when online, has the memo (once ever) and the
-     * advancement Nose for Trouble; a find it could see is any Lookout's, and says nothing new.
+     * Record only hostiles found through a wall or while invisible. An online employer
+     * receives the advancement and a one-time memo.
      */
     public static void reported(ServerLevel level, UUID employer, Mob target, boolean unseen) {
         if (!unseen || employer == null || target == null || level.getServer() == null) return;

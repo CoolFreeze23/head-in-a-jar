@@ -7,7 +7,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -15,10 +14,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 /**
- * A species print in the Body Printer's vat: a client-only stand-in of the template's species, drawn by its own renderer
- * (so it is the vanilla model, or whatever a resource pack makes of it), headless as a host is. As for the own-body
- * print it takes shape under the print bar in the base material, develops from the top down, then walks out through
- * the door; the real host steps out where it stops.
+ * Draws a client-only stand-in for the template species with its own renderer and the host's hidden head.
+ * The print bar reveals the base material from below, then the finished skin from above. The real host
+ * appears where the stand-in finishes walking out.
  */
 final class PrintedStandIn {
     /** The base material, as the own-body print's. */
@@ -78,12 +76,12 @@ final class PrintedStandIn {
         MultiBufferSource source;
         if (t < 1000) {
             // printing: only what is below the bar, in the base material
-            source = clipped(buffers, worldPlane, true, true);
+            source = clipped(buffers, worldPlane, true);
         } else if (t < 1008) {
             source = type -> new Tint(buffers.getBuffer(type));
         } else if (t < 1140) {
             // the develop sweeps down with the bar: the creature above it, base below
-            MultiBufferSource above = clipped(buffers, worldPlane, false, false), below = clipped(buffers, worldPlane, true, true);
+            MultiBufferSource above = clipped(buffers, worldPlane, false), below = clipped(buffers, worldPlane, true);
             source = type -> new Both(above.getBuffer(type), below.getBuffer(type));
         } else {
             source = buffers;
@@ -97,10 +95,10 @@ final class PrintedStandIn {
         pose.popPose();
     }
 
-    private static MultiBufferSource clipped(MultiBufferSource buffers, float plane, boolean below, boolean tint) {
+    private static MultiBufferSource clipped(MultiBufferSource buffers, float plane, boolean below) {
         return type -> {
             VertexConsumer out = buffers.getBuffer(type);
-            return new ClipConsumer(tint ? new Tint(out) : out, plane, below);
+            return new ClipConsumer(below ? new Tint(out) : out, plane, below);
         };
     }
 

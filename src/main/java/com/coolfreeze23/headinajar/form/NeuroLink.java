@@ -111,49 +111,49 @@ public final class NeuroLink {
         long now = player.level().getGameTime();
         var masts = network.graph();
         int n = masts.length;
-        double[] q = new double[n];
-        int[] via = new int[n];
-        java.util.Arrays.fill(via, -1);
+        double[] scores = new double[n];
+        int[] predecessor = new int[n];
+        java.util.Arrays.fill(predecessor, -1);
         var frontier = new java.util.PriorityQueue<Hop>();
         for (int i = 0; i < n; i++) {
             if (!network.masts.get(masts[i].pos()).powered(now)) {
-                q[i] = -1;
+                scores[i] = -1;
                 continue;
             }
-            q[i] = fromDistance(head.distanceTo(masts[i].at()), range) * HOP_FACTOR;
-            if (q[i] > 0) frontier.add(new Hop(i, q[i]));
+            scores[i] = fromDistance(head.distanceTo(masts[i].at()), range) * HOP_FACTOR;
+            if (scores[i] > 0) frontier.add(new Hop(i, scores[i]));
         }
         // Every additional hop reduces the score, so an extracted maximum cannot improve later.
         while (!frontier.isEmpty()) {
             Hop step = frontier.remove();
             int i = step.index();
-            if (step.score() != q[i]) continue;
+            if (step.score() != scores[i]) continue;
             var from = masts[i];
             for (var bucket : from.nearby()) for (int j : bucket) {
-                if (q[j] < 0 || q[j] >= q[i] * HOP_FACTOR) continue;
+                if (scores[j] < 0 || scores[j] >= scores[i] * HOP_FACTOR) continue;
                 var to = masts[j];
                 int hop = fromDistance(from.at().distanceTo(to.at()), Math.min(from.radius(), to.radius()));
-                double cand = Math.min(q[i], hop) * HOP_FACTOR;
-                if (cand > q[j]) {
-                    q[j] = cand;
-                    via[j] = i;
-                    frontier.add(new Hop(j, cand));
+                double candidate = Math.min(scores[i], hop) * HOP_FACTOR;
+                if (candidate > scores[j]) {
+                    scores[j] = candidate;
+                    predecessor[j] = i;
+                    frontier.add(new Hop(j, candidate));
                 }
             }
         }
         double result = 0;
         int last = -1;
         for (int i = 0; i < n; i++) {
-            if (q[i] <= result) continue;
-            double r = Math.min(q[i], fromDistance(player.position().distanceTo(masts[i].at()), masts[i].radius()));
-            if (r > result) {
-                result = r;
+            if (scores[i] <= result) continue;
+            double score = Math.min(scores[i], fromDistance(player.position().distanceTo(masts[i].at()), masts[i].radius()));
+            if (score > result) {
+                result = score;
                 last = i;
             }
         }
         if (!display) return result;
         BlockPos next = player.blockPosition();
-        for (int i = last; i >= 0; i = via[i]) {
+        for (int i = last; i >= 0; i = predecessor[i]) {
             show(player, masts[i].pos(), next, now);
             next = masts[i].pos();
         }
@@ -194,7 +194,7 @@ public final class NeuroLink {
         return 1;
     }
 
-    /** Runs every server tick for a decapitated player. */
+    /** Sample the link every ten server ticks for a decapitated player. */
     public static void tick(ServerPlayer player, JarState state) {
         if (player.tickCount % 10 != 0) return;
         HeadRegistry registry = HeadRegistry.get(player);

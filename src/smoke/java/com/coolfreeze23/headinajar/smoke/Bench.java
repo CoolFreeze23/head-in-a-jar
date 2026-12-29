@@ -12,14 +12,13 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Timing for benchmarks, without writing any image:
- * "bench start NAME" starts recording the time between rendered frames (render thread) and the time each server tick
- * takes from its start to its end (server thread, so the integrated server's sleep between ticks is not counted);
- * "bench stop" writes one report line with count, average, median, 95th and 99th percentile and worst of both, the
- * 1% low frame rate, the server's own 100-tick average, the debug screen's fps string, the client connection's
- * packets per second received and sent (the numbers F3 shows as rx and tx) and the client's entity count.
- * "fpscap N [vsync 0|1]" sets the frame rate limit option (260 = unlimited) and vsync, as the video settings do.
- * "cmdout COMMAND" runs a server command at permission 4 and puts what it printed into the report.
+ * Measures frame intervals and server tick duration without capturing images.
+ * {@code bench start NAME} starts both timers. Tick timing excludes sleep between ticks.
+ * {@code bench stop} reports counts, averages, p50, p95, p99 and maxima, plus frame rate, the slowest
+ * 1% of frames, spike counts, debug text and available server, connection and entity statistics.
+ * <p>
+ * {@code fpscap N [vsync 0|1]} sets the frame cap (260 for unlimited) and optionally changes vsync.
+ * {@code cmdout COMMAND} runs a server command at permission level 4 and records its output.
  */
 final class Bench {
     private static volatile boolean on;
@@ -29,9 +28,8 @@ final class Bench {
     private static long lastFrame;
     private static long tickStart;
     private static long startNanos;
-    // Long frames (over SPIKE_MS): when in the window, how long, the garbage collector's time in that frame, and stack
-    // samples of the render and server threads taken while the frame was still running (by a watchdog thread), so a
-    // one-second frame says what ran in it. Written to bench-spikes.txt beside the report.
+    // For frames at or above SPIKE_MS, log elapsed time, duration, garbage collection and any
+    // render and server thread samples collected by the watchdog in bench-spikes.txt.
     static final long SPIKE_MS = 200;
     private static volatile Thread renderThread;
     private static volatile Thread serverThread;
@@ -156,23 +154,23 @@ final class Bench {
         }
         var server = mc.getSingleplayerServer();
         var conn = mc.getConnection() == null ? null : mc.getConnection().getConnection();
+        Arrays.sort(f);
+        Arrays.sort(t);
         StringBuilder sb = new StringBuilder("bench " + name + " -> ");
-        sb.append(String.format(Locale.ROOT, "%.1f s; frames %s", secs, stats(f)));
+        sb.append(String.format(Locale.ROOT, "%.1f s; frames %s", secs, sortedStats(f)));
         if (f.length > 0) {
-            long[] s = f.clone();
-            Arrays.sort(s);
-            int k = Math.max(1, s.length / 100);
+            int k = Math.max(1, f.length / 100);
             double worst1 = 0;
-            for (int i = s.length - k; i < s.length; i++) worst1 += s[i];
+            for (int i = f.length - k; i < f.length; i++) worst1 += f[i];
             worst1 /= k;
             sb.append(String.format(Locale.ROOT, ", fps %.1f, 1%% low %.1f fps", f.length / secs, 1e9 / worst1));
         }
-        sb.append("; server ticks ").append(stats(t));
+        sb.append("; server ticks ").append(sortedStats(t));
         if (server != null) sb.append(String.format(Locale.ROOT, ", server 100-tick avg %.2f ms", server.getAverageTickTimeNanos() / 1e6));
         if (conn != null) sb.append(String.format(Locale.ROOT, "; packets rx %.1f/s tx %.1f/s", conn.getAverageReceivedPackets(), conn.getAverageSentPackets()));
         if (mc.level != null) sb.append("; client entities ").append(mc.level.getEntityCount());
         sb.append("; debug \"").append(mc.fpsString).append("\"");
-        long over100 = java.util.Arrays.stream(f).filter(x -> x >= 100_000_000L).count();
+        long over100 = Arrays.stream(f).filter(x -> x >= 100_000_000L).count();
         List<String> sp;
         synchronized (spikes) {
             sp = new ArrayList<>(spikes);
@@ -192,10 +190,8 @@ final class Bench {
         return sb.toString();
     }
 
-    private static String stats(long[] v) {
-        if (v.length == 0) return "none";
-        long[] s = v.clone();
-        Arrays.sort(s);
+    private static String sortedStats(long[] s) {
+        if (s.length == 0) return "none";
         double sum = 0;
         for (long x : s) sum += x;
         return String.format(Locale.ROOT, "n %d avg %.2f p50 %.2f p95 %.2f p99 %.2f max %.2f ms", s.length, sum / s.length / 1e6,

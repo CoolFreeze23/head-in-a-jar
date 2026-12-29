@@ -13,7 +13,6 @@ import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.GeneEffects;
 import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.host.Hosts;
-import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.mecha.Chimera;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
 import com.coolfreeze23.headinajar.mecha.HopperNet;
@@ -26,7 +25,6 @@ import com.coolfreeze23.headinajar.mecha.MechaRig;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -39,51 +37,30 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.module;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The Chimera on GeckoLib and its Graft (the arms' blow remembered, the drive payload's handler, the take at tick 14,
- * the minute, every refusal), and the Lunk drawn from its own model (boarding by a real click, the jar lifted down in
- * front, the toss pushed at its clip's release through the ability key's handler, the refused scoop), and old saves.
+ * The Chimera's Graft uses the last arm hit. The Lunk boards and releases a jar through the interaction
+ * and ability handlers. These tests cover clip timing, refusals, model data and legacy saves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ChimeraLunkGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ItemStack module(MechaModule m) {
-        ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
-        MechaModuleItem.setSlider(stack, 50);
-        return stack;
-    }
 
     /** A Chimera with legs and a fist on each arm, owned by {@code owner}, battery full, facing south. */
     private static MechaEntity chimera(GameTestHelper h, BlockPos at, UUID owner) {
@@ -152,7 +129,7 @@ public class ChimeraLunkGameTests {
         return p.getInventory().countItem(ModRegistry.BIO_GEL.get());
     }
 
-    // --- the Chimera ----------------------------------------------------------------------------------------------
+    // The Chimera
 
     /**
      * The left fist hits a spider (the arm buttons' handler); the drive key then grafts with the left arm: 2 kFE, it
@@ -333,7 +310,7 @@ public class ChimeraLunkGameTests {
         MechaFrame frame = MechaFrame.CHIMERA;
         MechaRig rig = MechaRig.of(frame);
         h.assertTrue(frame.animated() && frame.renderScale == 1f && rig.verb == MechaRig.Verb.GRAFT, "not an animated Chimera at true size");
-        Set<String> bones = names("geo", "mecha/chimera", "minecraft:geometry");
+        Set<String> bones = EntityModelAssets.bones("mecha/chimera");
         for (int i = 0; i < frame.totalSlots(); i++) {
             for (String s : HopperSockets.sockets(frame, i)) {
                 h.assertTrue(bones.contains(s), "slot " + i + " socket " + s + " is not in the model");
@@ -346,48 +323,28 @@ public class ChimeraLunkGameTests {
         for (var l : rig.locators.values()) h.assertTrue(bones.contains(l.bone()), "locator bone " + l.bone() + " missing");
         h.assertTrue(bones.contains(rig.hatBone) && bones.contains("growth"), "no hat or growth bone");
         for (int n = 0; n < 3; n++) h.assertTrue(bones.contains("gene_port_" + n), "no gene_port_" + n);
-        Set<String> clips = names("animations", "mecha/chimera", "animations");
+        JsonObject animations = EntityModelAssets.animations("mecha/chimera");
+        Set<String> clips = animations.keySet();
         for (String c : List.of("parked", "board", "boot", "boot_legs", "shutdown", "idle", "idle_tic", "idle_tic_r", "walk", "limp", "turn_l",
                 "turn_r", "jump", "fall", "land", "land_heavy", "vent", "hurt", "eject", "destroyed", "build", "dry_fire_l", "dry_fire_r",
                 "graft_l", "graft_r", "graft_refused")) {
             h.assertTrue(clips.contains(c) && rig.has(c), "the Chimera lacks clip " + c);
-            h.assertTrue(Math.abs(rig.clip(c).length() - length("mecha/chimera", c)) <= 1, "clip " + c + " has the wrong length in the rig");
+            h.assertTrue(Math.abs(rig.clip(c).length() - EntityModelAssets.clipTicks(animations, c)) <= 1, "clip " + c + " has the wrong length in the rig");
         }
         for (String c : clips) h.assertFalse(c.startsWith("pogo"), "the Chimera ships " + c);
-        Set<String> lunk = names("geo", "shell/lunk", "minecraft:geometry");
+        Set<String> lunk = EntityModelAssets.bones("shell/lunk");
         for (String b : LunkAnimation.TRACKED) h.assertTrue(lunk.contains(b), "the Lunk lacks bone " + b);
         for (Object[] l : LunkAnimation.LOCATORS.values()) h.assertTrue(lunk.contains((String) l[0]), "the Lunk lacks locator bone " + l[0]);
-        Set<String> lunkClips = names("animations", "shell/lunk", "animations");
+        JsonObject lunkAnimations = EntityModelAssets.animations("shell/lunk");
+        Set<String> lunkClips = lunkAnimations.keySet();
         for (String c : List.of("parked", "board", "alight", "idle", "idle_tic", "walk", "toss", "toss_refused", "hurt", "flat", "destroyed")) {
             h.assertTrue(lunkClips.contains(c) && LunkAnimation.clip(c) != null, "the Lunk lacks clip " + c);
-            h.assertTrue(Math.abs(LunkAnimation.clip(c).length() - length("shell/lunk", c)) <= 1, "Lunk clip " + c + " has the wrong length");
+            h.assertTrue(Math.abs(LunkAnimation.clip(c).length() - EntityModelAssets.clipTicks(lunkAnimations, c)) <= 1, "Lunk clip " + c + " has the wrong length");
         }
         h.succeed();
     }
 
-    private static JsonObject json(String kind, String model) {
-        String path = kind.equals("geo") ? "/assets/headinajar/geo/entity/" + model + ".geo.json" : "/assets/headinajar/animations/entity/" + model + ".animation.json";
-        var in = ChimeraLunkGameTests.class.getResourceAsStream(path);
-        if (in == null) throw new AssertionError("no " + path);
-        return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-    }
-
-    private static Set<String> names(String kind, String model, String key) {
-        Set<String> out = new HashSet<>();
-        JsonObject j = json(kind, model);
-        if (kind.equals("geo")) {
-            for (var b : j.getAsJsonArray(key).get(0).getAsJsonObject().getAsJsonArray("bones")) out.add(b.getAsJsonObject().get("name").getAsString());
-        } else {
-            out.addAll(j.getAsJsonObject(key).keySet());
-        }
-        return out;
-    }
-
-    private static double length(String model, String clip) {
-        return json("animations", model).getAsJsonObject("animations").getAsJsonObject(clip).get("animation_length").getAsDouble() * 20;
-    }
-
-    // --- the Lunk ---------------------------------------------------------------------------------------------------
+    // The Lunk
 
     /** A real click puts the jar on the lid (the board clip); getting off lifts it down to the floor in front. */
     @GameTest(template = "platform", timeoutTicks = 40)
@@ -429,8 +386,8 @@ public class ChimeraLunkGameTests {
     }
 
     /**
-     * The ability key's handler tosses the cow in front: the toss clip plays from the press and the cow goes up only at
-     * the release (tick 19). With nothing in reach, or a flat jar, the scoop is refused with its clip and a line.
+     * The clip starts at the key press. The chicken leaves the Lunk's grip at tick 19.
+     * An empty reach or a flat jar triggers the refusal clip and message.
      */
     @GameTest(template = "platform", timeoutTicks = 100)
     public static void theLunkTossesAtTheClipsRelease(GameTestHelper h) {
@@ -441,11 +398,11 @@ public class ChimeraLunkGameTests {
         FormActions.state(p).setCharge(FormActions.state(p).chargeCapacity());
         // a chicken with its own physics (a no-AI mob is immobile: it would never leave the ground); small enough to hold
         // overhead under the test area's ceiling
-        var cow = h.spawn(EntityType.CHICKEN, FLOOR.south(2));
+        var chicken = h.spawn(EntityType.CHICKEN, FLOOR.south(2));
         long[] start = new long[1];
         h.runAfterDelay(2, () -> {
             Hosts.data(l).primaryCooldown = 0;
-            p.lookAt(EntityAnchorArgument.Anchor.EYES, cow.position().add(0, 0.7, 0));
+            p.lookAt(EntityAnchorArgument.Anchor.EYES, chicken.position().add(0, 0.7, 0));
             start[0] = now(h);
             Network.action(p, new Network.JarAction(Network.Action.ABILITY));
             h.assertTrue(l.tossAt() / 4 == start[0] && (l.tossAt() & 3) == ShellEntity.TOSS, "the toss was not stamped: " + Refusals.delivered(p));
@@ -455,13 +412,13 @@ public class ChimeraLunkGameTests {
         h.runAfterDelay(2 + 11, () -> {
             Vec3 px = LunkAnimation.grip(11);
             Vec3 at = l.position().add(Vec3.directionFromRotation(0, l.yBodyRot).scale(-px.z / 16)).add(0, px.y / 16, 0);
-            h.assertTrue(cow.position().distanceTo(at) < 0.3 && l.tossHeldId() == cow.getId(), "the load is not in the fists: " + cow.position() + " " + at);
-            h.assertTrue(cow.getDeltaMovement().y < 0.3, "pushed before the release: " + cow.getDeltaMovement());
+            h.assertTrue(chicken.position().distanceTo(at) < 0.3 && l.tossHeldId() == chicken.getId(), "the load is not in the fists: " + chicken.position() + " " + at);
+            h.assertTrue(chicken.getDeltaMovement().y < 0.3, "pushed before the release: " + chicken.getDeltaMovement());
         });
         h.runAfterDelay(2 + LunkAnimation.TOSS_RELEASE + 2, () -> {
-            h.assertTrue(cow.getDeltaMovement().y > 0.3 || cow.getY() > l.getY() + 2.5,
-                    "the cow was not tossed at the release: " + cow.position() + " " + cow.getDeltaMovement());
-            cow.discard();
+            h.assertTrue(chicken.getDeltaMovement().y > 0.3 || chicken.getY() > l.getY() + 2.5,
+                    "the chicken was not tossed at the release: " + chicken.position() + " " + chicken.getDeltaMovement());
+            chicken.discard();
         });
         h.runAfterDelay(60, () -> {
             Hosts.data(l).primaryCooldown = 0;
@@ -498,7 +455,7 @@ public class ChimeraLunkGameTests {
         });
     }
 
-    // --- old saves ----------------------------------------------------------------------------------------------
+    // Old saves
 
     /** A Chimera and a Lunk as the previous version saved them load with their state and save no new key. */
     @GameTest(template = "platform")

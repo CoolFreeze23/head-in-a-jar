@@ -94,13 +94,13 @@ LINES = [
     ('refusal.headinajar.host.no_iron', 'No iron in your pockets. Golems are particular.',
      'Nenhum ferro nos bolsos. Golens são exigentes.'),
     ('refusal.headinajar.host.no_treasure', 'No treasure in range. Try the sea.', 'Nenhum tesouro por perto. Tente o mar.'),
-    ('refusal.headinajar.host.warm_up_lava', 'Warm Up needs lava underfoot. Stand still on it.',
-     'Esquentar precisa de lava sob os pés. Fique parado nela.'),
+    ('refusal.headinajar.host.warm_up_lava', 'Stand still on lava to use Warm Up.',
+     'Para Esquentar, fique parado sobre a lava.'),
     ('refusal.headinajar.host.no_wolves', 'No wolves of yours within earshot.', 'Nenhum lobo seu ao alcance do uivo.'),
     ('refusal.headinajar.host.no_herd', 'Nobody here eats wheat. The moo has been noted.',
      'Ninguém aqui come trigo. O mugido foi registrado.'),
     ('refusal.headinajar.host.no_creepers', 'No creepers within 8 blocks. The hiss goes on your file.',
-     'Nenhum creeper a 8 blocos. O bufo vai para a sua ficha.'),
+     'Nenhum creeper num raio de 8 blocos. O bufo vai para a ficha.'),
     ('refusal.headinajar.host.barter_busy', 'Still admiring the last ingot. Piglins take their time.',
      'Ainda admirando o último lingote. Piglin não tem pressa.'),
     ('refusal.headinajar.host.mend_full', 'This body is in one piece. Keep the iron.',
@@ -118,8 +118,8 @@ LINES = [
     ('message.headinajar.chicken_fine', 'DOLORES: It will be fine. Probably.', 'DOLORES: Vai ficar tudo bem. Provavelmente.'),
     # the Treadmill
     ('block.headinajar.treadmill', 'Corporate Wellness Treadmill', 'Esteira de Bem-Estar Corporativo'),
-    ('block.headinajar.treadmill.how', 'A host walks on it and makes power. Ride one on, then get off.',
-     'Um hospedeiro anda nela e gera energia. Monte um nela e desça.'),
+    ('block.headinajar.treadmill.how', 'Ride a host onto the treadmill, then dismount. The host walks to generate power.',
+     'Monte num hospedeiro, leve-o até a esteira e desmonte. Ele gera energia ao caminhar.'),
     ('refusal.headinajar.treadmill.flier', "A %s doesn't walk. Try a cow.", '%s não anda. Tente uma vaca.'),
     ('refusal.headinajar.treadmill.ghast', 'Ghasts do not do cardio.', 'Ghasts não fazem cardio.'),
     ('refusal.headinajar.treadmill.swimmer', 'Out of its depth.', "Peixe fora d'água. Literalmente."),
@@ -132,8 +132,8 @@ LINES = [
     ('refusal.headinajar.treadmill.no_room', 'The belt needs two clear blocks in front of you.',
      'A esteira precisa de dois blocos livres à sua frente.'),
     ('message.headinajar.treadmill.clocked_in', 'Clocked in.', 'Ponto batido.'),
-    ('message.headinajar.treadmill.idle', 'Belt idle. Ride a body on and get off to clock it in.',
-     'Esteira parada. Monte um corpo nela e desça para bater o ponto.'),
+    ('message.headinajar.treadmill.idle', 'Ride a host onto the belt. Dismount to clock it in.',
+     'Monte num hospedeiro e suba na esteira. Desça para bater o ponto.'),
     ('message.headinajar.treadmill.status', '%s: %s FE/t. Fresh %s%%, sync %s%%.', '%s: %s FE/t. Frescor %s%%, sincronia %s%%.'),
     ('message.headinajar.treadmill.tired', 'Tired: a laced body has nothing left to burn.',
      'Cansado: um corpo com renda não tem mais o que queimar.'),
@@ -152,7 +152,7 @@ MORE_TRICKS = [
     ('message.headinajar.host.rooted', '%s things worth digging up. The snout has filed its report.',
      '%s coisas que valem a escavação. O focinho já entregou o relatório.'),
     ('message.headinajar.host.rooted_none', 'Nothing worth digging up within %s blocks. The snout is never wrong.',
-     'Nada que valha cavar a %s blocos. O focinho nunca erra.'),
+     'Nada para cavar num raio de %s blocos. O focinho nunca erra.'),
 ]
 MORE_TREADMILL = []
 
@@ -197,8 +197,8 @@ TREADMILL_PAGES = [
     ('text',
      'Ridden, it makes power too, and forward goes nowhere. Use it with an empty hand to read it. Fliers, swimmers, '
      'ghasts, striders, slimes, shells and the heavy ones (golems, ravagers, wardens, hoglins) refuse.',
-     'Montado, também gera, e para a frente não sai do lugar. Use de mão vazia para ler. Os que voam, os que nadam, '
-     'ghasts, lavagantes, slimes, cascos e os pesados (golens, devastadores, wardens, hoglins) recusam.'),
+     'Na esteira, a montaria gera energia sem sair do lugar. Consulte a produção de mão vazia. Os que voam, os que nadam, '
+     'ghasts, marchadores, slimes, robôs e os pesados (golens, devastadores, sentinelas, hoglins) recusam.'),
 ]
 EVERY_BODY_PAGES = [
     ('form', ('Form 9-T: Tricks', 'Formulário 9-T: Truques'),
@@ -209,7 +209,7 @@ EVERY_BODY_PAGES = [
     ('form', ('Form 9-T (2)', 'Formulário 9-T (2)'),
      'Warm Up: strider, on lava$(br)Withdraw: turtle$(br)Long Jump: frog$(br)Hiss: cat$(br2)At 75%:$(br)Dash: camel'
      '$(br)Rear: horse, donkey, mule',
-     'Esquentar: lavagante, na lava$(br)Recolher: tartaruga$(br)Salto em Distância: sapo$(br)Bufar: gato$(br2)'
+     'Esquentar: marchador, na lava$(br)Recolher: tartaruga$(br)Salto em Distância: sapo$(br)Bufar: gato$(br2)'
      'Com 75%:$(br)Arrancada: camelo$(br)Empinar: cavalo, burro, mula'),
     ('form', ('Form 9-T (3)', 'Formulário 9-T (3)'),
      'Mend: iron golem (an iron ingot)$(br)Howl: wolf$(br)Treasure Sense: dolphin$(br2)Gold and iron come from your '
@@ -221,14 +221,14 @@ EVERY_BODY_PAGES = [
      'walks on lava and a cat keeps phantoms off, as they always have.$(br2)A chicken sawn without a jar runs in '
      'circles where it was cut, never more than 12 blocks out.',
      'Traços com 25%: a ovelha toma metade do dano de queda; golens deixam o aldeão em paz, piglins o piglin. O '
-     'lavagante anda na lava e o gato afasta phantoms, como sempre.$(br2)Galinha serrada sem pote corre em '
+     'marchador anda na lava e o gato afasta espectros, como sempre.$(br2)Galinha serrada sem pote corre em '
      'círculos onde foi cortada, nunca a mais de 12 blocos.'),
 ]
 JEI_TREADMILL = (
-    'A host walks on it in place and makes 4 to 24 FE/t by species; it stores 10 kFE and pushes up to 1,000 FE/t from '
-    'its near end. Ride a host on and get off to clock it in.',
-    'Um hospedeiro anda nela parado e gera 4 a 24 FE/t pela espécie; guarda 10 kFE e empurra até 1.000 FE/t pela ponta '
-    'de trás. Monte um hospedeiro nela e desça para bater o ponto.')
+    'Ride a host onto the belt and dismount to clock it in. It walks in place and generates 4 to 24 FE/t depending on '
+    'species. The treadmill stores 10 kFE and supplies up to 1,000 FE/t at the near end.',
+    'Monte num hospedeiro, suba na esteira e desça para bater o ponto. O hospedeiro caminha sem sair do lugar e gera '
+    'de 4 a 24 FE/t conforme a espécie. A esteira armazena 10 kFE e fornece até 1.000 FE/t pela ponta mais próxima.')
 
 
 # ---------------------------------------------------------------------------------------------------------------

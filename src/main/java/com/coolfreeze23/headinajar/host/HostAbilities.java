@@ -1,10 +1,16 @@
 package com.coolfreeze23.headinajar.host;
 
+import com.coolfreeze23.headinajar.body.BodyServer;
+import com.coolfreeze23.headinajar.entity.MechaEntity;
+import com.coolfreeze23.headinajar.entity.ShellEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
 import com.coolfreeze23.headinajar.form.FormActions;
+import com.coolfreeze23.headinajar.form.HeadRegistry;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.module.ModuleType;
+import com.coolfreeze23.headinajar.staff.work.Combat;
+import com.coolfreeze23.headinajar.staff.work.FriendOrFoe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -12,27 +18,41 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.LargeFireball;
+import net.minecraft.world.entity.projectile.LlamaSpit;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.SmallFireball;
+import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.entity.projectile.windcharge.WindCharge;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Predicate;
 
 /** The things a jar can make its host do: the primary (R) at 50% sync and the secondary (G) at 75%. */
 public final class HostAbilities {
@@ -50,8 +70,8 @@ public final class HostAbilities {
      */
     public static boolean use(ServerPlayer pilot, Mob host, boolean secondary) {
         boolean used = fireAbility(pilot, host, secondary);
-        if (!used && !secondary && host instanceof com.coolfreeze23.headinajar.entity.ShellEntity shell) {
-            if (shell.kind() == com.coolfreeze23.headinajar.entity.ShellEntity.Kind.LUNK) shell.tossRefused();
+        if (!used && !secondary && host instanceof ShellEntity shell) {
+            if (shell.kind() == ShellEntity.Kind.LUNK) shell.tossRefused();
             else shell.webDud();
         }
         return used;
@@ -60,7 +80,7 @@ public final class HostAbilities {
     private static boolean fireAbility(ServerPlayer pilot, Mob host, boolean secondary) {
         HostDefinition def = Hosts.definition(host);
         HostData data = Hosts.data(host);
-        var ability = def == null ? java.util.Optional.<HostDefinition.Ability>empty() : secondary ? def.secondary() : def.primary();
+        var ability = def == null ? Optional.<HostDefinition.Ability>empty() : secondary ? def.secondary() : def.primary();
         if (ability.isEmpty()) return Refusals.deny(pilot, Refuser.at(host), "host.no_ability", host.getDisplayName());
         int need = secondary ? 75 : 50;
         if (data.effectiveSync() < need) {
@@ -68,15 +88,16 @@ public final class HostAbilities {
             return false;
         }
         // a Utility Shell runs on the jar's charge: a flat jar can't drive it, nor make it do tricks
-        if (data.shell && !(host instanceof com.coolfreeze23.headinajar.entity.MechaEntity) && FormActions.state(pilot).charge() <= 0) {
+        if (data.shell && !(host instanceof MechaEntity) && FormActions.state(pilot).charge() <= 0) {
             return Refusals.deny(pilot, Refuser.at(host), "host.shell_flat", Component.translatable("block.headinajar.charging_dock"));
         }
         if ((secondary ? data.secondaryCooldown : data.primaryCooldown) > 0) return Refusals.deny(pilot, Refuser.at(host), "host.cooling");
         String refused = fire(pilot, host, ability.get());
-        if (refused != null) return refused.equals(SAID) ? false : Refusals.deny(pilot, Refuser.at(host), refused);
+        if (refused != null) return !refused.equals(SAID) && Refusals.deny(pilot, Refuser.at(host), refused);
         // a cooldown may be shorter at 100% sync (the sniffer's Dig: 2 minutes, 1 at full sync)
-        if (secondary) data.secondaryCooldown = SnifferHost.cooldown(ability.get(), data);
-        else data.primaryCooldown = SnifferHost.cooldown(ability.get(), data);
+        int cooldown = SnifferHost.cooldown(ability.get(), data);
+        if (secondary) data.secondaryCooldown = cooldown;
+        else data.primaryCooldown = cooldown;
         return true;
     }
 
@@ -129,10 +150,10 @@ public final class HostAbilities {
             case "arrows" -> {
                 int count = (int) a.param("count", 3);
                 for (int i = 0; i < count; i++) {
-                    var arrow = new net.minecraft.world.entity.projectile.Arrow(level, host, new ItemStack(Items.ARROW), null);
+                    var arrow = new Arrow(level, host, new ItemStack(Items.ARROW), null);
                     arrow.setPos(pilot.getEyePosition().add(look));
                     arrow.shoot(look.x, look.y, look.z, 2.4f, 4f);
-                    arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+                    arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
                     level.addFreshEntity(arrow);
                 }
                 level.playSound(null, host.blockPosition(), SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 1, 1);
@@ -145,13 +166,12 @@ public final class HostAbilities {
                 BlockPos at = t != null ? t.blockPosition() : hit.getBlockPos().relative(hit.getDirection());
                 // a web only fills air: never water, lava or a plant, which would be gone when it melts
                 if (!level.getBlockState(at).isAir() || !level.mayInteract(pilot, at)) return "host.web_blocked";
-                if (host instanceof com.coolfreeze23.headinajar.entity.ShellEntity shell && shell.animated()) {
+                if (host instanceof ShellEntity shell && shell.animated()) {
                     // the Spider Walker rears and spits: the web lands with the spit, on the clip's tick 4
                     shell.spit(at, pilot);
                     return null;
                 }
-                level.setBlockAndUpdate(at, Blocks.COBWEB.defaultBlockState());
-                WebShots.get(level).add(at, level.getGameTime() + 200);
+                WebShots.place(level, at);
                 return null;
             }
             case "charge", "pounce" -> {
@@ -161,7 +181,7 @@ public final class HostAbilities {
                 float damage = (float) a.param("damage", 6);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().expandTowards(push.scale(2)).inflate(0.5),
                         e -> e != host && e != pilot)) {
-                    e.hurt(HostEvents.byPilot(host, pilot, net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK), damage);
+                    e.hurt(HostEvents.byPilot(host, pilot, DamageTypes.MOB_ATTACK), damage);
                     e.knockback(a.param("knockback", 1.5), -push.x, -push.z);
                 }
                 level.playSound(null, host.blockPosition(), SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 1, 1.2f);
@@ -171,42 +191,29 @@ public final class HostAbilities {
                 Entity t = target(pilot, a.param("range", 4));
                 if (t == null) return NO_TARGET;
                 // a player is picked up only if they trust the rider (teams count), as for every other lift
-                if (t instanceof net.minecraft.world.entity.player.Player other
-                        && !com.coolfreeze23.headinajar.form.HeadRegistry.get(level.getServer()).trusts(other.getUUID(), pilot)) {
+                if (t instanceof Player other
+                        && !HeadRegistry.get(level.getServer()).trusts(other.getUUID(), pilot)) {
                     Refusals.deny(pilot, Refuser.at(host), "mecha.lift.untrusted", other.getDisplayName());
                     return SAID;
                 }
-                if (host instanceof com.coolfreeze23.headinajar.entity.ShellEntity shell && shell.kind() == com.coolfreeze23.headinajar.entity.ShellEntity.Kind.LUNK) {
+                if (host instanceof ShellEntity shell && shell.kind() == ShellEntity.Kind.LUNK) {
                     // the Lunk scoops, heaves and lets go: the push comes at its clip's release, with its own sounds
                     shell.startToss(t, a.param("power", 1.2));
                     return null;
                 }
-                t.setDeltaMovement(t.getDeltaMovement().add(0, a.param("power", 1.2), 0));
-                t.hurtMarked = true;
-                level.playSound(null, host.blockPosition(), SoundEvents.IRON_GOLEM_ATTACK, SoundSource.HOSTILE, 1, 1);
+                toss(level, host, t, a.param("power", 1.2));
                 return null;
             }
             case "roar" -> {
-                double r = a.param("radius", 6);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(r), e -> e != host && e != pilot)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) a.param("duration", 40), 4));
-                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) a.param("duration", 40), 0));
-                    e.knockback(0.8, host.getX() - e.getX(), host.getZ() - e.getZ());
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.5f, 1);
+                roar(level, host, a, e -> e != host && e != pilot);
                 return null;
             }
             case "lay_egg" -> {
-                level.addFreshEntity(new ItemEntity(level, host.getX(), host.getY(), host.getZ(), new ItemStack(Items.EGG)));
-                level.playSound(null, host.blockPosition(), SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1, 1);
+                layEgg(level, host);
                 return null;
             }
             case "ink" -> {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(6), e -> e != host && e != pilot)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80));
-                }
-                level.sendParticles(ParticleTypes.SQUID_INK, host.getX(), host.getY() + 0.5, host.getZ(), 40, 1, 0.5, 1, 0.05);
-                level.playSound(null, host.blockPosition(), SoundEvents.SQUID_SQUIRT, SoundSource.NEUTRAL, 1, 1);
+                ink(level, host, 6, e -> e != host && e != pilot);
                 return null;
             }
             case "wind_charge" -> {
@@ -220,17 +227,12 @@ public final class HostAbilities {
                 Entity t = target(pilot, a.param("range", 15));
                 if (!(t instanceof LivingEntity victim)) return NO_TARGET;
                 victim.hurt(level.damageSources().sonicBoom(host), (float) a.param("damage", 10));
-                Vec3 from = host.position().add(0, 1.6, 0), dir = victim.getEyePosition().subtract(from);
-                for (int i = 1; i < (int) dir.length(); i++) {
-                    Vec3 p = from.add(dir.normalize().scale(i));
-                    level.sendParticles(ParticleTypes.SONIC_BOOM, p.x, p.y, p.z, 1, 0, 0, 0, 0);
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1);
+                sonicTrail(level, host, host.position().add(0, 1.6, 0), victim);
                 return null;
             }
             case "potion" -> {
-                var potion = new net.minecraft.world.entity.projectile.ThrownPotion(level, host);
-                potion.setItem(net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.SPLASH_POTION, net.minecraft.world.item.alchemy.Potions.WEAKNESS));
+                var potion = new ThrownPotion(level, host);
+                potion.setItem(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.WEAKNESS));
                 potion.setPos(pilot.getEyePosition().add(look));
                 potion.shoot(look.x, look.y + 0.1, look.z, 0.9f, 2f);
                 level.addFreshEntity(potion);
@@ -246,20 +248,16 @@ public final class HostAbilities {
                 return null;
             }
             case "echolocation" -> {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(16), e -> e != host && e != pilot)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.BAT_AMBIENT, SoundSource.NEUTRAL, 1.5f, 0.5f);
+                echolocation(level, host, 16, e -> e != host && e != pilot);
                 return null;
             }
             case "hover" -> {
-                host.addEffect(new MobEffectInstance(MobEffects.LEVITATION, (int) a.param("duration", 30), 0));
-                host.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, (int) a.param("duration", 30) + 60, 0));
+                hover(host, a);
                 return null;
             }
             case "sprint" -> {
                 host.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, (int) a.param("duration", 100), (int) a.param("amplifier", 2)));
-                if (host instanceof com.coolfreeze23.headinajar.entity.ShellEntity shell) shell.markSprint();
+                if (host instanceof ShellEntity shell) shell.markSprint();
                 level.playSound(null, host.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 1, 1);
                 return null;
             }
@@ -270,8 +268,6 @@ public final class HostAbilities {
         }
     }
 
-    // --- the job brain's use of a seconded body (0.7.1) -------------------------------------------------------------
-
     /** {@link #fireFor}'s answer for a type the brain never uses: explode ("Staff do not explode."), groan, wind charge. */
     public static final String NEVER = "secondment.no_explode";
     /** {@link #fireFor}'s answer for a witch's potion with a friend within 4 of its foe: it is not thrown. */
@@ -280,21 +276,18 @@ public final class HostAbilities {
     public static final double JAR_MID = 0.45;
 
     /**
-     * A seconded host's Ability or Secondary used by the job brain ({@code staff.second.BodyWork}), beside {@link #fire}
-     * and never touching the player's path: aimed from the jar at {@code target}, every shot owned by the host, and every
-     * area effect on foes only (the company's friend-or-foe rule for {@code employer}: never the employer, other staff,
-     * villagers, golems, pets, allies or animals). Never explode, groan or wind charge ({@link #NEVER}); a teleport is
-     * the movers' hop to a stop (the brain chooses the cell), so it is not fired here. Ranges, sight and cooldowns are the
-     * brain's to check. Returns null when it fired, else why not.
+     * Fires an ability for a seconded host. The host owns its shots, and area effects use the employer's
+     * targeting rules. The job logic handles range, sight, cooldowns and teleport destinations. Return null
+     * on success or a refusal key such as {@link #NEVER}.
      */
-    public static String fireFor(Mob host, LivingEntity target, HostDefinition.Ability a, java.util.UUID employer) {
+    public static String fireFor(Mob host, LivingEntity target, HostDefinition.Ability a, UUID employer) {
         if (!(host.level() instanceof ServerLevel level) || a == null) return NO_TARGET;
-        Vec3 from = com.coolfreeze23.headinajar.body.BodyServer.neck(host).add(0, JAR_MID, 0);
+        Vec3 from = BodyServer.neck(host).add(0, JAR_MID, 0);
         Vec3 aim = target == null ? Vec3.directionFromRotation(0, host.getYRot()) : target.getBoundingBox().getCenter().subtract(from);
         Vec3 dir = aim.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, host.getYRot()) : aim.normalize();
         double flat = Math.sqrt(aim.x * aim.x + aim.z * aim.z);
-        java.util.function.Predicate<LivingEntity> foe = e -> e != host && e.isAlive()
-                && com.coolfreeze23.headinajar.staff.work.FriendOrFoe.mayTarget(employer, level, e);
+        Predicate<LivingEntity> foe = e -> e != host && e.isAlive()
+                && FriendOrFoe.mayTarget(employer, level, e);
         switch (a.type()) {
             case "explode", "groan", "wind_charge" -> {
                 return NEVER;
@@ -303,10 +296,10 @@ public final class HostAbilities {
                 if (target == null) return NO_TARGET;
                 int count = (int) a.param("count", 3);
                 for (int i = 0; i < count; i++) {
-                    var arrow = new net.minecraft.world.entity.projectile.Arrow(level, host, new ItemStack(Items.ARROW), null);
+                    var arrow = new Arrow(level, host, new ItemStack(Items.ARROW), null);
                     arrow.setPos(from.add(dir.scale(0.5)));
                     arrow.shoot(aim.x, aim.y + flat * 0.2, aim.z, 1.6f, 4f);
-                    arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+                    arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
                     level.addFreshEntity(arrow);
                 }
                 level.playSound(null, host.blockPosition(), SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 1, 1);
@@ -334,8 +327,7 @@ public final class HostAbilities {
                 if (!level.getBlockState(at).isAir()) return "host.web_blocked";
                 ServerPlayer boss = employer == null ? null : level.getServer().getPlayerList().getPlayer(employer);
                 if (boss != null && boss.level() == level && !level.mayInteract(boss, at)) return "host.web_blocked";
-                level.setBlockAndUpdate(at, Blocks.COBWEB.defaultBlockState());
-                WebShots.get(level).add(at, level.getGameTime() + 200);
+                WebShots.place(level, at);
                 level.playSound(null, host.blockPosition(), SoundEvents.SPIDER_AMBIENT, SoundSource.HOSTILE, 1, 1.4f);
                 return null;
             }
@@ -347,7 +339,7 @@ public final class HostAbilities {
                 host.hurtMarked = true;
                 float damage = (float) a.param("damage", 6);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().expandTowards(push.scale(2)).inflate(0.5), foe)) {
-                    com.coolfreeze23.headinajar.staff.work.Combat.credit(host, e);
+                    Combat.credit(host, e);
                     e.hurt(host.damageSources().mobAttack(host), damage);
                     e.knockback(a.param("knockback", 1.5), -push.x, -push.z);
                 }
@@ -357,46 +349,26 @@ public final class HostAbilities {
             case "toss" -> {
                 // a player only where the company's rule lets staff fight players at all (genetics.pvpTurrets)
                 if (target == null || !foe.test(target)) return NO_TARGET;
-                target.setDeltaMovement(target.getDeltaMovement().add(0, a.param("power", 1.2), 0));
-                target.hurtMarked = true;
-                level.playSound(null, host.blockPosition(), SoundEvents.IRON_GOLEM_ATTACK, SoundSource.HOSTILE, 1, 1);
+                toss(level, host, target, a.param("power", 1.2));
                 return null;
             }
             case "roar" -> {
-                double r = a.param("radius", 6);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(r), foe)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) a.param("duration", 40), 4));
-                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) a.param("duration", 40), 0));
-                    e.knockback(0.8, host.getX() - e.getX(), host.getZ() - e.getZ());
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.5f, 1);
+                roar(level, host, a, foe);
                 return null;
             }
             case "ink" -> {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(a.param("radius", 6)), foe)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80));
-                }
-                level.sendParticles(ParticleTypes.SQUID_INK, host.getX(), host.getY() + 0.5, host.getZ(), 40, 1, 0.5, 1, 0.05);
-                level.playSound(null, host.blockPosition(), SoundEvents.SQUID_SQUIRT, SoundSource.NEUTRAL, 1, 1);
+                ink(level, host, a.param("radius", 6), foe);
                 return null;
             }
             case "echolocation" -> {
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(a.param("radius", 16)), foe)) {
-                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.BAT_AMBIENT, SoundSource.NEUTRAL, 1.5f, 0.5f);
+                echolocation(level, host, a.param("radius", 16), foe);
                 return null;
             }
             case "sonic_boom" -> {
                 if (target == null || !foe.test(target)) return NO_TARGET;
-                com.coolfreeze23.headinajar.staff.work.Combat.credit(host, target);
+                Combat.credit(host, target);
                 target.hurt(level.damageSources().sonicBoom(host), (float) a.param("damage", 10));
-                Vec3 d = target.getEyePosition().subtract(from);
-                for (int i = 1; i < (int) d.length(); i++) {
-                    Vec3 p = from.add(d.normalize().scale(i));
-                    level.sendParticles(ParticleTypes.SONIC_BOOM, p.x, p.y, p.z, 1, 0, 0, 0, 0);
-                }
-                level.playSound(null, host.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1);
+                sonicTrail(level, host, from, target);
                 return null;
             }
             case "potion" -> {
@@ -405,8 +377,8 @@ public final class HostAbilities {
                 boolean friends = !level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(4),
                         e -> e != host && e != target && e.isAlive() && e.distanceToSqr(target) <= 16 && !foe.test(e)).isEmpty();
                 if (friends) return FRIENDS_NEAR;
-                var potion = new net.minecraft.world.entity.projectile.ThrownPotion(level, host);
-                potion.setItem(net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.SPLASH_POTION, net.minecraft.world.item.alchemy.Potions.WEAKNESS));
+                var potion = new ThrownPotion(level, host);
+                potion.setItem(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.WEAKNESS));
                 potion.setPos(from.add(dir.scale(0.5)));
                 potion.shoot(aim.x, aim.y + flat * 0.2, aim.z, 0.75f, 2f);
                 level.addFreshEntity(potion);
@@ -415,7 +387,7 @@ public final class HostAbilities {
             }
             case "spit" -> {
                 if (target == null) return NO_TARGET;
-                var spit = new net.minecraft.world.entity.projectile.LlamaSpit(net.minecraft.world.entity.EntityType.LLAMA_SPIT, level);
+                var spit = new LlamaSpit(EntityType.LLAMA_SPIT, level);
                 spit.setOwner(host);
                 spit.setPos(from.x, from.y, from.z);
                 spit.shoot(aim.x, aim.y + flat * 0.15, aim.z, 1.5f, 1f);
@@ -425,17 +397,10 @@ public final class HostAbilities {
             }
             case "hiss" -> {
                 double r = a.param("radius", 8);
-                var creepers = level.getEntitiesOfClass(net.minecraft.world.entity.monster.Creeper.class, host.getBoundingBox().inflate(r),
+                var creepers = level.getEntitiesOfClass(Creeper.class, host.getBoundingBox().inflate(r),
                         c -> foe.test(c) && c.distanceToSqr(host) <= r * r);
                 if (creepers.isEmpty()) return "host.no_creepers";
-                for (var c : creepers) {
-                    // its fuse winds back and it walks away from the body
-                    c.setTarget(null);
-                    ((com.coolfreeze23.headinajar.mixin.CreeperSwellAccess) c).headinajar$setSwell(0);
-                    c.setSwellDir(-1);
-                    Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(c, 16, 7, host.position());
-                    if (away != null) c.getNavigation().moveTo(away.x, away.y, away.z, 1.25);
-                }
+                for (Creeper c : creepers) HostTricks.scatter(c, host.position());
                 level.playSound(null, host.blockPosition(), SoundEvents.CAT_HISS, SoundSource.NEUTRAL, 1.5f, 1);
                 return null;
             }
@@ -446,7 +411,7 @@ public final class HostAbilities {
                     e.knockback(a.param("knockback", 1.2), host.getX() - e.getX(), host.getZ() - e.getZ());
                     e.hurtMarked = true;
                 }
-                if (host instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse) horse.standIfPossible();
+                if (host instanceof AbstractHorse horse) horse.standIfPossible();
                 level.playSound(null, host.blockPosition(), SoundEvents.HORSE_ANGRY, SoundSource.NEUTRAL, 1, 1);
                 return null;
             }
@@ -454,7 +419,7 @@ public final class HostAbilities {
                 // the village bell at work: raiders on site show through walls; nobody else is told anything
                 double r = a.param("radius", 32);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(r),
-                        e -> foe.test(e) && e.getType().is(net.minecraft.tags.EntityTypeTags.RAIDERS) && e.distanceToSqr(host) <= r * r)) {
+                        e -> foe.test(e) && e.getType().is(EntityTypeTags.RAIDERS) && e.distanceToSqr(host) <= r * r)) {
                     e.addEffect(new MobEffectInstance(MobEffects.GLOWING, (int) a.param("duration", 200)));
                 }
                 level.playSound(null, host.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 2, 1);
@@ -466,13 +431,11 @@ public final class HostAbilities {
                 return null;
             }
             case "hover" -> {
-                host.addEffect(new MobEffectInstance(MobEffects.LEVITATION, (int) a.param("duration", 30), 0));
-                host.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, (int) a.param("duration", 30) + 60, 0));
+                hover(host, a);
                 return null;
             }
             case "lay_egg" -> {
-                level.addFreshEntity(new ItemEntity(level, host.getX(), host.getY(), host.getZ(), new ItemStack(Items.EGG)));
-                level.playSound(null, host.blockPosition(), SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1, 1);
+                layEgg(level, host);
                 return null;
             }
             default -> {
@@ -480,6 +443,60 @@ public final class HostAbilities {
                 return HostTricks.UNKNOWN;
             }
         }
+    }
+
+    // Pilots and staff choose their own targets, ranges and origins before applying the same effects.
+    private static void toss(ServerLevel level, Mob host, Entity target, double power) {
+        target.setDeltaMovement(target.getDeltaMovement().add(0, power, 0));
+        target.hurtMarked = true;
+        level.playSound(null, host.blockPosition(), SoundEvents.IRON_GOLEM_ATTACK, SoundSource.HOSTILE, 1, 1);
+    }
+
+    private static void roar(ServerLevel level, Mob host, HostDefinition.Ability ability, Predicate<LivingEntity> targets) {
+        double radius = ability.param("radius", 6);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(radius), targets)) {
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) ability.param("duration", 40), 4));
+            e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) ability.param("duration", 40), 0));
+            e.knockback(0.8, host.getX() - e.getX(), host.getZ() - e.getZ());
+        }
+        level.playSound(null, host.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.5f, 1);
+    }
+
+    private static void ink(ServerLevel level, Mob host, double radius, Predicate<LivingEntity> targets) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(radius), targets)) {
+            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80));
+        }
+        level.sendParticles(ParticleTypes.SQUID_INK, host.getX(), host.getY() + 0.5, host.getZ(), 40, 1, 0.5, 1, 0.05);
+        level.playSound(null, host.blockPosition(), SoundEvents.SQUID_SQUIRT, SoundSource.NEUTRAL, 1, 1);
+    }
+
+    private static void echolocation(ServerLevel level, Mob host, double radius, Predicate<LivingEntity> targets) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(radius), targets)) {
+            e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
+        }
+        level.playSound(null, host.blockPosition(), SoundEvents.BAT_AMBIENT, SoundSource.NEUTRAL, 1.5f, 0.5f);
+    }
+
+    private static void sonicTrail(ServerLevel level, Mob host, Vec3 from, LivingEntity target) {
+        Vec3 delta = target.getEyePosition().subtract(from);
+        Vec3 step = delta.normalize();
+        int length = (int) delta.length();
+        for (int i = 1; i < length; i++) {
+            Vec3 p = from.add(step.scale(i));
+            level.sendParticles(ParticleTypes.SONIC_BOOM, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+        }
+        level.playSound(null, host.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1);
+    }
+
+    private static void hover(Mob host, HostDefinition.Ability ability) {
+        int duration = (int) ability.param("duration", 30);
+        host.addEffect(new MobEffectInstance(MobEffects.LEVITATION, duration, 0));
+        host.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, duration + 60, 0));
+    }
+
+    private static void layEgg(ServerLevel level, Mob host) {
+        level.addFreshEntity(new ItemEntity(level, host.getX(), host.getY(), host.getZ(), new ItemStack(Items.EGG)));
+        level.playSound(null, host.blockPosition(), SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1, 1);
     }
 
     /** Melts Web Shot cobwebs after 10 seconds (checked once a second, in the dimension they were shot in). */

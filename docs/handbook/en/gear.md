@@ -8,22 +8,21 @@ Compare jar capacities, goggle ranges and Collar Cam upgrades before you spend t
 
 ## The jars
 
-**Free fitting in the prerelease.** While on foot with your head still attached, hold an empty Life Support Jar and press **Sneak + Use** on a crafting table with air above it. Keep holding the jar and walk around the table. Only you can see the six-second preview of your head in the jar. You keep both.
+**Free fitting.** While on foot with your head still attached, hold an empty Life Support Jar and press **Sneak + Use** on a crafting table with air above it. Keep holding the jar and walk around the table. Only you can see the six-second preview of your head in the jar. You keep both.
 
 ![Left, a Life Support Jar riding a headless cow, its saline full and its brass collar round the base; right, a Compact Jar, head-sized, riding a headless husk](../../images/jars.png)
 
 | Jar | Recipe | Limits |
 | --- | --- | --- |
-| **Life Support Jar** | Copper ingot at top center. Glass on either side of a slimeball or honeycomb in the middle. Redstone between two ingots at the bottom. | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
+| **Life Support Jar** | Copper ingot at top center. Glass on either side of a slimeball or honeycomb in the middle. Redstone between two Surgical Steel Ingots at the bottom. | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
 | **Compact Jar** | a Life Support Jar alone in the grid (and back) | **Slots** 3<br>**Charge** 100 kFE<br>**Saline** 1,000 mB<br>**Glass** 10 |
 | **Reinforced Life Support Jar** | netherite scrap; tinted glass, Life Support Jar, tinted glass; obsidian. Fire-proof | **Slots** 5<br>**Charge** 250 kFE<br>**Saline** 1,500 mB<br>**Glass** 20 |
 | **Executive Life Support Jar** | shulker shell, Synapse Chip, shulker shell; gold block, Reinforced Jar, gold block. Fire-proof | **Slots** 7<br>**Charge** 500 kFE<br>**Saline** 2,000 mB<br>**Glass** 30 |
 | **Reduced Jar** | not made: issued by the [Downsizing Tank](downsizing.md#the-downsizing-tank) with a downsized head in it. Alone in the grid, an empty one gives a Life Support Jar back | **Slots** 2<br>**Charge** 100 kFE<br>**Saline** 600 mB<br>**Glass** 6 |
 
-The Life Support, Reinforced and Executive jars are roomy: your head turns right round inside. The Compact Jar is
-head-sized: your head faces its front and the whole jar turns with it. A jar goes into the Separation Chair. You get it
-back only from a Suture Kit. The Reduced Jar is the exception: it holds a head wrung down to 60%, roomy for that head,
-and an empty one goes into neither the saw's off hand nor the Chair (see [Downsizing](downsizing.md)).
+Your head can turn freely inside a Life Support, Reinforced or Executive Jar. In a Compact Jar, the whole jar turns when you look around. The Separation Chair accepts any of these four jars. Use a Suture Kit to get the jar back.
+
+A **Reduced Jar** fits a head shrunk to 60% of its original size, with room to turn. An empty Reduced Jar won’t work in the chair or in your off hand when you use the saw. See [Downsizing](downsizing.md).
 
 ## Relay Goggles
 

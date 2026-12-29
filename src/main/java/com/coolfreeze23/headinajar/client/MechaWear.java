@@ -16,11 +16,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Heat and wear a bystander can read without a gauge, from what every client has (heat, vent, health, the hurt time):
- * above 60% heat the hot metal ticks every one to four seconds; below half health a seam spits sparks every one to three
- * seconds with a fizz; below a quarter a column of dark smoke rises from the hull and every blow brings a spark crackle
- * (the limp is the walk's own clip, {@code HopperAnimation}). The vents' glow is drawn with the frame
- * ({@link #ventGlow}). Nothing is done for a machine farther than 32 blocks or behind the camera beyond 8.
+ * Uses synced heat and damage for ticking metal, sparks, smoke and vent glow. Limit effects to 32 blocks
+ * and skip machines behind the camera beyond eight blocks. The walking clip handles the limp.
  */
 public final class MechaWear {
     /** Heat shares the vents glow at, steady, a step each (dark amber, amber); a vent is red, fading as it ends. */
@@ -54,12 +51,13 @@ public final class MechaWear {
             if (!m.getBoundingBox().intersects(area)) continue;
             if (!m.frame().animated() || m.isDeadOrDying()) continue;
             Vec3 to = m.position().add(0, m.getBbHeight() / 2, 0).subtract(cam);
-            if (to.lengthSqr() > 64 && to.normalize().dot(look) < 0.2) continue;
+            double distanceSquared = to.lengthSqr();
+            if (distanceSquared > 8 * 8 && to.normalize().dot(look) < 0.2) continue;
             Seen s = SEEN.computeIfAbsent(m, k -> new Seen());
             RandomSource r = m.getRandom();
-            float heat = m.heat() / Math.max(1, m.frame().heatCap), health = m.getHealth() / Math.max(1, m.getMaxHealth());
+            float heat = heatFraction(m), health = m.getHealth() / Math.max(1, m.getMaxHealth());
             // the hot metal ticks as it works (never while it vents: the vent has its own voice)
-            if (heat >= WARM && m.vent() == 0 && to.lengthSqr() < 12 * 12) {
+            if (heat >= WARM && m.vent() == 0 && distanceSquared < 12 * 12) {
                 if (s.nextTink < 0 || s.nextTink - now > 80) s.nextTink = now + 20 + r.nextInt(60);
                 if (now >= s.nextTink) {
                     play(m, HopperKeyframes.locator(m, r.nextBoolean() ? "fx_vent_l" : "fx_vent_r"), ArmSounds.THERMAL_TINK.get());
@@ -72,8 +70,7 @@ public final class MechaWear {
                 if (s.nextSpark < 0) s.nextSpark = now + 10 + r.nextInt(40);
                 if (now >= s.nextSpark) {
                     Vec3 at = outside(m, HopperKeyframes.locator(m, SEAMS[r.nextInt(SEAMS.length)]), r);
-                    sparks(at, 12, r);
-                    play(m, at, ArmSounds.SPARK_FIZZ.get());
+                    sparks(m, at, 12, r);
                     s.nextSpark = now + 20 + r.nextInt(40);
                 }
             } else {
@@ -88,11 +85,14 @@ public final class MechaWear {
             // a fresh blow on a badly damaged machine: a crackle and a spit of sparks where it was hit
             if (m.hurtTime > s.hurtTime && health < SMOKES) {
                 Vec3 at = outside(m, HopperKeyframes.locator(m, "fx_hull"), r);
-                sparks(at, 8, r);
-                play(m, at, ArmSounds.SPARK_FIZZ.get());
+                sparks(m, at, 8, r);
             }
             s.hurtTime = m.hurtTime;
         }
+    }
+
+    private static float heatFraction(MechaEntity m) {
+        return m.heat() / Math.max(1, m.frame().heatCap);
     }
 
     /** A seam on the hull's skin at the height of {@code at} (the locators sit inside the model, where sparks would hide). */
@@ -109,14 +109,16 @@ public final class MechaWear {
         return new Vec3(c.x + dx / d * out, at.y, c.z + dz / d * out);
     }
 
-    private static void sparks(Vec3 at, int n, RandomSource r) {
+    private static void sparks(MechaEntity m, Vec3 at, int n, RandomSource r) {
         for (int i = 0; i < Comfort.particles(n); i++) {
             FxParticle s = FxParticle.make(FxParticle.Look.SPARK, at, new Vec3(r.nextGaussian() * 0.14, 0.08 + r.nextDouble() * 0.16, r.nextGaussian() * 0.14));
             if (s != null) s.color(FxColors.POWER_PALE).size(0.1f).gravity(0.7f).life(9 + r.nextInt(7)).add();
         }
+        play(m, at, ArmSounds.SPARK_FIZZ.get());
     }
 
     private static void play(MechaEntity m, Vec3 at, SoundEvent sound) {
+        if (m.isSilent()) return;
         m.level().playLocalSound(at.x, at.y, at.z, sound, SoundSource.NEUTRAL, 1, ArmSounds.pitch(m.getRandom()), false);
     }
 
@@ -129,7 +131,7 @@ public final class MechaWear {
             float a = 0.55f * m.vent() / com.coolfreeze23.headinajar.mecha.MechaLogic.VENT_TICKS;
             return (int) (a * 255) << 24 | FxColors.WARN;
         }
-        float heat = m.heat() / Math.max(1, m.frame().heatCap);
+        float heat = heatFraction(m);
         if (heat >= HOT) return 0x73000000 | 0xffc24e;
         if (heat >= WARM) return 0x4d000000 | 0xd47c16;
         return 0;

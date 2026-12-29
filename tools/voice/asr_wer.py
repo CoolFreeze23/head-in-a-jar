@@ -1,7 +1,7 @@
 """Intelligibility check: faster-whisper "small" (CPU, int8, beam 5, temperature 0, language forced) transcribes every
 processed OGG; word error rate against the script after normalisation. Run with a Python that has faster-whisper and jiwer.
 Writes $VOICE_WORK\\proc\\wer.json.   --rescore recomputes WER from the stored transcripts."""
-import os, glob, json, os, re, subprocess, sys, time, unicodedata
+import glob, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np
 import jiwer
 from faster_whisper import WhisperModel

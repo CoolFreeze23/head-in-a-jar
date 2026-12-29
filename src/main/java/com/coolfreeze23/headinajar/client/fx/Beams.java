@@ -16,18 +16,9 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * The two beam styles, drawn on the client between points resolved every frame (so both ends stay glued to things that
- * move), with vanilla render types only:
- * <ul>
- * <li><b>ribbon</b> ("carrier wave"): a camera-facing strip with a scrolling texture in two layers, an alpha-blended
- * outer sheath in the ramp's dark step so it reads against a bright sky ({@code beaconBeam(tex, true)}) and an additive
- * pale core so it glows at night ({@code eyes(tex)});</li>
- * <li><b>arc</b>: a jagged polyline re-rolled from a seed, a coloured fringe and a pale core ({@code lightning()}).</li>
- * </ul>
- * Every beam is at least {@link #MIN_WIDTH_PER_BLOCK} x its distance wide (about a pixel at 70 degrees on 1080p), so it
- * still reads at 30 blocks; anything within 1.3 blocks of the camera fades out, so a beam that starts at the doer's own
- * eyes never covers the screen; and each beam is culled by its own box, so a long beam is not lost when one end is
- * off screen.
+ * Draws camera-facing ribbons with a dark sheath and bright core, or seeded lightning arcs. Resolve both
+ * endpoints every frame and cull against the whole beam. Width grows with distance for readability. Fade
+ * near the camera so a beam from the player's eyes leaves the target visible.
  */
 public final class Beams {
     public static final ResourceLocation RIBBON = HeadInAJar.id("textures/fx/beam_ribbon.png");
@@ -57,10 +48,6 @@ public final class Beams {
     public record Ribbon(int sheath, int core, float width0, float width1, float alpha, float scroll) {
     }
 
-    /**
-     * Draws a ribbon through {@code points}. {@code fade} (0..1 along the beam, or null) multiplies the alpha per point:
-     * how a tether is drawn while it shoots out, snaps or fades.
-     */
     /** Beams asked for and beams drawn since the last call to {@link #counts()} (for the harness). */
     private static int asked, drawn;
 
@@ -70,6 +57,7 @@ public final class Beams {
         return s;
     }
 
+    /** Draws a ribbon through the points. A non-null fade scales alpha by distance along the beam (0 to 1). */
     public static void ribbon(Frame f, Vec3[] points, Ribbon look, java.util.function.DoubleUnaryOperator fade) {
         asked++;
         if (points.length < 2 || look.alpha <= 0.01f || !f.visible(points)) return;
@@ -171,12 +159,13 @@ public final class Beams {
             float near = Mth.clamp(((float) dist - NEAR) / FADE, 0, 1);
             if (near <= 0) continue;
             float w = Math.max(width, (float) dist * MIN_WIDTH_PER_BLOCK);
-            Vec3 s = p1.subtract(p0).cross(mid);
+            Vec3 segment = p1.subtract(p0);
+            Vec3 s = segment.cross(mid);
             if (s.lengthSqr() < 1e-9) continue;
             s = s.normalize().scale(w / 2);
             float a = alpha * near;
             // overlap the joints a little so the bends have no gaps
-            Vec3 dir = p1.subtract(p0).normalize().scale(w * 0.3);
+            Vec3 dir = segment.normalize().scale(w * 0.3);
             Vec3 q0 = p0.subtract(dir), q1 = p1.add(dir);
             Vec3[] c = {q0.subtract(s), q0.add(s), q1.add(s), q1.subtract(s)};
             quad2(b, mat, c, r, g, bl, a);
@@ -219,7 +208,7 @@ public final class Beams {
         return pts[pts.length - 1];
     }
 
-    /** A quadratic Bezier through {@code mid} as control point, {@code n} segments. */
+    /** Samples a quadratic Bezier from {@code a} to {@code b} with control point {@code control} in {@code n} segments. */
     public static Vec3[] curve(Vec3 a, Vec3 control, Vec3 b, int n) {
         Vec3[] pts = new Vec3[n + 1];
         for (int i = 0; i <= n; i++) {

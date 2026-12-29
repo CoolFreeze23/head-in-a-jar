@@ -67,7 +67,10 @@ public class FxParticle extends TextureSheetParticle {
     /** A sprite of {@code kind} at {@code at}, or null if the particle setting or the distance says no. Add it with {@link #add}. */
     public static FxParticle make(Look kind, Vec3 at, Vec3 velocity) {
         var level = Minecraft.getInstance().level;
-        if (level == null || kind.set == null || Comfort.particles(1) == 0 && kind != Look.RING || !Comfort.nearEnough(at)) return null;
+        if (level == null || kind.set == null) return null;
+        // Rings also mark targets, so keep them visible on Minimal.
+        if (Comfort.particles(1) == 0 && kind != Look.RING) return null;
+        if (!Comfort.nearEnough(at)) return null;
         return new FxParticle(level, at.x, at.y, at.z, velocity.x, velocity.y, velocity.z, kind);
     }
 

@@ -31,7 +31,7 @@ LINES = [
     # the item, the entity, the sound
     ('item.headinajar.secondment_collar', 'Secondment Collar', 'Coleira de Destacamento'),
     ('item.headinajar.secondment_collar.how', 'Fit to a host, then seat a jarred head on it.',
-     'Coloque num hospedeiro e encaixe uma cabeça no pote.'),
+     'Ponha a coleira no hospedeiro e encaixe nela uma Cabeça no Pote.'),
     ('item.headinajar.secondment_collar.note', 'Broth sold separately.', 'Caldo vendido à parte.'),
     ('entity.headinajar.redundancy_package', 'Redundancy Package', 'Pacote de Demissão'),
     ('subtitles.headinajar.staff.collar_fitted', 'Collar fitted', 'Coleira colocada'),
@@ -42,8 +42,8 @@ LINES = [
      'Máquinas levam o seu pote, não coleira. Cabeça de bicho não pilota.'),
     (R + 'ridden', 'Someone is already in that body.', 'Já tem alguém nesse corpo.'),
     (R + 'already', 'This host already wears a collar.', 'Este hospedeiro já está de coleira.'),
-    (R + 'no_collar', 'Fit a %s first. The head needs somewhere to sit.', 'Coloque uma %s antes. A cabeça precisa de onde sentar.'),
-    (R + 'player_head', 'Seconding colleagues is not policy. A mob head only.', 'Destacar colegas não é política. Só cabeça de bicho.'),
+    (R + 'no_collar', 'Fit a %s first. The head needs somewhere to sit.', 'Ponha uma %s antes. A cabeça precisa de um assento.'),
+    (R + 'player_head', 'Seconding colleagues is not policy. A mob head only.', 'A norma proíbe destacar colegas. Só vale cabeça de criatura.'),
     (R + 'trophy', 'That is a trophy, not a colleague. Bring a jarred head.', 'Isso é troféu, não colega. Traga uma cabeça no pote.'),
     (R + 'second_head', 'One head per body. HR is very clear.', 'Uma cabeça por corpo. O RH foi bem claro.'),
     (R + 'dragon', 'The Dragon is on the Board. It does not take a field position.', 'O Dragão é do Conselho. Não aceita cargo de campo.'),
@@ -52,7 +52,7 @@ LINES = [
      'Este corpo já tem cabeça na equipe. Tire-a antes (agache e use).'),
     (R + 'cap', 'Headcount frozen: %s staff on file. Let someone go first.', 'Quadro congelado: %s funcionários. Dispense alguém antes.'),
     (R + 'others', '%s reports to %s.', '%s responde a %s.'),
-    (R + 'others_head', "That head is on someone else's staff: %s. Ask for their trust.", 'Essa cabeça é da equipe de %s. Peça a confiança.'),
+    (R + 'others_head', "That head is on someone else's staff: %s. Ask for their trust.", 'Essa cabeça é da equipe de %s. Peça que confie em você.'),
     (R + 'seated_collar', 'Unseat the head first: Sneak and Use the host.', 'Tire a cabeça primeiro: agache e use o hospedeiro.'),
     (R + 'canister_full', 'The canister is full. The rest would go down the drain.', 'O cantil está cheio. O resto iria pelo ralo.'),
     (R + 'glass_full', 'The jar is sound. Keep the patch for a worse day.', 'O pote está inteiro. Guarde o remendo para um dia pior.'),
@@ -69,10 +69,10 @@ LINES = [
     (M + 'collar_off', 'Collar removed. It goes back in the drawer.', 'Coleira retirada. Volta para a gaveta.'),
     (M + 'topped', 'Canister topped up: %s mB of broth.', 'Cantil cheio: %s mB de caldo.'),
     (M + 'patched', 'Jar mended: glass %s/%s.', 'Pote remendado: vidro %s/%s.'),
-    (M + 'status', 'Team sync %s%%. Broth %s mB.', 'Sincronia %s%%. Caldo %s mB.'),
+    (M + 'status', 'Team sync %s%%. Broth %s mB.', 'Sincronia de equipe %s%%. Caldo %s mB.'),
     (M + 'tangled', 'Package tangled. Brace for landing.', 'Pacote embolou. Preparar para o impacto.'),
-    ('message.headinajar.lace_needs_sync', 'The lace needs at least 50% sync, or team sync, to take.',
-     'A renda precisa de 50% de sincronia, ou de sincronia de equipe.'),
+    ('message.headinajar.lace_needs_sync', 'The graft needs at least 50% host sync or 50% team sync.',
+     'O enxerto exige ao menos 50% de sincronia com o corpo ou de equipe.'),
 
     # the file
     ('staff.headinajar.history.seconded', 'Seconded to a %s body day %s.', 'Destacamento para um corpo de %s, dia %s.'),
@@ -86,8 +86,8 @@ LINES = [
     ('memo.headinajar.secondment',
      'A head and a body, together at last. Neither knows the other yet: they bond as they work, and the body\'s tricks '
      'open at 50% team sync. Keep the broth coming.',
-     'Uma cabeça e um corpo, enfim juntos. Ainda não se conhecem: criam laços trabalhando, e os truques do corpo abrem '
-     'com 50% de sincronia de equipe. Mantenha o caldo chegando.'),
+     'Uma cabeça e um corpo, enfim juntos. Ainda não se conhecem. Criam laços no trabalho e, com 50% de sincronia de '
+     'equipe, liberam os truques do corpo. Mantenha o caldo em dia.'),
 ]
 
 # Floating lines over a secondee (staff.headinajar.say.<id>), at most two lines of 200 px: (id, en, pt).
@@ -135,7 +135,7 @@ MORE_BROTH = [    # the canister, the Time Clock's Broth tab and tank
     ('gui.headinajar.time_clock.no_secondees', 'No seconded heads on this roster. The broth keeps better than they do.',
      'Nenhuma cabeça destacada neste quadro. O caldo dura mais do que elas.'),
     ('refusal.headinajar.clock.broth_full', 'The Broth tank is full. Spillage comes out of your wages.',
-     'O tanque de caldo está cheio. Derramamento sai do seu salário.'),
+     'Tanque de caldo cheio. O que derramar sai do seu salário.'),
     ('message.headinajar.clock.broth_poured', 'Poured. Broth tank: %s of %s mB.', 'Despejado. Tanque de caldo: %s de %s mB.'),
 ]
 MORE_PACKAGE = [  # the Redundancy Package, the jar's glass
@@ -245,9 +245,9 @@ SECONDMENT_ENTRIES = [
      'en': 'Secondment', 'pt': 'Destacamento',
      'pages': [
          ('spotlight', 'headinajar:secondment_collar',
-          'Use a Secondment Collar on a host, with hands. Then Use a jarred head on it: the jar twists on and the head '
+          'You need hands. Fit a Secondment Collar to a host. Use a jarred head on the collar: the jar twists on and the head '
           'drives the body. It is staff now, on its own file, and looks for a Time Clock of yours.',
-          'Use uma Coleira de Destacamento num hospedeiro, com mãos. Depois use uma cabeça no pote nele: o pote trava '
+          'Você precisa de mãos. Ponha a Coleira de Destacamento no hospedeiro. Encaixe o pote com a cabeça '
           'e a cabeça dirige o corpo. Agora é da equipe, com a própria ficha, e procura um Relógio de Ponto seu.'),
          ('text',
           '$(l)The head is skills$(): its jobs and how fast, its wage, its turret post (an attacking head shoots from '
@@ -258,9 +258,9 @@ SECONDMENT_ENTRIES = [
           '1% every 24 s of work, on shift with a card; half when the blood does not mix (an oil body takes any '
           'head).$(br)25%: the body\'s traits$(br)50%: its Ability; the lace takes$(br)75%: its Secondary$(br)100%: '
           '10% faster, carries 10% more',
-          '1% a cada 24 s de trabalho, no turno e com cartão; metade se o sangue não combina (corpo a óleo aceita '
-          'qualquer cabeça).$(br)25%: traços do corpo$(br)50%: a Habilidade; a renda pega$(br)75%: a Secundária'
-          '$(br)100%: 10% mais rápido e mais carga'),
+          '1% a cada 24 s de turno com cartão. Metade se o sangue não combina (corpo a óleo aceita '
+          'qualquer cabeça).$(br)25%: traços do corpo$(br)50%: Habilidade e Renda Neural$(br)75%: a Secundária'
+          '$(br)100%: +10% de velocidade e de carga'),
          ('text',
           'The collar\'s canister holds 500 mB: a mB every 6 seconds, about 50 minutes. It tops up at each punch-in '
           'from the clock\'s Broth tank. Dry, the head sags and the body stands by.$(br2)The body still rots. A mixed '
@@ -286,7 +286,7 @@ SECONDMENT_ENTRIES = [
 ]
 JEI_SECONDMENT = {
     'headinajar:secondment_collar': ('Fits round a host\'s neck; a jarred head seated on it drives the body and works your sites.',
-                                     'Vai no pescoço de um hospedeiro; uma cabeça encaixada nela dirige o corpo e trabalha.'),
+                                     'Vai no pescoço do hospedeiro. Encaixe uma Cabeça no Pote para pilotar o corpo e trabalhar nos seus locais.'),
 }
 # the Sync page gains a line (appended to its second page, in both languages)
 SYNC_LINE = ('$(br2)A seconded head earns $(l)team sync$() at work instead; it counts for the lace.',

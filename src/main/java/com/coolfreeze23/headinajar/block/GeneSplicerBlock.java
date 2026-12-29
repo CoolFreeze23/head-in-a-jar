@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The Gene Splicer as a sewing machine on a lab bench: the strand's stage and the stability band as blockstates. */
+/** The Gene Splicer stores strand progress and the stability band in its block state. */
 public class GeneSplicerBlock extends KitMachineBlock<LabMachines.Splicer> {
     /** How far along the strand the stitches have come (0, 3, 5, 8 px). */
     public static final IntegerProperty STITCH = IntegerProperty.create("stitch", 0, 3);

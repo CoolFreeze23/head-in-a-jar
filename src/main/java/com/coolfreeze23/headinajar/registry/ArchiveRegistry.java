@@ -21,8 +21,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class ArchiveRegistry {
     /** A vial with a pebble in it: a creature from before the company, by the site it was brushed out of. */
-    public static final DeferredItem<FossilSampleItem> FOSSILISED_SAMPLE = ModRegistry.tabbed(ModRegistry.ITEMS.register("fossilised_sample",
-            () -> new FossilSampleItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON))));
+    public static final DeferredItem<FossilSampleItem> FOSSILISED_SAMPLE = ModRegistry.item("fossilised_sample",
+            () -> new FossilSampleItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
     /** A torn page of DORIS's records, numbered 1 to 12 by its data (the creative tab holds all twelve). */
     public static final DeferredItem<FragmentItem> PERSONNEL_RECORD = ModRegistry.ITEMS.register("personnel_record",

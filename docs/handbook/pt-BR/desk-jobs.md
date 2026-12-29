@@ -6,22 +6,16 @@ Toque a campainha, alimente a equipe e confira o que cada cabeça produz ao aman
 
 *"Todo funcionário tem um cargo. Alguns têm até uma cabeça para acompanhar."*
 
-![Andando ao longo de uma fileira de cabeças colocadas numa saliência de pedra e tocando cada uma com a mão vazia: uma galinha, uma vaca, um creeper, um blaze e um ghast dizem, um de cada vez, uma frase sobre o pote ("Muu. Tem cantina aqui?", "Fuuush. Sou esquentado. Está na minha avaliação.", o ghast "Uuuuuuh. Coube. O RH chama de aconchegante."), a mesma frase na barra de ação, e o Jade, no canto superior direito, dá o cargo de cada uma: Controle de Ponto, Supervisora da Cantina, Demolição (Em Experiência), Aquecimento, Apoio ao Luto](../../images/heads_rung.gif)
+![O jogador toca cinco campainhas em sequência. Uma galinha, uma vaca, um creeper, um blaze e um ghast respondem acima dos potes. O Jade mostra cada cargo.](../../images/heads_rung.gif)
 
-*Uma fileira de funcionários tocados um de cada vez: cada um acena, diz sua frase sobre o pote e na sua barra de ação,
-e o Jade dá o cargo.*
+*A mesma resposta aparece na barra de ação.*
 
 - **Um cargo:** toda cabeça colocada tem um cargo, na dica, no Jade e na ficha: a vaca é a Supervisora da Cantina, o
   ghast é o Apoio ao Luto, o ghast feliz é o Diretor de Felicidade, o golem de neve é a Sala Gelada, o phantom é o
   Auditor do Sono; o cargo de um aldeão é a profissão dele.
-- **A campainha:** **Use** uma cabeça colocada com a mão vazia. A campainha do pedestal toca, a cabeça levanta os olhos
-  e acena, e diz uma frase no seu próprio som com a tradução do RH, sobre o pote por 5 segundos para todos a até 16
-  blocos (cada um no seu idioma) e na sua barra de ação: "Muu." (O RH traduz: "Tem cantina aqui?"). Toda espécie tem
-  de duas a quatro frases e nunca repete a mesma duas vezes seguidas; um segundo toque em menos de um segundo é
-  ignorado. Qualquer um pode tocar a cabeça de qualquer um. Uma cabeça que precisou de um Pote Reforçado ou Executivo
-  diz o seu som e "Coube. O RH chama de aconchegante." na primeiríssima vez que é tocada (uma vez só, onde quer que seja
-  colocada depois); uma cabeça de farejador com um relatório de Caça-Talentos para dar dá o relatório primeiro e diz
-  isso numa campainha seguinte.
+- **Toque a campainha.** De mão vazia, aperte **Usar** numa cabeça já instalada. Ela acena e fala. A vaca diz “Muu.” O RH traduz para “Tem cantina aqui?” Você vê a tradução na barra de ação. Por cinco segundos, todos a até 16 blocos veem a frase acima do pote no próprio idioma.
+- **Espere um segundo** entre os toques. Qualquer pessoa pode tocar a campainha. Cada espécie tem de duas a quatro falas e não repete a mesma duas vezes seguidas.
+- **Cabeças grandes** que precisaram de um Pote Reforçado ou Executivo dizem “Coube. O RH chama de aconchegante.” no primeiro toque. Mudar o pote de lugar não faz a frase voltar. Se o farejador tiver um relatório de Caça-Talentos, ele entrega o relatório primeiro e guarda o comentário para outro toque.
 - **Almoço:** o pedestal tem uma tigela no canto da frente. **Use** um Balde de Caldo Nutritivo no pedestal: a tigela
   enche (1.000 mB) e o balde vazio volta. Uma cabeça come 1 mB a cada 72 ticks, então um balde dá três dias de almoço no
   jogo; uma colher bate na tigela mais ou menos uma vez por minuto enquanto ela come. O primeiro almoço contrata um
@@ -52,7 +46,7 @@ e o Jade dá o cargo.*
 | Ghast feliz (Vanilla Backport) | **O Diretor de Felicidade.** A equipe a até 8 ganha 2 ao amanhecer. Uma bola de neve nele, uma vez por dia, com uma cabeça Desmotivada ou com queixa a até 8: ele joga a bola de neve no pote da mais tristonha, que volta a ficar Satisfeita (40) e encerra a queixa: "O Diretor de Felicidade conversou com Sandra. Sandra está bem agora. Por favor, não pergunte como." Sem ninguém tristonho, a bola de neve é o salário dele. A moral dele nunca fica abaixo de 40 ("Ele se recusa a desanimar. O RH já tentou."), e o vidro dele embaça por dentro a cada 3 segundos. |
 | Golem de Neve | **A Sala Gelada.** Uma bola de neve ao amanhecer num contêiner encostado no pedestal ("Uma bola de neve, arquivada na câmara fria."), duas onde neva, nenhuma onde um golem de neve derrete ("Está derretendo. Devagar. Com profissionalismo."). |
 | Golem de Cobre (Vanilla Backport) | **O Arquivista.** A cada 30 segundos ele pega até 16 da primeira pilha de um baú de cobre encostado no pedestal e guarda num contêiner encostado no pedestal que já tenha esse item, senão num vazio, nunca num baú de cobre; o item voa até lá num arquinho e a cabeça vira para vê-lo ir. Tocado com uma pilha na mão, ele conta esse item em tudo o que encosta ("Registrado: 41 Papel."); sem caldo ou de mão vazia, ele toca conforme a idade, de "Tim." a "Clom.". Ele esverdeia no pote, um estágio a cada 21 a 23 dias: favo de mel o encera, um machado raspa um estágio de volta. Todo verde, fica "Aposentado no posto.": não arquiva nem conta e faz 10 FE/t numa Matriz Cerebral, até um machado trazê-lo de volta ("Raspado. Voltou a arquivar. Ele tinha planos."). O primeiro arquivamento dele para você rende **Rastro de Papel**. |
-| Piglin | Uma lingote de ouro: ele a inspeciona por 6 segundos, e então um escambo vanilla. Fora do Nether, longe de um bloco do Nether (netherrack, nílio, areia ou terra das almas, pedra-negra, basalto), uma cabeça de piglin alimentada vira a de um piglin zumbificado depois de 15 segundos, para sempre; você é avisado ao alimentá-la. Com o Vanilla Backport, alimentada e contratada, a cabeça também é **a Caixinha**: vigia todo baú de cobre a até 8 blocos, e quem não tem a confiança do empregador dela e abre um brilha por 5 segundos e entra no registro ("A Contabilidade tem dois olhos e nenhum corpo. Os dois estão em você.", **Caixinha**); tocada, ela lê a entrada mais recente ("Registrado: Steve abriu o cofrinho às 14:02.") e a risca. Guarda as oito últimas. |
+| Piglin | Um lingote de ouro: ele a inspeciona por 6 segundos, e então um escambo vanilla. Fora do Nether, longe de um bloco do Nether (netherrack, nílio, areia ou terra das almas, pedra-negra, basalto), uma cabeça de piglin alimentada vira a de um piglin zumbificado depois de 15 segundos, para sempre; você é avisado ao alimentá-la. Com o Vanilla Backport, alimentada e contratada, a cabeça também é **a Caixinha**: vigia todo baú de cobre a até 8 blocos, e quem não tem a confiança do empregador dela e abre um brilha por 5 segundos e entra no registro ("A Contabilidade tem dois olhos e nenhum corpo. Os dois estão em você.", **Caixinha**); tocada, ela lê a entrada mais recente ("Registrado: Steve abriu o cofrinho às 14:02.") e a risca. Guarda as oito últimas. |
 | Allay | Use qualquer item nele: ele pega um (outro troca, e o antigo volta para você). A cada 30 segundos, ele chama um item daquele tipo largado a até 16 blocos para um recipiente encostado no pedestal. |
 | Sapo | Coaxa um minuto antes de chuva ou tempestade: "Sapo coaxando, chuva chegando: em um minuto." |
 | Lula | Um frasco de vidro: uma Bolsa de Tinta, uma vez por dia; o frasco fica na sua mão. |

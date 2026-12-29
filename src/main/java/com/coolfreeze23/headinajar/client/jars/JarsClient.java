@@ -34,17 +34,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 0.8.3, the jars and the Cradle: the client side of the creative pass's jar looks.
- * <ul>
- *     <li>The Cure ({@link Fx#CHO_CHEER}): a snowball pops out of the Chief Happiness Officer's valve, flies on an arc to
- *     the other jar and splats on its glass; the splat fades over 5 s ({@link JarDecals}); the cured head snaps up at
- *     the moment it lands.</li>
- *     <li>Stage by Stage ({@link Fx#GHAST_HATCH}): the Cradle flings its blanket off (its dock controller) and a burst of
- *     saline flies off the ghastling as it leaves the chair.</li>
- *     <li>Visitor Hours: the ghastlings this client has loaded, gathered once a tick ({@link Visitors}).</li>
- *     <li>Labelled Tears: the Ghast Tear's {@code headinajar:donor} item property (1 when it carries a donor).</li>
- * </ul>
- * Nothing here sends anything; it draws what the server's memos and the synced state say.
+ * Handles the Chief Happiness Officer's snowball flight, impact and cure reaction, plus the Cradle's
+ * hatching spray. Update {@link Visitors} once per tick and register the donor property for labelled
+ * tears. All effects follow server events or synced state.
  */
 public final class JarsClient {
     private JarsClient() {
@@ -71,7 +63,7 @@ public final class JarsClient {
                 (stack, level, entity, seed) -> bigness(stack));
     }
 
-    private static float bigness(net.minecraft.world.item.ItemStack stack) {
+    private static float bigness(ItemStack stack) {
         var type = com.coolfreeze23.headinajar.item.JarredHeadItem.type(stack);
         if (type == null) return 0;
         var entity = com.coolfreeze23.headinajar.item.JarredHeadItem.entityTag(stack);
@@ -136,7 +128,7 @@ public final class JarsClient {
         if (target != null && level.getBlockEntity(target) instanceof JarredHeadBlockEntity h
                 && h.band() == com.coolfreeze23.headinajar.staff.Band.GRIEVANCE) WALLED.add(target);
         level.playLocalSound(from.x, from.y, from.z, SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5f, 1.3f, false);
-        // a few crumbs of snow pop out of the valve with it (three puffs of smoke read as a chimney in the film)
+        // Use snow fragments to match the projectile leaving the valve.
         ItemParticleOption snow = new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SNOWBALL));
         for (int i = 0; i < Comfort.particles(3); i++) {
             level.addParticle(snow, from.x, from.y + 0.05, from.z, (i - 1) * 0.03, 0.12, 0);

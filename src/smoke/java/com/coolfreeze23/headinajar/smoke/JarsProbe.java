@@ -16,20 +16,19 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
- * Dev-only drivers for the jars and the Cradle's looks (0.8.3) until the therapy, the Chief Happiness Officer and the
- * tears' donor are merged in (not real input):
+ * Dev-only fixtures for jar and Cradle visuals. These commands set the therapy stage, trigger effects
+ * or check the tear donor component directly, bypassing player input.
  * <ul>
- * <li>{@code jcstage X Y Z N}: this client's copy of the Cradle at X Y Z sees therapy stage N (1-4; 0 none), as the
- * synced {@code GhastStage} key would say;</li>
- * <li>{@code jchatch X Y Z}: the server sends {@link Fx#GHAST_HATCH} for the Cradle at X Y Z (its seat) to every
- * player in range, as the therapy does when the ghastling leaves;</li>
- * <li>{@code jccheer X1 Y1 Z1 X2 Y2 Z2}: the server sends {@link Fx#CHO_CHEER} from the point X1 Y1 Z1 (a jar's valve)
- * to X2 Y2 Z2 (another jar's glass), as the Chief Happiness Officer's cheer does;</li>
- * <li>{@code jctear}: reports whether the tears' donor component is registered and by whom.</li>
+ * <li>{@code jcstage X Y Z N} sets the therapy stage on the client's copy of the Cradle.
+ * Use 1 through 4 for treatment or 0 to clear it.</li>
+ * <li>{@code jchatch X Y Z} sends {@link Fx#GHAST_HATCH} from the Cradle seat to players in range.</li>
+ * <li>{@code jccheer X1 Y1 Z1 X2 Y2 Z2} sends {@link Fx#CHO_CHEER} from the first point to the second,
+ * simulating the Chief Happiness Officer's cheer from one jar's valve to another jar's glass.</li>
+ * <li>{@code jctear} reports whether the mod or the smoke fixture registered the tear donor component.</li>
  * </ul>
- * When no mod part has registered {@code headinajar:tear_donor} (the tears' component), the smoke client registers a
- * stand-in of that id holding a string, so {@code /give @p ghast_tear[headinajar:tear_donor="..."]} makes a labelled
- * tear for the board; once the tears' own component is there, the stand-in is never registered.
+ * If {@code headinajar:tear_donor} is unregistered, the smoke client supplies a string component for
+ * labelled test tears such as {@code /give @p ghast_tear[headinajar:tear_donor="..."]}.
+ * It leaves an existing component untouched.
  */
 final class JarsProbe {
     private JarsProbe() {

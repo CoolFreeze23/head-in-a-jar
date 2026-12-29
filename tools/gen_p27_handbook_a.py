@@ -400,43 +400,39 @@ ENTRIES = [
 
 JEI_INFO = {  # item id -> (en, pt): JEI's information tab, plain sentences
     'headinajar:galvanic_pile': (
-        'Burns fuel into 20 FE/t and gives it to the machines touching it. Rotten flesh gives 4,000 FE, a spider eye '
-        '6,000 and raw meat or fish 3,000. Use fuel on it, or put it in with a hopper.',
-        'Queima combustível em 20 FE/t e dá a energia às máquinas encostadas. Carne podre dá 4.000 FE, olho de '
-        'aranha 6.000 e carne ou peixe cru 3.000. Use o combustível nela ou coloque com um funil.'),
+        'Burns fuel to supply adjacent machines with 20 FE/t. Rotten flesh yields 4,000 FE, a spider eye 6,000 and '
+        'raw meat or fish 3,000. Add fuel by hand or with a hopper.',
+        'Queima combustível para alimentar máquinas vizinhas a 20 FE/t. Carne podre rende 4.000 FE, olho de aranha '
+        '6.000 e carne ou peixe cru 3.000. Abasteça à mão ou com um funil.'),
     'headinajar:leyden_jar': (
         'Stores 250 kFE. It fills from a power source beside it and feeds its other neighbours at up to 2,000 FE/t. '
         'Two Leyden Jars do not feed each other.',
-        'Guarda 250 kFE. Enche com uma fonte de energia ao lado e alimenta os outros vizinhos a até 2.000 FE/t. '
-        'Duas Garrafas de Leyden não se alimentam.'),
+        'Armazena 250 kFE. Recebe energia de uma fonte ao lado e fornece até 2.000 FE/t aos demais blocos vizinhos. '
+        'Duas Garrafas de Leyden não transferem energia entre si.'),
     'headinajar:tesla_node': (
         'Sends up to 2,000 FE/t to a linked node up to 16 blocks away, losing 5%. Link two with a Surgical Wrench, '
         'the sending node first. The receiving node feeds the machines touching it.',
-        'Envia até 2.000 FE/t para um nó ligado a até 16 blocos, perdendo 5%. Ligue dois com uma Chave Cirúrgica, '
-        'primeiro o que envia. O nó que recebe alimenta as máquinas encostadas nele.'),
+        'Envia até 2.000 FE/t para um nó vinculado num raio de 16 blocos, com perda de 5%. Use a Chave Cirúrgica '
+        'primeiro no emissor e depois no receptor. O receptor alimenta as máquinas encostadas nele.'),
     'headinajar:surgical_wrench': (
-        'Links Tesla Nodes: use the sending node, then the receiving one. Sneak and use the sending node to unlink '
-        'it.',
-        'Liga Nós de Tesla: use o nó que envia, depois o que recebe. Agache e use o nó que envia para desligar.'),
+        'Use the wrench on the sending Tesla Node, then on the receiver. Sneak and use it on the sender to unlink '
+        'them.',
+        'Use a chave no Nó de Tesla emissor e depois no receptor. Para desfazer o vínculo, agache e use a chave no emissor.'),
     'headinajar:charging_dock': (
-        'Charges a jar standing on it at up to 500 FE/t from the 20 kFE it holds. Your head, set down on it while '
-        'you walk your body, charges too. Feed it from a Galvanic Pile, a Leyden Jar or a cable.',
-        'Carrega um pote em cima dela a até 500 FE/t, dos 20 kFE que guarda. Sua cabeça pousada nela enquanto você '
-        'anda no corpo também carrega. Alimente com uma Pilha Galvânica, uma Garrafa de Leyden ou um cabo.'),
+        'Stores 20 kFE and charges a jar on top at up to 500 FE/t. Leave your head on the Dock to charge while you '
+        'move around in your body. Connect a Galvanic Pile, Leyden Jar or cable for power.',
+        'Armazena 20 kFE e recarrega o pote sobre a base a até 500 FE/t. Deixe a cabeça na Base de Recarga enquanto '
+        'anda no corpo. Use uma Pilha Galvânica, Garrafa de Leyden ou um cabo para fornecer energia.'),
     'headinajar:life_support_cradle': (
-        'Holds your head while you walk your body, and a docked head uses no saline. Each second the Cradle refills '
-        'your saline from its tank, moves up to 10 kFE into your charge and uses 100 FE; every 10 seconds it mends '
-        'a point of glass. It does not extend the link.',
-        'Guarda sua cabeça enquanto você anda no corpo, e ali ela não gasta soro. A cada segundo o Berço repõe o '
-        'soro do tanque, passa até 10 kFE para sua carga e gasta 100 FE; a cada 10 segundos conserta um ponto de '
-        'vidro. Ele não aumenta o alcance da conexão.'),
+        'Your head uses no saline while it rests in the Cradle, even as you walk around in your body. Every second '
+        'the Cradle tops up your saline from its tank, transfers up to 10 kFE to your jar and uses 100 FE. It repairs '
+        'one point of glass every 10 seconds. It does not extend the link.',
+        'A cabeça no Berço não gasta soro, mesmo quando você anda no corpo. A cada segundo, o Berço repõe o soro do '
+        'pote com o do tanque, transfere até 10 kFE para o pote e gasta 100 FE. A cada 10 segundos, restaura um ponto '
+        'de vidro. O Berço não aumenta o alcance da conexão.'),
     'headinajar:saline_mixer': (
-        '1,000 mB of water, a sugar, a kelp and a redstone, with 2,000 FE over 10 seconds, make 1,000 mB of Cranial '
-        'Saline. Water goes in by bucket or pipe. Glass bottles in its slot are filled at 250 mB each; an empty '
-        'bucket takes a bucketful.',
-        '1.000 mB de água, um açúcar, uma alga e uma redstone, com 2.000 FE em 10 segundos, fazem 1.000 mB de Soro '
-        'Craniano. A água entra por balde ou cano. Garrafas no espaço enchem com 250 mB cada; um balde vazio tira '
-        'um balde cheio.'),
+        'Mix 1,000 mB of water, 1 sugar, 1 kelp or dried kelp and 1 redstone dust. A batch takes 10 s and 2,000 FE for 1,000 mB of Cranial Saline. Add water by bucket or pipe. Collect 250 mB per glass bottle or 1,000 mB per bucket.',
+        'Misture 1.000 mB de água, 1 açúcar, 1 alga fresca ou seca e 1 pó de redstone. Em 10 s, 2.000 FE rendem 1.000 mB de Soro Craniano. Use balde ou cano para a água. Retire 250 mB por frasco ou 1.000 mB por balde.'),
     'headinajar:body_printer': (
         'Prints a new headless body for a head in a jar, in 60 seconds. A print takes 16 rotten flesh, 8 bone '
         'blocks, 4 redstone blocks, 8 slime balls, 2,000 mB of saline (by bucket or bottle) and 200 kFE stored '
@@ -445,13 +441,14 @@ JEI_INFO = {  # item id -> (en, pt): JEI's information tab, plain sentences
         'blocos de osso, 4 blocos de redstone, 8 bolas de slime, 2.000 mB de soro (por balde ou frasco) e 200 kFE '
         'guardados antes de começar. Carregue antes de precisar e aperte Imprimir sendo o pote.'),
     'headinajar:separation_chair': (
-        'Load a Life Support Jar, Relay Goggles, a Collar Cam and four Cranial Saline, and store 40 kFE in it from a '
-        'Galvanic Pile or Leyden Jar touching it. Sit down and hold Sign on Form 27-B: it takes your head off and '
-        'leaves your body linked to it. Sneak and use it to open its panel without sitting.',
-        'Coloque um Pote de Suporte Vital, Óculos Retransmissores, uma Câmera de Colar e quatro Soros Cranianos, '
-        'e guarde nela 40 kFE de uma Pilha Galvânica ou Garrafa de Leyden encostada. Sente e segure Assinar no '
-        'Formulário 27-B: ela tira sua cabeça e deixa seu corpo conectado a ela. Agache e use para abrir o painel '
-        'sem sentar.'),
+        'Load the chair with a Life Support Jar, Relay Goggles, a Collar Cam and four bottles of Cranial Saline. '
+        'Place a Galvanic Pile or Leyden Jar against it to supply 40 kFE. Sit down and hold Sign on Form 27-B. The '
+        'chair removes your head and keeps it linked to your body. Sneak and use the chair to open its panel without '
+        'sitting.',
+        'Coloque na cadeira um Pote de Suporte Vital, Óculos Retransmissores, uma Câmera de Colar e quatro frascos de '
+        'Soro Craniano. Encoste uma Pilha Galvânica ou Garrafa de Leyden na cadeira para fornecer 40 kFE. Sente-se e '
+        'segure Assinar no Formulário 27-B. A cadeira separa a cabeça do corpo e mantém a conexão entre eles. Agache '
+        'e use a cadeira para abrir o painel sem se sentar.'),
     'headinajar:replacement_blade': (
         'Use it on the Separation Chair while it is idle: blade wear goes back to 0. A blade over 80% worn can botch '
         'a cut.',
@@ -492,8 +489,8 @@ JEI_INFO = {  # item id -> (en, pt): JEI's information tab, plain sentences
         '7 espaços de módulo, 500 kFE de carga, 2.000 mB de soro e 30 pontos de vidro. Coloque na Cadeira de '
         'Separação no lugar de um pote comum.'),
     'headinajar:manipulator_arm': (
-        'A jar module. Without it a jar cannot mine, place, fight, use items or pick things up. Each block broken or '
-        'placed and each hit costs 200 FE of charge.',
-        'Um módulo de pote. Sem ele o pote não minera, não coloca, não luta, não usa itens nem pega nada. Cada '
-        'bloco quebrado ou colocado e cada golpe custa 200 FE de carga.'),
+        'This jar module lets you mine, place blocks, fight, use items and pick things up. Each block you break or '
+        'place and each hit costs 200 FE.',
+        'Este módulo permite ao pote minerar, colocar blocos, lutar, usar itens e pegar objetos. Cada bloco quebrado '
+        'ou colocado e cada golpe custa 200 FE.'),
 }

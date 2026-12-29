@@ -6,20 +6,16 @@ Ring the bell, feed the staff and check what each head produces at dawn.
 
 *"Every member of staff has a title. Some of them have a head to go with it."*
 
-![Walking along a row of placed heads on a stone ledge and ringing each with an empty hand: a chicken, a cow, a creeper, a blaze and a ghast in turn say a line over the jar ("Moo. Is there a canteen?", "Fwoosh. I run hot. It is in my appraisal.", the ghast "Ooooooh. It is a snug fit."), the same line on the action bar, and Jade at the top right gives each one's title: Timekeeper, Canteen Supervisor, Demolition (Probationary), Heating, Grief Counsellor](../../images/heads_rung.gif)
+![A player rings five bells in turn. A chicken, cow, creeper, blaze and ghast answer above their jars. Jade shows each job title.](../../images/heads_rung.gif)
 
-*A row of staff rung in turn: each nods, says its line over the jar and on your action bar, and Jade gives its title.*
+*The same reply appears on your action bar.*
 
 - **A title:** every placed head has a job title, on its tooltip, on Jade and on its file card: a cow is the Canteen
   Supervisor, a ghast the Grief Counsellor, a happy ghast the Chief Happiness Officer, a snow golem the Cold Room, a
   phantom the Sleep Auditor; a villager's title is its profession.
-- **The bell:** **Use** a placed head with an empty hand. The bell on its plinth rings, the head looks up and nods, and
-  it says a line in its own noise with HR's translation, over the jar for 5 seconds for everyone within 16 blocks (each
-  in their own language) and on your action bar: "Moo." (HR translates: "Is there a canteen?"). Every species has two
-  to four lines and never says the same one twice running; a second ring within a second is ignored. Anyone may ring
-  anyone's head. A head that needed a Reinforced or Executive Jar says its noise and "It is a snug fit." the first time
-  it is ever rung (once, wherever it is set down after); a sniffer head with a Talent Scout report to give gives that
-  first, and says it at a later ring.
+- **Ring the bell.** Press **Use** on any placed head with an empty hand. The head nods and speaks. A cow says “Moo.” HR translates this as “Is there a canteen?” You see the translation on your action bar. For five seconds, everyone within 16 blocks sees it above the jar in their own language.
+- **Wait a second** between rings. Anyone can ring the bell. Each species has two to four lines and won’t repeat one twice in a row.
+- **Large heads** that needed a Reinforced or Executive Jar say “It is a snug fit.” the first time you ring. Moving the jar won’t reset the line. A sniffer with a Talent Scout report delivers the report first and saves the remark for a later ring.
 - **Lunch:** the plinth has a bowl on its front corner. **Use** a Nutrient Broth Bucket on the plinth: the bowl fills
   (1,000 mB) and the empty bucket comes back. A head eats 1 mB every 72 ticks, so a bucket is three in-game days of
   lunch; a spoon taps the bowl about once a minute while it eats. The first lunch hires a trophy, its feeder the

@@ -16,9 +16,8 @@ import net.minecraft.world.item.component.CustomData;
 import java.util.List;
 
 /**
- * HR's Long Service Certificate (0.8.4, 4.6): dropped where a member of staff retired, in place of the Condolence Card
- * (nobody died). Never crafted; read by hovering. It carries the retiree's number, name, species, grade, tasks, the days
- * it served and the day it retired, so each reader sees the name in their own language's pool.
+ * Replaces the Condolence Card on retirement. Store identity and service totals so each client can translate
+ * the certificate.
  */
 public class LongServiceCertificateItem extends Item {
     public LongServiceCertificateItem(Properties properties) {
@@ -29,10 +28,7 @@ public class LongServiceCertificateItem extends Item {
     public static ItemStack of(StaffFile file, long day) {
         ItemStack stack = new ItemStack(RetirementRegistry.LONG_SERVICE_CERTIFICATE.get());
         CompoundTag tag = new CompoundTag();
-        tag.putInt("Number", file.number);
-        tag.putString("Species", file.species);
-        if (file.customName != null) tag.putString("CustomName", file.customName);
-        else tag.putInt("NameIndex", file.nameIndex);
+        StaffDocument.writeIdentity(tag, file);
         tag.putInt("Grade", Grades.of(file));
         tag.putInt("Tasks", file.tasks);
         tag.putLong("Served", Math.max(0, day - file.joined));
@@ -46,11 +42,7 @@ public class LongServiceCertificateItem extends Item {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return;
         CompoundTag tag = data.getUnsafe();
-        StaffFile f = new StaffFile();
-        f.number = tag.getInt("Number");
-        f.species = tag.getString("Species");
-        f.customName = tag.contains("CustomName") ? tag.getString("CustomName") : null;
-        f.nameIndex = tag.contains("NameIndex") ? tag.getInt("NameIndex") : 0;
+        StaffFile f = StaffDocument.readIdentity(tag);
         tooltip.add(Component.translatable("item.headinajar.long_service_certificate.presented", Staff.name(f),
                 tag.getInt("Tasks"), tag.getLong("Served")).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.headinajar.long_service_certificate.record", Staff.number(f.number), Staff.species(f),

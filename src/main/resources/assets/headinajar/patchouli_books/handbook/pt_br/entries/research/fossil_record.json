@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Pincele areia ou cascalho suspeito em ruínas, poços ou pirâmides.$(br2)$(l)1 em 15$() solta uma Amostra Fossilizada junto do achado.$(br2)Não vale bloco posto à mão nem sorteio pré-0.8.2."
+      "text": "Escove blocos suspeitos em poços ou pirâmides do deserto e ruínas da trilha ou do mar.$(br2)$(l)1 em 15$() solta uma Amostra Fossilizada junto do achado.$(br2)Não vale bloco posto à mão nem sorteio pré-0.8.2."
     },
     {
       "type": "patchouli:text",
@@ -30,7 +30,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Imagem e Semelhança$()$(br)Peso 4. Hospedeiro ou Porta Genética.$(br2)Ative e crie 2 cópias. Inimigos as perseguem por 5 s.$(br)Recarga de 12 s. Depois, visão dupla.$(br2)$(o)A firma não nos respondeu.$()",
+      "text": "$(l)Imagem e Semelhança$()$(br)Peso 4. Hospedeiro ou Porta Genética.$(br2)Ative e crie 2 cópias. Inimigos as perseguem por 5 s.$(br)Recarga de 12 s. Depois, visão dupla.$(br2)$(o)O patrão ignorou as cartas.$()",
       "title": "Ilusionista"
     }
   ]

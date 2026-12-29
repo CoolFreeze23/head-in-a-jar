@@ -38,18 +38,9 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The Archive's shelves (22 On Leave Tags, and the Jarred Head's look on a shelf). A shelf is the supplier's block,
- * drawn by its renderer; it is a vanilla {@link Container} on the client too (its items are synced for drawing), so its
- * slots are read through that, by the shelves' tag, with no class of the supplier's named.
- * <ul>
- * <li>A Jarred Head on a shelf is drawn as the real jar with its colleague's head inside, at the shelf's scale,
- * standing on the bottom ledge, its head dozing a little (heads on leave never tick): a library wall of colleagues,
- * not a row of 4 px pictures. The item's own sprite steps aside there: the item property {@code headinajar:shelved}
- * is 1 for the very stack a shelf this client has seen holds, and the item model's override for it draws nothing.</li>
- * <li>Under each, a manila tag on a thread hangs from the ledge, and within a few blocks it reads ON LEAVE.</li>
- * <li>A Records Clerk on a shelf is drawn at its copper stage, as green as it is.</li>
- * </ul>
- * The shelves near the player are found by looking through the loaded chunks' block entities every few ticks.
+ * Finds nearby shelves by tag and reads their synced {@link Container} slots. The
+ * {@code headinajar:shelved} property hides only the matching item stacks while this pass draws their
+ * jars, On Leave tags and weathered clerk heads. Shelved heads doze without ticking.
  */
 final class ShelfLooks {
     static final LookPiece TAG = new LookPiece("on_leave_tag");
@@ -132,7 +123,8 @@ final class ShelfLooks {
         if (shelved.isEmpty()) return;
         Font font = Minecraft.getInstance().font;
         for (Shelved s : shelved) {
-            if (s.pos.distToCenterSqr(cam) > DRAW * DRAW) continue;
+            double distanceSquared = s.pos.distToCenterSqr(cam);
+            if (distanceSquared > DRAW * DRAW) continue;
             if (frustum != null && !frustum.isVisible(new AABB(s.pos))) continue;
             int light = LevelRenderer.getLightColor(level, s.pos);
             pose.pushPose();
@@ -155,7 +147,7 @@ final class ShelfLooks {
             pose.pushPose();
             pose.translate(x / 16, 0, 0);
             TAG.draw("tag", pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TAG.texture)), light, OverlayTexture.NO_OVERLAY, -1);
-            if (s.pos.distToCenterSqr(cam) < WORDS * WORDS) words(pose, buffers, font, light);
+            if (distanceSquared < WORDS * WORDS) words(pose, buffers, font, light);
             pose.popPose();
             pose.popPose();
         }

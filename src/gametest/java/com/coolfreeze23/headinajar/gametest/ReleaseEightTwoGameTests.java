@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** 0.8.2: the leftovers from 0.8.1, each a rule. */
+/** 0.8.2 regressions for wide workers at the Time Clock and the order of a sniffer's reports. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ReleaseEightTwoGameTests {
@@ -92,7 +92,7 @@ public class ReleaseEightTwoGameTests {
      */
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "rel82_snug_scout")
     public static void aNewSnifferHeadReportsBeforeItsSnugFit(GameTestHelper h) {
-        ServerPlayer p = SawTableGameTests.player(h, C.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = snugSniffer(h, p);
         h.assertTrue(HeadSpeak.snug(EntityType.SNIFFER, head.record(), head.jar()) && !head.snug, "setup: the head has no snug fit to say");
         h.assertTrue(head.fed(), "setup: the head is not fed");
@@ -106,6 +106,6 @@ public class ReleaseEightTwoGameTests {
         head.rungAt = Long.MIN_VALUE / 2;
         DeskJobs.ring(h.getLevel(), head, p);
         h.assertTrue(head.snug && said(head, "snug"), "with nothing to report, the snug fit did not come");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

@@ -69,7 +69,7 @@ public class UniformGameTests {
         for (Item piece : new Item[]{Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS})
             h.assertTrue(p.getInventory().countItem(piece) == 1, "not returned on Let go: " + piece);
         h.assertTrue(z.getItemBySlot(EquipmentSlot.CHEST).isEmpty() && z.getItemBySlot(EquipmentSlot.FEET).isEmpty(), "it left in uniform");
-        StaffRuleGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
@@ -87,6 +87,6 @@ public class UniformGameTests {
         // not issued, so not given away on Let go
         Workforce.letGo(p, z);
         h.assertTrue(p.getInventory().countItem(Items.LEATHER_CHESTPLATE) == 0, "Let go gave away its own chestplate");
-        StaffRuleGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

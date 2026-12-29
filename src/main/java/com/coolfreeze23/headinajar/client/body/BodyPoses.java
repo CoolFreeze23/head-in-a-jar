@@ -16,15 +16,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * What a headless body does while its owner is away, and how it lies down when it dies. All of it is code on the
- * vanilla player model, on a client timer (the body's own age since this client saw it), with nothing synced but what
- * the body already has: its owner (whose jar, if near, it turns its stump toward, reaches out to or waves at), whether
- * it is a corpse, and whether its things are open.
- * <p>
- * By time away: at attention with its hands clasped behind its back, breathing, shifting its weight now and then;
- * after 30 s a fidget every 12 s (pats its pockets, adjusts its collar or pats the stump, checks a watch it does
- * not have, taps a foot); after 3 minutes it sits down cross-legged. A corpse falls over 24 ticks (knees, a hard sit,
- * onto its back) and folds its hands over HR's card; they unfold while its things are open.
+ * Poses a headless player from owner, corpse and inventory state. Each client times the gestures from
+ * first sight. A nearby jar draws the body's attention. Fidgets begin after 30 seconds and the body sits
+ * after three minutes. A corpse falls over 24 ticks and unfolds its hands while the inventory is open.
  */
 public final class BodyPoses {
     /** When the body sits down: 3 minutes. */
@@ -219,10 +213,7 @@ public final class BodyPoses {
                 // its head is looking at it: it waves
                 blend(w, 0, 1, -2.85f, 0, 0.35f + Mth.sin(age * 0.6f) * 0.35f * k);
             }
-        }
-        if (owner != null) {
-            // it turns its stump toward its head
-            Vec3 to = owner.position().subtract(body.position());
+            // Turn toward the owner even when the body is too far away to wave.
             float want = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f;
             w[YAW] = Mth.clamp(Mth.wrapDegrees(want - body.yBodyRot), -70, 70);
         }
@@ -241,10 +232,9 @@ public final class BodyPoses {
         w[6] = w[9] = -1.4f * sit;
         // the arms flop out as it falls, then fold over its chest (over 20 ticks after it lands); open, they part
         float flop = f < FALL ? smooth(f / 12) : 0;
-        float fold = f < FALL ? 0 : 1;
         w[2] = 0.6f * flop;
         w[5] = -0.6f * flop;
-        if (fold > 0) {
+        if (f >= FALL) {
             if (body.isOpened()) {
                 w[2] = 0.95f;
                 w[5] = -0.95f;

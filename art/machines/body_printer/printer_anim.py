@@ -20,7 +20,6 @@ Controllers (the game's; one bone channel never belongs to two of them):
 Signs (keyframes = Blockbench display = GeckoLib): door rotY +a swings the free edge (+X) out to -Z (checked by
 render); ring rotZ -a lifts the bar's free end (pivot at the sleeve, +X); carriage posX - goes left (toward -X).
 """
-import copy
 import json
 import os
 import sys

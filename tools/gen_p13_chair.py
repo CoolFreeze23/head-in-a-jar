@@ -34,7 +34,7 @@ REFUSALS = {
     'chair.in_use': ('Operation in progress. Kindly wait behind the line.',
                      'Operação em andamento. Aguarde atrás da faixa.'),
     'chair.tray_blocked': ("The jar tray can't come out. Clear %s.", 'A bandeja do pote não sai. Libere %s.'),
-    'chair.no_break': ('Not mid-operation. It comes apart once it is done.', 'Não durante a operação. Ela se desmonta depois.'),
+    'chair.no_break': ('Wait for the operation to end before dismantling the chair.', 'Espere a operação terminar para desmontar a cadeira.'),
     'chair.blade_busy': ('Not mid-operation. Change the blade afterwards.',
                          'Não durante a operação. Troque a lâmina depois.'),
 }

@@ -1,7 +1,7 @@
 """Intelligibility of DOLORES's set: the recogniser and settings (faster-whisper small, CPU int8, beam 5,
 temperature 0, language forced) on every OGG in $VOICE_WORK\\<SETDIR>, WER against the spoken text.
 Run with a Python that has faster-whisper and jiwer:  set_asr.py SETDIR. Writes <SETDIR>\\wer.json."""
-import os, glob, json, os, subprocess, sys
+import glob, json, os, subprocess, sys
 import numpy as np
 import jiwer
 

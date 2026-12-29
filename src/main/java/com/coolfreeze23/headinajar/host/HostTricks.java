@@ -79,13 +79,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The tricks of 0.6.3's bodies (every vanilla host does something): the ten blanks' Abilities and five Secondaries,
- * and the server trackers a trick leaves running (herded animals, fleeing creepers, howled wolves, treasure streams,
- * spit in the air, a horse held up on its hind legs, a frog in mid-jump, a Rooting scan for a game without the cue).
- * Fired from {@link HostAbilities#fire} for the types it does not know itself.
- * <p>
- * Cost: every tracker is keyed by entity id in its own level, ticked only while it holds something, and dropped with
- * the level; nothing is scanned that a trick did not start, and nothing reads a chunk that is not already loaded.
+ * Handles extra abilities delegated by {@link HostAbilities#fire}. Track ongoing effects by entity ID within
+ * each level. Tick active effects only, skip unloaded chunks and discard trackers with the level.
  */
 public final class HostTricks {
     /** {@link #fire}'s answer for a type that is not one of these tricks (said with the host's name). */
@@ -110,7 +105,7 @@ public final class HostTricks {
         NeoForge.EVENT_BUS.addListener(HostTricks::unload);
     }
 
-    // --- what each level has running -------------------------------------------------------------------------
+    // Active effects by level
 
     private record Follow(UUID pilot, long until) {
     }
@@ -151,6 +146,7 @@ public final class HostTricks {
         final Map<Integer, Vec3> warmSpots = new HashMap<>();
         final List<RootScan> scans = new ArrayList<>();
 
+        // Leaps and warm spots are advanced by the individual host tick, outside this level loop.
         boolean idle() {
             return herded.isEmpty() && hissed.isEmpty() && howled.isEmpty() && streams.isEmpty() && spits.isEmpty() && rearing.isEmpty() && scans.isEmpty();
         }
@@ -171,8 +167,6 @@ public final class HostTricks {
     private static void unload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) TRACKS.remove(level.dimension());
     }
-
-    // --- firing ----------------------------------------------------------------------------------------------
 
     /**
      * Fires a trick: null when it fired, else the refusal reason (under {@code refusal.headinajar.}), {@code ""} for a
@@ -377,7 +371,8 @@ public final class HostTricks {
     private static String spit(ServerPlayer pilot, Mob host, HostDefinition.Ability a, ServerLevel level, long time) {
         double range = a.param("range", 12);
         Vec3 eye = pilot.getEyePosition(), look = pilot.getLookAngle();
-        Vec3 flat = look.multiply(1, 0, 1).lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, host.getYRot()) : look.multiply(1, 0, 1).normalize();
+        Vec3 horizontal = look.multiply(1, 0, 1);
+        Vec3 flat = horizontal.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, host.getYRot()) : horizontal.normalize();
         // from the mouth, as a llama spits
         Vec3 from = new Vec3(host.getX(), host.getEyeY() - 0.1, host.getZ()).add(flat.scale((host.getBbWidth() + 1) * 0.5));
         Vec3 end = eye.add(look.scale(range));
@@ -439,7 +434,7 @@ public final class HostTricks {
     }
 
     /** One step of a creeper's flight from a hiss: it forgets its target, its fuse winds back, it walks away. */
-    private static void scatter(Creeper c, Vec3 from) {
+    static void scatter(Creeper c, Vec3 from) {
         c.setTarget(null);
         ((com.coolfreeze23.headinajar.mixin.CreeperSwellAccess) c).headinajar$setSwell(0);
         c.setSwellDir(-1);
@@ -529,8 +524,6 @@ public final class HostTricks {
         }
         return best;
     }
-
-    // --- each tick -------------------------------------------------------------------------------------------
 
     /** Each tick of each host, server side (after its decay and sync): barters due, the end of a Withdraw or a Long Jump, Warm Up's heal. */
     static void tick(Mob host, HostData data, HostDefinition def, Player pilot, long time) {
@@ -699,8 +692,6 @@ public final class HostTricks {
     public static int rootedFor(UUID player) {
         return ROOTED.getOrDefault(player, -1);
     }
-
-    // --- both sides ------------------------------------------------------------------------------------------
 
     /** Whether the host's rider's input moves it nowhere (a withdrawn turtle). Either side. */
     public static boolean heldStill(LivingEntity host) {

@@ -14,7 +14,10 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import java.util.function.Consumer;
 import java.util.UUID;
 
-// Isolated reader tests use synthetic records and never inject damaged rows into the running server.
+/**
+ * Arrival tests use a clock in the test world. The save readers use isolated synthetic records so damaged
+ * shuttle and head rows stay out of the running server's registries.
+ */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class RecordRecoveryGameTests {
@@ -28,7 +31,7 @@ public class RecordRecoveryGameTests {
         entity.putUUID("UUID", id);
         entity.putString("id", "review:missing_species");
         clock.arrive(entity);
-        h.assertTrue(clock.arrivals().size()==1, "arrival setup");
+        h.assertTrue(clock.arrivals().size()==1, "expected one queued arrival before resolving the missing species");
         clock.serverTick();
         h.assertTrue(clock.arrivals().size() == 1 && id.equals(clock.arrivals().getFirst().getUUID("UUID")) && h.getLevel().getEntity(id)==null
             && !Shuttle.aboard(h.getLevel().getServer(), id), "missing species arrival lost or duplicated");
@@ -73,9 +76,9 @@ public class RecordRecoveryGameTests {
         waiting.add(new CompoundTag());
         tag.put("Waiting", waiting);
         var decoded = Shuttle.Data.load(tag, h.getLevel().registryAccess());
-        h.assertTrue(decoded.waitingCount() == 0, "missing clock will crash on next poll");
+        h.assertTrue(decoded.waitingCount() == 0, "a shuttle row with no clock became an active passenger");
         var saved = decoded.save(new CompoundTag(), h.getLevel().registryAccess());
-        h.assertTrue(saved.getList("Waiting", Tag.TAG_COMPOUND).equals(waiting), "invalid raw row lost");
+        h.assertTrue(saved.getList("Waiting", Tag.TAG_COMPOUND).equals(waiting), "saving discarded the invalid shuttle row");
         h.succeed();
     }
     @GameTest(template = "platform")
@@ -92,15 +95,16 @@ public class RecordRecoveryGameTests {
         rows.add(valid);
         tag.put("heads", rows);
         var lookup = h.getLevel().registryAccess();
-        h.assertTrue(((HeadRegistry)load.invoke(null, tag, lookup)).head(player)!=null, "valid row control");
+        h.assertTrue(((HeadRegistry)load.invoke(null, tag, lookup)).head(player)!=null, "the valid head failed to load even without the damaged row");
         var invalid = valid.copy();
         invalid.putUUID("player", UUID.randomUUID());
         invalid.putString("where", "unknown_value");
         rows.add(invalid);
         var loaded = (HeadRegistry) load.invoke(null, tag, lookup);
-        h.assertTrue(loaded.head(player) != null && loaded.head(invalid.getUUID("player")) == null, "bad row displaced valid head");
+        h.assertTrue(loaded.head(player) != null && loaded.head(invalid.getUUID("player")) == null,
+                "loading should keep the valid head and exclude the unknown location");
         var saved = loaded.save(new CompoundTag(), lookup).getList("heads", Tag.TAG_COMPOUND);
-        h.assertTrue(saved.size() == 2 && saved.contains(invalid), "bad row lost on save");
+        h.assertTrue(saved.size() == 2 && saved.contains(invalid), "saving should retain both rows including the invalid head");
         h.succeed();
     }
 }

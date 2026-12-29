@@ -1,5 +1,7 @@
 package com.coolfreeze23.headinajar.host;
 
+import com.coolfreeze23.headinajar.airship.Entourage;
+import com.coolfreeze23.headinajar.body.BodyServer;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.entity.ShellEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
@@ -7,30 +9,36 @@ import com.coolfreeze23.headinajar.feedback.Refuser;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.FormEvents;
+import com.coolfreeze23.headinajar.form.JarState;
+import com.coolfreeze23.headinajar.fx.HouseSounds;
+import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.staff.DeskDressing;
+import com.coolfreeze23.headinajar.staff.StaffShake;
+import com.coolfreeze23.headinajar.staff.second.Secondees;
+import com.coolfreeze23.headinajar.staff.second.Secondment;
+import com.coolfreeze23.headinajar.staff.work.Workforce;
+import com.coolfreeze23.headinajar.supplier.SuppliedMachines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * Using a host, a shell or a mecha. Instruments come first: a held tool or consumable of the mod (a syringe, a serum,
- * Embalming Fluid, Neural Lace, plating, fuel) does its own job before anything else. Then the few vanilla items that
- * make sense on a body (a lead, a name tag) work as they would, and the ones that don't (a saddle, food) are refused.
- * Only then a jar climbs on, a passenger takes a seat, a cargo hold opens, or the status line is shown. With an empty
- * hand this is the same path as it always was.
+ * Resolve host, shell and mecha interactions in priority order. Tools and consumables act first, then vanilla
+ * item handling or refusal. Only remaining clicks can board, open cargo or show status.
  */
 public final class HostInteractions {
     private HostInteractions() {
@@ -42,7 +50,7 @@ public final class HostInteractions {
         ServerPlayer player = clicker instanceof ServerPlayer sp ? sp : null;
         ItemStack held = event.getItemStack();
         // 0.8.0: honeycomb on a copper golem's body is the golem's own use (the game waxes it); not cancelled here
-        if (com.coolfreeze23.headinajar.supplier.SuppliedMachines.waxesItself(clicker, held, host)) return;
+        if (SuppliedMachines.waxesItself(clicker, held, host)) return;
         InteractionResult tool = instrument(clicker, player, held, host, event.getHand());
         if (tool != null) {
             event.setCanceled(true);
@@ -57,8 +65,9 @@ public final class HostInteractions {
             shell.openCargo(player);
             return;
         }
-        var form = FormActions.state(player).form();
-        boolean jarLike = form == Form.JAR || form == Form.LINKED && FormActions.state(player).carryingHead();
+        JarState state = FormActions.state(player);
+        Form form = state.form();
+        boolean jarLike = canBoardAsJar(state);
         if (host instanceof MechaEntity mecha && !jarLike) {
             // the owner opens a parked mecha's Cargo Hold by sneak-using it
             if (player.isShiftKeyDown() && !mecha.isVehicle()) {
@@ -69,19 +78,17 @@ public final class HostInteractions {
             if (mecha.isVehicle() && (mecha.frame().seats() > 0 || mecha.has(MechaModule.PASSENGER_POD))) {
                 if (!player.startRiding(mecha)) Refusals.deny(player, Refuser.at(mecha), "mecha.seats_full");
             } else {
-                player.displayClientMessage(Component.translatable("message.headinajar.mecha_status", mecha.battery() / 1000,
-                        Math.round(mecha.getHealth()), Math.round(mecha.getMaxHealth())), true);
+                showMechaStatus(player, mecha);
             }
             return;
         }
         if (jarLike) {
             if (host instanceof MechaEntity mecha && !mecha.isOwnedBy(player)) {
                 Refusals.deny(player, Refuser.at(mecha), "mecha.not_yours");
-            } else if (host instanceof net.minecraft.world.entity.Mob m && !host.isVehicle() && form == Form.JAR
-                    && com.coolfreeze23.headinajar.staff.work.Workforce.heartBound(m)) {
+            } else if (!host.isVehicle() && form == Form.JAR && Workforce.heartBound(host)) {
                 // 0.8.0: a creaking bound to its heart takes no rider (the game's own rule): say whose it is, not that
                 // someone is in it
-                com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.staff.StaffShake.at(m), "lanyard.heart");
+                Refusals.deny(player, StaffShake.at(host), "lanyard.heart");
             } else if (!FormActions.mountHost(player, host) && (form == Form.JAR || host.isVehicle())) {
                 // a linked player whose climb failed after the swap has been told so by mountHost
                 player.displayClientMessage(Component.translatable("message.headinajar.host_busy"), true);
@@ -90,6 +97,15 @@ public final class HostInteractions {
             player.displayClientMessage(Component.translatable("message.headinajar.host_status",
                     Math.round(data.freshness), Math.round(data.effectiveSync())), true);
         }
+    }
+
+    private static boolean canBoardAsJar(JarState state) {
+        return state.form() == Form.JAR || state.form() == Form.LINKED && state.carryingHead();
+    }
+
+    private static void showMechaStatus(ServerPlayer player, MechaEntity mecha) {
+        player.displayClientMessage(Component.translatable("message.headinajar.mecha_status", mecha.battery() / 1000,
+                Math.round(mecha.getHealth()), Math.round(mecha.getMaxHealth())), true);
     }
 
     /**
@@ -104,10 +120,10 @@ public final class HostInteractions {
             return InteractionResult.SUCCESS;
         }
         // 0.8.3: sneak-Use a mecha with happy ghasts on your leads: the Executive's Entourage
-        InteractionResult entourage = com.coolfreeze23.headinajar.airship.Entourage.tie(clicker, player, host);
+        InteractionResult entourage = Entourage.tie(clicker, player, host);
         if (entourage != null) return entourage;
         // a Secondment Collar, a jarred head, and what a collared host takes through its collar (0.7.1)
-        InteractionResult second = com.coolfreeze23.headinajar.staff.second.Secondment.instrument(clicker, player, held, host, hand);
+        InteractionResult second = Secondment.instrument(clicker, player, held, host, hand);
         if (second != null) return second;
         if (held.isEmpty()) return null;
         // as always: Embalming Fluid and Neural Lace act whoever holds them
@@ -116,7 +132,7 @@ public final class HostInteractions {
             // a laced body never decays: the fluid would be poured away for nothing
             if (data.laced) return refuse(player, host, "host.embalm_laced", held.getHoverName());
             // 0.8.0: a new arrival's body that never rots keeps the fluid, in its own words
-            String never = com.coolfreeze23.headinajar.supplier.SuppliedMachines.embalmRefusal(host);
+            String never = SuppliedMachines.embalmRefusal(host);
             if (never != null) return refuseShaking(player, host, never);
             if (player != null) {
                 data.freshness = 100;
@@ -126,24 +142,24 @@ public final class HostInteractions {
                 host.playSound(SoundEvents.BOTTLE_EMPTY, 1, 0.8f);
                 player.displayClientMessage(Component.translatable("message.headinajar.embalmed"), true);
                 Network.syncHost(host);
-                com.coolfreeze23.headinajar.body.BodyServer.embalmed(host);
+                BodyServer.embalmed(host);
             }
             return InteractionResult.SUCCESS;
         }
         if (held.is(ModRegistry.NEURAL_LACE.get())) {
             if (data.shell) return refuse(player, host, "host.lace_shell", held.getHoverName());
             if (data.laced) return refuse(player, host, "host.lace_again", held.getHoverName());
-            String never = com.coolfreeze23.headinajar.supplier.SuppliedMachines.laceRefusal(host);
+            String never = SuppliedMachines.laceRefusal(host);
             if (never != null) return refuseShaking(player, host, never);
             if (player != null) {
                 // a seconded head's team sync counts as the body's sync for the lace
-                if (data.sync < 50 && com.coolfreeze23.headinajar.staff.second.Secondees.teamSync(host) < 50) {
+                if (data.sync < 50 && Secondees.teamSync(host) < 50) {
                     player.displayClientMessage(Component.translatable("message.headinajar.lace_needs_sync"), true);
                 } else {
                     data.laced = true;
                     data.freshness = 100;
                     held.consume(1, player);
-                    host.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.LACE.get(), 1, 1.4f);
+                    host.playSound(HouseSounds.LACE.get(), 1, 1.4f);
                     player.displayClientMessage(Component.translatable("message.headinajar.laced"), true);
                     Network.syncHost(host);
                 }
@@ -153,13 +169,13 @@ public final class HostInteractions {
         // a bare jar has no hands to use anything else with: it climbs on
         if (FormEvents.lockedOut(clicker)) return null;
         // 0.8.2: a brush grooms a host, cares for a machine, and dusts a seconded head on its collar (Desk Dressing)
-        if (held.getItem() instanceof net.minecraft.world.item.BrushItem && hand == InteractionHand.MAIN_HAND) {
-            return com.coolfreeze23.headinajar.staff.DeskDressing.brushBody(player, held, host, hand);
+        if (held.getItem() instanceof BrushItem && hand == InteractionHand.MAIN_HAND) {
+            return DeskDressing.brushBody(player, held, host, hand);
         }
         if (held.getItem() instanceof GeneticsItems.SyringeItem syringe) {
             return player == null ? InteractionResult.SUCCESS : syringe.draw(player, held, host, hand);
         }
-        if (held.getItem() instanceof GeneticsItems.SerumItem serum && com.coolfreeze23.headinajar.genetics.Serum.of(held).isPresent()) {
+        if (held.getItem() instanceof GeneticsItems.SerumItem serum && Serum.of(held).isPresent()) {
             return player == null ? InteractionResult.SUCCESS : serum.inject(player, held, host);
         }
         if (held.is(ModRegistry.MECHA_PLATING.get()) && host instanceof MechaEntity mecha) {
@@ -169,15 +185,14 @@ public final class HostInteractions {
             // a plate patches 20 HP, as at the Gantry
             held.consume(1, player);
             mecha.heal(20);
-            host.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.GANTRY_PATCH.get(), 1, com.coolfreeze23.headinajar.fx.HouseSounds.pitch(host.getRandom()));
-            player.displayClientMessage(Component.translatable("message.headinajar.mecha_status", mecha.battery() / 1000,
-                    Math.round(mecha.getHealth()), Math.round(mecha.getMaxHealth())), true);
+            host.playSound(HouseSounds.GANTRY_PATCH.get(), 1, HouseSounds.pitch(host.getRandom()));
+            showMechaStatus(player, mecha);
             return InteractionResult.SUCCESS;
         }
         // 0.8.0: what the supplier delivers is not a mecha's: copper is not plating, a harness and nautilus armour are not its
         if (host instanceof MechaEntity mecha) {
-            String not = com.coolfreeze23.headinajar.supplier.SuppliedMachines.mechaRefusal(held);
-            if (not != null) return refuse(player, host, not, com.coolfreeze23.headinajar.supplier.SuppliedMachines.frameName(mecha));
+            String not = SuppliedMachines.mechaRefusal(held);
+            if (not != null) return refuse(player, host, not, SuppliedMachines.frameName(mecha));
         }
         if ((held.is(ModRegistry.PLASMA_PELLET.get()) || held.is(ModRegistry.BIO_GEL.get())) && host instanceof MechaEntity mecha) {
             Component hold = Component.translatable(ModRegistry.mechaModule(MechaModule.CARGO_HOLD).getDescriptionId());
@@ -185,13 +200,13 @@ public final class HostInteractions {
             return refuse(player, host, "mecha.feed_hold", hold);
         }
         var state = FormActions.state(clicker);
-        boolean jarLike = state.form() == Form.JAR || state.form() == Form.LINKED && state.carryingHead();
+        boolean jarLike = canBoardAsJar(state);
         // carrying your own head with a Suture Kit: the kit's own hold-to-sew, not a climb onto the host
         if (held.is(ModRegistry.SUTURE_KIT.get()) && state.form() == Form.LINKED && state.carryingHead()) return InteractionResult.PASS;
         // a jar climbing on keeps whatever it happens to hold; a person's vanilla items do what they would
         if (jarLike) return null;
         // 0.8.0: honeycomb on a new arrival's body other than an unwaxed copper golem's (that one went to the golem)
-        String honey = com.coolfreeze23.headinajar.supplier.SuppliedMachines.honeycombRefusal(held, host);
+        String honey = SuppliedMachines.honeycombRefusal(held, host);
         if (honey != null) return refuseShaking(player, host, honey);
         boolean machine = host instanceof MechaEntity || host instanceof ShellEntity;
         if (held.is(Items.LEAD)) {
@@ -226,7 +241,7 @@ public final class HostInteractions {
 
     /** The same, with the body shaking no (0.8.0's refusals at a creature's body). */
     private static InteractionResult refuseShaking(ServerPlayer player, Mob host, String reason, Object... args) {
-        if (player != null) Refusals.deny(player, com.coolfreeze23.headinajar.staff.StaffShake.at(host), reason, args);
+        if (player != null) Refusals.deny(player, StaffShake.at(host), reason, args);
         return InteractionResult.CONSUME;
     }
 }

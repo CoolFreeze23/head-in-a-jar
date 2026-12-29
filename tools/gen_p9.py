@@ -31,14 +31,14 @@ REFUSALS = {
                              'Este servidor não deixa trocar. Volte a pé até sua cabeça.'),
     'swap.no_head': ("Your head isn't on file. An operator can sort it out.", 'Sua cabeça não está registrada. Um operador resolve.'),
     # mecha arms: one refusal per press. %s is the Assembly Gantry where it takes one
-    'mecha.arm.empty': ('Nothing fitted on that arm. Fit one at the %s.', 'Nada instalado nesse braço. Instale um no %s.'),
+    'mecha.arm.empty': ('No arm fitted on that side. Fit one at the %s.', 'Este lado está sem braço. Instale um no %s.'),
     'mecha.arm.venting': ('Venting heat. The arms come back once it cools.', 'Expelindo calor. Os braços voltam quando esfriar.'),
     'mecha.arm.no_power': ('Battery flat. Park it on the %s to charge.', 'Bateria descarregada. Estacione no %s para carregar.'),
     'mecha.arm.low_power': ('That arm needs %s kFE. Recharge at the %s.', 'Esse braço precisa de %s kFE. Recarregue no %s.'),
     'mecha.arm.cooling': ('That arm is still cycling. One moment.', 'Esse braço ainda está recarregando. Um instante.'),
     'mecha.arm.no_rivets': ('Out of rivets. Carry iron nuggets.', 'Sem rebites. Leve pepitas de ferro.'),
     # the Assembly Gantry. The five walking Legs modules, by name
-    'gantry.no_legs': ("This frame can't walk. Fit walking legs, like %1$s.", 'Esta estrutura não anda. Instale pernas que andem, como %1$s.'),
+    'gantry.no_legs': ("This frame can't walk. Fit walking legs, like %1$s.", 'Esta estrutura não anda. Instale pernas como %1$s.'),
 }
 
 # The sounds the refusal code plays. Their files, ranges and subtitles come from the sound hand-off,
@@ -46,7 +46,7 @@ REFUSALS = {
 # is complete before it lands. Volume and pitch ranges are applied per play by the code (feedback/Refusals.java).
 # event: (files, attenuation distance, subtitle en, subtitle pt); subtitle None = a layer under another sound
 SOUND_EVENTS = {
-    'feedback.refused': ([f'headinajar:feedback/refused_{i}' for i in (1, 2, 3)], 8, 'Noggin & Sons declines', 'Noggin & Sons lamenta'),
+    'feedback.refused': ([f'headinajar:feedback/refused_{i}' for i in (1, 2, 3)], 8, 'Noggin & Sons declines', 'Noggin & Sons recusa'),
     'feedback.done': ([f'headinajar:feedback/done_{i}' for i in (1, 2)], 8, 'Noggin & Sons approves', 'Noggin & Sons aprova'),
     'feedback.warning': ([f'headinajar:feedback/warning_{i}' for i in (1, 2)], 8, 'Management coughs', 'A gerência pigarreia'),
     'feedback.danger': (['headinajar:feedback/danger_1'], 48, 'Alarm sounds', 'Alarme dispara'),

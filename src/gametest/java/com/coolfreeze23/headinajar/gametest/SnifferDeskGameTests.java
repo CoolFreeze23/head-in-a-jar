@@ -48,6 +48,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
  * 0.8.1, the sniffer head at work: the nose at a Turret Pedestal (2.2), the Talent Scout (2.3), the Head Gardener (2.4)
  * and Seniority at the Board (2.6). None of it needs the supplier.
@@ -59,14 +62,6 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public class SnifferDeskGameTests {
     private static final BlockPos C = new BlockPos(16, 6, 16);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
 
     private static ItemStack jarred(GameTestHelper h, EntityType<? extends Mob> type) {
         Mob mob = type.create(h.getLevel());
@@ -120,7 +115,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void theMemosPastThirtyTwoKeepTheirOwnBits(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         h.assertTrue(Memos.send(p, Memos.Memo.TALENT_SCOUT), "the memo was not sent");
         h.assertTrue(Memos.sent(p, Memos.Memo.TALENT_SCOUT), "the memo was not kept as had");
         h.assertTrue(!Memos.sent(p, Memos.Memo.NO_HANDS), "memo 32 took the first memo's bit");
@@ -150,7 +145,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", batch = "sniffer_nose_fit")
     public static void aSnifferHeadFitsAsANose(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
         h.assertTrue(t.lookout() && HeadJobs.nose(EntityType.SNIFFER), "the sniffer head is not a nose");
         h.assertValueEqual(HeadJobs.turretAttack(EntityType.SNIFFER), HeadJobs.NOSE, "the sniffer row's turret");
@@ -161,7 +156,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_wall")
     public static void theNoseSmellsAHostileBehindAWall(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
         wall(h);
         var husk = still(h, EntityType.HUSK, C.east(6));
@@ -174,14 +169,14 @@ public class SnifferDeskGameTests {
             h.assertValueEqual(husk.getHealth(), health, "the nose hurt the husk");
             h.assertTrue(foundFor(p), "the unseen find was not reported");
             h.assertTrue(Memos.told(p, Memos.Memo.NOSE_FOR_TROUBLE) == 1, "no Nose for Trouble memo");
-            h.assertTrue(SawTableGameTests.earned(h, p, NoseReports.NOSE_FOR_TROUBLE), "no Nose for Trouble advancement");
+            h.assertTrue(TestPlayers.earned(h, p, NoseReports.NOSE_FOR_TROUBLE), "no Nose for Trouble advancement");
             done(h, p);
         });
     }
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_cow")
     public static void anyOtherLookoutStillNeedsToSee(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.COW);
         wall(h);
         still(h, EntityType.HUSK, C.east(6));
@@ -193,7 +188,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_reach")
     public static void theNoseReachesTwelveThroughWalls(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
         wall(h);
         still(h, EntityType.HUSK, C.east(14));
@@ -206,7 +201,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_sight")
     public static void inSightItAlarmsAtSixteenAsAnyLookout(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
         var husk = still(h, EntityType.HUSK, C.east(14));
         h.runAfterDelay(40, () -> {
@@ -218,7 +213,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_invisible")
     public static void anInvisibleHostileIsSmelt(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
         var husk = still(h, EntityType.HUSK, C.east(5));
         husk.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 2000, 0, false, false));
@@ -231,9 +226,9 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 200, batch = "sniffer_nose_colleagues")
     public static void itDoesNotSmellColleagues(GameTestHelper h) {
-        ServerPlayer p = player(h, C.west(5));
+        ServerPlayer p = protectedPlayer(h, C.west(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.SNIFFER);
-        ServerPlayer ghost = player(h, C.east(4));
+        ServerPlayer ghost = protectedPlayer(h, C.east(4));
         ghost.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 2000, 0, false, false));
         // what the effect does on the player's own tick (a test player is not ticked)
         ghost.setInvisible(true);
@@ -261,7 +256,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_turns")
     public static void theScoutTurnsToWhatTheDirectoryLacks(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         Mob fox = still(h, EntityType.FOX, C.north(10));
         Mob cow = still(h, EntityType.COW, C.east(4));
@@ -281,7 +276,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_ring")
     public static void ringingItReportsByTheCompass(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         still(h, EntityType.FOX, C.north(10));
         head.rungAt = Long.MIN_VALUE / 2;
@@ -296,7 +291,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_nobody")
     public static void withNobodyNewItHasSmelledEveryone(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         DeskJobs.ring(h.getLevel(), head, p);
         h.assertTrue(said(head, "scout.nobody"), "no 'smelled everyone'");
@@ -305,7 +300,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_redacted")
     public static void aRedactedCreatureIsNotOnAnyFile(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         still(h, EntityType.ILLUSIONER, C.east(6));
         DeskJobs.ring(h.getLevel(), head, p);
@@ -315,7 +310,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_stopped")
     public static void disengagedItHasStopped(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         still(h, EntityType.FOX, C.north(10));
         head.staff().morale = 10;
@@ -331,7 +326,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_unfed")
     public static void unfedItRingsAsBefore(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = plinth(h, C, EntityType.SNIFFER);
         still(h, EntityType.FOX, C.north(10));
         head.snug = true;
@@ -348,7 +343,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_hire")
     public static void aScoutedHireJoinsAtSixty(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         Mob cow = still(h, EntityType.COW, C.east(5));
         h.assertTrue(TalentScout.sniff(h.getLevel(), head) == cow, "the scout did not point at the cow");
@@ -357,7 +352,7 @@ public class SnifferDeskGameTests {
         StaffFile f = Staff.of(cow);
         h.assertValueEqual(f.morale, StaffBlocks.START + TalentScout.SCOUTED_MORALE, "a scouted hire's morale");
         h.assertTrue(f.history.stream().anyMatch(e -> e.k().equals("scouted")), "no 'Scouted by' line on its file");
-        h.assertTrue(SawTableGameTests.earned(h, p, TalentScout.SCOUTED), "no Scouted advancement");
+        h.assertTrue(TestPlayers.earned(h, p, TalentScout.SCOUTED), "no Scouted advancement");
         h.assertTrue(hire(p, other), "the other cow was not hired");
         h.assertValueEqual(Staff.of(other).morale, StaffBlocks.START, "an unscouted hire's morale");
         done(h, p);
@@ -365,19 +360,19 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_expires")
     public static void aScoutsTipLastsFiveMinutes(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         Mob cow = still(h, EntityType.COW, C.east(5));
         TalentScout.sniff(h.getLevel(), head);
         cow.getPersistentData().getCompound(TalentScout.TAG).putLong("At", h.getLevel().getGameTime() - TalentScout.SCOUTED_FOR - 1);
         h.assertTrue(hire(p, cow), "the cow was not hired");
-        h.assertValueEqual(Staff.of(cow).morale, StaffBlocks.START, "a tip six minutes old still counted");
+        h.assertValueEqual(Staff.of(cow).morale, StaffBlocks.START, "a tip one tick past expiry still counted");
         done(h, p);
     }
 
     @GameTest(template = "platform32", timeoutTicks = 100, batch = "sniffer_scout_shortlist")
     public static void atDawnItFilesAShortlist(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         h.setBlock(C.below(), Blocks.STONE);
         JarredHeadBlockEntity head = sniffer(h, p, C);
         DeskJobs.dawn(h.getLevel(), head.getBlockPos(), head, head.staff());
@@ -403,7 +398,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void theFindGoesIntoATouchingChest(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         h.setBlock(C.east(), Blocks.CHEST);
         var chest = (ChestBlockEntity) h.getBlockEntity(C.east());
@@ -419,7 +414,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void withNoChestItPlantsOnFarmland(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         BlockPos soil = C.west(3).below();
         h.setBlock(soil, Blocks.FARMLAND);
@@ -434,7 +429,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void farmlandTooFarOrTakenIsLeftAlone(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         BlockPos far = C.west(6).below(), taken = C.east(2).below();
         h.setBlock(far, Blocks.FARMLAND);
@@ -449,7 +444,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void sevenEngagedDawnsFindItsGrandmother(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         StaffFile f = head.staff();
         // Engaged at each dawn (set again each time: a dislike may move it)
@@ -475,7 +470,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void payingItWithItsOwnFindIsSelfFunding(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         StaffFile f = head.staff();
         // someone else's find, then a plain seed: neither is self-funding
@@ -483,16 +478,16 @@ public class SnifferDeskGameTests {
         stranger.number = f.number + 1000;
         f.paidThrough = -1;
         useOn(h, p, head, HeadGardener.mark(new ItemStack(Items.TORCHFLOWER_SEEDS), stranger, h.getLevel()));
-        h.assertTrue(!SawTableGameTests.earned(h, p, HeadGardener.SELF_FUNDING), "paid with another head's find");
+        h.assertTrue(!TestPlayers.earned(h, p, HeadGardener.SELF_FUNDING), "paid with another head's find");
         head.staff().paidThrough = -1;
         useOn(h, p, head, HeadGardener.mark(new ItemStack(Items.TORCHFLOWER_SEEDS), f, h.getLevel()));
-        h.assertTrue(SawTableGameTests.earned(h, p, HeadGardener.SELF_FUNDING), "paid with its own find, no Self-Funding");
+        h.assertTrue(TestPlayers.earned(h, p, HeadGardener.SELF_FUNDING), "paid with its own find, no Self-Funding");
         done(h, p);
     }
 
     @GameTest(template = "platform32")
     public static void itsOwnFindInTheChestPaysItsWage(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         JarredHeadBlockEntity head = sniffer(h, p, C);
         h.setBlock(C.east(), Blocks.CHEST);
         var chest = (ChestBlockEntity) h.getBlockEntity(C.east());
@@ -502,7 +497,7 @@ public class SnifferDeskGameTests {
         f.lastDawn = -1;
         StaffBlocks.dawn(h.getLevel(), head.getBlockPos(), head, f);
         h.assertTrue(f.paidThrough >= Staff.day(h.getLevel()), "its own find did not pay it");
-        h.assertTrue(SawTableGameTests.earned(h, p, HeadGardener.SELF_FUNDING), "paid from the chest with its own find, no Self-Funding");
+        h.assertTrue(TestPlayers.earned(h, p, HeadGardener.SELF_FUNDING), "paid from the chest with its own find, no Self-Funding");
         done(h, p);
     }
 
@@ -578,7 +573,7 @@ public class SnifferDeskGameTests {
 
     @GameTest(template = "platform32")
     public static void ofTwoSniffersTheOlderStaffNumberDecides(GameTestHelper h) {
-        ServerPlayer p = player(h, C.south(3));
+        ServerPlayer p = protectedPlayer(h, C.south(3));
         ItemStack younger = jarred(h, EntityType.SNIFFER), older = jarred(h, EntityType.SNIFFER);
         StaffFile a1 = Staff.create(h.getLevel().getServer(), h.getLevel(), EntityType.SNIFFER);
         StaffFile a2 = Staff.create(h.getLevel().getServer(), h.getLevel(), EntityType.SNIFFER);

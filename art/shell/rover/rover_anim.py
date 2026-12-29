@@ -12,7 +12,6 @@ position z + = slid out of the back; steer_* rot y + = castor turned left.
 """
 import copy
 import json
-import math
 import os
 import sys
 
@@ -22,9 +21,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(MECHA, 'hopper'))
 sys.path.insert(0, os.path.join(MECHA, 'wheelhouse'))
 import rover_geo as G  # noqa: E402
-import wheelhouse_anim as WA  # noqa: E402
-from hopper_anim import k, R, P, S, lamp, const, value_at, keyframe, bake, snd, nid  # noqa: E402,F401
-from wheelhouse_anim import merge, body, road  # noqa: E402
+from hopper_anim import k, R, P, S, lamp, const, snd  # noqa: E402
+from wheelhouse_anim import assemble_clips, merge, body, road  # noqa: E402
 
 MODEL = os.path.join(HERE, 'rover.bbmodel')
 T = 20.0
@@ -316,17 +314,7 @@ SPIN = {'drive': lambda t: V * t, 'reverse': lambda t: -V_REV * t, 'limp': lambd
 
 
 def build_anims(model, baked=False):
-    WA.clips = clips
-    saved = WA.SPIN, WA.BRAKE_LIT, WA.G
-    WA.SPIN, WA.BRAKE_LIT, WA.G = SPIN, {}, G
-    try:
-        anims = WA.build_anims(model, baked)
-    finally:
-        WA.SPIN, WA.BRAKE_LIT, WA.G = saved
-    if baked:
-        for a in anims:
-            a['animators'] = {u: an for u, an in a['animators'].items() if an.get('name') != 'lamp_brake' or True}
-    return anims
+    return assemble_clips(model, clips(), baked, spin=SPIN, wheel_radius=G.WHEEL_R, brake_lit={})
 
 
 def main():

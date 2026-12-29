@@ -13,12 +13,9 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 0.8.3, Cloud Nine (3.6), the happy ghast's gene: passive, load 3, for a body, a host or a mecha. In the happy ghast's
- * own healing weather ({@link Airship#healingWeather}: the cloud band, or rain or snow falling at its block under open
- * sky, as 26.2's {@code HappyGhast} heals) it regenerates 1 health every {@value #MECHA_EVERY} ticks in a mecha and
- * every {@value #BODY_EVERY} in a body or host (the genes' 70%). Its shoulders or hull steam the while (vanilla's
- * cloud puffs, sent by the server; more at each heal); and every {@value #HUM_EVERY} ticks the carrier hums the company jingle (the cost,
- * {@code gene.quirk.hum}), at a pitch its UUID picks, so a squad caught in the rain hums in rough chords.
+ * Cloud Nine regenerates health in {@link Airship#healingWeather}. Bodies and hosts use {@value #BODY_EVERY}
+ * ticks per heal and mecha use {@value #MECHA_EVERY}. The server sends steam particles and picks a stable hum
+ * pitch from each carrier's UUID.
  */
 public final class CloudNine {
     public static final int MECHA_EVERY = 40, BODY_EVERY = 60, HUM_EVERY = 400;
@@ -28,7 +25,7 @@ public final class CloudNine {
      * steady column reads).
      */
     public static final int STEAM_EVERY = 10, MECHA_WISP_EVERY = 4, BODY_WISP_EVERY = 10;
-    /** The hum's pitches: six steps of a C major chord around the file's own C (semitones). */
+    /** The hum's pitches: six offsets in the C major scale around the file's own C (semitones). */
     static final int[] STEPS = {-5, -3, 0, 2, 4, 7};
 
     /** Tests: every hum ("entity id|pitch"), newest last (at most 64). */
@@ -41,8 +38,8 @@ public final class CloudNine {
     public static void tick(LivingEntity e, ServerLevel level) {
         if (!GeneEffects.has(e, Gene.CLOUD_NINE) || !e.isAlive() || !Airship.healingWeather(e)) return;
         int t = e.tickCount + Math.floorMod(e.getId() * 7, HUM_EVERY);
-        int every = e instanceof MechaEntity ? MECHA_EVERY : BODY_EVERY;
         boolean mecha = e instanceof MechaEntity;
+        int every = mecha ? MECHA_EVERY : BODY_EVERY;
         if (t % every == 0) {
             if (e.getHealth() < e.getMaxHealth()) e.heal(1);
             steam(e, level, mecha ? 10 : 5);
@@ -75,7 +72,7 @@ public final class CloudNine {
     /**
      * Steam off the top of the carrier (its shoulders, or a mecha's hull): {@code n} puffs of vanilla's cloud, each
      * rising slowly from a point spread over its top, so it reads from across a field in the rain; a few at each heal,
-     * one or two every {@value #STEAM_EVERY} ticks between.
+     * two or three every {@value #STEAM_EVERY} ticks between.
      */
     static void steam(LivingEntity e, ServerLevel level, int n) {
         double w = e.getBbWidth() * 0.4, top = e.getY() + e.getBbHeight() * 0.9;

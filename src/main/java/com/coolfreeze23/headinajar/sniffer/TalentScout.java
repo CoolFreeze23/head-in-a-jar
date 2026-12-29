@@ -27,14 +27,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * The Talent Scout (0.8.1): a fed sniffer head on a plinth sniffs the creatures within 16 every 30 seconds (24 Engaged,
- * a minute Disengaged) and turns to the nearest whose species its employer's Staff Directory has no stamp for. Rung, it
- * reports it by the eight points of the compass; at dawn it files a shortlist of one blank species and the Directory's
- * hint. A creature it pointed at in the last five minutes, hired with a Lanyard, joins at 60 morale instead of 50.
- * <p>
- * Cost: one entity search of a 16-block box per sniff, on the head's staggered pass; a ring does one more.
+ * A fed sniffer head points to the nearest creature missing from its employer's Staff Directory.
+ * Morale controls how often it searches. Ring the bell for a direction and distance, or check the
+ * dawn shortlist. Hiring a creature within five minutes of a recommendation adds ten morale.
  */
 public final class TalentScout {
     /** How far it smells (blocks), and how many two-second passes between sniffs, by band. */
@@ -136,14 +134,15 @@ public final class TalentScout {
         if (POINTED.size() > 64) POINTED.remove(0);
         // the head turns to it (the warden's "heard" spot, which a client already turns a head to; synced only when it
         // changes), with a nod when it has found someone new
-        if (now == null ? was != null : !now.equals(was)) head.setHeard(now);
+        boolean moved = !Objects.equals(now, was);
+        if (moved) head.setHeard(now);
         if (found == null) return;
         CompoundTag tag = new CompoundTag();
         tag.putLong("At", level.getGameTime());
         tag.putString("By", scoutArg(f));
         boolean fresh = !found.getPersistentData().contains(TAG);
         found.getPersistentData().put(TAG, tag);
-        if (now.equals(was)) return;
+        if (!moved) return;
         level.blockEvent(head.getBlockPos(), head.getBlockState().getBlock(), JarredHeadBlockEntity.EV_NOD, 0);
         if (fresh && f != null && f.employer != null) {
             ServerPlayer employer = level.getServer().getPlayerList().getPlayer(f.employer);
@@ -180,7 +179,7 @@ public final class TalentScout {
         DeskJobs.said().add(head.getBlockPos().toShortString() + "|scout.unfiled");
     }
 
-    /** 0.8.2: whether a ring now would report someone (an unfiled creature in range, the head not too low to care). */
+    /** Sniffs and marks the nearest unfiled creature if morale allows. Returns whether a ring would name it. */
     public static boolean hasReport(ServerLevel level, JarredHeadBlockEntity head) {
         if (Band.of(head.staff()).low()) return false;
         Mob found = sniff(level, head);

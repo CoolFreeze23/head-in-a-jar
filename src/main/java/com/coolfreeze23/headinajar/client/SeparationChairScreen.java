@@ -1,6 +1,5 @@
 package com.coolfreeze23.headinajar.client;
 
-import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.SeparationChairBlockEntity;
 import com.coolfreeze23.headinajar.menu.SeparationChairMenu;
 import com.coolfreeze23.headinajar.menu.SeparationChairMenu.Step;
@@ -22,7 +21,7 @@ import java.util.List;
  * for two seconds by the player sitting in the chair.
  */
 public class SeparationChairScreen extends AbstractContainerScreen<SeparationChairMenu> {
-    private static final ResourceLocation BACKGROUND = HeadInAJar.id("textures/gui/separation_chair.png");
+    private static final ResourceLocation BACKGROUND = ConsoleArt.panel("separation_chair");
     private static final int SIGN_X = 74, SIGN_Y = 70, SIGN_W = 94, SIGN_H = 16;
     private final SignHold hold = new SignHold();
     private final ItemStack[] ghosts = {
@@ -36,7 +35,8 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
         super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 180;
-        inventoryLabelY = imageHeight - 94;
+        inventoryLabelY = imageHeight - 93;
+        titleLabelY = 5;
     }
 
     private static Component help(String key, Object... args) {
@@ -118,15 +118,24 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
         g.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         // energy bar under the slots
         int energy = menu.energy();
-        int capacity = Math.max(SeparationChairBlockEntity.CAPACITY, SeparationChairBlockEntity.energyCost());
+        int cost = SeparationChairBlockEntity.energyCost();
+        int capacity = Math.max(SeparationChairBlockEntity.CAPACITY, cost);
         int filled = Math.round(42f * Math.min(1, energy / (float) capacity));
         g.fill(leftPos + 26, topPos + 70, leftPos + 68, topPos + 75, 0xFF26323A);
-        g.fill(leftPos + 26, topPos + 70, leftPos + 26 + filled, topPos + 75, energy >= SeparationChairBlockEntity.energyCost() ? 0xFF3FD8F0 : 0xFFE0A030);
+        g.fill(leftPos + 26, topPos + 70, leftPos + 26 + filled, topPos + 75, energy >= cost ? 0xFF3FD8F0 : 0xFFE0A030);
+        if (chargingTicks > 0 && filled > 1 && minecraft.level != null
+                && com.coolfreeze23.headinajar.client.fx.Comfort.motion() > 0) {
+            int mark = leftPos + 26 + (int) (minecraft.level.getGameTime() % filled);
+            g.fill(mark, topPos + 70, mark + 1, topPos + 75, 0x90FFFFFF);
+        }
         // the Sign button: paper with a fill that grows while held
         int x = leftPos + SIGN_X, y = topPos + SIGN_Y;
         boolean ok = step == Step.READY;
-        g.fill(x, y, x + SIGN_W, y + SIGN_H, ok ? 0xFF6E5A3A : 0xFF5A5A5A);
-        g.fill(x + 1, y + 1, x + SIGN_W - 1, y + SIGN_H - 1, ok ? 0xFFEDE3C8 : 0xFFB0B0B0);
+        int border = ok && overSign(mouseX, mouseY) ? 0xFF124736 : 0xFF493F40;
+        g.fill(x, y, x + SIGN_W, y + SIGN_H, border);
+        g.fill(x + 1, y + 1, x + SIGN_W - 1, y + SIGN_H - 1, ok ? 0xFF78A07A : 0xFF968E85);
+        g.fill(x + 1, y + 1, x + SIGN_W - 2, y + SIGN_H - 2, ok ? 0xFFF3FFDC : 0xFFF2EDDC);
+        g.fill(x + 2, y + 2, x + SIGN_W - 2, y + SIGN_H - 3, ok ? 0xFFBCE6AD : 0xFFC9C3B5);
         if (hold.held() > 0) g.fill(x + 1, y + 1, x + 1 + (SIGN_W - 2) * hold.held() / SignHold.HOLD_TICKS, y + SIGN_H - 1, 0xFF8FD08F);
     }
 
@@ -141,7 +150,7 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
         g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
         Component stored = energyLabel(menu.energy());
-        g.drawString(font, stored, Math.min(26, 68 - font.width(stored)), 77, 0x404040, false);
+        g.drawString(font, stored, 36 - font.width(stored) / 2, 77, 0x404040, false);
 
         int ink = step == Step.READY ? 0x1B542D : step == Step.BLOCKED || step == Step.ALREADY ? 0x882617 : 0x234453;
         g.drawString(font, heading(), SIGN_X, 16, ink, false);
@@ -171,19 +180,7 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
                 g.renderComponentTooltip(font, List.of(heading(), action(step)), mouseX, mouseY);
                 return;
             }
-            List<Component> lines = new ArrayList<>();
-            lines.add(Component.translatable("gui.headinajar.chair.form").withStyle(ChatFormatting.GOLD));
-            if (menu.botchChance() > 0) lines.add(help("blade", menu.botchChance()).copy().withStyle(ChatFormatting.RED));
-            lines.add(Component.translatable("gui.headinajar.chair.form.hold", SignHold.HOLD_TICKS / 20));
-            lines.add(Component.translatable("gui.headinajar.chair.form.cancel", Component.keybind("key.sneak"),
-                    SeparationChairBlockEntity.CUT_TICK / 20));
-            lines.add(Component.translatable("gui.headinajar.chair.form.fee", energyLabel(SeparationChairBlockEntity.cancellationCost())));
-            lines.add(help("payment", energyLabel(SeparationChairBlockEntity.energyCost())).copy().withStyle(ChatFormatting.YELLOW));
-            boolean packed = minecraft.player.getInventory().hasAnyMatching(s -> s.is(ModRegistry.SUTURE_KIT.get()));
-            lines.add(Component.translatable("gui.headinajar.chair.form." + (packed ? "insured" : "insurance"))
-                    .withStyle(packed ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
-            lines.add(Component.translatable("gui.headinajar.chair.form.body", minecraft.player.getName()).withStyle(ChatFormatting.GRAY));
-            g.renderComponentTooltip(font, lines, mouseX, mouseY);
+            g.renderComponentTooltip(font, signingTerms(), mouseX, mouseY);
             return;
         }
         if (hoveredSlot != null && hoveredSlot.index < ghosts.length && !hoveredSlot.hasItem() && step != Step.RUNNING) {
@@ -191,6 +188,22 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
             return;
         }
         renderTooltip(g, mouseX, mouseY);
+    }
+
+    private List<Component> signingTerms() {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("gui.headinajar.chair.form").withStyle(ChatFormatting.GOLD));
+        if (menu.botchChance() > 0) lines.add(help("blade", menu.botchChance()).copy().withStyle(ChatFormatting.RED));
+        lines.add(Component.translatable("gui.headinajar.chair.form.hold", SignHold.HOLD_TICKS / 20));
+        lines.add(Component.translatable("gui.headinajar.chair.form.cancel", Component.keybind("key.sneak"),
+                SeparationChairBlockEntity.CUT_TICK / 20));
+        lines.add(Component.translatable("gui.headinajar.chair.form.fee", energyLabel(SeparationChairBlockEntity.cancellationCost())));
+        lines.add(help("payment", energyLabel(SeparationChairBlockEntity.energyCost())).copy().withStyle(ChatFormatting.YELLOW));
+        boolean packed = minecraft.player.getInventory().hasAnyMatching(s -> s.is(ModRegistry.SUTURE_KIT.get()));
+        lines.add(Component.translatable("gui.headinajar.chair.form." + (packed ? "insured" : "insurance"))
+                .withStyle(packed ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+        lines.add(Component.translatable("gui.headinajar.chair.form.body", minecraft.player.getName()).withStyle(ChatFormatting.GRAY));
+        return lines;
     }
 
     @Override
@@ -201,6 +214,6 @@ public class SeparationChairScreen extends AbstractContainerScreen<SeparationCha
             g.renderFakeItem(ghosts[slot.index], slot.x, slot.y);
             g.fill(net.minecraft.client.renderer.RenderType.guiGhostRecipeOverlay(), slot.x, slot.y, slot.x + 16, slot.y + 16, 0x808B8B8B);
         }
-        if (slot.index == step.slot) g.renderOutline(slot.x - 1, slot.y - 1, 18, 18, 0xFF116379);
+        if (slot.index == step.slot) g.renderOutline(slot.x - 1, slot.y - 1, 18, 18, 0xFFFFDC5B);
     }
 }

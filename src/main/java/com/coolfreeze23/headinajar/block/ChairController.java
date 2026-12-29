@@ -1,23 +1,13 @@
 package com.coolfreeze23.headinajar.block;
 
 import net.minecraft.world.level.Level;
-import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.animation.state.BoneSnapshot;
-import software.bernie.geckolib.model.GeoModel;
-
-import java.util.Map;
 
 /**
- * The chair's one animation controller. Every frame it reads the chair's synced state and picks the clip (never a
- * one-shot trigger, which a player arriving later would not get), and it plays that clip at the tick the shared clock
- * says, not from wherever the controller happened to start it: a player who walks up half way through, or loads the
- * chunk then, sees the machine exactly where everyone else does.
- * <p>
- * Runs on the client only (GeckoLib animates what it draws).
+ * The main chair controller seeks to the synced operation time so late arrivals see the same pose.
+ * {@link Tray} controls the drawer independently. Both run on the client.
  */
 public class ChairController extends com.coolfreeze23.headinajar.anim.SeekingController<SeparationChairBlockEntity> {
     public enum Clip {
@@ -47,9 +37,8 @@ public class ChairController extends com.coolfreeze23.headinajar.anim.SeekingCon
     }
 
     /**
-     * Which clip the chair is in at this moment, and the tick into it, from its synced state alone. {@code now} is the
-     * client's game time plus partial tick; {@code seated} and {@code loaded} say whether a patient sits in it and a jar
-     * stands ready.
+     * Choose the clip and its tick at client game time {@code now}, including the partial tick.
+     * The ready loop requires both a seated patient and a loaded jar.
      */
     public static Choice choose(SeparationChairBlockEntity chair, double now, boolean seated) {
         if (chair.opStart() >= 0) {

@@ -31,7 +31,7 @@ COPY = {
         'Quer pastar no almoço? Colha uma amostra de vaca com uma Seringa ou leia uma Fração de DNA à mão.'),
     'advancements.headinajar.gantry.description': (
         'Want to leap a ravine in a Hopper? Open a Gantry for frame recipes. Assemble or board a mecha.',
-        'Quer saltar uma ravina num Saltador? Abra o Pórtico para ver as estruturas. Monte um mecha ou entre em um.'),
+        'Quer saltar uma ravina num Saltador? Veja as receitas de estruturas no Pórtico. Monte um mecha ou entre em um.'),
     'advancements.headinajar.chair.description': (
         'Face the Pile and place the chair against its base. Keep the tray side and the space overhead clear.',
         'De frente para a Pilha, encoste a cadeira na base. Deixe livres o lado da bandeja e o espaço acima.'),
@@ -66,8 +66,8 @@ COPY = {
         '27-B · 1 for the Excision Head, 4 in all.',
         '27-B · 1 para o Cabeçote de Excisão, 4 no total.'),
     'tooltip.headinajar.clarity.optics': (
-        'Find amethyst in a geode or Field Office.',
-        'Procure ametista num geodo ou na filial.'),
+        'Find an amethyst shard in a geode or Field Office.',
+        'Procure um fragmento de ametista num geodo ou na filial.'),
     'tooltip.headinajar.clarity.fitting': (
         'Free fitting · %s + %s at a clear crafting table to preview your head in the jar.',
         'Prova grátis · %s + %s numa bancada livre para ver sua cabeça no pote.'),

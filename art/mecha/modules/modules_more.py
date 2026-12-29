@@ -485,7 +485,6 @@ def heavy(m):
     hm['bones'] = [(n, [r2(c * HEAVY) for c in piv], p, rot) for n, piv, p, rot in m['bones']]
     cubes = []
     for name, f, t, mat, par, kw in m['cubes']:
-        lo = [min(f[i], t[i]) for i in range(3)]
         sz = [max(1, round(abs(t[i] - f[i]) * HEAVY)) for i in range(3)]
         mid = [(f[i] + t[i]) / 2.0 * HEAVY for i in range(3)]
         a = [r2(mid[i] - sz[i] / 2.0) for i in range(3)]

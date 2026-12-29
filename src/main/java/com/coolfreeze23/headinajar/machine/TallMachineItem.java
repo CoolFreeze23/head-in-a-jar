@@ -7,10 +7,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 
-/**
- * The item of a tall machine: it is placed only where the cell above is free for the machine's top, and says so when
- * it isn't (never a silent no). Once placed, the block puts its top cell.
- */
+/** Check headroom before placing the base. After a successful placement, ensure the top exists on the server. */
 public class TallMachineItem extends BlockItem {
     public TallMachineItem(Block block, Properties properties) {
         super(block, properties);

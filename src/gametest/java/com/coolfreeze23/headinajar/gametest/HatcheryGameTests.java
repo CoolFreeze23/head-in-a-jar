@@ -52,11 +52,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.2, Hatched on Site and Staff No. 0000 (2.11): the excavated egg's mark (from a warm ocean ruin, kept through
- * placing and breaking), the snifflet filed on Work Experience on a site, the Lanyard's refusal, an Associate within a
- * day of growing up, No. 0000 once per world and never again, Seniority, the Printer's line, and old files and numbers
- * unchanged. None of it needs the supplier.
+ * Track excavated eggs from warm ocean ruins through hatching and hiring. Check Work Experience,
+ * the one-time staff number 0000, Seniority and old staff files. No supplier is required.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -64,15 +64,10 @@ public class HatcheryGameTests {
     private static final BlockPos CLOCK = new BlockPos(16, 6, 22), EGG = new BlockPos(16, 6, 18), EGG2 = new BlockPos(13, 6, 18),
             EGG3 = new BlockPos(19, 6, 18);
 
-    // --- set-up -------------------------------------------------------------------------------------------------------
+    // Egg and staff fixtures
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "Keeper", new BlockPos(1, 6, 1));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
@@ -123,7 +118,7 @@ public class HatcheryGameTests {
         throw new net.minecraft.gametest.framework.GameTestAssertException("no seed gives a sniffer egg");
     }
 
-    // --- the egg ----------------------------------------------------------------------------------------------------
+    // The egg
 
     @GameTest(template = "platform")
     public static void anEggBrushedOutOfAWarmOceanRuinIsExcavated(GameTestHelper h) {
@@ -171,7 +166,7 @@ public class HatcheryGameTests {
         done(h, p);
     }
 
-    // --- the snifflet -----------------------------------------------------------------------------------------------
+    // The snifflet
 
     @GameTest(template = "platform32")
     public static void aSniffletHatchedOnSiteIsFiledOnWorkExperience(GameTestHelper h) {
@@ -249,8 +244,8 @@ public class HatcheryGameTests {
         h.assertValueEqual(register.peek(), next, "HR's counter moved for No. 0000");
         h.assertTrue(f.history.get(0).k().equals("before_records") && noted(f, "hatched"), "its history: " + f.history);
         h.assertTrue(f.workExperience(), "No. 0000 is not on Work Experience");
-        h.assertTrue(Memos.told(p, Memos.Memo.STAFF_ZERO) == 1, "no memo");
-        h.assertTrue(SawTableGameTests.earned(h, p, "before_records_began"), "no Before Records Began");
+        h.assertTrue(Memos.told(p, Memos.Memo.STAFF_ZERO) == 1, "Staff No. 0000 should trigger exactly one memo");
+        h.assertTrue(TestPlayers.earned(h, p, "before_records_began"), "no Before Records Began");
         h.assertTrue(register.zeroTaken(), "the register does not know");
         // the second excavated egg: an ordinary number
         place(h, p, EGG2, excavatedEgg());
@@ -274,7 +269,7 @@ public class HatcheryGameTests {
         done(h, p);
     }
 
-    // --- No. 0000 elsewhere -----------------------------------------------------------------------------------------
+    // No. 0000 elsewhere
 
     private static ItemStack head(GameTestHelper h, EntityType<? extends Mob> type, int number) {
         ItemStack s = JarredHeadItem.of(type.create(h.getLevel()));

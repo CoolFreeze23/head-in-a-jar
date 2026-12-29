@@ -10,7 +10,6 @@ import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffFile;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
@@ -30,9 +29,7 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -45,16 +42,11 @@ public class SawTableGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
     static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
-        p.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        p.moveTo(v.x, v.y, v.z, 0, 0);
-        return p;
+        return TestPlayers.protectedPlayer(h, at);
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     static <T extends Mob> T weak(GameTestHelper h, EntityType<T> type, BlockPos at) {
@@ -73,9 +65,7 @@ public class SawTableGameTests {
     }
 
     static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new net.minecraft.gametest.framework.GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
+        return TestPlayers.earned(h, p, id);
     }
 
     static ItemStack head(ServerPlayer p) {

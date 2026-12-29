@@ -26,7 +26,7 @@ differ by construction (a per-take table of frequencies, decays and timings), no
 """
 import numpy as np
 from nsynth import *
-from recipes_machines import small_tick, enamel_contact, cnoise, cband, loop_finish
+from recipes_machines import small_tick, cnoise, cband, loop_finish
 from recipes_machines2 import env_seg, release, smooth, knock, brass_ring, bell_modes
 from recipes_machines3 import pad
 

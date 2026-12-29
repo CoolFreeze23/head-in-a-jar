@@ -6,12 +6,11 @@ Choose between tossing creatures, sprinting across open ground and climbing wall
 
 ![From behind, a jar in a Spider Walker walks up to a stone wall, climbs straight up it and walks on across the top](../../images/spider_walker_climb.gif)
 
-*A Spider Walker climbing: walk into the wall.*
+*To climb, keep walking into the wall.*
 
-Since 0.7.2 the Spider Walker's legs find their own footing: each foot reaches for the block under it, up a wall and
-down a stair, and each pad lands with a metal thump.
+Since 0.7.2, each Spider Walker foot reaches for its own foothold on walls and stairs. Listen for the metal thump as each pad lands.
 
-<img src="../../images/spider_walker_legs.gif" width="420" alt="Side by side, the same Spider Walker run before (left) and after (right): it walks up to a stone wall, climbs its face and over the top, and goes down a flight of stone steps onto a stone floor; on the left the legs swing in a fixed rhythm whatever is under them, on the right each foot reaches for the block beneath it, the legs fold up the wall and step down the stairs one by one">
+<img src="../../images/spider_walker_legs.gif" width="420" alt="Two Spider Walkers climb the same wall and descend the same stairs. On the left the legs swing in a fixed rhythm. On the right they fold against the wall and land on individual steps.">
 
 Robot bodies for a jar, for when a cow will not do. A shell needs no saw and no handshake, never rots, and counts as
 fully synced from the start. It runs on your jar's charge.
@@ -36,8 +35,7 @@ None of them has a **Secondary**.
 - **The Lunk's toss:** the fists close on what you look at, hold it overhead, and throw it up and a little forward. The
   toss itself does no harm; the landing is the creature's business. It takes a player only if they trust you
   (teammates count): "... has not authorised handling. Ask them to trust you." Anything up to 1.5 blocks wide and 2 tall
-  is held first; anything bigger is thrown without the courtesy. Refused, its arms come up and drop: "Nothing there to aim at. Look at
-  a target."
+  is held first; anything bigger is thrown without the courtesy. If there’s no target, the Lunk raises its arms and drops them. "Nothing there to aim at. Look at a target."
 - **The Rover's sprint:** the motor revs, the bell rings and it gallops. The Rover limps when your jar is nearly flat.
 - **The Spider Walker's web:** aimed at a creature if one is in reach, otherwise at the block you look at. The web lands
   a moment after the spit and melts after 10 seconds. "No room for a web there. Aim at open air."

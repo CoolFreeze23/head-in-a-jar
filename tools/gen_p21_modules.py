@@ -46,7 +46,7 @@ def _load(path):
 
 def module_slots():
     """id -> slot, read from MechaModule.java (the one list of modules)."""
-    out, slot = {}, None
+    out = {}
     import re
     for line in open(JAVA_MODULES, encoding='utf-8'):
         m = re.match(r'\s+([A-Z_]+)\(Slot\.([A-Z]+),', line)

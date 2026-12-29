@@ -1,7 +1,12 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.MachineBlock;
+import com.coolfreeze23.headinajar.block.NeuralSocketBlock;
 import com.coolfreeze23.headinajar.client.body.CollarRing;
+import com.coolfreeze23.headinajar.client.hostfit.HostFit;
+import com.coolfreeze23.headinajar.client.hostfit.HostFitLayer;
+import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -31,7 +36,7 @@ public final class JarRenderer {
     /** Whether the jar being closed now wears the intake band (set round one draw by whoever draws it, then put back). */
     public static boolean intakeBand;
     private static JarModel.Parts jar, reducedJar;
-    /** 0.8.4: the Overflow Bells (S, M, L) and their sheets. */
+    /** Small and medium Overflow Bells, in the order used by JarModel.BELL. */
     private static JarModel.Parts[] bells;
     public static final ResourceLocation[] BELL_TEXTURES = {HeadInAJar.id("textures/entity/jar_bell_s.png"),
             HeadInAJar.id("textures/entity/jar_bell_m.png")};
@@ -41,8 +46,8 @@ public final class JarRenderer {
     /** The head inside is life size. */
     public static final float HEAD_SCALE = 1.0f;
     /**
-     * The two jars. Sizes scale the 11 px model around its base. Turn and nod are how far the head may move inside the glass;
-     * any more turn turns the whole jar, the way a head turns on a neck. The last three place the jar tipped on its side.
+     * Jar dimensions. Sizes scale the 11 px model around its base. Turn and nod are how far the head may move inside the glass;
+     * any more turn turns the whole jar, the way a head turns on a neck. The roll parameters position a tipped jar.
      */
     public record Shape(float wide, float tall, float neck, float turn, float nod, float rollLift, float rollSpin, float rollDrop,
                         int kind, float head) {
@@ -200,30 +205,31 @@ public final class JarRenderer {
     /** A player in jar form. */
     public static void render(AbstractClientPlayer player, JarState state, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         float bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
-        // on a host the jar sits square on its neck, facing the way its body faces; the head inside looks where you look
-        if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && player.getVehicle() instanceof net.minecraft.world.entity.LivingEntity host) {
+        var vehicle = player.getVehicle();
+        boolean hosted = state.form() == Form.HOSTED;
+        if (hosted && vehicle instanceof LivingEntity host) {
             bodyYaw = Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot);
         }
         float headYaw = Mth.rotLerp(partialTick, player.yHeadRotO, player.yHeadRot);
-        // plugged into a Neural Socket the jar stands square to it; only the head inside looks round
-        if (state.form() == com.coolfreeze23.headinajar.form.Form.SOCKET
-                && player.level().getBlockState(player.blockPosition().below()).getBlock() instanceof com.coolfreeze23.headinajar.block.NeuralSocketBlock) {
-            float square = player.level().getBlockState(player.blockPosition().below()).getValue(com.coolfreeze23.headinajar.block.MachineBlock.FACING).toYRot();
-            float turn = shape(state).turn();
-            headYaw = square + Mth.clamp(Mth.wrapDegrees(headYaw - square), -turn, turn);
-            bodyYaw = square;
+        Shape shape = shape(state);
+        // A socket fixes the jar in place. Only the head turns.
+        if (state.form() == Form.SOCKET) {
+            var socket = player.level().getBlockState(player.blockPosition().below());
+            if (socket.getBlock() instanceof NeuralSocketBlock) {
+                float square = socket.getValue(MachineBlock.FACING).toYRot();
+                headYaw = square + Mth.clamp(Mth.wrapDegrees(headYaw - square), -shape.turn(), shape.turn());
+                bodyYaw = square;
+            }
         }
         float pitch = Mth.lerp(partialTick, player.xRotO, player.getXRot());
         pose.pushPose();
-        // 0.8.4: on a fitted host the jar sits in its fitting, on the body part the fitting follows, as that was last drawn
-        boolean fitted = state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && !state.tipped() && player.getVehicle() != null
-                && com.coolfreeze23.headinajar.client.hostfit.HostFit.toSeat(pose, player.getVehicle(), player, partialTick);
+        boolean seated = hosted && vehicle != null && !state.tipped();
+        boolean fitted = seated && HostFit.toSeat(pose, vehicle, player, partialTick);
         if (!fitted) pose.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
         // the head inside turns against the way the seat faces (a fitting on a turning neck turns the jar with it)
-        else bodyYaw = com.coolfreeze23.headinajar.client.hostfit.HostFit.seatYaw(player.getVehicle(), bodyYaw);
+        else bodyYaw = HostFit.seatYaw(vehicle, bodyYaw);
         float walked = Mth.lerp(partialTick, player.walkDistO, player.walkDist) / 0.6f;
         boolean wheels = state.wheels() && state.fitted(com.coolfreeze23.headinajar.module.ModuleType.WHEELS);
-        Shape shape = shape(state);
         if (state.tipped()) {
             // on its side, rolling along: the jar's axis lies across the direction of travel
             pose.translate(0, shape.rollLift(), 0);
@@ -234,21 +240,20 @@ public final class JarRenderer {
             pose.translate(0, 3.5f / 16f, 0);
             drawWheels(pose, buffers, light, walked, shape);
         }
-        // on a host, the bayonet collar round the base: drawn around the seat, the jar itself unchanged
-        // (0.8.4: a downsized head on a body with no small fitting sits in a Reducer Bushing instead: the fitting's layer
-        // draws it at a fitted seat, and here where there is none; a small body's own small fitting holds the jar even on
-        // a frame its seat was not fresh, as after a stall)
-        if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && player.getVehicle() != null && !state.tipped() && state.reduced()) {
-            if (!fitted && !com.coolfreeze23.headinajar.client.hostfit.HostFit.hasReduced(player.getVehicle().getType()))
-                com.coolfreeze23.headinajar.client.hostfit.HostFitLayer.bushing(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(player, 0));
-        } else if (state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED && player.getVehicle() != null && !state.tipped()
-                && !(fitted && com.coolfreeze23.headinajar.client.hostfit.HostFit.ringless(player.getVehicle()))) {
-            float twist = CollarRing.twist(player.getVehicle(), partialTick) + shape.jarTurn(headYaw - bodyYaw);
-            CollarRing.render(pose, buffers, light, state.compact(), twist);
+        if (seated) {
+            if (state.reduced()) {
+                // The fitting layer draws its own bushing. Small fittings never need one.
+                if (!fitted && !HostFit.hasReduced(vehicle.getType())) {
+                    HostFitLayer.bushing(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(player, 0));
+                }
+            } else if (!fitted || !HostFit.ringless(vehicle)) {
+                float twist = CollarRing.twist(vehicle, partialTick) + shape.jarTurn(headYaw - bodyYaw);
+                CollarRing.render(pose, buffers, light, state.compact(), twist);
+            }
         }
         // the saline, the charge light, the cracks and the slosh, from the state every watcher already has
         lidLift = com.coolfreeze23.headinajar.client.genes.ActivesClient.lidHop(player, partialTick); // a host's Tongue or Spit Gland hops the lid
-        fog = state.form() == com.coolfreeze23.headinajar.form.Form.HOSTED ? sniffFog(player.getVehicle(), player.tickCount + partialTick) : 0;
+        fog = hosted ? sniffFog(vehicle, player.tickCount + partialTick) : 0;
         // 0.8.4: standing in a Downsizing Tank being run on it, the head inside shrinks with the run
         float grown = headGrowth;
         headGrowth = grown * DownsizingTankClient.growth(player);
@@ -315,7 +320,6 @@ public final class JarRenderer {
     public static void draw(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ResourceLocation skin,
                             float headYaw, float pitch, float age, boolean charged, boolean withGoggles, Shape shape, boolean upsideDown,
                             Vitals vitals) {
-        if (jar == null) bake();
         JarModel.Parts jar = parts(shape);
         ResourceLocation tex = texture(shape);
         // a leaking jar standing still leaves a wet patch in front of its chip (switched off in JarLife)
@@ -325,9 +329,7 @@ public final class JarRenderer {
         float inside = shape.inside(turn);
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-(turn - inside)));
-        pose.pushPose();
-        pose.scale(-1.0f, -1.0f, 1.0f);
-        pose.translate(0.0f, -1.501f, 0.0f);
+        pushModelSpace(pose);
         scaled(pose, shape);
         if (lidLift <= 0 || shape.reduced()) {
             jar.frame().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
@@ -378,15 +380,14 @@ public final class JarRenderer {
                     FOG_TEXTURE, false);
             pose.popPose();
         }
-        // the saline stands at its level (the full jar is the fluid as it always was), sloshing with the jar's motion; in
-        // the Reduced Jar, the same levels in its own smaller fluid
+        // Slosh uses the standard fluid mesh even for the Reduced Jar. Scale it to the smaller volume here.
         if (shape.reduced()) {
             pose.pushPose();
             pose.translate(0, 23 / 16f, 0);
             pose.scale(7 / 9f, (23 - JarModel.REDUCED_SALINE_TOP) / (23 - SALINE_TOP), 7 / 9f);
             pose.translate(0, -23 / 16f, 0);
         }
-        com.coolfreeze23.headinajar.client.body.JarLife.contents(pose, buffers, light, overlay, fluid, fullFluid(shape), vitals,
+        com.coolfreeze23.headinajar.client.body.JarLife.contents(pose, buffers, light, overlay, fluid, JarRenderer.jar.fluid(), vitals,
                 vitals.yaw() - (turn - inside), age);
         if (shape.reduced()) pose.popPose();
         jar.glass().render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay);
@@ -422,17 +423,22 @@ public final class JarRenderer {
      */
     private static final float LAMP_DROP = 4 / 16f;
 
-    /** The fluid whose levels the saline is drawn in: the 11 px jar's (the Reduced Jar's are the same levels, shrunk to it). */
-    private static ModelPart fullFluid(Shape shape) {
-        return jar.fluid();
+    /** Enter jar model space, with Y pointing down and the underside at 24 pixels. Pop after drawing. */
+    static void pushModelSpace(PoseStack pose) {
+        pose.pushPose();
+        pose.scale(-1.0f, -1.0f, 1.0f);
+        pose.translate(0.0f, -1.501f, 0.0f);
     }
 
-    /** Pushes the jar's size onto the pose, around the base underside (y = 24 px in jar model space). Pop it after. */
+    static void scaleFromBase(PoseStack pose, float width, float height) {
+        pose.translate(0, 1.5f, 0);
+        pose.scale(width, height, width);
+        pose.translate(0, -1.5f, 0);
+    }
+
     private static void scaled(PoseStack pose, Shape shape) {
         pose.pushPose();
-        pose.translate(0, 1.5f, 0);
-        pose.scale(shape.wide(), shape.tall(), shape.wide());
-        pose.translate(0, -1.5f, 0);
+        scaleFromBase(pose, shape.wide(), shape.tall());
     }
 
     private static ModelPart wheelParts;
@@ -441,12 +447,8 @@ public final class JarRenderer {
     /** The Wheels module under the base plate, turning with the distance driven. */
     private static void drawWheels(PoseStack pose, MultiBufferSource buffers, int light, float walked, Shape shape) {
         if (wheelParts == null) wheelParts = Minecraft.getInstance().getEntityModels().bakeLayer(JarModel.WHEELS);
-        pose.pushPose();
-        pose.scale(-1.0f, -1.0f, 1.0f);
-        pose.translate(0.0f, -1.501f, 0.0f);
-        pose.translate(0, 1.5f, 0);
-        pose.scale(shape.wide(), 1, shape.wide());
-        pose.translate(0, -1.5f, 0);
+        pushModelSpace(pose);
+        scaleFromBase(pose, shape.wide(), 1);
         for (int i = 0; i < 4; i++) wheelParts.getChild("wheel_" + i).xRot = walked * 3.8f;
         wheelParts.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(WHEELS_TEXTURE)), light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
@@ -479,9 +481,7 @@ public final class JarRenderer {
      */
     public static float openWith(PoseStack pose, MultiBufferSource buffers, int light, float age, Shape shape) {
         if (jar == null) bake();
-        pose.pushPose();
-        pose.scale(-1.0f, -1.0f, 1.0f);
-        pose.translate(0.0f, -1.501f, 0.0f);
+        pushModelSpace(pose);
         scaled(pose, shape);
         parts(shape).frame().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture(shape))), light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
@@ -495,16 +495,15 @@ public final class JarRenderer {
      */
     public static float openBelled(PoseStack pose, MultiBufferSource buffers, int light, float age, Shape shape) {
         if (jar == null) bake();
-        pose.pushPose();
-        pose.scale(-1.0f, -1.0f, 1.0f);
-        pose.translate(0.0f, -1.501f, 0.0f);
+        pushModelSpace(pose);
         return Mth.sin(age * 0.08f) * 0.35f;
     }
 
-    /** The second half: bell {@code bell} (1-3)'s frame, saline and glass over the head, and the pose back. */
+    /** Draw the frame, saline and glass of the selected bell (one-based), then restore the pose. */
     public static void closeBell(PoseStack pose, MultiBufferSource buffers, int light, int bell) {
-        JarModel.Parts b = bells[Mth.clamp(bell, 1, bells.length) - 1];
-        ResourceLocation tex = BELL_TEXTURES[Mth.clamp(bell, 1, bells.length) - 1];
+        int index = Mth.clamp(bell, 1, bells.length) - 1;
+        JarModel.Parts b = bells[index];
+        ResourceLocation tex = BELL_TEXTURES[index];
         int overlay = OverlayTexture.NO_OVERLAY;
         b.frame().render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(tex)), light, overlay);
         b.fluid().render(pose, buffers.getBuffer(RenderType.entityTranslucent(tex)), light, overlay);

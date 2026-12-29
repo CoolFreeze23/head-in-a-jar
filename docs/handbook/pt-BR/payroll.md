@@ -8,16 +8,13 @@ Identifique o funcionário, leia o crachá e descubra se há salários atrasados
 
 ![Virando da grama para uma cabeça de vaca colocada no pote: o Jade mostra ao empregador "Cabeça no Pote", "Cargo: Supervisora da Cantina", "Nº 0001 · Pecuária · equipe de Dev", "Mimosa (Vaca)", "Moral: Satisfeito", "Almoço: 0 mB" e "Sem almoço. Só olha para você."](../../images/jade_staff.gif)
 
-Na primeira vez que a empresa encosta numa criatura (uma seringa ou qualquer ferramenta de coleta, o Pote de
-Sanguessugas ou a Hemosseringa, a serra, colocar uma cabeça no pote, instalá-la numa estação, colocar um Casco
-Utilitário no chão), ela ganha uma **matrícula** e uma **Ficha Funcional**: o número (quatro dígitos, depois cinco a
-partir de 9999), um nome que o RH dá a partir de uma lista no seu idioma, a espécie e o departamento (Pecuária, Trabalho
-de Campo, Logística, Segurança, Turno da Noite, Instalações, Contabilidade, Jurídico, Vendas, Divisão Marítima,
-Demolições, Alta Gerência; cabeças numa Matriz Cerebral ficam n'O Conselho; Cascos Utilitários vêm da Agência de
-Temporários; criaturas de outros mods são Pessoal Geral), o empregador, o dia em que entrou e as últimas oito linhas
-do histórico ("Amostra de sangue colhida no dia 3.", "Entrou no pote no dia 5.", "Admissão por Steve no dia 6."). Na
-primeira vez que uma das suas recebe número, DOLORES escreve: "O funcionário Nº 0001 (Vaca) entrou no cadastro. Nós não
-perdemos funcionários. Às vezes os extraviamos."
+Uma criatura ganha **matrícula** e **Ficha Funcional** no primeiro contato com a empresa. Basta colher uma amostra, inclusive com o Pote de Sanguessugas ou a Hemosseringa. Também há registro quando você usa a serra, põe uma Cabeça no Pote no chão, instala a cabeça numa estação ou coloca um Casco Utilitário no mundo. A coleta de uma amostra abre a ficha sem incluir a criatura na folha de pagamento.
+
+- **Identificação.** O RH completa as matrículas com zeros à esquerda, de 0001 a 9999. Números maiores aparecem por inteiro. O RH também escolhe um nome de uma lista no seu idioma.
+- **Departamento.** Em geral, a espécie define o departamento. As opções são Pecuária, Trabalho de Campo, Logística, Segurança, Turno da Noite, Instalações, Contabilidade, Jurídico, Vendas, Divisão Marítima, Demolições e Alta Gerência. Cabeças numa Matriz Cerebral fazem parte do Conselho. Cascos Utilitários vêm da Agência de Temporários. Criaturas sem departamento específico entram no Pessoal Geral.
+- **Histórico.** A ficha traz o empregador, o dia da admissão e os últimos oito registros, como “Amostra de sangue colhida no dia 3.”, “Entrou no pote no dia 5.” e “Admissão por Steve no dia 6.”
+
+A DOLORES anuncia o primeiro registro. Para uma vaca com a matrícula 0001, ela escreve “O funcionário Nº 0001 (Vaca) entrou no cadastro. Nós não perdemos funcionários. Às vezes os extraviamos.”
 
 - **Quem é o empregador:** quem a serrou (cabeça ou hospedeiro), colocou a cabeça, instalou numa estação ou colocou o
   casco no chão. Uma criatura que só teve amostra colhida não trabalha para ninguém. Cabeças e hospedeiros de mundos

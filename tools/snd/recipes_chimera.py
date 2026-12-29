@@ -16,7 +16,7 @@ Hopper (`recipes_mecha`: the saturation and its references).
 """
 import numpy as np
 from nsynth import *
-from recipes_mecha import soft, PISTON_IN, PISTON_OUT
+from recipes_mecha import PISTON_IN, PISTON_OUT
 from recipes_bulwark import creak, VAULT_FAIL, BOTTLE, EQUIP_CHAIN
 from recipes_heavy import CRAFTER
 from recipes_wheelhouse import WOOD_TRAPDOOR

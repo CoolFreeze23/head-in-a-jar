@@ -15,12 +15,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Colossus's Siege, on the drive key, decided on the server. A press standing still on firm ground (its knee spades
- * stand in for Anchor Clamps, which its one Legs slot can't carry beside its legs) kneels the machine a full block and digs its knee spades in ({@code siege_in}, 40 ticks); from the clip's tick
- * 38 it is anchored (no knock-back, its shoulder weapons cycle twice as fast, its vents shed half as much heat again, and
- * blows from the front are cut by 30%). A second press stands it up ({@code siege_out}, 40 ticks, no bonuses while it
- * rises). From the first tick in to the last tick out it neither walks nor turns; the pilot still aims. Every refused press
- * plays {@code siege_refused} (a step out, the permit buzzer, the step back and a shrug) and says why.
+ * The Colossus enters Siege on the drive key while stationary on firm ground. Its knee spades substitute for
+ * Anchor Clamps because its single Legs slot carries walking legs. The machine kneels over 40 ticks and locks on
+ * tick 38, resisting knockback, doubling shoulder weapon speed, shedding 50% more heat and cutting frontal damage
+ * by 30%. Pressing again stands it up over 40 ticks without the bonuses. The pilot can aim throughout, but the
+ * machine cannot walk or turn. A refused start plays {@code siege_refused}. Pressing during either transition
+ * reports that the machine is busy and lets the current clip finish.
  * <p>
  * The state is one synced moment on the machine ({@code verbAt}: the time and ENTER, LEAVE or REFUSED), never saved: a
  * Siege ends with the session, its pilot, or the machine.
@@ -118,8 +118,6 @@ public final class Siege {
         return px == 0 ? Vec3.ZERO : new Vec3(0, -px / 16, 0);
     }
 
-    // --- the drive key ------------------------------------------------------------------------------------------
-
     /** The pilot pressed (true) or let go of the drive key. Only the press acts, and every press answers. */
     public static void input(ServerPlayer pilot, boolean held) {
         if (!held || !(pilot.getVehicle() instanceof MechaEntity m) || m.getFirstPassenger() != pilot || !sieges(m)) return;
@@ -177,10 +175,11 @@ public final class Siege {
 
     /** The first solid block in the held pose's way, or null. */
     public static BlockPos obstacle(MechaEntity m) {
+        Vec3 fwd = Bulwark.forward(m.yBodyRot), side = Bulwark.forward(m.yBodyRot + 90);
         for (double z = REACH_FRONT; z <= REACH_BACK; z += 4) {
             for (double x = -REACH_SIDE; x <= REACH_SIDE; x += 4) {
                 for (int up = 0; up < 2; up++) {
-                    BlockPos pos = place(m, x, z, up + 0.5);
+                    BlockPos pos = place(m, x, z, up + 0.5, fwd, side);
                     // what it stands on (a pad, a slab) is ground, not a wall: only what rises above its feet is in the way
                     var shape = m.level().getBlockState(pos).getCollisionShape(m.level(), pos);
                     if (!shape.isEmpty() && pos.getY() + shape.max(net.minecraft.core.Direction.Axis.Y) > m.getY() + 0.2) return pos;
@@ -192,7 +191,10 @@ public final class Siege {
 
     /** The block at a model point (pixels across and along the body, front = -z) and a height over the feet (blocks). */
     static BlockPos place(MechaEntity m, double x, double z, double up) {
-        Vec3 fwd = Bulwark.forward(m.yBodyRot), side = Bulwark.forward(m.yBodyRot + 90);
+        return place(m, x, z, up, Bulwark.forward(m.yBodyRot), Bulwark.forward(m.yBodyRot + 90));
+    }
+
+    private static BlockPos place(MechaEntity m, double x, double z, double up, Vec3 fwd, Vec3 side) {
         return BlockPos.containing(m.getX() - fwd.x * z / 16 + side.x * x / 16, m.getY() + up, m.getZ() - fwd.z * z / 16 + side.z * x / 16);
     }
 
@@ -240,8 +242,6 @@ public final class Siege {
         double wrecked = m.level().getGameTime() - m.deathTime;
         return Math.abs(m.verbAt() / 8 - wrecked) <= 2 ? WRECK_RISE : 0;
     }
-
-    // --- every server tick ----------------------------------------------------------------------------------------
 
     public static void serverTick(MechaEntity m) {
         if (!sieges(m)) return;

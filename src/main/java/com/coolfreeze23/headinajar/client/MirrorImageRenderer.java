@@ -11,8 +11,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 /**
- * Draws a Mirror Image as its source, live: the body's own renderer, at the image's place, in the body's pose this frame
- * (the illusioner's copies move as it moves). Nothing of its own; an image of nothing draws nothing.
+ * Draws the source body's current pose at the Mirror Image's position. Skip the image when its source is
+ * unavailable.
  */
 public class MirrorImageRenderer extends EntityRenderer<MirrorImage> {
     private boolean drawing;

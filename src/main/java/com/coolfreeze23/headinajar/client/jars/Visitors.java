@@ -9,9 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 0.8.3, Visitor Hours: the ghastlings a client has loaded, gathered once a client tick, so every jarred head can turn to
- * watch the nearest one instead of a player (a row of jars swivelling together as one small white cube drifts past).
- * Empty without the supplier (no happy ghast is registered) and on a server.
+ * Collects loaded ghastlings once per client tick. Jarred heads can then look toward the nearest
+ * visitor. The list stays empty when the optional entity is absent.
  */
 public final class Visitors {
     private Visitors() {

@@ -1,12 +1,10 @@
 """Phase 2 (Life Support) data: recipes, tags, models, language and the Employee Handbook. Called by gen_data.py."""
-import json
-import os
 
 MODULES2 = {
     'suction_cups': (('Suction Cups', 'Walk into a wall to climb it; sneak to hang on.'),
                      ('Ventosas', 'Ande contra uma parede para escalá-la; agache para se segurar.')),
     'spider_legs': (('Spider Legs', 'The jar walks at 80% speed and steps up blocks.'),
-                    ('Pernas de Aranha', 'O pote anda a 80% da velocidade e sobe degraus.')),
+                    ('Pernas de Aranha', 'O pote anda a 80% da velocidade e sobe blocos sem pular.')),
     'speaker_grille': (('Speaker Grille', 'What you say in chat floats above your jar.'),
                        ('Grade de Alto-falante', 'O que você diz no chat flutua acima do seu pote.')),
     'saline_recycler': (('Saline Recycler', 'Halves the saline your head uses.'),
@@ -242,17 +240,17 @@ def lang(EN, PT, mods):
         ('item.headinajar.glass_patch', 'Glass Patch', 'Remendo de Vidro'),
         ('item.headinajar.synapse_chip', 'Synapse Chip', 'Chip Sináptico'),
         ('item.headinajar.surgical_wrench', 'Surgical Wrench', 'Chave Cirúrgica'),
-        ('item.headinajar.surgical_wrench.how', 'Use a Tesla Node, then the one it should power. Sneak-use to unlink.',
-         'Use num Nó de Tesla e depois no nó que ele deve abastecer. Agache e use para desligar.'),
+        ('item.headinajar.surgical_wrench.how', 'Use the wrench on the sending Tesla Node, then on the receiver. Sneak and use it on the sender to unlink.',
+         'Use a chave no Nó de Tesla emissor e depois no receptor. Para desfazer o vínculo, agache e use a chave no emissor.'),
         ('item.headinajar.relay_goggles_mk2', 'Relay Goggles Mk II', 'Óculos Retransmissores Mk II'),
         ('item.headinajar.relay_goggles_mk3', 'Relay Goggles Mk III', 'Óculos Retransmissores Mk III'),
         ('message.headinajar.dehydrating', 'Out of saline: the glass cracks every 30 s, then you die. Find saline.',
          'Sem soro: o vidro racha a cada 30 s, depois você morre. Arrume soro.'),
         ('message.headinajar.cradle_status', 'Cradle: %s FE, %s mB saline', 'Berço: %s FE, %s mB de soro'),
         ('message.headinajar.energy_status', '%s: %s / %s FE', '%s: %s / %s FE'),
-        ('message.headinajar.tesla_from', 'Sending node chosen: now use the receiving node', 'Nó de envio escolhido: agora use o nó receptor'),
-        ('message.headinajar.tesla_linked', 'Tesla Nodes linked', 'Nós de Tesla ligados'),
-        ('message.headinajar.tesla_unlinked', 'Tesla Node unlinked', 'Nó de Tesla desligado'),
+        ('message.headinajar.tesla_from', 'Sender selected. Use the wrench on the receiving node.', 'Emissor selecionado. Use a chave no nó receptor.'),
+        ('message.headinajar.tesla_linked', 'Tesla Nodes linked', 'Nós de Tesla vinculados'),
+        ('message.headinajar.tesla_unlinked', 'Tesla Node unlinked', 'Vínculo do Nó de Tesla desfeito'),
         ('message.headinajar.tesla_too_far', 'Too far: Tesla Nodes reach 16 blocks', 'Longe demais: Nós de Tesla alcançam 16 blocos'),
         ('message.headinajar.printed', 'Your new body is ready. It is a little damp.', 'Seu corpo novo está pronto. Está um pouco úmido.'),
         ('gui.headinajar.energy', '%s / %s FE', '%s / %s FE'),

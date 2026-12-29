@@ -23,10 +23,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The kit machines' keyframe effects (small sounds and flourishes, on screen only), the chair's rules: an effect more
- * than two ticks late is dropped (an arrival half way through hears nothing of the past), an id with no event plays
- * nothing and never throws, 16 blocks' range, the same sound from one machine not twice within 3 ticks. A key's sound
- * is {@code id|volume|pitch}; the event's own volume is used (the files carry their loudness), the key's pitch kept.
+ * Play machine effects at their model locators. Ignore sound and particle keys more than two ticks late.
+ * Sound keys use {@code id|volume|pitch}. MachineSounds controls volume and the key supplies pitch.
  */
 public final class MachineKeyframes {
     private static final double SOUND_RANGE = 16;
@@ -98,17 +96,35 @@ public final class MachineKeyframes {
         return px == null ? Vec3.atCenterOf(machine.getBlockPos()) : world(machine, px);
     }
 
-    private static boolean late(KeyFrameEvent<?, ?> event) {
+    /** Skip stale effects if the viewer joined a clip already in progress. */
+    static boolean late(KeyFrameEvent<?, ?> event) {
         return event.getAnimationTick() - event.getKeyframeData().getStartTick() > 2;
+    }
+
+    /** A blank ID has no sound. A clip containing only separators also splits into zero fields. */
+    static String[] soundFields(String cue) {
+        String[] fields = cue.split("\\|");
+        return fields.length == 0 || fields[0].isBlank() ? null : fields;
+    }
+
+    /** Missing or malformed optional values in a resource pack use the clip's default. */
+    static float parameter(String[] fields, int index, float fallback) {
+        if (index >= fields.length) return fallback;
+        try {
+            float value = Float.parseFloat(fields[index].trim());
+            return Float.isFinite(value) ? value : fallback;
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     public static <T extends BlockEntity & software.bernie.geckolib.animatable.GeoAnimatable> void sound(SoundKeyframeEvent<T> event) {
         if (late(event)) return;
-        String[] parts = event.getKeyframeData().getSound().split("\\|");
-        play(event.getAnimatable(), parts[0].trim(), parts.length > 2 ? parse(parts[2], 1) : 1, null);
+        String[] parts = soundFields(event.getKeyframeData().getSound());
+        if (parts == null) return;
+        play(event.getAnimatable(), parts[0].trim(), parameter(parts, 2, 1), null);
     }
 
-    /** Plays a kit sound at the machine (or at {@code at}), at the event's volume and {@code pitch}. */
     /**
      * A clip's instruction keyframe naming a sound, {@code family:name;} (the Locker's check-in and portrait): played as
      * the event {@code family.name}. Anything else in an instruction is left alone.
@@ -121,6 +137,7 @@ public final class MachineKeyframes {
         }
     }
 
+    /** Play at the supplied location or the machine centre, with a three-tick cooldown per ID and pitch. */
     public static void play(BlockEntity machine, String id, float pitch, Vec3 at) {
         Level level = machine.getLevel();
         if (level == null) return;
@@ -136,14 +153,6 @@ public final class MachineKeyframes {
         if (before != null && now - before < 3 && now >= before) return;
         last.put(key, now);
         level.playLocalSound(where.x, where.y, where.z, sound, SoundSource.BLOCKS, MachineSounds.volume(id), MachineSounds.pitch(id, pitch, level.random), false);
-    }
-
-    private static float parse(String s, float fallback) {
-        try {
-            return Float.parseFloat(s.trim());
-        } catch (NumberFormatException e) {
-            return fallback;
-        }
     }
 
     public static <T extends BlockEntity & software.bernie.geckolib.animatable.GeoAnimatable> void particle(ParticleKeyframeEvent<T> event) {
@@ -166,7 +175,7 @@ public final class MachineKeyframes {
             case "minecraft:poof" -> spawn(level, ParticleTypes.POOF, at, 2, 0.04, 0.01);
             case "headinajar:mixer_dose_sugar" -> spawn(level, new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SUGAR)), at, 4, 0.05, -0.05);
             case "headinajar:mixer_dose_kelp" -> spawn(level, new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.DRIED_KELP)), at, 4, 0.05, -0.05);
-            case "headinajar:mixer_dose_redstone" -> spawn(level, ParticleTypes.DUST_PLUME, at, 0, 0, 0);
+            case "headinajar:mixer_dose_redstone" -> spawn(level, new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.REDSTONE)), at, 4, 0.05, -0.05);
             case "headinajar:mixer_stream" -> spawn(level, ParticleTypes.FALLING_WATER, at, 1, 0.01, 0);
             case "headinajar:cradle_drip" -> spawn(level, ParticleTypes.DRIPPING_WATER, at, 1, 0.01, 0);
             case "headinajar:cradle_fluff" -> spawn(level, ParticleTypes.WHITE_ASH, at, 4, 0.2, 0.01);
@@ -182,9 +191,6 @@ public final class MachineKeyframes {
             case "headinajar:sequencer_paper" -> spawn(level, new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.PAPER)), at, 4, 0.05, -0.04);
             default -> {
             }
-        }
-        if (effect.equals("headinajar:mixer_dose_redstone")) {
-            spawn(level, new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.REDSTONE)), at, 4, 0.05, -0.05);
         }
     }
 

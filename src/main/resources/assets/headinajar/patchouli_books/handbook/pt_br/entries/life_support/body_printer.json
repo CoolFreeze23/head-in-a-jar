@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Miúdo$() usa 1/4$(br)Galinha, coelho, sapo, peixe.$(br)$(l)Pequeno$() usa 1/2$(br)Porco, ovelha, lobo, raposa, gato.$(br)$(l)Médio$() usa tudo$(br)Vaca, aldeão, zumbi, creeper, lavagante, lhama, lula.$(br2)Água na porta para marinhos.",
+      "text": "$(l)Miúdo$() usa 1/4$(br)Galinha, coelho, sapo, peixe.$(br)$(l)Pequeno$() usa 1/2$(br)Porco, ovelha, lobo, raposa, gato.$(br)$(l)Médio$() usa tudo$(br)Vaca, aldeão, zumbi, creeper, marchador, lhama, lula.$(br2)Água na porta para marinhos.",
       "title": "Porte e custo"
     }
   ]

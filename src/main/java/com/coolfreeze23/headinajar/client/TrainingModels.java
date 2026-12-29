@@ -179,9 +179,10 @@ public final class TrainingModels {
                 return;
             }
             float flight = Mth.clamp((t - 10) / 16, 0, 1);
-            pose.translate(Mth.lerp(ease(flight), 8, x + 1.8f * size),
-                    Mth.lerp(flight, 3.4f, 1 + 3.6f * size) + 20 * flight * (1 - flight), Mth.lerp(ease(flight), 7, z));
-            pose.mulPose(Axis.YP.rotationDegrees(-65 * ease(flight)));
+            float progress = ease(flight);
+            pose.translate(Mth.lerp(progress, 8, x + 1.8f * size),
+                    Mth.lerp(flight, 3.4f, 1 + 3.6f * size) + 20 * flight * (1 - flight), Mth.lerp(progress, 7, z));
+            pose.mulPose(Axis.YP.rotationDegrees(-65 * progress));
             pose.scale(4 * size, 4 * size, 4 * size);
             JarRenderer.drawStill(pose, buffers, light, Minecraft.getInstance().player.getSkin().texture(), t, false);
         }

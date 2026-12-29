@@ -36,7 +36,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -265,20 +264,23 @@ public final class Pictograms {
         Map<Order.Stop, String> pictures = pictures(level, o);
         if (pictures.isEmpty() && literate) return CardFilters.destinations(o, stack, true, f, allowance);
         boolean printed = f != null && f.printed();
-        List<Order.Stop> named = new ArrayList<>(), open = new ArrayList<>(), rest = new ArrayList<>();
+        List<Order.Stop> named = new ArrayList<>(), open = new ArrayList<>(), fallback = new ArrayList<>();
         for (Order.Stop s : o.dropOffs()) {
-            String cat = pictures.get(s);
-            boolean labelled = cat != null && !PLENTY.equals(cat);
-            List<ItemStack> kinds = List.of();
+            String category = pictures.get(s);
+            boolean labelled = category != null && !PLENTY.equals(category);
+            List<ItemStack> written = List.of();
             if (literate) {
                 int room = (printed ? Math.max(1, allowance) : 1) - (labelled ? 1 : 0);
-                if (room > 0) kinds = printed ? f.read(s, room) : s.filter().isEmpty() ? List.of() : List.of(s.filter());
+                if (room > 0) {
+                    if (printed) written = f.read(s, room);
+                    else if (!s.filter().isEmpty()) written = List.of(s.filter());
+                }
             }
-            boolean names = labelled && fits(cat, stack);
-            for (ItemStack k : kinds) names |= ItemStack.isSameItem(k, stack);
-            if (names) named.add(s);
-            else if (s.everythingElse() || PLENTY.equals(cat)) rest.add(s);
-            else if (!labelled && kinds.isEmpty() && (literate || unwritten(s, f))) open.add(s);
+            boolean matches = labelled && fits(category, stack);
+            for (ItemStack filter : written) matches |= ItemStack.isSameItem(filter, stack);
+            if (matches) named.add(s);
+            else if (s.everythingElse() || PLENTY.equals(category)) fallback.add(s);
+            else if (!labelled && written.isEmpty() && (literate || unwritten(s, f))) open.add(s);
         }
         if (!named.isEmpty()) {
             if (named.size() > 1 && !o.pickUps().isEmpty()) {
@@ -287,9 +289,8 @@ public final class Pictograms {
             }
             return named;
         }
-        List<Order.Stop> out = new ArrayList<>(rest);
-        out.addAll(open);
-        return out;
+        fallback.addAll(open);
+        return fallback;
     }
 
     /** A Drop-Off with no written filter at all (its own or an extra). */

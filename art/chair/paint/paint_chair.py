@@ -217,17 +217,18 @@ def brass(cube, sides=SIDES, top_too=True, down='b1'):
 
 
 def brushed_column(f, light, dark, streaks=(), bands=()):
-    """Tall 2 px faces (mast, rails, rods): one field tone across the face (a lit-left/dark-right column pair was
-    tried and read as pinstripes once the four faces sat side by side); streaks are (col, r0, r1, key) runs of an
-    adjacent step, 3-8 px long; bands are (r0, key0, key1) from that row down (darkening toward the foot; key1 is
-    kept for the call signature and ignored)."""
+    """Use a single tone across each narrow face so adjacent rails don't look striped.
+
+    Preserve the shared call signature. These columns use only the first color in
+    each band. Paint the individual highlight streaks last.
+    """
     for r in range(f.H):
-        k0, k1 = light, dark
-        for b in bands:
-            if r >= b[0]:
-                k0, k1 = b[1], b[2]
+        color = light
+        for start, shade, _ in bands:
+            if r >= start:
+                color = shade
         for c in range(f.W):
-            f.put(c, r, k0)
+            f.put(c, r, color)
     for c, r0, r1, k in streaks:
         for r in range(r0, r1):
             f.put(c, r, k)

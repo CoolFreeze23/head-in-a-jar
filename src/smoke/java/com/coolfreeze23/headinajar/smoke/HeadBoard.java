@@ -13,26 +13,24 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Dev-only setup for the species board and the staff look, before the server side sets these itself (not real input):
+ * Dev-only fixtures and measurements for the species board and staff visuals. Setup commands bypass player input.
  * <ul>
- * <li>{@code staffbadge X Y Z COLOUR}: the block's badge (hex 0xRRGGBB, or -1), set on the server and sent as the block's
- * update would send it;</li>
- * <li>{@code staffband X Y Z BAND}: a placed head's morale band (engaged, content, disengaged, grievance, trophy, none);</li>
- * <li>{@code headsize X Y Z N}: the client's copy of a placed head's record gets a slime size (the server does not send it yet);</li>
- * <li>{@code staffshake TYPE}: the server sends the head-shake memo for the nearest creature of TYPE, as a refused saw would;</li>
- * <li>{@code lanyards on|off}: the client option that shows badges;</li>
- * <li>{@code headlook TYPE [SIZE]}: what the jar drawing found for TYPE (head or whole, its size and scale).</li>
- * <li>{@code bowlforboard X Y Z MB}: sets a placed head's bowl on the server (a board of every broth step without waiting
- * days of eating);</li>
- * <li>{@code momentforfilm X Y Z EVENT [PARAM]}: sends the plinth's block event (2 bell, 3 nod, 4 wince, 5 spoon, 6 ram,
- * 7 admire) as the server's desk would, to film a moment without waiting for its desk pass;</li>
- * <li>{@code lookforboard X Y Z KEY SNBT}: puts one value into a placed head's record on the server and syncs its look
- * (a sheep's {@code Color}, {@code Sheared}, a goat's horns, a mooshroom's {@code Type}, an allay's {@code HandItems}),
- * for the dressed-species board without feeding and dyeing each head;</li>
- * <li>{@code curvesfornotes}: the spoon's tap and the head's moments sampled, as the client reads them;</li>
- * <li>{@code linesforbench X1 Y1 Z1 X2 Y2 Z2}: every placed head in the box says its first bell line now (the speech
- * line's cost bench);</li>
- * <li>{@code bowlforbench on|off}: the client draws the plinths' bowls or not (the bowl's cost bench, A/B).</li>
+ * <li>{@code staffbadge X Y Z COLOUR} sets and syncs the block's badge. Use hex 0xRRGGBB or -1 to clear it.</li>
+ * <li>{@code staffband X Y Z BAND} sets a placed head's band to engaged, content, disengaged, grievance, trophy or none.</li>
+ * <li>{@code headsize X Y Z N} sets the slime size on the client's copy of the placed head.</li>
+ * <li>{@code staffshake TYPE} sends the refusal animation for the nearest matching entity in the search area.</li>
+ * <li>{@code lanyards on|off} changes whether the client displays badges.</li>
+ * <li>{@code headlook TYPE [SIZE]} describes the model, size and scale chosen by the jar renderer.</li>
+ * <li>{@code bowlforboard X Y Z MB} sets the broth level on the server without waiting for the head to eat.</li>
+ * <li>{@code momentforfilm X Y Z EVENT [PARAM]} triggers a plinth event directly. Use 2 for bell,
+ * 3 for nod, 4 for wince, 5 for spoon, 6 for ram or 7 for admire.</li>
+ * <li>{@code lookforboard X Y Z KEY SNBT} updates a field in the head's server record and syncs its appearance.
+ * Examples include a sheep's {@code Color} or {@code Sheared}, a goat's horns, a mooshroom's {@code Type}
+ * and an allay's {@code HandItems}.</li>
+ * <li>{@code headevents X Y Z} reports how many ticks have passed since each block event for the placed head.</li>
+ * <li>{@code curvesfornotes} samples the spoon and head animations on the client.</li>
+ * <li>{@code linesforbench X1 Y1 Z1 X2 Y2 Z2} makes every placed head in the box say its first bell line at once.</li>
+ * <li>{@code bowlforbench on|off} toggles bowl rendering to compare frame times.</li>
  * </ul>
  */
 final class HeadBoard {

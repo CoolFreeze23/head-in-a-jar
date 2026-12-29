@@ -4,8 +4,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
 /**
- * Whether one of the mod's keys sits on the same key as another mapping (another mod's, or vanilla's). Pressed where
- * the mod has nothing for it to do, such a press was meant for the other mapping and is left unanswered.
+ * Checks for overlapping key mappings so a press with no applicable jar action remains available to
+ * other bindings.
  */
 public final class KeyShare {
     private KeyShare() {

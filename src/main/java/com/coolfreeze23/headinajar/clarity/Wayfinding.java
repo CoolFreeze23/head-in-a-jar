@@ -17,9 +17,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.joml.Vector3f;
 
 /**
- * Finding your other half: the link bar's chevron points at your head (from the body) or your body (from the jar) when
- * it is near enough for this client to see it, and your own corpse sends up a small orange flare every two seconds, seen
- * only by you. Nothing is sent: both are read from what this client already has loaded.
+ * Point the link bar at the player's other half and mark their corpse with an orange flare every
+ * two seconds. Both cues use entities already loaded on the owner's client.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class Wayfinding {
@@ -29,7 +28,7 @@ public final class Wayfinding {
     private Wayfinding() {
     }
 
-    /** Your loaded head (looking for the head) or body (looking for the body), or null. */
+    /** Find the player's head when {@code head} is true, otherwise their body. Return null if absent. */
     public static Entity otherHalf(Player player, boolean head) {
         AABB box = player.getBoundingBox().inflate(SEARCH);
         if (head) {
@@ -44,7 +43,7 @@ public final class Wayfinding {
         return null;
     }
 
-    /** An arrow toward a spot, turned to where the player faces (up is straight ahead), or null when on top of it. */
+    /** Up means straight ahead. Hide the arrow within two horizontal blocks of the target. */
     public static String chevron(Player player, Vec3 to) {
         double dx = to.x - player.getX(), dz = to.z - player.getZ();
         if (dx * dx + dz * dz < 4) return null;

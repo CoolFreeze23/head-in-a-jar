@@ -1,12 +1,16 @@
 package com.coolfreeze23.headinajar.client.fx;
 
 import com.coolfreeze23.headinajar.fx.LoopMix;
+import com.coolfreeze23.headinajar.machine.MachineSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -15,13 +19,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Client loops that follow a synced value. A caller asks every tick with {@link #want(Object, SoundEvent, SoundSource,
- * Vec3, float, float)} (or {@link #inHead} for a sound in the player's own head): a key (the thing making the sound),
- * where it is, and the volume and pitch it should be at now. The mix ({@link LoopMix}) groups identical loops within 16
- * blocks into one at their mean position and lets at most six be heard, the loudest-and-nearest first. Each heard
- * group is one tickable instance, created once, that starts from silence and eases toward its targets (volume by 0.2 a
- * tick, pitch at most 0.05 a tick), with a fixed pitch offset of its own so two never phase; a group no longer wanted
- * or no longer among the six fades out before it stops.
+ * Call {@link #want(Object, SoundEvent, SoundSource, Vec3, float, float)} each tick for a positional
+ * loop, or {@link #inHead} for local audio. {@link LoopMix} groups nearby copies and selects audible
+ * loops. Reuse each playing instance while its volume and pitch approach their targets. Fade out groups
+ * that disappear or lose priority.
  */
 public final class SoundLoops {
     public static final int MAX_AUDIBLE = LoopMix.MAX_AUDIBLE;
@@ -89,14 +90,18 @@ public final class SoundLoops {
             }
             if (loop == null) {
                 if (!g.audible()) continue;
-                loop = new Loop(sound, sources.get(sound), at, g.relative, g.bucket, LoopMix.offset(++made));
+                loop = new Loop(sound, sources.get(sound), at, g.relative, g.bucket, ++made);
                 PLAYING.add(loop);
                 mc.getSoundManager().play(loop);
             }
             used.add(loop);
             if (g.audible()) audible++;
             float duck = duckTicks > 0 && !g.relative && sources.get(sound) == SoundSource.BLOCKS && duckAt.distanceToSqr(at) < 16 * 16 ? LoopMix.DUCK : 1;
-            loop.target(at, g.audible() ? g.volume() * duck : 0, g.pitch());
+            // One staggered check per audible machine group every eight ticks. The existing volume chase eases the change.
+            if (g.audible() && loop.wallPhase == (mc.level.getGameTime() & 7)) {
+                loop.transmission = behindWall(mc.level, ear, at) ? 0.7f : 1;
+            }
+            loop.target(at, g.audible() ? g.volume() * duck * loop.transmission : 0, g.pitch());
         }
         for (Loop l : PLAYING) {
             if (!used.contains(l)) {
@@ -110,6 +115,19 @@ public final class SoundLoops {
         PLAYING.removeIf(Loop::isStopped);
         WANTED.clear();
         if (duckTicks > 0) duckTicks--;
+    }
+
+    /** Trace to the group's centre through loaded cells only. Neither endpoint counts as a wall. */
+    private static boolean behindWall(Level level, Vec3 ear, Vec3 at) {
+        if (ear.distanceToSqr(at) > 24 * 24) return false;
+        BlockPos start = BlockPos.containing(ear), end = BlockPos.containing(at);
+        return BlockGetter.traverseBlocks(ear, at, level, (world, pos) -> {
+            if (pos.equals(end)) return false;
+            if (pos.equals(start)) return null;
+            var chunk = world.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            if (chunk == null) return false;
+            return chunk.getBlockState(pos).isSolidRender(chunk, pos) ? Boolean.TRUE : null;
+        }, world -> false);
     }
 
     /** How many loop instances are playing now, fading ones included (for the harness and tests). */
@@ -127,17 +145,22 @@ public final class SoundLoops {
         final boolean relative;
         final int bucket;
         final float offset;
+        final int wallPhase;
+        float transmission = 1;
         float volumeTarget, pitchTarget = 1;
         Vec3 at;
         boolean started;
         int unused;
 
-        Loop(SoundEvent sound, SoundSource source, Vec3 at, boolean relative, int bucket, float offset) {
+        Loop(SoundEvent sound, SoundSource source, Vec3 at, boolean relative, int bucket, long ordinal) {
             super(sound, source, SoundInstance.createUnseededRandom());
             this.sound = sound;
             this.relative = relative;
             this.bucket = bucket;
-            this.offset = relative ? 1 : offset;
+            this.offset = relative ? 1 : LoopMix.offset(ordinal);
+            // A negative phase opts every other loop out, including the Tesla arc which shares the blocks slider.
+            this.wallPhase = !relative && source == SoundSource.BLOCKS && MachineSounds.byId(sound.getLocation().getPath()) == sound
+                    ? (int) (ordinal & 7) : -1;
             this.looping = true;
             this.delay = 0;
             this.volume = 0.01f;

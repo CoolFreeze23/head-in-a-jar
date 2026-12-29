@@ -7,10 +7,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /**
- * 0.8.3, Stage by Stage: the dried ghast the Life Support Cradle draws in its chair, as vanilla's own block state by id
- * ({@code minecraft:dried_ghast}): its {@code hydration} (0-3) for the therapy's stage (1-4) and its {@code facing} north
- * (the chair's front). Its properties are found by name, so no supplier class is named; without the supplier there is
- * no dried ghast and nothing is drawn.
+ * Maps Cradle stages 1 through 4 to hydration levels 0 through 3 on the north-facing dried ghast.
+ * Resolve the block and properties by name. If the optional block is absent, draw nothing.
  */
 public final class DriedGhastLook {
     private DriedGhastLook() {

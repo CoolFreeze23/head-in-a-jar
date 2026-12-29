@@ -48,6 +48,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 import java.util.Map;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * The new arrivals at the machines that are not species rows (0.8.0), with the creatures and the supplier's items
  * themselves: every refusal the book gives them, with its line, and what the code can see of the ways they leave.
@@ -110,11 +112,6 @@ public class SuppliedMachineGameTests {
     private static void refused(GameTestHelper h, ServerPlayer p, String reason, String what) {
         h.assertTrue(Refusals.delivered(p).contains(reason), what + ": not refused with " + reason + ", got " + Refusals.delivered(p));
         h.assertTrue(Language.getInstance().has(Refusals.PREFIX + reason), "the line " + reason);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static long weatherAge(Mob golem) {
@@ -411,7 +408,8 @@ public class SuppliedMachineGameTests {
         com.coolfreeze23.headinajar.form.FormActions.detach(p, 3);
         p.interactOn(creaking, net.minecraft.world.InteractionHand.MAIN_HAND);
         h.assertTrue(p.getVehicle() == null, "the jar boarded a heart-bound creaking");
-        h.assertValueEqual(com.coolfreeze23.headinajar.feedback.Refusals.lastDelivered(p), "lanyard.heart", "the line");
+        h.assertValueEqual(com.coolfreeze23.headinajar.feedback.Refusals.lastDelivered(p), "lanyard.heart",
+                "boarding refusal for a heart-bound creaking");
         h.getLevel().getServer().getPlayerList().remove(p);
         h.succeed();
     }

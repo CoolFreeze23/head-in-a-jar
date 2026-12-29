@@ -24,16 +24,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 0.8.3, 3.3 The Chief Happiness Officer: the happy ghast's head on a plinth (sawn with an Executive jar, or promoted
- * from a Team Lead). Its desk job ({@code desk: happy_ghast} on its staff row), all of it only for a fed head:
- * <ul>
- * <li>at dawn, staff within {@link #REACH} (heads on plinths and stations, and living staff) gain {@link #BONUS};</li>
- * <li>rung with a snowball in hand, once a day, it cheers the gloomiest Disengaged (or aggrieved) head on a plinth within
- * {@link #REACH} up to Content (a Grievance ends with it), and the snowball goes: {@link Fx#CHO_CHEER};</li>
- * <li>its own morale never goes under {@link #FLOOR} ("It refuses to be disengaged. HR has tried.");</li>
- * <li>beside it, a Grief Counsellor (the ghast's head) never cries its Disengaged second tear.</li>
- * </ul>
- * In a Cerebral Array it makes 20 FE/t, and 40 while rain or snow falls on the Array (its staff row says 20).
+ * A fed Chief Happiness Officer raises nearby morale at dawn, can cheer one head per day for a snowball and
+ * suppresses a nearby Grief Counsellor's second tear. The officer's own morale has a floor.
+ *
+ * <p>In a Cerebral Array, precipitation doubles the base output from the staff entry.
  */
 public final class ChiefHappiness {
     /** Its desk job's name (the staff row's {@code desk}). */
@@ -87,8 +81,6 @@ public final class ChiefHappiness {
         return true;
     }
 
-    // --- the cheer -----------------------------------------------------------------------------------------------------
-
     /** Whether a snowball on this head is for the cheer (else it pays its wage as any snowball would). */
     public static boolean wantsSnowball(JarredHeadBlockEntity head, ItemStack stack) {
         if (!stack.is(Items.SNOWBALL) || !head.fed() || !(head.getLevel() instanceof ServerLevel level)) return false;
@@ -131,9 +123,10 @@ public final class ChiefHappiness {
         t.setStaff(f);
         StaffBlocks.show(t, f);
         if (!player.getAbilities().instabuild) stack.shrink(1);
-        BlockPos a = cho.getBlockPos(), b = t.getBlockPos();
-        Vec3 valve = Vec3.atCenterOf(a).add(0, 0.55, 0);
-        Vec3 glass = Vec3.atCenterOf(b).add(Vec3.atCenterOf(a).subtract(Vec3.atCenterOf(b)).normalize().scale(0.45));
+        Vec3 source = Vec3.atCenterOf(cho.getBlockPos());
+        Vec3 target = Vec3.atCenterOf(t.getBlockPos());
+        Vec3 valve = source.add(0, 0.55, 0);
+        Vec3 glass = target.add(source.subtract(target).normalize().scale(0.45));
         Fx.send(level, Fx.of(Fx.CHO_CHEER, valve, glass, -1, -1, 0));
         // the throw, the flight, the splat and their sounds are the client's (drawn from the effect, timed to the arc)
         Component name = Staff.name(f);
@@ -147,8 +140,6 @@ public final class ChiefHappiness {
         }
         HeadSpeak.say(t, null, HeadSpeak.noise(t.entityType()), null);
     }
-
-    // --- the Cerebral Array ------------------------------------------------------------------------------------------------
 
     /** Its rate in a Cerebral Array: {@link #ARRAY_RAIN} while weather falls on the Array, else its row's. */
     public static int arrayRate(EntityType<?> type, int rate, boolean wet) {

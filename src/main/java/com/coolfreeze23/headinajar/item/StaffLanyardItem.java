@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,9 +19,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The Staff Lanyard: Use it on a living creature to hire it (a string loop and a brass badge over its head). The checks
- * are {@code Workforce.refusal}'s, in the book's order; a refused candidate shakes its head and the badge spins back.
- * Handled before the creature's own use (a villager would otherwise open its trades).
+ * Checks {@code Workforce.refusal} before hiring. Handle the lanyard before the creature's own interaction so
+ * a villager cannot open trades first.
  */
 public class StaffLanyardItem extends Item {
     public StaffLanyardItem(Properties properties) {

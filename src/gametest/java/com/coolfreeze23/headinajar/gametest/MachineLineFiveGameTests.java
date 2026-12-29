@@ -29,7 +29,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -37,31 +36,17 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.leave;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The fifth batch on the machine kit: the Leyden Jar (two cells, charge cells and lamp from what it holds, an old
- * placement), the Neural Socket (a jar plugging in by a click shuts the clamps; the bars follow the keys' handler; a
- * refusal rattles it; a head's program is reckoned by the clients), the Leech Jar (it wakes for a creature beside it,
- * samples as before, shows its vials, sulks full and is emptied by a click), the Jarred Head (an old placement is the
- * same head, its shape is the jar's) and the Safety Placard (a click still cycles it). Clicks go through the game's
- * own use path.
+ * Check the Leyden Jar, Neural Socket, Leech Jar, Jarred Head and Safety Placard through block
+ * interactions, input handlers and older saved states.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MachineLineFiveGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void leave(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-    }
 
     /** A right-click on a face of this block with what is in the main hand, as the client sends it. */
     private static void use(GameTestHelper h, ServerPlayer p, BlockPos pos, Direction face) {
@@ -87,7 +72,7 @@ public class MachineLineFiveGameTests {
         return stack;
     }
 
-    // --- Leyden Jar --------------------------------------------------------------------------------------------
+    // Leyden Jar
 
     /** Placed by a click it takes its top cell; a cable filling it lights its lamp and steps its cells; full shows four. */
     @GameTest(template = "platform", batch = "machine_line5", timeoutTicks = 200)
@@ -132,12 +117,12 @@ public class MachineLineFiveGameTests {
         int cap = 250_000;
         h.assertValueEqual(PowerBlockEntities.LeydenJar.level(0, cap, 0), 0, "empty");
         h.assertValueEqual(PowerBlockEntities.LeydenJar.level(1, cap, 0), 1, "any charge lights the first cell");
-        // the second cell's line is a quarter: just past it is not enough, 3 % past is
+        // the second cell's line is a quarter: just past it is not enough, 4 % past is
         h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 + 100, cap, 1), 1, "just past the line");
-        h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 + cap * 4 / 100, cap, 1), 2, "3 % past the line");
-        // and down: just under the line keeps two cells, 3 % under drops one
+        h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 + cap * 4 / 100, cap, 1), 2, "4 % past the line");
+        // and down: just under the line keeps two cells, 4 % under drops one
         h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 - 100, cap, 2), 2, "just under the line");
-        h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 - cap * 4 / 100, cap, 2), 1, "3 % under the line");
+        h.assertValueEqual(PowerBlockEntities.LeydenJar.level(cap / 4 - cap * 4 / 100, cap, 2), 1, "4 % under the line");
         h.assertValueEqual(PowerBlockEntities.LeydenJar.level(0, cap, 3), 0, "drained");
         h.succeed();
     }
@@ -162,7 +147,7 @@ public class MachineLineFiveGameTests {
         });
     }
 
-    // --- Neural Socket -------------------------------------------------------------------------------------------
+    // Neural Socket
 
     /**
      * A bare jar's click plugs it in: the clamps' bit and the lamp; the keys' handler sets a face and the bar follows
@@ -239,7 +224,7 @@ public class MachineLineFiveGameTests {
         });
     }
 
-    // --- Leech Jar -----------------------------------------------------------------------------------------------
+    // Leech Jar
 
     /**
      * A cow beside it: the clients are told its side, the sampling takes its blood as before and shows a vial; full,
@@ -302,7 +287,7 @@ public class MachineLineFiveGameTests {
         });
     }
 
-    // --- Jarred Head block ---------------------------------------------------------------------------------------
+    // Jarred Head block
 
     /** A jarred villager placed before loads as the same head: its kind, its whole record and its restock clock. */
     @GameTest(template = "platform", batch = "machine_line5", timeoutTicks = 40)
@@ -330,7 +315,7 @@ public class MachineLineFiveGameTests {
         h.succeed();
     }
 
-    // --- Safety Placard ------------------------------------------------------------------------------------------
+    // Safety Placard
 
     /** A click still cycles the notice and reads it out; the board is the block's face, on the wall. */
     @GameTest(template = "platform", batch = "machine_line5")

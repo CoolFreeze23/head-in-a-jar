@@ -4,6 +4,7 @@ import com.coolfreeze23.headinajar.entity.MechaEntity;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
+import com.coolfreeze23.headinajar.mecha.MechaRig;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.ChatFormatting;
@@ -14,8 +15,9 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** The pilot's side of a mecha: mouse buttons drive the arms, jump fires jets, sneak + J ejects; the HUD and camera. */
+/** Cockpit controls, HUD and chase camera for the local pilot. */
 public final class PilotClient {
+    private static final int EJECT_TICKS = 20;
     private static int sentArms;
     private static boolean wasJumping;
     private static int ejectHold;
@@ -41,7 +43,7 @@ public final class PilotClient {
         Minecraft mc = Minecraft.getInstance();
         MechaEntity m = mecha();
         if (m == null || mc.screen != null) {
-            if (sentArms != 0) PacketDistributor.sendToServer(new Network.ArmInput(sentArms = 0));
+            if (sentArms != 0) sendArms(0);
             ejectHold = 0;
             if (m == null) {
                 sentFor = -1;
@@ -51,7 +53,7 @@ public final class PilotClient {
         }
         // a Whistle in hand: the buttons are the Whistle's, not the arms' (WhistleClient)
         int arms = com.coolfreeze23.headinajar.client.staff.WhistleClient.blowing(mc.player) ? 0 : (mc.options.keyAttack.isDown() ? 1 : 0) | (mc.options.keyUse.isDown() ? 2 : 0);
-        if (arms != sentArms || sentFor != m.getId()) PacketDistributor.sendToServer(new Network.ArmInput(sentArms = arms));
+        if (arms != sentArms || sentFor != m.getId()) sendArms(arms);
         sentFor = m.getId();
         boolean jumping = mc.options.keyJump.isDown();
         if (jumping && !wasJumping && !m.onGround() && m.has(MechaModule.JUMP_JETS)) {
@@ -61,10 +63,15 @@ public final class PilotClient {
         boolean cortex = mc.player.getData(ModRegistry.JAR_STATE).has(com.coolfreeze23.headinajar.module.ModuleType.CORTEX_COPROCESSOR);
         if ((m.has(MechaModule.TARGET_LOCK) || cortex) && m.battery() > 0) lockOn(mc, m);
         if (mc.options.keyShift.isDown() && ClientSetup.JAR_MENU.isDown()) {
-            if (++ejectHold == 20) PacketDistributor.sendToServer(new Network.JarAction(Network.Action.EJECT));
+            if (++ejectHold == EJECT_TICKS) PacketDistributor.sendToServer(new Network.JarAction(Network.Action.EJECT));
         } else {
             ejectHold = 0;
         }
+    }
+
+    private static void sendArms(int arms) {
+        sentArms = arms;
+        PacketDistributor.sendToServer(new Network.ArmInput(arms));
     }
 
     /** Target Lock: a hostile within 24 blocks and about 12 degrees of your aim pulls the aim gently onto it. */
@@ -139,7 +146,7 @@ public final class PilotClient {
         var vehicle = mc.player.getVehicle();
         double share;
         if (vehicle instanceof MechaEntity m && m.getFirstPassenger() == mc.player && mecha() == m) {
-            var rig = com.coolfreeze23.headinajar.mecha.MechaRig.of(m.frame());
+            var rig = MechaRig.of(m.frame());
             if (rig == null || Double.isNaN(rig.pivot)) return null;
             share = rig.pivot;
         } else if (vehicle instanceof com.coolfreeze23.headinajar.entity.ShellEntity s && s.animated() && s.getFirstPassenger() == mc.player) {
@@ -213,56 +220,67 @@ public final class PilotClient {
         else if (!MechaLogic.canWalk(m) && !MechaLogic.canFly(m) && !(m.isInWater() && m.has(MechaModule.AQUA_FINS))) {
             status = Component.translatable("hud.headinajar.no_legs", Component.translatable("block.headinajar.assembly_gantry")).withStyle(ChatFormatting.YELLOW);
         } else if (ejectHold > 0) {
-            status = Component.translatable("hud.headinajar.ejecting", 100 * ejectHold / 20);
+            status = Component.translatable("hud.headinajar.ejecting", 100 * ejectHold / EJECT_TICKS);
             statusColor = 0xFFD040;
         } else if (m.frame().animated() && m.pogoAt() >= 0) {
             int charge = Math.round(100 * net.minecraft.util.Mth.clamp((mc.level.getGameTime() - m.pogoAt()) / (float) com.coolfreeze23.headinajar.mecha.Hopper.CHARGE_TICKS, 0, 1));
             status = Component.translatable("hud.headinajar.pogo", charge).withStyle(ChatFormatting.GOLD);
         }
         if (status != null) HudStack.text(g, status, statusColor);
-        // what the frame's own verb (the drive key) does now, in the same column
-        var rig = com.coolfreeze23.headinajar.mecha.MechaRig.of(m.frame());
-        if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.POGO && m.pogoAt() < 0 && MechaLogic.canWalk(m)) {
-            HudStack.text(g, Component.translatable("hud.headinajar.pogo_hint", ClientSetup.DRIVE.getTranslatedKeyMessage()), 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.LIFT) {
-            // Heavy Lifting: what the drive key does now
-            String hint = m.heldId() >= 0 ? "hud.headinajar.lift_hold" : "hud.headinajar.lift_hint";
-            HudStack.text(g, Component.translatable(hint, ClientSetup.DRIVE.getTranslatedKeyMessage()), m.heldId() >= 0 ? 0xFFD080 : 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.SIEGE) {
-            // Siege: kneel, or stand up again once anchored
-            boolean held = com.coolfreeze23.headinajar.mecha.Siege.locked(m);
-            HudStack.text(g, Component.translatable(held ? "hud.headinajar.siege_held" : "hud.headinajar.siege_hint", ClientSetup.DRIVE.getTranslatedKeyMessage()),
-                    held ? 0xFFD080 : 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.JINGLE) {
-            HudStack.text(g, Component.translatable("hud.headinajar.jingle_hint", ClientSetup.DRIVE.getTranslatedKeyMessage()), 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.RUSH) {
-            // Rush Hour: what the drive key does, or that it is running
-            boolean on = com.coolfreeze23.headinajar.mecha.Wheelhouse.boost(m, mc.level.getGameTime()) > 1;
-            HudStack.text(g, on ? Component.translatable("hud.headinajar.rush_on")
-                    : Component.translatable("hud.headinajar.rush_hint", ClientSetup.DRIVE.getTranslatedKeyMessage()), on ? 0xFFD040 : 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.GRAFT) {
-            // the Graft: what the drive key does, or the grafted gene and its seconds left (in the veins' colour)
-            var gene = com.coolfreeze23.headinajar.mecha.Chimera.grafted(m);
-            HudStack.text(g, gene != null
-                    ? Component.translatable("hud.headinajar.graft_on", Component.translatable("gene.headinajar." + gene.id()),
-                    com.coolfreeze23.headinajar.mecha.Chimera.secondsLeft(m))
-                    : Component.translatable("hud.headinajar.graft_hint", ClientSetup.DRIVE.getTranslatedKeyMessage()),
-                    gene != null ? 0xFF000000 | brighten(com.coolfreeze23.headinajar.mecha.Chimera.tint(m)) : 0x909090);
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.DRAGLINE) {
-            // the Dragline: what the drive key does now, and while hanging, how to pay the line out
-            var drive = ClientSetup.DRIVE.getTranslatedKeyMessage();
-            if (com.coolfreeze23.headinajar.mecha.Skitter.out(m)) {
-                double length = m.lineLength() > 0 ? m.lineLength() : com.coolfreeze23.headinajar.mecha.Skitter.hangPoint(m).distanceTo(m.anchor());
-                HudStack.text(g, Component.translatable("hud.headinajar.dragline_out", String.format(java.util.Locale.ROOT, "%.1f", length), drive), 0xFFD040);
-                if (!m.onGround()) HudStack.text(g, Component.translatable("hud.headinajar.dragline_hang", mc.options.keyJump.getTranslatedKeyMessage()), 0xFFD040);
-            } else {
-                HudStack.text(g, Component.translatable("hud.headinajar.dragline_hint", drive), 0x909090);
+        driveHint(g, mc, m);
+    }
+
+    private static void driveHint(GuiGraphics g, Minecraft mc, MechaEntity m) {
+        MechaRig rig = MechaRig.of(m.frame());
+        if (rig == null) return;
+        switch (rig.verb) {
+            case POGO -> {
+                if (m.pogoAt() < 0 && MechaLogic.canWalk(m)) driveKey(g, "hud.headinajar.pogo_hint", 0x909090);
             }
-        } else if (rig != null && rig.verb == com.coolfreeze23.headinajar.mecha.MechaRig.Verb.TALON) {
-            // the Talon Lift: what the drive key does now
-            String hint = m.heldId() >= 0 ? "hud.headinajar.talon_hold" : "hud.headinajar.talon_hint";
-            HudStack.text(g, Component.translatable(hint, ClientSetup.DRIVE.getTranslatedKeyMessage()), m.heldId() >= 0 ? 0xFFD080 : 0x909090);
+            case LIFT, TALON -> {
+                boolean held = m.heldId() >= 0;
+                String hint = rig.verb == MechaRig.Verb.LIFT
+                        ? (held ? "hud.headinajar.lift_hold" : "hud.headinajar.lift_hint")
+                        : (held ? "hud.headinajar.talon_hold" : "hud.headinajar.talon_hint");
+                driveKey(g, hint, held ? 0xFFD080 : 0x909090);
+            }
+            case SIEGE -> {
+                boolean held = com.coolfreeze23.headinajar.mecha.Siege.locked(m);
+                driveKey(g, held ? "hud.headinajar.siege_held" : "hud.headinajar.siege_hint", held ? 0xFFD080 : 0x909090);
+            }
+            case JINGLE -> driveKey(g, "hud.headinajar.jingle_hint", 0x909090);
+            case RUSH -> {
+                if (com.coolfreeze23.headinajar.mecha.Wheelhouse.boost(m, mc.level.getGameTime()) > 1) {
+                    HudStack.text(g, Component.translatable("hud.headinajar.rush_on"), 0xFFD040);
+                } else {
+                    driveKey(g, "hud.headinajar.rush_hint", 0x909090);
+                }
+            }
+            case GRAFT -> {
+                var gene = com.coolfreeze23.headinajar.mecha.Chimera.grafted(m);
+                if (gene == null) {
+                    driveKey(g, "hud.headinajar.graft_hint", 0x909090);
+                } else {
+                    HudStack.text(g, Component.translatable("hud.headinajar.graft_on",
+                            Component.translatable("gene.headinajar." + gene.id()), com.coolfreeze23.headinajar.mecha.Chimera.secondsLeft(m)),
+                            0xFF000000 | brighten(com.coolfreeze23.headinajar.mecha.Chimera.tint(m)));
+                }
+            }
+            case DRAGLINE -> {
+                var drive = ClientSetup.DRIVE.getTranslatedKeyMessage();
+                if (com.coolfreeze23.headinajar.mecha.Skitter.out(m)) {
+                    double length = m.lineLength() > 0 ? m.lineLength() : com.coolfreeze23.headinajar.mecha.Skitter.hangPoint(m).distanceTo(m.anchor());
+                    HudStack.text(g, Component.translatable("hud.headinajar.dragline_out", String.format(java.util.Locale.ROOT, "%.1f", length), drive), 0xFFD040);
+                    if (!m.onGround()) HudStack.text(g, Component.translatable("hud.headinajar.dragline_hang", mc.options.keyJump.getTranslatedKeyMessage()), 0xFFD040);
+                } else {
+                    HudStack.text(g, Component.translatable("hud.headinajar.dragline_hint", drive), 0x909090);
+                }
+            }
         }
+    }
+
+    private static void driveKey(GuiGraphics g, String hint, int color) {
+        HudStack.text(g, Component.translatable(hint, ClientSetup.DRIVE.getTranslatedKeyMessage()), color);
     }
 
     /** A colour lifted towards white so a dark one (oil, a cold blue) still reads on the HUD. */

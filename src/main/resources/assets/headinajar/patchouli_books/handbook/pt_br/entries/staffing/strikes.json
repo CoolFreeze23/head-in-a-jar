@@ -15,17 +15,17 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)1$() Ponha os atrasados na Gaveta. Um salário por manhã sem paga por grevista, até 7.$(br2)$(l)2$() Use um bolo no Representante. Todos voltam com 50 de moral.$(br2)Só o bolo? Eles comem assim mesmo.",
+      "text": "$(l)1$() Na Gaveta, ponha um salário por grevista a cada manhã sem paga, até 7.$(br2)$(l)2$() Reúna os grevistas. Dê um bolo ao Representante. O moral volta a 50.$(br)Sem paga, ele fica com o bolo.",
       "title": "Pague primeiro"
     },
     {
       "type": "patchouli:text",
-      "text": "Após 3 dias com o local carregado, todos voltam com 20 de moral. O relógio ganha 3 dias de paz.$(br2)Sem greve na primeira semana do mundo. Se o local se qualifica, o Conselho pode decretar greve imediata.",
+      "text": "Após 3 dias com o local carregado, todos voltam com 20 de moral. O relógio ganha 3 dias de paz.$(br2)Sem greve na primeira semana do mundo. Se o local for apto, um voto pró-sindicato no Conselho pode iniciar a greve.",
       "title": "Sem acordo"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Vanilla Backport$()$(br2)Se o sindicato citar um golem de cobre avulso, tire-o do local ou contrate-o. Pague em salário real. Vale não serve.$(br2)$(o)Respeitamos a greve. Também temos uma lista.$()",
+      "text": "$(l)Vanilla Backport$()$(br2)Se o sindicato citar um golem de cobre avulso, tire-o do local ou contrate-o. Pague em salário real. Vale não serve.$(br2)$(o)Respeitamos o sindicato. Temos uma lista.$()",
       "title": "Piquete de cobre"
     }
   ]

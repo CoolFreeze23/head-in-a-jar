@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Perda$() 2%% por min.$(br)Abaixo de 50%% anda devagar. A 0%% desmancha.$(br2)$(l)Fluido de Embalsamar$() renova e reduz a perda à metade por 20 min.$(br2)Com $(l:headinajar:staffing/sync)50%%$(/l), $(l)Renda Neural$() conserva de vez."
+      "text": "$(l)Perda$() 2%% por min.$(br)Sob 50%%, fica lento. A 0%%, desmancha.$(br2)$(l)Fluido de Embalsamar$() renova e reduz a perda à metade por 20 min.$(br2)Com $(l:headinajar:staffing/sync)50%% de sincronia$(/l), $(l)Renda Neural$() conserva de vez."
     }
   ]
 }

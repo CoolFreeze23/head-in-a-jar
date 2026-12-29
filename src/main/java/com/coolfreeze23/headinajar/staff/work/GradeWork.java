@@ -12,9 +12,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
@@ -45,7 +47,7 @@ public final class GradeWork {
     /** Each worker's ticks of work since its last reminder, while due. */
     private static final Map<Mob, Integer> WORKED = new WeakHashMap<>();
     /** Workers whose employer has been offered the first-review memo this session. */
-    private static final Map<Mob, Boolean> MEMO = new WeakHashMap<>();
+    private static final Set<Mob> MEMO = Collections.newSetFromMap(new WeakHashMap<>());
 
     private GradeWork() {
     }
@@ -71,12 +73,12 @@ public final class GradeWork {
         return false;
     }
 
-    /** The Team Leads on a site's roster, as last read (again after {@link #LEADS_TICKS}); none if the clock is not loaded. */
     @net.neoforged.bus.api.SubscribeEvent
     public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) LEADS.keySet().removeIf(k -> k.dimension().equals(level.dimension()));
     }
 
+    /** Cache the roster for {@link #LEADS_TICKS} ticks. An unloaded clock supplies no new entries. */
     static List<UUID> leads(ServerLevel level, GlobalPos site) {
         long now = level.getGameTime();
         Leads l = LEADS.get(site);
@@ -113,7 +115,7 @@ public final class GradeWork {
             WORKED.remove(mob);
             return;
         }
-        if (MEMO.putIfAbsent(mob, true) == null && f.employer != null && mob.level().getServer() != null) {
+        if (MEMO.add(mob) && f.employer != null && mob.level().getServer() != null) {
             ServerPlayer boss = mob.level().getServer().getPlayerList().getPlayer(f.employer);
             if (boss != null) Memos.send(boss, Memos.Memo.REVIEW_DUE, Workforce.name(mob));
             else MEMO.remove(mob);

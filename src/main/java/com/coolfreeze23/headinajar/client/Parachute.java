@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -37,25 +36,16 @@ import software.bernie.geckolib.cache.object.GeoVertex;
 import software.bernie.geckolib.loading.object.BakedAnimations;
 import software.bernie.geckolib.util.RenderUtil;
 
-import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * The Golden Parachute over a jar fired clear of a dying mecha, drawn from its own model as an extra beside the jar (the
- * jar's own model and motion are untouched), at the jar's feet and turned with it. Nothing is scaled: the clips open
- * and fold it. Its clip is chosen every frame from the state the server sent and its age: {@code deploy} from the
- * eject (it snaps open on its tick 20), {@code streamer} when it tangled, then {@code descend}, {@code steer_l/r} while
- * the jar slides sideways faster than 0.03 blocks a tick, {@code flare} once within 2.5 blocks of the ground, and on the
- * fold {@code land} (40 ticks) or {@code water} (60) kept drawn where it came down. It swings with the jar's drift at
- * the swivel. Seen from the pilot's own camera looking down steeply, the panels and crown are drawn faint so the ground
- * shows through; the valance and tassels stay solid.
- * <p>
- * Any entity may carry one ({@link #render(Entity, Style, float, PoseStack, MultiBufferSource, int)}), drawn in a
- * {@link Style}: a player's jar under the Golden Parachute ({@link #GOLDEN}), a seconded head's Redundancy Package
- * under its own small canopy ({@link #PACKAGE}, {@link #PACKAGE_COMPACT}).
+ * Renders the Golden Parachute and both Redundancy Package canopies at the carrier's feet.
+ * The server supplies the state and deployment age. Drift steers the canopy and proximity to the ground
+ * triggers the flare. Folded cloth stays at the landing point while the carrier moves on.
+ * When the pilot looks down through the canopy, only the cloth fades.
  */
 public final class Parachute {
     private static final ResourceLocation GEO = HeadInAJar.id("geo/entity/golden_parachute.geo.json");
@@ -128,7 +118,7 @@ public final class Parachute {
             c.water = state == HopperNet.SUNK;
             var e = level.getEntity(entityId);
             c.landed = e != null ? e.position() : c.lastPos;
-            c.landYaw = e instanceof LivingEntity l ? l.yBodyRot : e != null ? e.getYRot() : 0;
+            c.landYaw = e == null ? 0 : bodyYaw(e);
             return;
         }
         if (c == null || c.foldAt >= 0) {
@@ -169,21 +159,29 @@ public final class Parachute {
         return e instanceof LivingEntity l ? Mth.rotLerp(partialTick, l.yBodyRotO, l.yBodyRot) : Mth.rotLerp(partialTick, e.yRotO, e.getYRot());
     }
 
-    /** The clip and tick of a parachute now (also what the dev harness reports). */
+    private record Choice(String clip, double tick) {
+    }
+
+    /** Keep the harness's string representation separate from the render path. */
     static String[] choose(Entity carrier, Chute c, double now) {
+        Choice choice = chooseClip(carrier, c, now);
+        return new String[]{choice.clip(), Double.toString(choice.tick())};
+    }
+
+    private static Choice chooseClip(Entity carrier, Chute c, double now) {
         if (c.foldAt >= 0) {
             double t = now - c.foldAt;
-            return new String[]{c.water ? "water" : "land", Double.toString(t)};
+            return new Choice(c.water ? "water" : "land", t);
         }
         // the deploy's own ticks: played faster for a short drop
         double t = (now - c.firedAt) * c.rate;
         if (c.state == HopperNet.TANGLED) {
-            return t < STREAM_FROM ? new String[]{"deploy", Double.toString(t)} : new String[]{"streamer", Double.toString(t - STREAM_FROM)};
+            return t < STREAM_FROM ? new Choice("deploy", t) : new Choice("streamer", t - STREAM_FROM);
         }
-        if (t < DEPLOY) return new String[]{"deploy", Double.toString(t)};
+        if (t < DEPLOY) return new Choice("deploy", t);
         // the flare, once, when the ground comes within reach below
         if (c.flareAt < 0 && !carrier.level().noCollision(carrier, carrier.getBoundingBox().expandTowards(0, -FLARE_HEIGHT, 0))) c.flareAt = now;
-        if (c.flareAt >= 0 && now - c.flareAt < FLARE) return new String[]{"flare", Double.toString(now - c.flareAt)};
+        if (c.flareAt >= 0 && now - c.flareAt < FLARE) return new Choice("flare", now - c.flareAt);
         // steering: the drift across the jar's facing
         Vec3 v = new Vec3(carrier.getX() - carrier.xo, 0, carrier.getZ() - carrier.zo);
         float yaw = bodyYaw(carrier) * Mth.DEG_TO_RAD;
@@ -194,11 +192,11 @@ public final class Parachute {
                 c.steerSide = side;
                 c.steerAt = now;
             }
-            return new String[]{side > 0 ? "steer_r" : "steer_l", Double.toString(Math.min(now - c.steerAt, STEER - 0.01))};
+            return new Choice(side > 0 ? "steer_r" : "steer_l", Math.min(now - c.steerAt, STEER - 0.01));
         }
         c.steerAt = -1;
         c.steerSide = 0;
-        return new String[]{"descend", Double.toString(now)};
+        return new Choice("descend", now);
     }
 
     /** Draws the Golden Parachute over a player's jar (the pose is at the player's feet). */
@@ -218,11 +216,9 @@ public final class Parachute {
         Model model = model(style);
         if (model == null) return;
         c.lastPos = carrier.position();
-        String[] choice = choose(carrier, c, now);
-        String clip = choice[0];
-        double tick = Double.parseDouble(choice[1]);
-        effects(carrier, style, c, model, clip, tick);
-        model.pose(clip, tick);
+        Choice choice = chooseClip(carrier, c, now);
+        effects(carrier, style, c, model, choice.clip(), choice.tick());
+        model.pose(choice.clip(), choice.tick());
         // the swing with the jar's drift, damped; eased out once it is down
         var v = carrier.getDeltaMovement();
         if (carrier != Minecraft.getInstance().player) v = new Vec3(carrier.getX() - carrier.xo, carrier.getY() - carrier.yo, carrier.getZ() - carrier.zo);
@@ -313,11 +309,14 @@ public final class Parachute {
         Vec3 at = c.foldAt >= 0 && c.landed != null ? c.landed : carrier.position();
         for (SoundKeyframeData s : a.keyFrames().sounds()) {
             if (s.getStartTick() <= before || s.getStartTick() > tick) continue;
-            String[] p = s.getSound().split("\\|");
-            var sound = HopperSounds.get(p[0].trim());
+            String[] fields = MachineKeyframes.soundFields(s.getSound());
+            if (fields == null) continue;
+            String id = fields[0].trim();
+            var sound = HopperSounds.get(id);
             if (sound == null) continue;
-            float pitch = p.length > 2 ? Float.parseFloat(p[2].trim()) : 1;
-            carrier.level().playLocalSound(at.x, at.y + 2, at.z, sound, SoundSource.PLAYERS, 1, HopperSounds.pitch(p[0].trim(), pitch * style.pitch(), carrier.getRandom()), false);
+            float pitch = MachineKeyframes.parameter(fields, 2, 1);
+            carrier.level().playLocalSound(at.x, at.y + 2, at.z, sound, SoundSource.PLAYERS, 1,
+                    HopperSounds.pitch(id, pitch * style.pitch(), carrier.getRandom()), false);
         }
         for (ParticleKeyframeData d : a.keyFrames().particles()) {
             if (d.getStartTick() <= before || d.getStartTick() > tick) continue;
@@ -344,60 +343,28 @@ public final class Parachute {
         final Map<String, Animation> clips = new HashMap<>();
         final Map<String, GeoBone> bones = new HashMap<>();
         final GeoBone[] all;
-        final float[][] built;
+        final Map<GeoBone, float[]> rest = new java.util.IdentityHashMap<>();
         String posedClip = "";
         double posedTick = Double.NaN;
 
         Model(BakedGeoModel baked, BakedAnimations animations) {
             this.baked = baked;
-            ArrayDeque<GeoBone> todo = new ArrayDeque<>(baked.topLevelBones());
-            java.util.List<GeoBone> list = new java.util.ArrayList<>();
-            while (!todo.isEmpty()) {
-                GeoBone b = todo.poll();
-                bones.put(b.getName(), b);
-                list.add(b);
-                todo.addAll(b.getChildBones());
-            }
-            all = list.toArray(new GeoBone[0]);
-            built = new float[all.length][];
-            for (int i = 0; i < all.length; i++) {
-                GeoBone b = all[i];
-                built[i] = new float[]{b.getRotX(), b.getRotY(), b.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ(), b.getScaleX(), b.getScaleY(), b.getScaleZ()};
-            }
+            all = ModuleLayer.indexBones(baked, bones);
+            for (GeoBone bone : all) rest.put(bone, ModuleLayer.capturePose(bone));
             for (Animation a : animations.animations().values()) clips.put(a.name(), a);
         }
 
         void pose(String clip, double tick) {
             Animation a = clips.get(clip);
             if (a == null) return;
-            tick = a.loopType() == Animation.LoopType.LOOP ? ((tick % a.length()) + a.length()) % a.length() : Mth.clamp(tick, 0, a.length());
+            tick = ModuleLayer.clipTick(a, tick);
             if (clip.equals(posedClip) && tick == posedTick) return;
             posedClip = clip;
             posedTick = tick;
-            Map<GeoBone, float[]> rest = new HashMap<>();
-            for (int i = 0; i < all.length; i++) {
-                float[] p = built[i];
-                all[i].updateRotation(p[0], p[1], p[2]);
-                all[i].updatePosition(p[3], p[4], p[5]);
-                all[i].updateScale(p[6], p[7], p[8]);
-                rest.put(all[i], p);
-            }
-            for (BoneAnimation t : a.boneAnimations()) {
-                GeoBone b = bones.get(t.boneName());
-                if (b == null) continue;
-                float[] p = rest.get(b);
-                var rot = t.rotationKeyFrames();
-                if (!rot.xKeyframes().isEmpty()) b.setRotX((float) ModuleLayer.value(rot.xKeyframes(), tick, true, Direction.Axis.X) + p[0]);
-                if (!rot.yKeyframes().isEmpty()) b.setRotY((float) ModuleLayer.value(rot.yKeyframes(), tick, true, Direction.Axis.Y) + p[1]);
-                if (!rot.zKeyframes().isEmpty()) b.setRotZ((float) ModuleLayer.value(rot.zKeyframes(), tick, true, Direction.Axis.Z) + p[2]);
-                var pos = t.positionKeyFrames();
-                if (!pos.xKeyframes().isEmpty()) b.setPosX((float) ModuleLayer.value(pos.xKeyframes(), tick, false, Direction.Axis.X));
-                if (!pos.yKeyframes().isEmpty()) b.setPosY((float) ModuleLayer.value(pos.yKeyframes(), tick, false, Direction.Axis.Y));
-                if (!pos.zKeyframes().isEmpty()) b.setPosZ((float) ModuleLayer.value(pos.zKeyframes(), tick, false, Direction.Axis.Z));
-                var scale = t.scaleKeyFrames();
-                if (!scale.xKeyframes().isEmpty()) b.setScaleX((float) ModuleLayer.value(scale.xKeyframes(), tick, false, Direction.Axis.X));
-                if (!scale.yKeyframes().isEmpty()) b.setScaleY((float) ModuleLayer.value(scale.yKeyframes(), tick, false, Direction.Axis.Y));
-                if (!scale.zKeyframes().isEmpty()) b.setScaleZ((float) ModuleLayer.value(scale.zKeyframes(), tick, false, Direction.Axis.Z));
+            for (GeoBone bone : all) ModuleLayer.restore(bone, rest.get(bone));
+            for (BoneAnimation track : a.boneAnimations()) {
+                GeoBone bone = bones.get(track.boneName());
+                if (bone != null) ModuleLayer.applyTrack(bone, rest.get(bone), track, tick);
             }
         }
     }

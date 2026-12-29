@@ -6,9 +6,8 @@ import net.minecraft.client.ParticleStatus;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The one photosensitivity and reduced-motion check every effect calls. With the mod's photosensitive option on,
- * flashes become fades, strobes go steady, the camera never moves and the swap wipe is a crossfade; the screen-shake
- * slider (0-100%) scales every camera movement; vanilla's particle setting scales every particle count.
+ * Shared checks for photosensitivity, camera motion, particle density and distance. Photosensitive mode
+ * disables camera shake and selects steadier alternatives to flashes.
  */
 public final class Comfort {
     /** The mod's existing photosensitive option. */
@@ -38,7 +37,7 @@ public final class Comfort {
         return cam.isInitialized() && cam.getPosition().distanceToSqr(at) < 32 * 32;
     }
 
-    /** How often an arc's shape may change, in ticks: every 2, or every 6 under the photosensitive option. */
+    /** Photosensitive mode sets a minimum interval of six ticks between arc shape changes. */
     public static int rerollTicks(int normal) {
         return photosensitive() ? Math.max(6, normal) : normal;
     }

@@ -13,7 +13,6 @@ family script adds (`bones=`, for creatures that file has not got).
 How a bone is reached (`access=`, as fit_table.ACCESS): 'root' (HierarchicalModel.root(), the path below it),
 'root_child' (the root's child "root"; the path drops "root/"), or ('fields', {first path part: Java field name}).
 """
-import json
 import math
 import os
 import sys

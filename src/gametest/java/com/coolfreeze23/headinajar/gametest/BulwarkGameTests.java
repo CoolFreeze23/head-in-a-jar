@@ -7,7 +7,6 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
-import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.mecha.Bulwark;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
 import com.coolfreeze23.headinajar.mecha.HopperNet;
@@ -20,8 +19,6 @@ import com.coolfreeze23.headinajar.mecha.MechaRig;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -35,48 +32,28 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.module;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The Bulwark on GeckoLib: its clips from synced state (the shared animated-frame code with the Bulwark's rig), the
- * build and boarding, and Heavy Lifting on the drive key, pressed through the drive payload's handler.
+ * Bulwark assembly, boarding, GeckoLib clips selected from synced state and Heavy Lifting via the drive payload.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BulwarkGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static ItemStack module(MechaModule m) {
-        ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
-        MechaModuleItem.setSlider(stack, 50);
-        return stack;
-    }
 
     /** A Bulwark with these modules in their slots, owned by {@code owner}, battery full, facing south (+z). */
     private static MechaEntity bulwark(GameTestHelper h, BlockPos at, UUID owner, MechaModule... mods) {
@@ -285,7 +262,7 @@ public class BulwarkGameTests {
             h.assertTrue(clip(HopperAnimation.main(m, new HopperView(), now(h) + 5)).equals("grab_high"), "the overhead carry does not grab with grab_high");
         });
         h.runAfterDelay(2 + Bulwark.GRAB_TICKS + 2, () -> {
-            h.assertTrue(m.heldId() == cow.getId(), "no hold");
+            h.assertTrue(m.heldId() == cow.getId(), "The Bulwark should still be holding the cow after the grab");
             h.assertTrue(clip(HopperAnimation.main(m, new HopperView(), now(h))).equals("hold_high"), "not the overhead hold");
             HopperView moving = new HopperView();
             moving.speed = 0.2;
@@ -523,7 +500,7 @@ public class BulwarkGameTests {
     /** Every slot of the Bulwark resolves to socket bones the shipped model has. */
     @GameTest(template = "platform")
     public static void modulesResolveToBulwarkSockets(GameTestHelper h) {
-        Set<String> bones = bones("bulwark");
+        Set<String> bones = EntityModelAssets.bones("mecha/bulwark");
         MechaFrame frame = MechaFrame.BULWARK;
         for (int i = 0; i < frame.totalSlots(); i++) {
             var sockets = HopperSockets.sockets(frame, i);
@@ -537,17 +514,6 @@ public class BulwarkGameTests {
         for (String b : MechaRig.BULWARK.lamps) h.assertTrue(bones.contains(b), "lamp bone " + b + " missing");
         for (var l : MechaRig.BULWARK.locators.values()) h.assertTrue(bones.contains(l.bone()), "locator bone " + l.bone() + " missing");
         h.succeed();
-    }
-
-    private static Set<String> bones(String model) {
-        Set<String> out = new HashSet<>();
-        var in = BulwarkGameTests.class.getResourceAsStream("/assets/headinajar/geo/entity/mecha/" + model + ".geo.json");
-        if (in == null) throw new AssertionError("no model " + model);
-        JsonObject geo = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-        for (var b : geo.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones")) {
-            out.add(b.getAsJsonObject().get("name").getAsString());
-        }
-        return out;
     }
 
     /** A Bulwark as the previous version saved it loads with its modules, battery, heat and owner, and saves no new key. */

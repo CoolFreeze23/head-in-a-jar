@@ -19,11 +19,8 @@ import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 /**
- * The Performance Review (0.7.2): the slip one Paper becomes when a worker is reviewed at the Time Clock's Roster. Read
- * by hovering. Everything on it is kept as numbers and keys ({@link Slip}, data component {@code headinajar:review}), so
- * each reader sees it in their own language: who was reviewed, the counts since the last review, strengths and areas for
- * growth (the species' own pair, else its department's), the rating, the grade, the reviewer and the day. A slip with no
- * data (a blank, from the creative tab) says what it is for.
+ * Records a Time Clock review on a sheet of paper. {@link Slip} stores numbers and translation keys in {@code
+ * headinajar:review} for each reader's locale. Blank slips show usage instructions.
  */
 public class PerformanceReviewItem extends Item {
     /** The ratings, in the order they are checked after the Performance Plan. */

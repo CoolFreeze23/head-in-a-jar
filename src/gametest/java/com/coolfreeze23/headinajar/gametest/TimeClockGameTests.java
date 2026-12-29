@@ -6,7 +6,6 @@ import com.coolfreeze23.headinajar.block.TimeClockBlock;
 import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.menu.TimeClockMenu;
-import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
 import com.coolfreeze23.headinajar.staff.Staff;
 import com.coolfreeze23.headinajar.staff.StaffBlocks;
@@ -45,6 +44,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * 0.7.0, the Time Clock and the worker's day at its site: clock spacing, the roster's cap, joining a clock within 16,
  * dawn pay from the drawer (paid and unpaid), the hopper into the drawer, shifts by day, night and redstone, the punch
@@ -61,11 +62,6 @@ public class TimeClockGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "boss", new BlockPos(2, 6, 2));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     /** A Time Clock facing south owned by {@code owner}, at {@code at}, reading the test time {@code time}. */

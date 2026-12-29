@@ -15,15 +15,9 @@ O alguém é você.
 
 A **Serra Cirúrgica** tira a cabeça de uma criatura enfraquecida. Ela tem 200 usos.
 
-- **Receita** (com forma): um Diamante no canto inferior esquerdo, um Servo no centro, um Lingote de Aço Cirúrgico à
-  direita do Servo e outro no canto superior direito. Ou seja: 2 Lingotes de Aço Cirúrgico, 1 Servo, 1 Diamante.
-- **Use** a serra numa criatura com **metade da vida ou menos**. Você precisa de mãos: um corpo ou um corpo conectado.
-  Acima da metade: "Vivo demais. Deixe-o com metade da vida ou menos antes." Qualquer arma comum, do punho a uma espada
-  ou machado de diamante, deixa uma vaca, porco, ovelha, aldeão, esqueleto ou zumbi nesse ponto por pelo menos um golpe
-  antes do golpe que mata (uma espada de pedra leva uma vaca de 10 a 5 e depois à morte: serre depois do primeiro
-  golpe). Só um machado de pedra, ferro ou diamante mata uma ovelha de uma vez.
-- **A tabela da serra** é consultada antes de qualquer coisa girar. O que ela recusa não custa nada (nem uso, nem
-  pote): a frase, o som de recusa, e a criatura balança a cabeça uma vez (um aldeão balança a dele).
+- **Fabrique a serra.** Ponha um diamante no canto inferior esquerdo, um Servo no centro e dois Lingotes de Aço Cirúrgico nos espaços de cima e do meio da coluna direita.
+- **Pare na metade da vida.** No controle de um corpo, com ou sem a cabeça, aperte **Usar** numa criatura com **metade da vida ou menos**. Um golpe normal com a espada de pedra, com a barra de ataque cheia, deixa uma vaca com 5 dos 10 pontos de vida. Troque para a serra na hora. Um machado forte pode matar uma ovelha de uma vez.
+- **A serra recusou?** Ela faz a verificação antes de girar. Preste atenção ao som de recusa e ao movimento de cabeça da criatura. Você conserva o pote e a serra não perde durabilidade. Acima da metade da vida, aparece “Vivo demais. Deixe-o com metade da vida ou menos antes.”
 
 | Criatura | O que a serra diz |
 |---|---|
@@ -110,11 +104,7 @@ do vanilla.)
 <img src="../../images/horse_tq_before.gif" width="420" alt="0.8.3: um cavalo hospedeiro andando, visto de três quartos: o pote fica numa coleira chata onde era a cabeça">
 <img src="../../images/horse_tq_after.gif" width="420" alt="0.8.4: a mesma caminhada: o pote vai numa canga de couro rebitado e latão subindo pelo pescoço do cavalo e balança com ele">
 
-Um hospedeiro não usa mais o seu pote numa coleira de estoque num ponto fixo acima do pescoço. Desde a 0.8.4 cada
-espécie é encaixada pelo seu próprio departamento, e o pote acompanha a parte do corpo onde foi encaixado: balança com
-o pescoço do cavalo, inclina com o corpo do zumbi, mergulha com o voo do phantom e vai no manto da lula enquanto ela
-nada. A cabeça no pote tem sempre o seu próprio tamanho, em qualquer corpo: o encaixe é feito para a criatura, nunca
-o pote. Os animais não foram consultados.
+Cada departamento faz um suporte sob medida para a espécie. A cabeça continua do mesmo tamanho. O pote balança com o pescoço do cavalo, inclina com o corpo do zumbi, mergulha com o phantom em voo e acompanha o manto da lula enquanto ela nada. Os animais não foram consultados.
 
 | Departamento | Corpos | Encaixe (como o Jade o chama) |
 |---|---|---|
@@ -259,8 +249,7 @@ de montaria até 50%, 20 até 100%. Ela não sobe enquanto ninguém monta.
 | 75% | a **Secundária** |
 | 100% | +10% de vida, dano e velocidade; a conquista **Sincronia Total** |
 
-Abaixo do limite: "Precisa de 50% de sincronia". Um corpo se move do seu jeito desde o primeiro segundo: quem voa voa,
-a aranha escala, a galinha plana; até 25%, o painel do hospedeiro diz "Já anda como ele; traços com 25% de sinc.".
+Abaixo do limite: "Precisa de 50% de sincronia". Desde o início, os voadores podem voar, as aranhas escalam e as galinhas planam. Antes dos 25%, o painel do hospedeiro diz "Já anda como ele; traços com 25% de sinc.".
 Usar uma habilidade que o corpo não tem: "Vaca não tem esse truque. Tente outro corpo." Cedo demais depois da última:
 "Este corpo está recuperando o fôlego. Um instante." Subir no seu primeiro hospedeiro rende **Aquisição Hostil**.
 
@@ -294,8 +283,8 @@ renda: "Este corpo já tem renda. Guarde a Renda Neural."
 
 **Armário de Corpos** (com forma: Lingote de Aço Cirúrgico, Porta de Ferro, Lingote de Aço Cirúrgico / Lingote de Aço
 Cirúrgico, Vidro, Lingote de Aço Cirúrgico / Lingote de Aço Cirúrgico, Gelo Compactado, Lingote de Aço Cirúrgico). Uma
-chapelaria de teatro, com dois blocos de altura. **Use** para guardar o hospedeiro sem ninguém montado mais próximo, a
-até 3 blocos, onde o tempo para para ele: "Entrada registrada: Vaca. Vai se conservar." O corpo é puxado para dentro, a persiana
+chapelaria de teatro, com dois blocos de altura. Aperte **Usar** para guardar o hospedeiro desocupado mais próximo, a até 3 blocos.
+Dentro do armário, o tempo fica suspenso. "Entrada registrada: Vaca. Vai se conservar." O corpo é puxado para dentro, a persiana
 desce, o tíquete tilinta, o retrato do corpo aparece no cabeçalho e a Noggin & Sons aprova. **Use** de novo e o corpo
 sai na frente na hora, "Saída registrada: Vaca", enquanto a persiana destrava, a campainha toca e a persiana sobe de volta. O
 corpo só é devolvido a quem
@@ -346,14 +335,14 @@ habilidades dele (veja [Outros mods](integrations.md)).
 | Desprender Lã | 1 a 3 lãs da cor da ovelha; o velo continua no lugar |
 | Cuspe | um cuspe de lhama para onde você olha: 1 de dano e um empurrão, a até 12 blocos, o golpe conta como seu |
 | Tocar o Sino | saqueadores a até 32 blocos brilham por 10 segundos; aldeões a até 32 correm para dentro de casa, como com o sino da vila |
-| Escambo | uma lingote de ouro dos seus bolsos vai para a mão do piglin; 6 segundos depois cai o saque de um escambo. Sem ouro: "Nenhum ouro nos bolsos. Piglins conferem." |
+| Escambo | um lingote de ouro dos seus bolsos vai para a mão do piglin; 6 segundos depois cai o saque de um escambo. Sem ouro: "Nenhum ouro nos bolsos. Piglins conferem." |
 | Esquentar | liga e desliga; ligado, ficar parado sobre lava cura 1 por segundo ("Esquentar: ligado" no painel do hospedeiro). Fora da lava: "Esquentar precisa de lava sob os pés. Fique parado nela." |
 | Recolher | 5 segundos dentro do casco: 80% menos dano, e o corpo não sai do lugar |
 | Salto em Distância | o pulo do próprio sapo, uns 6 blocos para onde você olha, na pose de salto dele |
 | Bufar | creepers a até 8 blocos recuam por 5 segundos, com o pavio apagado |
 | Arrancada | o pulo do camelo, uns 8 blocos para a frente |
 | Empinar | o corpo empina; tudo a até 3 blocos é empurrado para trás (jogadores só onde o PvP está ativado) |
-| Remendo | uma lingote de ferro dos seus bolsos, +25 de vida. Sem ferro: "Nenhum ferro nos bolsos. Golens são exigentes." |
+| Remendo | um lingote de ferro dos seus bolsos, +25 de vida. Sem ferro: "Nenhum ferro nos bolsos. Golens são exigentes." |
 | Uivo | os seus lobos domesticados a até 16 blocos se levantam e seguem você por um minuto, depois sentam onde estiverem |
 | Cavar | o farejador cava onde o focinho está, como um farejador selvagem: uma semente de flor-tocha ou uma vagem de planta-jarro sai aos 6 segundos, e o soro do seu pote turva a cada fungada. Só solo (grama, terra, podzol, musgo, lama): "Farejador cava solo: grama, terra, musgo ou lama. Procure um pouco."; nunca duas vezes num dos últimos 20 lugares dele: "Ele se lembra de ter cavado aí. Tente terreno novo." |
 | Faro | todo bloco suspeito e todo ovo de farejador a até 32 blocos ficam contornados só para você por 10 segundos, e são contados: "4 achados no raio. O focinho protocolou o relatório." |
@@ -396,13 +385,13 @@ de 25% de sincronia.
 | Cabra | Investida (2 de dano, muita repulsão), 4 s | – | sem dano de queda |
 | Cavalo | Disparada, 10 s | Empinar (anel de repulsão, 3 blocos), 8 s | – |
 | Zumbi-do-Deserto | Gemido, 10 s | – | zumbis deixam você em paz |
-| Golem de Ferro | Arremesso, 2 s | Remendo (uma lingote de ferro, +25 de vida), 10 s | imune a repulsão; não pula |
+| Golem de Ferro | Arremesso, 2 s | Remendo (um lingote de ferro, +25 de vida), 10 s | imune a repulsão; não pula |
 | Lhama | Cuspe (1 de dano, 12 blocos), 2 s | – | – |
 | Mula | Disparada, 10 s | Empinar (anel de repulsão, 3 blocos), 8 s | – |
 | Jaguatirica | Disparada, 8 s | – | sem dano de queda |
 | Phantom | Bote (6 de dano), 4 s | – | voo |
 | Porco | Fuçar (plantações e cogumelos a até 16 contornados por 10 s), 15 s | – | – |
-| Piglin | Escambo (uma lingote de ouro; saque depois de 6 s), 6 s | – | piglins deixam você em paz |
+| Piglin | Escambo (um lingote de ouro; saque depois de 6 s), 6 s | – | piglins deixam você em paz |
 | Urso-Polar | Rugido (4 blocos, 1,5 s), 10 s | – | – |
 | Devastador | Investida (12 de dano), 5 s | Rugido (6 blocos, 2 s), 10 s | – |
 | Ovelha | Desprender Lã (1 a 3 lãs), 60 s | – | metade do dano de queda |
@@ -474,7 +463,7 @@ outra coisa.
 
 ## A galinha sem cabeça
 
-![Uma galinha sem cabeça corre e bate as asas por um pequeno terreiro, passando por um laguinho e pelo feno, para para tomar fôlego e sai correndo de novo](../../images/headless_chicken.gif)
+![Uma galinha sem cabeça corre e bate as asas por um pequeno terreiro, passa por um laguinho e pelo feno, toma fôlego e sai correndo de novo](../../images/headless_chicken.gif)
 
 Uma galinha serrada sem pote não fica parada: ela corre em círculos fechados, batendo as asas, em volta do lugar onde
 foi cortada, dando um pulinho a cada meio segundo e parando para tomar fôlego a cada seis, e nunca se afasta mais de

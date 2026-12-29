@@ -19,7 +19,7 @@ import java.util.UUID;
  * broth in the collar's canister, and the jar's glass. No attachment, or {@code collar} false: an ordinary host (old
  * saves need nothing).
  * <p>
- * The fields below the codec are not saved.
+ * The codec saves the collar record, including explored sites. Only dryTicks and sentStep are transient.
  */
 public final class SecondeeData {
     /** The canister's size, mB. */

@@ -21,9 +21,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Whistle on the client: an attack with it in hand is a point (vanilla sends nothing for a click in the air), the
- * entity under the crosshair up to 32 blocks sent as {@code WorkerNet.Point}; and a jar's clicks with it, which the
- * jar's guards would otherwise cancel: let through with a Speaker Grille, refused without one.
+ * Sends a Whistle point for the target under the crosshair up to 32 blocks away, including clicks in
+ * air. A jar needs a Speaker Grille to use the Whistle.
  */
 public final class WhistleClient {
     private WhistleClient() {

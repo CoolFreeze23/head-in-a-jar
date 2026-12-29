@@ -4,14 +4,12 @@
 
 Use subtitles to tell a signal warning from a machine finishing its work.
 
-The mod brings its own sounds, and every one has a subtitle in English and Brazilian Portuguese. None borrows another
-thing's subtitle any more: where the mod still plays a sound from the game, it is under a name that says what you
-hear (no bees, beacons or anvils standing in). Below, sounds are named by their subtitles.
+Look for the subtitles below in English or Brazilian Portuguese. Even when a machine uses a familiar Minecraft sound, its subtitle names the action.
 
-- **The Separation Chair**, for every move of the operation, from "Barrier lowers" to "Head plops in", and
-  **DOLORES**, who talks you through it aloud in English or Brazilian Portuguese (whichever your game is in). The
-  patient hears her muffled. Her volume is the Voice/Speech slider in Music & Sounds, and `doloresVoice` in the client
-  config turns her off; her lines still show on screen. A memo from her arrives with "DOLORES sends a memo".
+**Workshop mix · 0.8.6.** Listen for the blade striking metal, the splash as your head lands in the saline and the crackle of welding at the Assembly Gantry. The mix combines recordings, effects generated with OpenAI Sound and the mod’s original synthesis. [Sound credits](../../../src/main/resources/META-INF/WORKSHOP-SOUNDS.txt) · [How VoxCPM2 generated DOLORES’s voice](../../../tools/voice/README.md)
+
+- **Separation Chair.** Follow each stage from “Barrier lowers” to “Head plops in”. “DOLORES sends a memo” means there’s a new message in chat.
+- **DOLORES.** She speaks English or Brazilian Portuguese to match your game. The patient hears her through the anaesthetic. Adjust **Voice/Speech** under **Music & Sounds**, or set `doloresVoice` to `false` in the client config to keep just the text.
 - **The company jingle** ("Noggin & Sons jingle") when an operation ends and when the Body Printer finishes a body; a
   botched operation gets "Jingle goes wrong"; and when your jar runs flat, you alone hear "Jingle signs off". The
   "Desk bell dings" after the saw's cut, an embalming and a suture.

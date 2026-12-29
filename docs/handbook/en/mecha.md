@@ -19,8 +19,7 @@ and, where necessary, the restructuring. Every frame has a move of its own on **
 The **Assembly Gantry** builds, takes apart, repairs and charges mecha. The mecha stands **on top of the block**: the
 Gantry is the pad.
 
-- **Recipe** (crafting table, shaped): 2 Neuro-Copper Wire, 1 Synapse Chip, 2 Surgical Steel Ingot, 1 Anvil and 3
-  **Mecha Plating** (top row wire, chip, wire; middle row steel, anvil, steel; bottom row three plating).
+- **Recipe.** At a crafting table, put 1 Synapse Chip between 2 Neuro-Copper Wires in the top row. Put 1 Anvil between 2 Surgical Steel Ingots in the middle. Fill the bottom row with 3 pieces of **Mecha Plating**.
 - **Power:** it holds 100,000 FE and takes up to 5,000 FE a tick from any side. It gives none out.
 - **Automation:** a hopper or pipe may keep the Mecha Plating slot filled from the top or the sides. The frame and module
   slots are yours alone.
@@ -30,10 +29,9 @@ brass head resting in a cup. Its lamp reads as every company machine's: green wh
 while a frame stands parked on the pad, pulsing amber while it builds, repairs, takes apart or charges, dim and pulsing
 when it is short of power, dark when empty, and red when it refuses. Open its screen and the head lifts and looks at you.
 
-**Mecha Plating** comes 2 at a time from 8 Surgical Steel Ingot around 1 Iron Block. It goes into the Gantry, most frames
-and many modules, and it is how a mecha is patched (see *Damage and repair*).
+Surround 1 Iron Block with 8 Surgical Steel Ingots to make 2 pieces of **Mecha Plating**. You’ll need plating for the Gantry, most frames, many modules and repairs (see *Damage and repair*).
 
-**Use** the Gantry to open its screen. In the prerelease, the Gantry shows one step at a time. If it asks for legs, hover over the prompt to see which modules let you walk. A red outline marks a misplaced module.
+**Use** the Gantry to open its screen. The Gantry shows one step at a time. If it asks for legs, hover over the prompt to see which modules let you walk. A red outline marks a misplaced module.
 
 - The frame goes in the top-left slot, Mecha Plating under it. Then up to 16 module slots, in rows of six. Only as many
   slots as the frame has are open; the rest are grey. Each open slot is tinted by kind (Legs green, Back blue, Core
@@ -44,19 +42,11 @@ and many modules, and it is how a mecha is patched (see *Damage and repair*).
 - **<** and **>** pick a module slot (outlined in yellow). **-** and **+** move that module's slider by 10%, from 0 to
   100% (new modules start at 50%). The slider is kept on the module itself. A module without one: "... has nothing to
   adjust. Pick another module."
-- **Assemble** spends 10,000 FE: a klaxon, the arm swings back to stand off, and half a second later the mecha
-  **builds itself on top of the Gantry** while the arm reaches in and welds each module home with a spray of sparks
-  as it lands (for a Colossus or an Executive the arm telescopes, its upper arm and forearm sliding out on steel as
-  thick as the arm itself to reach their shoulders, with a hydraulic stroke going out and coming in; a Colossus fits
-  its left shoulder hardpoint last, once the turntable has turned that shoulder round to the arm). The turntable
-  turns the frame to reach its far side,
-  then turns it to face whoever pressed Assemble: ten seconds for most
-  frames, eleven for a Chimera, twelve for an Executive and sixteen for a Colossus, each fitted module clunking home in turn ("Module clunks home"). You are its owner.
-  Its battery starts with whatever is left in the Gantry after the 10,000 FE, up to the battery's size, so a new mecha
-  has at most 90,000 FE. A frame that kept serums from an earlier mecha (a Chimera, an Executive, or any frame that had a Bio-Integration
-  Port) puts them back in. Built
-  over the lock, you are told: "807/350 kg, too heavy to move. Remove a module."
-  Climbing in before the build is done skips the rest of it.
+- **Assemble** costs **10,000 FE**. The klaxon sounds and the arm pulls back. Half a second later the mecha starts building itself on the Gantry. Each module clicks into place as the arm welds it on (“Module clunks home”).
+- **Watch the turntable.** It turns the frame so the arm can reach the far side, then faces the finished mecha towards you. For the Colossus and Executive, the hydraulic arm extends to shoulder height. The Colossus gets its left shoulder hardpoint last.
+- **Build time** is 10 seconds for most frames, 11 for a Chimera, 12 for an Executive and 16 for a Colossus. Climbing in early skips the rest of the animation. Whoever pressed **Assemble** owns the mecha.
+- **Starting charge** comes from the energy left in the Gantry after assembly. The battery takes as much as it can hold, up to **90,000 FE** from a full Gantry. A Chimera, an Executive or a frame that had a Bio-Integration Port also restores its saved serums.
+- **Can’t move?** Check the load warning. “807/350 kg, too heavy to move. Remove a module.”
 - **Take apart** (three seconds of the arm at work with a wrench, ending in "Mecha taken apart") pulls the mecha on the pad back into the slots: frame, modules with their sliders, and any serums
   (kept on the frame, whose tooltip says "Keeps N serums"). Its battery's charge goes back into the Gantry, as much as fits in its 100,000 FE;
   the rest is lost. The **Cargo Hold's contents are dropped on top of the Gantry**. The frame and module slots must be
@@ -103,15 +93,12 @@ Frames and modules used in the air say they go in the Gantry.
 
 ## Your first mecha
 
-The cheapest mecha that walks:
+The Hopper is the cheapest mecha that walks.
 
-1. An **Assembly Gantry**, powered, with at least 10,000 FE (more, if you want the battery to start with something in
-   it). Its Synapse Chip takes nether quartz, so a trip to the Nether comes first.
-2. A **Hopper Frame**: 1 Collar Cam, 2 Mecha Plating, 3 Servo (Collar Cam top middle; plating, servo, plating in the
-   middle row; servos in the bottom corners).
-3. **Hydraulic Legs**: 2 Servo, 4 Mecha Plating. A frame built on legs needs walking legs, or the Gantry refuses.
-4. Optional but advisable: a **Galvanic Stack** (power, always), and a **Drill Arm** (something to do with your hands,
-   which you no longer have).
+1. Supply the **Assembly Gantry** with at least 10,000 FE. Add more if you want some charge in the battery at launch. You’ll need Nether quartz for the Gantry’s Synapse Chip.
+2. Craft a **Hopper Frame**. Put 1 Collar Cam in the top centre, a Servo between 2 pieces of Mecha Plating in the middle row and a Servo in each bottom corner. That’s 3 Servos for the frame.
+3. Craft **Hydraulic Legs** from 2 Servos and 4 pieces of Mecha Plating. The Gantry won’t assemble a Hopper without legs that let it walk.
+4. Consider adding a **Galvanic Stack** to keep the battery charged and a **Drill Arm** for something to do with your hands, which you no longer have.
 
 Frame in, modules in, **Assemble**. The Hopper builds itself on top of the Gantry and keeps charging there while it
 stands on it. Climb in and it boots: a self-test, the company jingle, and "SELF-TEST ... OK. N modules answered."
@@ -372,7 +359,7 @@ if that player trusts the pilot (`/headoffice trust add`) or is on the pilot's t
 
 ## Gene Ports
 
-**In the prerelease**, once you’ve read DNA yourself and assembled or boarded a mecha, hover over an empty **Torso** slot at the Gantry. If no **Bio-Integration Port** is fitted, the tip explains the trade-off. You gain one serum slot and lose 20% of battery capacity.
+Once you’ve read DNA yourself and assembled or boarded a mecha, hover over an empty **Torso** slot at the Gantry. If no **Bio-Integration Port** is fitted, the tip explains the trade-off. You gain one serum slot and lose 20% of battery capacity.
 
 **Before rebuilding**, count the saved serums on your frame. Each needs a Gene Port. If you removed the Bio-Integration Port, refit it before assembly. Upgrading a Bulwark to a Colossus or a Colossus to an Executive keeps those serums.
 
@@ -532,7 +519,7 @@ something." and "That arm is still cycling. One moment." apply throughout.
 
 A utility that cannot pay: "Missile Pod needs 4 kFE. Charge it at the Assembly Gantry."
 
-**Prerelease.** Place or open an Assembly Gantry to unlock the recipes. Assemble or board a mecha to earn [Mecha Division](advancements.md#mecha-division).
+Place or open an Assembly Gantry to unlock the recipes. Assemble or board a mecha to earn [Mecha Division](advancements.md#mecha-division).
 
 Other milestones include **Corporate Ladder** (assemble a
 mecha), **Corner Office** (climb into its cockpit), **Chairman of the Board** (build an Executive),

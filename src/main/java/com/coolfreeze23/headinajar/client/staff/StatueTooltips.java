@@ -16,8 +16,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
- * A mined statue's item says whose file it carries (0.8.4): "Retired: No. 0042, Team Lead" (and that its pension is
- * owed), and "Employee of the Month on file" for a Mascot's. The name is not shown here (the item is anyone's to hold).
+ * Shows a retired worker's number, grade and pension status or the mascot's employee record on the mined
+ * statue. Omit names because anyone can hold the item.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class StatueTooltips {

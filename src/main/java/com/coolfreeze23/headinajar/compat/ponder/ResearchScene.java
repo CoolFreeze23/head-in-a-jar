@@ -43,7 +43,7 @@ final class ResearchScene {
     static void research(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("research", "Learn to graze with cow DNA");
         scene.configureBasePlate(0, 0, 7);
-        scene.scaleSceneView(.8f);
+        OrientationPonder.frame(scene, .8f);
         scene.showBasePlate();
         var world = scene.world();
         var overlay = scene.overlay();
@@ -74,7 +74,7 @@ final class ResearchScene {
         Vec3 drawn = flank.add(-1, .75, 0);
         ItemStack blood = GeneticsItems.sample(ModRegistry.BLOOD_SAMPLE.get(), EntityType.COW, QUALITY);
         ItemStack dna = GeneticsItems.sample(ModRegistry.DNA_FRACTION.get(), EntityType.COW, QUALITY);
-        overlay.showText(overlayTicks(82)).text("Use a Syringe on a healthy cow to draw a Blood Sample.").independent(42);
+        overlay.showText(overlayTicks(82)).text("Use a Syringe on a healthy cow to draw a Blood Sample.").independent(ItemScene.captionY(42));
         overlay.showControls(flank.add(0, .85, 0), Pointing.DOWN, 35).rightClick()
                 .withItem(new ItemStack(ModRegistry.SYRINGE.get()));
         scene.idle(36);
@@ -88,8 +88,8 @@ final class ResearchScene {
 
         scene.addKeyframe();
         world.showSection(util.select().fromTo(5, 1, 4, 6, 2, 4), Direction.DOWN);
-        overlay.showText(overlayTicks(108)).text("Power all four machines. Spin each sample in the Centrifuge for a DNA Fraction and plasma.")
-                .independent(42);
+        overlay.showText(overlayTicks(108)).text("Power all four machines. The Centrifuge yields a DNA Fraction and a Plasma Vial per sample.")
+                .independent(ItemScene.captionY(42));
         scene.idle(16);
         overlay.showOutline(PonderPalette.INPUT, centrifuge, util.select().fromTo(centrifuge, centrifuge.above()), 34);
         transfer(scene, blood, drawn, rotor, 18, 0);
@@ -115,8 +115,8 @@ final class ResearchScene {
 
         scene.addKeyframe();
         world.showSection(util.select().fromTo(sequencer, sequencer.above()), Direction.DOWN);
-        overlay.showText(overlayTicks(132)).text("Load cow DNA into the Sequencer, then press Auto. Add more until Ruminant Gut reaches 30%.")
-                .independent(42);
+        overlay.showText(overlayTicks(132)).text("Load cow DNA in the Sequencer. Press Auto once. Add more until Ruminant Gut reaches 30%.")
+                .independent(ItemScene.captionY(42));
         scene.idle(16);
         overlay.showOutline(PonderPalette.INPUT, sequencer, util.select().fromTo(sequencer, sequencer.above()), 34);
         world.modifyBlockEntity(centrifuge, LabMachines.Centrifuge.class, machine -> machine.readSync(new CompoundTag()));
@@ -149,8 +149,8 @@ final class ResearchScene {
 
         scene.addKeyframe();
         world.showSection(util.select().fromTo(1, 1, 4, 3, 2, 4), Direction.DOWN);
-        overlay.showText(overlayTicks(112)).text("Pick Ruminant Gut in the Gene Splicer. Add Bio-Gel and a glass bottle, then press Splice.")
-                .independent(42);
+        overlay.showText(overlayTicks(112)).text("In the Gene Splicer, pick Ruminant Gut in Livestock. Add Bio-Gel and a glass bottle. Press Splice.")
+                .independent(ItemScene.captionY(42));
         scene.idle(16);
         overlay.showOutline(PonderPalette.INPUT, splicer, util.select().fromTo(splicer, splicer.above()), 44);
         world.modifyBlockEntity(splicer, LabMachines.Splicer.class, machine -> {
@@ -177,8 +177,8 @@ final class ResearchScene {
 
         scene.addKeyframe();
         world.showSection(util.select().fromTo(rig, rig.above()), Direction.DOWN);
-        overlay.showText(100).text("In your body, load the Serum Cassette into the Injection Rig. Press Inject and stand still.")
-                .independent(35);
+        overlay.showText(100).text("In your body, load the Serum Cassette in the Injection Rig. Press Inject. Stay still for 1½ s.")
+                .independent(ItemScene.captionY(35));
         scene.idle(16);
         overlay.showOutline(PonderPalette.INPUT, rig, util.select().fromTo(rig, rig.above()), 28);
         transfer(scene, cassette, spool, needle, 20, 0);
@@ -214,7 +214,7 @@ final class ResearchScene {
         world.showSection(meadow, Direction.DOWN);
         scene.idle(16);
         overlay.showText(overlayTicks(102)).text("Hungry? Sneak and use a grass block with an empty hand. Each bite restores one food point.")
-                .independent(35).colored(PonderPalette.GREEN);
+                .independent(ItemScene.captionY(35)).colored(PonderPalette.GREEN);
         overlay.showOutline(PonderPalette.GREEN, grass, util.select().position(grass), 48);
         overlay.showControls(util.vector().topOf(grass), Pointing.DOWN, 42).rightClick().whileSneaking();
         scene.idle(48);
@@ -270,7 +270,7 @@ final class ResearchScene {
 
         @Override
         public void render(PonderScene scene, PonderUI screen, GuiGraphics g, float pt) {
-            double t = ticks == 0 ? 1 : JarDemo.ease((age + pt) / ticks);
+            double t = ticks == 0 ? 1 : LessonMotion.smooth((age + pt) / ticks);
             Vec3 at = from.lerp(to, t).add(0, 2.2 * t * (1 - t), 0);
             if (spin) {
                 double a = t * 4 * Math.PI, radius = .72 * Math.sin(t * Math.PI);

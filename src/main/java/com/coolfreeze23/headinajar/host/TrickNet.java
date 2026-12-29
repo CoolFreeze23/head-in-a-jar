@@ -12,9 +12,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
- * The tricks' two payloads, both optional (a game on either side without them still connects under the same version,
- * and is simply not told): what a host's trick is doing now, for its rider's client and onlookers, and a cue for the
- * pilot's own client (a pig's Rooting outlines).
+ * Optional payloads for host tricks. Nearby observers receive the host state. Only the pilot receives private
+ * cues such as Rooting outlines.
  */
 public final class TrickNet {
     /** {@link HostState#bits}: a turtle withdrawn into its shell (its rider's input moves it nowhere). */

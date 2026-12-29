@@ -42,7 +42,7 @@ final class RecoveryScene {
     static void recovery(SceneBuilder scene, SceneBuildingUtil util) {
         scene.title("recovery", "Carrying and docking your head");
         scene.configureBasePlate(0, 0, 7);
-        scene.scaleSceneView(.9f);
+        OrientationPonder.frame(scene, .9f);
         scene.rotateCameraY(18);
         scene.showBasePlate();
         BlockPos bench = util.grid().at(5, 1, 2);
@@ -58,8 +58,8 @@ final class RecoveryScene {
         scene.idle(16);
         scene.world().showSection(util.select().fromTo(pile, pile.above()), Direction.DOWN);
         scene.overlay().showText(overlayTicks(92))
-                .text("Power a Life Support Cradle by feeding the Galvanic Pile beside it.")
-                .independent(38);
+                .text("Fuel the Galvanic Pile beside the Life Support Cradle with rotten flesh.")
+                .independent(ItemScene.captionY(38));
         scene.idle(18);
         scene.overlay().showControls(util.vector().topOf(pile.above()), Pointing.DOWN, 32)
                 .rightClick().withItem(new ItemStack(Items.ROTTEN_FLESH));
@@ -72,7 +72,7 @@ final class RecoveryScene {
         scene.addKeyframe();
         scene.overlay().showText(78)
                 .text("Use two bottles of Cranial Saline on the Cradle to add 500 mB.")
-                .independent(38);
+                .independent(ItemScene.captionY(38));
         for (int i = 1; i <= 2; i++) {
             scene.overlay().showControls(util.vector().topOf(cradle.above()), Pointing.DOWN, 27)
                     .rightClick().withItem(new ItemStack(ModRegistry.SALINE_BOTTLE.get()));
@@ -89,7 +89,7 @@ final class RecoveryScene {
         JarDemo.vitals(scene, head, 50, 24, false);
         scene.overlay().showText(overlayTicks(101))
                 .text("Keep a Head Satchel in your inventory. Right-click your jar with an empty hand.")
-                .independent(38);
+                .independent(ItemScene.captionY(38));
         scene.overlay().showControls(start.add(0, 1, 0), Pointing.DOWN, overlayTicks(32))
                 .withItem(new ItemStack(ModRegistry.HEAD_SATCHEL.get()));
         scene.idle(32);
@@ -102,22 +102,22 @@ final class RecoveryScene {
         scene.addKeyframe();
         scene.world().hideSection(util.select().position(bench), Direction.UP);
         scene.overlay().showText(overlayTicks(80))
-                .text("Dry jars lose integrity. Carry your head to pause saline use and keep a perfect link.")
-                .independent(38);
+                .text("Dry jars lose integrity. Carrying yours saves saline and keeps the link at 100%.")
+                .independent(ItemScene.captionY(38));
         scene.idle(Carrier.TURN);
 
         scene.addKeyframe();
         scene.overlay().showText(overlayTicks(81))
                 .text("Right-click the empty Cradle with a free hand to dock your head.")
-                .independent(38);
+                .independent(ItemScene.captionY(38));
         scene.overlay().showControls(util.vector().topOf(cradle.above()), Pointing.DOWN, Carrier.CLICK).rightClick();
         scene.idle(Carrier.CLICK + Carrier.DOCK);
         scene.idle(17);
 
         scene.addKeyframe();
         scene.overlay().showText(overlayTicks(96))
-                .text("The Cradle refills your jar. The light on the jar turns green at 25% charge.")
-                .colored(PonderPalette.GREEN).independent(38);
+                .text("The Cradle refills your jar. The light on the lid turns green at 25% charge.")
+                .colored(PonderPalette.GREEN).independent(ItemScene.captionY(38));
         supply(scene, cradle, 0, MachineLamp.WORK);
         for (int percent = 55; percent <= 100; percent += 5) {
             JarDemo.vitals(scene, head, percent, 24, true);
@@ -160,7 +160,7 @@ final class RecoveryScene {
         }
 
         private static float yaw(float time) {
-            return 189 - 75 * (float) JarDemo.ease((time - PICKUP - 10) / 53);
+            return 189 - 75 * (float) LessonMotion.smooth((time - PICKUP - 10) / 53);
         }
 
         @Override
@@ -169,8 +169,8 @@ final class RecoveryScene {
             float yaw = yaw(age);
             // Wide-jar grip from HeadCarry, including the offset from the hands to the base.
             Vec3 hands = FEET.add(new Vec3(0, .54, -.63).yRot((float) Math.toRadians(180 - yaw)));
-            double take = JarDemo.ease((age - 9) / 27.0);
-            double put = JarDemo.ease((age - RELEASE) / (double) DOCK);
+            double take = LessonMotion.smooth((age - 9) / 27.0);
+            double put = LessonMotion.smooth((age - RELEASE) / (double) DOCK);
             // Slide clear of the barrel before lowering into the grip. Approach the seat from its open front.
             Vec3 pos = start.lerp(hands, take).add(0, 1.6 * take * (1 - take), 1.8 * take * (1 - take))
                     .lerp(seat, put).add(new Vec3(1.2, 1.45, -3.75).scale(put * (1 - put)));
@@ -183,7 +183,7 @@ final class RecoveryScene {
         @Override
         public void renderLast(PonderLevel world, MultiBufferSource buffers, GuiGraphics g, float pt) {
             float t = age + pt - 1;
-            float grip = (float) (JarDemo.ease((t - 5) / 20) * (1 - JarDemo.ease((t - RELEASE - 9) / 20)));
+            float grip = (float) (LessonMotion.smooth((t - 5) / 20) * (1 - LessonMotion.smooth((t - RELEASE - 9) / 20)));
             body.rightArm.xRot = body.leftArm.xRot = -.75f * grip;
             body.rightArm.zRot = .82f * grip;
             body.leftArm.zRot = -.82f * grip;

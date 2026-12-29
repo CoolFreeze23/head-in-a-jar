@@ -25,15 +25,13 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Records what the client showed after each input: action-bar, title and chat text, sounds started (even muted),
- * particles created, a screen opening or closing, an arm swing, a change of held item, inventory or open container,
- * of the player's form, vehicle or pose, movement, and a change at the block or entity under the crosshair when the
- * input was made. After the window closes the report gets one "INPUT" line; an input followed by none of these is
- * reported as NOTHING.
+ * Records client feedback during each input's observation window. Each {@code INPUT} line lists visible
+ * messages, sound requests, particles, swings and changes to screens, inventory, player state or the
+ * original target. {@code NOTHING} means no counted feedback occurred during the window.
  * <p>
- * Ignored (listed in brackets, never counted): sounds in the ambient, weather, music and record categories or whose
- * id contains ".ambient"; particles made by the world's ambient tick; sounds and particles more than 16 blocks from
- * both the player and the input's target.
+ * Ignored events include unrelated mob swings, background audio and effects from ambient ticks.
+ * Positional sounds and particles count only within 16 blocks of the player or the input target.
+ * A request can be logged even when audio is muted.
  */
 public final class Observer {
     static Observer INSTANCE;
@@ -138,9 +136,9 @@ public final class Observer {
     }
 
     /**
-     * The subtitle log: every sound started near the player (or the input's focus) since the last {@code subtitles clear},
-     * by id, with the subtitle the game would show for it in the current language, or why it shows none. The client is
-     * muted, so a sound is known by its id and its subtitle.
+     * Count nearby and relative sound requests since the last {@code subtitles clear}, excluding music,
+     * ambient and weather categories. Each key includes the sound ID, source and localized subtitle
+     * or the reason no subtitle is available.
      */
     static final java.util.Map<String, Integer> HEARD = new java.util.TreeMap<>();
 

@@ -4,12 +4,11 @@
 
 Learn what goes into a jar, where to place it and how the company handles oversized heads.
 
-![A placed jarred villager head in its jar turning to follow a player who walks past behind it, comes round beside it and rings it; it answers over the jar: "Hrm. Is that a jar?"](../../images/jarred_head.gif)
+![A jarred villager turns to follow a passing player. When the player rings the bell, the villager asks “Hrm. Is that a jar?”](../../images/jarred_head.gif)
 
-*A placed jarred head turning to watch a player walk past.*
+*The former owner is still taking questions.*
 
-Saw a creature with an empty Life Support Jar in your **off hand** and you keep its head: a **Jarred Head**, named for
-its owner ("Jarred Villager Head"). It keeps everything the creature was.
+Hold an empty Life Support Jar in your **off hand** when you use the Surgical Saw. You’ll get a **Jarred Head** named for its owner, such as “Jarred Villager Head”. The head keeps the creature’s records.
 
 - **Place it:** **Use** it on any surface, with hands (not as a bare jar). It needs nothing under it. It stands in its
   jar on a small plinth with a push bell, facing you, and the head turns to look at the nearest player within 6 blocks.
@@ -35,8 +34,8 @@ its owner ("Jarred Villager Head"). It keeps everything the creature was.
     this." It is final: the Life Support Cradle will not rehydrate it and the Downsizing Tank will not take it. A giant's
     head cut before 0.8.4 is reduced by the same rule, "before records began".
 
-  The creatures that are all head (a slime, a shulker, a bee) are drawn whole, a ghast as its face, a goat with its head raised and horns swept back. A head in a Compact Jar is drawn in the Compact Jar's shape; the Life Support, Reinforced
-  and Executive jars look alike. Its tooltip says which jar it is in ("In a Reinforced Life Support Jar").
+  Slimes, shulkers and bees appear whole. They’re all head. You’ll see just the face of a ghast. A goat holds its head high, horns swept back.
+  The Compact Jar has a distinctive shape. Life Support, Reinforced and Executive jars look alike. Check the tooltip to identify the jar ("In a Reinforced Life Support Jar").
 - A **downsized** head (see [Downsizing](downsizing.md)) stands in its Reduced Jar on a plinth no bigger than the jar, 60%
   of its old size, and Jade says "Downsized: 60%".
 

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Begin as an Intern. Count tasks.$(br2)$(l)50$() Associate$(br)$(l)300$() Senior Associate$(br)$(l)1,000$() Team Lead$(br2)A review makes it official. Interns never strike."
+      "text": "Staff start as Interns. Count completed tasks.$(br2)$(l)50$() Associate$(br)$(l)300$() Senior Associate$(br)$(l)1,000$() Team Lead$(br2)A review makes it official. Interns never strike."
     },
     {
       "type": "patchouli:text",
@@ -20,7 +20,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Tasks, unpaid days, grievances, strengths and rating.$(br2)A grievance since the last review earns a Performance Plan.$(br2)$(o)Needs work on hands.$()$(br)$(l:headinajar:staffing/promotion)Promote a Lead$(/l)",
+      "text": "Tasks, unpaid days, grievances, strengths and rating.$(br2)A grievance since the last review earns a Performance Plan.$(br2)$(o)Hands on back order.$()$(br)$(l:headinajar:staffing/promotion)Promote a Lead$(/l)",
       "title": "The review slip"
     }
   ]

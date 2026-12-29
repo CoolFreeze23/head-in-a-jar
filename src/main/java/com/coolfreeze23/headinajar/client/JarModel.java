@@ -35,24 +35,24 @@ public final class JarModel {
     /** Neck pivot height of the head inside the jar, in model units. */
     public static final float NECK_Y = 22.0f;
     /** Four little wheels under the base plate (jar model space: y down, the base's underside at 24). */
-    public static final net.minecraft.client.model.geom.ModelLayerLocation WHEELS =
-            new net.minecraft.client.model.geom.ModelLayerLocation(com.coolfreeze23.headinajar.HeadInAJar.id("jar_wheels"), "main");
+    public static final ModelLayerLocation WHEELS =
+            new ModelLayerLocation(HeadInAJar.id("jar_wheels"), "main");
 
-    public static net.minecraft.client.model.geom.builders.LayerDefinition wheels() {
-        var mesh = new net.minecraft.client.model.geom.builders.MeshDefinition();
+    public static LayerDefinition wheels() {
+        var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         int i = 0;
         for (float x : new float[]{-6.5f, 4.5f}) {
             for (float z : new float[]{-3.5f, 3.5f}) {
                 // a tyre (texture 0,0) and its hub cap (0,10)
-                root.addOrReplaceChild("wheel_" + i++, net.minecraft.client.model.geom.builders.CubeListBuilder.create()
+                root.addOrReplaceChild("wheel_" + i++, CubeListBuilder.create()
                         .texOffs(0, 0).addBox(0, -2, -2, 2, 4, 4)
-                        .texOffs(0, 10).addBox(x < 0 ? -0.3f : 1.3f, -1, -1, 1, 2, 2), net.minecraft.client.model.geom.PartPose.offset(x, 25.0f, z));
+                        .texOffs(0, 10).addBox(x < 0 ? -0.3f : 1.3f, -1, -1, 1, 2, 2), PartPose.offset(x, 25.0f, z));
             }
         }
-        root.addOrReplaceChild("axle", net.minecraft.client.model.geom.builders.CubeListBuilder.create().texOffs(0, 16)
-                .addBox(-4.5f, -0.5f, -4.5f, 9, 1, 9), net.minecraft.client.model.geom.PartPose.offset(0, 24.5f, 0));
-        return net.minecraft.client.model.geom.builders.LayerDefinition.create(mesh, 64, 32);
+        root.addOrReplaceChild("axle", CubeListBuilder.create().texOffs(0, 16)
+                .addBox(-4.5f, -0.5f, -4.5f, 9, 1, 9), PartPose.offset(0, 24.5f, 0));
+        return LayerDefinition.create(mesh, 64, 32);
     }
 
     public static LayerDefinition jar() {
@@ -76,10 +76,8 @@ public final class JarModel {
     }
 
     /**
-     * 0.8.4: the Reduced Jar, its own model at whole pixels (never the jar above drawn smaller), for a downsized head:
-     * 8 px of glass where the Life Support Jar shows 13, 7 tall, on a 9 px steel base, 10 px to the valve's top, so the
-     * head at 0.6 (4.8 px, 5.3 with the hat layer) turns right round inside it. Its base's underside is at y = 24 and its
-     * saline's bottom at 23, as the other jars' are. Texture {@code jar_reduced.png}, 64x64, laid out as {@link #jar()}'s.
+     * The Reduced Jar has its own pixel grid. Eight pixels of glass leave a downsized head room to turn.
+     * The base and saline still end at y = 24 and 23. The UV layout matches {@link #jar()}.
      */
     public static final ModelLayerLocation REDUCED = new ModelLayerLocation(HeadInAJar.id("jar"), "reduced");
     /** The Reduced Jar's full saline's top (px, y down): its own level, as the other jars' {@code SALINE_TOP}. */
@@ -106,15 +104,8 @@ public final class JarModel {
     }
 
     /**
-     * 0.8.4: the Overflow Bells, for a head too big for its jar's glass (a ravager's, a sniffer's), at its true size. Each
-     * its own model at whole pixels, {@code n} px of room inside (16, 24: one block, one and a half), standing on
-     * the ground where the jar would: a steel collar {@code n+6} across and 3 tall (y 21..24, the head's neck on its top),
-     * {@code n+2} of glass on it up to y {@code 19-n}, a steel post up each corner (1 px in from the collar's edge), a lid
-     * {@code n+6} across and the jar's
-     * copper valve on it, 4 x 2. The saline stands 1 px in from the glass, up to {@code 20-n}. Textures
-     * {@code jar_bell_s/m.png}, 256x256, one layout for both (art/entity/jar_bell). There is no Bell L: two blocks of glass
-     * on a one-block jar read on film as something a player walks through, so a head too big for the M is a giant's,
-     * reduced on intake (form/BigHeads).
+     * Overflow Bells provide 16 or 24 pixels of room for oversized heads. Larger heads shrink on intake.
+     * The neck rests on the steel collar at y = 21. Both sizes share the same 256x256 texture layout.
      */
     public static final ModelLayerLocation[] BELL = {new ModelLayerLocation(HeadInAJar.id("jar"), "bell_s"),
             new ModelLayerLocation(HeadInAJar.id("jar"), "bell_m")};

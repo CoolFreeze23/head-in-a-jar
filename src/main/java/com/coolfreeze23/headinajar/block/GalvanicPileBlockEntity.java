@@ -127,7 +127,7 @@ public class GalvanicPileBlockEntity extends BlockEntity implements KitMachine, 
         if (wasBurning && pile.burning <= 0 && stack.isEmpty()) pile.kit.event(MachineKit.EV_FINISH, 0);
         // what is drawn: the pieces in the pan (the one burning counts), how much of this one is left
         int pieces = stack.getCount() + (pile.burning > 0 ? 1 : 0);
-        pile.lumps = pieces <= 0 ? 0 : pieces == 1 ? 1 : pieces <= 8 ? 2 : 3;
+        pile.lumps = MachineItems.visibleCount(pieces);
         pile.shown = !stack.isEmpty() ? stack.getItem() : pile.burning > 0 ? pile.lastFuel : Items.AIR;
         pile.burnStep = pile.burning <= 0 || pile.burnTotal <= 0 ? 0 : (int) Math.ceil(8.0 * pile.burning / pile.burnTotal);
         MachineLamp lamp = made ? MachineLamp.WORK

@@ -40,7 +40,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Trovão$() Panda$(br)$(l)Chuva$() Abelha, enderman, blaze, golem de neve$(br)$(l)Calor$() Urso-polar, golem de neve$(br)$(l)Céu aberto$() Zumbi, afogado, aldeão zumbi, esqueleto, phantom$(br)$(l)Água$() Blaze$(br)$(l)Lavagante$() Fora do Nether",
+      "text": "$(l)Trovão$() Panda$(br)$(l)Chuva$() Abelha, enderman, blaze, golem de neve$(br)$(l)Calor$() Urso-polar, golem de neve$(br)$(l)Céu aberto$() Zumbi, afogado, aldeão zumbi, esqueleto, espectro$(br)$(l)Água$() Blaze$(br)$(l)Marchador$() Fora do Nether",
       "title": "Desagrados"
     },
     {

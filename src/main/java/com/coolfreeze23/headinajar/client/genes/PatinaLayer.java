@@ -12,10 +12,8 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Patina's cost, "You turn green.": the carrier's own model drawn again over itself in its own texture, multiplied by
- * verdigris and see-through, deeper a shade for every level of Patina (none at level 0). On both player skins and on every
- * creature's renderer (a host may be any of them, and the plain mecha frames are drawn by one); the animated frames have
- * their own pass ({@code HopperRenderer}). The level is the client's copy of the carrier's genes, sent at each change.
+ * Tints the carrier's current pose with translucent verdigris according to Patina level. Animated mecha
+ * draw their own pass in {@code HopperRenderer}.
  */
 public class PatinaLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     /** Verdigris, the green of oxidised copper (a little light, as it multiplies the skin beneath). */

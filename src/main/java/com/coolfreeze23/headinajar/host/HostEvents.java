@@ -1,20 +1,27 @@
 package com.coolfreeze23.headinajar.host;
 
+import com.coolfreeze23.headinajar.Advance;
 import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.entity.MechaEntity;
+import com.coolfreeze23.headinajar.feedback.Refusals;
+import com.coolfreeze23.headinajar.feedback.Refuser;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.staff.second.SecondeeEvents;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -25,15 +32,22 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.monster.Zoglin;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
@@ -100,7 +114,7 @@ public final class HostEvents {
             // a ripe host's flies and sag are drawn by each client from the freshness it is sent: no particle packets
             if (data.freshness <= 0) {
                 // it falls apart: normal loot, and the jar pops out (a seconded head leaves first, under its canopy)
-                com.coolfreeze23.headinajar.staff.second.SecondeeEvents.beforeWastage(host);
+                SecondeeEvents.beforeWastage(host);
                 host.ejectPassengers();
                 host.hurt(host.damageSources().genericKill(), Float.MAX_VALUE);
                 return;
@@ -110,21 +124,21 @@ public final class HostEvents {
         if (pilot != null && !data.shell && data.sync < 100) {
             data.sync = Math.min(100, data.sync + 1f / 240f);
             if (data.sync >= 100) {
-                com.coolfreeze23.headinajar.Advance.grant(pilot, "synced");
+                Advance.grant(pilot, "synced");
                 // 0.8.1: hidden, a sniffer at full sync
-                if (host.getType() == net.minecraft.world.entity.EntityType.SNIFFER) com.coolfreeze23.headinajar.Advance.grant(pilot, "nose_job");
+                if (host.getType() == net.minecraft.world.entity.EntityType.SNIFFER) Advance.grant(pilot, "nose_job");
             }
         }
 
         // a collared host: the canister, team sync (0.7.1)
-        com.coolfreeze23.headinajar.staff.second.SecondeeEvents.tick(host, data, time);
+        SecondeeEvents.tick(host, data, time);
         // a seconded host's traits and 100% bonus open with its team sync (Hosts.bodySync); a ridden host's as always
         float sync = Hosts.bodySync(host);
         attributes(host, def, data, sync);
         if (def != null && sync >= 25) traits(host, def, pilot);
         HostTricks.tick(host, data, def, pilot, time);
         // a Utility Shell runs on the jar's charge; a mecha has its own battery
-        if (pilot != null && data.shell && !(host instanceof com.coolfreeze23.headinajar.entity.MechaEntity)) FormActions.state(pilot).spend(SHELL_DRAIN);
+        if (pilot != null && data.shell && !(host instanceof MechaEntity)) FormActions.state(pilot).spend(SHELL_DRAIN);
         // a shell's or mecha's host data never changes after it is made: watchers got it when they started tracking
         if (time % 20 == 0 && !data.shell) Network.syncHost(host);
     }
@@ -149,26 +163,25 @@ public final class HostEvents {
     }
 
     private static void set(LivingEntity e, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation op) {
-        AttributeInstance inst = e.getAttribute(attribute);
-        if (inst == null) return;
-        if (amount == 0) {
-            if (inst.hasModifier(id)) inst.removeModifier(id);
-        } else {
-            AttributeModifier existing = inst.getModifier(id);
-            if (existing == null || existing.amount() != amount) inst.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
-        }
+        updateModifier(e.getAttribute(attribute), id, amount, op, false);
     }
 
     /** As {@link #set}, but the modifier is saved with the entity. */
     private static void setSaved(LivingEntity e, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation op) {
-        AttributeInstance inst = e.getAttribute(attribute);
+        updateModifier(e.getAttribute(attribute), id, amount, op, true);
+    }
+
+    private static void updateModifier(AttributeInstance inst, ResourceLocation id, double amount, AttributeModifier.Operation op, boolean saved) {
         if (inst == null) return;
         if (amount == 0) {
             if (inst.hasModifier(id)) inst.removeModifier(id);
-        } else {
-            AttributeModifier existing = inst.getModifier(id);
-            if (existing == null || existing.amount() != amount) inst.addOrReplacePermanentModifier(new AttributeModifier(id, amount, op));
+            return;
         }
+        AttributeModifier existing = inst.getModifier(id);
+        if (existing != null && existing.amount() == amount) return;
+        AttributeModifier modifier = new AttributeModifier(id, amount, op);
+        if (saved) inst.addOrReplacePermanentModifier(modifier);
+        else inst.addOrUpdateTransientModifier(modifier);
     }
 
     private static void traits(Mob host, HostDefinition def, Player pilot) {
@@ -181,8 +194,6 @@ public final class HostEvents {
         }
         if (pilot != null && def.has("speed_aura")) pilot.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 60, 0, true, false, false));
     }
-
-    // --- around hosts -----------------------------------------------------------------------------
 
     @SubscribeEvent
     public static void hostHurt(LivingIncomingDamageEvent event) {
@@ -220,7 +231,7 @@ public final class HostEvents {
 
     /** The saw acts before the mob's own use (a villager would otherwise open its trades). */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void saw(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+    public static void saw(PlayerInteractEvent.EntityInteract event) {
         if (!event.getItemStack().is(ModRegistry.SURGICAL_SAW.get()) || !(whole(event.getTarget()) instanceof Mob mob)) return;
         // a bare jar has no hands to saw with: whatever its hotbar holds, its click on a host is a climb (HostInteractions)
         if (com.coolfreeze23.headinajar.form.FormEvents.lockedOut(event.getEntity())) return;
@@ -228,51 +239,51 @@ public final class HostEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             event.setCancellationResult(com.coolfreeze23.headinajar.item.SurgicalSawItem.saw(player, event.getItemStack(), mob, event.getHand()));
         } else {
-            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            event.setCancellationResult(InteractionResult.SUCCESS);
         }
     }
 
     /** The creature a click landed on: a part of a multipart creature (the Ender Dragon's wings and neck) is the creature. */
     public static Entity whole(Entity target) {
-        return target instanceof net.neoforged.neoforge.entity.PartEntity<?> part && part.getParent() != null ? part.getParent() : target;
+        return target instanceof PartEntity<?> part && part.getParent() != null ? part.getParent() : target;
     }
 
     /** A syringe on part of the Ender Dragon samples the dragon (the gene code itself only sees whole creatures). */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void samplePart(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof net.neoforged.neoforge.entity.PartEntity<?>) || !(whole(event.getTarget()) instanceof LivingEntity whole)
+    public static void samplePart(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getTarget() instanceof PartEntity<?>) || !(whole(event.getTarget()) instanceof LivingEntity whole)
                 || !(event.getItemStack().getItem() instanceof com.coolfreeze23.headinajar.item.GeneticsItems.SyringeItem syringe)) return;
         event.setCanceled(true);
         event.setCancellationResult(event.getEntity() instanceof ServerPlayer player ? syringe.draw(player, event.getItemStack(), whole, event.getHand())
-                : net.minecraft.world.InteractionResult.SUCCESS);
+                : InteractionResult.SUCCESS);
     }
 
     /** A jar riding a host has no hands of its own: it is told so, for its own body and for another host too. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void hostedUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+    public static void hostedUse(PlayerInteractEvent.EntityInteract event) {
         Player player = event.getEntity();
         if (FormActions.state(player).form() != Form.HOSTED || event.getTarget() == player.getVehicle()) return;
         // the Supervisor's Whistle blows through a Speaker Grille; without one the jar is told it can't whistle (WhistleItem)
         if (com.coolfreeze23.headinajar.item.WhistleItem.grille(player, event)) return;
         event.setCanceled(true);
-        event.setCancellationResult(net.minecraft.world.InteractionResult.CONSUME);
+        event.setCancellationResult(InteractionResult.CONSUME);
         if (!(player instanceof ServerPlayer sp)) return;
         if (event.getTarget() instanceof com.coolfreeze23.headinajar.entity.HeadlessBody body && sp.getUUID().equals(body.ownerId())) {
-            com.coolfreeze23.headinajar.feedback.Refusals.deny(sp, OWN_BODY);
+            Refusals.deny(sp, OWN_BODY);
         } else {
-            com.coolfreeze23.headinajar.feedback.Refusals.deny(sp, Hosts.isHost(event.getTarget()) ? SECOND_HOST : NO_HANDS);
+            Refusals.deny(sp, Hosts.isHost(event.getTarget()) ? SECOND_HOST : NO_HANDS);
         }
     }
 
     /** Embalming Fluid and Neural Lace are for host bodies: on a creature with its head on, the player is told so. */
     @SubscribeEvent
-    public static void notAHost(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+    public static void notAHost(PlayerInteractEvent.EntityInteract event) {
         var stack = event.getItemStack();
         if (!(stack.is(ModRegistry.EMBALMING_FLUID.get()) || stack.is(ModRegistry.NEURAL_LACE.get())) || !(whole(event.getTarget()) instanceof Mob mob) || Hosts.isHost(mob)) return;
         event.setCanceled(true);
-        event.setCancellationResult(net.minecraft.world.InteractionResult.CONSUME);
+        event.setCancellationResult(InteractionResult.CONSUME);
         if (event.getEntity() instanceof ServerPlayer player) {
-            com.coolfreeze23.headinajar.feedback.Refusals.deny(player, com.coolfreeze23.headinajar.feedback.Refuser.at(mob), "host.not_a_host",
+            Refusals.deny(player, Refuser.at(mob), "host.not_a_host",
                     stack.getHoverName(), Component.translatable(ModRegistry.SURGICAL_SAW.get().getDescriptionId()));
         }
     }
@@ -282,7 +293,7 @@ public final class HostEvents {
 
     static {
         for (String reason : new String[]{NO_HANDS, SECOND_HOST, GET_DOWN}) {
-            com.coolfreeze23.headinajar.feedback.Refusals.allowFromClient(reason, com.coolfreeze23.headinajar.feedback.Refusals.Cue.PLAIN);
+            Refusals.allowFromClient(reason, Refusals.Cue.PLAIN);
         }
     }
 
@@ -299,7 +310,7 @@ public final class HostEvents {
             host.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             hit(host, player, event.getTarget());
         } else if (player instanceof ServerPlayer sp) {
-            com.coolfreeze23.headinajar.feedback.Refusals.deny(sp, com.coolfreeze23.headinajar.feedback.Refuser.at(host), "host.out_of_reach");
+            Refusals.deny(sp, Refuser.at(host), "host.out_of_reach");
         }
     }
 
@@ -317,11 +328,11 @@ public final class HostEvents {
             // iron golem's arms, the hoglin's and zoglin's tusks, the warden's swipe), and its sound is played from here:
             // the one the event plays on the client is heard by nobody (a client plays an entity's own sounds only for
             // its local player)
-            net.minecraft.sounds.SoundEvent sound = host instanceof net.minecraft.world.entity.monster.Ravager ? net.minecraft.sounds.SoundEvents.RAVAGER_ATTACK
-                    : host instanceof net.minecraft.world.entity.animal.IronGolem ? net.minecraft.sounds.SoundEvents.IRON_GOLEM_ATTACK
-                    : host instanceof net.minecraft.world.entity.monster.hoglin.Hoglin ? net.minecraft.sounds.SoundEvents.HOGLIN_ATTACK
-                    : host instanceof net.minecraft.world.entity.monster.Zoglin ? net.minecraft.sounds.SoundEvents.ZOGLIN_ATTACK
-                    : host instanceof net.minecraft.world.entity.monster.warden.Warden ? net.minecraft.sounds.SoundEvents.WARDEN_ATTACK_IMPACT : null;
+            SoundEvent sound = host instanceof Ravager ? SoundEvents.RAVAGER_ATTACK
+                    : host instanceof IronGolem ? SoundEvents.IRON_GOLEM_ATTACK
+                    : host instanceof Hoglin ? SoundEvents.HOGLIN_ATTACK
+                    : host instanceof Zoglin ? SoundEvents.ZOGLIN_ATTACK
+                    : host instanceof Warden ? SoundEvents.WARDEN_ATTACK_IMPACT : null;
             if (sound != null) {
                 host.level().broadcastEntityEvent(host, (byte) 4);
                 host.level().playSound(null, host.getX(), host.getY(), host.getZ(), sound, host.getSoundSource(), 1.0f, 1.0f);
@@ -350,6 +361,6 @@ public final class HostEvents {
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         Player player = event.getEntity();
-        if (player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity && FormActions.state(player).form() != Form.PILOT) player.stopRiding();
+        if (player.getVehicle() instanceof MechaEntity && FormActions.state(player).form() != Form.PILOT) player.stopRiding();
     }
 }

@@ -1,10 +1,8 @@
 package com.coolfreeze23.headinajar.host;
 
 /**
- * When the Neural Handshake on boarding a host is over for being off the host. The server sends the handshake as the
- * jar climbs on; the client may learn that it is riding a tick later (the passengers update goes out at the end of the
- * server's tick), so "not riding it yet" is not "got off": the handshake waits up to {@link #GRACE_TICKS} for the
- * client to see itself on the host, and only once it has, getting off ends it.
+ * The boarding handshake can arrive before the passenger update. Wait up to {@link #GRACE_TICKS} for the first
+ * confirmed ride. After that, any dismount ends the handshake immediately.
  */
 public final class HandshakeRule {
     /** How long the client waits to see itself riding the host before the handshake is dropped. */

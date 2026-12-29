@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)10$() Maioria$(br)$(l)20$() Zumbi, cascoso, afogado$(br)$(l)40$() Aldeão, aldeão zumbi, ambulante$(br)$(l)60$() Bruxa e piglins$(br)$(l)80$() Enderman$(br)$(l)100$() Esqueleto wither$(br)$(l)120$() Invocador$(br)$(l)300$() Dragão com Núcleo da Sala de Reuniões",
+      "text": "$(l)10$() Maioria$(br)$(l)20$() Zumbi, cascoso, afogado$(br)$(l)40$() Aldeão, aldeão zumbi, ambulante$(br)$(l)60$() Bruxa e piglins$(br)$(l)80$() Enderman$(br)$(l)100$() Esqueleto wither$(br)$(l)120$() Invocador$(br)$(l)300$() Cabeça de Dragão com Núcleo da Sala de Reuniões",
       "title": "Geração em FE/t"
     },
     {

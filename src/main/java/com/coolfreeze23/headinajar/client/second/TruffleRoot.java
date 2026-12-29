@@ -15,9 +15,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * 0.8.2: a truffle pig's rooting, so that it reads on film. Each stroke ({@link Fx#ROOT}, every think while it roots)
- * dips the jar on the pig's collar forward and down and back up, and kicks a burst of the spot's soil into the air; a
- * pig standing still with its jar over its snout otherwise shows nothing of the work.
+ * Each rooting stroke ({@link Fx#ROOT}) dips the pig's jar forward and scatters particles
+ * from the soil directly under the target. The jar returns to rest before the next stroke.
  */
 public final class TruffleRoot {
     /** One stroke, down and up, in ticks (a worker thinks every 10). */

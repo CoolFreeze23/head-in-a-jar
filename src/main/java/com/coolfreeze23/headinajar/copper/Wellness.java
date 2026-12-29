@@ -53,7 +53,7 @@ import java.util.WeakHashMap;
  * a Wellness Point ({@link #mark}; up to {@link #MAX_POINTS} a site, kept per level as {@code headinajar_wellness}; a
  * broken rod's mark goes). In a thunderstorm at the rod, the site's staff copper golems that are Exposed or worse stop
  * work, walk to a cell within {@link #RING} of the rod and stand there facing it, very still ({@link #hold}, the first of
- * the worker holds but the strike's, which it lets be), for one storm or a game hour at most:
+ * the worker holds but the strike's, which it lets be), for one storm or at most {@value #SESSION_TICKS} ticks:
  * <ul>
  * <li>{@code Fx.WELLNESS} 1 when one is standing, 0 when it is let go;</li>
  * <li>a golem with a Grievance refuses ("I am not standing in the rain for this company.", {@code Fx.WELLNESS} 2) and
@@ -257,7 +257,8 @@ public final class Wellness {
         long now = level.getGameTime();
         if (s == null || !s.rod.equals(rod)) {
             release(level, mob, s);
-            SESSIONS.put(mob, s = new Session(rod, now));
+            s = new Session(rod, now);
+            SESSIONS.put(mob, s);
         }
         if (s.state == Session.DONE) return false;
         Long struck = rodStruck(level, rod);
@@ -394,13 +395,16 @@ public final class Wellness {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level)) return;
         if (!Copper.isGolem(mob) || !Workforce.isWorker(mob)) return;
         UUID bolt = event.getLightning().getUUID();
-        if (bolt.equals(WRITTEN.get(mob)) || programme(level, event.getLightning().blockPosition()) == null) return;
-        // before the bolt's own damage: a golem it kills died of wellness
-        STRUCK_AT.put(mob, level.getGameTime());
-        Programme pr = programme(level, event.getLightning().blockPosition());
-        if (pr != null) ROD_STRUCK.computeIfAbsent(level, l -> new HashMap<>()).put(pr.rod().asLong(), level.getGameTime());
+        if (bolt.equals(WRITTEN.get(mob))) return;
+        BlockPos at = event.getLightning().blockPosition();
+        Programme pr = programme(level, at);
+        if (pr == null) return;
+        // Record the incident before damage so a fatal strike gets the correct cause.
+        long now = level.getGameTime();
+        STRUCK_AT.put(mob, now);
+        ROD_STRUCK.computeIfAbsent(level, l -> new HashMap<>()).put(pr.rod().asLong(), now);
         for (Pending p : PENDING) if (p.golem == mob && p.boltId.equals(bolt)) return;
-        PENDING.add(new Pending(mob, Copper.stage(mob), event.getLightning().blockPosition(), bolt));
+        PENDING.add(new Pending(mob, Copper.stage(mob), at, bolt));
     }
 
     static void levelTick(LevelTickEvent.Post event) {
@@ -420,11 +424,12 @@ public final class Wellness {
 
     static Programme programme(ServerLevel level, BlockPos bolt) {
         Data data = Data.get(level);
+        Vec3 center = Vec3.atCenterOf(bolt);
         for (SiteIndex.Site s : SiteIndex.get(level).all()) {
-            List<BlockPos> l = data.sites.get(s.pos().asLong());
-            if (l == null) continue;
-            for (BlockPos rod : l) {
-                if (Vec3.atCenterOf(rod).distanceToSqr(Vec3.atCenterOf(bolt)) <= BOLT_REACH * BOLT_REACH) return new Programme(s.pos(), s.owner(), rod);
+            List<BlockPos> rods = data.sites.get(s.pos().asLong());
+            if (rods == null) continue;
+            for (BlockPos rod : rods) {
+                if (Vec3.atCenterOf(rod).distanceToSqr(center) <= BOLT_REACH * BOLT_REACH) return new Programme(s.pos(), s.owner(), rod);
             }
         }
         return null;

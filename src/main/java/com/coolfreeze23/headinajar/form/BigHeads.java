@@ -17,16 +17,11 @@ import net.minecraft.world.item.component.CustomData;
 import java.util.Map;
 
 /**
- * 0.8.4, big heads at their true size. A head is always 1:1, in its jar too. The standard jar holds most of them; a head
- * too big for its jar's glass is kept in an Overflow Bell on the jar's base (drawn by the client, which measures the head:
- * nothing is stored). The biggest bell is the M (1.5 blocks): a Bell L, two blocks of steel and glass on a one-block
- * jar, read as something a player walks through, so it was not issued. The giants ({@code saw/intake_reduction}: the
- * ghast, the happy ghast, the elder guardian, the giant, the guardian, the warden, the strider, the camel and the camel
- * husk, and a slime or magma cube of size 4 and up), too big for a Bell M, are reduced on intake at the saw, to a
- * standard jar's glass, and it is on their record ({@value #KEY}: the percentage left), so they are 1:1 to a reduced head everywhere.
- * <p>
- * Reduction on intake is final: the Downsizing Tank does not downsize such a head further, and the Cradle does not
- * rehydrate it. A giant's head with no record (cut before 0.8.4) is reduced by the same rule, "before records began".
+ * The client measures oversize heads for an Overflow Bell without saving a scale. Heads too large for the
+ * biggest bell shrink permanently at the saw. Store the percentage retained in {@value #KEY} and apply the
+ * same rule to older heads that lack the field.
+ *
+ * <p>Intake reduction blocks both further downsizing and rehydration.
  */
 public final class BigHeads {
     /** The jarred head's tag key for the percentage of its size left after intake. */

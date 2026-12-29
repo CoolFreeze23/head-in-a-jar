@@ -6,21 +6,16 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Where an arm tool's ray or stream comes from and where it goes. It goes where the pilot looks, which is where the
- * crosshair is (in a shoulder camera the pilot's look is turned onto the crosshair's target every tick), picked the same
- * way the arm picks what it hurts: the first creature along the look, else the block, else the end of its reach. It
- * comes from the tool: on the client from the muzzle on the module's own model as last drawn; where that is not known
- * (the server, a machine not drawn this frame), from the arm's wrist on the frame's rest pose, turned with the body.
- * <p>
- * The tap tools' blows wait for the arm's clip: the frame's strike lands its blow {@link #STRIKE_CONTACT} ticks after
- * the press and its recoil fires {@link #RECOIL_CONTACT} ticks after it (the clips' {@code arm:hit} and {@code arm:fire}
- * keys), so the blow and its sound land when the arm arrives.
+ * Trace the pilot's aim to the first creature, block or reach limit. Draw from the last rendered muzzle
+ * position when available. Fall back to the frame's rest-pose wrist rotated with the body.
+ *
+ * <p>Delay tap attacks until the strike or recoil clip reaches its contact key so damage and sound land
+ * together.
  */
 public final class ArmAim {
     /** Ticks from the press to the strike clip's contact ({@code arm:hit}, 0.4 s) and the recoil clip's shot ({@code arm:fire}, 0.3 s). */
@@ -84,8 +79,7 @@ public final class ArmAim {
         EntityHitResult hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(pilot, eye, end, new AABB(eye, end).inflate(1),
                 e -> e != pilot && e != m && !e.isSpectator() && e.isPickable() && e.getVehicle() != m, range * range);
         if (hit != null) return hit;
-        BlockHitResult block = pilot.level().clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, pilot));
-        return block;
+        return pilot.level().clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, pilot));
     }
 
     /** The point a beam lands on: a creature's middle, the block face it meets, or the end of its reach. */

@@ -45,15 +45,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Every fitted module of an animated frame, drawn from its own model at its socket: the size the frame takes (by the
- * frame's id and the module's, from {@link ModuleArt}), posed by its own clips as {@link ModuleMotion} chooses them, its
- * always-lit cubes through its glow mask, its working lights while it works, the battery's level lamps by the charge,
- * tinted fluids, and the grapple's line and flying hook. A frame brings nothing of its own but its socket bones.
- * <p>
- * No controller runs: one model serves every machine, and a clip is evaluated straight from GeckoLib's baked keyframes
- * onto the model's bones just before it is drawn, only when the pose differs from the one the bones already hold. A
- * parked machine, or one beyond {@link ModuleMotion#NEAR} blocks, shows every module at rest, so a row of parked
- * machines poses each module model once.
+ * Draws fitted modules at their frame's socket bones, including lit masks, tinted fluids and grapple lines.
+ * Each module size shares one model. Apply its baked keyframes only when the requested pose changes.
+ * Parked or distant modules normally hold their rest pose. Ponder flight lessons use their own clock and camera.
  */
 final class ModuleLayer {
     private ModuleLayer() {
@@ -126,12 +120,7 @@ final class ModuleLayer {
                 }
             }
             moved = movedList.toArray(new GeoBone[0]);
-            built = new float[moved.length][];
-            for (int i = 0; i < moved.length; i++) {
-                // no controller ever runs on a module model, so GeckoLib never snapshots it: read it as baked (first use, unposed)
-                GeoBone b = moved[i];
-                built[i] = new float[]{b.getRotX(), b.getRotY(), b.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ(), b.getScaleX(), b.getScaleY(), b.getScaleZ()};
-            }
+            built = capturePose(moved);
             float u = 0, v = 0;
             GeoBone mount = bones.getOrDefault("mount", model.topLevelBones().getFirst());
             if (!mount.getCubes().isEmpty()) {
@@ -165,36 +154,17 @@ final class ModuleLayer {
         void pose(String clip, double tick) {
             Animation a = clip == null ? null : clips.get(clip);
             if (a == null) clip = null;
-            else tick = a.loopType() == Animation.LoopType.LOOP ? ((tick % a.length()) + a.length()) % a.length() : Mth.clamp(tick, 0, a.length());
+            else tick = clipTick(a, tick);
             if (Objects.equals(clip, posedClip) && tick == posedTick) return;
             posedClip = clip;
             posedTick = tick;
-            for (int i = 0; i < moved.length; i++) {
-                float[] p = built[i];
-                moved[i].updateRotation(p[0], p[1], p[2]);
-                moved[i].updatePosition(p[3], p[4], p[5]);
-                moved[i].updateScale(p[6], p[7], p[8]);
-            }
+            restorePose(moved, built);
             if (a == null) return;
             int[] index = trackBone.get(clip);
             BoneAnimation[] tracks = a.boneAnimations();
             for (int i = 0; i < tracks.length; i++) {
                 if (index[i] < 0) continue;
-                GeoBone b = moved[index[i]];
-                float[] p = built[index[i]];
-                BoneAnimation t = tracks[i];
-                var rot = t.rotationKeyFrames();
-                if (!rot.xKeyframes().isEmpty()) b.setRotX((float) value(rot.xKeyframes(), tick, true, Direction.Axis.X) + p[0]);
-                if (!rot.yKeyframes().isEmpty()) b.setRotY((float) value(rot.yKeyframes(), tick, true, Direction.Axis.Y) + p[1]);
-                if (!rot.zKeyframes().isEmpty()) b.setRotZ((float) value(rot.zKeyframes(), tick, true, Direction.Axis.Z) + p[2]);
-                var pos = t.positionKeyFrames();
-                if (!pos.xKeyframes().isEmpty()) b.setPosX((float) value(pos.xKeyframes(), tick, false, Direction.Axis.X));
-                if (!pos.yKeyframes().isEmpty()) b.setPosY((float) value(pos.yKeyframes(), tick, false, Direction.Axis.Y));
-                if (!pos.zKeyframes().isEmpty()) b.setPosZ((float) value(pos.zKeyframes(), tick, false, Direction.Axis.Z));
-                var scale = t.scaleKeyFrames();
-                if (!scale.xKeyframes().isEmpty()) b.setScaleX((float) value(scale.xKeyframes(), tick, false, Direction.Axis.X));
-                if (!scale.yKeyframes().isEmpty()) b.setScaleY((float) value(scale.yKeyframes(), tick, false, Direction.Axis.Y));
-                if (!scale.zKeyframes().isEmpty()) b.setScaleZ((float) value(scale.zKeyframes(), tick, false, Direction.Axis.Z));
+                applyTrack(moved[index[i]], built[index[i]], tracks[i], tick);
             }
         }
 
@@ -202,6 +172,61 @@ final class ModuleLayer {
         void touched() {
             posedTick = Double.NaN;
         }
+    }
+
+    /** Index the baked bones in parent-first order, retaining all bones even if a name repeats. */
+    static GeoBone[] indexBones(BakedGeoModel model, Map<String, GeoBone> byName) {
+        byName.clear();
+        List<GeoBone> bones = new ArrayList<>(model.topLevelBones());
+        for (int i = 0; i < bones.size(); i++) {
+            GeoBone bone = bones.get(i);
+            byName.put(bone.getName(), bone);
+            bones.addAll(bone.getChildBones());
+        }
+        return bones.toArray(new GeoBone[0]);
+    }
+
+    /** Frames and shells snapshot a settled pose. Modules and parachutes snapshot the original bake. */
+    static float[][] capturePose(GeoBone[] bones) {
+        float[][] pose = new float[bones.length][];
+        for (int i = 0; i < bones.length; i++) pose[i] = capturePose(bones[i]);
+        return pose;
+    }
+
+    static void restorePose(GeoBone[] bones, float[][] pose) {
+        for (int i = 0; i < bones.length; i++) restore(bones[i], pose[i]);
+    }
+
+    static float[] capturePose(GeoBone bone) {
+        return new float[]{bone.getRotX(), bone.getRotY(), bone.getRotZ(), bone.getPosX(), bone.getPosY(), bone.getPosZ(),
+                bone.getScaleX(), bone.getScaleY(), bone.getScaleZ()};
+    }
+
+    static void restore(GeoBone bone, float[] pose) {
+        bone.updateRotation(pose[0], pose[1], pose[2]);
+        bone.updatePosition(pose[3], pose[4], pose[5]);
+        bone.updateScale(pose[6], pose[7], pose[8]);
+    }
+
+    static double clipTick(Animation clip, double tick) {
+        double length = clip.length();
+        return clip.loopType() == Animation.LoopType.LOOP ? ((tick % length) + length) % length : Mth.clamp(tick, 0, length);
+    }
+
+    /** Rotations are relative to the rest pose. Position and scale channels give absolute values. */
+    static void applyTrack(GeoBone b, float[] p, BoneAnimation track, double tick) {
+        var rot = track.rotationKeyFrames();
+        if (!rot.xKeyframes().isEmpty()) b.setRotX((float) value(rot.xKeyframes(), tick, true, Direction.Axis.X) + p[0]);
+        if (!rot.yKeyframes().isEmpty()) b.setRotY((float) value(rot.yKeyframes(), tick, true, Direction.Axis.Y) + p[1]);
+        if (!rot.zKeyframes().isEmpty()) b.setRotZ((float) value(rot.zKeyframes(), tick, true, Direction.Axis.Z) + p[2]);
+        var pos = track.positionKeyFrames();
+        if (!pos.xKeyframes().isEmpty()) b.setPosX((float) value(pos.xKeyframes(), tick, false, Direction.Axis.X));
+        if (!pos.yKeyframes().isEmpty()) b.setPosY((float) value(pos.yKeyframes(), tick, false, Direction.Axis.Y));
+        if (!pos.zKeyframes().isEmpty()) b.setPosZ((float) value(pos.zKeyframes(), tick, false, Direction.Axis.Z));
+        var scale = track.scaleKeyFrames();
+        if (!scale.xKeyframes().isEmpty()) b.setScaleX((float) value(scale.xKeyframes(), tick, false, Direction.Axis.X));
+        if (!scale.yKeyframes().isEmpty()) b.setScaleY((float) value(scale.yKeyframes(), tick, false, Direction.Axis.Y));
+        if (!scale.zKeyframes().isEmpty()) b.setScaleZ((float) value(scale.zKeyframes(), tick, false, Direction.Axis.Z));
     }
 
     /**
@@ -408,7 +433,7 @@ final class ModuleLayer {
         boolean far = !lessonFlight && m.distanceToSqr(cam) > ModuleMotion.NEAR * ModuleMotion.NEAR;
         ModuleMotion.Pose p = ModuleMotion.pose(m, fit.slot(), fit.module(), now, m.view.still || far);
         l.pose(p.clip(), p.tick());
-        // the first three modules keep their own hand-worked motion
+        // The drill and jump jets add motion outside their baked clips.
         if (fit.module() == MechaModule.DRILL) {
             l.model.getBone("bit").ifPresent(bit -> bit.setRotZ(HopperClient.drillAngle(m, partialTick)));
             l.touched();
@@ -427,7 +452,7 @@ final class ModuleLayer {
         gripPose = null;
         walk(renderer, pose, fit.mount(), vc, l, p.lit(), lamps, light, overlay);
         muzzleOf = null;
-        if (gripPose != null && fit.module() == MechaModule.MANIPULATOR_HAND) heldItem(m, fit, l, light, buffers);
+        if (gripPose != null && fit.module() == MechaModule.MANIPULATOR_HAND) heldItem(m, l, light, buffers);
         if (fit.module() == MechaModule.GRAPPLE_HOOK) grapple(renderer, pose, m, fit, vc, now, light, overlay, cam);
     }
 
@@ -506,18 +531,21 @@ final class ModuleLayer {
         side.normalize(0.025f);
         Vector3f up = new Vector3f(side).cross(d).normalize(0.025f);
         PoseStack.Pose last = pose.last();
-        for (Vector3f w : new Vector3f[]{side, up}) {
-            quad(vc, last, a.x - w.x, a.y - w.y, a.z - w.z, a.x + w.x, a.y + w.y, a.z + w.z, b.x + w.x, b.y + w.y, b.z + w.z,
-                    b.x - w.x, b.y - w.y, b.z - w.z, l, light, overlay);
-        }
+        ribbon(vc, last, a, b, side, l, light, overlay);
+        ribbon(vc, last, a, b, up, l, light, overlay);
     }
 
-    private static void quad(VertexConsumer vc, PoseStack.Pose p, float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2,
-                             float x3, float y3, float z3, Loaded l, int light, int overlay) {
-        float[][] v = {{x0, y0, z0}, {x1, y1, z1}, {x2, y2, z2}, {x3, y3, z3}};
-        for (float[] q : v) {
-            vc.addVertex(p, q[0], q[1], q[2]).setColor(0xFFFFFFFF).setUv(l.lineU, l.lineV).setOverlay(overlay).setLight(light).setNormal(p, 0, 1, 0);
-        }
+    private static void ribbon(VertexConsumer vc, PoseStack.Pose pose, Vector3f a, Vector3f b, Vector3f width,
+                               Loaded module, int light, int overlay) {
+        lineVertex(vc, pose, a.x - width.x, a.y - width.y, a.z - width.z, module, light, overlay);
+        lineVertex(vc, pose, a.x + width.x, a.y + width.y, a.z + width.z, module, light, overlay);
+        lineVertex(vc, pose, b.x + width.x, b.y + width.y, b.z + width.z, module, light, overlay);
+        lineVertex(vc, pose, b.x - width.x, b.y - width.y, b.z - width.z, module, light, overlay);
+    }
+
+    private static void lineVertex(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, Loaded module, int light, int overlay) {
+        vc.addVertex(pose, x, y, z).setColor(0xFFFFFFFF).setUv(module.lineU, module.lineV)
+                .setOverlay(overlay).setLight(light).setNormal(pose, 0, 1, 0);
     }
 
     /**
@@ -525,7 +553,7 @@ final class ModuleLayer {
      * frame (about twice a player's hand; the hand uses that item like a hand would), standing out of the claw along the forearm, lit like the
      * machine. Nothing is drawn for an empty hand.
      */
-    private static void heldItem(MechaEntity m, Fit fit, Loaded l, int light, MultiBufferSource buffers) {
+    private static void heldItem(MechaEntity m, Loaded l, int light, MultiBufferSource buffers) {
         if (!(m.getFirstPassenger() instanceof net.minecraft.world.entity.player.Player pilot)) return;
         net.minecraft.world.item.ItemStack stack = pilot.getMainHandItem();
         if (stack.isEmpty()) return;

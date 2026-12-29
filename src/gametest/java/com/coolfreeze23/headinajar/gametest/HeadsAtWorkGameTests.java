@@ -1,6 +1,5 @@
 package com.coolfreeze23.headinajar.gametest;
 
-import com.coolfreeze23.headinajar.Config;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity;
 import com.coolfreeze23.headinajar.block.DeskIndex;
@@ -33,7 +32,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -52,19 +50,13 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Heads at work (0.6.1): lunch, the bell, desk jobs, morale's work, Lookouts and the comparator, the Living Library. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
+/** Lunch, the bell, desk jobs, morale, Lookouts, comparator output and the Living Library. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HeadsAtWorkGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
-    }
 
     private static ItemStack jarredHead(GameTestHelper h, EntityType<? extends Mob> type, VillagerProfession job) {
         Mob mob = h.spawn(type, FLOOR.above(4));
@@ -118,7 +110,7 @@ public class HeadsAtWorkGameTests {
         return n;
     }
 
-    // --- lunch --------------------------------------------------------------------------------------------------------
+    // Lunch
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void aTrophyNeverWorksItsDesk(GameTestHelper h) {
@@ -133,7 +125,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aBucketFillsTheBowlAndHires(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity cow = plinth(h, FLOOR, EntityType.COW);
         h.assertTrue(cow.staff() == null || !cow.staff().staff(), "the head was staff before lunch");
         useOn(h, p, cow, new ItemStack(ModFluids.BROTH.bucket.get()));
@@ -142,7 +134,7 @@ public class HeadsAtWorkGameTests {
         StaffFile f = cow.staff();
         h.assertTrue(f != null && f.staff() && p.getUUID().equals(f.employer), "lunch did not hire the head with its feeder as employer");
         h.assertValueEqual(f.history.get(f.history.size() - 1).k(), "lunch", "the history line");
-        h.assertTrue(SawTableGameTests.earned(h, p, "lunch_is_served"), "Lunch Is Served was not earned");
+        h.assertTrue(TestPlayers.earned(h, p, "lunch_is_served"), "Lunch Is Served was not earned");
         h.assertTrue(DeskIndex.all(h.getLevel(), "cow").contains(cow.getBlockPos()), "a fed cow head is not in the desk index");
         useOn(h, p, cow, new ItemStack(ModFluids.BROTH.bucket.get()));
         h.assertValueEqual(Refusals.lastDelivered(p), "desk.bowl_full", "a second bucket");
@@ -169,20 +161,20 @@ public class HeadsAtWorkGameTests {
         IFluidHandler side = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.NORTH);
         h.assertTrue(side != null && side.fill(broth, IFluidHandler.FluidAction.EXECUTE) == 0, "a pipe fed a trophy");
         h.assertTrue(level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP) == null, "the bowl takes pipes from the top");
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         StaffFile f = Staff.create(level.getServer(), level, EntityType.COW);
         f.morale = 50;
         Staff.employ(f, p);
         cow.setStaff(f);
         h.assertValueEqual(side.fill(broth, IFluidHandler.FluidAction.EXECUTE), 500, "a pipe into a staff head's bowl");
         h.assertValueEqual(side.fill(new FluidStack(Blocks.WATER.defaultBlockState().getFluidState().getType(), 100), IFluidHandler.FluidAction.EXECUTE), 0, "water by pipe");
-        h.assertValueEqual(cow.bowl, 500, "the bowl");
+        h.assertValueEqual(cow.bowl, 500, "Broth left in the staff bowl after the pipe tried to add water");
         done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void aBucketIsThreeDaysOfLunch(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity sheep = fed(h, p, FLOOR, EntityType.SHEEP);
         int passes = 72_000 / DeskJobs.PASS;
         for (int i = 0; i < passes - 1; i++) DeskJobs.runPass(h.getLevel(), sheep);
@@ -195,7 +187,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theBowlIsKeptInTheItem(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         cow.setBowl(500);
         cow.libraryDay = 3;
@@ -203,15 +195,16 @@ public class HeadsAtWorkGameTests {
         JarredHeadBlockEntity again = plinth(h, FLOOR.east(2), item);
         h.assertValueEqual(again.bowl, 500, "the bowl after breaking and placing");
         h.assertValueEqual(again.libraryDay, 3L, "the day it last gave blood");
-        h.assertTrue(again.staff() != null && again.staff().staff(), "the file");
+        h.assertTrue(again.staff() != null && again.staff().staff(),
+                "The head lost its staff status when broken and placed again");
         done(h, p);
     }
 
-    // --- the order of things used on a head ---------------------------------------------------------------------------
+    // The order of things used on a head
 
     @GameTest(template = "platform")
     public static void aGlassBottleOnASquidIsInkNotAWrongWage(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity squid = fed(h, p, FLOOR, EntityType.SQUID);
         useOn(h, p, squid, new ItemStack(Items.GLASS_BOTTLE));
         h.assertValueEqual(count(p, Items.INK_SAC), 1, "ink sacs");
@@ -225,7 +218,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aDeskItemOnAnUnfedHeadSaysWhy(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity sheep = plinth(h, FLOOR, EntityType.SHEEP);
         useOn(h, p, sheep, new ItemStack(Items.SHEARS));
         h.assertValueEqual(Refusals.lastDelivered(p), "desk.unfed", "shears on an unfed sheep head");
@@ -234,7 +227,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theSheepGivesWoolOnceADayAndTakesDye(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity sheep = fed(h, p, FLOOR, EntityType.SHEEP);
         useOn(h, p, sheep, new ItemStack(Items.SHEARS));
         h.assertTrue(sheep.record().getBoolean("Sheared"), "not shorn");
@@ -249,7 +242,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theMooshroomGivesStewOnceADay(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity moo = fed(h, p, FLOOR, EntityType.MOOSHROOM);
         useOn(h, p, moo, new ItemStack(Items.BOWL));
         h.assertTrue(p.getMainHandItem().is(Items.MUSHROOM_STEW) || count(p, Items.MUSHROOM_STEW) == 1, "no stew");
@@ -262,7 +255,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aFedVillagerReadsItsBestOfferAndStillTrades(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity v = plinth(h, FLOOR, jarredHead(h, EntityType.VILLAGER, VillagerProfession.FARMER));
         useOn(h, p, v, new ItemStack(ModFluids.BROTH.bucket.get()));
         h.assertTrue(v.staff() != null && v.staff().staff(), "lunch did not hire the villager head");
@@ -275,11 +268,11 @@ public class HeadsAtWorkGameTests {
         done(h, p);
     }
 
-    // --- the bell -------------------------------------------------------------------------------------------------------
+    // The bell
 
     @GameTest(template = "platform", timeoutTicks = 400)
     public static void aRingSaysALineAndNeverTheSameTwice(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity cow = plinth(h, FLOOR, EntityType.COW);
         int[] last = {0};
         for (int i = 0; i < 10; i++) {
@@ -303,7 +296,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aBigHeadInABigJarFirstSaysItIsASnugFit(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         // a ghast in an Executive Jar, a warden in a Reinforced one: the first ring, ever, is the snug fit; then bell lines
         Mob ghastMob = h.spawn(EntityType.GHAST, FLOOR.above(4));
         JarredHeadBlockEntity ghast = plinth(h, FLOOR, JarredHeadItem.of(ghastMob, new ItemStack(ModRegistry.EXECUTIVE_JAR.get())));
@@ -346,7 +339,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theGoatGivesTwoHornsEver(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity goat = fed(h, p, FLOOR, EntityType.GOAT);
         goat.rungAt = Long.MIN_VALUE / 2;
         useOn(h, p, goat, ItemStack.EMPTY);
@@ -360,11 +353,11 @@ public class HeadsAtWorkGameTests {
         done(h, p);
     }
 
-    // --- desk jobs on the pass and at dawn -----------------------------------------------------------------------------
+    // Desk jobs on the pass and at dawn
 
     @GameTest(template = "platform")
     public static void theBlazeSmeltsAQuarterFasterOncePerFurnace(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity a = fed(h, p, FLOOR, EntityType.BLAZE);
         JarredHeadBlockEntity b = fed(h, p, FLOOR.east(2), EntityType.BLAZE);
         h.setBlock(FLOOR.east(), Blocks.FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT, true));
@@ -379,7 +372,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theGhastCriesATearAtDawn(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity ghast = fed(h, p, FLOOR, EntityType.GHAST);
         DeskJobs.dawn(h.getLevel(), ghast.getBlockPos(), ghast, ghast.staff());
         h.assertValueEqual(dropped(h, FLOOR, Items.GHAST_TEAR), 1, "tears at the first dawn");
@@ -392,7 +385,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theChickenLaysAFeatherAtDawn(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(2));
         JarredHeadBlockEntity chicken = fed(h, p, FLOOR, EntityType.CHICKEN);
         DeskJobs.dawn(h.getLevel(), chicken.getBlockPos(), chicken, chicken.staff());
         h.assertValueEqual(dropped(h, FLOOR, Items.FEATHER), 1, "feathers");
@@ -401,7 +394,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void thePiglinTurnsOnlyOffANetherFloor(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         h.setBlock(FLOOR.east(2).below(), Blocks.NETHERRACK);
         JarredHeadBlockEntity loose = fed(h, p, FLOOR, EntityType.PIGLIN);
         JarredHeadBlockEntity safe = fed(h, p, FLOOR.east(2), EntityType.PIGLIN);
@@ -418,7 +411,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 300)
     public static void thePiglinBartersAGoldIngot(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         h.setBlock(FLOOR.below(), Blocks.NETHERRACK);
         JarredHeadBlockEntity piglin = fed(h, p, FLOOR, EntityType.PIGLIN);
         useOn(h, p, piglin, new ItemStack(Items.GOLD_INGOT, 2));
@@ -434,7 +427,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theAllayTakesAnItemAndCallsItIntoAChest(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity allay = fed(h, p, FLOOR, EntityType.ALLAY);
         useOn(h, p, allay, new ItemStack(Items.DIAMOND));
         h.assertTrue(DeskJobs.allayItem(h.getLevel(), allay).is(Items.DIAMOND), "the allay does not hold the diamond");
@@ -448,7 +441,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theEvokerTurnsABlueSheepRed(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity evoker = fed(h, p, FLOOR, EntityType.EVOKER);
         Sheep sheep = h.spawn(EntityType.SHEEP, FLOOR.east(3));
         sheep.setNoAi(true);
@@ -460,7 +453,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theCowMakesTheArraysBrothLast(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         fed(h, p, FLOOR.east(3), EntityType.COW);
         h.assertTrue(DeskJobs.cowNear(h.getLevel(), h.absolutePos(FLOOR)), "a fed cow head 3 blocks off is not near");
         h.assertTrue(!DeskJobs.cowNear(h.getLevel(), h.absolutePos(FLOOR).west(9)), "a fed cow head reaches 12 blocks");
@@ -469,7 +462,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theSnifferFindsSomethingOnDirt(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         h.setBlock(FLOOR.below(), Blocks.DIRT);
         JarredHeadBlockEntity sniffer = fed(h, p, FLOOR, EntityType.SNIFFER);
         DeskJobs.dawn(h.getLevel(), sniffer.getBlockPos(), sniffer, sniffer.staff());
@@ -477,11 +470,11 @@ public class HeadsAtWorkGameTests {
         done(h, p);
     }
 
-    // --- morale's work ------------------------------------------------------------------------------------------------
+    // Morale's work
 
     @GameTest(template = "platform")
     public static void moraleMovesAtDawnForLunch(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         StaffFile f = cow.staff();
         f.morale = 58;
@@ -502,7 +495,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aCakeOnceADay(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         cow.staff().morale = 30;
         useOn(h, p, cow, new ItemStack(Items.CAKE));
@@ -518,7 +511,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void rivalsAndColleaguesAtDawn(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         plinth(h, FLOOR.east(3), EntityType.PIG);
         cow.staff().morale = 70;
@@ -528,7 +521,7 @@ public class HeadsAtWorkGameTests {
         done(h, p);
     }
 
-    // --- Lookouts and the comparator ------------------------------------------------------------------------------------
+    // Lookouts and the comparator
 
     private static TurretPedestalBlockEntity turret(GameTestHelper h, ServerPlayer p, EntityType<? extends Mob> head) {
         h.setBlock(FLOOR, ModRegistry.TURRET_PEDESTAL.get());
@@ -540,7 +533,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aCowHeadFitsAsALookout(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.COW);
         h.assertTrue(t.headInfo().type() == EntityType.COW && t.lookout(), "the cow head was not fitted as a Lookout");
         h.assertTrue(Warnings.delivered(p).contains("turret.lookout"), "no Lookout warning");
@@ -549,7 +542,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 200)
     public static void theLookoutAlarmsGlowsAndDrivesAComparator(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(5));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.COW);
         var husk = h.spawn(EntityType.HUSK, FLOOR.east(4));
         husk.setNoAi(true);
@@ -569,7 +562,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform", timeoutTicks = 100)
     public static void anAttackingTurretDrivesTheComparatorToo(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(5));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(5));
         TurretPedestalBlockEntity t = turret(h, p, EntityType.ZOMBIE);
         var husk = h.spawn(EntityType.HUSK, FLOOR.east(1));
         husk.setNoAi(true);
@@ -579,11 +572,11 @@ public class HeadsAtWorkGameTests {
         });
     }
 
-    // --- the Living Library ------------------------------------------------------------------------------------------------
+    // The Living Library
 
     @GameTest(template = "platform")
     public static void aHeadGivesBloodOnceADay(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         int morale = cow.staff().morale;
         ItemStack syringe = new ItemStack(ModRegistry.PRECISION_SYRINGE.get());
@@ -607,7 +600,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theRightToolForEachHead(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity warden = plinth(h, FLOOR, EntityType.WARDEN);
         int before = HeadDonor.drawn().size();
         int refused = HeadDonor.TOOLS_REFUSED;
@@ -627,8 +620,8 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aStrangerCannotBleedOrTakeSomeonesStaff(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
-        ServerPlayer stranger = player(h, FLOOR.south(4));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
+        ServerPlayer stranger = TestPlayers.protectedPlayer(h, FLOOR.south(4));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         useOn(h, stranger, cow, new ItemStack(ModRegistry.PRECISION_SYRINGE.get()));
         h.assertValueEqual(Refusals.lastDelivered(stranger), "staff.not_yours", "a stranger's draw");
@@ -639,7 +632,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void theBoardGivesThroughTheArray(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         h.setBlock(FLOOR, ModRegistry.CEREBRAL_ARRAY.get().defaultBlockState());
         var array = (CerebralArrayBlockEntity) h.getBlockEntity(FLOOR);
         for (int i = 0; i < 3; i++) array.items().setStackInSlot(i, jarredHead(h, EntityType.ZOMBIE, null));
@@ -656,7 +649,7 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void aLeechJarBesideAPlinthDrawsItOnceADayAndStillFarms(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         h.setBlock(FLOOR.east(), ModRegistry.LEECH_JAR.get());
         var jar = (LeechJarBlockEntity) h.getBlockEntity(FLOOR.east());
@@ -671,18 +664,18 @@ public class HeadsAtWorkGameTests {
 
     @GameTest(template = "platform")
     public static void bloodBankAfterSevenDays(GameTestHelper h) {
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cow = fed(h, p, FLOOR, EntityType.COW);
         cow.libraryDays = HeadDonor.BANK - 1;
         useOn(h, p, cow, new ItemStack(ModRegistry.PRECISION_SYRINGE.get()));
-        h.assertTrue(SawTableGameTests.earned(h, p, "blood_bank"), "Blood Bank was not earned on the seventh day");
+        h.assertTrue(TestPlayers.earned(h, p, "blood_bank"), "Blood Bank was not earned on the seventh day");
         done(h, p);
     }
 
     @GameTest(template = "platform", timeoutTicks = 120)
     public static void aPhantomAndACreeperMeetAFedCatHead(GameTestHelper h) {
         // loads both creatures with their head-at-work goals (the phantom's mixin, the creeper's flight) and ticks them
-        ServerPlayer p = player(h, FLOOR.south(3));
+        ServerPlayer p = TestPlayers.protectedPlayer(h, FLOOR.south(3));
         JarredHeadBlockEntity cat = fed(h, p, FLOOR, EntityType.CAT);
         p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         h.assertTrue(DeskIndex.near(h.getLevel(), "cat", Vec3.atCenterOf(cat.getBlockPos()), DeskJobs.CAT_CREEPERS) != null, "the fed cat head is not indexed");

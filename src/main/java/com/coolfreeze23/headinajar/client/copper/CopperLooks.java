@@ -27,10 +27,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The copper workforce's furniture, drawn (0.8.4): the marked statues ({@link StatueLooks}), the Archive's shelves
- * ({@link ShelfLooks}) and the Records Clerk's internal post ({@link ClerkPost}). One world pass after the block
- * entities, one tick, and the client's copy of the marks kept to what this game can see: a chunk's marks go with the
- * chunk, and all of them with the level or the connection.
+ * Maintains the loaded chunks' copper marks for {@link StatueLooks}, {@link ShelfLooks} and
+ * {@link ClerkPost}. Draw them after block entities. Forget marks on chunk unload, world change or
+ * disconnect.
  */
 public final class CopperLooks {
     /** Statues dressed within this (blocks). */
@@ -119,14 +118,15 @@ public final class CopperLooks {
         Set<BlockPos> clocks = new HashSet<>();
         for (CopperMarks.Mark mark : CopperMarks.all()) {
             BlockPos pos = mark.pos();
-            if (CopperMarks.weekOf(mark) >= 0 && clocks.add(mark.link()) && mark.link().distToCenterSqr(cam) < STATUES * STATUES
+            boolean mascot = CopperMarks.weekOf(mark) >= 0;
+            if (mascot && clocks.add(mark.link()) && mark.link().distToCenterSqr(cam) < STATUES * STATUES
                     && level.isLoaded(mark.link())) {
                 StatueLooks.clockCard(pose, buffers, level, cam, mark);
             }
             if (pos.distToCenterSqr(cam) > STATUES * STATUES || !level.isLoaded(pos)) continue;
             // the bunting reaches from the statue to its clock, so a Mascot is kept while either is in sight
             AABB box = new AABB(pos).inflate(0.1);
-            if (CopperMarks.weekOf(mark) >= 0) box = box.minmax(new AABB(mark.link()));
+            if (mascot) box = box.minmax(new AABB(mark.link()));
             if (event.getFrustum() != null && !event.getFrustum().isVisible(box)) continue;
             StatueLooks.draw(pose, buffers, level, cam, mark, now);
         }

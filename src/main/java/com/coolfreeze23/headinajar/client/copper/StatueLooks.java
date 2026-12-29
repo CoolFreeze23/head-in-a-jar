@@ -25,17 +25,9 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * The statues the server has marked ({@link CopperMarks}), dressed (17 The Badge Stays On, 19 Week Dressing). The
- * supplier's statue renderer takes no layer, so this is our own world pass over its block: the statue's frame (its
- * block turned by its facing), then each pose's body or head frame ({@link LookFrames#frame}), then the look's bones.
- * <ul>
- * <li>A retiree keeps its lanyard (in its employer's colour), its card by grade with the face in that colour, the
- * RETIRED ribbon, a Team Lead's tie, and its eyes closed: two lids from the statue's own sheet for its stage.</li>
- * <li>The Mascot wears its week (the pose the Time Clock read at dawn): Crunch (running) a sweatband; Wellness
- * (sitting) a towel; Celebration (star) a party hat and a line of bunting from its raised hand (its antenna, if it
- * has been turned since) to the Clock's awning; business as usual (standing) nothing. The Clock it belongs to hangs
- * the week's card on its flank.</li>
- * </ul>
+ * Draws retirement badges, closed eyelids and weekly mascot accessories for statues in
+ * {@link CopperMarks}. The statue renderer has no layer hook. Apply block facing, then the body or head
+ * frame from {@link LookFrames#frame}. The clock displays the matching week card.
  */
 final class StatueLooks {
     static final LookPiece RETIREE = new LookPiece("retiree"), MASCOT = new LookPiece("mascot");
@@ -262,8 +254,8 @@ final class StatueLooks {
 
     /** A quad of one texel of a 64 x 64 entity sheet (its centre, so it is one flat colour), facing -z. */
     private static void texel(VertexConsumer v, PoseStack.Pose m, float x0, float y0, float x1, float y1, float z, float[] at, int light) {
-        float u = (at[0] + 0.5f) / 64, w = (at[1] + 0.5f) / 64;
-        quad(v, m, x0, y0, x1, y1, z, new float[]{u * 64, w * 64, u * 64, w * 64}, 64, -1, light);
+        float u = at[0] + 0.5f, w = at[1] + 0.5f;
+        quad(v, m, x0, y0, x1, y1, z, new float[]{u, w, u, w}, 64, -1, light);
     }
 
     private static void vertex(VertexConsumer v, PoseStack.Pose m, float x, float y, float z, float u, float vv, int argb, int light) {

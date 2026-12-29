@@ -2,6 +2,7 @@ package com.coolfreeze23.headinajar.staff.work.jobs;
 
 import com.coolfreeze23.headinajar.item.ClipboardItem;
 import com.coolfreeze23.headinajar.item.JobCardItem;
+import com.coolfreeze23.headinajar.staff.work.WorkRules;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
@@ -39,7 +40,7 @@ public final class JobEvents {
     /** Staff walk on farmland as if sneaking. */
     @SubscribeEvent
     public static void trample(BlockEvent.FarmlandTrampleEvent event) {
-        if (Workforce.isWorker(event.getEntity())) event.setCanceled(true);
+        WorkRules.trample(event);
     }
 
     @SubscribeEvent

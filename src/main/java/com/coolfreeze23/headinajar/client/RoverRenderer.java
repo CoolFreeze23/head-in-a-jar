@@ -27,18 +27,14 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.util.RenderUtil;
 
-import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * An animated Utility Shell drawn by GeckoLib from its own model: the Rover on the wheeled skeleton (castors spun,
- * steered and riding the ground by the same code as the Wheelhouse's wheels) and the Spider Walker on the multi-leg one
- * (its eight legs on the ground under them by the same code as the Skitter's, its nozzle aimed at the web). The real
- * jar and the rider's head are drawn by the jar's own code at {@code jar_anchor} (and, for the moment the get-off clip
- * hops it off, the jar of the one who just left), the lamps lit through the glow mask. The Lunk is drawn the same way
- * from its own model and sheet (its webcam takes the rider's look; it holds the jar in its fists while it sets it down).
+ * Draws the Rover, Spider Walker and Lunk. Share wheel and leg corrections with their mecha
+ * counterparts. Attach the rider's jar to {@code jar_anchor} and retain the last pilot during the
+ * dismount animation.
  */
 public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
     static final Map<ShellEntity.Kind, Model> MODELS = new java.util.EnumMap<>(ShellEntity.Kind.class);
@@ -106,7 +102,7 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
 
         Model(ShellEntity.Kind kind) {
             this.kind = kind;
-            String id = kind.name().toLowerCase(java.util.Locale.ROOT);
+            String id = MechaDents.shellId(kind);
             geo = HeadInAJar.id("geo/entity/shell/" + id + ".geo.json");
             texture = HeadInAJar.id("textures/entity/shell/" + id + ".png");
             animation = HeadInAJar.id("animations/entity/shell/" + id + ".animation.json");
@@ -149,16 +145,7 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             BakedGeoModel baked = getBakedModel(geo);
             if (baked != bonesOf) {
                 bonesOf = baked;
-                byName.clear();
-                java.util.List<GeoBone> list = new java.util.ArrayList<>();
-                ArrayDeque<GeoBone> todo = new ArrayDeque<>(baked.topLevelBones());
-                while (!todo.isEmpty()) {
-                    GeoBone b = todo.poll();
-                    byName.put(b.getName(), b);
-                    list.add(b);
-                    todo.addAll(b.getChildBones());
-                }
-                all = list.toArray(new GeoBone[0]);
+                all = ModuleLayer.indexBones(baked, byName);
                 stillPose = null;
                 bonesStill = false;
                 for (String n : tracked) if (byName.containsKey(n)) byName.get(n).setTrackingMatrices(true);
@@ -176,12 +163,7 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             boolean still = still(s, s.level().getGameTime() + partialTick);
             if (still && stillPose != null) {
                 if (!bonesStill) {
-                    for (int i = 0; i < all.length; i++) {
-                        float[] p = stillPose[i];
-                        all[i].updateRotation(p[0], p[1], p[2]);
-                        all[i].updatePosition(p[3], p[4], p[5]);
-                        all[i].updateScale(p[6], p[7], p[8]);
-                    }
+                    ModuleLayer.restorePose(all, stillPose);
                     bonesStill = true;
                 }
                 return;
@@ -191,12 +173,7 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             if (!still) {
                 stillFrames = 0;
             } else if (++stillFrames > 10) {
-                float[][] pose = new float[all.length][];
-                for (int i = 0; i < all.length; i++) {
-                    GeoBone b = all[i];
-                    pose[i] = new float[]{b.getRotX(), b.getRotY(), b.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ(), b.getScaleX(), b.getScaleY(), b.getScaleZ()};
-                }
-                stillPose = pose;
+                stillPose = ModuleLayer.capturePose(all);
             }
         }
 
@@ -255,11 +232,11 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             }
             LegBones.feet(spec, this::cached, st.clip);
             double x = Mth.lerp(partial, s.xo, s.getX()), y = Mth.lerp(partial, s.yo, s.getY()), z = Mth.lerp(partial, s.zo, s.getZ());
-            float yawNow = Mth.rotLerp(partial, s.yBodyRotO, s.yBodyRot);
+            float bodyYaw = Mth.rotLerp(partial, s.yBodyRotO, s.yBodyRot);
             // up a wall it turns onto the face (front up, belly to it), as the Skitter does, about its middle
             double turned = v.striding ? v.climb.turned(now, com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.WALL_TURN) : 0;
             int down = com.coolfreeze23.headinajar.mecha.ProceduralLegs.update(com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.RIG, st,
-                    s.level(), x, y, z, yawNow, now, v.climb.face, v.climb.turningFace(), turned, v.striding && s.isAlive(), RoverAnimation.flat(s), st.clip);
+                    s.level(), x, y, z, bodyYaw, now, v.climb.face, v.climb.turningFace(), turned, v.striding && s.isAlive(), RoverAnimation.flat(s), st.clip);
             LegBones.stride(spec, st, this::cached, rawPitch, rawRoll, rawY);
             double ts = com.coolfreeze23.headinajar.mecha.ProceduralLegs.turned(st);
             if (ts > 0) {
@@ -277,7 +254,6 @@ public class RoverRenderer extends GeoEntityRenderer<ShellEntity> {
             // the nozzle takes the aim at the web while it spits (or coughs), else the rider's look, a little
             float yaw = 0, pitch = 0;
             long web = s.webAt();
-            float bodyYaw = Mth.rotLerp(partial, s.yBodyRotO, s.yBodyRot);
             if (web >= 0 && now - web / 2 < 22 && (web & 1) == 0) {
                 var at = s.webTarget();
                 double[] w = com.coolfreeze23.headinajar.mecha.Legs.world(x, z, bodyYaw, 0, -9);

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Your living $(l:headinajar:staffing/grades)Team Lead$(/l)$(br2)Main hand, Surgical Saw. Off hand, an empty jar big enough for the head. Use the saw.$(br2)No half-health rule. The candidate agreed. Slimes go whole."
+      "text": "Your living $(l:headinajar:staffing/grades)Team Lead$(/l)$(br2)Main hand, Surgical Saw. Off hand, an empty jar big enough for the head. Use the saw.$(br2)No need to injure the candidate. They agreed. Slimes go whole."
     },
     {
       "type": "patchouli:text",

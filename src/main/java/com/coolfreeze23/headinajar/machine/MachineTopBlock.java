@@ -24,10 +24,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The upper cell of a tall machine ({@code headinajar:machine_top}): no item, no block entity; it draws the machine's upper half (lit as its own cell). Its
- * shape is the machine's upper body; a click on it is a click on the machine; breaking it breaks the machine (which
- * drops, as a door's upper half does); hoppers, pipes and cables that meet it reach the machine (the capabilities are
- * forwarded in the registry). With no tall machine below, it is nothing and goes away.
+ * The upper cell of a tall machine provides independent lighting and collision. It forwards clicks and breaks to
+ * the base. The registry forwards automation capabilities there too. The top has no item or block entity and
+ * disappears if it loses its base.
  */
 public class MachineTopBlock extends Block {
     public static final MapCodec<MachineTopBlock> CODEC = simpleCodec(MachineTopBlock::new);
@@ -36,21 +35,20 @@ public class MachineTopBlock extends Block {
             net.minecraft.world.level.block.state.properties.EnumProperty.create("machine", Kind.class);
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING =
             net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
-    /** A level the upper half shows (the Mixer's saline above its counter). */
     /** The upper half's level (saline, broth: 0-4; a serum's colour: 0-7), named for the first machine that had one. */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty SALINE =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("saline", 0, 7);
     /** The lamp, for a machine whose lens stands in the upper half (the Cradle's headrest, the Printer's marquee). */
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<MachineLamp> LAMP = MachineLamp.LAMP;
-    /** The Gene Splicer's stability sight glass on its arm. */
+    /** Shared display value for the Gene Splicer's stability gauge and the Injection Rig's counter. */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty STAB = net.minecraft.world.level.block.state.properties.IntegerProperty.create("stab", 0, 2);
 
-    /** The machines with a top cell. Saved by name: add new ones anywhere. */
     /** The machine a click at {@code pos} is for: the machine below when {@code pos} is a top cell, else {@code pos}. */
-    public static net.minecraft.core.BlockPos machineAt(net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+    public static BlockPos machineAt(BlockGetter level, BlockPos pos) {
         return level.getBlockState(pos).getBlock() instanceof MachineTopBlock ? pos.below() : pos;
     }
 
+    /** Machine types with a top cell. Their serialized names are part of the save format. */
     public enum Kind implements net.minecraft.util.StringRepresentable {
         NONE, GALVANIC_PILE, SALINE_MIXER, CENTRIFUGE, LIFE_SUPPORT_CRADLE, BODY_PRINTER, GENE_SPLICER,
         CEREBRAL_ARRAY, DNA_SEQUENCER, INJECTION_RIG, TESLA_NODE, CHARGING_DOCK,

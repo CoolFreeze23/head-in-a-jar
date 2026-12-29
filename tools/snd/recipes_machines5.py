@@ -23,7 +23,7 @@ pre-roll). Takes differ by construction (a per-take table of frequencies, decays
 import numpy as np
 from nsynth import *
 from recipes_machines import small_tick
-from recipes_machines2 import env_seg, release, smooth, knock, brass_ring
+from recipes_machines2 import release, smooth, knock, brass_ring
 
 T = TICK
 

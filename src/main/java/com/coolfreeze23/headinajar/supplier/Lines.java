@@ -15,6 +15,7 @@ public final class Lines {
 
     public static MutableComponent of(String key, Object... args) {
         Language language = Language.getInstance();
-        return language.has(key) ? Component.translatableWithFallback(key, language.getOrDefault(key), args) : Component.translatable(key, args);
+        if (!language.has(key)) return Component.translatable(key, args);
+        return Component.translatableWithFallback(key, language.getOrDefault(key), args);
     }
 }

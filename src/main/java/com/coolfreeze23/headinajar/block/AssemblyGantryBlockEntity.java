@@ -23,7 +23,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -47,12 +46,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The Assembly Gantry: put a frame and modules in, press Assemble (10 kFE) and the arm builds the mecha on the
- * turntable over the pedestal. The arm stands off, the frame stands on the deck 10 ticks after the press and plays its
- * own build while the arm welds each module home and the turntable turns it, then turns it to face its owner. Boarding
- * cuts the build short (the arm folds home). Disassemble takes the arm 60 ticks; Repair spends Mecha Plating (20 HP
- * each) and tops the battery up at once, then the arm makes a weld pass while the charge lead runs from the reel. A
- * mecha standing on the pad charges from the Gantry's buffer.
+ * The Gantry spends 10 kFE to assemble a frame and its modules. The arm moves clear before the frame appears on
+ * the turntable. The table turns each module toward the welder, then faces the finished frame toward its owner.
+ * Boarding ends the animation early.
+ * <p>Disassembly returns the parts when the arm finishes. Repair spends plating and transfers available charge
+ * immediately, before the weld animation. A parked mecha also draws power from the Gantry between jobs.
  */
 public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvider, HasItems, KitMachine, software.bernie.geckolib.animatable.GeoBlockEntity {
     public static final int SLOT_FRAME = 0, SLOT_PLATING = 1, FIRST_MODULE = 2, MODULE_SLOTS = MechaFrame.maxSlots();
@@ -91,7 +89,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
-            if (slot == SLOT_FRAME || slot >= FIRST_MODULE && slot < FIRST_MODULE + 3) kit.sync();
+            if (slot == SLOT_FRAME || slot >= FIRST_MODULE && slot < FIRST_MODULE + shownModules.length) kit.sync();
         }
     };
     private int selected;
@@ -373,8 +371,8 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
             pending.moveTo(deck.x, deck.y, deck.z, frontYaw(), 0);
             pending.setYBodyRot(frontYaw());
             pending.setYHeadRot(frontYaw());
-            // its build clock first, so the packet that shows it to the players carries it: started after, it reached
-            // them a tick later and the frame stood finished on the deck for a frame before its build folded it
+            // Start the build before spawning so the first packet already shows the frame under construction.
+            // Otherwise the client briefly shows the finished frame before folding it back up.
             // A refused spawn must not consume a paid build, even if the listener discarded its candidate.
             CompoundTag beforeJoin = new CompoundTag();
             if (!pending.saveAsPassenger(beforeJoin)) {
@@ -559,7 +557,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
                 startJob(JOB_REPAIR, mecha.frame(), standing(mecha), player);
                 jobMecha = mecha.getUUID();
                 level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.GANTRY_PATCH.get(), SoundSource.BLOCKS, 1, com.coolfreeze23.headinajar.fx.HouseSounds.pitch(level.random));
-                // charged but not mended: the battery was topped up, but the dents stay: say what would mend them
+                // Charging can succeed without plating. Tell the player why the damage remains.
                 if (hurt && !mended) return say(player, "no_plating", plates);
                 return true;
             }
@@ -665,7 +663,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         if (charging) tag.putBoolean("charging", true);
         ItemStack frameStack = items.getStackInSlot(SLOT_FRAME);
         if (!frameStack.isEmpty()) tag.putString("f", BuiltInRegistries.ITEM.getKey(frameStack.getItem()).toString());
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < shownModules.length; i++) {
             ItemStack m = items.getStackInSlot(FIRST_MODULE + i);
             if (!m.isEmpty()) tag.putString("m" + i, BuiltInRegistries.ITEM.getKey(m.getItem()).toString());
         }
@@ -682,7 +680,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
         loaded = tag.getBoolean("loaded");
         charging = tag.getBoolean("charging");
         shownFrame = item(tag.getString("f"));
-        for (int i = 0; i < 3; i++) shownModules[i] = item(tag.getString("m" + i));
+        for (int i = 0; i < shownModules.length; i++) shownModules[i] = item(tag.getString("m" + i));
     }
 
     private static Item item(String id) {
@@ -714,7 +712,7 @@ public class AssemblyGantryBlockEntity extends BlockEntity implements MenuProvid
             m.yHeadRotO = yaw;
         }
         // with no job the turntable stands where the frame on it stands, or eases back to its rest
-        float want = m != null ? Mth.wrapDegrees(frontYaw() - m.getYRot()) : 0;
+        float want = m != null ? standing(m) : 0;
         float d = Mth.wrapDegrees(want - idleAngle);
         idleAngle = Math.abs(d) < 0.5f ? want : idleAngle + d * (m != null ? 1 : 0.15f);
         if (Math.abs(idleAngle - idleAnglePrev) > 90) idleAnglePrev = idleAngle;

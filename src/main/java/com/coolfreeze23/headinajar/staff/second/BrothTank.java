@@ -102,11 +102,8 @@ public final class BrothTank {
             return;
         }
         FluidTank tank = clock.broth();
-        if (tank.fill(fluid.copy(), IFluidHandler.FluidAction.SIMULATE) < fluid.getAmount()) {
-            Refusals.deny(player, clock, "clock.broth_full");
-            return;
-        }
-        if (!FluidUtil.interactWithFluidHandler(player, hand, clock.getLevel(), clock.getBlockPos(), side)) {
+        if (tank.fill(fluid.copy(), IFluidHandler.FluidAction.SIMULATE) < fluid.getAmount()
+                || !FluidUtil.interactWithFluidHandler(player, hand, clock.getLevel(), clock.getBlockPos(), side)) {
             Refusals.deny(player, clock, "clock.broth_full");
             return;
         }

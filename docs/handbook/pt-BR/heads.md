@@ -4,12 +4,11 @@
 
 Veja o que cabe num pote, onde colocá-lo e como a empresa lida com cabeças grandes demais.
 
-![Uma cabeça de aldeão colocada, no seu pote, girando para acompanhar um jogador que passa atrás dela, dá a volta até ficar ao lado e toca a campainha; ela responde sobre o pote: "Hrm. Isso é um pote?"](../../images/jarred_head.gif)
+![Um aldeão no pote acompanha o jogador com o olhar. Quando o jogador toca a campainha, ele pergunta “Hrm. Isso é um pote?”](../../images/jarred_head.gif)
 
-*Uma cabeça no pote colocada girando para ver um jogador passar.*
+*O antigo dono ainda atende ao público.*
 
-Serre uma criatura com um Pote de Suporte Vital vazio na **outra mão** e você fica com a cabeça dela: uma **Cabeça no
-Pote**, com o nome do dono ("Cabeça de Aldeão no Pote"). Ela guarda tudo o que a criatura era.
+Segure um Pote de Suporte Vital vazio na **mão secundária** ao usar a Serra Cirúrgica. Você recebe uma **Cabeça no Pote** com o nome do dono, como “Cabeça de Aldeão no Pote”. A cabeça conserva os registros da criatura.
 
 - **Colocar:** **Use** em qualquer superfície, com mãos (não como pote sozinho). Não precisa de nada embaixo. Ela fica
   no pote, sobre um pequeno pedestal com campainha de balcão, de frente para você, e a cabeça se vira para olhar o
@@ -38,10 +37,8 @@ Pote**, com o nome do dono ("Cabeça de Aldeão no Pote"). Ela guarda tudo o que
     a reidrata e o Tanque de Enxugamento não a aceita. A cabeça de um gigante cortada antes da 0.8.4 é reduzida pela
     mesma regra, "antes dos registros".
 
-  As criaturas que são só cabeça (um slime, um shulker, uma abelha) aparecem inteiras, um ghast
-  como o rosto, uma cabra com a cabeça erguida e os chifres para trás. Uma cabeça num Pote Compacto é desenhada no
-  formato do Pote Compacto; os potes de Suporte Vital, Reforçado e Executivo têm a mesma aparência. A dica da cabeça diz
-  em qual pote ela está ("Num Pote de Suporte Vital Reforçado").
+  Slimes, shulkers e abelhas aparecem inteiros. São só cabeça. Do ghast, você vê apenas o rosto. A cabra ergue a cabeça com os chifres para trás.
+  O Pote Compacto tem formato próprio. Os potes de Suporte Vital, Reforçado e Executivo têm a mesma aparência. Confira o tipo de pote na dica da cabeça ("Num Pote de Suporte Vital Reforçado").
 - Uma cabeça **enxugada** (veja [Enxugamento](downsizing.md)) fica no Pote Reduzido, num pedestal não maior que o pote,
   com 60% do tamanho antigo, e o Jade diz "Enxugada: 60%".
 

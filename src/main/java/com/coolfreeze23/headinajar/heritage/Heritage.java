@@ -10,15 +10,10 @@ import net.minecraft.world.level.block.Fallable;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * 0.8.2, Heritage Protection (2.7). A mined or moved suspicious block loses its find (vanilla: its loot table has no
- * pools, and a fallen one drops its item to nothing), so the company's tools leave them where they lie: the Excavator
- * Scoop and the Drill's 3x3 head skip them and say so once a press; the Drill aimed at one refuses; Telekinesis, the
- * Bulwark's lift and the Tractor Beam refuse to lift one. A hand (a jar's Manipulator Arm with a brush) may still
- * brush it.
- * <p>
- * The ground under a find counts too: a suspicious block falls when the block under it goes, and a fallen one is
- * placed empty or not at all (vanilla's falling block keeps no block entity), so the tools also leave standing every
- * block a find rests on, through any sand or gravel stacked between them.
+ * Mining or moving a suspicious block can destroy its find. Digging tools skip or refuse
+ * these blocks, and lifting abilities leave them in place. A Manipulator Arm can still brush one.
+ * Protect the support too. A falling block can bring down a find higher in the same column,
+ * so the support check looks through up to 64 blocks.
  */
 public final class Heritage {
     /** The Drill aimed straight at one. */
@@ -27,6 +22,8 @@ public final class Heritage {
     public static final String EVIDENCE = "heritage.evidence";
     /** The Drill aimed at, or a lift reaching for, the ground a find rests on. */
     public static final String HOLDING = "heritage.holding";
+
+    private static final int SUPPORT_SCAN_LIMIT = 64;
 
     private Heritage() {
     }
@@ -42,7 +39,7 @@ public final class Heritage {
      */
     public static boolean holdsUp(BlockGetter level, BlockPos pos) {
         BlockPos.MutableBlockPos p = pos.mutable();
-        for (int i = 0; i < 64; i++) {
+        for (int i = 0; i < SUPPORT_SCAN_LIMIT; i++) {
             BlockState above = level.getBlockState(p.move(Direction.UP));
             if (find(above)) return true;
             if (!(above.getBlock() instanceof Fallable)) return false;

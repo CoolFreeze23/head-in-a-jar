@@ -4,9 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Every natural vanilla creature now carries a gene you can sample and splice. The Gene Splicer is sorted by
-department, the DNA Sequencer keeps a Staff Directory of every creature, and the Body Printer can print a host from a
-sample.
+Every naturally occurring vanilla creature carries a gene. Browse the Gene Splicer by department, track creatures in the DNA Sequencer’s Staff Directory or use a sample to print a host in the Body Printer.
 
 <img src="../../images/cow_gene.gif" width="600" alt="A Syringe jabbed into a cow: the toast &quot;Advancement Made! An Apology to the Cow&quot; and DOLORES's memo &quot;Following a review, the cow has been found to carry genes after all. HR apologises to the cow.&quot;; the sample spins in a Centrifuge and a DNA Sequencer reads its fraction of Ruminant Gut">
 
@@ -50,7 +48,7 @@ sample.
 ## Updating
 
 - Client and server must both be on 0.6.2.
-- Going back to 0.6.1 drops the new genes from serums and bodies and empties a Body Printer's Template slot.
+- **Before downgrading**, back up the world. Opening it in 0.6.1 strips the new genes from serums and bodies and empties the Body Printer’s Template slot.
 
 <details><summary>Full details</summary>
 

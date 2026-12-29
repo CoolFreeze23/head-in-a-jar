@@ -61,7 +61,7 @@
     {
       "type": "patchouli:text",
       "title": "Contabilidade",
-      "text": "$(item)Padrão-Ouro$() 2 · Ver ouro no chão reduz a velocidade em 10%%.$(br2)$(item)Força Bruta$() 3 · Piglins atacam até com ouro. Sem trocas."
+      "text": "$(item)Padrão-Ouro$() 2 · Ver ouro no chão reduz a velocidade em 10%%.$(br2)$(item)Força Bruta$() 3 · Piglins atacam mesmo se você vestir ouro. Sem trocas."
     },
     {
       "type": "patchouli:text",

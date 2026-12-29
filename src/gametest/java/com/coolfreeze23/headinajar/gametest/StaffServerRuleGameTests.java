@@ -49,11 +49,9 @@ import static com.coolfreeze23.headinajar.gametest.StaffMoverGameTests.player;
 import static com.coolfreeze23.headinajar.gametest.StaffMoverGameTests.stop;
 
 /**
- * 0.7.0, the server rules that keep staff cheap: thinking staggered by id, paths rationed (one a 40 ticks, one a think
- * in combat, a failed stop tried twice more then skipped), paths inside the site box, no chunk ever loaded by a think, a
- * stop in a chunk that is not there skipped unread, the mandatory break stopping every brain, and idle brains asking
- * for nothing. Tests that read the brain's own counters (which count every worker in the world) run in batches of
- * their own.
+ * Checks how the server schedules worker updates and limits path requests. Workers should stay on site,
+ * skip unloaded stops without loading chunks, stop during a break and request no paths when idle.
+ * Tests that read counters shared across the world run in separate batches to isolate their measurements.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -122,7 +120,7 @@ public class StaffServerRuleGameTests {
 
     // --- thinking ---------------------------------------------------------------------------------------------------
 
-    /** Over 100 ticks each of 24 workers thinks exactly on its own ticks (10 times), never more than ceil(24/10) a tick. */
+    /** Compare 24 workers' updates over 100 ticks against the schedule derived from their IDs and think interval. */
     @GameTest(template = "site34", timeoutTicks = 200, batch = "staff_think")
     public static void thinkingIsStaggered(GameTestHelper h) {
         ServerPlayer p = player(h, new BlockPos(2, 5, 2));
@@ -147,7 +145,7 @@ public class StaffServerRuleGameTests {
             if (measured != predicted && wrong.size() < 5) wrong.add("tick " + seen[1] + ": " + measured + " thinks, " + predicted + " due");
         });
         h.succeedWhen(() -> {
-            h.assertTrue(seen[1] >= 100, "counting");
+            h.assertTrue(seen[1] >= 100, "waiting for 100 ticks of worker activity");
             h.assertTrue(wrong.isEmpty(), "thinks off their own ticks: " + wrong);
             h.assertValueEqual(seen[2], 24 * 100 / tt, "thinks in 100 ticks");
             h.assertTrue(most[0] <= (24 + tt - 1) / tt, most[0] + " thinks in one tick");
@@ -198,7 +196,7 @@ public class StaffServerRuleGameTests {
             requests.tick();
         });
         h.succeedWhen(() -> {
-            h.assertTrue(h.getTick() >= 220, "paused");
+            h.assertTrue(h.getTick() >= 220, "waiting for the staff pause check at tick 220");
             try {
                 h.assertValueEqual(thinks() - thinksAt[0], 0L, "thinks during the break");
                 for (Mob m : staff) {
@@ -249,7 +247,7 @@ public class StaffServerRuleGameTests {
             requests.tick();
         });
         h.succeedWhen(() -> {
-            h.assertTrue(h.getTick() > 250, "asking");
+            h.assertTrue(h.getTick() > 250, "waiting for the path request count after tick 250");
             int tt = Workforce.thinkTicks();
             h.assertTrue(requests.of(calm) <= 250 / WorkerPaths.PATH_TICKS + 1 && requests.of(calm) >= 250 / WorkerPaths.PATH_TICKS - 1,
                     requests.of(calm) + " plans in 250 ticks, one a " + WorkerPaths.PATH_TICKS + " allowed");
@@ -298,17 +296,16 @@ public class StaffServerRuleGameTests {
         h.succeedWhen(() -> {
             h.assertTrue("".equals(control[0]), control[0] == null ? "planning the way round" : control[0]);
             h.assertFalse(left[0], "the zombie left its box");
-            h.assertTrue(WorkerPaths.givenUp(d), "it has not given up yet");
+            h.assertTrue(WorkerPaths.givenUp(d), "the zombie has not given up on the unreachable chest");
             saidCantGetThere(h, said[0]);
-            h.assertFalse(WorkerPaths.arrived(zombie, chest), "it got there");
+            h.assertFalse(WorkerPaths.arrived(zombie, chest), "the zombie reached the chest despite its site boundary");
             h.getLevel().getServer().getPlayerList().remove(p);
         });
     }
 
     /**
-     * Fix 15: a stop in a chunk that is not there is skipped unread ("Can't get there"), and nothing loads it. (A GameTest
-     * cannot unload a chunk under a test, so the stop is put where no chunk is loaded: the guard itself is what is tested.
-     * The real unloaded case is the client check.)
+     * A GameTest keeps its own chunks loaded. Put the stop in a distant, unloaded chunk to check that
+     * workers skip it without loading it. The client check covers a chunk unloading during play.
      */
     @GameTest(template = "site34", timeoutTicks = 100, batch = "staff_rules")
     public static void aStopInAnUnloadedChunkIsSkipped(GameTestHelper h) {
@@ -325,21 +322,22 @@ public class StaffServerRuleGameTests {
         try {
             for (Mob m : List.of(zombie, ghast)) {
                 WorkerData d = Workforce.data(m);
-                h.assertValueEqual(WorkerPaths.go(m, d, far, 1.0, null, false), WorkerPaths.Result.FAILED, "a stop in no chunk");
+                h.assertValueEqual(WorkerPaths.go(m, d, far, 1.0, null, false), WorkerPaths.Result.FAILED,
+                        "path result for a stop in an unloaded chunk");
                 h.assertTrue(WorkerPaths.givenUp(d), "it did not skip the stop at once");
                 saidCantGetThere(h, d);
                 // the far stop's box: no point found, nothing read
                 AABB there = new AABB(far).inflate(16);
-                h.assertTrue(Movers.randomPoint(m, there) == null, "a point found in a chunk that is not there");
+                h.assertTrue(Movers.randomPoint(m, there) == null, "the movement planner chose a point in an unloaded chunk");
             }
-            h.assertFalse(WorkerPaths.loaded(level, far), "the guard says the far chunk is there");
+            h.assertFalse(WorkerPaths.loaded(level, far), "the path guard reported the distant chunk as loaded");
         } finally {
             WorkerBrain.THINKING.set(false);
             NeoForge.EVENT_BUS.unregister(counter);
         }
-        h.assertValueEqual(loads[0], 0, "chunks loaded");
+        h.assertValueEqual(loads[0], 0, "chunks loaded while checking the distant stop");
         h.assertTrue(level.getChunkSource().getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "the far chunk was loaded");
-        StaffMoverGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     /** Staff with nothing to do (no clock, no card) plan no paths at all. */
@@ -354,7 +352,7 @@ public class StaffServerRuleGameTests {
         for (Mob m : idle) requests.watch(m);
         h.onEachTick(requests::tick);
         h.succeedWhen(() -> {
-            h.assertTrue(h.getTick() >= 400, "watching");
+            h.assertTrue(h.getTick() >= 400, "waiting for 400 ticks of idle workers");
             for (Mob m : idle) h.assertValueEqual(requests.of(m), 0, "paths planned by an idle " + m.getType().getDescription().getString());
             h.getLevel().getServer().getPlayerList().remove(p);
         });
@@ -401,7 +399,7 @@ public class StaffServerRuleGameTests {
             }
         });
         h.succeedWhen(() -> {
-            h.assertTrue(h.getTick() >= 2400, "working");
+            h.assertTrue(h.getTick() >= 2400, "waiting for the chunk load check at tick 2400");
             NeoForge.EVENT_BUS.unregister(counter);
             h.assertValueEqual(loads[0], 0, "chunks loaded while staff thought");
             for (Mob m : staff) h.assertTrue(Workforce.present(m), "a worker of the site is gone");

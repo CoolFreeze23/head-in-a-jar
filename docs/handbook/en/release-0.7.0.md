@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Updating](#updating)
 
-Hire living creatures as staff. Give them a Time Clock, a job on a card and a shift, and they haul, sort, farm and
-keep watch on your site while you do something else.
+Hire a living creature with a Staff Lanyard. Give it a Time Clock, a Job Card and a shift, and it can haul, sort, farm or keep watch while you’re away.
 
 <img src="../../images/dusk_queue.gif" width="600" alt="Six lanyarded zombies at dusk leave their ring round the Time Clock, queue in front of it and step up one at a time to punch in, each walking off with its card; then, close up, a late zombie's card goes into the slot and the lever is pulled">
 
@@ -46,7 +45,7 @@ keep watch on your site while you do something else.
 
 ## Updating
 
-- Worlds from 0.6.3 load as they are.
+- You can open existing 0.6.3 worlds in 0.7.0.
 - A 0.7.0 game can join a 0.6.3 server; a 0.6.3 game cannot join a 0.7.0 server. Update both.
 
 <details><summary>Full details</summary>

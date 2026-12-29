@@ -13,10 +13,8 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * The custody shell: while a creature is held by Telekinesis, its own model is drawn once more, a hair larger, in a
- * scrolling teal energy swirl (the charged creeper's render type). Added to every living renderer; it does nothing
- * (one map lookup) for anything not held. Whatever the model is at this frame (a resource pack's re-animated cow
- * included) is what the shell follows, since it re-renders the parent model as posed.
+ * Renders a held creature's current pose again at a slightly larger scale with a scrolling teal shell.
+ * Reuse the parent model so resource-pack animations carry through.
  */
 public class ShellLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     public static final ResourceLocation TEXTURE = HeadInAJar.id("textures/fx/custody_shell.png");

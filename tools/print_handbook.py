@@ -87,7 +87,7 @@ def tagless(text):
 # Keep recipe alternatives visible in the short grid legend as well as in vanilla's recipe book.
 TAGS = {
     'minecraft:coals': ('Coal or charcoal', 'Carvão mineral ou vegetal'),
-    'headinajar:jar_seals': ('Slimeball or honeycomb', 'Slime ou favo de mel'),
+    'headinajar:jar_seals': ('Slimeball or honeycomb', 'Bola de slime ou favo de mel'),
     'headinajar:saline_plants': ('Kelp or seagrass', 'Alga ou erva marinha'),
     'headinajar:pile_cores': ('Any Pile fuel', 'Combustível da pilha'),
 }
@@ -201,34 +201,38 @@ def print_handbook(EN, PT, write):
     def body(pair, path):
         """Keep live key labels and map Patchouli links to book page clicks."""
         args = []
-        data = []
-        for i, text in enumerate(pair):
-            pos = []
+        # Reserve an argument per occurrence. Two links may lead to the same
+        # entry but use different labels, and translations can change their order.
+        def english(match):
+            key, link, label = match.groups()
+            if key:
+                args.append({'keybind': key})
+            else:
+                args.append({'link': link, 'labels': [tagless(label)]})
+            return f'%{len(args)}$s'
 
-            def substitute(m):
-                target = m.group(1) or m.group(2)
-                if not i:
-                    if m.group(1):
-                        args.append((target, {'keybind': target}))
-                    else:
-                        args.append((target, {'link': target, 'labels': [tagless(m.group(3))]}))
-                    j = len(args) - 1
-                else:
-                    j = next((k for k, (key, _) in enumerate(args) if key == target and k not in pos), None)
-                    if j is None:
-                        raise ValueError(f'{path} unmatched argument {target}')
-                    if m.group(2):
-                        args[j][1]['labels'].append(tagless(m.group(3)))
-                pos.append(j)
-                return f'%{j + 1}$s'
+        en, pt = pair
+        first = tagless(TOKEN.sub(english, en))
+        remaining = dict(enumerate(args, start=1))
 
-            data.append(tagless(TOKEN.sub(substitute, text)))
-            if len(args) != len(pos):
-                raise ValueError(f'{path} missing key or link')
-        result = translated(path, data)
+        def portuguese(match):
+            key, link, label = match.groups()
+            kind, target = ('keybind', key) if key else ('link', link)
+            index = next((i for i, arg in remaining.items() if arg.get(kind) == target), None)
+            if index is None:
+                raise ValueError(f'{path} unmatched argument {target}')
+            arg = remaining.pop(index)
+            if link:
+                arg['labels'].append(tagless(label))
+            return f'%{index}$s'
+
+        second = tagless(TOKEN.sub(portuguese, pt))
+        if remaining:
+            raise ValueError(f'{path} missing key or link')
+        result = translated(path, (first, second))
         if args:
             result['with'] = []
-            for j, (_, arg) in enumerate(args, 1):
+            for j, arg in enumerate(args, 1):
                 if 'link' in arg:
                     arg = translated(f'{path}.link{j}', arg['labels'], clickEvent=jump(arg['link']), **LINK)
                 result['with'].append(arg)

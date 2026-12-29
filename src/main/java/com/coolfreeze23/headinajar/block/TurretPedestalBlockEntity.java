@@ -19,11 +19,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.EvokerFangs;
 import net.minecraft.world.entity.projectile.SmallFireball;
@@ -45,9 +40,8 @@ import java.util.Comparator;
 import java.util.UUID;
 
 /**
- * A Turret Pedestal: a jarred mob head in a brass mount does what that mob does best, at range 16, for 1 FE/t while it watches and 10 FE/t while it has a target.
- * Turrets never target their owner's team, players (unless the server allows PvP turrets), tamed animals, villagers or
- * golems.
+ * A turret checks targets within 16 blocks against its owner's targeting rules. An attacking head uses 1 FE per
+ * tick while idle and 10 while engaged. A Lookout draws 1 FE per tick on watch and 2 while alarmed.
  */
 public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, HeadHolderBlock.Holder, com.coolfreeze23.headinajar.machine.KitMachine,
         software.bernie.geckolib.animatable.GeoBlockEntity, com.coolfreeze23.headinajar.staff.Badged {
@@ -166,8 +160,12 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         return com.coolfreeze23.headinajar.staff.work.FriendOrFoe.mayTarget(owner, level, e);
     }
 
+    private Vec3 scanOrigin() {
+        return Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+    }
+
     public LivingEntity findTarget() {
-        Vec3 c = Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+        Vec3 c = scanOrigin();
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(RANGE), this::mayTarget).stream()
                 .filter(e -> e.distanceToSqr(c) <= RANGE * RANGE && sees(e))
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(c))).orElse(null);
@@ -259,7 +257,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         // what it fires is its staff row's attack (the old table for a creature whose row does not say)
         String attack = HeadJobs.turretAttack(type);
         if (HeadJobs.arrows(attack)) {
-            if (!takeArrow()) {
+            if (!findArrow(true)) {
                 // nothing to fire: one dry click, then a second's wait before it looks again (at the watching rate)
                 if (!dry) level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.TURRET_DRY_CLICK.get(), SoundSource.BLOCKS, 1, 1.2f);
                 dry = true;
@@ -272,13 +270,14 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             if (HeadJobs.BOW_SLOWNESS.equals(attack)) arrow.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200));
             if (HeadJobs.BOW_POISON.equals(attack)) arrow.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
             // a parched's arrow: Weakness for 30 s, as its own are, and it draws slower than a skeleton (3.5 s)
-            if (HeadJobs.BOW_WEAKNESS.equals(attack)) arrow.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, WEAKNESS_TICKS));
+            boolean parched = HeadJobs.BOW_WEAKNESS.equals(attack);
+            if (parched) arrow.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, WEAKNESS_TICKS));
             arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
             arrow.shoot(dir.x, dir.y + dir.horizontalDistance() * 0.15, dir.z, 1.8f, 2f);
             level.addFreshEntity(arrow);
             level.playSound(null, worldPosition, SoundEvents.SKELETON_SHOOT, SoundSource.BLOCKS, 1, 1);
             kit.event(EV_SHOT, SHOT);
-            cooldown = rate(HeadJobs.BOW_WEAKNESS.equals(attack) ? SLOW_DRAW : 20);
+            cooldown = rate(parched ? SLOW_DRAW : 20);
         } else if (HeadJobs.FIREBALL.equals(attack)) {
             Vec3 v = dir.normalize();
             SmallFireball ball = tagged(new SmallFireball(level, muzzle.x, muzzle.y, muzzle.z, v));
@@ -345,8 +344,9 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             kit.event(EV_SHOT, LOB);
             cooldown = rate(60);
         } else if (HeadJobs.FANGS.equals(attack)) {
-            Vec3 step = new Vec3(dir.x, 0, dir.z).normalize();
-            for (int i = 1; i <= Math.min(16, (int) dir.horizontalDistance() + 1); i++) {
+            Vec3 step = flat.normalize();
+            int count = Math.min(16, (int) dir.horizontalDistance() + 1);
+            for (int i = 1; i <= count; i++) {
                 Vec3 p = from.add(step.scale(i));
                 level.addFreshEntity(tagged(new EvokerFangs(level, p.x, worldPosition.getY(), p.z, (float) Math.atan2(step.z, step.x), i, null)));
             }
@@ -367,8 +367,8 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
     }
 
     /**
-     * A Lookout's second: 1 FE/t watching, 2 while alarmed. It scans once a second (an attacker's scan is every tick),
-     * and on a hostile in sight raises its species' alarm every 5 s, makes it glow for everyone, and turns to it.
+     * A Lookout uses 1 FE/t watching and 2 while alarmed. Each scan starts a 20-tick cooldown.
+     * It can sound the alarm and highlight a target every 5 seconds.
      */
     private void watch(ServerLevel level, EntityType<?> type) {
         long now = level.getGameTime();
@@ -429,7 +429,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
      */
     LivingEntity sniff(ServerLevel level) {
         LivingEntity seen = findTarget();
-        Vec3 c = Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+        Vec3 c = scanOrigin();
         LivingEntity smelt = com.coolfreeze23.headinajar.sniffer.SnifferNose.nearest(level, c, com.coolfreeze23.headinajar.sniffer.SnifferNose.REACH, this::mayTarget);
         if (seen == null) return smelt;
         if (smelt == null) return seen;
@@ -448,7 +448,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
      */
     private void colleagues(ServerLevel level, EntityType<?> type) {
         if (toldColleagues) return;
-        Vec3 c = Vec3.atCenterOf(worldPosition).add(0, 0.8, 0);
+        Vec3 c = scanOrigin();
         double r = com.coolfreeze23.headinajar.sniffer.SnifferNose.REACH;
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || !p.isInvisible() || p.distanceToSqr(c) > r * r) continue;
@@ -563,29 +563,15 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
         if (level != null && level.isClientSide) com.coolfreeze23.headinajar.client.fx.BlockBeams.unloaded(this);
     }
 
-    private static boolean bow(EntityType<?> type) {
-        return HeadJobs.arrows(HeadJobs.turretAttack(type));
-    }
-
-    /** Whether a container under or beside the pedestal holds an arrow (nothing is taken). */
-    private boolean arrowsInReach() {
-        for (Direction d : Direction.values()) {
-            if (d == Direction.UP) continue;
-            var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(d), d.getOpposite());
-            if (handler == null) continue;
-            for (int i = 0; i < handler.getSlots(); i++) if (handler.getStackInSlot(i).is(Items.ARROW)) return true;
-        }
-        return false;
-    }
-
-    /** Skeleton turrets take arrows from a container under (or beside) the pedestal. */
-    private boolean takeArrow() {
+    /** Fitting checks for visible arrows below or beside the pedestal. Firing must actually extract one. */
+    private boolean findArrow(boolean take) {
         for (Direction d : Direction.values()) {
             if (d == Direction.UP) continue;
             var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(d), d.getOpposite());
             if (handler == null) continue;
             for (int i = 0; i < handler.getSlots(); i++) {
-                if (handler.getStackInSlot(i).is(Items.ARROW) && !handler.extractItem(i, 1, false).isEmpty()) return true;
+                if (!handler.getStackInSlot(i).is(Items.ARROW)) continue;
+                if (!take || !handler.extractItem(i, 1, false).isEmpty()) return true;
             }
         }
         return false;
@@ -617,9 +603,10 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
             if (owner == null) setOwner(player.getUUID());
             level.playSound(null, worldPosition, com.coolfreeze23.headinajar.fx.HouseSounds.TURRET_FIT.get(), SoundSource.BLOCKS, 1, 1.2f);
             // what the head will need, or use up, said as it goes in
-            if (bow(type) && !arrowsInReach()) {
+            String attack = HeadJobs.turretAttack(type);
+            if (HeadJobs.arrows(attack) && !findArrow(false)) {
                 com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.no_arrows", Component.translatable("block.minecraft.chest"));
-            } else if (HeadJobs.PULSE.equals(HeadJobs.turretAttack(type))) {
+            } else if (HeadJobs.PULSE.equals(attack)) {
                 com.coolfreeze23.headinajar.feedback.Warnings.warn(player, 0, "turret.creeper_once");
             } else if (HeadJobs.nose(type)) {
                 // 0.8.1: a nose says what it does differently
@@ -798,9 +785,7 @@ public class TurretPedestalBlockEntity extends BlockEntity implements HasItems, 
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override

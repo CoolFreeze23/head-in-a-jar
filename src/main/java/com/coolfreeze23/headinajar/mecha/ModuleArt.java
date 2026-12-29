@@ -17,14 +17,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * What each module brings to a frame, found by name: which of its two sizes a frame takes, its clips, and which of its
- * cubes are lit (always, while it works, by the charge) or tinted. Read once from {@code mecha/module_art.json}, which
- * the data generator writes from the module models, their masks and the size table. A frame needs nothing here of its
- * own: a frame id the table does not name takes the light size of every module.
- * <p>
- * Files: {@code geo/entity/mecha/module/<file>.geo.json}, {@code animations/entity/mecha/module/<file>.animation.json}
- * and {@code textures/entity/mecha/module/<file>.png} (with {@code _glowmask}, {@code _firing}, {@code _charge}), where
- * {@code <file>} is the module's id, or its id + {@code _heavy}.
+ * Reads sizes, clips, lighting and tints from the generated {@code mecha/module_art.json} table. Unlisted
+ * frames use light modules.
+ *
+ * <p>Geometry, animations and textures share the module ID as their file stem. Heavy variants add {@code
+ * _heavy}. Texture masks add {@code _glowmask}, {@code _firing} or {@code _charge}.
  */
 public final class ModuleArt {
     /** A cube of a module model by its bone and its place among that bone's cubes, and a tint (rgb, or -1). */
@@ -64,10 +61,11 @@ public final class ModuleArt {
     /** The size a frame takes of a module: heavy only where the table says so and the module has a heavy file. */
     public static Art art(String frame, MechaModule module) {
         load();
-        Art[] both = sizes.get(id(module));
+        String key = id(module);
+        Art[] both = sizes.get(key);
         if (both == null) return null;
         Set<String> big = heavy.get(frame);
-        return big != null && big.contains(id(module)) && both[1] != null ? both[1] : both[0];
+        return big != null && big.contains(key) && both[1] != null ? both[1] : both[0];
     }
 
     public static boolean heavy(String frame, MechaModule module) {
@@ -94,10 +92,10 @@ public final class ModuleArt {
 
     private static synchronized void load() {
         if (sizes != null) return;
-        Map<String, Map<String, Clip>> c = new HashMap<>();
-        Map<String, Art[]> s = new HashMap<>();
-        Map<String, Set<String>> h = new HashMap<>();
-        Map<String, MechaModule.Slot> sl = new HashMap<>();
+        Map<String, Map<String, Clip>> moduleClips = new HashMap<>();
+        Map<String, Art[]> moduleSizes = new HashMap<>();
+        Map<String, Set<String>> heavyByFrame = new HashMap<>();
+        Map<String, MechaModule.Slot> moduleSlots = new HashMap<>();
         try (InputStream in = ModuleArt.class.getResourceAsStream(PATH)) {
             if (in != null) {
                 JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -108,25 +106,25 @@ public final class ModuleArt {
                         JsonArray a = k.getValue().getAsJsonArray();
                         list.put(k.getKey(), new Clip(a.get(0).getAsDouble(), a.get(1).getAsString()));
                     }
-                    c.put(e.getKey(), Map.copyOf(list));
-                    sl.put(e.getKey(), MechaModule.Slot.valueOf(m.get("slot").getAsString()));
+                    moduleClips.put(e.getKey(), Map.copyOf(list));
+                    moduleSlots.put(e.getKey(), MechaModule.Slot.valueOf(m.get("slot").getAsString()));
                     Art light = art(e.getKey(), m.getAsJsonObject("light"));
                     Art big = m.get("two_sizes").getAsBoolean() ? art(e.getKey() + "_heavy", m.getAsJsonObject("heavy")) : null;
-                    s.put(e.getKey(), new Art[]{light, big});
+                    moduleSizes.put(e.getKey(), new Art[]{light, big});
                 }
                 for (var e : root.getAsJsonObject("heavy").entrySet()) {
                     Set<String> set = new HashSet<>();
                     for (JsonElement x : e.getValue().getAsJsonArray()) set.add(x.getAsString());
-                    h.put(e.getKey(), Set.copyOf(set));
+                    heavyByFrame.put(e.getKey(), Set.copyOf(set));
                 }
             }
         } catch (Exception ex) {
             throw new IllegalStateException("cannot read " + PATH, ex);
         }
-        clips = c;
-        heavy = h;
-        slots = sl;
-        sizes = s;
+        clips = moduleClips;
+        heavy = heavyByFrame;
+        slots = moduleSlots;
+        sizes = moduleSizes;
     }
 
     private static Art art(String file, JsonObject parts) {
@@ -135,8 +133,8 @@ public final class ModuleArt {
     }
 
     private static List<Cube> cubes(JsonObject parts, String kind) {
-        List<Cube> out = new ArrayList<>();
         if (!parts.has(kind)) return List.of();
+        List<Cube> out = new ArrayList<>();
         for (JsonElement x : parts.getAsJsonArray(kind)) {
             JsonArray a = x.getAsJsonArray();
             out.add(new Cube(a.get(0).getAsString(), a.get(1).getAsInt(), a.size() > 2 ? Integer.parseInt(a.get(2).getAsString(), 16) : -1));

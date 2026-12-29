@@ -10,10 +10,8 @@ A head in a jar is a head. Modules are how Noggin & Sons makes it an employee ag
 
 ## Fitting a module
 
-- Modules go into the jar, not the jar item. You fit them **after** the operation, as a **jar**: press **Jar menu**,
-  then drag a module into an open slot (or **Sneak**-click it from your inventory). Take it out the same way.
-  Craft modules before the operation or as a linked body, and keep them in your inventory: your head keeps the
-  inventory, but a jar cannot use a crafting table.
+- Craft your modules before surgery or while controlling your linked body. Keep them in your inventory. It stays with your head, and a jar can’t use a crafting table.
+- After surgery, **Swap** to your jar and open the **Jar menu**. Drag a module into an open slot or Shift-click it in your inventory. Remove it the same way.
 - One of each kind per jar. A second **Telekinesis Module** simply won't go in.
 - Slots: **Life Support Jar** 3, **Compact Jar** 3, **Reinforced Jar** 5, **Executive Jar** 7. Slots your jar doesn't
   have are shown shut; point at one and it names the jar that has it.
@@ -121,19 +119,19 @@ them.
 
 - As a **jar**, press **Drive**: "Wheels down". Four little wheels drop under the jar and you drive at half walking
   speed, 10 FE a tick while moving. No jumping on wheels. **Drive** again: "Wheels up".
-- Out of charge with the wheels down, they fold away and the jar says so: "Wheels flat: folded. Charge at a Charging
-  Dock, or (your **Drive** key) to roll."
+- If the jar runs out of charge, the wheels fold away. You’ll see “Wheels flat: folded. Charge at a Charging
+  Dock, or (your **Drive** key) to roll.”
 - **No Wheels** (or no charge)? **Drive** tips the bare jar on its side: "You tip the jar over. Roll, very slowly.
   Press (your **Drive** key) again to sit up." You roll at about an eighth of walking speed and see the world
   sideways. It costs nothing. **Drive** again: "Upright again".
-- Wheels fold and the jar sits up when you leave the **jar** form. With your head on, **Drive** says "Nothing to drive
-  on foot. Drive is for jars and mecha."; **linked**, "Your body has legs. Walk."; **hosted** or **pilot**: "Not from
-  up here. Get down first."; in a socket, "Plugged into the socket. Sneak with the jar menu key to unplug first."
+- When you leave **jar** form, the wheels fold and the jar sits upright. As a **pilot**, press **Drive** to use your mecha’s special move.
+- On foot, pressing **Drive** brings up “Nothing to drive on foot. Drive is for jars and mecha.” In a **linked** body, you get the shorter “Your body has legs. Walk.”
+- In a **host**, you’ll see “Not from up here. Get down first.” In a **socket**, you’ll see “Plugged into the socket. Sneak with the jar menu key to unplug first.”
 
 ## Propeller
 
 The **Propeller** gives the jar flight. Craft it from 4 Feathers in the corners, 3 Iron Ingots, a Copper Ingot in the
-middle and a Redstone at the bottom.
+middle and one redstone dust at the bottom.
 
 A bare jar can't walk, but with a Propeller it can **Jump**. Press **Jump** twice quickly to take off, then fly as in
 creative: **Jump** to rise, **Sneak** to sink. 25 FE a tick while flying. On the ground it still only hops.

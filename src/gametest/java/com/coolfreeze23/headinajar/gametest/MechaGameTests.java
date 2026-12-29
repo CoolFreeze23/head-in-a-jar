@@ -17,7 +17,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -28,29 +27,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Phase 4, Mecha Division: the Gantry, weight, heat, power, arms, damage, eject, ownership and flight. */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Gantry assembly, movement limits, heat, power, arm tools, damage, ejection, ownership and flight. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MechaGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     private static final List<UUID> BREAKERS = new ArrayList<>();
     private static boolean listening;
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static ItemStack module(MechaModule m, int slider) {
         ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
@@ -98,7 +85,7 @@ public class MechaGameTests {
         h.runAfterDelay(com.coolfreeze23.headinajar.machine.GantryPlan.LEAD + 1, () -> {
             MechaEntity m = h.getEntities(ModRegistry.HOPPER.get()).get(0);
             h.assertTrue(m.has(MechaModule.HYDRAULIC_LEGS) && m.arm(0) == MechaModule.HYDRAULIC_FIST, "modules lost in assembly");
-            h.assertTrue(p.getUUID().equals(m.owner()), "no owner");
+            h.assertTrue(p.getUUID().equals(m.owner()), "The assembled Hopper should belong to the player who built it");
         });
         // the arm is busy until the build's clip ends; then a take-apart is its 60 ticks
         h.runAfterDelay(com.coolfreeze23.headinajar.machine.GantryPlan.of(MechaFrame.HOPPER).length() + 2, () -> {

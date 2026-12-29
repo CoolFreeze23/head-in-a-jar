@@ -8,14 +8,14 @@ Gather supplies, power the chair and get from your first ingot to your first mec
 
 ## Day 1: Surgical Steel and parts
 
-1. **Make one blend.** Combine **1 iron ingot, 1 bone meal and 1 coal or charcoal** in any order in your inventory grid. Take the **Surgical Steel Blend**. In the prerelease, this opens the [Orientation Day](advancements.md) tab.
+1. **Make one blend.** Combine **1 iron ingot, 1 bone meal and 1 coal or charcoal** in any order in your inventory grid. Take the **Surgical Steel Blend**. This opens the [Orientation Day](advancements.md) tab.
 2. **Collect your steel.** Smelt the blend in a furnace for 10 seconds or a blast furnace for 5 seconds. Take the **Surgical Steel Ingot** to unlock the chair and its parts.
-3. **Find the chair.** Open the recipe book at a **crafting table**. Show **all recipes**, including ones with missing ingredients, and search **27-B**. In the prerelease, that also finds **Excision Head**, **Booth Console**, **Servo**, **Block of Surgical Steel**, **Neuro-Copper Wire** and **Lens**. In **0.8.5**, search each part by name.
+3. **Find the chair.** Open the recipe book at a **crafting table**. Show **all recipes**, including ones with missing ingredients, and search **27-B**. That search also finds **Excision Head**, **Booth Console**, **Servo**, **Block of Surgical Steel**, **Neuro-Copper Wire** and **Lens**.
 4. **Plan for three Servos.** The chair takes two, including the one in the Excision Head. Save the third for the Collar Cam. For the plain Lens, put an amethyst shard between two glass blocks.
 
-**Need directions?** In the prerelease, hover over the [handbook](book.md) for the recipe. An iron ingot shows the same hint in Survival until you unlock the Separation Chair recipe. Hold **Shift** when a tooltip offers more detail. Press **L** by default to follow the steps in [Advancements](advancements.md). [DOLORES](chair.md#memos-from-dolores) sends new recruits the chair search hint when they take the steel. A book and an **unsmelted** blend make a replacement handbook.
+**Need directions?** Hover over the [handbook](book.md) for the recipe. An iron ingot shows the same hint in Survival until you unlock the Separation Chair recipe. Hold **Shift** when a tooltip offers more detail. Press **L** by default to follow the steps in [Advancements](advancements.md). [DOLORES](chair.md#memos-from-dolores) sends new recruits the chair search hint when they take the steel. A book and an **unsmelted** blend make a replacement handbook.
 
-**Looking for the mod in Creative?** In the prerelease, press **E**, then use **>** above the inventory to find the jar icon. With only Head in a Jar and its dependencies, it’s on page 2. The main tab has the whole catalogue. Seven smaller tabs group the workshop, jars, relays, personnel, genetics, garage and mecha equipment. Hover over a mod item and hold **W** to see it in action.
+**Looking for the mod in Creative?** Press **E**, then use **>** above the inventory to find the jar icon. With only Head in a Jar and its dependencies, it’s on page 2. The main tab has the whole catalogue. Seven smaller tabs group the workshop, jars, relays, personnel, genetics, garage and mecha equipment. Hover over a mod item and hold **W** to see it in action.
 
 **Trying the chair?** The first row of the main tab holds the Galvanic Pile, rotten flesh, Separation Chair, Life Support Jar, Relay Goggles Mk I, Collar Cam, Cranial Saline, Suture Kit and Head Satchel. Take ten rotten flesh and four bottles of saline for one operation. The next four rows cover jar care, staffing, research and the garage.
 
@@ -45,7 +45,7 @@ These totals include your **first ingot**, a Head Satchel, a Galvanic Pile and t
 | **Neuro-Copper Wire** (makes 4) | copper ingot, redstone, copper ingot in a row |
 | **Lens** | glass, amethyst shard, glass in a row |
 | **Servo** | a piston on top; ingot, wire, ingot below |
-| **Synapse Chip** | quartz, wire, quartz; gold ingot, lapis, gold ingot below (needed from Day 7: nether quartz) |
+| **Synapse Chip** | quartz, wire, quartz; gold ingot, lapis, gold ingot below (use Nether quartz for this Day 7 upgrade) |
 
 ## Day 2: power and saline
 
@@ -57,7 +57,7 @@ These totals include your **first ingot**, a Head Satchel, a Galvanic Pile and t
 
 **Carry-On Allowance** tracks the jar, goggles and Collar Cam across separate pickups. An earned icon stays earned if you use the supplies. Reserve the four saline bottles separately.
 
-**Before you sign**, try a [free fitting](gear.md#the-jars) in the prerelease. Hold the empty jar and press **Sneak + Use** on a clear crafting table while you’re on foot with your head attached.
+**Before you sign**, try a [free fitting](gear.md#the-jars). Hold the empty jar and press **Sneak + Use** on a clear crafting table while you’re on foot with your head attached.
 
 You can also pack a **Manipulator Arm** before surgery for three extra iron ingots, one copper ingot and one redstone dust.
 
@@ -75,10 +75,9 @@ You can also pack a **Manipulator Arm** before surgery for three extra iron ingo
    **Booth Console** (wire, glass pane, wire; ingot, repeater, ingot; wire below), then the **Separation Chair**
    (white wool, Excision Head, white wool; ingot, white wool, ingot; Booth Console, servo, lever).
 2. Face the Galvanic Pile. Place the chair on the ground directly in front of its base. The chair faces you.
-3. Keep the room clear (left as the patient sits): the block to the left of the seat and the one above it (the jar tray), the block in front and
-   the two above it, the front-left block one and two up, and the space above the chair.
+3. **Check the [eight spaces around the seat](chair.md#what-it-needs).** Facing the chair, leave room on your right for the tray. Check the ceiling in front of the seat and diagonally to your right. The hood swings through both spots.
 4. **Use** the chair to sit down. Load the jar, goggles, Collar Cam and four bottles of saline. Watch the chair’s power bar. The Pile can read zero while it transfers power. At **40,000 FE** (about 100 seconds on ten rotten flesh), press **Hold to sign** for two seconds.
-5. To cancel after signing, press **Sneak** before five seconds. You keep the parts. The fee is a quarter of the operation cost (**10,000 FE** by default). Once the five seconds are up, you can’t cancel.
+5. To cancel after signing, press **Sneak** within the first five seconds. You keep the parts. The fee is a quarter of the operation cost (**10,000 FE** by default). Once the five seconds are up, you can’t cancel.
 
 You stand up in your own headless body, seeing through the Collar Cam. Your head is in its jar on the chair's tray,
 to your left. If an empty **Life Support Cradle** stood within 3 blocks of the chair, your head was piped there
@@ -99,11 +98,11 @@ points to your head.
 
 ## Day 6: when it goes wrong
 
-Lost the signal? When you wake in your jar, look for your body. Press **Drive** (**V** by default) to tip the jar and roll slowly. The optional **Wheels** module lets you move at half walking speed. The [Courier](life-support.md#the-courier) shows the fee and time in the **Jar menu**. Even 0 FE gets you a rescue.
+Lost the signal? When you wake in your jar, look for your body. Press **Drive** (**V** by default) to tip the jar and roll slowly. With the optional **Wheels** module and some charge, the same key lowers the wheels. You can drive at half walking speed. The [Courier](life-support.md#the-courier) shows the fee and time in the **Jar menu**. Even 0 FE gets you a rescue.
 
 - **Living body.** Press **Swap** when your signal is above 20%, or use a Suture Kit on your body to reattach.
-- **Corpse.** Dismount and press **Use** normally on your own corpse as a jar. A kit in either inventory is used automatically. You get your empty jar back.
-- **No kit.** The belongings open. Take the parts and craft a kit, or [sacrifice your jar](life-support.md#emergency-reattachment). To confirm the sacrifice, close the inventory, empty both hands and **Sneak + Use** the same corpse within 15 seconds of opening it. You keep the modules.
+- **Corpse.** As a jar, dismount and press **Use** on your own corpse without sneaking. The game checks both inventories and uses a kit if it finds one. You get your empty jar back.
+- **No kit.** Your corpse’s inventory opens. Take the parts and craft a kit, or [sacrifice your jar](life-support.md#emergency-reattachment). To confirm the sacrifice, close the inventory, empty both hands and **Sneak + Use** the same corpse within 15 seconds of opening it. You keep the modules.
 - **Let go** in the Jar menu causes a real death. You respawn whole. HR classifies this as a separate procedure.
 
 ## Day 7: what's next
@@ -119,13 +118,10 @@ Separate to unlock more jar modules and the Lunk, Rover and Spider Walker chassi
 | Synapse Chip, then each pair of upgraded goggles | Link upgrades, then the Quantum Knot |
 | Another player’s Gantry | The same frames and basic parts as a Gantry you placed yourself |
 
-**Looking for work?** In the prerelease, hover over **Open Positions** in DOLORES’s overtime memo to see unfinished jobs. [Orientation Day](advancements.md) shows which actions earn career progress.
+**Looking for work?** Hover over **Open Positions** in DOLORES’s overtime memo to see unfinished jobs. [Orientation Day](advancements.md) shows which actions earn career progress.
 
-- **Borrow a body.** Make a **Surgical Saw**, wear a creature down to half its health or less and saw its head
-  off. As a jar, **Use** the standing body to climb on. See [Hostile Takeover](hosts.md).
-- **Build a mecha.** **Mecha Plating** (8 ingots around an iron block, makes 2), an **Assembly Gantry**, a **Hopper
-  Frame** and **Hydraulic Legs**, 10 kFE, Assemble, and watch it build itself on the pad; climb in as a jar and hold
-  **Drive** to pogo. A **Galvanic Stack** keeps it charged. See [Mecha Division](mecha.md).
+- **Borrow a body.** Leave your off hand empty. Use a **Surgical Saw** on an eligible creature at half health or less. Switch to your jar and press **Use** on the standing body to climb aboard. See [Hostile Takeover](hosts.md).
+- **Build a mecha.** Surround an iron block with eight Surgical Steel Ingots to make two pieces of **Mecha Plating**. Fit a **Hopper Frame** and **Hydraulic Legs** at an **Assembly Gantry**. Supply at least **10,000 FE** and press **Assemble**. As a jar, climb in and hold **Drive** (**V** by default) to bounce. A **Galvanic Stack** keeps the battery charged. See [Mecha Division](mecha.md).
 - **Start the lab.** Syringe, Centrifuge, DNA Sequencer, Gene Splicer, Injection Rig. See
   [Genetics Department](genetics.md).
 - **Put heads to work.** Saw a head off with an empty Life Support Jar in your other hand. See

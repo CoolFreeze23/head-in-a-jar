@@ -10,14 +10,12 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The multi-leg skeleton's shared motion (the Skitter, the Spider Walker): legs of three bones each ({@code hip_*} yaws
- * toward the foot, {@code leg_*} the femur and {@code shin_*} the tibia pitch in that vertical plane, knee up), whose
- * clips are solved for flat ground. On uneven ground code takes over: the body tilts by the slope under the feet and
- * every leg is solved again so each pad stands on the block under it. Also what a client measures of a machine that
- * climbs walls: which face it clings to, since when, how fast it climbs. Plain arithmetic and block lookups.
- * <p>
- * Signs are the model's (Blockbench's): x right +, z front -, a rot x of +a lifts a bone modelled along -Z by a, a rot
- * y of +a turns it left, body rot x + is nose up and rot z + is left side down.
+ * Solves leg poses and tracks climbing for Skitters and Spider Walkers. The hip yaws toward the foot. The
+ * femur and tibia pitch in that plane with the knee up. On uneven ground, tilt the body and solve the feet
+ * against the terrain.
+ *
+ * <p>Use Blockbench coordinates. X points right and negative Z points forward. Positive X rotation raises the
+ * nose, positive Y turns left and positive Z lowers the left side.
  */
 public final class Legs {
     /**
@@ -31,7 +29,7 @@ public final class Legs {
         }
     }
 
-    /** Above this many px a planted pad stands off its block, the code re-solves its leg. */
+    /** Maximum vertical distance, in model pixels, to probe above and below a planted pad. */
     public static final double REACH = 8;
 
     private Legs() {
@@ -54,8 +52,12 @@ public final class Legs {
 
     /** The top of the ground under (x, z) against height y, px, within {@link #REACH} either way. */
     public static double ground(Level level, double x, double y, double z) {
+        return groundOffset(level, x, y, z, REACH / 16) * 16;
+    }
+
+    /** Offset to the top collision surface in blocks. A pad or wheel over a drop hangs at full extension. */
+    static double groundOffset(Level level, double x, double y, double z, double reach) {
         int bx = Mth.floor(x), bz = Mth.floor(z);
-        double reach = REACH / 16;
         for (int by = Mth.floor(y + reach); by >= Mth.floor(y - reach); by--) {
             BlockPos pos = new BlockPos(bx, by, bz);
             BlockState state = level.getBlockState(pos);
@@ -63,9 +65,9 @@ public final class Legs {
             VoxelShape shape = state.getCollisionShape(level, pos);
             if (shape.isEmpty()) continue;
             double top = by + shape.max(Direction.Axis.Y);
-            if (top <= y + reach + 1e-6) return Mth.clamp(top - y, -reach, reach) * 16;
+            if (top <= y + reach + 1e-6) return Mth.clamp(top - y, -reach, reach);
         }
-        return -REACH;
+        return -reach;
     }
 
     /** A model point (px, x right +, z front -) in the world for a machine at (x, z) facing {@code yaw} degrees. */
@@ -73,14 +75,6 @@ public final class Legs {
         float r = yaw * Mth.DEG_TO_RAD, sin = Mth.sin(r), cos = Mth.cos(r);
         double lx = -px / 16, lz = -pz / 16;
         return new double[]{x + lx * cos - lz * sin, z + lx * sin + lz * cos};
-    }
-
-    /**
-     * The wall face a climbing machine is against, or null: a solid block within a whisker of its box on that side
-     * (above its feet, below its top). When several, the one it faces most.
-     */
-    public static Direction wall(Entity e) {
-        return wallOf(e);
     }
 
     /**
@@ -93,7 +87,11 @@ public final class Legs {
         return e.level().getBlockCollisions(e, reach).iterator().hasNext();
     }
 
-    private static Direction wallOf(Entity e) {
+    /**
+     * The wall face a climbing machine is against, or null: a solid block within a whisker of its box on that side
+     * (above its feet, below its top). When several, the one it faces most.
+     */
+    public static Direction wall(Entity e) {
         AABB box = e.getBoundingBox();
         AABB band = new AABB(box.minX, box.minY + 0.2, box.minZ, box.maxX, Math.max(box.minY + 0.3, box.maxY - 0.1), box.maxZ);
         Direction best = null;
@@ -159,7 +157,7 @@ public final class Legs {
 
         /** Advances the climb clip's phase by the climbing speed over its design speed. */
         public void advance(double dt, double design) {
-            phase = (phase + dt * Mth.clamp(Math.abs(rate) / design, 0.25, 2.5)) % MechaRig.PHASE_WRAP;
+            phase = MechaRig.Clip.advance(phase, dt, Math.abs(rate), design);
         }
 
         /** How far the model is turned onto the wall now (0 upright, 1 on the wall), over {@code ticks} each way. */

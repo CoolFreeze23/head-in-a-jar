@@ -1,13 +1,20 @@
 package com.coolfreeze23.headinajar.staff.work.jobs;
 
+import com.coolfreeze23.headinajar.copper.Automation;
+import com.coolfreeze23.headinajar.copper.Inbox;
+import com.coolfreeze23.headinajar.copper.Mailroom;
+import com.coolfreeze23.headinajar.heritage.Pictograms;
 import com.coolfreeze23.headinajar.staff.work.CardFilters;
+import com.coolfreeze23.headinajar.staff.work.GradeWork;
 import com.coolfreeze23.headinajar.staff.work.Order;
 import com.coolfreeze23.headinajar.staff.work.Quirks;
 import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerLooks;
+import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -60,7 +67,37 @@ final class Hauling {
 
         /** Where a stack may go on this card, read with the worker's grade on a 0.7.2 Sorting card. */
         List<Order.Stop> to(ItemStack stack, boolean sorting) {
-            return com.coolfreeze23.headinajar.heritage.Pictograms.destinations(level, card.order(), stack, sorting, filters, allowance, literate);
+            return Pictograms.destinations(level, card.order(), stack, sorting, filters, allowance, literate);
+        }
+
+        /** Restored loads and new items such as eggs may have no destination yet. */
+        private void assignDestinations(WorkerData d, boolean sorting) {
+            while (dest.size() < d.carried.size()) {
+                List<Order.Stop> stops = to(d.carried.get(dest.size()), sorting);
+                dest.add(stops.isEmpty() ? null : stops.get(0));
+                misfiled.add(false);
+            }
+        }
+
+        /** Face the stop for one action, then check for a cat before moving any items. */
+        private boolean ready(Mob mob, WorkerData d, BlockPos pos, float pace, long now) {
+            if (readyAt == 0) {
+                readyAt = now + Jobs.actionTicks(pace);
+                mob.getLookControl().setLookAt(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+                return false;
+            }
+            if (now < readyAt) return false;
+            readyAt = 0;
+            if (!Jobs.catOn(level, pos)) return true;
+            Jobs.held(mob, d, "cat_on_chest");
+            retryAt = now + Jobs.RETRY_TICKS;
+            return false;
+        }
+
+        private void rerouteOrWait(Mob mob, WorkerData d, ItemStack load, Order.Stop blocked, boolean sorting, long now) {
+            if (reroute(level, this, load, blocked, sorting)) return;
+            Jobs.held(mob, d, "cant_get_there");
+            retryAt = now + Jobs.RETRY_TICKS;
         }
 
         void aim(Order.Stop s) {
@@ -73,30 +110,15 @@ final class Hauling {
 
     static void think(ServerLevel level, Mob mob, WorkerData d, WorkTable.Spec spec, Order.Card card, boolean sorting) {
         String job = sorting ? WorkTable.SORTING : WorkTable.HAULING;
-        Trip t = d.task instanceof Trip trip && trip.card.equals(card) ? trip : null;
-        // a 0.7.2 Sorting card's extra filters, read from the card each think, and the worker's grade's share of them
-        CardFilters filters = sorting ? CardFilters.of(stackOf(level, d)) : null;
-        int allowance = filters == null ? 1 : CardFilters.allowance(mob);
-        boolean literate = !com.coolfreeze23.headinajar.heritage.Pictograms.illiterate(spec);
-        if (t != null) {
-            t.filters = filters;
-            t.allowance = allowance;
-            t.level = level;
-            t.literate = literate;
-        }
-        if (t == null) {
-            t = new Trip(card);
-            t.filters = filters;
-            t.allowance = allowance;
-            t.level = level;
-            t.literate = literate;
+        Trip t = d.task instanceof Trip trip && trip.card.equals(card) ? trip : new Trip(card);
+        // A promotion or a changed card can alter the filters read on this think.
+        t.filters = sorting ? CardFilters.of(stackOf(level, d)) : null;
+        t.allowance = t.filters == null ? 1 : CardFilters.allowance(mob);
+        t.level = level;
+        t.literate = !Pictograms.illiterate(spec);
+        if (d.task != t) {
             d.task = t;
-            // a load carried over from before (another card, a reload): where it goes on this card
-            for (ItemStack s : d.carried) {
-                List<Order.Stop> to = t.to(s, sorting);
-                t.dest.add(to.isEmpty() ? null : to.get(0));
-                t.misfiled.add(false);
-            }
+            t.assignDestinations(d, sorting);
         }
         long now = level.getGameTime();
         if (now < t.retryAt) return;
@@ -132,18 +154,7 @@ final class Hauling {
             if (t.walk.gaveUp) skip(mob, d, t);
             return;
         }
-        if (t.readyAt == 0) {
-            t.readyAt = now + Jobs.actionTicks(pace);
-            mob.getLookControl().setLookAt(stop.pos().getX() + 0.5, stop.pos().getY() + 0.5, stop.pos().getZ() + 0.5);
-            return;
-        }
-        if (now < t.readyAt) return;
-        t.readyAt = 0;
-        if (Jobs.catOn(level, stop.pos())) {
-            Jobs.held(mob, d, "cat_on_chest");
-            t.retryAt = now + Jobs.RETRY_TICKS;
-            return;
-        }
+        if (!t.ready(mob, d, stop.pos(), pace, now)) return;
         IItemHandler from = Jobs.handler(level, stop);
         if (from == null) {
             skip(mob, d, t);
@@ -152,9 +163,9 @@ final class Hauling {
         if (take(level, mob, d, spec, t, from, sorting)) {
             t.empty = 0;
             Jobs.working(d);
-            mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            mob.swing(InteractionHand.MAIN_HAND);
             // 0.8.4: a copper golem leans in and the lid comes up (the Mailroom)
-            com.coolfreeze23.headinajar.copper.Mailroom.lean(level, mob, stop.pos(), true);
+            Mailroom.lean(level, mob, stop.pos(), true);
             WorkerLooks.changed(mob);
             if (d.carrying()) t.aim(t.dest.get(0));
             else t.target = null;
@@ -185,7 +196,7 @@ final class Hauling {
         int stacks = Math.max(1, Math.min(WorkerData.MAX_CARRIED, spec.carry()));
         int budget = spec.carryItems() > 0 ? spec.carryItems() : Integer.MAX_VALUE;
         // 0.7.2: a Senior Associate and a Team Lead carry half again (in 64ths of a stack, so a half stack is half)
-        float more = com.coolfreeze23.headinajar.staff.work.GradeWork.carry(mob);
+        float more = GradeWork.carry(mob);
         int share = Integer.MAX_VALUE;
         if (more != 1) {
             int carry = Math.max(1, spec.carry());
@@ -208,7 +219,7 @@ final class Hauling {
             }
             if (first == null) {
                 // 0.8.4: nowhere on the card for it: the site's Inbox takes it, if it has one (the Inbox)
-                first = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, seen, t.target == null ? null : t.target.pos());
+                first = Inbox.stop(level, d, seen, t.target == null ? null : t.target.pos());
                 if (first == null) continue;
                 room = room(level, first, seen);
             }
@@ -259,17 +270,12 @@ final class Hauling {
 
     private static void deliver(ServerLevel level, Mob mob, WorkerData d, Trip t, float pace, AABB box, boolean sorting) {
         long now = level.getGameTime();
-        // keep the bookkeeping beside the carry
-        while (t.dest.size() < d.carried.size()) {
-            List<Order.Stop> to = t.to(d.carried.get(t.dest.size()), sorting);
-            t.dest.add(to.isEmpty() ? null : to.get(0));
-            t.misfiled.add(false);
-        }
+        t.assignDestinations(d, sorting);
         ItemStack load = d.carried.get(0);
         Order.Stop dest = t.dest.get(0);
         if (dest == null && !load.isEmpty()) {
             // 0.8.4: the site's Inbox before the floor (the Inbox)
-            dest = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, load, null);
+            dest = Inbox.stop(level, d, load, null);
             if (dest != null) t.dest.set(0, dest);
         }
         if (load.isEmpty() || dest == null) {
@@ -281,54 +287,34 @@ final class Hauling {
         }
         if (t.target != dest) t.aim(dest);
         if (!level.isLoaded(dest.pos())) {
-            if (!reroute(level, t, load, dest, sorting)) {
-                Jobs.held(mob, d, "cant_get_there");
-                t.retryAt = now + Jobs.RETRY_TICKS;
-            }
+            t.rerouteOrWait(mob, d, load, dest, sorting, now);
             return;
         }
         if (t.stand == null) t.stand = Jobs.standBy(level, mob, dest.pos(), box);
         if (!Jobs.walk(mob, d, t.walk, dest.pos(), t.stand, pace, box)) {
             if (t.walk.gaveUp) {
                 t.walk.reset();
-                if (!reroute(level, t, load, dest, sorting)) {
-                    Jobs.held(mob, d, "cant_get_there");
-                    t.retryAt = now + Jobs.RETRY_TICKS;
-                }
+                t.rerouteOrWait(mob, d, load, dest, sorting, now);
             }
             return;
         }
-        if (t.readyAt == 0) {
-            t.readyAt = now + Jobs.actionTicks(pace);
-            mob.getLookControl().setLookAt(dest.pos().getX() + 0.5, dest.pos().getY() + 0.5, dest.pos().getZ() + 0.5);
-            return;
-        }
-        if (now < t.readyAt) return;
-        t.readyAt = 0;
-        if (Jobs.catOn(level, dest.pos())) {
-            Jobs.held(mob, d, "cat_on_chest");
-            t.retryAt = now + Jobs.RETRY_TICKS;
-            return;
-        }
+        if (!t.ready(mob, d, dest.pos(), pace, now)) return;
         IItemHandler into = Jobs.handler(level, dest);
         if (into == null) {
-            if (!reroute(level, t, load, dest, sorting)) {
-                Jobs.held(mob, d, "cant_get_there");
-                t.retryAt = now + Jobs.RETRY_TICKS;
-            }
+            t.rerouteOrWait(mob, d, load, dest, sorting, now);
             return;
         }
         boolean wrong = t.misfiled.get(0);
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, load.copy(), false);
         // 0.8.4: staff's deliveries, for the Time and Motion Study
-        com.coolfreeze23.headinajar.copper.Automation.staffMoved(mob, load.getCount() - rest.getCount());
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        Automation.staffMoved(mob, load.getCount() - rest.getCount());
+        mob.swing(InteractionHand.MAIN_HAND);
         // 0.8.4: a copper golem's lean, and the Inbox's line (the Mailroom, the Inbox)
-        com.coolfreeze23.headinajar.copper.Mailroom.lean(level, mob, dest.pos(), false);
-        if (rest.getCount() < load.getCount()) com.coolfreeze23.headinajar.copper.Inbox.delivered(level, mob, d, dest);
-        if (rest.getCount() < load.getCount() && wrong) com.coolfreeze23.headinajar.staff.work.Workforce.say(mob, "misfiled");
+        Mailroom.lean(level, mob, dest.pos(), false);
+        if (rest.getCount() < load.getCount()) Inbox.delivered(level, mob, d, dest);
+        if (rest.getCount() < load.getCount() && wrong) Workforce.say(mob, "misfiled");
         // 0.8.2: a zombie filing into a picture (Hieroglyphics)
-        if (sorting && !wrong && rest.getCount() < load.getCount()) com.coolfreeze23.headinajar.heritage.Pictograms.delivered(level, mob, dest, load);
+        if (sorting && !wrong && rest.getCount() < load.getCount()) Pictograms.delivered(level, mob, dest, load);
         if (rest.isEmpty()) {
             pop(d, t);
             if (!d.carrying()) {
@@ -343,7 +329,7 @@ final class Hauling {
         d.carried.set(0, rest);
         if (!reroute(level, t, rest, dest, sorting)) {
             // 0.8.4: a full Drop-Off and no other on the card: the site's Inbox, if it has one (the Inbox)
-            Order.Stop inbox = com.coolfreeze23.headinajar.copper.Inbox.stop(level, d, rest, dest.pos());
+            Order.Stop inbox = Inbox.stop(level, d, rest, dest.pos());
             if (inbox != null) {
                 t.dest.set(0, inbox);
                 t.misfiled.set(0, false);

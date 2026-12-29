@@ -26,10 +26,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -39,28 +37,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * Every refusal is an answer. These go through the path a real click or key press takes (the interaction the client
- * sends, a payload's handler, a menu button), never the function underneath.
+ * Checks the reason a player receives after a refused interaction, key press or menu action.
+ * For clicks the client cancels, check the crosshair decision separately from delivery of the message.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class RefusalGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
 
     private static JarState state(ServerPlayer p) {
         return FormActions.state(p);
@@ -90,23 +77,23 @@ public class RefusalGameTests {
         h.setBlock(FLOOR.east(2), Blocks.CHEST);
         useBlock(h, p, FLOOR.east(2));
         h.assertTrue(p.containerMenu == p.inventoryMenu, "a bare jar opened a chest");
-        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.CONTAINER, "chest line");
+        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.CONTAINER, "refusal when a bare jar tries to open a chest");
         h.setBlock(FLOOR.west(2), Blocks.LEVER);
         useBlock(h, p, FLOOR.west(2));
-        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.USE, "lever line");
+        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.USE, "refusal when a bare jar uses a lever");
 
         var cow = h.spawn(EntityType.COW, FLOOR.north(2));
         p.interactOn(cow, InteractionHand.MAIN_HAND);
-        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.CREATURE, "cow line");
+        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.CREATURE, "refusal when a bare jar interacts with a cow");
         float health = cow.getHealth();
         p.attack(cow);
         h.assertTrue(cow.getHealth() == health, "a bare jar hurt the cow");
-        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.ATTACK, "attack line");
+        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.ATTACK, "refusal when a bare jar attacks");
 
         var villager = h.spawn(EntityType.VILLAGER, FLOOR.south(2));
         p.interactOn(villager, InteractionHand.MAIN_HAND);
         h.assertTrue(p.containerMenu == p.inventoryMenu, "a bare jar traded");
-        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.VILLAGER, "villager line");
+        h.assertValueEqual(Refusals.lastDelivered(p), Nudge.VILLAGER, "refusal when a bare jar tries to trade");
         done(h, p);
     }
 
@@ -147,15 +134,17 @@ public class RefusalGameTests {
         h.setBlock(chest, Blocks.CHEST);
         var level = h.getLevel();
         BlockPos absChest = h.absolutePos(chest);
-        h.assertValueEqual(Nudge.reason(level, new BlockHitResult(Vec3.atCenterOf(absChest), Direction.UP, absChest, false), false), Nudge.CONTAINER, "chest");
-        h.assertValueEqual(Nudge.reason(level, new BlockHitResult(Vec3.atCenterOf(absChest), Direction.UP, absChest, false), true), Nudge.MINE, "mining");
+        h.assertValueEqual(Nudge.reason(level, new BlockHitResult(Vec3.atCenterOf(absChest), Direction.UP, absChest, false), false), Nudge.CONTAINER,
+                "use prompt when aiming at a chest");
+        h.assertValueEqual(Nudge.reason(level, new BlockHitResult(Vec3.atCenterOf(absChest), Direction.UP, absChest, false), true), Nudge.MINE,
+                "mining prompt when aiming at a chest");
         BlockPos absFloor = h.absolutePos(floor.below());
         Vec3 top = Vec3.atCenterOf(absFloor).add(0, 0.5, 0);
         ItemEntity dropped = new ItemEntity(level, top.x, top.y, top.z, new ItemStack(Items.APPLE));
         dropped.setDeltaMovement(Vec3.ZERO);
         level.addFreshEntity(dropped);
         h.assertValueEqual(Nudge.reason(level, new BlockHitResult(top, Direction.UP, absFloor, false), false), Nudge.PICKUP, "item on the ground");
-        h.assertValueEqual(Nudge.reason(level, BlockHitResult.miss(top, Direction.UP, absFloor), false), Nudge.USE, "the air");
+        h.assertValueEqual(Nudge.reason(level, BlockHitResult.miss(top, Direction.UP, absFloor), false), Nudge.USE, "use prompt with no target");
 
         // the payload's handler
         var villager = h.spawn(EntityType.VILLAGER, FLOOR.south(2));
@@ -226,19 +215,19 @@ public class RefusalGameTests {
         dead.hurt(dead.damageSources().generic(), 1000);
         h.assertTrue(state(dead).form() == Form.JAR, "the body's death did not wake the head");
         key(dead, Network.Action.SWAP);
-        h.assertValueEqual(Refusals.lastDelivered(dead), "swap.corpse", "corpse");
+        h.assertValueEqual(Refusals.lastDelivered(dead), "swap.corpse", "swap refusal for a corpse");
         h.assertTrue(state(dead).form() == Form.JAR, "swapped into a corpse");
 
         // the admin detach leaves no Collar Cam on the jar
         ServerPlayer bare = player(h, FLOOR.west(2));
         FormActions.detach(bare, 3);
         key(bare, Network.Action.SWAP);
-        h.assertValueEqual(Refusals.lastDelivered(bare), "swap.no_collar", "no collar");
+        h.assertValueEqual(Refusals.lastDelivered(bare), "swap.no_collar", "swap refusal without a Collar Cam");
 
         // no body on file at all
         HeadRegistry.get(bare).setBody(bare.getUUID(), null);
         key(bare, Network.Action.SWAP);
-        h.assertValueEqual(Refusals.lastDelivered(bare), "swap.no_body", "no body");
+        h.assertValueEqual(Refusals.lastDelivered(bare), "swap.no_body", "swap refusal with no body");
 
         // out of range: goggles that reach nowhere
         ServerPlayer far = player(h, FLOOR.north(2));
@@ -248,7 +237,7 @@ public class RefusalGameTests {
         h.assertTrue(state(far).form() == Form.JAR, "could not swap into the head");
         state(far).setGoggles(ItemStack.EMPTY);
         key(far, Network.Action.SWAP);
-        h.assertValueEqual(Refusals.lastDelivered(far), "swap.weak_signal", "weak signal");
+        h.assertValueEqual(Refusals.lastDelivered(far), "swap.weak_signal", "swap refusal without a relay signal");
         h.assertTrue(state(far).form() == Form.JAR, "linked on no signal");
         done(h, dead, bare, far);
     }
@@ -261,7 +250,7 @@ public class RefusalGameTests {
         HeadRegistry.get(p).setHead(p.getUUID(), null);
         key(p, Network.Action.SWAP);
         h.assertTrue(state(p).form() == Form.LINKED, "left the body with no head to go to");
-        h.assertValueEqual(Refusals.lastDelivered(p), "swap.no_head", "no head");
+        h.assertValueEqual(Refusals.lastDelivered(p), "swap.no_head", "swap refusal with no head");
         done(h, p);
     }
 
@@ -277,7 +266,7 @@ public class RefusalGameTests {
         // the menu the Gantry opens, and what the Assemble button's packet does with it on the server
         var menu = gantry.createMenu(1, p.getInventory(), p);
         h.assertFalse(menu.clickMenuButton(p, AssemblyGantryMenu.ASSEMBLE), "built a Hopper with no legs");
-        h.assertValueEqual(Refusals.lastDelivered(p), "gantry.no_legs", "legs line");
+        h.assertValueEqual(Refusals.lastDelivered(p), "gantry.no_legs", "Gantry refusal for missing legs");
         h.assertTrue(gantry.onPad() == null, "a mecha stands on the pad");
         gantry.items().setStackInSlot(AssemblyGantryBlockEntity.FIRST_MODULE + MechaFrame.HOPPER.firstIndex(MechaModule.Slot.LEGS),
                 new ItemStack(ModRegistry.mechaModule(MechaModule.STILTS)));

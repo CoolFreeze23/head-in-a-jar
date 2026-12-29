@@ -20,10 +20,9 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 
 /**
- * On the client: the collared hosts this game has been told of (entity id to what sits on the neck), filled by the
- * {@code headinajar:secondee} payload and read by {@link SecondeeLayer} and Jade. Forgotten on logout, on a change of
- * level (a dimension change or a new world) and when the host leaves this game's view. A team-sync quarter going up
- * runs the teal ring down the body, as a player's sync does.
+ * Tracks synced collars by host ID for {@link SecondeeLayer} and Jade. Clear stale entries when a host
+ * leaves view, the level changes or the player disconnects. A new team sync quarter triggers a teal
+ * pulse.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class SecondeeClient {

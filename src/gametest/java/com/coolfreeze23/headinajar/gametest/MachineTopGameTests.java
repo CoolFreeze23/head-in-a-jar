@@ -19,10 +19,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/**
- * The upper cell of a two-cell machine answers a bare jar as the machine itself does: the click is let through and
- * reaches the machine below. Clicks go through the game's own use path.
- */
+/** Using the upper cell of a tall machine as a bare jar should reach the machine below. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MachineTopGameTests {

@@ -2,13 +2,19 @@ package com.coolfreeze23.headinajar.entity;
 
 import com.coolfreeze23.headinajar.host.HostData;
 import com.coolfreeze23.headinajar.host.Hosts;
+import com.coolfreeze23.headinajar.host.WebShots;
+import com.coolfreeze23.headinajar.mecha.Wear;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -55,18 +61,17 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
      * 1 when it came from the shell's right). Synced, never saved.
      */
     private static final EntityDataAccessor<Long> WEB = SynchedEntityData.defineId(ShellEntity.class, EntityDataSerializers.LONG);
-    private static final EntityDataAccessor<net.minecraft.core.BlockPos> WEB_AT = SynchedEntityData.defineId(ShellEntity.class, EntityDataSerializers.BLOCK_POS);
+    private static final EntityDataAccessor<BlockPos> WEB_AT = SynchedEntityData.defineId(ShellEntity.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Long> HIT = SynchedEntityData.defineId(ShellEntity.class, EntityDataSerializers.LONG);
     /**
-     * The bearings of its last blows ({@link com.coolfreeze23.headinajar.mecha.Wear#push}), for its dents: kept and saved
-     * on the server (key "HitBearings", written only when there are any), forgotten when it is whole again, and sent to
-     * the players who see it on the optional {@link com.coolfreeze23.headinajar.network.Network.ShellDents} channel (not
-     * synced data, so a 0.5.1 game reads this shell exactly as before). What was last sent, and who sees it.
+     * Dent history from {@link Wear#push}. Save nonempty history as HitBearings and clear it on full
+     * repair. The optional {@link com.coolfreeze23.headinajar.network.Network.ShellDents} channel sends
+     * changes to observers without altering the synced entity data layout for older clients.
      */
     private long bearings, bearingsSent;
     private final java.util.Set<ServerPlayer> watchers = new java.util.HashSet<>();
     /** Server: a web on its way (placed when the spit lands), and when. */
-    private net.minecraft.core.BlockPos webDue;
+    private BlockPos webDue;
     private long webDueAt;
     private net.minecraft.server.level.ServerPlayer webBy;
     /** Where a jar getting out was put, as the place's number: behind, the body's right, its left, in front. */
@@ -96,7 +101,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
         super.defineSynchedData(builder);
         for (var key : java.util.List.of(BOARDED, GOT_OFF, CRASHED, SPRINTED, TOSSED, WEB, HIT)) builder.define(key, -1L);
         builder.define(TOSS_HELD, -1);
-        builder.define(WEB_AT, net.minecraft.core.BlockPos.ZERO);
+        builder.define(WEB_AT, BlockPos.ZERO);
     }
 
     /** The web's last moment: game time x 2 + 1 for a dud, or -1. */
@@ -105,7 +110,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
     }
 
     /** Where the last web went. */
-    public net.minecraft.core.BlockPos webTarget() {
+    public BlockPos webTarget() {
         return entityData.get(WEB_AT);
     }
 
@@ -147,7 +152,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
      * The web shot: the clip rears and spits, and the cobweb is placed when the spit lands (the clip's tick 4), if
      * the spot is still free then.
      */
-    public void spit(net.minecraft.core.BlockPos at, net.minecraft.server.level.ServerPlayer by) {
+    public void spit(BlockPos at, net.minecraft.server.level.ServerPlayer by) {
         if (level().isClientSide) return;
         entityData.set(WEB_AT, at);
         entityData.set(WEB, level().getGameTime() * 2);
@@ -169,7 +174,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
             Vec3 from = source.getSourcePosition();
             boolean right = from != null && from.subtract(position()).dot(Vec3.directionFromRotation(0, yBodyRot + 90)) > 0;
             entityData.set(HIT, level().getGameTime() * 2 + (right ? 1 : 0));
-            if (isAlive()) bearings = com.coolfreeze23.headinajar.mecha.Wear.push(bearings, com.coolfreeze23.headinajar.mecha.Wear.bearing(this, source));
+            if (isAlive()) bearings = Wear.push(bearings, Wear.bearing(this, source));
         }
         return hurt;
     }
@@ -310,7 +315,6 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
     /** Blocks a tick (about six a second) at or above which running into a wall is a crash. */
     public static final double CRASH_SPEED = 0.3;
     private Vec3 lastPos;
-    private double lastSpeed;
     /** The last three ticks' speeds: a rider's moves can arrive two to a tick and none the next, so the pace is their peak. */
     private final double[] recent = new double[3];
     private int recentAt;
@@ -356,7 +360,6 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
                 && hitWall()) {
             crash(pilot);
         }
-        lastSpeed = speed;
         recent[recentAt++ % recent.length] = speed;
         if (speed > 1e-3) lastMove = moved;
         lastPos = position();
@@ -382,25 +385,22 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
         var by = webBy;
         webDue = null;
         webBy = null;
-        if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
+        if (!(level() instanceof ServerLevel server)) return;
         if (!server.getBlockState(at).isAir() || by != null && !server.mayInteract(by, at)) return;
-        var web = net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState();
-        server.setBlockAndUpdate(at, web);
-        com.coolfreeze23.headinajar.host.WebShots.get(server).add(at, server.getGameTime() + 200);
+        var web = WebShots.place(server, at);
         var sound = web.getSoundType();
-        server.playSound(null, at, sound.getPlaceSound(), net.minecraft.sounds.SoundSource.NEUTRAL, sound.getVolume(), sound.getPitch());
+        server.playSound(null, at, sound.getPlaceSound(), SoundSource.NEUTRAL, sound.getVolume(), sound.getPitch());
     }
 
     /** Into a wall at speed: one bump to the jar's glass, a clang and a line, then a moment before the next one counts. */
-
     private void crash(ServerPlayer pilot) {
         crashCooldown = 40;
         entityData.set(CRASHED, level().getGameTime());
         var state = com.coolfreeze23.headinajar.form.FormActions.state(pilot);
         if (state.integrity() > 1) state.setIntegrity(state.integrity() - 1);
-        level().playSound(null, getX(), getY(), getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.SHELL_CRASH.get(), net.minecraft.sounds.SoundSource.NEUTRAL, 0.8f, 1.4f);
-        level().playSound(null, pilot.getX(), pilot.getY(), pilot.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JAR_KNOCK.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 0.9f);
-        if (level() instanceof net.minecraft.server.level.ServerLevel server) {
+        level().playSound(null, getX(), getY(), getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.SHELL_CRASH.get(), SoundSource.NEUTRAL, 0.8f, 1.4f);
+        level().playSound(null, pilot.getX(), pilot.getY(), pilot.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JAR_KNOCK.get(), SoundSource.PLAYERS, 1, 0.9f);
+        if (level() instanceof ServerLevel server) {
             // at the bumper's face (the Rover's fx_bumper, 10.5 px ahead and 9 up); the other shells at their front
             Vec3 ahead = Vec3.directionFromRotation(0, yBodyRot);
             Vec3 front = kind == Kind.ROVER ? position().add(ahead.scale(10.5 / 16)).add(0, 9 / 16.0, 0)
@@ -540,7 +540,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
     }
 
     @Override
-    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource source, boolean recentlyHit) {
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         spawnAtLocation(new ItemStack(ModRegistry.SERVO.get(), 2));
         spawnAtLocation(new ItemStack(ModRegistry.SURGICAL_STEEL_INGOT.get(), 3));
@@ -578,7 +578,7 @@ public class ShellEntity extends PathfinderMob implements software.bernie.geckol
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        cargo.fromTag(tag.getList("Cargo", 10), registryAccess());
+        cargo.fromTag(tag.getList("Cargo", Tag.TAG_COMPOUND), registryAccess());
         bearings = tag.getLong("HitBearings");
         HostData data = Hosts.data(this);
         data.host = true;

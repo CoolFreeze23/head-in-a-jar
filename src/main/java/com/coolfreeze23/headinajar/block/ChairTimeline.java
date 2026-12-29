@@ -1,9 +1,8 @@
 package com.coolfreeze23.headinajar.block;
 
 /**
- * The Separation Chair's operation, tick by tick: every tick the server acts on, the drawing changes at and the
- * patient's overlay reads. The animation file is keyed to the same ticks; when the model's clips are retimed, this is
- * the one place the code follows them.
+ * The server, renderer and patient overlay share these operation ticks. Keep them aligned with the chair animation
+ * when retiming a clip.
  */
 public final class ChairTimeline {
     /** Length of the operation clip; the server finishes here. */
@@ -47,9 +46,9 @@ public final class ChairTimeline {
     /** The boot counter. */
     public static final int BOOT_START = 210;
 
-    /** Clip lengths of the clips the chair seeks into. */
+    /** Loop and playback lengths in ticks. */
     public static final int IDLE_LENGTH = 80, READY_LENGTH = 40, ABORT_LENGTH = 16, AFTERCARE_LENGTH = 30;
-    /** How long the abort blends from wherever the machine was before its clip runs. */
+    /** Ticks spent blending from the current pose before the abort clip plays. */
     public static final int ABORT_BLEND = 10;
     /** After the operation the chair keeps drawing its jar until the real jar is there, at most this long. */
     public static final int HANDOFF_MAX = 10;

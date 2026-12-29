@@ -12,7 +12,10 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** Gantry: frame, plating, then the module grid (only those the frame has are used). Data: 0 energy/10, 1 selected slot. */
+/**
+ * Slots begin with the frame and plating, followed by modules supported by the frame. Data slots 0 and 1 carry
+ * energy in tens of FE and the selected slot.
+ */
 public class AssemblyGantryMenu extends MachineMenu {
     public static final int ASSEMBLE = 1, DISASSEMBLE = 2, REPAIR = 3, PREV = 4, NEXT = 5, MINUS = 6, PLUS = 7;
     // Leave one row between the third module row and the action buttons for the current assembly step.

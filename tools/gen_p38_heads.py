@@ -83,7 +83,7 @@ PROFESSIONS = {
     'fisherman': ('Fisherman', 'Pescador'), 'fletcher': ('Fletcher', 'Flecheiro'),
     'leatherworker': ('Leatherworker', 'Coureiro'), 'librarian': ('Librarian', 'Bibliotecário'),
     'mason': ('Mason', 'Pedreiro'), 'shepherd': ('Shepherd', 'Pastor'), 'toolsmith': ('Toolsmith', 'Ferramenteiro'),
-    'weaponsmith': ('Weaponsmith', 'Armeiro'),
+    'weaponsmith': ('Weaponsmith', 'Ferreiro de Armas'),
 }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -114,7 +114,7 @@ LINES = [
      'Virou zumbi. O RH o transferiu para os Aposentados.'),
     ('desk.headinajar.allay.took', 'It will look for %s. It loves to help.', 'Procura: %s. Adora ajudar.'),
     # the new item, and the old one (handed back, so not named)
-    ('desk.headinajar.allay.swapped', 'Now looking for %1$s. Old one returned.', 'Troca feita. Procura: %1$s.'),
+    ('desk.headinajar.allay.swapped', 'Now looking for %1$s. Old one returned.', 'Devolveu o antigo. Busca %1$s.'),
     ('desk.headinajar.allay.called', 'Item Recovery has recovered %s.', 'Achados e Perdidos achou: %s.'),
     ('desk.headinajar.squid.ink', 'One ink sac. Keep the bottle. Printing is out of toner again.',
      'Uma bolsa de tinta. Fique com o frasco. A Gráfica está sem toner de novo.'),
@@ -151,12 +151,12 @@ LINES = [
      'Já doou sangue hoje. O RH exige um dia de descanso.'),
     ('refusal.headinajar.library.board_rested', 'The whole Board gave blood today. The meeting continues.',
      'O Conselho inteiro doou sangue hoje. A reunião continua.'),
-    ('refusal.headinajar.library.board_not_yours', 'The directors left report to someone else. Ask them to trust you.',
+    ('refusal.headinajar.library.board_not_yours', 'The remaining directors report to someone else. Ask for their trust.',
      'Os diretores restantes respondem a outra pessoa. Peça que confie em você.'),
 
     # warnings (the warning sound: it still happens)
-    ('warning.headinajar.desk.piglin_turns', 'It is not used to the Overworld. Stand it on a Nether block, or it will turn.',
-     'Não se acostumou à Superfície. Ponha num bloco do Nether, ou ele vira.'),
+    ('warning.headinajar.desk.piglin_turns', 'This piglin will turn into a zombie. Set the jar on netherrack.',
+     'O piglin vai virar zumbi. Ponha o pote sobre netherrack.'),
     ('warning.headinajar.turret.lookout', '%s head: no attack. It will keep watch and raise the alarm.',
      'Cabeça de %s não ataca. Vai vigiar e dar o alarme.'),
 
@@ -164,7 +164,7 @@ LINES = [
     ('message.headinajar.staff.on_lunch', '%s is on lunch. Lunch is employment. HR has the paperwork.',
      '%s está no almoço. Almoço gera vínculo empregatício.'),
     ('message.headinajar.staff.cake', '%s has had cake. Morale is up. Nobody mention the dentist.',
-     '%s comeu bolo. A moral subiu. Ninguém fale do dentista.'),
+     '%s comeu bolo. O moral subiu. Ninguém fale do dentista.'),
 
     # history: the feeder, the day
     ('staff.headinajar.history.lunch', 'Put on lunch by %s day %s.', 'Almoço servido por %s no dia %s.'),
@@ -177,7 +177,7 @@ LINES = [
      'a campainha para dar oi.'),
     ('memo.headinajar.disengaged',
      '%s is disengaged. Disengaged staff work at half speed and say so. Pay them, feed them, or both.',
-     '%s está desmotivado. Funcionário desmotivado trabalha pela metade e avisa. Pague, alimente, ou os dois.'),
+     '%s está desmotivado. Trabalha à metade da velocidade e avisa. Pague, alimente ou faça os dois.'),
     ('memo.headinajar.first_head_draw',
      'The best donor is a head that cannot run away. Each gives once a day, and minds it a little.',
      'O melhor doador é uma cabeça que não pode fugir. Cada uma doa uma vez por dia, e se chateia um pouco.'),
@@ -189,8 +189,8 @@ LINES = [
     ('item.headinajar.jarred_head.title', 'Title: %s', 'Cargo: %s'),
     ('jade.headinajar.title', 'Title: %s', 'Cargo: %s'),
     ('jade.headinajar.lunch', 'Lunch: %s mB', 'Almoço: %s mB'),
-    ('jade.headinajar.library.bloodless', 'This head is bloodless. Draw it by hand.',
-     'Esta cabeça não tem sangue. Colete à mão.'),
+    ('jade.headinajar.library.bloodless', 'This head has no blood. Take a sample by hand.',
+     'Cabeça sem sangue. Tire a amostra à mão.'),
     ('jade.headinajar.library.thick', 'Its hide is too thick for leeches. Draw it by hand.',
      'Couro grosso demais para sanguessugas. Colete à mão.'),
     # a big head's first ring in its big jar (HR's part; the noise is the species' own)
@@ -201,10 +201,10 @@ LINES = [
 
     # lines an older generator wrote that are no longer true: a trophy is hired by lunch as well as by hand, and a
     # villager or a species with no wage only by lunch
-    ('screen.headinajar.file.trophy', 'Trophy. Pay it by hand or put it on lunch to hire it.',
-     'Troféu. Pague na mão ou dê almoço para contratar.'),
-    ('screen.headinajar.file.trophy.villager', 'Trophy. Villagers are never paid by hand: put it on lunch to hire it.',
-     'Troféu. Aldeão não recebe na mão: dê almoço para contratar.'),
+    ('screen.headinajar.file.trophy', 'Trophy. Hire by paying wages by hand or supplying Nutrient Broth.',
+     'Troféu. Para contratar, pague o salário em mãos ou ofereça Caldo Nutritivo.'),
+    ('screen.headinajar.file.trophy.villager', 'Trophy. Villagers refuse pay by hand. Hire with Nutrient Broth.',
+     'Troféu. Aldeões não aceitam pagamento em mãos. Contrate com Caldo Nutritivo.'),
     ('refusal.headinajar.staff.no_wage', 'A %s draws no wage. It works for lunch: Nutrient Broth.',
      '%s não tem salário. Trabalha pelo almoço: Caldo Nutritivo.'),
 ]
@@ -282,20 +282,20 @@ ENTRIES = [
           'a tear at dawn; a wail at night.$(br)$(l)Frog$(): croaks a minute before rain.$(br)$(l)Squid$(): a glass '
           'bottle, an ink sac daily.',
           '$(l)Gato$(): creepers a 6, espectros a 16; presente de manhã se o empregador dormiu.$(br)$(l)Ghast$(): '
-          'lágrima de manhã, choro à noite.$(br)$(l)Sapo$(): coaxa antes da chuva.$(br)$(l)Lula$(): frasco, tinta por '
+          'lágrima de manhã, choro à noite.$(br)$(l)Sapo$(): coaxa um minuto antes da chuva.$(br)$(l)Lula$(): frasco, tinta por '
           'dia.'),
          ('form', ('Form 41-D (4)', 'Formulário 41-D (4)'),
           '$(l)Piglin$(): a gold ingot, one barter. Off a Nether block, out of the Nether, it turns in 15 '
           's.$(br)$(l)Allay$(): use an item on it: every 30 s it fetches one like it within 16 into a chest it '
           'touches.',
-          '$(l)Piglin$(): lingote de ouro, uma troca. Fora de bloco do Nether, fora do Nether, vira zumbi em 15 '
+          '$(l)Piglin$(): lingote de ouro, uma troca. Fora do Nether, sem um bloco do Nether como base, vira zumbi em 15 '
           's.$(br)$(l)Sereno$(): use um item nele; a cada 30 s traz um igual, de até 16, a um baú encostado.'),
          ('form', ('Form 41-D (5)', 'Formulário 41-D (5)'),
           '$(l)Goat$(): rung, rams its glass: a horn, twice ever.$(br)$(l)Sniffer$(): on dirt, grass, moss or mud, a '
           'seed at dawn.$(br)$(l)Iron Golem$(): villager heads within 16 cheer up; a poppy on the first ring of the '
           'day.',
           '$(l)Cabra$(): tocada, chifra o vidro: um chifre, duas vezes na vida.$(br)$(l)Farejador$(): sobre terra, '
-          'grama, musgo ou lama, uma semente por dia.$(br)$(l)Golem de Ferro$(): anima aldeões a até 16; papoula no '
+          'grama, musgo ou lama, semente ao amanhecer.$(br)$(l)Golem de Ferro$(): anima cabeças de aldeão a até 16; papoula no '
           'primeiro toque do dia.'),
          ('form', ('Form 41-D (6)', 'Formulário 41-D (6)'),
           '$(l)Zombie$(): knocks on a door when someone comes near.$(br)$(l)Warden$(): logs every sound within 16; '
@@ -307,7 +307,7 @@ ENTRIES = [
          ('text',
           '$(l)Morale$() sets the pace: Engaged, a fifth faster; Disengaged, half speed, and it complains every two '
           'minutes. A Disengaged ghast cries two tears.',
-          'A $(l)moral$() dita o ritmo: Engajado, um quinto mais rápido; Desmotivado, pela metade, e reclama a cada '
+          'O $(l)moral$() dita o ritmo: Engajado, um quinto mais rápido; Desmotivado, pela metade, e reclama a cada '
           'dois minutos. Ghast desmotivado chora duas lágrimas.'),
      ],
      'note': ('A head taken off its plinth says goodbye. It leaves the stapler.',
@@ -339,13 +339,13 @@ ENTRIES = [
           'from a trophy or a hungry head. Staff lose 10 morale. Only the employer, and those they trust, may draw '
           'one.',
           'Cabeça pousada doa sangue uma vez por dia, sem se ferir: ferramenta de sempre, qualidade 70 a 95; 50 a 75 '
-          'se for troféu ou estiver com fome. Funcionário perde 10 de moral. Só o empregador, e quem ele confia, '
+          'se for troféu ou estiver com fome. Funcionário perde 10 de moral. Só o patrão ou alguém de confiança '
           'coleta.'),
          ('text',
           'A $(l)Leech Jar$() touching a plinth draws it once a day. A station draws its head; a Cerebral Array, its '
           'first head not drawn today.',
-          'Um $(l)Pote de Sanguessugas$() encostado no pedestal coleta uma vez por dia. Estação doa pela cabeça dela; '
-          'a Matriz Cerebral, pela primeira que não doou hoje.'),
+          'Um $(l)Pote de Sanguessugas$() encostado no pedestal coleta uma vez por dia. Na estação, coleta da cabeça; '
+          'na Matriz Cerebral, da primeira que não doou hoje.'),
      ],
      'note': ('The best donor is a head that cannot run away.', 'O melhor doador é uma cabeça que não pode fugir.')},
 ]

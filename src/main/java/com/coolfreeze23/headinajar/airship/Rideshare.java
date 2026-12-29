@@ -19,14 +19,11 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * 3.1, the Rideshare: a plain jar Uses a harnessed adult happy ghast and is lifted into its front seat. Nothing of the
- * mod steers it: a jar is a player, and the ghast's own riding code makes its first player passenger the driver (while
- * it wears a harness and is not holding still for someone standing on it). No saw, no sync, no host file. Sneak gets
- * off on top, as the game puts riders. What may be boarded is the entity tag {@code headinajar:jar_boardable} (the happy
- * ghast, optional, so the tag loads without the supplier); boats and minecarts keep their own old rule.
- * <p>
- * Refused, each with its line and the ghast shaking no: no harness; a ghastling; a ghast on the payroll; the front seat
- * taken (by someone who has not trusted the jar: "giving someone else a lift"; by anyone else: "the front seat").
+ * Boards a jar as the first passenger of a harnessed adult happy ghast. Vanilla controls steering and
+ * dismounting. Reject ghastlings, workers and occupied front seats.
+ *
+ * <p>The optional {@code headinajar:jar_boardable} tag keeps this path independent of the supplier. Boats and
+ * minecarts have their own boarding rules.
  */
 public final class Rideshare {
     public static final TagKey<EntityType<?>> JAR_BOARDABLE = TagKey.create(Registries.ENTITY_TYPE, HeadInAJar.id("jar_boardable"));

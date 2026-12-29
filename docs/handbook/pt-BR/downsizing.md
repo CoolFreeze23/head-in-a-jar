@@ -9,9 +9,7 @@ Use o tanque para caber num hospedeiro menor, confira os limites do Pote Reduzid
 *"Enxugamento. A empresa enxugou o quadro. Desta vez, literalmente. O soro caiu 40%. O salário é o mesmo. O moral é
 outro assunto."* (memorando da DOLORES, na primeira vez que você é internado)
 
-Uma cabeça é quase toda água, e água custa dinheiro. O **Tanque de Enxugamento** espreme uma cabeça em pote até 60% do
-tamanho por uma esponja seca, seja de uma criatura ou a sua, e a cabeça fica desse tamanho em todo lugar, num **Pote
-Reduzido** feito na medida dela, até um Berço de Suporte Vital devolver a água. Não precisa de nenhum outro mod.
+Uma cabeça é quase toda água, e água custa dinheiro. O **Tanque de Enxugamento** usa uma esponja seca para reduzir uma cabeça no pote a 60% do tamanho original. Funciona tanto com a sua cabeça quanto com a de uma criatura. O tanque fornece um **Pote Reduzido** sob medida. A cabeça continua pequena até que um Berço de Suporte Vital devolva a água. Não precisa de outro mod.
 
 ## O Tanque de Enxugamento
 

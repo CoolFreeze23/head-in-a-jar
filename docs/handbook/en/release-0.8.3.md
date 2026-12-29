@@ -4,12 +4,11 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-The company has acquired the happy ghast. Nobody told the happy ghast. With Vanilla Backport installed, a happy ghast
-can now carry a jar, haul freight for a snowball a day, cheer up a whole department from inside a jar, and be grown
-from a sad colleague's tears in a Life Support Cradle. A company ghast is easy to tell from a wild one across a
-valley: it wears the band, the lanyard and, if it has earned one, a tie. Some of it needs no other mod at all: the
-snow golem goes to work, tears remember who cried them, a fence post becomes a line manager, and the Safety Placard
-has three new notices.
+The company has acquired the happy ghast. Nobody told the happy ghast.
+
+**With Vanilla Backport**, raise a happy ghast from a sad colleague’s tears in a Life Support Cradle. It can carry a jar, haul freight for a snowball a day or cheer up an entire department from inside a jar. You can spot a company ghast across a valley by its band, lanyard and, if it’s earned one, tie.
+
+**With Head in a Jar alone**, the snow golem goes to work, tears remember who cried them, a fence post becomes a line manager and the Safety Placard gains three notices.
 
 <img src="../../images/hero_dusk.gif" width="480" alt="Dusk over flat grassland: a row of happy ghasts in the air, from the left a privately harnessed one, then three company ghasts in their orange bands and teal lanyards (the first with a cargo net of loads under it, the middle one a Team Lead with a gold card and a navy tie), then a wild one; the sky turns red and dark, and as night comes the company ghasts&#x27; bands show thin glowing white stripes down their sides while the wild one and the harnessed one stay unlit">
 
@@ -173,12 +172,9 @@ has three new notices.
 
 ## Updating
 
-- 0.8.2 worlds open with nothing changed, with or without Vanilla Backport. A 0.8.3 game can join a 0.8.2 server, as
-  long as both have Vanilla Backport or neither does; there it plays as 0.8.2 does (the placard goes from its last
-  notice back to the first, tears carry no donor, and a hired happy ghast is no Air Freight), though it already
-  dresses that server's hired happy ghasts in the Hi-Vis Band and the lanyard. A 0.8.2 game cannot join a 0.8.3
-  server: it stops at "Connection Lost" (the server has a new block, a new kind of item data, the tears' donor, and
-  a new sound, Cloud Nine's hum). Update both.
+- Worlds from 0.8.2 still open with or without Vanilla Backport. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.3 client, 0.8.2 server.** You can connect. The placard cycles through its old notices, tears have no donor and hired happy ghasts can’t work Air Freight. Your client still shows their Hi-Vis Bands and lanyards.
+- **0.8.2 client, 0.8.3 server.** You get “Connection Lost”. The server has a new block, item data for the donor of each tear and a new sound, Cloud Nine’s hum. Update both sides.
 - Everything about the happy ghast needs Vanilla Backport, which stays optional. Without it, 0.8.3 plays as 0.8.2
   plus the snow golem's jobs, tears that carry their donor (and their paper tag), Head in the Clouds for any flier,
   the Tethered Post and the new placard notices.

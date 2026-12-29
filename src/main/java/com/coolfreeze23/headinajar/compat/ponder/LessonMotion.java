@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.compat.ponder;
 
 import com.coolfreeze23.headinajar.block.ChargingDockBlock;
+import com.coolfreeze23.headinajar.block.LeechJarBlockEntity;
 import com.coolfreeze23.headinajar.block.TreadmillBlock;
 import com.coolfreeze23.headinajar.form.FormEvents;
 import net.createmod.ponder.api.element.ElementLink;
@@ -9,7 +10,9 @@ import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.element.TrackedElementBase;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Rotations;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -57,13 +60,14 @@ final class LessonMotion {
             return item.equals("spider_walker_chassis") ? start.add(-2, 2, 0) : start.add(-3, 0, 0);
         }
         Vec3 end = switch (item) {
-            case "time_clock" -> at(marks, "time_clock").add(0, 0, -1.25);
-            case "job_card", "performance_review" -> at(marks, "time_clock").add(1.25, 0, 0);
-            case "supervisors_whistle" -> at(marks, "@jar").add(-1, 0, -.6);
+            // Leave room for the snout beyond the pig's collision box, as in Dispatch.
+            case "time_clock" -> at(marks, "time_clock").add(0, 0, -1.5);
+            case "job_card", "performance_review" -> at(marks, "time_clock").add(1.5, 0, 0);
+            case "supervisors_whistle" -> at(marks, "@jar").add(-1.5, 0, -1);
             case "separation_notice", "neural_lace" -> start.add(-2.8, 0, 0);
             case "body_locker" -> at(marks, "body_locker").add(0, 0, -1.25);
-            case "treadmill" -> at(marks, "treadmill").add(0, TreadmillBlock.DECK, -.35);
-            case "leech_jar" -> at(marks, "leech_jar").add(-1.15, 0, 0);
+            case "treadmill" -> at(marks, "treadmill").add(0, TreadmillBlock.DECK, -.5);
+            case "leech_jar" -> at(marks, "leech_jar").add(-1.5, 0, 0);
             case "collar_antenna_whip" -> at(marks, "@jar").add(-1.25, 0, .55);
             case "relay_mast", "quantum_goggles", "relay_goggles_mk3" -> start.add(.45, 0, 1.35);
             case "signal_jammer" -> at(marks, "signal_jammer").add(1.1, 0, 0);
@@ -71,8 +75,8 @@ final class LessonMotion {
             case "hub_antenna" -> start.add(2.1, 0, 0);
             case "shock_lid" -> start.add(1.5, 0, .65);
             case "mecha_stealth_field" -> start.add(1.3, 0, 1.9);
-            case "charging_dock" -> at(marks, "charging_dock").add(0, ChargingDockBlock.TOP, 0);
-            case "suction_cups" -> start.add(.07, 1.8, 0);
+            case "charging_dock" -> at(marks, "charging_dock").add(0, ChargingDockBlock.TOP, -1 / 16d);
+            case "suction_cups" -> start.add(.05, 1.8, 0);
             case "spider_legs" -> at(marks, "minecraft:stone").add(0, 1, 0);
             case "hop_springs" -> start.add(-2.65, 0, 0);
             case "propeller" -> start.add(-1.6, 0, 0);
@@ -97,7 +101,7 @@ final class LessonMotion {
             scene.addInstruction(s -> s.resolveOptional(link).ifPresent(ref ->
                     ref.ifPresent(e -> s.addElement(item.equals("wheels")
                             ? new ModulesScene.Drive(e, start, start.distanceTo(end))
-                            : new Travel(e, item, start, end)))));
+                            : new Travel(e, item, start, end, marks.get(item))))));
         }
         return end;
     }
@@ -141,16 +145,18 @@ final class LessonMotion {
     private static final class Travel extends TrackedElementBase<Entity> {
         private final String item;
         private final Vec3 start, end;
+        private final BlockPos station;
         private final int duration;
         private final float original, turn;
         private int age;
         private double walked;
 
-        Travel(Entity entity, String item, Vec3 start, Vec3 end) {
+        Travel(Entity entity, String item, Vec3 start, Vec3 end, BlockPos station) {
             super(entity);
             this.item = item;
             this.start = start;
             this.end = end;
+            this.station = station;
             duration = switch (item) {
                 case "shock_lid" -> 10;
                 case "propeller", "hop_springs", "suction_cups", "water_jet" -> 46;
@@ -166,6 +172,9 @@ final class LessonMotion {
 
         @Override
         public void tick(PonderScene scene) {
+            // Ponder ticks invisible elements too. Once parked, let the running belt's
+            // WalkInPlaceMixin advance the host's gait without overwriting it with zero.
+            if (!isVisible()) return;
             ++age;
             ifPresent(e -> {
                 float angle = original + turn * (float) smooth(age / 9d);
@@ -191,8 +200,12 @@ final class LessonMotion {
                         int stepTicks = item.equals("spider_legs") ? 6 : 2;
                         double rise = smooth((double) tick / stepTicks);
                         // Set the leading edge onto the plate as the step finishes.
-                        double approach = item.equals("charging_dock") ? .17 : .07;
-                        double across = tick < stepTicks ? approach * smooth((double) tick / stepTicks)
+                        double approach = switch (item) {
+                            case "charging_dock" -> .16;
+                            case "spider_legs" -> .05;
+                            default -> .03; // The cow has a wider stance than the jar.
+                        };
+                        double across = tick < stepTicks ? approach * rise
                                 : approach + (1 - approach) * progress(tick - stepTicks, duration - stepTicks);
                         next = new Vec3(Mth.lerp(across, start.x, end.x), Mth.lerp(rise, start.y, end.y),
                                 Mth.lerp(across, start.z, end.z));
@@ -201,6 +214,15 @@ final class LessonMotion {
                 }
                 double distance = next.subtract(e.position()).horizontalDistance();
                 e.setPos(next);
+                // The schematic has no server scan. Send the cow's bearing to the usual
+                // client-side carrier animation once the animal is within sampling range.
+                if (tick == duration && item.equals("leech_jar")
+                        && scene.getWorld().getBlockEntity(station) instanceof LeechJarBlockEntity leech) {
+                    var state = new CompoundTag();
+                    var side = Direction.fromYRot(yaw(end.subtract(station.getCenter())));
+                    state.putByte("side", (byte) side.get2DDataValue());
+                    leech.readSync(state);
+                }
                 if (step && e instanceof LivingEntity mob) {
                     float swing = (float) Math.min(1, distance * 5.6);
                     mob.walkAnimation.update(swing, 1);

@@ -52,26 +52,16 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 
 /**
- * The Clipboard: binds to a Time Clock, marks Pick-Ups, Drop-Offs and areas inside its site, opens the order screen in
- * the air and prints Job Cards; on a worker, assigns it (Use) or lets it go (Sneak + Use, twice).
- * <ul>
- * <li>Use on a Time Clock: binds to its site (the clock's owner or someone they trust).</li>
- * <li>Use a container inside the site: a Pick-Up; Sneak + Use: a Drop-Off. The clicked face is kept (a furnace's top is
- * its input, a side its fuel, the bottom its output, as a hopper sees them).</li>
- * <li>Use two blocks that are not containers: the corners of an area (at most 16 by 16, any height inside the box).</li>
- * <li>Use a marked stop or a corner of an area again: unmarks it.</li>
- * </ul>
- * Every mark is checked against claims as the Bulwark checks a block it lifts ({@code player.mayBuild()},
- * {@code level.mayInteract}); a container's also by posting the use a claim mod would refuse (a
- * {@code PlayerInteractEvent.RightClickBlock} for that player and block). Handled before the block's own use, so a
- * chest does not open and a clock's screen does not open.
+ * Binds an order to a Time Clock, marks stops and areas, prints Job Cards and assigns workers. Preserve the
+ * clicked face because sided inventories expose different slots.
+ *
+ * <p>Handle marks before opening the block's menu. Check build and interaction permissions and let claim
+ * handlers reject container use.
  */
 public class ClipboardItem extends Item {
     public ClipboardItem(Properties properties) {
         super(properties);
     }
-
-    // --- the order on the board ---------------------------------------------------------------------------------------
 
     /** Changes the order on a Clipboard. */
     public static void edit(ItemStack board, UnaryOperator<Order> change) {
@@ -88,8 +78,6 @@ public class ClipboardItem extends Item {
         if (!level.isLoaded(site.pos())) return ClipboardMenu.AWAY;
         return level.getBlockEntity(site.pos()) instanceof TimeClockBlockEntity ? ClipboardMenu.BOUND : ClipboardMenu.CLOSED;
     }
-
-    // --- blocks ---------------------------------------------------------------------------------------------------
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
@@ -123,17 +111,17 @@ public class ClipboardItem extends Item {
         // a mark again: unmark it
         Order.Stop stop = o.stopAt(pos);
         if (stop != null) {
-            List<Order.Stop> l = new ArrayList<>(o.stops());
-            l.remove(stop);
-            board.set(WorkRegistry.ORDER.get(), o.withStops(l));
+            List<Order.Stop> stops = new ArrayList<>(o.stops());
+            stops.remove(stop);
+            board.set(WorkRegistry.ORDER.get(), o.withStops(stops));
             CardFilters.tidy(board);
             return said(player, level, pos, "message.headinajar.clipboard.unmarked");
         }
         Order.Area area = o.areaAt(pos);
         if (area != null) {
-            List<Order.Area> l = new ArrayList<>(o.areas());
-            l.remove(area);
-            board.set(WorkRegistry.ORDER.get(), o.withAreas(l));
+            List<Order.Area> areas = new ArrayList<>(o.areas());
+            areas.remove(area);
+            board.set(WorkRegistry.ORDER.get(), o.withAreas(areas));
             return said(player, level, pos, "message.headinajar.clipboard.area_unmarked");
         }
         if (o.corner().isPresent() && o.corner().get().equals(pos)) {
@@ -153,9 +141,9 @@ public class ClipboardItem extends Item {
             }
             if (o.stops().size() >= Order.MAX_STOPS) return Refusals.deny(player, here, "clipboard.full", Order.MAX_STOPS);
             boolean dropOff = player.isSecondaryUseActive();
-            List<Order.Stop> l = new ArrayList<>(o.stops());
-            l.add(new Order.Stop(pos.immutable(), face, dropOff, ItemStack.EMPTY, false));
-            board.set(WorkRegistry.ORDER.get(), o.withStops(l));
+            List<Order.Stop> stops = new ArrayList<>(o.stops());
+            stops.add(new Order.Stop(pos.immutable(), face, dropOff, ItemStack.EMPTY, false));
+            board.set(WorkRegistry.ORDER.get(), o.withStops(stops));
             // a copper chest is filed as a chest, and the mark says so
             String copper = level.getBlockState(pos).is(com.coolfreeze23.headinajar.supplier.SuppliedContainers.COPPER_CHEST_TAG) ? "_copper" : "";
             return said(player, level, pos, (dropOff ? "message.headinajar.clipboard.drop_off" : "message.headinajar.clipboard.pick_up") + copper);
@@ -168,9 +156,9 @@ public class ClipboardItem extends Item {
         }
         Order.Area a = new Order.Area(o.corner().get(), pos.immutable());
         if (a.sizeX() > Order.FIELD || a.sizeZ() > Order.FIELD) return Refusals.deny(player, here, "clipboard.too_big");
-        List<Order.Area> l = new ArrayList<>(o.areas());
-        l.add(a);
-        board.set(WorkRegistry.ORDER.get(), o.withAreas(l).withCorner(null));
+        List<Order.Area> areas = new ArrayList<>(o.areas());
+        areas.add(a);
+        board.set(WorkRegistry.ORDER.get(), o.withAreas(areas).withCorner(null));
         player.displayClientMessage(Component.translatable("message.headinajar.clipboard.area", a.sizeX(), a.sizeZ()), true);
         scribble(level, pos);
         return true;
@@ -180,7 +168,7 @@ public class ClipboardItem extends Item {
     public static boolean mayChangeSite(ServerPlayer player, ServerLevel level, GlobalPos site, BlockPos pos) {
         if (!site.dimension().equals(level.dimension()) || player.level() != level || !player.mayBuild()
                 || !level.mayInteract(player, pos) || !level.mayInteract(player, site.pos())) return false;
-        TimeClockBlockEntity clock = com.coolfreeze23.headinajar.staff.work.Sites.clock(level, site);
+        TimeClockBlockEntity clock = Sites.clock(level, site);
         return clock != null && clock.trusts(player);
     }
 
@@ -223,7 +211,7 @@ public class ClipboardItem extends Item {
         return () -> centre;
     }
 
-    // --- the air: the order screen --------------------------------------------------------------------------------
+    // Order screen and printing
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -236,12 +224,8 @@ public class ClipboardItem extends Item {
     }
 
     /**
-     * Print: one Paper from the inventory becomes a Job Card of the order. Refused unbound, for a closed site, with
-     * nothing a job needs marked (Hauling and Sorting: a Pick-Up and a Drop-Off, Sorting only one Pick-Up; Farming: a
-     * field and a Drop-Off for the harvest; Security may patrol the whole site with nothing marked; Survey: an area with
-     * soil a sniffer digs, a Drop-Off for the finds and, when its clock is loaded, a nose on the roster), for a Sorting order
-     * whose most filters on a Drop-Off need a grade nobody on the site's roster has (when its clock is loaded), or with no
-     * paper. Every card printed carries {@code headinajar:filters} at version 1 (a Sorting order's extras with it).
+     * Validate the site, job and filters before consuming paper. Roster checks require a loaded clock.
+     * Security can cover the entire site without marks.
      */
     public static boolean print(ServerPlayer player, ItemStack board) {
         Order o = Order.of(board);
@@ -312,12 +296,10 @@ public class ClipboardItem extends Item {
     static boolean noses(TimeClockBlockEntity clock) {
         if (!(clock.getLevel() instanceof ServerLevel level)) return true;
         for (java.util.UUID id : clock.roster()) {
-            if (level.getEntity(id) instanceof net.minecraft.world.entity.Mob mob && com.coolfreeze23.headinajar.staff.work.jobs.Survey.reader(mob)) return true;
+            if (level.getEntity(id) instanceof Mob mob && com.coolfreeze23.headinajar.staff.work.jobs.Survey.reader(mob)) return true;
         }
         return false;
     }
-
-    // --- workers ----------------------------------------------------------------------------------------------------
 
     /** Use on a worker assigns it to the bound site; Sneak + Use is Let go (twice). Before the creature's own use. */
     public static void useOnCreature(PlayerInteractEvent.EntityInteract event) {
@@ -365,11 +347,7 @@ public class ClipboardItem extends Item {
         // off the old site: its task ends, a card of the old site's goes back to that rack (or to whoever assigns it)
         Jobs.end(mob, d);
         if (d.clock != null && !d.clock.equals(site)) {
-            if (!d.card.isEmpty()) {
-                ItemStack old = d.card;
-                d.card = ItemStack.EMPTY;
-                if (!Sites.returnCard(level, d.clock, old) && !player.getInventory().add(old)) player.drop(old, false);
-            }
+            JobCardItem.returnPersonalCard(player, level, d);
             Sites.leave(level, d.clock, mob.getUUID());
         }
         if (!clock.join(mob)) return Refusals.deny(player, Refuser.at(clock), "clock.full", Config.get(Config.MAX_PER_CLOCK, 8));
@@ -377,8 +355,6 @@ public class ClipboardItem extends Item {
         scribble(level, mob.blockPosition());
         return true;
     }
-
-    // --- the tooltip --------------------------------------------------------------------------------------------------
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {

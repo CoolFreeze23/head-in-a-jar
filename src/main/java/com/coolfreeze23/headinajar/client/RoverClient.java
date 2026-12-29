@@ -18,7 +18,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
-import software.bernie.geckolib.animation.keyframe.event.KeyFrameEvent;
 import software.bernie.geckolib.animation.keyframe.event.ParticleKeyframeEvent;
 import software.bernie.geckolib.animation.keyframe.event.SoundKeyframeEvent;
 
@@ -27,9 +26,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The Rover's side of the client: its clips' sounds and particles, its little motor's hum, and the rider's own player
- * hidden while the Rover draws the jar on its tray (and while the get-off clip hops it off). The Rover has no sound set
- * of its own yet: each of its clip sounds borrows the nearest of the machines' ({@link #BORROWED}).
+ * Handles Utility Shell effects, the Rover motor and rider visibility.
+ * The shell renderer draws the pilot's jar during travel and the dismount animation.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class RoverClient {
@@ -41,10 +39,14 @@ public final class RoverClient {
     private RoverClient() {
     }
 
+    private static String clipSoundName(String id) {
+        String name = id.startsWith("headinajar:") ? id.substring("headinajar:".length()) : id;
+        return name.startsWith("mecha.") ? name.substring("mecha.".length()) : name;
+    }
+
     /** The event a Lunk clip sound plays: its own (mecha.lunk.*), else the Bulwark's, else the shared set; or null. */
     public static SoundEvent lunkSound(String id) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
-        if (name.startsWith("mecha.")) name = name.substring(6);
+        String name = clipSoundName(id);
         SoundEvent own = HopperSounds.get("lunk." + name);
         if (own != null) return own;
         SoundEvent heavy = HopperSounds.get("bulwark." + name);
@@ -53,13 +55,8 @@ public final class RoverClient {
 
     /** The event a Rover clip sound plays, or null. */
     public static SoundEvent sound(String id) {
-        String name = id.startsWith("headinajar:") ? id.substring(11) : id;
-        if (name.startsWith("mecha.")) name = name.substring(6);
+        String name = clipSoundName(id);
         return HopperSounds.get(BORROWED.getOrDefault(name, name));
-    }
-
-    private static boolean late(KeyFrameEvent<?, ?> event) {
-        return event.getAnimationTick() - event.getKeyframeData().getStartTick() > 2;
     }
 
     private static boolean near(ShellEntity s) {
@@ -69,11 +66,13 @@ public final class RoverClient {
 
     public static void sound(SoundKeyframeEvent<ShellEntity> event) {
         ShellEntity s = event.getAnimatable();
-        if (late(event) || !near(s)) return;
-        String[] parts = event.getKeyframeData().getSound().split("\\|");
+        if (MachineKeyframes.late(event) || !near(s)) return;
+        String[] parts = MachineKeyframes.soundFields(event.getKeyframeData().getSound());
+        if (parts == null) return;
         SoundEvent sound = s.kind() == ShellEntity.Kind.LUNK ? lunkSound(parts[0].trim()) : sound(parts[0].trim());
         if (sound == null) return;
-        float volume = parts.length > 1 ? parse(parts[1]) : 1, pitch = parts.length > 2 ? parse(parts[2]) : 1;
+        float volume = MachineKeyframes.parameter(parts, 1, 1);
+        float pitch = MachineKeyframes.parameter(parts, 2, 1);
         Map<String, Long> last = LAST.computeIfAbsent(s, k -> new HashMap<>());
         long now = s.level().getGameTime();
         Long before = last.put(parts[0] + pitch, now);
@@ -83,7 +82,7 @@ public final class RoverClient {
 
     public static void particle(ParticleKeyframeEvent<ShellEntity> event) {
         ShellEntity s = event.getAnimatable();
-        if (late(event) || !near(s)) return;
+        if (MachineKeyframes.late(event) || !near(s)) return;
         Vec3 at = locator(s, event.getKeyframeData().getLocator());
         var r = s.level().random;
         String effect = event.getKeyframeData().getEffect();
@@ -99,9 +98,8 @@ public final class RoverClient {
             return;
         }
         var type = switch (effect) {
-            case "dry_puff" -> ParticleTypes.SMOKE;
+            case "dry_puff", "smoke" -> ParticleTypes.SMOKE;
             case "large_smoke" -> ParticleTypes.LARGE_SMOKE;
-            case "smoke" -> ParticleTypes.SMOKE;
             case "cloud" -> ParticleTypes.CLOUD;
             case "electric_spark" -> LinkHud.photosensitive() ? null : ParticleTypes.ELECTRIC_SPARK;
             default -> null;
@@ -110,20 +108,18 @@ public final class RoverClient {
         for (int i = 0; i < 3; i++) s.level().addParticle(type, at.x + (r.nextDouble() - 0.5) * 0.15, at.y, at.z + (r.nextDouble() - 0.5) * 0.15, 0, 0.03, 0);
     }
 
-    /**
-     * The Lunk's timeline: its footfalls (the block's own step sound, its stubby step and a little dust at the foot) and
-     * its knuckles planting (the gloved thump and dust at the fist). The rest of its moments are the server's.
-     */
+    /** Local footsteps, knuckle impacts and spark cues shared by the Lunk and Spider Walker. */
     public static void instruction(software.bernie.geckolib.animation.keyframe.event.CustomInstructionKeyframeEvent<ShellEntity> event) {
         ShellEntity s = event.getAnimatable();
-        if (s.kind() == ShellEntity.Kind.SPIDER_WALKER) {
-            walkerInstruction(event);
-            return;
-        }
-        if (late(event) || !near(s)) return;
+        boolean walker = s.kind() == ShellEntity.Kind.SPIDER_WALKER;
+        if (MachineKeyframes.late(event) || !near(s)) return;
         for (String line : event.getKeyframeData().getInstructions().split(";")) {
             String[] p = line.trim().split(":");
             if (p.length < 2) continue;
+            if (walker && !p[0].equals("fx")) {
+                walkerInstruction(s, p[0], p[1]);
+                continue;
+            }
             switch (p[0]) {
                 case "step" -> {
                     Vec3 at = locator(s, p[1].startsWith("l") ? "fx_step_l" : "fx_step_r");
@@ -197,50 +193,25 @@ public final class RoverClient {
         return new Vec3(v.x, v.y, v.z);
     }
 
-    private static float parse(String s) {
-        try {
-            return Float.parseFloat(s.trim());
-        } catch (NumberFormatException e) {
-            return 1;
+    private static void walkerInstruction(ShellEntity s, String cue, String step) {
+        if (cue.equals("land")) {
+            for (String pad : com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.LEGS.names()) footfall(s, locator(s, "fx_foot_" + pad));
+            return;
         }
-    }
-
-    /**
-     * The Spider Walker's timeline: footfalls ({@code step:a} and {@code step:b}, a set of four pads each; {@code light}
-     * a quiet patter; {@code wall} a scrabble on the wall's block), its light landing, the collapse's sparks.
-     */
-    private static void walkerInstruction(software.bernie.geckolib.animation.keyframe.event.CustomInstructionKeyframeEvent<ShellEntity> event) {
-        ShellEntity s = event.getAnimatable();
-        if (late(event) || !near(s)) return;
-        for (String line : event.getKeyframeData().getInstructions().split(";")) {
-            String[] p = line.trim().split(":");
-            if (p.length < 2) continue;
-            switch (p[0]) {
-                case "step" -> {
-                    // while its legs find their own footing, its pads are heard as each goes down (pad), not by the clip
-                    if (s.walker.stride.weight > 0.5) continue;
-                    String[] pads = p[1].equals("a") ? com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.SET_A
-                            : p[1].equals("b") ? com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.SET_B : new String[0];
-                    if (pads.length == 0) {
-                        play(s, locator(s, "fx_hull"), p[1].equals("wall") ? "tin_scrape" : "step_light", 0.25f, 1.3f);
-                        if (p[1].equals("wall")) wall(s);
-                        continue;
-                    }
-                    for (String pad : pads) footfall(s, locator(s, "fx_foot_" + pad));
-                }
-                case "land" -> {
-                    for (String pad : com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.LEGS.names()) footfall(s, locator(s, "fx_foot_" + pad));
-                }
-                case "fx" -> {
-                    if (p.length > 2 && p[1].equals("sparks") && !LinkHud.photosensitive()) {
-                        Vec3 at = locator(s, p[2]);
-                        for (int i = 0; i < 5; i++) s.level().addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0.05, 0);
-                    }
-                }
-                default -> {
-                }
-            }
+        // Procedural legs already play each pad's impact at contact.
+        if (!cue.equals("step") || s.walker.stride.weight > 0.5) return;
+        String[] pads = switch (step) {
+            case "a" -> com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.SET_A;
+            case "b" -> com.coolfreeze23.headinajar.entity.SpiderWalkerAnimation.SET_B;
+            default -> null;
+        };
+        if (pads == null || pads.length == 0) {
+            boolean onWall = step.equals("wall");
+            play(s, locator(s, "fx_hull"), onWall ? "tin_scrape" : "step_light", 0.25f, 1.3f);
+            if (onWall) wall(s);
+            return;
         }
+        for (String pad : pads) footfall(s, locator(s, "fx_foot_" + pad));
     }
 
     /** One pad down: the block's own step sound, high and very quiet, and a speck of its dust. */

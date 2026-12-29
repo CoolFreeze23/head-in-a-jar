@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The Saline Mixer as a soda fountain: two cells tall, its tank's saline and its sight glass's water as levels 0-4. */
+/** The two-block mixer displays water and saline in separate gauges. Each has levels 0 through 4. */
 public class SalineMixerBlock extends KitMachineBlock<SalineMixerBlockEntity> {
     public static final IntegerProperty SALINE = MachineLamp.level("saline");
     public static final IntegerProperty WATER = MachineLamp.level("water");

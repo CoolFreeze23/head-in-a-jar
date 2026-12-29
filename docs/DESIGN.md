@@ -1,8 +1,11 @@
 # Head in a Jar — design (NeoForge 1.21.1)
 
-A sci-fi survival mod built around one idea: take your own head off and keep living in a
-life-support jar. A bare jar can do nothing at all. Modules, robot bodies, borrowed mob bodies
-and machine sockets give back everything a body could do, and some things it never could.
+This is the original design proposal. The shipping mod lets even a bare jar tip over, roll and use many machines.
+See [what every jar can do](handbook/en/forms.md#what-every-jar-can-do) for the current controls.
+
+The original survival challenge was to take your head off and keep living in a life-support jar.
+In this proposal a bare jar could see and talk but needed help to move. Modules, robot bodies,
+borrowed mob bodies and machine sockets would restore your abilities and add a few more.
 
 Inspired by a 2020 r/feedthebeast idea post and GlebTiK's unfinished 1.12.2 prototype
 "Head In A Jar". That prototype has no license of its own, so none of its code or art is used.
@@ -11,8 +14,8 @@ This is an original implementation of the idea.
 ## 1. Forms
 
 The player is always in exactly one form. It is stored in a player attachment, synced to every
-client that tracks the player, and reset to `BODY` on death. Death is therefore the escape hatch
-from every form, so a player can never be soft-locked.
+client that tracks the player, and reset to `BODY` on death. Resetting to `BODY` on respawn was intended
+to give a stranded player a way out of any form.
 
 | Form     | What it is | Hitbox |
 |----------|------------|--------|
@@ -149,7 +152,7 @@ Decapitated* item).
 
 ## 12. Build order
 
-1. Forms, Life Support Jar, Headless Body, lockout, jar render, hitbox. **(first)**
+1. Forms, Life Support Jar, Headless Body, lockout, jar rendering and hitbox.
 2. Modules, charge, Jar menu, Charging Dock, telekinesis.
 3. Robot bodies.
 4. Mob bodies and the Surgical Saw.

@@ -162,23 +162,22 @@ public final class Shuttle {
 
     /** A record bound home: its state SHUTTLE (the clock sets it down as TO_CLOCK). */
     private static CompoundTag homeBound(CompoundTag tag) {
-        return withState(tag, WorkerData.State.SHUTTLE, null, false);
+        return withState(tag, WorkerData.State.SHUTTLE, false);
     }
 
     /** A record whose clock is gone: awaiting a new clock where it is set down. */
     private static CompoundTag gone(CompoundTag tag) {
-        return withState(tag, WorkerData.State.AWAITING, null, true);
+        return withState(tag, WorkerData.State.AWAITING, true);
     }
 
     /** The record with its worker state changed (its attachment, as saved). */
-    private static CompoundTag withState(CompoundTag tag, WorkerData.State state, UUID detail, boolean dropClock) {
+    private static CompoundTag withState(CompoundTag tag, WorkerData.State state, boolean dropClock) {
         CompoundTag all = tag.getCompound(net.neoforged.neoforge.attachment.AttachmentHolder.ATTACHMENTS_NBT_KEY);
         String key = com.coolfreeze23.headinajar.HeadInAJar.id("worker").toString();
         if (!all.contains(key)) return tag;
         CompoundTag w = all.getCompound(key);
         w.putString("state", state.getSerializedName());
-        if (detail != null) w.putUUID("detail", detail);
-        else w.remove("detail");
+        w.remove("detail");
         if (dropClock) w.remove("clock");
         all.put(key, w);
         tag.put(net.neoforged.neoforge.attachment.AttachmentHolder.ATTACHMENTS_NBT_KEY, all);
@@ -208,7 +207,7 @@ public final class Shuttle {
      * member of {@code player}'s detail if one is given.
      */
     static Placed setDown(ServerLevel level, CompoundTag tag, BlockPos near, ServerPlayer player) {
-        if (tag.hasUUID("UUID") && Detail.find(level.getServer(), tag.getUUID("UUID")) != null) return Placed.ALREADY;
+        if (present(level.getServer(), tag)) return Placed.ALREADY;
         Entity e = EntityType.loadEntityRecursive(tag.copy(), level, x -> x);
         if (!(e instanceof Mob mob)) return Placed.NOT_YET;
         BlockPos spot = safe(level, mob, near);
@@ -238,7 +237,7 @@ public final class Shuttle {
         return null;
     }
 
-    /** Whether a worker is in the shuttle now (on its way home, waiting for its clock, or catching up). */
+    /** Whether the passenger already exists in the world, so this record must not spawn it again. */
     public static boolean present(MinecraftServer server, CompoundTag tag) {
         return tag.hasUUID("UUID") && Detail.find(server, tag.getUUID("UUID")) != null;
     }
@@ -269,6 +268,7 @@ public final class Shuttle {
         };
     }
 
+    /** Whether a worker is waiting for a clock or catching up with its supervisor. */
     public static boolean aboard(MinecraftServer server, UUID worker) {
         Data data = data(server);
         for (Waiting w : data.waiting) if (w.tag.hasUUID("UUID") && w.tag.getUUID("UUID").equals(worker)) return true;

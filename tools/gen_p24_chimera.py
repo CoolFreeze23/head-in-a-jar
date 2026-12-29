@@ -27,27 +27,27 @@ import gen_p20_wheeled as wheeled
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 REFUSALS = {
-    'mecha.graft.nothing': ('Nothing tasted lately. Hit something, then graft.',
-                            'Nada provado ultimamente. Acerte algo e enxerte.'),
+    'mecha.graft.nothing': ('No taste on file. Hit a creature, then graft.',
+                            'Sem sabor registrado. Acerte uma criatura e enxerte.'),
     'mecha.graft.legendary': ('%s is above our pay grade. Graft something ordinary.',
-                              '%s está acima do nosso salário. Enxerte algo comum.'),
+                              '%s foge da nossa alçada. Enxerte algo comum.'),
     'mecha.graft.no_genes': ('%s tastes of nothing useful. Try another creature.',
                              '%s não tem gosto de nada útil. Tente outra criatura.'),
     'mecha.graft.no_gel': ('No %s aboard. Carry some in the hold or on you.',
                            'Sem %s a bordo. Leve no compartimento ou com você.'),
-    'mecha.graft.running': ('A graft is still taking (%s s). Let it wear off.',
-                            'Um enxerto ainda está pegando (%s s). Espere passar.'),
+    'mecha.graft.running': ('A graft is still active (%s s). Let it wear off.',
+                            'Enxerto ativo por mais %s s. Espere o efeito passar.'),
     'mecha.graft.busy': ('Still swallowing. Wait for it to finish.', 'Ainda engolindo. Espere terminar.'),
     'mecha.graft.venting': ('Venting heat. The growth waits for it to cool.', 'Expelindo calor. O crescimento espera esfriar.'),
     'mecha.graft.no_power': ('Not enough charge to graft. Recharge at the %s.', 'Carga insuficiente para enxertar. Recarregue no %s.'),
     'mecha.graft.ran_out': ('The Bio-Gel ran out mid-swallow. Restock and try again.',
-                            'O Bio-Gel acabou no meio do gole. Reabasteça e tente de novo.'),
+                            'O Biogel acabou no meio do gole. Reabasteça e tente de novo.'),
 }
 LINES = {
     'hud.headinajar.graft_hint': ('%s grafts what you last hit', '%s enxerta o que você acertou por último'),
     'hud.headinajar.graft_on': ('Grafted: %s (%s s)', 'Enxertado: %s (%s s)'),
     'hud.headinajar.graft_taken': ('Graft taken: %s, for 60 s', 'Enxerto aceito: %s, por 60 s'),
-    'hud.headinajar.graft_off': ('The %s graft has worn off.', 'O enxerto de %s passou.'),
+    'hud.headinajar.graft_off': ('The %s graft has worn off.', 'O enxerto de %s perdeu o efeito.'),
 }
 
 SIDES = (('_l', '_r'), ('_r', '_l'))

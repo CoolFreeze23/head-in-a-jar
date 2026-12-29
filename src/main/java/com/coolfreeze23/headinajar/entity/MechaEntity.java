@@ -3,9 +3,20 @@ package com.coolfreeze23.headinajar.entity;
 import com.coolfreeze23.headinajar.host.HostData;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.item.MechaModuleItem;
+import com.coolfreeze23.headinajar.mecha.Bulwark;
+import com.coolfreeze23.headinajar.mecha.Chimera;
+import com.coolfreeze23.headinajar.mecha.Executive;
+import com.coolfreeze23.headinajar.mecha.Hopper;
+import com.coolfreeze23.headinajar.mecha.HopperSounds;
+import com.coolfreeze23.headinajar.mecha.Kite;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
+import com.coolfreeze23.headinajar.mecha.MechaRig;
+import com.coolfreeze23.headinajar.mecha.Siege;
+import com.coolfreeze23.headinajar.mecha.Skitter;
+import com.coolfreeze23.headinajar.mecha.Wear;
+import com.coolfreeze23.headinajar.mecha.Wheelhouse;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -30,8 +41,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
 /**
- * A mecha: a frame with modules, its own FE battery, heat and mass. A jar pilots it from the cockpit (PILOT form) through
- * the same vehicle control as host bodies; its arms answer the pilot's mouse buttons.
+ * A jar pilots the frame as a vehicle. The frame tracks its modules, battery, heat and mass, and routes the
+ * pilot's mouse buttons to its arms.
  */
 public class MechaEntity extends PathfinderMob implements software.bernie.geckolib.animatable.GeoEntity {
     /**
@@ -49,7 +60,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     /** The last hit (time x 2 + 1 when it came from the machine's right) and the last ordinary landing (time x 2 + 1 heavy). */
     private static final EntityDataAccessor<Long> HIT = SynchedEntityData.defineId(MechaEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Long> LAND = SynchedEntityData.defineId(MechaEntity.class, EntityDataSerializers.LONG);
-    /** The bearings of the last blows, a byte each, newest lowest ({@link com.coolfreeze23.headinajar.mecha.Wear}): the dents' sides. Saved. */
+    /** The bearings of the last blows, a byte each, newest lowest ({@link Wear}): the dents' sides. Saved. */
     private static final EntityDataAccessor<Long> BEARINGS = SynchedEntityData.defineId(MechaEntity.class, EntityDataSerializers.LONG);
     /** Heavy Lifting: the last lift moment (time x 4 + grab, refused, throw or set down) and the held load's id (-1 none). */
     private static final EntityDataAccessor<Long> LIFT = SynchedEntityData.defineId(MechaEntity.class, EntityDataSerializers.LONG);
@@ -202,7 +213,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         builder.define(FLY, (byte) 0);
     }
 
-    // --- the moments the clips are chosen from (animated frames) -----------------------------------------
+    // Synced event times for animation playback
 
     public long boardedAt() {
         return entityData.get(BOARDED);
@@ -253,7 +264,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         entityData.set(EJECTED, time);
     }
 
-    /** The bearings of the last few blows ({@link com.coolfreeze23.headinajar.mecha.Wear}); 0 when it has not been hit since it was last whole. */
+    /** The bearings of the last few blows ({@link Wear}); 0 when it has not been hit since it was last whole. */
     public long hitBearings() {
         return entityData.get(BEARINGS);
     }
@@ -457,8 +468,8 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         // a frame with one tool says no with it, whichever button was pressed
         if (frame.slots(MechaModule.Slot.ARM) < 2) side = 0;
         entityData.set(DRY, now * 2 + (side & 1));
-        level().playSound(null, getX(), getY() + 1.5, getZ(), com.coolfreeze23.headinajar.mecha.HopperSounds.get(frame, "dry_fire"),
-                net.minecraft.sounds.SoundSource.NEUTRAL, 1, com.coolfreeze23.headinajar.mecha.HopperSounds.pitch("dry_fire", 1, random));
+        level().playSound(null, getX(), getY() + 1.5, getZ(), HopperSounds.get(frame, "dry_fire"),
+                net.minecraft.sounds.SoundSource.NEUTRAL, 1, HopperSounds.pitch("dry_fire", 1, random));
     }
 
     @Override
@@ -480,14 +491,11 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
             entityData.set(BOARDED, -level().getGameTime());
             setPogoAt(-1);
             pogoCharge = -1;
-            // whatever the fists held falls when the pilot goes, however they go; the Dragline lets go
-            com.coolfreeze23.headinajar.mecha.Bulwark.release(this, null);
-            // a Siege ends with its pilot: the machine stands up out of it by its own clip, with nobody aboard
-            com.coolfreeze23.headinajar.mecha.Siege.release(this);
-            com.coolfreeze23.headinajar.mecha.Skitter.letGo(this);
-            // whatever the fists or talons held falls when the pilot goes, however they go
-            com.coolfreeze23.headinajar.mecha.Kite.release(this, null);
-            com.coolfreeze23.headinajar.mecha.Bulwark.release(this, null);
+            // A pilot leaving cancels the hold, Siege and the Dragline, even during a clip.
+            Bulwark.release(this, null);
+            Siege.release(this);
+            Skitter.letGo(this);
+            Kite.release(this, null);
             setTakeoffAt(-1);
             setClimbing(false);
         }
@@ -507,7 +515,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     @Override
     public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
         if (!frame.animated()) return super.getBoundingBoxForCulling();
-        var rig = com.coolfreeze23.headinajar.mecha.MechaRig.of(frame);
+        var rig = MechaRig.of(frame);
         return getBoundingBox().inflate(rig.cullSide, 0, rig.cullSide).expandTowards(0, rig.cullUp, 0);
     }
 
@@ -520,9 +528,9 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         }
         deathTime++;
         // wrecked in Siege, its collapse follows a short stand-up
-        int rise = com.coolfreeze23.headinajar.mecha.Siege.riseBeforeCollapse(this);
-        if (!level().isClientSide && deathTime >= rise) com.coolfreeze23.headinajar.mecha.Hopper.dying(this, deathTime - rise);
-        if (deathTime >= com.coolfreeze23.headinajar.mecha.Hopper.COLLAPSE_TICKS + rise && !level().isClientSide && !isRemoved()) {
+        int rise = Siege.riseBeforeCollapse(this);
+        if (!level().isClientSide && deathTime >= rise) Hopper.dying(this, deathTime - rise);
+        if (deathTime >= Hopper.COLLAPSE_TICKS + rise && !level().isClientSide && !isRemoved()) {
             MechaLogic.destroyed(this);
             level().broadcastEntityEvent(this, (byte) 60);
             remove(RemovalReason.KILLED);
@@ -531,7 +539,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
 
     @Override
     protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source) {
-        return frame.animated() ? com.coolfreeze23.headinajar.mecha.HopperSounds.get(frame, "hurt") : super.getHurtSound(source);
+        return frame.animated() ? HopperSounds.get(frame, "hurt") : super.getHurtSound(source);
     }
 
     @Override
@@ -548,8 +556,6 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     public MechaFrame frame() {
         return frame;
     }
-
-    // --- modules -----------------------------------------------------------------------------------
 
     /** Changes (by identity) whenever the fitted modules do: a key for caches of what is drawn where. */
     public Object modulesKey() {
@@ -669,8 +675,6 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         return true;
     }
 
-    // --- power, heat, weight ------------------------------------------------------------------------
-
     public int battery() {
         return entityData.get(BATTERY);
     }
@@ -741,25 +745,24 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
         this.owner = owner;
     }
 
-    // --- life ------------------------------------------------------------------------------------------
-
     @Override
     public void tick() {
         super.tick();
         // the Chimera's grafted gene works on both sides (movement genes run on the pilot's client too)
-        com.coolfreeze23.headinajar.mecha.Chimera.genes(this);
+        Chimera.genes(this);
         if (!level().isClientSide) {
             MechaLogic.serverTick(this);
-            if (frame.animated() && isAlive()) com.coolfreeze23.headinajar.mecha.Hopper.serverTick(this);
-            // Heavy Lifting: the hold is kept (or let go) every tick, dying or not
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Bulwark.serverTick(this);
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Siege.serverTick(this);
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Executive.serverTick(this);
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Wheelhouse.serverTick(this);
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Chimera.serverTick(this);
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Skitter.serverTick(this);
-            // the Kite's takeoff, climb and Talon Lift
-            if (frame.animated()) com.coolfreeze23.headinajar.mecha.Kite.serverTick(this);
+            if (frame.animated()) {
+                if (isAlive()) Hopper.serverTick(this);
+                // The remaining handlers also run during collapse so they can release loads and anchors.
+                Bulwark.serverTick(this);
+                Siege.serverTick(this);
+                Executive.serverTick(this);
+                Wheelhouse.serverTick(this);
+                Chimera.serverTick(this);
+                Skitter.serverTick(this);
+                Kite.serverTick(this);
+            }
             entityData.set(ARMS, (byte) armsHeld);
         }
     }
@@ -771,29 +774,30 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     @Override
     public void travel(Vec3 input) {
         super.travel(input);
-        com.coolfreeze23.headinajar.mecha.Skitter.hold(this);
+        Skitter.hold(this);
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        float dealt = com.coolfreeze23.headinajar.mecha.Siege.incoming(this, source, MechaLogic.incomingDamage(this, source, amount));
+        float dealt = Siege.incoming(this, source, MechaLogic.incomingDamage(this, source, amount));
         boolean hurt = dealt > 0 && super.hurt(source, dealt);
-        if (hurt && !level().isClientSide && frame.animated()) {
+        if (!hurt || level().isClientSide) return hurt;
+        if (frame.animated()) {
             // which side the blow came from: the flinch is authored for the left and mirrored for the right
             Vec3 from = source.getSourcePosition();
             boolean right = from != null && from.subtract(position()).dot(Vec3.directionFromRotation(0, yBodyRot + 90)) > 0;
             entityData.set(HIT, level().getGameTime() * 2 + (right ? 1 : 0));
         }
         // where the blow came from, for the dents on that side and the leg a badly damaged walker drags
-        if (hurt && !level().isClientSide && isAlive()) entityData.set(BEARINGS, com.coolfreeze23.headinajar.mecha.Wear.push(hitBearings(), com.coolfreeze23.headinajar.mecha.Wear.bearing(this, source)));
-        if (hurt && !level().isClientSide) MechaLogic.afterDamage(this);
-        return hurt;
+        if (isAlive()) entityData.set(BEARINGS, Wear.push(hitBearings(), Wear.bearing(this, source)));
+        MechaLogic.afterDamage(this);
+        return true;
     }
 
     /** Anchored in Siege, or standing on Anchor Clamps, the machine takes no knock-back. */
     @Override
     public void knockback(double strength, double x, double z) {
-        if (com.coolfreeze23.headinajar.mecha.Siege.locked(this) || has(MechaModule.ANCHOR_CLAMPS) && onGround()) return;
+        if (Siege.locked(this) || has(MechaModule.ANCHOR_CLAMPS) && onGround()) return;
         super.knockback(strength, x, z);
     }
 
@@ -804,7 +808,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     public void die(DamageSource source) {
         if (!level().isClientSide) {
             // wrecked in Siege it stands up out of it (briefly) before it collapses
-            com.coolfreeze23.headinajar.mecha.Siege.release(this);
+            Siege.release(this);
             // an animated frame collapses first (tickDeath) and is destroyed when it lands; its pilot is thrown clear now
             if (!frame.animated()) MechaLogic.destroyed(this);
             else MechaLogic.throwClear(this);
@@ -816,8 +820,8 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     @Override
     public void remove(RemovalReason reason) {
         if (!level().isClientSide) {
-            com.coolfreeze23.headinajar.mecha.Kite.release(this, null);
-            com.coolfreeze23.headinajar.mecha.Bulwark.release(this, null);
+            Kite.release(this, null);
+            Bulwark.release(this, null);
         }
         super.remove(reason);
     }
@@ -838,7 +842,7 @@ public class MechaEntity extends PathfinderMob implements software.bernie.geckol
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         int index = Math.max(1, getPassengers().indexOf(passenger));
-        var rig = com.coolfreeze23.headinajar.mecha.MechaRig.of(frame);
+        var rig = MechaRig.of(frame);
         if (rig != null && index - 1 < rig.seats.length) {
             // the frame's own seats (the Wheelhouse's bench): model left (-x) is the entity's +x, the model's front (-z) its +z
             double[] seat = rig.seats[index - 1];

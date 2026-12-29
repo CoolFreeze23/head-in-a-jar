@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Ruínas da trilha$()$(br)Leia as fichas. Até 20 escovações ou 10 buscas como $(l:headinajar:staffing/riding)farejador$(/l) por ficha. Escove o estandarte da filial para reduzir à metade.$(br2)Ao fim, use a ficha agachado.",
+      "text": "$(l)Ruínas da trilha$()$(br)Leia as fichas. Até 20 escovações ou 10 buscas como $(l:headinajar:staffing/riding)farejador$(/l) por ficha. Escove o cascalho suspeito da filial. Limites pela metade.$(br2)Agache e use a ficha arquivada para ver o final.",
       "title": "Onde encontrar"
     },
     {

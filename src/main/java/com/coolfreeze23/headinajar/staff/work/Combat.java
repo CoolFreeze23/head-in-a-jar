@@ -1,9 +1,11 @@
 package com.coolfreeze23.headinajar.staff.work;
 
+import com.coolfreeze23.headinajar.staff.second.BodyWork;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,25 +26,22 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Staff fighting with their species' attack (the staff file's {@code attack}): melee; a bow or crossbow with arrows from
- * its carry (taken from the Pick-Up: they were paid for); a blaze's fireballs, which light nothing; a snow golem's
- * snowballs; a phantom's swoop; and the lookout's alarm (a parrot or an armadillo raises it and makes the intruder glow,
- * as a Lookout head does, and does not fight). An axolotl fights only in water. Used by Security on site and by a
- * detail's fighters. Friends are never struck: whoever the company's {@link FriendOrFoe} rule spares, and a shot passes
- * over them ({@link WorkRules#impact}).
+ * Security workers and detail members use the attack listed in their staff file. Bows draw
+ * arrows from carried supplies. Lookouts sound an alarm and mark the target instead of attacking.
+ * {@link FriendOrFoe} protects allies at targeting time and {@link WorkRules#impact} protects them in flight.
  */
 public final class Combat {
     /** Ticks between two melee strikes. */
     public static final int STRIKE_TICKS = 20;
     /** Ticks between two shots: a bow, a crossbow, a fireball, a snowball. */
     public static final int BOW_TICKS = 30, CROSSBOW_TICKS = 40, FIREBALL_TICKS = 30, SNOWBALL_TICKS = 20;
-    /** A ranged worker shoots between these distances (closer: a melee blow if it has one; further: it closes in). */
+    /** Bows switch to melee inside RANGED_MIN if in reach. Fireballs get one extra block of range. */
     public static final double RANGED_MIN = 4, RANGED_MAX = 15;
     /** Arrows and snowballs leave at the skeleton's and snow golem's speed. */
     public static final float VELOCITY = 1.6f;
     /** A lookout's alarm repeats this often and the intruder glows this long (a Lookout head's numbers). */
     public static final int ALARM_TICKS = 100, GLOW_TICKS = 100;
-    /** A blow counts as the employer's only while the employer is this close (plan fix 22, lead ruling). */
+    /** Employers must be within this many blocks of the worker to receive kill credit. */
     public static final double CREDIT_RANGE = 32;
 
     private static final Map<Mob, Long> LAST_STRIKE = new WeakHashMap<>();
@@ -64,9 +63,10 @@ public final class Combat {
         String attack = spec.attack();
         // a secondee's body joins in: its Ability and Secondary at this foe, on their cooldowns; a head with no attack of
         // its own closes in to use them (0.7.1, staff.second.BodyWork)
-        double body = com.coolfreeze23.headinajar.staff.second.BodyWork.fight(mob, d, target, box);
-        if ((attack == null || "none".equals(attack)) && body > 0) return com.coolfreeze23.headinajar.staff.second.BodyWork.closeIn(mob, d, target, box, body);
-        if (attack == null || "none".equals(attack)) return false;
+        double body = BodyWork.fight(mob, d, target, box);
+        if (attack == null || "none".equals(attack)) {
+            return body > 0 && BodyWork.closeIn(mob, d, target, box, body);
+        }
         mob.getLookControl().setLookAt(target, 30, 30);
         return switch (attack) {
             case "melee" -> melee(mob, d, spec, target, box);
@@ -93,7 +93,7 @@ public final class Combat {
 
     /** A melee blow: the species' attack attribute, or its staff file's {@code melee} when it has none; credited. */
     static void strike(Mob mob, WorkTable.Spec spec, LivingEntity target) {
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        mob.swing(InteractionHand.MAIN_HAND);
         credit(mob, target);
         if (mob.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
             mob.doHurtTarget(target);
@@ -102,7 +102,12 @@ public final class Combat {
         }
     }
 
-    // --- bows and crossbows -----------------------------------------------------------------------------------------
+    /** A worker needing a better shot spends this turn moving, even if pathfinding has to wait. */
+    private static boolean approachForShot(Mob mob, WorkerData d, LivingEntity target, AABB box, boolean outOfRange) {
+        if (!outOfRange && mob.hasLineOfSight(target)) return false;
+        WorkerPaths.go(mob, d, target.blockPosition(), 1.0, box, true);
+        return true;
+    }
 
     private static boolean ranged(Mob mob, WorkerData d, WorkTable.Spec spec, LivingEntity target, AABB box, boolean crossbow) {
         double dist = mob.distanceTo(target);
@@ -110,15 +115,12 @@ public final class Combat {
             if (ready(LAST_STRIKE, mob, STRIKE_TICKS)) strike(mob, spec, target);
             return true;
         }
-        if (dist > RANGED_MAX || !mob.hasLineOfSight(target)) {
-            WorkerPaths.go(mob, d, target.blockPosition(), 1.0, box, true);
-            return true;
-        }
+        if (approachForShot(mob, d, target, box, dist > RANGED_MAX)) return true;
         int slot = arrowSlot(d);
         if (slot < 0) {
             d.heldUp = true;
             Workforce.say(mob, "no_arrows");
-            com.coolfreeze23.headinajar.staff.second.BodyWork.dry(mob); // a seconded head clicks dry once, as its turret would (0.7.1)
+            BodyWork.dry(mob); // a seconded head clicks dry once, as its turret would (0.7.1)
             return false;
         }
         d.heldUp = false;
@@ -136,12 +138,12 @@ public final class Combat {
         ItemStack held = mob.getMainHandItem();
         ItemStack weapon = held.getItem() instanceof ProjectileWeaponItem ? held : new ItemStack(crossbow ? Items.CROSSBOW : Items.BOW);
         AbstractArrow arrow = ProjectileUtil.getMobArrow(mob, one, 1.0f, weapon);
-        com.coolfreeze23.headinajar.staff.second.BodyWork.fromJar(mob, arrow); // a seconded head shoots from its jar (0.7.1)
+        BodyWork.fromJar(mob, arrow); // a seconded head shoots from its jar (0.7.1)
         arrow.pickup = AbstractArrow.Pickup.ALLOWED;
         double dx = target.getX() - mob.getX(), dy = target.getY(1 / 3.0) - arrow.getY(), dz = target.getZ() - mob.getZ();
         double flat = Math.sqrt(dx * dx + dz * dz);
         arrow.shoot(dx, dy + flat * 0.2, dz, VELOCITY, 14 - level.getDifficulty().getId() * 4);
-        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        mob.swing(InteractionHand.MAIN_HAND);
         level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), crossbow ? SoundEvents.CROSSBOW_SHOOT : SoundEvents.SKELETON_SHOOT,
                 mob.getSoundSource(), 1, 1 / (mob.getRandom().nextFloat() * 0.4f + 0.8f));
         level.addFreshEntity(arrow);
@@ -158,31 +160,24 @@ public final class Combat {
 
     private static boolean fireball(Mob mob, WorkerData d, LivingEntity target, AABB box) {
         double dist = mob.distanceTo(target);
-        if (dist > RANGED_MAX + 1 || !mob.hasLineOfSight(target)) {
-            WorkerPaths.go(mob, d, target.blockPosition(), 1.0, box, true);
-            return true;
-        }
+        if (approachForShot(mob, d, target, box, dist > RANGED_MAX + 1)) return true;
         if (!(mob.level() instanceof ServerLevel level) || !ready(LAST_SHOT, mob, FIREBALL_TICKS)) return true;
         Vec3 aim = new Vec3(target.getX() - mob.getX(), target.getY(0.5) - mob.getY(0.5), target.getZ() - mob.getZ());
         double spread = Math.sqrt(Math.sqrt(dist)) * 0.5;
         Vec3 v = new Vec3(mob.getRandom().triangle(aim.x, 2.297 * spread), aim.y, mob.getRandom().triangle(aim.z, 2.297 * spread));
         SmallFireball ball = new SmallFireball(level, mob, v.normalize());
         ball.setPos(ball.getX(), mob.getY(0.5) + 0.5, ball.getZ());
-        com.coolfreeze23.headinajar.staff.second.BodyWork.fromJar(mob, ball); // a seconded head shoots from its jar (0.7.1)
+        BodyWork.fromJar(mob, ball); // a seconded head shoots from its jar (0.7.1)
         level.levelEvent(null, 1018, mob.blockPosition(), 0);
         level.addFreshEntity(ball);
         return true;
     }
 
     private static boolean snowball(Mob mob, WorkerData d, LivingEntity target, AABB box) {
-        double dist = mob.distanceTo(target);
-        if (dist > RANGED_MAX || !mob.hasLineOfSight(target)) {
-            WorkerPaths.go(mob, d, target.blockPosition(), 1.0, box, true);
-            return true;
-        }
+        if (approachForShot(mob, d, target, box, mob.distanceTo(target) > RANGED_MAX)) return true;
         if (!(mob.level() instanceof ServerLevel level) || !ready(LAST_SHOT, mob, SNOWBALL_TICKS)) return true;
         Snowball ball = new Snowball(level, mob);
-        com.coolfreeze23.headinajar.staff.second.BodyWork.fromJar(mob, ball); // a seconded head shoots from its jar (0.7.1)
+        BodyWork.fromJar(mob, ball); // a seconded head shoots from its jar (0.7.1)
         double dx = target.getX() - mob.getX(), dy = target.getEyeY() - 1.1 - ball.getY(), dz = target.getZ() - mob.getZ();
         ball.setItem(new ItemStack(Items.SNOWBALL));
         ball.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, VELOCITY, 12);
@@ -203,9 +198,10 @@ public final class Combat {
         }
         Vec3 to = target.position().add(0, target.getBbHeight() * 0.5, 0).subtract(mob.position());
         if (to.lengthSqr() < 1e-4) return true;
-        Vec3 next = mob.position().add(to.normalize().scale(0.6));
+        Vec3 direction = to.normalize();
+        Vec3 next = mob.position().add(direction.scale(0.6));
         if (box != null && !box.contains(next)) return false;
-        mob.setDeltaMovement(to.normalize().scale(0.45));
+        mob.setDeltaMovement(direction.scale(0.45));
         mob.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
         return true;
     }
@@ -230,9 +226,8 @@ public final class Combat {
     // --- credit -----------------------------------------------------------------------------------------------------
 
     /**
-     * Who is credited with a worker's blow: its employer while within {@link #CREDIT_RANGE} blocks in the same level
-     * (their kill, their XP and loot), else nobody but the worker itself (as an iron golem's kill). Marks the target and
-     * returns the employer credited, or null.
+     * Mark the target for player kill credit when the employer is in range, in this level and
+     * outside spectator mode. Return the credited player, or null if the worker acts alone.
      */
     public static ServerPlayer credit(Mob mob, LivingEntity target) {
         if (target == null) return null;

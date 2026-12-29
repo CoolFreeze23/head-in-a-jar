@@ -7,10 +7,8 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import java.util.function.Function;
 
 /**
- * What code does to a wheeled skeleton's bones every frame, on top of the clips (the Wheelhouse's and the Rover's
- * renderers both call it): the wheels' spin from distance, the steering angle on the steer bones and the helm, the lean
- * (and the sway it gives a bone that swings with it, three times as far), each station's ride, the machine's tilt on uneven ground,
- * the drift's swing of the rear, and the brake lamps.
+ * Adds wheel spin, steering, suspension, body lean and drift to the Wheelhouse and Rover clips.
+ * Brake lamps and steering stay under clip control when the caller leaves them disabled.
  */
 public final class WheelBones {
     private WheelBones() {
@@ -23,7 +21,7 @@ public final class WheelBones {
      */
     public static void apply(Wheels.Spec spec, Wheels.State w, Function<String, GeoBone> bones, boolean steering, Boolean brakes, boolean spinning) {
         float deg = Mth.DEG_TO_RAD;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < Wheels.CORNERS.length; i++) {
             String c = Wheels.CORNERS[i];
             if (spinning) {
                 GeoBone wheel = bones.apply("wheel_" + c);

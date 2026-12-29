@@ -20,9 +20,9 @@ public final class ModuleEffects {
     private static final ResourceLocation PLATING_TOUGHNESS = HeadInAJar.id("armor_plating_toughness");
     private static final ResourceLocation SAFE_FALL = HeadInAJar.id("jar_safe_fall");
     private static final ResourceLocation HOP_SPEED = HeadInAJar.id("hop_springs");
-    private static final ResourceLocation WHEEL_SPEED = com.coolfreeze23.headinajar.HeadInAJar.id("wheels");
-    private static final ResourceLocation TIPPED_SPEED = com.coolfreeze23.headinajar.HeadInAJar.id("tipped_roll");
-    private static final ResourceLocation WHEEL_STEP = com.coolfreeze23.headinajar.HeadInAJar.id("wheels_step");
+    private static final ResourceLocation WHEEL_SPEED = HeadInAJar.id("wheels");
+    private static final ResourceLocation TIPPED_SPEED = HeadInAJar.id("tipped_roll");
+    private static final ResourceLocation WHEEL_STEP = HeadInAJar.id("wheels_step");
     private static final ResourceLocation FLIGHT = HeadInAJar.id("propeller");
     private static final ResourceLocation SWIM = HeadInAJar.id("water_jet");
     private static final ResourceLocation ARM_DAMAGE = HeadInAJar.id("manipulator_arm");
@@ -37,12 +37,13 @@ public final class ModuleEffects {
         boolean plating = state.has(ModuleType.ARMOR_PLATING);
         set(player, Attributes.ARMOR, PLATING_ARMOR, plating ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
         set(player, Attributes.ARMOR_TOUGHNESS, PLATING_TOUGHNESS, plating ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
-        set(player, Attributes.MOVEMENT_SPEED, HOP_SPEED, state.has(ModuleType.HOP_SPRINGS) ? -0.4 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        boolean springs = state.has(ModuleType.HOP_SPRINGS);
+        set(player, Attributes.MOVEMENT_SPEED, HOP_SPEED, springs ? -0.4 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(player, NeoForgeMod.CREATIVE_FLIGHT, FLIGHT, state.has(ModuleType.PROPELLER) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         set(player, NeoForgeMod.SWIM_SPEED, SWIM, state.has(ModuleType.WATER_JET) ? 1.5 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(player, Attributes.ATTACK_DAMAGE, ARM_DAMAGE, jar && state.has(ModuleType.MANIPULATOR_ARM) ? -0.5 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-        // out of jar form (or out of charge) the wheels fold away and the jar sits up
+        // Leaving jar form folds the wheels away and sets the jar upright.
         if (state.form() != com.coolfreeze23.headinajar.form.Form.JAR) {
             state.setWheels(false);
             state.setTipped(false);
@@ -53,10 +54,11 @@ public final class ModuleEffects {
         set(player, Attributes.STEP_HEIGHT, WHEEL_STEP, rolling ? -0.1 : 0, AttributeModifier.Operation.ADD_VALUE);
 
         boolean legs = state.has(ModuleType.SPIDER_LEGS);
-        set(player, Attributes.MOVEMENT_SPEED, LEGS_SPEED, legs && !state.has(ModuleType.HOP_SPRINGS) ? -0.2 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        set(player, Attributes.MOVEMENT_SPEED, LEGS_SPEED, legs && !springs ? -0.2 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(player, Attributes.STEP_HEIGHT, LEGS_STEP, legs ? 0.45 : 0, AttributeModifier.Operation.ADD_VALUE);
-        set(player, Attributes.KNOCKBACK_RESISTANCE, GYRO, state.has(ModuleType.SELF_RIGHTING_GYRO) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        if (state.has(ModuleType.SELF_RIGHTING_GYRO) && state.rollTicks() > 0) state.setRollTicks(0);
+        boolean gyro = state.has(ModuleType.SELF_RIGHTING_GYRO);
+        set(player, Attributes.KNOCKBACK_RESISTANCE, GYRO, gyro ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        if (gyro && state.rollTicks() > 0) state.setRollTicks(0);
         // suction cups: walking into a wall climbs it, sneaking hangs on
         if (state.has(ModuleType.SUCTION_CUPS) && player.horizontalCollision) {
             var v = player.getDeltaMovement();

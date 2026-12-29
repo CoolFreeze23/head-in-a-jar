@@ -27,13 +27,14 @@ public final class BlockTooltips {
         TooltipHelp tip = new TooltipHelp(event);
         if (stack.is(ModRegistry.GALVANIC_PILE_ITEM.get())) {
             int flesh = GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.ROTTEN_FLESH));
-            int op = SeparationChairBlockEntity.energyCost();
-            tip.line("tooltip.headinajar.help.pile.start", (op + flesh - 1) / flesh, Items.ROTTEN_FLESH.getDescription());
+            int operationCost = SeparationChairBlockEntity.energyCost();
+            int fleshNeeded = (operationCost + flesh - 1) / flesh;
+            tip.line("tooltip.headinajar.help.pile.start", fleshNeeded, Items.ROTTEN_FLESH.getDescription());
             tip.line("tooltip.headinajar.pile.queue");
             if (tip.details()) {
                 tip.line("tooltip.headinajar.pile.what");
                 tip.line("tooltip.headinajar.pile.operation", Component.translatable("block.headinajar.separation_chair"),
-                        op, (op + flesh - 1) / flesh, Items.ROTTEN_FLESH.getDescription());
+                        operationCost, fleshNeeded, Items.ROTTEN_FLESH.getDescription());
                 tip.line("tooltip.headinajar.pile.fuels", Items.ROTTEN_FLESH.getDescription(), flesh,
                         Items.SPIDER_EYE.getDescription(), GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.SPIDER_EYE)),
                         GalvanicPileBlockEntity.fuelValue(new ItemStack(Items.BEEF)));

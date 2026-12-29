@@ -6,17 +6,12 @@ import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
-import com.coolfreeze23.headinajar.menu.TimeClockMenu;
-import com.coolfreeze23.headinajar.registry.ModFluids;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.registry.SecondRegistry;
 import com.coolfreeze23.headinajar.registry.WorkRegistry;
-import com.coolfreeze23.headinajar.staff.second.Broth;
-import com.coolfreeze23.headinajar.staff.second.BrothTank;
 import com.coolfreeze23.headinajar.staff.second.SecondeeData;
 import com.coolfreeze23.headinajar.staff.second.Secondees;
 import com.coolfreeze23.headinajar.staff.second.Secondment;
-import com.coolfreeze23.headinajar.staff.work.Order;
 import com.coolfreeze23.headinajar.staff.work.Shifts;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.Workforce;
@@ -24,38 +19,22 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-/**
- * 0.7.1, the collar's canister and the Time Clock's Broth tank: 500 mB last 60,000 ticks (plan 5.1 #9), punch-in tops
- * up from the tank, a dry secondee stands by and then walks back to its clock and tops up there, the 4,000 mB tank
- * tops eight secondees once each (and pipes fill it but never drain it), a bucket of broth pours in, a full tank and a
- * bucket of anything else refuse, the tank is saved, and the Broth tab's numbers (the menu's data).
- * <p>
- * Secondees are made the real way: the saw, the collar and a jarred head through {@code Secondment.instrument} from a
- * mock player's hand. A sheep head on a cow body: both are paid in wheat and work by day. {@code platform32}: the floor's
- * top at helper y 5; the clock stands at y 6 and reads its own test time.
- */
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
  * 0.7.1, bodies that had trouble reaching their clock (seen in the client): a squid body punches in from the water by its
  * clock, and says so at a clock with no water within reach; horse bodies join the site they stand in like any other.
@@ -68,11 +47,6 @@ public class SecondeeBodiesGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "bodies", new BlockPos(2, 6, 2));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
@@ -89,7 +63,7 @@ public class SecondeeBodiesGameTests {
         return Secondment.instrument(p, p, p.getMainHandItem(), host, InteractionHand.MAIN_HAND);
     }
 
-    /** A {@code head} head seated on a collared host of {@code body} at {@code at}, its canister full. */
+    /** A {@code headType} head seated on a collared host of {@code body} at {@code at}, its canister full. */
     private static Mob secondee(GameTestHelper h, ServerPlayer p, EntityType<? extends Mob> body, EntityType<? extends Mob> headType, BlockPos at) {
         Mob host = h.spawn(body, at);
         host.setHealth(1);
@@ -150,7 +124,7 @@ public class SecondeeBodiesGameTests {
     public static void horseBodiesJoinTheSiteTheyStandIn(GameTestHelper h) {
         ServerPlayer p = boss(h);
         TimeClockBlockEntity c = clock(h, p);
-        List<Mob> horses = new java.util.ArrayList<>();
+        List<Mob> horses = new ArrayList<>();
         for (int i = 0; i < 4; i++) horses.add(secondee(h, p, EntityType.HORSE, EntityType.VILLAGER, new BlockPos(8 + 5 * i, 6, 24)));
         h.succeedWhen(() -> {
             for (Mob m : horses) {

@@ -21,7 +21,7 @@ public class NeuralSocketBlock extends HeadHolderBlock<NeuralSocketBlockEntity> 
         builder.add(com.coolfreeze23.headinajar.machine.MachineLamp.LAMP);
     }
 
-    /** The clamps' and bars' client tick; the server's as before. */
+    /** Animate the clamps and bars on the client. The base ticker handles server logic. */
     @Override
     public <E extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<E> getTicker(
             net.minecraft.world.level.Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<E> type) {

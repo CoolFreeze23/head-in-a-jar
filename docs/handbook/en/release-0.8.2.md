@@ -4,10 +4,9 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-Archaeology joins the company. Brushing old ruins now turns up fossils to spin into DNA, the records of the firm
-that was here before Noggin & Sons, and sniffer eggs that hatch straight onto the payroll. Pottery sherds label your
-chests, what you put on a desk changes how its head feels, and the mecha leave a find where it lies. None of it needs
-another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Minecraft 1.21.1.
+Archaeology joins the company. Brush old ruins for fossils you can spin into DNA, records of the firm that came before Noggin & Sons and sniffer eggs that hatch straight onto the payroll.
+
+Use pottery sherds to label chests and decorate a desk to change its occupant’s mood. Mecha leave finds where they lie. Minecraft 1.21.1 includes archaeology, sherds, decorated pots and sniffer eggs. No extra mod is required.
 
 <img src="../../images/fossil_brush.gif" width="480" alt="First person in a dug-open trail ruin: a brush works at a block of suspicious gravel among the ruin&#x27;s gravel and terracotta until it turns to plain gravel and two things pop out on top, a pottery sherd and a Fossilised Sample; the label over it reads Fossilised Sample, Sample (Unknown). Estimated age: before the company. Found at: Trail Ruins">
 
@@ -114,11 +113,9 @@ another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Min
 
 ## Updating
 
-- 0.8.1 worlds load with nothing changed, with or without Vanilla Backport. A 0.8.2 game can join a 0.8.1 server, as
-  long as both have Vanilla Backport or neither does; there it plays as 0.8.1 does: a sherd opens a Drop-Off as it
-  always did, heads do not look at their photos, and the Scoop and the Drill still dig suspicious blocks, finds and
-  all. A 0.8.1 game cannot join a 0.8.2 server: it stops at "Connection Lost" (the server has new items, and a new
-  creature: the Mirror Image's decoy). Update both.
+- Worlds from 0.8.1 still load with or without Vanilla Backport. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.2 client, 0.8.1 server.** You can connect. A sherd still opens a Drop-Off, heads ignore photos, and the Scoop and Drill still dig up suspicious blocks, finds and all.
+- **0.8.1 client, 0.8.2 server.** You get “Connection Lost”. The server has new items and a new creature, the Mirror Image’s decoy. Update both sides.
 - Archaeology works without Vanilla Backport. Only Desk Dressing's firefly bush, open eyeblossom, cinnabar and sulfur
   need it.
 

@@ -41,8 +41,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * A jarred mob head: the jar, with the mob's own head (from its own model and texture) floating inside. A creature that
- * is all head (a slime, a ghast, a bee ...) or whose model has no head to take is drawn whole, shrunk to sit in the jar.
+ * Draws a jarred mob's head using the original model and texture. Fit the whole creature inside the jar
+ * when its body is mostly head or the model has no separate head part.
  */
 public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEntity> {
     private static boolean listening;
@@ -214,15 +214,16 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
     }
 
     /** Each placed head's dress, read again only when its look tag is a new one (a sync replaces the tag). */
-    private static final Map<JarredHeadBlockEntity, Object[]> DRESSES = new WeakHashMap<>();
+    private record CachedDress(CompoundTag look, Dress dress) {}
+    private static final Map<JarredHeadBlockEntity, CachedDress> DRESSES = new WeakHashMap<>();
 
     static Dress dress(JarredHeadBlockEntity head) {
         CompoundTag look = head.look();
         if (look.isEmpty()) return Dress.NONE;
-        Object[] known = DRESSES.get(head);
-        if (known != null && known[0] == look) return (Dress) known[1];
+        CachedDress known = DRESSES.get(head);
+        if (known != null && known.look == look) return known.dress;
         Dress d = Dress.of(head.entityType(), look);
-        DRESSES.put(head, new Object[]{look, d});
+        DRESSES.put(head, new CachedDress(look, d));
         return d;
     }
 
@@ -231,27 +232,32 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         return entity != null && entity.contains("Size") ? entity.getInt("Size") + 1 : 0;
     }
 
-    /** Per head, how far it is turned away from the nearest player now (degrees) and which way it last chose. */
-    private static final Map<JarredHeadBlockEntity, float[]> AWAY = new WeakHashMap<>();
-
-    /**
-     * A low head turns 20 degrees away from the player it would look at: to the side away from them, chosen again only
-     * once they are well to one side (so a player in front does not flip it from side to side), and eased over.
-     */
-    /** A plinth head with a grievance open faces this far round from its facing (the Employee Mount's wall yaw). */
+    /** A plinth head with a grievance faces the wall, as on the Employee Mount. */
     static final float GRIEVANCE_YAW = 150;
 
+    private static final Map<JarredHeadBlockEntity, TurnAway> AWAY = new WeakHashMap<>();
+
+    private static final class TurnAway {
+        float angle;
+        int side;
+        float lastTick = -1;
+
+        TurnAway(JarredHeadBlockEntity head) {
+            side = (head.getBlockPos().hashCode() & 1) == 0 ? 1 : -1;
+        }
+    }
+
+    /** Keep the previous side within eight degrees of centre so a low head never flickers between sides. */
     private static float away(JarredHeadBlockEntity head, float yaw, float partialTick) {
-        float[] s = AWAY.computeIfAbsent(head, h -> new float[]{0, (h.getBlockPos().hashCode() & 1) == 0 ? 1 : -1, -1});
-        if (yaw > 8) s[1] = -1;
-        else if (yaw < -8) s[1] = 1;
-        float want = 20 * s[1];
-        float t = head.getLevel().getGameTime() + partialTick;
-        float dt = s[2] < 0 ? 1000 : Math.max(0, t - s[2]);
-        s[2] = t;
-        // eased: a fifth of the way each tick, as the head's own turn is
-        s[0] += (want - s[0]) * (1 - (float) Math.pow(0.8, dt));
-        return s[0];
+        TurnAway turn = AWAY.computeIfAbsent(head, TurnAway::new);
+        if (yaw > 8) turn.side = -1;
+        else if (yaw < -8) turn.side = 1;
+        float now = head.getLevel().getGameTime() + partialTick;
+        float dt = turn.lastTick < 0 ? 1000 : Math.max(0, now - turn.lastTick);
+        turn.lastTick = now;
+        // Ease a fifth of the way to the target each tick.
+        turn.angle += (20 * turn.side - turn.angle) * (1 - (float) Math.pow(0.8, dt));
+        return turn.angle;
     }
 
     /**
@@ -325,21 +331,19 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
 
     private static void draw(EntityType<?> type, CompoundTag villagerData, int size, String jar, PoseStack pose, MultiBufferSource buffers, int light, float age,
                              float yaw, float pitch, float bobScale, boolean world, Extra extra) {
-        boolean compact = HeadInfo.COMPACT.equals(jar);
-        // 0.8.4: a downsized head is in the Reduced Jar, at 0.6 of its true size
-        boolean reduced = HeadInfo.REDUCED.equals(jar);
         JarRenderer.Shape shape = JarRenderer.shape(jar);
+        boolean compact = shape.kind() == JarRenderer.KIND_COMPACT;
         Look look = type == null ? null : look(type, size, villagerData);
         boolean far = false;
         if (world && look != null && look.whole) {
             var m = pose.last().pose();
             far = m.m30() * m.m30() + m.m31() * m.m31() + m.m32() * m.m32() > WHOLE_DISTANCE * WHOLE_DISTANCE;
         }
-        int kind = reduced ? 2 : compact ? 1 : 0;
+        int kind = shape.kind();
         // 0.8.4: the head at its true size (a giant's as reduced on intake), in this jar or in an Overflow Bell on its base
         boolean asWhole = look != null && look.whole && !far;
         // (sized by the whole creature even where its head part alone is drawn, far off: the bell does not come and go)
-        Fit fit = look == null ? null : fit(look, kind, (reduced ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1) * headGrowth, look.whole);
+        Fit fit = look == null ? null : fit(look, kind, shape.head() * headGrowth, look.whole);
         int bell = fit == null ? 0 : fit.bell();
         pose.pushPose();
         float turn = Mth.wrapDegrees(yaw);
@@ -432,8 +436,9 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
         float w = (whole ? look.ww : look.tw) * f, d = (whole ? look.wd : look.td) * f, h = (whole ? look.wh : look.th) * f;
         float reach = (whole ? look.wreach : look.treach) * f, room = Math.max(w, d);
         if (h <= HEIGHT[kind] + 0.01f) {
-            if (reach <= TURN_REACH[kind] + 0.01f) return new Fit(f, Math.max(0, (HEIGHT[kind] - h) / 2), false, 0);
-            if (room <= 2 * HELD_HALF[kind] + 0.01f) return new Fit(f, Math.max(0, (HEIGHT[kind] - h) / 2), true, 0);
+            float lift = Math.max(0, (HEIGHT[kind] - h) / 2);
+            if (reach <= TURN_REACH[kind] + 0.01f) return new Fit(f, lift, false, 0);
+            if (room <= 2 * HELD_HALF[kind] + 0.01f) return new Fit(f, lift, true, 0);
         }
         for (int i = 0; i < BELLS.length; i++) {
             int n = BELLS[i];
@@ -457,8 +462,8 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
     public static int bell(EntityType<?> type, int size, CompoundTag villagerData, String jar) {
         Look look = type == null ? null : look(type, size, villagerData);
         if (look == null) return 0;
-        int kind = HeadInfo.REDUCED.equals(jar) ? 2 : HeadInfo.COMPACT.equals(jar) ? 1 : 0;
-        return fit(look, kind, kind == 2 ? com.coolfreeze23.headinajar.form.Downsizing.RATIO : 1, look.whole).bell();
+        JarRenderer.Shape shape = JarRenderer.shape(jar);
+        return fit(look, shape.kind(), shape.head(), look.whole).bell();
     }
 
     /** 0.8.4: a giant's size after its reduction on intake (0-1), or 1 for any other head. */
@@ -601,7 +606,7 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
     }
 
     private static String id(EntityType<?> type) {
-        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
+        return BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
     }
 
     /** Draws {@code part} at the given place and turn (px, radians), its own pose put back afterwards. */
@@ -1017,9 +1022,11 @@ public class JarredHeadRenderer implements BlockEntityRenderer<JarredHeadBlockEn
             }
         }
         // a giant: reduced on intake (the tag), or too big for the biggest bell however it came to be in a jar
-        look.giant = look.type.is(com.coolfreeze23.headinajar.staff.SawTable.INTAKE) || fit(look, 0, 1, look.whole).bell() == BELLS.length
-                && (look.whole ? Math.max(look.ww, look.wd) > BELLS[BELLS.length - 1] + 0.5f || look.wh > BELLS[BELLS.length - 1] + 0.5f
-                : Math.max(look.tw, look.td) > BELLS[BELLS.length - 1] + 0.5f || look.th > BELLS[BELLS.length - 1] + 0.5f);
+        float largest = BELLS[BELLS.length - 1] + 0.5f;
+        float width = look.whole ? Math.max(look.ww, look.wd) : Math.max(look.tw, look.td);
+        float height = look.whole ? look.wh : look.th;
+        look.giant = look.type.is(com.coolfreeze23.headinajar.staff.SawTable.INTAKE)
+                || fit(look, 0, 1, look.whole).bell() == BELLS.length && (width > largest || height > largest);
     }
 
     /**

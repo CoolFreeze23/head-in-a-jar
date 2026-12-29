@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 
-/** The fifth batch's renderers on the kit ({@link MachineRenderers.Base}): the Neural Socket and the Leech Jar. */
+/** Machine renderers for the Neural Socket and Leech Jar. */
 public final class MachineRenderers5 {
     private MachineRenderers5() {
     }
@@ -96,7 +96,6 @@ public final class MachineRenderers5 {
         private static void bars(NeuralSocketBlockEntity s, PoseStack pose, MultiBufferSource buffers, long time, double now) {
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(LEVEL);
             VertexConsumer v = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
-            Direction facing = MachineRenderers.Base.facing(s);
             // the six light once in turn as the clamps bite (down, up, north, south, west, east, a tick each)
             double chase = s.occupied() ? now - s.changedAt - MachineAnimations5.CLAMP : -1;
             int[] lv = new int[6];
@@ -105,10 +104,10 @@ public final class MachineRenderers5 {
                 lv[i] = chase >= 0 && chase < 6 && (int) chase == i ? 15 : s.shown(d, time);
             }
             int light = LightTexture.FULL_BRIGHT;
-            // the four sides, in the model's frame (its front is -Z); each shows the channel of the world face it is turned to
-            for (int q = 0; q < 4; q++) {
-                // q: 0 front (-Z), 1 right (+X), 2 back (+Z), 3 left (-X), clockwise from above
-                Direction world = turn(Direction.NORTH, q + turns(facing));
+            int up = lv[Direction.UP.get3DDataValue()], down = lv[Direction.DOWN.get3DDataValue()];
+            // Walk clockwise from the socket's front, matching each side to its world channel.
+            Direction world = MachineRenderers.Base.facing(s);
+            for (int q = 0; q < 4; q++, world = world.getClockWise()) {
                 int level = lv[world.get3DDataValue()];
                 if (level > 0) {
                     float h = 7 * level / 15f;
@@ -116,7 +115,6 @@ public final class MachineRenderers5 {
                     float u0 = q == 0 ? -5 : -2, u1 = q == 0 ? -1 : 2;
                     side(pose, v, sprite, light, q, 6, u0, u1, 5, 5 + h);
                 }
-                int up = lv[Direction.UP.get3DDataValue()], down = lv[Direction.DOWN.get3DDataValue()];
                 if (up > 0) {
                     float w = 5 * up / 15f;
                     side(pose, v, sprite, light, q, 6, -w, w, 13, 15);
@@ -128,21 +126,6 @@ public final class MachineRenderers5 {
             }
         }
 
-        /** Quarter turns clockwise from north. */
-        private static int turns(Direction facing) {
-            return switch (facing) {
-                case EAST -> 1;
-                case SOUTH -> 2;
-                case WEST -> 3;
-                default -> 0;
-            };
-        }
-
-        private static Direction turn(Direction d, int clockwise) {
-            for (int i = 0; i < Math.floorMod(clockwise, 4); i++) d = d.getClockWise();
-            return d;
-        }
-
         /**
          * A lit rectangle on side {@code q} of the model (0 front -Z, 1 right +X, 2 back +Z, 3 left -X), on the plane
          * {@code plane} px from the axis, across {@code u0..u1} px (left to right as seen from outside) and {@code y0..y1} px.
@@ -151,19 +134,14 @@ public final class MachineRenderers5 {
             var m = pose.last();
             float d = (plane + PROUD) / 16f, a0 = u0 / 16f, a1 = u1 / 16f, b0 = y0 / 16f, b1 = y1 / 16f;
             float su0 = sprite.getU0(), su1 = sprite.getU1(), sv0 = sprite.getV0(), sv1 = sprite.getV1();
-            // the four corners as (x, z) for each side, wound to face outward
-            // the corners as (x, z) in the model's own px (+X is the machine's right, the viewer's left from the front)
-            float[][] c = switch (q) {
-                case 0 -> new float[][]{{a0, -d}, {a1, -d}};
-                case 1 -> new float[][]{{d, a0}, {d, a1}};
-                case 2 -> new float[][]{{a0, d}, {a1, d}};
-                default -> new float[][]{{-d, a0}, {-d, a1}};
-            };
             float nx = q == 1 ? 1 : q == 3 ? -1 : 0, nz = q == 0 ? -1 : q == 2 ? 1 : 0;
-            vertex(v, m, c[0][0], b1, c[0][1], su0, sv0, light, nx, nz);
-            vertex(v, m, c[0][0], b0, c[0][1], su0, sv1, light, nx, nz);
-            vertex(v, m, c[1][0], b0, c[1][1], su1, sv1, light, nx, nz);
-            vertex(v, m, c[1][0], b1, c[1][1], su1, sv0, light, nx, nz);
+            // The normal fixes one coordinate at the face plane. The other spans the bar.
+            float x0 = nx == 0 ? a0 : nx * d, x1 = nx == 0 ? a1 : nx * d;
+            float z0 = nz == 0 ? a0 : nz * d, z1 = nz == 0 ? a1 : nz * d;
+            vertex(v, m, x0, b1, z0, su0, sv0, light, nx, nz);
+            vertex(v, m, x0, b0, z0, su0, sv1, light, nx, nz);
+            vertex(v, m, x1, b0, z1, su1, sv1, light, nx, nz);
+            vertex(v, m, x1, b1, z1, su1, sv0, light, nx, nz);
         }
 
         private static void vertex(VertexConsumer v, PoseStack.Pose m, float x, float y, float z, float u, float vv, int light, float nx, float nz) {

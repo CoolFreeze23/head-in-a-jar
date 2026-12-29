@@ -6,10 +6,8 @@ import net.minecraft.world.entity.player.Player;
 import traben.entity_model_features.EMFAnimationApi;
 
 /**
- * Entity Model Features (and resource packs built on it, like Fresh Animations' player extension) animates the player
- * model after the vanilla pose is set, which would swing the arms away from the jar. This puts the carrying pose back
- * once those animations have run, so everything else they animate stays theirs. The first-person hands holding the jar
- * are left out of those animations altogether.
+ * Entity Model Features runs after the vanilla pose. Restore the jar carry pose after EMF animates the arms,
+ * and exclude first-person hands holding a jar from its animations.
  */
 public final class EmfCompat {
     /** Set on the first error from inside Entity Model Features' render path: the hook then stands aside. */
@@ -64,12 +62,11 @@ public final class EmfCompat {
                 public boolean onAnimationStart(AnimationContext context, boolean isCancelledByHook) {
                     if (broken) return true;
                     try {
-                        // a headless body is posed by this mod (it waits, fidgets, sits, lies down): keep the pack's
-                        // player animations off it
-                        if (context.activeState() != null && context.activeState().emfEntity() instanceof com.coolfreeze23.headinajar.entity.HeadlessBody) return false;
-                        // the first-person hands holding the jar are placed by this mod: leave them unanimated
                         var state = context.activeState();
-                        return !(state != null && state.isFirstPersonHand() && state.emfEntity() instanceof Player player && HeadCarry.inArms(player));
+                        if (state == null) return true;
+                        // The mod poses headless bodies and hands carrying the jar.
+                        if (state.emfEntity() instanceof com.coolfreeze23.headinajar.entity.HeadlessBody) return false;
+                        return !(state.isFirstPersonHand() && state.emfEntity() instanceof Player player && HeadCarry.inArms(player));
                     } catch (LinkageError | RuntimeException e) {
                         failed(e);
                         return true;
@@ -81,13 +78,10 @@ public final class EmfCompat {
                     if (broken) return;
                     try {
                         var state = context.activeState();
-                        if (state != null && !state.isFirstPersonHand() && state.emfEntity() instanceof Player player) {
-                            HeadCarry.reposeArms(player);
-                        }
-                        // a re-modelled creature draws its own parts, not the vanilla head this mod hides: a host's
-                        // head (after the saw's pop) is hidden here instead, on the model as the pack built it
-                        if (state != null && !state.isFirstPersonHand() && state.emfEntity() instanceof net.minecraft.world.entity.LivingEntity living
-                                && context.animatingModelRoot() != null) {
+                        if (state == null || state.isFirstPersonHand()) return;
+                        if (state.emfEntity() instanceof Player player) HeadCarry.reposeArms(player);
+                        // A pack may replace the vanilla head. Hide its replacement after the saw's pop.
+                        if (state.emfEntity() instanceof net.minecraft.world.entity.LivingEntity living && context.animatingModelRoot() != null) {
                             hostHead(context.animatingModelRoot(), com.coolfreeze23.headinajar.client.body.HostFx.headHidden(living));
                         }
                     } catch (LinkageError | RuntimeException e) {

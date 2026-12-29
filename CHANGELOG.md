@@ -2,17 +2,32 @@
 
 What changed for players in each release of Head in a Jar, newest first.
 
-## 0.8.6-rc.1 · Paid Training
+## 0.8.6 · Paid Training
 
-**[Download the prerelease](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1)** · [Ready-to-play profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack) · [Mod JAR](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.jar) · [Optional Foundry textures](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/Head-in-a-Jar-Foundry-0.8.6-rc.1.zip)
+**[Download 0.8.6](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6)** · [Ready-to-play profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6/head-in-a-jar-0.8.6.mrpack) · [Mod JAR](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6/head-in-a-jar-0.8.6.jar) · [Optional Foundry textures](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6/Head-in-a-Jar-Foundry-0.8.6.zip)
 
 *All employees are entitled to a demonstration before signing. Watching the demonstration does not constitute consent. The button still does.*
 
 **Since [0.8.5 · Orientation Day](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5)** · Minecraft Java 1.21.1 · English and Brazilian Portuguese
 
-You can now **hold <kbd>W</kbd> over any of the mod’s 190 items** to see how it works. Follow a part back to its recipe, try on a jar before surgery, or ask a miniature pig to demonstrate the terms of its employment. The handbook is optional.
+Hover over any of the mod’s **190 items** in your inventory and hold <kbd>W</kbd> to see how it works. Follow a part back to its recipe, try on a jar before surgery, or ask a miniature pig to demonstrate the terms of its employment. The handbook is optional.
 
 [First steps](#first-steps) · [Jar fitting](#try-on-a-jar) · [Field Offices](#field-office-training) · [Mecha](#from-the-gantry-to-the-cockpit) · [Fixes](#workshop-and-camera-fixes) · [Updating](#updating-an-existing-world)
+
+### Back in the workshop
+
+The Separation Chair has a little panel that tells you what to put in next. The Saline Mixer shows what’s in the tank and where the bottle goes. The Injection Rig blinks at you. Maintenance says it’s supposed to do that.
+
+| Separation Chair | Saline Mixer |
+| --- | --- |
+| ![The powered chair asks for a Life Support Jar in the first slot.](docs/images/paid-training/chair.png) | ![A batch of saline in the mixer with a bottle prompt below the gauges.](docs/images/paid-training/saline-mixer.png) |
+
+If you tried [the release candidate](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.6-rc.1), here’s what changed for the full release.
+
+- **Twelve machine screens** have new panels and moving parts. Watch the printer nozzle travel, follow a batch through the mixer or check blade wear before sitting down.
+- **The Workshop sound mix** updates 579 sound events. Listen for the chair latch, the cut and the splash. The Gantry welds and the Hopper’s landings have their own weight. DOLORES kept her voice in English and Brazilian Portuguese. [Sound credits](src/main/resources/META-INF/WORKSHOP-SOUNDS.txt)
+- **All 190 item lessons and eight tours** got a second look in both languages. Longer translations stay on screen longer. The pig stops short of the clock, the cow walks on the treadmill and the jar climbs onto the dock. A new set of shortcuts ties parts back to the machines that use them.
+- **The Gantry tour keeps going after assembly.** See where the pilot goes and how to climb back out. The Personnel department would like you to practice both.
 
 ### Ponder comes with the mod
 
@@ -22,7 +37,7 @@ Hover over a **Separation Chair** in your inventory and hold the key shown in it
 
 - **Follow a process.** Each item opens its own lesson. Use the arrows to follow three to six chapters. Hover over the chapter count for the route, or click the timeline to replay a step.
 - **Follow a part.** Related items at the top right change with the chapter. Nine departments on the left let you browse by subject. The longer lists now fit on smaller screens.
-- **Check the recipe.** Where available, the drawer shows the opening item’s crafting grid. It uses the shaped or shapeless recipe from your world, including data pack changes. It replaces the demonstration grid while open. Press <kbd>Esc</kbd> to close Ponder.
+- **Check the recipe.** Click **Recipe** when available to see how to craft the item that started the lesson. The drawer replaces the demonstration grid and shows your world’s shaped or shapeless recipe, including data pack changes. Press <kbd>Esc</kbd> to close Ponder.
 
 <details>
 <summary><strong>All eight guided demonstrations and where to find them</strong></summary>
@@ -38,7 +53,7 @@ Start on the item in the left column and follow the chapter arrows.
 | Staff Lanyard | Hire a pig, mark two barrels and watch it deliver a stack. |
 | Clipboard | Print and post Job Cards for Sorting, Farming, Survey and Security. Contract Sorting uses a copper golem from Vanilla Backport. |
 | Syringe | Take a cow sample through the Centrifuge, Sequencer, Splicer and Injection Rig. Enjoy your new ability to eat grass. |
-| Assembly Gantry | Supply power, fit a Hopper Frame and Hydraulic Legs, then assemble the mech. |
+| Assembly Gantry | Supply power, fit a Hopper Frame and Hydraulic Legs, then assemble, board and leave the Hopper. |
 
 The pig now turns, walks and stops at each barrel. The Spider Walker changes surfaces, the Mixer shows its power source and the Tesla Nodes show the transfer arc. Captions have room to fade between steps.
 
@@ -46,7 +61,7 @@ The pig now turns, walks and stops at each barrel. The Spider Walker changes sur
 
 ### First steps
 
-1. Mix **one iron ingot, one bone meal and one coal or charcoal** in your inventory to make **Surgical Steel Blend**. Both handbook editions show this hint. In Survival, look for it on an iron ingot until you learn the chair recipe.
+1. Mix **one iron ingot, one bone meal and one coal or charcoal** in your inventory to make **Surgical Steel Blend**. Hover over either edition of the handbook to see the recipe. In Survival, the same hint appears on iron ingots until you unlock the chair recipe.
 2. Smelt the blend. Take the steel out of the furnace, open a crafting table, show **all recipes** and search **27-B**. One search now finds the chair and all six parts. You’ll need two Servos for the chair and a third for the Collar Cam.
 3. Open Minecraft’s Advancements screen with <kbd>L</kbd> by default and select **Orientation Day**. **Shift-click a goal to bookmark it.** Reopen the tab to center it, or Shift-click it again to clear the bookmark.
 
@@ -132,19 +147,19 @@ Ponder shows where the parts go. The **Assembly Gantry** itself now tells you wh
 <summary><strong>Research, payroll, controls and artwork</strong></summary>
 
 - The DNA Sequencer clears unfinished calls when the specimen or strand changes. It respects an inventory key rebound to a DNA letter. Auto shows **Reading** only while progressing. Gene Splicer selections, stability and mutation labels fit their panels.
-- After a manual DNA read and assembling or boarding a mech, hover over an empty Torso slot for the Bio-Integration Port hint. The port trades 20% of battery capacity for one extra serum slot. The Gantry also checks saved serums.
+- Once you’ve read DNA by hand and either assembled or boarded a mech, hover over an empty Torso slot for the Bio-Integration Port hint. The port trades 20% of battery capacity for one extra serum slot. The Gantry also checks saved serums.
 - Time Clock stack changes now save. Shift-clicking and double-click collection respect inactive racks and hidden wage drawers.
 - Changing forms clears stale wheel and tipped-jar poses. Reinstalled Wheels wait for you to engage drive. Leaving a world clears captured swap frames, charge indicators, link warnings and held pilot controls.
 - The link display leaves room for translated labels, carried-head status and missed-input warnings. The warning border stays steady in photosensitive mode.
 - Resting machines draw a face at a block seam only once. The jar mouth stays open when a host lifts the lid. Other fixes cover the chair’s scanner, treadmill needle, Turret Pedestal turntable, mecha lights and module mounts.
-- **18 built-in texture changes** bring ivory enamel, darker steel, copper fittings and clearer glass to the workshop. Stealth Field has its own inventory icon. The separate **Foundry** resource pack changes **650 of 720** mod sheets compared with 0.8.5, including those 18. It keeps vanilla textures intact and leaves the tagged Ghast Tear visible. To use it, put the Foundry ZIP in `resourcepacks` and enable it under **Options → Resource Packs**.
+- **18 built-in texture changes** bring ivory enamel, darker steel, copper fittings and clearer glass to the workshop. Stealth Field has its own inventory icon. The separate **Foundry** resource pack changes **632 of 732** mod textures compared with the 0.8.6 JAR. It preserves the other 100 textures and all 17 animation files. It keeps vanilla textures intact and leaves the tagged Ghast Tear visible. To use it, put the Foundry ZIP in `resourcepacks` and enable it under **Options → Resource Packs**.
 - Both handbook languages now cover all eight demonstrations and the route back from an ingredient. The Propeller guide lists the correct three iron ingots.
 
 </details>
 
 ### Updating an existing world
 
-**This is a prerelease.** The [profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6-rc.1/head-in-a-jar-0.8.6-rc.1.mrpack) uses NeoForge 21.1.262 and GeckoLib 4.9.3. The [stable download](https://github.com/CoolFreeze23/head-in-a-jar/releases/tag/v0.8.5) is still 0.8.5.
+The [profile](https://github.com/CoolFreeze23/head-in-a-jar/releases/download/v0.8.6/head-in-a-jar-0.8.6.mrpack) uses NeoForge 21.1.262 and GeckoLib 4.9.3. Import it in a compatible launcher, or add the JAR to an existing profile.
 
 - Use **Minecraft Java 1.21.1**, **Java 21**, **NeoForge 21.1.206 or newer** for 1.21.1 and **GeckoLib 4.9.3 or later in the 4.x series**. The previous NeoForge minimum was 21.1.200.
 - The mod includes **Ponder 1.0.82** and **Flywheel 1.0.6**. No separate Create, Ponder or Flywheel install is required. JEI and Patchouli remain optional.
@@ -154,9 +169,9 @@ Ponder shows where the parts go. The **Assembly Gantry** itself now tells you wh
 <details>
 <summary><strong>What we tested</strong></summary>
 
-The release candidate passed all 1,612 required GameTests on NeoForge 21.1.262 with Create absent. The client on the matching preview build resolved 190 items to 659 chapter entries across 198 timelines. It checked all 911 captions for overlapping text boxes and replayed 51 movement scenes. We also followed the chair recipe to the Servo and back in game.
+The 0.8.6 build passed all 1,615 required GameTests on NeoForge 21.1.262 without Create. The in-game Ponder scan resolved 190 items to 667 chapter entries across 198 timelines. We checked all 913 captions for overlapping text boxes, replayed 51 movement scenes and followed the chair recipe to the Servo and back.
 
-The art checks covered 13,121 block states, 826 animation clips and both texture sets. Some moving surfaces still meet briefly during a Bulwark lift and on both Redundancy Packages. We haven’t confirmed visible flicker there. Foundry was checked offline. The gameplay clips use prepared scenes and supplies.
+The release candidate’s earlier art checks covered 13,121 block states, 826 animation clips and both texture sets. Some moving surfaces still meet briefly during a Bulwark lift and on both Redundancy Packages. We haven’t confirmed visible flicker there. Foundry was checked offline. The gameplay clips use prepared scenes and supplies.
 
 </details>
 
@@ -167,7 +182,7 @@ The art checks covered 13,121 block states, 826 animation clips and both texture
 - **Start with one ingot.** Mix an iron ingot, bone meal and coal or charcoal. Smelt the blend and take the steel. At a crafting table, show all recipes and search **27-B**. Clear the search between parts. The new advancement tabs guide you from the chair to your first module, a payroll and a laboratory. The handbook is optional.
 - **Visit a closed branch.** Look for an amber jar sign in new Overworld terrain or ask a master cartographer for a map. A Field Office has four amethyst shards. A Returns Kiosk has two slimeballs. Check the barrel, brush the gravel and press the button to hear DORIS. File twelve Personnel Records for the Receivers’ Copy.
 - **Get the paperwork right.** The chair checks your supplies and shows the optional Suture Kit. Read the terms, then hold Sign for two seconds. Let go early and the terms return. If you lose the handbook before making steel, DOLORES can remind you how to replace it.
-- **Bring the right bottle.** The recipe book fills Cranial Saline with water and leaves other potions alone. The Galvanic Pile tells you to split the stack before it takes everything that fits. The DNA Sequencer keeps its instructions inside the panel.
+- **Bring the right bottle.** The recipe book selects water bottles for Cranial Saline and leaves other potions alone. The Galvanic Pile tells you to split the stack before it takes everything that fits. The DNA Sequencer keeps its instructions inside the panel.
 - **Take your head to work.** The Head Satchel shows your placement controls. A carried swap looks for a clear landing beside the body. Full-size and reduced jars have revised fittings, including the creeper’s collar and the enderman’s harness.
 - **Updating from 0.8.4?** Back up the world and update both the server and all clients. Explore new chunks with structures enabled to find branches. Existing discoveries stay unlocked. You can still complete the operation in a world without structures.
 
@@ -225,18 +240,15 @@ This stable release includes all four Closed Branches previews below. See the [f
 
 ## 0.8.4 · The Copper Workforce (2026-12-06)
 
-The company has taken on the copper golem. Nobody asked the copper golem. With Vanilla Backport installed, a copper
-golem you built can be hired to sort the post from its own copper chest for one copper nugget a day, rust-proofed with
-honeycomb (that is the whole benefits package), and, when it goes fully green, retired as a statue that keeps its file
-and asks about its pension. The union has noticed the golems that work for nothing, the wellness programme runs on
-lightning, and a statue by the Time Clock now sets the mood of the week. A hired golem is easy to tell from a wild one:
-it wears the lanyard, a Hard Hat with a hole for its antenna, and the tired eyes of its age. Some of it needs no other
-mod at all: the Uniform Allowance and three new Safety Placard notices.
+The company has taken on the copper golem. Nobody asked the copper golem.
 
-Three more things came out of the same budget meeting, and none needs another mod: every host now wears its jar in a
-fitting made for its body; the Downsizing Tank wrings a jarred head, yours included, down to 60%, for the small staff
-who were carrying a jar bigger than they are; and every head is now its true size in its jar, the big ones in an
-Overflow Bell at no cost to the company, and the machines that employ them rebuilt around them.
+**With Vanilla Backport**, hire a copper golem you built to sort mail from its own copper chest for one copper nugget a day. Honeycomb prevents rust. That’s the entire benefits package. A fully green golem can retire as a statue that keeps its file and asks about its pension.
+
+Look for the lanyard, the Hard Hat with an antenna hole and the tired eyes. The union has noticed the golems that work for nothing. The wellness programme runs on lightning, and a statue beside the Time Clock sets the mood for the week.
+
+**With Head in a Jar alone**, you get the Uniform Allowance and three new Safety Placard notices.
+
+The same budget meeting approved three more changes for everyone. Each host gets a fitting made for its body. The Downsizing Tank shrinks a jarred head, yours included, to 60% of its original size. Heads appear at their actual size, with Overflow Bells for larger heads and roomier machines to employ them. The company pays for none of the bells.
 
 <img src="docs/images/hero.gif" width="560" alt="Golden hour, the sun low over a Mailroom: hired copper golems in lanyards and yellow Hard Hats, from copper to green, carry the post between their copper desks and a row of chests, the lids opening as they lean in; a green golem statue sits by the Time Clock on the right">
 
@@ -580,15 +592,9 @@ Overflow Bell at no cost to the company, and the machines that employ them rebui
 
 #### Updating
 
-- 0.8.3 worlds open with nothing lost, with or without Vanilla Backport; a giant's head from one is drawn reduced on
-  intake, "before records began". A 0.8.4 game can join a 0.8.3 server, as long as both have Vanilla Backport or
-  neither does; there it plays as 0.8.3 does, though it still draws what your game draws by itself: the host fittings,
-  heads 1:1 and their Overflow Bells, the jars on a shelf, and a hired copper golem's lanyard and tired eyes. A held head's bell and intake lines, and the intake band on its icon, need a 0.8.4
-  server. It also sits where 0.8.3 seats a rider, below the fitting it draws: in first person on a fitted horse or
-  ghast you see the inside of the yoke or the Lookout Neck. A 0.8.3 game cannot join a 0.8.4 server: it stops at
-  "Connection Lost" (the server has three new items, Noggin & Sons Scrip, the Long Service Certificate and the Reduced
-  Jar; a new machine, the Downsizing Tank, with its screen; two new kinds of item data, a retiree's file and the
-  Mascot's; and a new sound, Filing Instinct's tink). Update both.
+- Worlds from 0.8.3 keep their contents with or without Vanilla Backport. A giant’s head from an old world appears reduced on intake, “before records began”. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.4 client, 0.8.3 server.** You can connect. The client shows host fittings, full-size heads and Overflow Bells, jars on shelves and a hired copper golem’s lanyard and tired eyes. A held head’s bell and intake lines and the intake band on its icon need a 0.8.4 server. The old server seats you below the fitting, so in first person you can see inside a horse’s yoke or a ghast’s Lookout Neck.
+- **0.8.3 client, 0.8.4 server.** You get “Connection Lost”. The server adds Noggin & Sons Scrip, the Long Service Certificate, the Reduced Jar, the Downsizing Tank and its screen, item data for retirees and the Mascot, and Filing Instinct’s tink. Update both sides.
 - Old Cerebral Arrays and Employee Mounts keep every head where it was seated, a bell in any seat included. Where the
   bigger model has no room, it is drawn through the blocks in its way; nothing breaks or drops. The bylaws apply from
   the next appointment: a new Array needs three by three clear and four high, a new Mount the block above it.
@@ -759,12 +765,11 @@ Overflow Bell at no cost to the company, and the machines that employ them rebui
 
 ## 0.8.3 · The Company Airship (2026-12-05)
 
-The company has acquired the happy ghast. Nobody told the happy ghast. With Vanilla Backport installed, a happy ghast
-can now carry a jar, haul freight for a snowball a day, cheer up a whole department from inside a jar, and be grown
-from a sad colleague's tears in a Life Support Cradle. A company ghast is easy to tell from a wild one across a
-valley: it wears the band, the lanyard and, if it has earned one, a tie. Some of it needs no other mod at all: the
-snow golem goes to work, tears remember who cried them, a fence post becomes a line manager, and the Safety Placard
-has three new notices.
+The company has acquired the happy ghast. Nobody told the happy ghast.
+
+**With Vanilla Backport**, raise a happy ghast from a sad colleague’s tears in a Life Support Cradle. It can carry a jar, haul freight for a snowball a day or cheer up an entire department from inside a jar. You can spot a company ghast across a valley by its band, lanyard and, if it’s earned one, tie.
+
+**With Head in a Jar alone**, the snow golem goes to work, tears remember who cried them, a fence post becomes a line manager and the Safety Placard gains three notices.
 
 <img src="docs/images/hero_dusk.gif" width="480" alt="Dusk over flat grassland: a row of happy ghasts in the air, from the left a privately harnessed one, then three company ghasts in their orange bands and teal lanyards (the first with a cargo net of loads under it, the middle one a Team Lead with a gold card and a navy tie), then a wild one; the sky turns red and dark, and as night comes the company ghasts&#x27; bands show thin glowing white stripes down their sides while the wild one and the harnessed one stay unlit">
 
@@ -928,12 +933,9 @@ has three new notices.
 
 #### Updating
 
-- 0.8.2 worlds open with nothing changed, with or without Vanilla Backport. A 0.8.3 game can join a 0.8.2 server, as
-  long as both have Vanilla Backport or neither does; there it plays as 0.8.2 does (the placard goes from its last
-  notice back to the first, tears carry no donor, and a hired happy ghast is no Air Freight), though it already
-  dresses that server's hired happy ghasts in the Hi-Vis Band and the lanyard. A 0.8.2 game cannot join a 0.8.3
-  server: it stops at "Connection Lost" (the server has a new block, a new kind of item data, the tears' donor, and
-  a new sound, Cloud Nine's hum). Update both.
+- Worlds from 0.8.2 still open with or without Vanilla Backport. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.3 client, 0.8.2 server.** You can connect. The placard cycles through its old notices, tears have no donor and hired happy ghasts can’t work Air Freight. Your client still shows their Hi-Vis Bands and lanyards.
+- **0.8.2 client, 0.8.3 server.** You get “Connection Lost”. The server has a new block, item data for the donor of each tear and a new sound, Cloud Nine’s hum. Update both sides.
 - Everything about the happy ghast needs Vanilla Backport, which stays optional. Without it, 0.8.3 plays as 0.8.2
   plus the snow golem's jobs, tears that carry their donor (and their paper tag), Head in the Clouds for any flier,
   the Tethered Post and the new placard notices.
@@ -1113,10 +1115,9 @@ has three new notices.
 
 ## 0.8.2 · The Heritage Department (2026-11-30)
 
-Archaeology joins the company. Brushing old ruins now turns up fossils to spin into DNA, the records of the firm
-that was here before Noggin & Sons, and sniffer eggs that hatch straight onto the payroll. Pottery sherds label your
-chests, what you put on a desk changes how its head feels, and the mecha leave a find where it lies. None of it needs
-another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Minecraft 1.21.1.
+Archaeology joins the company. Brush old ruins for fossils you can spin into DNA, records of the firm that came before Noggin & Sons and sniffer eggs that hatch straight onto the payroll.
+
+Use pottery sherds to label chests and decorate a desk to change its occupant’s mood. Mecha leave finds where they lie. Minecraft 1.21.1 includes archaeology, sherds, decorated pots and sniffer eggs. No extra mod is required.
 
 <img src="docs/images/fossil_brush.gif" width="480" alt="First person in a dug-open trail ruin: a brush works at a block of suspicious gravel among the ruin&#x27;s gravel and terracotta until it turns to plain gravel and two things pop out on top, a pottery sherd and a Fossilised Sample; the label over it reads Fossilised Sample, Sample (Unknown). Estimated age: before the company. Found at: Trail Ruins">
 
@@ -1223,11 +1224,9 @@ another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Min
 
 #### Updating
 
-- 0.8.1 worlds load with nothing changed, with or without Vanilla Backport. A 0.8.2 game can join a 0.8.1 server, as
-  long as both have Vanilla Backport or neither does; there it plays as 0.8.1 does: a sherd opens a Drop-Off as it
-  always did, heads do not look at their photos, and the Scoop and the Drill still dig suspicious blocks, finds and
-  all. A 0.8.1 game cannot join a 0.8.2 server: it stops at "Connection Lost" (the server has new items, and a new
-  creature: the Mirror Image's decoy). Update both.
+- Worlds from 0.8.1 still load with or without Vanilla Backport. For multiplayer, install Vanilla Backport on both sides or leave it off both.
+- **0.8.2 client, 0.8.1 server.** You can connect. A sherd still opens a Drop-Off, heads ignore photos, and the Scoop and Drill still dig up suspicious blocks, finds and all.
+- **0.8.1 client, 0.8.2 server.** You get “Connection Lost”. The server has new items and a new creature, the Mirror Image’s decoy. Update both sides.
 - Archaeology works without Vanilla Backport. Only Desk Dressing's firefly bush, open eyeblossom, cinnabar and sulfur
   need it.
 
@@ -1362,8 +1361,7 @@ another mod: archaeology, sherds, decorated pots and sniffer eggs are all in Min
 
 ## 0.8.1 · The Sniffer Division (2026-11-29)
 
-The sniffer goes to work. Ride one as a host, hire one to dig for seeds, put its head on a turret or the Board. None of
-it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all in Minecraft 1.21.1.
+The sniffer goes to work. Ride one as a host, hire one to dig for seeds or give its head a place on a turret or the Board. Minecraft 1.21.1 already includes sniffers, their eggs, torchflowers and pitchers. No extra mod is required.
 
 #### New
 
@@ -1409,9 +1407,7 @@ it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all i
 
 #### Updating
 
-- 0.8.0 worlds load with nothing changed. A 0.8.1 game and a 0.8.0 server can join each other either way, as long as
-  both have Vanilla Backport or neither does. On a mixed pair the sniffer host's Dig and Scent and the Survey job only
-  work when both are 0.8.1, so update both.
+- Worlds from 0.8.0 still load. Clients and servers on 0.8.0 and 0.8.1 can connect in either direction if both have Vanilla Backport or both omit it. **Dig**, **Scent** and the **Survey** job require 0.8.1 on both sides.
 
 <details><summary>Full details</summary>
 
@@ -1480,9 +1476,7 @@ it needs another mod: the sniffer, its eggs, torchflowers and pitchers are all i
 
 ## 0.8.0 · The Supplier Contract (2026-11-28)
 
-Head in a Jar now works with Vanilla Backport, which brings the newer Minecraft creatures to 1.21.1. Head Office calls
-it "the supplier". It is optional: without it nothing changes, and with it every new creature gets its proper file
-instead of being treated as a generic one.
+Vanilla Backport brings creatures from newer Minecraft versions to 1.21.1. Head Office calls this optional mod “the supplier”. Install it to give each new arrival a file of its own.
 
 <img src="docs/images/new_arrivals_jars.png" width="560" alt="Eight Life Support Jars on grass, each with a new creature's head floating in green saline: a creaking's bark head with orange eyes, a copper golem's head with its antenna, a nautilus and a zombie nautilus with their tentacles, a camel husk's head and neck, a parched skull, a happy ghast's smiling face in an Executive jar and a whole sulfur cube in a Reinforced jar">
 
@@ -1521,9 +1515,7 @@ instead of being treated as a generic one.
 
 #### Updating
 
-- Without Vanilla Backport the game plays as 0.7.2, and 0.7.2 worlds load with nothing changed. A 0.8.0 game and a
-  0.7.2 server can join each other either way, as long as both have Vanilla Backport or neither does: Vanilla Backport
-  turns away a game or server without it.
+- Worlds from 0.7.2 still load. Without Vanilla Backport, gameplay stays the same as in 0.7.2. Clients and servers on 0.7.2 and 0.8.0 can connect in either direction if both have Vanilla Backport or both omit it.
 - Vanilla Backport 1.2.2 (with its Platform library) is the version tested. It is never required.
 
 <details><summary>Full details</summary>
@@ -1577,8 +1569,7 @@ instead of being treated as a generic one.
 
 ## 0.7.2 · The moments (2026-11-22)
 
-Your staff now have careers. They earn grades by working, get promoted to the Board in a short ceremony, file
-grievances when they are neglected, and go on strike when a whole site is.
+Staff earn promotions by completing tasks and attending a Performance Review. They can join the Board in a short ceremony, file grievances over neglect and go on strike when it affects the whole site.
 
 #### New
 
@@ -1609,7 +1600,7 @@ grievances when they are neglected, and go on strike when a whole site is.
 
   <img src="docs/images/spider_walker_legs.gif" width="420" alt="Side by side, the same Spider Walker run before (left) and after (right): it walks up to a stone wall, climbs its face and over the top, and goes down a flight of stone steps onto a stone floor; on the left the legs swing in a fixed rhythm whatever is under them, on the right each foot reaches for the block beneath it, the legs fold up the wall and step down the stairs one by one">
 
-- **This page in Brazilian Portuguese:** [README.pt-BR.md](README.pt-BR.md).
+- The project README is now [available in Brazilian Portuguese](README.pt-BR.md).
 - Seven advancements, five memos, three handbook entries and two Safety Placard notices ("STRIKES WILL BE MET WITH
   CAKE", "CAKE RESOLVES MOST GRIEVANCES").
 
@@ -1629,8 +1620,7 @@ grievances when they are neglected, and go on strike when a whole site is.
 #### Updating
 
 - A 0.7.2 game can join a 0.7.1 server; a 0.7.1 game cannot join a 0.7.2 server. Update both.
-- Staff hired before 0.7.2 start as Interns with the tasks they have done, so a long-serving worker may be "Review
-  due" on day one.
+- Staff hired before 0.7.2 start as Interns and keep their completed tasks. A long-serving employee may show “Review due” on day one.
 
 <details><summary>Full details</summary>
 
@@ -1709,8 +1699,7 @@ grievances when they are neglected, and go on strike when a whole site is.
 
 ## 0.7.1 · Secondment (2026-11-21)
 
-Put a jarred head on a headless body with the Secondment Collar, and the head drives the body as a member of your
-staff: the head brings the skills, the body brings the hardware.
+Fit a Secondment Collar to a headless body, then attach a Jarred Head. The new employee brings the head’s skills to work in the borrowed body.
 
 #### New
 
@@ -1791,8 +1780,7 @@ staff: the head brings the skills, the body brings the hardware.
 
 ## 0.7.0 · The workforce (2026-11-21)
 
-Hire living creatures as staff. Give them a Time Clock, a job on a card and a shift, and they haul, sort, farm and
-keep watch on your site while you do something else.
+Hire a living creature with a Staff Lanyard. Give it a Time Clock, a Job Card and a shift, and it can haul, sort, farm or keep watch while you’re away.
 
 <img src="docs/images/dusk_queue.gif" width="600" alt="Six lanyarded zombies at dusk leave their ring round the Time Clock, queue in front of it and step up one at a time to punch in, each walking off with its card; then, close up, a late zombie's card goes into the slot and the lever is pulled">
 
@@ -1833,7 +1821,7 @@ keep watch on your site while you do something else.
 
 #### Updating
 
-- Worlds from 0.6.3 load as they are.
+- You can open existing 0.6.3 worlds in 0.7.0.
 - A 0.7.0 game can join a 0.6.3 server; a 0.6.3 game cannot join a 0.7.0 server. Update both.
 
 <details><summary>Full details</summary>
@@ -1910,8 +1898,7 @@ keep watch on your site while you do something else.
 
 ## 0.6.3 · Bodies at work (2026-11-21)
 
-Every headless body now has a trick of its own, a chicken sawn without a jar runs about as chickens do, and a
-headless body can walk a Treadmill to make power for your machines.
+Every headless body has a trick of its own. Put one on a Treadmill to power your machines. Saw a chicken without a jar and you’ll have to catch it first.
 
 <img src="docs/images/company_gym.gif" width="600" alt="The company gym: a headless cow, chicken, horse and spider walk in place on Treadmills in a row against a brick wall, under two Safety Placards showing &quot;A HEALTHY BODY IS A PRODUCTIVE BODY&quot;">
 
@@ -1966,7 +1953,7 @@ headless body can walk a Treadmill to make power for your machines.
 
 **The headless chicken**
 - It never runs more than 12 blocks out, and runs round ponds and pits.
-- Riding it, a lead or a Treadmill stops it. The server value `bodies.headlessChicken` turns it off.
+- Ride the chicken, attach a lead or put it on a Treadmill to stop it running. The server setting `bodies.headlessChicken` turns this behaviour off.
 - A chicken host from an older world runs round where it stands.
 - Watching one run for 10 seconds earns a hidden advancement.
 
@@ -1984,9 +1971,7 @@ headless body can walk a Treadmill to make power for your machines.
 
 ## 0.6.2 · DNA for every mob (2026-11-16)
 
-Every natural vanilla creature now carries a gene you can sample and splice. The Gene Splicer is sorted by
-department, the DNA Sequencer keeps a Staff Directory of every creature, and the Body Printer can print a host from a
-sample.
+Every naturally occurring vanilla creature carries a gene. Browse the Gene Splicer by department, track creatures in the DNA Sequencer’s Staff Directory or use a sample to print a host in the Body Printer.
 
 <img src="docs/images/cow_gene.gif" width="600" alt="A Syringe jabbed into a cow: the toast &quot;Advancement Made! An Apology to the Cow&quot; and DOLORES's memo &quot;Following a review, the cow has been found to carry genes after all. HR apologises to the cow.&quot;; the sample spins in a Centrifuge and a DNA Sequencer reads its fraction of Ruminant Gut">
 
@@ -2030,7 +2015,7 @@ sample.
 #### Updating
 
 - Client and server must both be on 0.6.2.
-- Going back to 0.6.1 drops the new genes from serums and bodies and empties a Body Printer's Template slot.
+- **Before downgrading**, back up the world. Opening it in 0.6.1 strips the new genes from serums and bodies and empties the Body Printer’s Template slot.
 
 <details><summary>Full details</summary>
 
@@ -2084,8 +2069,7 @@ sample.
 
 ## 0.6.1 · Heads at work (2026-11-16)
 
-Placed heads go to work. Ring one and it talks; give it lunch and it does a desk job. Any head can keep watch from a
-Turret Pedestal, and every head gives a little blood once a day.
+Ring a head’s bell to hear it talk. Give it lunch to start a desk job. Any head can keep watch from a Turret Pedestal, and every head can give a little blood once a day.
 
 <img src="docs/images/heads_rung.gif" width="600" alt="Walking along a row of placed heads on a stone ledge and ringing each with an empty hand: a chicken, a cow, a creeper, a blaze and a ghast in turn say a line over the jar (&quot;Moo. Is there a canteen?&quot;, the ghast &quot;Ooooooh. It is a snug fit.&quot;), and Jade gives each one's title: Timekeeper, Canteen Supervisor, Demolition (Probationary), Heating, Grief Counsellor">
 
@@ -2124,8 +2108,7 @@ Turret Pedestal, and every head gives a little blood once a day.
 
 #### Updating
 
-- Worlds from 0.6.0 load as they are. A trophy head does nothing new until it is fed or rung, except that a Leech
-  Jar beside it now draws it once a day.
+- Worlds from 0.6.0 still load. Trophy heads wait for you to ring the bell or serve lunch. A nearby Leech Jar can draw a sample once a day even before then.
 - A 0.6.1 game can join a 0.6.0 server; a 0.6.0 game cannot join a 0.6.1 server (new sounds). Update both.
 
 <details><summary>Full details</summary>
@@ -2207,8 +2190,7 @@ Turret Pedestal, and every head gives a little blood once a day.
 
 ## 0.6.0 · Foundations (2026-11-15)
 
-The Surgical Saw now says why it will not cut, every creature's head shows in its jar, and every creature the company
-touches gets a staff file. Heads can be put on the payroll and wear the company's badge.
+The Surgical Saw explains why it refuses a cut. Jars show the heads inside, and first contact with a creature opens a staff file. Put a head on the payroll and it wears the company badge.
 
 <img src="docs/images/cerebral_array.gif" width="600" alt="A Cerebral Array with its rack of nine heads (a pig's and a creeper's among them) in their small jars, the gavel on top lifting and dropping">
 
@@ -2253,7 +2235,7 @@ touches gets a staff file. Heads can be put on the payroll and wear the company'
 
 #### Updating
 
-- Worlds from 0.5.4 load as they are. Heads in them appear in jars that looked empty.
+- Worlds from 0.5.4 still load. Jars that looked empty now show the heads they already held.
 - A 0.6.0 game can join a 0.5.4 server; a 0.5.4 game cannot join a 0.6.0 server. Update both.
 
 <details><summary>Full details</summary>
@@ -2322,8 +2304,7 @@ touches gets a staff file. Heads can be put on the payroll and wear the company'
 
 ## 0.5.4 · Corrections to the minutes (2026-11-15)
 
-A small release of corrections. The Board can now vote a motion down, the wrong sampling tool names the right one,
-and a mecha's Hemo-Syringe keeps the same rules as the hand syringes.
+The Board can vote a motion down. Pick the wrong sampling tool and the game names the one you need. A mecha’s Hemo-Syringe follows the same rules as a hand syringe.
 
 #### Fixed
 
@@ -2342,7 +2323,7 @@ and a mecha's Hemo-Syringe keeps the same rules as the hand syringes.
 
 #### Updating
 
-- 0.5.4 changes no saved data and nothing that passes between game and server.
+- Version 0.5.4 leaves the save format and the client–server protocol unchanged.
 
 <details><summary>Full details</summary>
 
@@ -2363,8 +2344,7 @@ and a mecha's Hemo-Syringe keeps the same rules as the hand syringes.
 
 ## 0.5.3 · Dents from every side (2026-11-15)
 
-Damaged machines show their dents from every side, the Assembly Gantry's arm welds each part as it lands, and the
-jar's screen gets out of your way.
+Dents show from every side of a damaged machine. The Assembly Gantry welds each part as it lands, and the jar’s gauges leave more of your view clear.
 
 <img src="docs/images/gantry_build.gif" width="600" alt="From the front-right, a Bulwark unfolds itself on the Assembly Gantry's turntable while the Gantry's arm reaches in to weld each part home; the turntable turns it round and it stands finished">
 
@@ -2396,7 +2376,7 @@ jar's screen gets out of your way.
 #### Updating
 
 - Worlds from 0.5.2 load as they are.
-- 0.5.2 and 0.5.3 connect to each other, either way round.
+- Clients and servers on 0.5.2 and 0.5.3 can connect in either direction.
 
 <details><summary>Full details</summary>
 
@@ -2440,8 +2420,7 @@ jar's screen gets out of your way.
 
 ## 0.5.2 · Bolder dents (2026-11-15)
 
-Dents read plainly on every mecha and now on the Utility Shells too, the Gantry's arm is finished, and the Surgical
-Saw gives you a fair chance to stop at half health.
+Dents are easier to spot on every mecha, and Utility Shells dent too. The Gantry arm is complete. The Surgical Saw gives you a chance to stop at half health.
 
 #### Changed
 
@@ -2472,7 +2451,7 @@ Saw gives you a fair chance to stop at half health.
 #### Updating
 
 - Worlds from 0.5.1 load as they are.
-- 0.5.1 and 0.5.2 still connect to each other, either way round; a 0.5.1 game sees the shells clean.
+- Clients and servers on 0.5.1 and 0.5.2 can connect in either direction. Players on 0.5.1 see shells without dents.
 
 <details><summary>Full details</summary>
 
@@ -2522,8 +2501,7 @@ Saw gives you a fair chance to stop at half health.
 
 ## 0.5.1 · Wear and tear (2026-11-14)
 
-A damaged mecha now shows where it was hit and limps when it is nearly wrecked, the Assembly Gantry reaches the tall
-frames, and one rule decides who may pick up another player.
+A damaged mecha shows which side took the most hits. When it’s close to wrecked, it limps on that side. The Assembly Gantry can reach tall frames, and one rule now covers who can pick up another player.
 
 <img src="docs/images/limp.gif" width="600" alt="From the front, a Bulwark dented along its left flank limps towards you, its left boot dragging and its left arm hanging">
 
@@ -2556,8 +2534,7 @@ frames, and one rule decides who may pick up another player.
 #### Updating
 
 - Worlds from 0.5.0 load as they are.
-- Client and server must both be on 0.5.1. A 0.5.0 game and a 0.5.1 server (or the other way round) decline to
-  connect, the disconnect screen naming Head in a Jar's channels as the mismatch.
+- Use **0.5.1 on both client and server**. Connecting to 0.5.0 in either direction fails. The disconnect screen identifies Head in a Jar’s channels as the mismatch.
 
 <details><summary>Full details</summary>
 
@@ -2598,9 +2575,7 @@ frames, and one rule decides who may pick up another player.
 
 ## 0.5.0 · The mecha line (2026-11-14)
 
-All eight mecha frames, the three Utility Shells and the Assembly Gantry are rebuilt and fully animated. Every sound
-has a subtitle, DOLORES pages you when something important happens, and the screen and the handbook say what is going
-on.
+All eight mecha frames, the three Utility Shells and the Assembly Gantry have new models and animations. Listen for a page from DOLORES, turn on subtitles for any sound or check the handbook for instructions.
 
 <img src="docs/images/mecha_row.png" width="600" alt="All eleven standing on the grass in three ranks, fronts to the camera: at the back the Executive, Colossus and Wheelhouse; in the middle the Kite, Skitter, Chimera and Bulwark; in front the Spider Walker, Rover, Lunk and Hopper">
 
@@ -2694,8 +2669,7 @@ on.
 
 #### Updating
 
-- Worlds from 0.4.0 load as they are. Goggles left in the old Curios head slot come back to your inventory, Ender
-  Chest or feet.
+- Worlds from 0.4.0 still load. If you left goggles in the old Curios head slot, check your inventory, your Ender Chest and the ground at your feet.
 - Client and server must both be on 0.5.0.
 
 <details><summary>Full details</summary>
@@ -2787,8 +2761,7 @@ on.
 
 ## 0.4.0 · The machines (2026-11-12)
 
-All twenty-two company machines are rebuilt as working machines: their parts move when they work, each has its own
-sounds, and a lamp on its front says what it is doing. Most now stand two blocks tall.
+All 22 company machines have moving parts, distinct sounds and a front lamp that shows their status. Most now stand two blocks tall.
 
 <img src="docs/images/machine_row.png" width="600" alt="The company machines standing in a row by day, the Separation Chair nearest, the rest running away into the distance">
 
@@ -2828,8 +2801,7 @@ sounds, and a lamp on its front says what it is doing. Most now stand two blocks
 
 #### Updating
 
-- Worlds from 0.3.0 load as they are. A machine placed under a block keeps working at one block tall and takes its
-  upper half within two seconds of the block above being cleared.
+- Worlds from 0.3.0 still load. A machine with a block directly above it keeps working at its old height. Clear that space and the top half appears within two seconds.
 - Bodies already in a Body Locker go to anyone, as before.
 
 <details><summary>Full details</summary>
@@ -2843,7 +2815,7 @@ sounds, and a lamp on its front says what it is doing. Most now stand two blocks
 
 ## 0.3.0 · Fair warning (2026-11-12)
 
-Telekinesis and the big moments are drawn properly now, and the game warns you before something costs you your head.
+A glowing line shows what you’re lifting with Telekinesis. Your jar warns you when the glass is close to breaking.
 
 <img src="docs/images/telekinesis.gif" width="600" alt="Seen from behind and to one side, a jar lifts a cow on a glowing line, swings it round in front of itself and throws it">
 
@@ -2851,8 +2823,7 @@ Telekinesis and the big moments are drawn properly now, and the game warns you b
 
 - **Telekinesis you can see.** A held creature, item or block hangs in front of the jar on a glowing line and swings
   with its weight. The ability key sets it down, attack throws it.
-- **Effects for the big moments.** Swapping between body and head, the Lacrimal Laser, the arcs between linked Tesla
-  Nodes and a guardian turret's lock beam are drawn properly now, most with their own sounds.
+- **Light and sound.** Look for new effects when you swap between head and body, fire the Lacrimal Laser or link two Tesla Nodes. A guardian turret now shows its lock beam. Most of these effects have their own sounds.
 
   <img src="docs/images/laser.gif" width="420" alt="Side on, close: a jar weeps a thin green beam onto a pig four blocks away, which flashes red; twice">
 
@@ -2907,8 +2878,7 @@ Telekinesis and the big moments are drawn properly now, and the game warns you b
 
 ## 0.2.0 · A new chair (2026-11-12)
 
-The Separation Chair is rebuilt and fully animated, its attendant DOLORES talks you through the operation, and things
-that did nothing when clicked now say why.
+DOLORES talks you through the rebuilt Separation Chair as the hood scans your head and the claw lowers it into the jar. When a click fails, the game tells you why.
 
 <img src="docs/images/operation.gif" width="600" alt="The Separation Chair at work: the barrier comes down, the hood scans the patient, the claw carries the head into the jar on the tray">
 
@@ -2939,7 +2909,7 @@ that did nothing when clicked now say why.
 
 #### Updating
 
-- Older saves load: a mecha charged above its new battery size starts full.
+- Older saves still load. If a mecha had more charge than its new battery can hold, it starts with a full battery.
 - Players in existing worlds get their handbook at their next login.
 
 <details><summary>Full details</summary>

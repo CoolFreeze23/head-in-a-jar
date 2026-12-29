@@ -6,22 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Todo hospedeiro vanilla ganha um truque com 50%% de $(l:headinajar:staffing/sync)sincronia$(/l).$(br2)$(l)Mugir$() Vaca$(br)$(l)Fuçar$() Porco$(br)$(l)Soltar lã$() Ovelha$(br)$(l)Cuspir$() Lhama$(br)$(l)Tocar sino$() Aldeão$(br)$(l)Escambo$() Piglin, uma barra de ouro",
+      "text": "Todo hospedeiro vanilla ganha um truque com 50%% de $(l:headinajar:staffing/sync)sincronia$(/l).$(br2)$(l)Mugir$() Vaca$(br)$(l)Fuçar$() Porco$(br)$(l)Soltar lã$() Ovelha$(br)$(l)Cuspir$() Lhama$(br)$(l)Tocar sino$() Aldeão$(br)$(l)Escambo$() Piglin, um lingote de ouro",
       "title": "9-T · Truques"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Aquecer$() Lavagante na lava$(br)$(l)Recolher$() Tartaruga$(br)$(l)Salto longo$() Sapo$(br)$(l)Bufar$() Gato$(br2)Veja $(l:headinajar:staffing/abilities)outras habilidades$(/l).$(br2)Sem pote, a galinha serrada corre em círculos a até 12 blocos do corte.",
+      "text": "$(l)Aquecer$() Marchador na lava$(br)$(l)Recolher$() Tartaruga$(br)$(l)Salto longo$() Sapo$(br)$(l)Bufar$() Gato$(br2)Veja $(l:headinajar:staffing/abilities)outras habilidades$(/l).$(br2)Sem pote, a galinha serrada corre em círculos a até 12 blocos do corte.",
       "title": "Outros truques"
     },
     {
       "type": "patchouli:text",
-      "text": "75%% $(k:key.headinajar.secondary).$(br2)$(l)Arrancada$() Camelo$(br)$(l)Empinar$() Cavalo, burro, mula$(br)$(l)Remendo$() Golem de ferro, uma barra de ferro$(br)$(l)Uivo$() Lobo$(br)$(l)Faro de tesouro$() Golfinho$(br2)Você paga o metal.",
+      "text": "75%% $(k:key.headinajar.secondary).$(br2)$(l)Arrancada$() Camelo$(br)$(l)Empinar$() Cavalo, burro, mula$(br)$(l)Remendo$() Golem de ferro, um lingote de ferro$(br)$(l)Uivo$() Lobo$(br)$(l)Faro de tesouro$() Golfinho$(br2)Você paga o metal.",
       "title": "Secundária"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)25%% de sincronia$()$(br)Ovelhas sofrem metade do dano de queda. Golens deixam aldeões em paz. Piglins poupam piglins.$(br2)Lavagantes andam na lava e gatos afastam phantoms como sempre.",
+      "text": "$(l)25%% de sincronia$()$(br)Ovelhas sofrem metade do dano de queda. Golens deixam aldeões em paz. Piglins poupam piglins.$(br2)Marchadores andam na lava e gatos afastam espectros como sempre.",
       "title": "Traços do corpo"
     }
   ]

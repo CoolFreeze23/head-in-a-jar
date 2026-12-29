@@ -56,16 +56,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.3, the Graduate Scheme (3.5) and Cloud Nine's supplied half (3.6), with the supplier. Rehydration Therapy in the
- * Life Support Cradle: its refusals, four stages of {@value Therapy#STAGE_TICKS} ticks and {@value Therapy#STAGE_SALINE}
- * mB each, the stage synced as {@code GhastStage}, the ghastling out of the seat on file with the hatch effect, and a
- * break mid-therapy giving the dried ghast back as it came in. <b>The delivery plan's proof</b>, in two tests on the
- * {@code site34} platform (34 x 18 x 34, grass top at helper y 5; its centre is more than 16 blocks from any other
- * test's ground, so no other test's player is in the ghastling's sight): a ghastling beside a working cow, with a
- * zombie in a Hard Hat nearer, is counted beside the cow while no player is in its sight and learns its job (grown, it
- * is hired an Associate on that job); with a player standing in its sight it is counted beside nobody. Plus visitors at
- * a head's dawn, the happy ghast's gene, the Centrifuge's dried ghast and the ghastling's half sample.
+ * These Graduate Scheme and Cloud Nine tests register only when all new arrivals are present. Rehydration Therapy
+ * has four stages of {@value Therapy#STAGE_TICKS} ticks and {@value Therapy#STAGE_SALINE} mB each.
+ * Check the synced {@code GhastStage}, hatching and interrupted treatment.
+ * <p>
+ * The centre of {@code site34} is more than 16 blocks from neighbouring test areas so another test's
+ * player cannot interrupt shadowing. A ghastling should learn from the working cow despite a closer
+ * zombie in a Hard Hat, and stop shadowing when a player comes into view.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -78,10 +78,6 @@ public class GraduateSchemeGameTests {
     @SubscribeEvent
     static void register(RegisterGameTestsEvent event) {
         if (Supplier.delivered().size() == Supplier.NEW_ARRIVALS.size()) event.register(GraduateSchemeGameTests.class);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        GriefToJoyGameTests.done(h, players);
     }
 
     private static EntityType<?> happyGhast() {
@@ -118,7 +114,7 @@ public class GraduateSchemeGameTests {
         return t.getInt("GhastStage");
     }
 
-    // --- Rehydration Therapy ---------------------------------------------------------------------------------------
+    // Rehydration Therapy
 
     /** Refused with what is wrong (no power, no saline); admitted, stage by stage, then the ghastling out of the seat, on file. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform", timeoutTicks = 100)
@@ -192,7 +188,7 @@ public class GraduateSchemeGameTests {
         });
     }
 
-    // --- shadowing: the delivery plan's proof --------------------------------------------------------------------
+    // Shadowing with and without a visible player
 
     /** A cow hired by {@code p} on a Farming card, standing still; a zombie in a Hard Hat nearer the ghastling; the ghastling on file. */
     private record Scene(Mob cow, Mob zombie, Mob ghastling) {
@@ -254,7 +250,7 @@ public class GraduateSchemeGameTests {
                 h.assertValueEqual(Grades.of(hired), Grades.ASSOCIATE, "it joins as an Associate");
                 h.assertTrue(WorkTable.of(s.ghastling()).can(WorkTable.FARMING), "it cannot do the job it learned");
                 h.assertTrue(WorkTable.of(s.ghastling()).can(WorkTable.HAULING), "it lost its own job");
-                h.assertTrue(GriefToJoyGameTests.earned(h, back, "graduate_scheme"), "Graduate Scheme");
+                h.assertTrue(TestPlayers.earned(h, back, "graduate_scheme"), "Graduate Scheme");
                 s.ghastling().discard();
                 done(h, back);
             });
@@ -287,7 +283,7 @@ public class GraduateSchemeGameTests {
         });
     }
 
-    // --- visitors, the gene, the Centrifuge ----------------------------------------------------------------------
+    // Visitors, the gene, the Centrifuge
 
     /** A ghastling within 8 that a head can see is a visitor at its dawn: +1. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")

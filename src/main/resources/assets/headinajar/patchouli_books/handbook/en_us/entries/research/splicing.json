@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Rig$() Body, 2 serums up to 3 each.$(br)$(l)By hand$() Host, 1 up to 6. Mecha, 1 per Gene Port up to 8.$(br2)Wrong blood risks rejection. Mecha are immune.$(br)Active keys$(br)$(k:key.headinajar.ability) $(k:key.headinajar.secondary)$(br)Clear with Gene Wash.",
+      "text": "$(l)Rig$() Body, 2 serums up to 3 each.$(br)$(l)By hand$() Host, 1 up to 6. Mecha, 1 per Gene Port, up to 8 each.$(br)Wrong blood risks rejection. Mecha are immune.$(br)Active keys$(br)$(k:key.headinajar.ability) $(k:key.headinajar.secondary)$(br)Clear with Gene Wash.",
       "title": "Load per serum"
     }
   ]

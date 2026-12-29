@@ -14,11 +14,9 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 /**
- * 0.8.2, the Heritage Department: what the company adds when a suspicious block is brushed out. Vanilla's
- * {@code BrushableBlockEntity.brushingCompleted} calls {@link #completed} (through {@code BrushableFindMixin}) just before
- * it drops the find, so an extra item is dropped beside the find, never in its place: the block holds one item, and that
- * stays vanilla's. The site is the archaeology loot table the block was filled from (kept by the mixin from the first
- * brush, when vanilla forgets it, and saved with the block).
+ * {@code BrushableFindMixin} retains the original archaeology loot table when brushing begins
+ * and saves it with the block. Just before vanilla drops the find, {@link #completed} uses
+ * that table to select any extra drop. The block's single item slot stays available to vanilla.
  */
 public final class Excavation {
     private Excavation() {

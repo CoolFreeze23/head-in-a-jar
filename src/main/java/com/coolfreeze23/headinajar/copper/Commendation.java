@@ -91,7 +91,7 @@ public final class Commendation {
         iron.offerFlower(true);
         Workforce.say(iron, "poppy_offer");
         HELD.put(iron, new Gift(best.getUUID(), level.getGameTime() + HOLD_TICKS));
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("offered " + best.getUUID());
+        if (HeadInAJar.TRACE) EVENTS.add("offered " + best.getUUID());
         return true;
     }
 
@@ -106,10 +106,11 @@ public final class Commendation {
                 it.remove();
                 continue;
             }
-            if (level.getGameTime() < e.getValue().at()) continue;
+            Gift gift = e.getValue();
+            if (level.getGameTime() < gift.at()) continue;
             it.remove();
             iron.offerFlower(false);
-            if (level.getEntity(e.getValue().to()) instanceof Mob golem && golem.isAlive() && Workforce.isWorker(golem) && bare(golem)
+            if (level.getEntity(gift.to()) instanceof Mob golem && golem.isAlive() && Workforce.isWorker(golem) && bare(golem)
                     && golem.distanceToSqr(iron) <= (REACH + 1) * (REACH + 1)) {
                 commend(level, iron, golem);
             }
@@ -126,7 +127,7 @@ public final class Commendation {
         UUID employer = Workforce.employer(golem);
         ServerPlayer boss = employer == null ? null : level.getServer().getPlayerList().getPlayer(employer);
         if (boss != null) boss.sendSystemMessage(Component.translatable("chat.headinajar.copper.commended", Workforce.name(golem)));
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("commended " + golem.getUUID());
+        if (HeadInAJar.TRACE) EVENTS.add("commended " + golem.getUUID());
     }
 
     /** A staff copper golem's dawn: +{@link #MORALE} while it wears its commendation. */
@@ -140,7 +141,7 @@ public final class Commendation {
         if (!(event.getEntity() instanceof Mob golem) || golem.level().isClientSide || !Copper.isGolem(golem) || !Workforce.isWorker(golem)) return;
         if (!event.getFrom().is(Items.POPPY) || event.getTo().is(Items.POPPY)) return;
         Workforce.sayNow(golem, Component.translatable("staff.headinajar.say.copper.withdrawn"));
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("withdrawn " + golem.getUUID());
+        if (HeadInAJar.TRACE) EVENTS.add("withdrawn " + golem.getUUID());
     }
 
     /**

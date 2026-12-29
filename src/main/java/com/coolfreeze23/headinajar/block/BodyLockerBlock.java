@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The Body Locker as a theatre cloakroom kiosk, two cells tall: a click checks the nearest host in, or out. */
+/** The two-block locker checks in the nearest eligible host or releases the one already inside. */
 public class BodyLockerBlock extends KitMachineBlock<BodyLockerBlockEntity> {
     public BodyLockerBlock(Properties properties) {
         super(properties, () -> ModRegistry.LOCKER_BE.get(), BodyLockerBlockEntity::new, BodyLockerBlockEntity::kitTick,
@@ -31,7 +31,7 @@ public class BodyLockerBlock extends KitMachineBlock<BodyLockerBlockEntity> {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Broken (or blown up): what it holds walks out rather than vanishing with it. */
+    /** Let the locker release or save its occupant before removing the block entity. */
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof BodyLockerBlockEntity locker) locker.releaseOnBreak();

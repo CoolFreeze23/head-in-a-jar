@@ -10,14 +10,11 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * A host creature's data file, {@code data/<ns>/headinajar/host/<name>.json}: where its neck is, a blood type (unused,
- * below), how fast it decays, and what a jar gets from piloting it at each sync level (attributes at 0%, traits at 25%,
- * a primary ability at 50%, a secondary at 75%, +10% stats at 100%). A creature with no file is still a host with no
- * extras.
- * <p>
- * {@code blood} is read and kept, but nothing uses it: a creature's blood type comes only from the entity tags
- * {@code headinajar:blood/<type>} ({@link com.coolfreeze23.headinajar.genetics.BloodType#of}). The field is kept so the
- * file format stays as it was; changing it in a host file changes nothing.
+ * Loads neck offsets, decay and sync bonuses from {@code data/<ns>/headinajar/host/<name>.json}. Hosts without
+ * a file get no extras. Traits unlock at 25%, abilities at 50% and 75%, and the stat bonus at full sync.
+ *
+ * <p>Keep {@code blood} for file compatibility. {@link com.coolfreeze23.headinajar.genetics.BloodType#of}
+ * reads the actual type from {@code headinajar:blood/<type>} entity tags.
  */
 public record HostDefinition(ResourceLocation entity, List<Double> neck, String blood, float decayPerMinute, Map<String, Double> attributes,
                              List<String> flags, List<String> drawbacks, Optional<Ability> primary, Optional<Ability> secondary,
@@ -47,18 +44,22 @@ public record HostDefinition(ResourceLocation entity, List<Double> neck, String 
             Ability.CODEC.optionalFieldOf("primary").forGetter(HostDefinition::primary),
             Ability.CODEC.optionalFieldOf("secondary").forGetter(HostDefinition::secondary),
             Codec.STRING.listOf().optionalFieldOf("neutral_to", List.of()).forGetter(HostDefinition::neutralTo),
-            // 0.8.4: where a downsized head's jar sits on a small body (its small fitting's seat); none on other bodies
             Codec.DOUBLE.listOf().optionalFieldOf("neck_reduced", List.of()).forGetter(HostDefinition::neckReduced)
     ).apply(i, HostDefinition::new));
 
     /** The neck relative to the host's feet (x right, y up, z forward), or null to use the default. */
     public Vec3 neckOffset() {
-        return neck.size() == 3 ? new Vec3(neck.get(0), neck.get(1), neck.get(2)) : null;
+        return offset(neck);
     }
 
-    /** 0.8.4: the neck a downsized head sits at (as {@link #neckOffset}), or null where it sits at the usual neck. */
+    /** Offset for a reduced fitting, or null to use the normal neck. */
     public Vec3 neckReducedOffset() {
-        return neckReduced.size() == 3 ? new Vec3(neckReduced.get(0), neckReduced.get(1), neckReduced.get(2)) : null;
+        return offset(neckReduced);
+    }
+
+    private static Vec3 offset(List<Double> coordinates) {
+        if (coordinates.size() != 3) return null;
+        return new Vec3(coordinates.get(0), coordinates.get(1), coordinates.get(2));
     }
 
     public boolean has(String flag) {

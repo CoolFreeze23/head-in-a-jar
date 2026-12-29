@@ -23,7 +23,8 @@ public final class GeneArchive extends SavedData {
 
     /** Teammates share a library; everyone else has their own. */
     public static String key(Player player) {
-        return player.getTeam() != null ? "team:" + player.getTeam().getName() : player.getUUID().toString();
+        var team = player.getTeam();
+        return team != null ? "team:" + team.getName() : player.getUUID().toString();
     }
 
     public Map<Gene, Float> library(String key) {
@@ -71,10 +72,14 @@ public final class GeneArchive extends SavedData {
 
     private static GeneArchive load(CompoundTag tag, HolderLookup.Provider registries) {
         GeneArchive archive = new GeneArchive();
+        Gene[] genes = Gene.values();
         for (String key : tag.getAllKeys()) {
             CompoundTag t = tag.getCompound(key);
             EnumMap<Gene, Float> lib = new EnumMap<>(Gene.class);
-            for (Gene gene : Gene.values()) if (t.contains(gene.id())) lib.put(gene, t.getFloat(gene.id()));
+            for (Gene gene : genes) {
+                String id = gene.id();
+                if (t.contains(id)) lib.put(gene, t.getFloat(id));
+            }
             archive.libraries.put(key, lib);
         }
         return archive;

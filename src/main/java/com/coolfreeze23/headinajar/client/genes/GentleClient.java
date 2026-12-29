@@ -36,8 +36,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * The gentler genes on the client: the {@code geneQuirks} option (other people's moos, oinks, croaks, sneezes and sobs
- * muted), Roll Up's still legs, Keen Nose's scent trails and dust puffs, and Bamboo Diet's sitting down to eat.
+ * Handles Roll Up posture, Keen Nose trails and Bamboo Diet seating. The {@code geneQuirks} option
+ * controls other players' creature sounds.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class GentleClient {
@@ -57,9 +57,9 @@ public final class GentleClient {
         if (me == null) return;
         // a jar riding a host hears its own host as itself
         double x = me.getX(), y = me.getY(), z = me.getZ();
-        double near = me.getVehicle() != null ? 9 : 4;
+        double radiusSquared = me.getVehicle() != null ? 9 : 4;
         double dx = sound.getX() - x, dy = sound.getY() - y, dz = sound.getZ() - z;
-        if (dx * dx + dy * dy + dz * dz > near) event.setSound(null);
+        if (dx * dx + dy * dy + dz * dz > radiusSquared) event.setSound(null);
     }
 
     /** Curled up (Roll Up), the legs do not answer: only Sneak is kept, so letting go of it uncurls. */

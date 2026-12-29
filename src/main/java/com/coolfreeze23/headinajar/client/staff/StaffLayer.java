@@ -30,15 +30,13 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 /**
- * What a worker wears, drawn on every living creature's renderer: the 1-px cord loop round its neck and rel60's badge
- * in its employer's colour on a hang that sways with its walk and turns, the Hard Hat's 3D model on the head of every
- * shape the armour layer does not draw, and the crate it carries. Where each goes is the species' fit
- * ({@link StaffFit}); a species with none is drawn from the host neck table. The hire drops the loop over the head and
- * Let go pops it off ({@link LanyardMotion}). Nothing is drawn for a creature the server has not said is staff, except
- * a Hard Hat it wears.
+ * Draws a worker's lanyard, employer badge and carried crate, plus the Hard Hat on models
+ * the armour layer skips. {@link StaffFit} positions each part, falling back to the host neck
+ * table for species without a fit. {@link LanyardMotion} animates hiring and dismissal.
+ * An equipped Hard Hat is visible even on creatures outside the staff roster.
  */
 public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
-    /** The worn lanyard's sheet (the art's), and rel60's badge sheet when it is not there (before the art is in). */
+    /** The lanyard falls back to the badge texture when this sheet is missing. */
     public static final ResourceLocation LANYARD = HeadInAJar.id("textures/entity/staff_lanyard.png");
     public static final String[] HAT_SIZES = {"xs", "s", "m", "l", "xl", "golem"};
     public static final ResourceLocation CRATE = HeadInAJar.id("entity/staff_crate");
@@ -261,7 +259,7 @@ public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extend
                              int argb, int light, int overlay) {
         float ea = dist(c[0], c[1]), eb = dist(c[1], c[2]);
         boolean alongA = ea >= eb;
-        float len = Math.max(ea, eb) * 16 / 16f;
+        float len = Math.max(ea, eb);
         float u0 = column / 16f, u1 = (column + 1) / 16f;
         for (int i = 0; i < 4; i++) {
             // corners 0,1 / 1,2 / ...: the long side runs from corner 0 to 1 (alongA) or 1 to 2
@@ -284,7 +282,7 @@ public class StaffLayer<T extends LivingEntity, M extends EntityModel<T>> extend
         // grade 0 (an Intern, or any grade on a sheet without them) is the plain frame
         int g = Mth.clamp(grade, 0, 3);
         float[] frame = small ? MINI_FRAMES[g] : StaffBadge.FRAMES[g], face = small ? MINI_FACE : FACE;
-        float fx = small ? 1 : 1, fy = small ? 1 : 2, fw = small ? 1 : 3, fh = small ? 1 : 2;
+        float fx = 1, fy = small ? 1 : 2, fw = small ? 1 : 3, fh = small ? 1 : 2;
         float s = (mini && !artSheet) ? 0.6f : 1;
         float x0 = at[0] - w * s / 2, y0 = at[1];
         quad(v, m, x0, y0, x0 + w * s, y0 + w * s, at[2], frame, 0xFFFFFFFF, light, overlay);

@@ -19,7 +19,6 @@ Faces -Z; +X is the machine's right. 32 px tall: the shared hidden top cell abov
 """
 import base64
 import json
-import math
 import os
 import sys
 

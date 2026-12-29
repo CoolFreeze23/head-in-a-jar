@@ -16,7 +16,7 @@ import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
-/** Dev-only: the client's window stays invisible and unfocused for its whole life, and gives up after 15 minutes. */
+/** Dev-only: keep the window hidden and unfocused. SMOKE_TIMEOUT_MIN defaults to 15 minutes. */
 @Mixin(Window.class)
 public abstract class HiddenWindowMixin {
     @Shadow private boolean fullscreen;
@@ -40,7 +40,7 @@ public abstract class HiddenWindowMixin {
         return window;
     }
 
-    /** SMOKE_TIMEOUT_MIN (default 15) minutes. */
+    /** Convert the configured minute limit to nanoseconds for comparison with the monotonic clock. */
     @Unique
     private static long hij$timeoutNanos() {
         String env = System.getenv("SMOKE_TIMEOUT_MIN");

@@ -22,8 +22,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * Links Tesla Nodes: use the sending node, then the receiving one. Sneak-use a node to unlink it. The wrench acts before
- * the node's own use (which shows its charge to an empty hand), so a plain click with it in hand always reaches it.
+ * Links Tesla Nodes from sender to receiver. Sneak-use unlinks a node. Handle the wrench before the node's
+ * normal interaction.
  */
 public class SurgicalWrenchItem extends Item {
     private static final String FROM = "From", FROM_DIM = "FromDim";
@@ -38,19 +38,18 @@ public class SurgicalWrenchItem extends Item {
         Level level = context.getLevel();
         // a node's upper half is the node
         BlockPos pos = com.coolfreeze23.headinajar.machine.MachineTopBlock.machineAt(level, context.getClickedPos());
-        boolean node = level.getBlockEntity(pos) instanceof PowerBlockEntities.TeslaNode;
+        PowerBlockEntities.TeslaNode here = level.getBlockEntity(pos) instanceof PowerBlockEntities.TeslaNode node ? node : null;
         CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         boolean pending = data.contains(FROM);
-        if (!node && !(pending && ours(level, pos))) return InteractionResult.PASS;
+        if (here == null && !(pending && ours(level, pos))) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
-        if (!node) {
+        if (here == null) {
             // a link was waiting for its receiver, and this is not a node
             forget(stack);
             Refusals.deny(player, at(level, pos), "wrench.not_a_node", Component.translatable("block.headinajar.tesla_node"));
             return InteractionResult.FAIL;
         }
-        PowerBlockEntities.TeslaNode here = (PowerBlockEntities.TeslaNode) level.getBlockEntity(pos);
         if (player.isShiftKeyDown()) {
             forget(stack);
             if (here.target() == null) return deny(player, here, "wrench.not_linked");

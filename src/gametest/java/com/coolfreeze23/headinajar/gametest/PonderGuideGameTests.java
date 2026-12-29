@@ -39,7 +39,7 @@ public class PonderGuideGameTests {
     private static final Set<String> ACTORS = Set.of("@jar", "@mech", "@shell", "@host", "@body", "@worker", "@player");
 
     private record Group(String icon) {}
-    private record Step(String focus, int x, int z, String icon) {}
+    private record Step(String focus, int x, int z, String icon, int readingLength) {}
     private record Chapter(String group, List<String> links, List<String> pages, List<Step> steps) {}
     private record Guide(Map<String, Group> groups, Map<String, Integer> tours,
                          Map<String, List<String>> tourLinks, Map<String, Chapter> items) {}
@@ -119,6 +119,15 @@ public class PonderGuideGameTests {
             var strings = json("lang/" + locale + ".json", JsonObject.class);
             caption(h, strings, locale, "related");
             for (var key : List.of("recipe", "parts", "ingredients")) caption(h, strings, locale, key);
+            String recipeFor = strings.get("headinajar.ponder.recipe_for").getAsString();
+            h.assertTrue(recipeFor.split("%s", -1).length == 2, locale + " recipe tooltip needs the subject");
+            guide.items.forEach((item, chapter) -> {
+                for (int i = 0; i < chapter.steps.size(); i++) {
+                    String key = "headinajar.ponder.item_" + item + ".text_" + (i + 1);
+                    var line = strings.get(key).getAsString().replace("%%", "%");
+                    h.assertTrue(line.length() <= chapter.steps.get(i).readingLength, "Reading time too short for " + locale + " " + key);
+                }
+            });
             for (String tag : guide.groups.keySet()) {
                 caption(h, strings, locale, "tag." + tag);
                 caption(h, strings, locale, "tag." + tag + ".description");
@@ -152,7 +161,8 @@ public class PonderGuideGameTests {
             h.assertTrue(size >= 2 && size <= 4, "No alternate route or too many buttons at " + entry.getKey());
         }
         for (var tour : guide.tourLinks.entrySet())
-            h.assertTrue(tour.getValue().size() >= 2 && tour.getValue().size() <= 4, "Bad shortcuts on " + tour.getKey());
+            h.assertTrue(tour.getValue().size() >= 2 && tour.getValue().size() <= 4,
+                    "Expected two to four shortcuts on " + tour.getKey());
         String start = "surgical_steel_blend";
         for (boolean reverse : List.of(false, true)) {
             Set<String> reached = new HashSet<>(Set.of(start));
@@ -172,6 +182,10 @@ public class PonderGuideGameTests {
         sequence(h, items, "staff_lanyard", "time_clock", "clipboard", "job_card", "dispatch", "assignments");
         sequence(h, items, "syringe", "centrifuge", "dna_sequencer", "gene_splicer", "injection_rig");
         sequence(h, items, "assembly_gantry", "garage", "hopper_frame", "mecha_plating");
+        h.assertTrue(guide.tours.get("garage") >= 8, "Garage tour ends before boarding and getting out");
+        sequence(h, items, "hopper_frame", "garage", "mecha_hydraulic_legs", "mecha_galvanic_stack");
+        for (String item : List.of("servo", "charging_dock", "mecha_plating"))
+            h.assertTrue(items.get(item).links.contains("assembly_gantry"), item + " has no route to assembly");
         sequence(h, items, "entangled_pair", "entangled_shard", "separation");
         h.succeed();
     }

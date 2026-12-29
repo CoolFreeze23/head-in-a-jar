@@ -20,12 +20,9 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The Supervisor's Whistle: takes up to six staff off site as a detail that follows you and fights what you point at.
- * Use on your staff: on or off the detail. Use in the air: Follow (one blast) or Hold (two short). Sneak + Use: the
- * detail stands down. Attack: the fighters go for what you look at (up to 32 blocks). Blown to the lips like a goat horn.
- * <p>
- * A jar has no lips: it whistles only through a Speaker Grille ("The grille whistles for you."), from its hand, as a
- * jar, a host's rider or a pilot; without one, "A jar can't whistle. It has tried."
+ * Use on staff to toggle detail membership. Use in the air to switch between Follow and Hold, sneak-use to
+ * stand down, or attack to direct fighters at a target. Jars need a Speaker Grille, including while riding or
+ * piloting.
  */
 public class WhistleItem extends Item {
     /** The blow (the horn pose) and the wait before the next. */
@@ -65,8 +62,6 @@ public class WhistleItem extends Item {
         return InteractionResultHolder.consume(stack);
     }
 
-    // --- the Speaker Grille (fix 28) ---------------------------------------------------------------------------------
-
     /** Whether this hand holds a Whistle. */
     public static boolean holding(Player player, InteractionHand hand) {
         return player.getItemInHand(hand).is(WorkRegistry.SUPERVISORS_WHISTLE.get());
@@ -89,9 +84,8 @@ public class WhistleItem extends Item {
     }
 
     /**
-     * The jar's guards ask this before they cancel a jar's click: true when the click is the Whistle's. With a Speaker
-     * Grille the click goes on to the Whistle (a block's own use is skipped: the grille only whistles); without one it
-     * is cancelled here with "A jar can't whistle. It has tried." False: not the Whistle, the guard carries on.
+     * Return true if the whistle owns the click. A fitted Speaker Grille routes it to the item and skips
+     * the block interaction. Otherwise cancel it and explain why.
      */
     public static boolean grille(Player player, ICancellableEvent event) {
         ItemStack held = event instanceof PlayerInteractEvent pie ? pie.getItemStack() : player.getMainHandItem();

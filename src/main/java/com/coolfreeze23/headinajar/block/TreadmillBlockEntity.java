@@ -297,14 +297,15 @@ public class TreadmillBlockEntity extends BlockEntity implements Refuser {
         Vec3 at = standPoint(walker);
         double dx = walker.getX() - at.x, dz = walker.getZ() - at.z;
         double dy = walker.getY() - at.y;
-        if (dx * dx + dz * dz >= 1 || dy < -0.5 || dy > 2) {
+        double driftSqr = dx * dx + dz * dz;
+        if (driftSqr >= 1 || dy < -0.5 || dy > 2) {
             release(true);
             return;
         }
         float yaw = facing().toYRot();
-        if (dx * dx + dz * dz > 0.0004 || Math.abs(net.minecraft.util.Mth.wrapDegrees(walker.getYRot() - yaw)) > 1) {
+        if (driftSqr > 0.0004 || Math.abs(net.minecraft.util.Mth.wrapDegrees(walker.getYRot() - yaw)) > 1) {
             // never into a wall: a wide body with walls beside the seam walks where it stands
-            boolean clear = dx * dx + dz * dz <= 0.0004 || level.noCollision(walker, walker.getBoundingBox().move(-dx, 0, -dz));
+            boolean clear = driftSqr <= 0.0004 || level.noCollision(walker, walker.getBoundingBox().move(-dx, 0, -dz));
             if (clear) walker.setPos(at.x, walker.getY(), at.z);
             walker.setDeltaMovement(0, Math.min(0, walker.getDeltaMovement().y), 0);
             walker.setYRot(yaw);
@@ -313,7 +314,7 @@ public class TreadmillBlockEntity extends BlockEntity implements Refuser {
         }
     }
 
-    /** The first FE pushed into a machine: the owner's memo and advancement; with the owner away, the nearest player's. */
+    /** First FE delivered: give the owner the memo and advancement, or a nearby player just the advancement. */
     private void credit(ServerLevel level, long now) {
         if (owner != null && level.getServer().getPlayerList().getPlayer(owner) instanceof ServerPlayer p) {
             Memos.send(p, Memos.Memo.TREADMILL_POWERED);

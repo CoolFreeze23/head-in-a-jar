@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** The client's side of the chair's one clock, and the little the chair's animation asks about the world. */
+/** Shared timing and world queries for the chair animation and patient overlay. */
 public final class ChairClock {
     /** The client's game time plus the partial tick: what the chair's animation and the patient's overlay both read. */
     public static double now(Level level) {
@@ -53,8 +53,9 @@ public final class ChairClock {
 
     /** The chair this player is strapped into while it runs, or null. */
     public static SeparationChairBlockEntity runningChairOf(Player player) {
-        if (player.getVehicle() instanceof SeatEntity seat && seat.chair() != null && seat.chair().running()) return seat.chair();
-        return null;
+        if (!(player.getVehicle() instanceof SeatEntity seat)) return null;
+        SeparationChairBlockEntity chair = seat.chair();
+        return chair != null && chair.running() ? chair : null;
     }
 
     /** The patient's own head and hat are not drawn on their body from the cut: the chair has it. */

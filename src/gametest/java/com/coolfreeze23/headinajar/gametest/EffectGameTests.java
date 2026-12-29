@@ -7,7 +7,6 @@ import com.coolfreeze23.headinajar.entity.HeadlessBody;
 import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
-import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.fx.Fx;
 import com.coolfreeze23.headinajar.item.JarredHeadItem;
 import com.coolfreeze23.headinajar.module.ModuleType;
@@ -29,10 +28,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * The effect kit's server side, through the real key handler ({@code Network.action}, the JarAction payload's
- * handler) and the real ticks: the trust rule for lifting players and what they own, one memo per moment (never one
- * per tick or per particle), and holds that end cleanly for each reason.
+ * Exercise the server side of the JarAction payload and tick handlers. Check permission to lift a
+ * player or their property, the number of effect memos sent and how each hold ends.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -92,21 +93,12 @@ public class EffectGameTests {
         NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(p));
     }
 
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     /** The memos of {@code kind} sent since {@code from} (a list index from {@link Fx#sent()} taken earlier). */
     private static List<Fx.Sent> memos(int kind, long since, ServerPlayer holder) {
         return Fx.sent().stream().filter(s -> s.fx().kind() == kind && s.gameTime() >= since && s.fx().entityA() == holder.getId()).toList();
     }
 
-    // --- the trust rule -----------------------------------------------------------------------------------------
+    // The trust rule
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void anotherPlayerIsLiftedOnlyWithTheirTrust(GameTestHelper h) {
@@ -213,7 +205,7 @@ public class EffectGameTests {
         done(h, holder);
     }
 
-    // --- one memo per moment ------------------------------------------------------------------------------------
+    // One memo per moment
 
     @GameTest(template = "platform", timeoutTicks = 120)
     public static void aHoldSendsNoMemosWhileItLasts(GameTestHelper h) {
@@ -252,7 +244,7 @@ public class EffectGameTests {
         done(h, p);
     }
 
-    // --- holds end cleanly ------------------------------------------------------------------------------------------
+    // Holds end cleanly
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void eachEndingOfAHoldIsTold(GameTestHelper h) {
@@ -306,7 +298,7 @@ public class EffectGameTests {
         done(h, holder);
     }
 
-    // --- blocks: state, not particle packets -----------------------------------------------------------------------
+    // Block effects and packet counts
 
     @GameTest(template = "platform", timeoutTicks = 60)
     public static void teslaLinkSyncsItsFlowNotParticles(GameTestHelper h) {

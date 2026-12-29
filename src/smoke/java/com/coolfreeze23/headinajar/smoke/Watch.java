@@ -6,12 +6,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A camera that is not where the player is, for filming the player's own machine from outside while the player drives
- * it: fixed ({@code watch X Y Z YAW PITCH}), riding along beside the player's vehicle at a fixed offset
- * ({@code watch follow DX DY DZ YAW PITCH}), or fixed at such an offset from where the vehicle is now
- * ({@code watch at DX DY DZ YAW PITCH}); {@code watch off} gives the view back. The player stays the camera entity in
- * third person (so the keys still drive it and everything is drawn); only the camera's place and angles are replaced,
- * after the game sets them up (CameraWatchMixin).
+ * Third-person camera for filming a player driving a machine. {@code CameraWatchMixin} replaces the
+ * camera position and angles after setup, leaving the player in control of the vehicle.
+ * <p>
+ * {@code watch X Y Z YAW PITCH} fixes the camera at a world position. {@code watch follow DX DY DZ YAW PITCH}
+ * follows the vehicle or unmounted player at a constant offset. {@code watch at DX DY DZ YAW PITCH} applies
+ * the offset once. {@code watch off} clears the override and leaves third-person mode selected.
  */
 public final class Watch {
     private static Vec3 at;

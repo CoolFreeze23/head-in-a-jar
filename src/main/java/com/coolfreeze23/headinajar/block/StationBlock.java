@@ -24,10 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
-/**
- * A relay station on the kit (the Relay Masts, two cells tall; the Signal Jammer, one): facing, the lamp, its parts
- * drawn by the kit's renderer. A null upper shape makes it a one-block machine with no top cell.
- */
+/** Relay Masts use two cells. A Signal Jammer passes a null upper shape to use one cell. */
 public class StationBlock extends PowerBlock<PowerBlockEntities.Station> implements TallMachine {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private final Supplier<BlockEntityType<PowerBlockEntities.Station>> type;

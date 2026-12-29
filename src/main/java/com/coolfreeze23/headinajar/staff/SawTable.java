@@ -70,24 +70,19 @@ public final class SawTable {
 
     /** The jar a creature's head needs (1 any, 2 Reinforced or bigger, 3 Executive), read at the cut. */
     public static int needs(Mob mob) {
-        if (mob instanceof Slime slime) {
-            // a slime and a magma cube are as big as they are: size 1 any jar, 2 Reinforced, 4 or more Executive
-            int size = slime.getSize();
-            if (size >= 4) return 3;
-            if (size >= 2) return 2;
-        }
-        if (mob.getType().is(EXECUTIVE)) return 3;
-        if (mob.getType().is(REINFORCED)) return 2;
-        return 1;
+        return requiredRank(mob.getType(), mob instanceof Slime slime ? slime.getSize() : 0);
     }
 
     /** The jar a kept head needs, from its type and its record (a slime's saved {@code Size} is its size less one). */
     public static int needs(EntityType<?> type, net.minecraft.nbt.CompoundTag record) {
-        if (type == EntityType.SLIME || type == EntityType.MAGMA_CUBE) {
-            int size = record.getInt("Size") + 1;
-            if (size >= 4) return 3;
-            if (size >= 2) return 2;
-        }
+        int slimeSize = type == EntityType.SLIME || type == EntityType.MAGMA_CUBE ? record.getInt("Size") + 1 : 0;
+        return requiredRank(type, slimeSize);
+    }
+
+    /** Larger slimes use their actual size. Small slimes and other species follow the datapack tags. */
+    private static int requiredRank(EntityType<?> type, int slimeSize) {
+        if (slimeSize >= 4) return 3;
+        if (slimeSize >= 2) return 2;
         if (type.is(EXECUTIVE)) return 3;
         if (type.is(REINFORCED)) return 2;
         return 1;

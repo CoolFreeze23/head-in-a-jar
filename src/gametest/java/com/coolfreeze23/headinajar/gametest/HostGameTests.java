@@ -6,7 +6,6 @@ import com.coolfreeze23.headinajar.block.JarredHeadBlockEntity;
 import com.coolfreeze23.headinajar.entity.ShellEntity;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
-import com.coolfreeze23.headinajar.form.JarState;
 import com.coolfreeze23.headinajar.host.HostAbilities;
 import com.coolfreeze23.headinajar.host.HostControl;
 import com.coolfreeze23.headinajar.host.Hosts;
@@ -22,7 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.EnderMan;
@@ -31,7 +29,6 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -43,40 +40,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/** Phase 3, Hostile Takeover: the saw, host bodies, piloting, decay, the locker, jarred heads and shells. */
+import static com.coolfreeze23.headinajar.form.FormActions.state;
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Saw restrictions, host control and decay, locker access, jarred heads and shells. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class HostGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static JarState state(ServerPlayer p) {
-        return FormActions.state(p);
-    }
-
     private static ItemStack saw() {
         return new ItemStack(ModRegistry.SURGICAL_SAW.get());
-    }
-
-    /** Makes a host the way the saw does. */
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, saw(), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME, "saw failed on " + type);
-        return mob;
     }
 
     @GameTest(template = "platform")

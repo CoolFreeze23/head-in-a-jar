@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)50%%$() $(k:key.headinajar.ability)$(br)$(l)75%%$() $(k:key.headinajar.secondary)$(br)Blaze, enderman, devastador e $(l:headinajar:staffing/every_body)mais cinco$(/l).$(br2)$(l)100%%$() +10%% de vida, dano e velocidade.$(br2)No $(l:headinajar:staffing/secondment)trabalho$(/l), a sincronia da dupla vale para a renda.",
+      "text": "$(l)50%%$() $(k:key.headinajar.ability)$(br)$(l)75%%$() $(k:key.headinajar.secondary)$(br)Blaze, enderman, devastador e $(l:headinajar:staffing/every_body)mais cinco$(/l).$(br2)$(l)100%%$() +10%% de vida, dano e velocidade.$(br2)A $(l:headinajar:staffing/secondment)sincronia da dupla$(/l) sobe no trabalho e vale para a renda.",
       "title": "Desbloqueios"
     }
   ]

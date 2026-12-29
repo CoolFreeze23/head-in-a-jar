@@ -28,14 +28,22 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * Carrying your own head. With an empty main hand you hold the jar in both arms in front of you, by its sides: it swings
- * round from your back when you pick it up, turns with your hands as they sway, and your head inside looks up at you.
- * Holding anything swings it round onto your back.
+ * Moves the carried jar between the player's hands and back as the main hand empties or fills. Match the
+ * jar to the arms in both first- and third-person views.
  */
 public final class HeadCarry {
     /** Ticks for the jar to come up out of the satchel into your arms (and back down). */
     private static final float LIFT_TICKS = 8;
-    private static final Map<UUID, float[]> LIFT = new WeakHashMap<>();
+    private static final Map<UUID, Lift> LIFT = new WeakHashMap<>();
+
+    private static final class Lift {
+        float progress;
+        float lastAge;
+
+        Lift(float age) {
+            lastAge = age;
+        }
+    }
 
     private HeadCarry() {
     }
@@ -55,13 +63,14 @@ public final class HeadCarry {
      * picking it up and putting something in your hand both animate.
      */
     public static float lift(Player player, float age) {
-        float[] s = LIFT.computeIfAbsent(player.getUUID(), k -> new float[]{0, age});
+        Lift lift = LIFT.computeIfAbsent(player.getUUID(), k -> new Lift(age));
         float target = inArms(player) ? 1 : 0;
-        float dt = Math.max(0, Math.min(5, age - s[1]));
-        s[1] = age;
+        float dt = Math.max(0, Math.min(5, age - lift.lastAge));
+        lift.lastAge = age;
         float step = dt / LIFT_TICKS;
-        s[0] = target > s[0] ? Math.min(target, s[0] + step) : Math.max(target, s[0] - step);
-        float t = s[0];
+        float t = lift.progress;
+        t = target > t ? Math.min(target, t + step) : Math.max(target, t - step);
+        lift.progress = t;
         return t * t * (3 - 2 * t);
     }
 
@@ -143,8 +152,9 @@ public final class HeadCarry {
         model.rightArm.zRot = Mth.lerp(lift, model.rightArm.zRot, armsOut(compact) + rock);
         model.leftArm.zRot = Mth.lerp(lift, model.leftArm.zRot, -armsOut(compact) + rock);
         // a load this size shortens your stride
-        model.rightLeg.xRot *= Mth.lerp(lift, 1, 0.65f);
-        model.leftLeg.xRot *= Mth.lerp(lift, 1, 0.65f);
+        float stride = Mth.lerp(lift, 1, 0.65f);
+        model.rightLeg.xRot *= stride;
+        model.leftLeg.xRot *= stride;
     }
 
     /** Where the hands hold the jar: this far up from its base, and this far behind its middle (pixels). */

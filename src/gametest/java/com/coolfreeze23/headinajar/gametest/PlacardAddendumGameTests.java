@@ -32,10 +32,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.protectedPlayer;
+
 /**
- * 0.8.3: the Safety Placard's later notices on a second block, so that no block state the 0.8.2 game numbers moves (a
- * newer game joins an older server, whose ids it takes over for every block both know). Runs with and without the
- * supplier; the induction notices join the cycle only with it. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Additional notices use a second block to preserve the 0.8.2 block state IDs when a newer client
+ * joins an older server. Check the cycle both with and without the optional induction notices.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -60,14 +62,6 @@ public class PlacardAddendumGameTests {
             String[] kv = pair.split("=");
             STATES_082.put(kv[0], Integer.parseInt(kv[1]));
         }
-    }
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        return SawTableGameTests.player(h, at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        SawTableGameTests.done(h, players);
     }
 
     private static boolean induction() {
@@ -132,7 +126,7 @@ public class PlacardAddendumGameTests {
         BlockPos at = FLOOR;
         h.setBlock(at.north(), Blocks.STONE);
         h.setBlock(at, SafetyPlacardBlock.withNotice(ModRegistry.SAFETY_PLACARD.get().defaultBlockState().setValue(SafetyPlacardBlock.FACING, Direction.SOUTH), 20));
-        ServerPlayer p = player(h, FLOOR.south(2));
+        ServerPlayer p = protectedPlayer(h, FLOOR.south(2));
         use(h, p, at);
         BlockState now = h.getBlockState(at);
         h.assertTrue(now.is(ModRegistry.SAFETY_PLACARD_ADDENDUM.get()), "a use on notice 20 did not put up the addendum: " + now);

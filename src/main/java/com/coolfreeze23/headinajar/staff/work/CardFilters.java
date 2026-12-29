@@ -120,11 +120,14 @@ public record CardFilters(int version, List<Entry> stops) {
         for (ItemStack f : all) {
             if (kinds.size() >= allowance) break;
             if (f.isEmpty()) continue;
-            boolean seen = false;
-            for (ItemStack k : kinds) seen |= ItemStack.isSameItem(k, f);
-            if (!seen) kinds.add(f);
+            if (!containsItem(kinds, f)) kinds.add(f);
         }
         return kinds;
+    }
+
+    private static boolean containsItem(List<ItemStack> kinds, ItemStack stack) {
+        for (ItemStack kind : kinds) if (ItemStack.isSameItem(kind, stack)) return true;
+        return false;
     }
 
     /** How many kinds a Drop-Off filters for, its own filter and its extras. */
@@ -160,16 +163,13 @@ public record CardFilters(int version, List<Entry> stops) {
         List<Order.Stop> named = new ArrayList<>(), open = new ArrayList<>(), rest = new ArrayList<>();
         for (Order.Stop s : o.dropOffs()) {
             List<ItemStack> kinds = f.read(s, Math.max(1, allowance));
-            boolean names = false;
-            for (ItemStack k : kinds) names |= ItemStack.isSameItem(k, stack);
-            if (names) named.add(s);
+            if (containsItem(kinds, stack)) named.add(s);
             else if (s.everythingElse()) rest.add(s);
             else if (kinds.isEmpty()) open.add(s);
         }
         if (!named.isEmpty()) return named;
-        List<Order.Stop> out = new ArrayList<>(rest);
-        out.addAll(open);
-        return out;
+        rest.addAll(open);
+        return rest;
     }
 
     // --- the Clipboard ------------------------------------------------------------------------------------------------

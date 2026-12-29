@@ -34,21 +34,28 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
-/** What genes do to the body that carries them, every tick and on demand (R / G for active genes). */
+/** Applies passive traits each tick and fires active genes on Ability or Secondary input. */
 public final class GeneEffects {
     private static final Map<Entity, int[]> COOLDOWNS = new WeakHashMap<>();
     private static final Map<Entity, BlockPos> LIGHTS = new WeakHashMap<>();
     /** Bodies whose genes were working at their last tick, per side: they get one more tick to switch everything off. */
-    private static final java.util.Set<Entity> APPLIED_SERVER = java.util.Collections.newSetFromMap(new WeakHashMap<>());
-    private static final java.util.Set<Entity> APPLIED_CLIENT = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<Entity> APPLIED_SERVER = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<Entity> APPLIED_CLIENT = Collections.newSetFromMap(new WeakHashMap<>());
     /** Where a body's Glow Cells light was last put (saved with the body, so a light left by an unload is found again). */
     public static final String GLOW_AT = "headinajar_glow_at";
 
     private GeneEffects() {
+    }
+
+    /** Stored serum or mutations only. Temporary Chimera grafts also count in GeneSet.effective(). */
+    static boolean carries(Entity e) {
+        return e instanceof LivingEntity && e.hasData(ModRegistry.GENES) && !e.getData(ModRegistry.GENES).isEmpty();
     }
 
     /** Whether genes in this body are working now: a player only in BODY or LINKED form, never an idle Headless Body. */
@@ -113,14 +120,14 @@ public final class GeneEffects {
         set(e, Attributes.MOVEMENT_SPEED, "big_boned", on && has(e, Gene.BIG_BONED) ? GeneNumbers.BIG_BONED_SLOW : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         boolean daylight = e.level().isDay() && e.level().canSeeSky(e.blockPosition());
         set(e, Attributes.MOVEMENT_SPEED, "photophobia", on && has(e, Gene.PHOTOPHOBIA) && daylight ? -0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        if (e instanceof Player p) set(e, NeoForgeMod.CREATIVE_FLIGHT, "draconic_wings", on && has(e, Gene.DRACONIC_WINGS) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        if (e instanceof Player) set(e, NeoForgeMod.CREATIVE_FLIGHT, "draconic_wings", on && has(e, Gene.DRACONIC_WINGS) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         // the 0.6.2 genes' own attributes and per-tick state (each switches its modifiers off when on is false)
         GentleGenes.tick(e, on, k);
         HostileGenes.tick(e, on, k);
         GeneActives.tick(e, on, k);
         // 0.8.4: Patina's armour and its unhurt days, Heritage Metal's armour
         CopperGenes.tick(e, on, k);
-        java.util.Set<Entity> applied = e.level().isClientSide ? APPLIED_CLIENT : APPLIED_SERVER;
+        Set<Entity> applied = appliedSet(e);
         if (!on) {
             // the modifiers above are now off; the light goes too (washed, detached, in a jar, or no genes left)
             applied.remove(e);
@@ -132,14 +139,18 @@ public final class GeneEffects {
         if (!e.level().isClientSide) serverTick(e, (ServerLevel) e.level());
     }
 
+    private static Set<Entity> appliedSet(Entity e) {
+        return e.level().isClientSide ? APPLIED_CLIENT : APPLIED_SERVER;
+    }
+
     /** Whether this body's genes were working at its last tick (so it needs a tick to switch them off). */
     public static boolean applied(Entity e) {
-        return (e.level().isClientSide ? APPLIED_CLIENT : APPLIED_SERVER).contains(e);
+        return appliedSet(e).contains(e);
     }
 
     /** Asks for one more tick of this body, which settles every gene effect to what its genes say now. */
     public static void settle(Entity e) {
-        (e.level().isClientSide ? APPLIED_CLIENT : APPLIED_SERVER).add(e);
+        appliedSet(e).add(e);
     }
 
     /** The body is leaving its level (death, unload, logout, another dimension): its light goes with it. */
@@ -190,7 +201,7 @@ public final class GeneEffects {
                 other.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
             }
         }
-        if (has(e, Gene.AXOLOTL_REGROWTH) && t % 40 == 0 && (e.isInWaterOrRain())) e.heal(1);
+        if (has(e, Gene.AXOLOTL_REGROWTH) && t % 40 == 0 && e.isInWaterOrRain()) e.heal(1);
         if (has(e, Gene.HICCUPS) && e.onGround() && t % (400 + (e.getId() % 400)) == 0) {
             e.setDeltaMovement(e.getDeltaMovement().add(0, 0.35, 0));
             e.hurtMarked = true;
@@ -325,7 +336,7 @@ public final class GeneEffects {
                 BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(24)), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, aim));
                 if (hit.getType() != HitResult.Type.BLOCK) yield false;
                 BlockPos to = hit.getBlockPos().relative(hit.getDirection());
-                Entity mover = body.getVehicle() != null ? body.getVehicle() : body;
+                Entity mover = GeneActives.mover(body);
                 mover.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
                 level.playSound(null, to, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1, 1);
                 cd[which] = 60;
@@ -335,9 +346,11 @@ public final class GeneEffects {
                 LivingEntity target = target(aim, body, 16);
                 if (target == null) yield false;
                 target.hurt(level.damageSources().indirectMagic(body, body), 8 * scale(body));
-                Vec3 from = aim.getEyePosition(), dir = target.getEyePosition().subtract(from);
-                for (int i = 1; i < (int) dir.length(); i++) {
-                    Vec3 p = from.add(dir.normalize().scale(i));
+                Vec3 from = aim.getEyePosition(), delta = target.getEyePosition().subtract(from);
+                Vec3 direction = delta.normalize();
+                int distance = (int) delta.length();
+                for (int i = 1; i < distance; i++) {
+                    Vec3 p = from.add(direction.scale(i));
                     level.sendParticles(ParticleTypes.BUBBLE, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0);
                 }
                 level.playSound(null, body.blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.PLAYERS, 1, 1);
@@ -367,7 +380,7 @@ public final class GeneEffects {
                 Vec3 flat = new Vec3(look.x, 0, look.z).normalize().scale(8);
                 BlockHitResult hit = level.clip(new ClipContext(from.add(0, 0.5, 0), from.add(flat).add(0, 0.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, body));
                 Vec3 to = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation().subtract(flat.normalize()) : from.add(flat);
-                Entity mover = body.getVehicle() != null ? body.getVehicle() : body;
+                Entity mover = GeneActives.mover(body);
                 level.sendParticles(ParticleTypes.CLOUD, from.x, from.y + 0.5, from.z, 30, 0.3, 0.8, 0.3, 0.05);
                 mover.teleportTo(to.x, to.y, to.z);
                 level.playSound(null, body.blockPosition(), SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
@@ -396,8 +409,10 @@ public final class GeneEffects {
                 Vec3 eye = aim.getEyePosition();
                 LivingEntity target = target(aim, body, 24);
                 Vec3 end = target != null ? target.getEyePosition() : eye.add(look.scale(24));
-                for (int i = 1; i < (int) eye.distanceTo(end); i++) {
-                    Vec3 p = eye.add(end.subtract(eye).normalize().scale(i));
+                Vec3 direction = end.subtract(eye).normalize();
+                int distance = (int) eye.distanceTo(end);
+                for (int i = 1; i < distance; i++) {
+                    Vec3 p = eye.add(direction.scale(i));
                     level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 3, 0.1, 0.1, 0.1, 0.01);
                 }
                 if (target != null) {

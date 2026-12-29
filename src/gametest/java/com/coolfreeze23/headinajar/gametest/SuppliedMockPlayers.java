@@ -15,10 +15,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * With the supplier loaded, a test's mock player must be able to receive the other mods' play payloads: a mock
- * connection negotiates none, and the supplier sends its own to every player each tick, which would fail every test
- * that makes a mock player. Only in a game where the supplier has delivered, and never for this mod's own payloads, so
- * the old suite runs exactly as before.
+ * Mock connections skip channel negotiation, but the supplier sends play payloads as soon as tracking begins.
+ * When supplied creatures are present, open other mods' play channels for these connections. Leave negotiated
+ * connections, NeoForge fake players and this mod's own channels alone.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class SuppliedMockPlayers {

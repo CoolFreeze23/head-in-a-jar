@@ -1,5 +1,7 @@
 package com.coolfreeze23.headinajar.form;
 
+import com.coolfreeze23.headinajar.genetics.GeneEffects;
+import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -9,9 +11,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * The ability key and sprint on one key (bindings are left as the player set them). The client says when a press came
- * from a shared key; the first time the ability actually answers such a press, the player is told once, ever, that the
- * key does both and can be rebound.
+ * When sprint and an ability share a binding, tell the player once after the first successful activation.
+ * Leave both bindings unchanged.
  */
 public final class SharedKey {
     /** Remembered in the part of a player's data that survives death. */
@@ -25,13 +26,15 @@ public final class SharedKey {
         JarState state = FormActions.state(player);
         return switch (state.form()) {
             case JAR -> state.heldEntity() >= 0 || state.fitted(ModuleType.TELEKINESIS);
-            case BODY, LINKED -> !com.coolfreeze23.headinajar.genetics.GeneEffects.actives(player).isEmpty();
+            case BODY, LINKED -> !GeneEffects.actives(player).isEmpty();
             case PILOT -> player.getVehicle() instanceof com.coolfreeze23.headinajar.entity.MechaEntity mecha
                     && (!com.coolfreeze23.headinajar.mecha.MechaSystems.utilities(mecha).isEmpty()
-                    || !com.coolfreeze23.headinajar.genetics.GeneEffects.actives(mecha).isEmpty());
-            case HOSTED -> player.getVehicle() instanceof Mob host && (com.coolfreeze23.headinajar.host.Hosts.definition(host) != null
-                    && com.coolfreeze23.headinajar.host.Hosts.definition(host).primary().isPresent()
-                    || !com.coolfreeze23.headinajar.genetics.GeneEffects.actives(host).isEmpty());
+                    || !GeneEffects.actives(mecha).isEmpty());
+            case HOSTED -> {
+                if (!(player.getVehicle() instanceof Mob host)) yield false;
+                var definition = Hosts.definition(host);
+                yield definition != null && definition.primary().isPresent() || !GeneEffects.actives(host).isEmpty();
+            }
             default -> false;
         };
     }

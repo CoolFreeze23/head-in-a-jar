@@ -13,12 +13,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A server that does not allow flight ({@code allow-flight=false}, a dedicated server's default) disconnects a player
- * whose vehicle, or who, hangs in the air with no block round it for about four seconds ("Flying is not enabled on this
- * server"). The mod holds things in the air on purpose: a Kite flying or hovering, a Rocket Pack's burn, a Hover Skirt,
- * a Skitter on its Dragline, a player carried or thrown by a mecha's verb, a player held by Telekinesis, a jar under the
- * Golden Parachute, a jar flying a winged host. While one of those holds, the server's own count for that player is set
- * back to nothing each tick. Nothing about gravity changes: the machine and the player move exactly as before.
+ * On servers with {@code allow-flight=false}, reset the appropriate floating counter while a mod action keeps
+ * a player or vehicle aloft. This covers flight, suspension, throws and parachutes without changing gravity.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class Aloft {

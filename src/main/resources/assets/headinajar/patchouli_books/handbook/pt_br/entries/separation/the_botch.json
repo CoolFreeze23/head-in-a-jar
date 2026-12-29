@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Cada corte soma 5%% de desgaste. Com um Pedreiro contratado perto, 3%%.$(br2)$(l)Risco de erro$()$(br)Até 80%% = zero$(br)85%% = 10%%$(br)100%% = 40%%$(br2)Um erro tira 10%% do alcance da câmera para sempre."
+      "text": "Cada corte soma 5%% de desgaste. Com um Pedreiro contratado perto, 3%%.$(br2)$(l)Após o 1º corte$()$(br)Até 80%% = zero$(br)85%% = 10%%$(br)100%% = 40%%$(br2)Um erro tira 10%% do alcance da câmera para sempre."
     },
     {
       "type": "patchouli:crafting",

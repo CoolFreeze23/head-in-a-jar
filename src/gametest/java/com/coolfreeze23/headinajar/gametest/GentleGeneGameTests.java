@@ -8,10 +8,7 @@ import com.coolfreeze23.headinajar.genetics.GeneEffects;
 import com.coolfreeze23.headinajar.genetics.GeneNumbers;
 import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.genetics.GentleGenes;
-import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.host.Hosts;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
-import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
@@ -28,13 +25,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -52,7 +47,6 @@ import net.minecraft.world.level.block.PowderSnowBlock;
 import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -62,25 +56,21 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.rolls;
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.serum;
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The gentler creatures' 0.6.2 genes (plan 4 and 5.1): Stew Glands' dandelion, Ruminant Gut's host on grass, Mountain
- * Hooves' full block and powder snow, Pollinator's number, Fleece against a sculk sensor and a warden, Puffer's room,
- * Roll Up, Arctic Coat, and every one of the fifteen on a cow host for 200 ticks.
+ * Check the effects of gentle genes on movement, feeding, growth and detection.
+ * Each of the fifteen genes also runs on its own cow host for 200 ticks.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GentleGeneGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
     private static final AtomicInteger NEXT = new AtomicInteger();
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
-        p.setGameMode(GameType.SURVIVAL);
-        p.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        p.moveTo(v.x, v.y, v.z, 0, 0);
-        return p;
-    }
 
     /** A mock player who is not creative underneath (the game's mock players are), so a warden may take an interest. */
     private static ServerPlayer survivor(GameTestHelper h, BlockPos at) {
@@ -107,24 +97,6 @@ public class GentleGeneGameTests {
         return p;
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static LegacyRandomSource rolls(float roll) {
-        return new LegacyRandomSource(1) {
-            @Override
-            public float nextFloat() {
-                return roll;
-            }
-        };
-    }
-
-    private static Serum serum(Gene... genes) {
-        return new Serum(java.util.Arrays.stream(genes).map(g -> new Serum.Entry(g, 1f)).toList(), 100);
-    }
-
     private static void inject(GameTestHelper h, net.minecraft.world.entity.LivingEntity e, Gene gene, Genetics.Target target) {
         Genetics.Result r = Genetics.inject(e, serum(gene), target, rolls(0.5f));
         h.assertTrue(r == Genetics.Result.OK, "injecting " + gene + " into " + e.getType() + ": " + r);
@@ -136,15 +108,7 @@ public class GentleGeneGameTests {
         GeneEffects.tick(p);
     }
 
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
-    }
-
-    // --- Stew Glands (G4) ------------------------------------------------------------------------------------------
+    // Stew Glands
 
     /** One dandelion: 1 hunger and vanilla's 7 ticks of Saturation, not 21; a poppy's Night Vision three times; one flower per 30 s. */
     @GameTest(template = "platform")
@@ -175,7 +139,7 @@ public class GentleGeneGameTests {
         done(h, p, q);
     }
 
-    // --- Ruminant Gut (G5) -----------------------------------------------------------------------------------------
+    // Ruminant Gut
 
     /** A Ruminant host standing on grass for 6,000 ticks: its freshness holds where it was (it grazes back what rot takes). */
     @GameTest(template = "platform", timeoutTicks = 6400)
@@ -202,7 +166,7 @@ public class GentleGeneGameTests {
         });
     }
 
-    // --- Mountain Hooves (G3, G19) ---------------------------------------------------------------------------------
+    // Mountain Hooves
 
     /** The step is a whole block (unscaled) and climbs one; sneaking it is vanilla's; a non-carrier stays below. */
     @GameTest(template = "platform")
@@ -245,7 +209,7 @@ public class GentleGeneGameTests {
         done(h, goat, plain);
     }
 
-    // --- Pollinator (plan 4, flagged) -------------------------------------------------------------------------------
+    // Pollinator growth limits
 
     /**
      * A carrier walked over 25 wheat for 2,400 ticks beside 25 left alone: each plant gets at most a growth tick a
@@ -295,7 +259,7 @@ public class GentleGeneGameTests {
         });
     }
 
-    // --- Fleece (plan 4, flagged; G12) -----------------------------------------------------------------------------
+    // Fleece, sculk sensors and wardens
 
     private static void fleeced(ServerPlayer p, GameTestHelper h) {
         inject(h, p, Gene.FLEECE, Genetics.Target.BODY);
@@ -411,7 +375,7 @@ public class GentleGeneGameTests {
         });
     }
 
-    // --- Puffer (G22) ----------------------------------------------------------------------------------------------
+    // Puffer
 
     /** Under a low ceiling a zombie close by does not puff the carrier: "No room to puff.", and its size is unchanged. */
     @GameTest(template = "platform")
@@ -446,7 +410,7 @@ public class GentleGeneGameTests {
         done(h, fish);
     }
 
-    // --- Roll Up (G20) and Arctic Coat ------------------------------------------------------------------------------
+    // Roll Up and Arctic Coat
 
     /** Sneaking still for a second curls the carrier low (the swimming pose): 60% less damage; letting go uncurls. */
     @GameTest(template = "platform")
@@ -480,7 +444,7 @@ public class GentleGeneGameTests {
         done(h, bear);
     }
 
-    // --- all fifteen on a host -------------------------------------------------------------------------------------
+    // All fifteen on a host
 
     private static final Gene[] GENTLE = {Gene.RUMINANT_GUT, Gene.STEW_GLANDS, Gene.SWINE_APPETITE, Gene.FLEECE, Gene.MOUNTAIN_HOOVES,
             Gene.BAMBOO_DIET, Gene.POLLINATOR, Gene.ARCTIC_COAT, Gene.ROLL_UP, Gene.KEEN_NOSE, Gene.MIMICRY, Gene.TADPOLE_TAIL,

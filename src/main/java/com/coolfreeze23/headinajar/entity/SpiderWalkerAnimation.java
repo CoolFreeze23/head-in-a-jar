@@ -14,28 +14,17 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Which clip the Spider Walker (a Utility Shell on the multi-leg skeleton, eight legs) plays, and at which tick, from
- * its synced moments and what this client measures of its motion. The legs are solved in its clips for flat ground and
- * again in code on uneven ground ({@link Legs}). It climbs upright: the body stays level and the legs walk up the
- * wall's face. Four controllers, in the model's order: {@code main}, {@code cockpit} (hopping on and off), {@code web}
- * (the ability and its dud, over everything), {@code hit} (the flinch).
+ * Selects Spider Walker clips and solves footing with {@link Legs}. The body stays level while the legs climb
+ * the wall. Apply cockpit, web and hit reactions over the main controller in model order.
  */
 public final class SpiderWalkerAnimation {
     /** A clip at a tick, entered with a blend of so many ticks. */
     public record Choice(MechaRig.Clip clip, double tick, int blend) {
     }
 
-    private static final Map<String, MechaRig.Clip> CLIPS = new HashMap<>();
-
-    static {
-        String table = "parked 80L, board 22, get_off 20, idle 40L, idle_tic 36, walk 6L, walk_back 12L, turn_l 8L, turn_r 8L, climb 8L,"
-                + " climb_top 14, jump 10, fall 12L, land 12, web 18, web_dud 22, hurt 10, limp 16L, destroyed 40";
-        for (String entry : table.split("\\s*,\\s*")) {
-            String[] p = entry.trim().split(" ");
-            boolean loop = p[1].endsWith("L");
-            CLIPS.put(p[0], MechaRig.Clip.of(p[0], Integer.parseInt(loop ? p[1].substring(0, p[1].length() - 1) : p[1]), loop));
-        }
-    }
+    private static final Map<String, MechaRig.Clip> CLIPS = MechaRig.Clip.parseTable(
+            "parked 80L, board 22, get_off 20, idle 40L, idle_tic 36, walk 6L, walk_back 12L, turn_l 8L, turn_r 8L, climb 8L,"
+                    + " climb_top 14, jump 10, fall 12L, land 12, web 18, web_dud 22, hurt 10, limp 16L, destroyed 40");
 
     /** Eight legs at the tin's sides: thigh 10, shin 16, hips 8 px up; the body tilts on a slope to 8 degrees. */
     public static final Legs.Spec LEGS = new Legs.Spec(new String[]{"fl", "l2", "l3", "rl", "fr", "r2", "r3", "rr"},
@@ -179,8 +168,7 @@ public final class SpiderWalkerAnimation {
             return at("walk", v.walkPhase, 4);
         }
         if (Math.abs(v.turn) > 1.5f) return at(v.turn > 0 ? "turn_r" : "turn_l", now, 3);
-        int cycle = 200 + Math.floorMod(s.getId(), 100);
-        double tic = ((now + s.getId() * 37L) % cycle + cycle) % cycle;
+        double tic = RoverAnimation.idleTicPhase(s, now);
         if (tic < clip("idle_tic").length()) return at("idle_tic", tic, 3);
         return at("idle", now, 5);
     }

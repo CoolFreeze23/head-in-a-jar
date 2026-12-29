@@ -10,11 +10,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * The use button still held after the head went back on. Once an item stops being used, the game uses it again every
- * few ticks for as long as the button stays down, so a Suture Kit that had just put the head back on (held to sew, or
- * used by the jar on its body) was tried again on a head that is already on, and said so. That repeat is left
- * unanswered until the button is let go; a fresh press is answered as before. A cooldown on the kit would only delay
- * the repeat to the cooldown's end.
+ * Suppress repeat use after sewing or reattachment until the player releases Use.
+ * The game retries a held item every few ticks, even after a cooldown expires.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class SutureHold {
@@ -36,7 +33,8 @@ public final class SutureHold {
         Form form = mc.player.getData(ModRegistry.JAR_STATE).form();
         boolean down = mc.options.keyUse.isDown();
         boolean sewing = mc.player.isUsingItem() && mc.player.getUseItem().is(ModRegistry.SUTURE_KIT.get());
-        if (sewing || down && form == Form.BODY && last != null && last != Form.BODY) held = true;
+        boolean reattached = form == Form.BODY && last != null && last != Form.BODY;
+        if (sewing || down && reattached) held = true;
         else if (!down) held = false;
         last = form;
     }

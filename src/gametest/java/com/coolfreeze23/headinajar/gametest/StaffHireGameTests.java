@@ -46,8 +46,7 @@ public class StaffHireGameTests {
     }
 
     static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        TestPlayers.done(h, players);
     }
 
     static boolean lanyard(ServerPlayer p, Entity target) {

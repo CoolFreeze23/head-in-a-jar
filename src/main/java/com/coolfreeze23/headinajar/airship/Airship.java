@@ -1,5 +1,8 @@
 package com.coolfreeze23.headinajar.airship;
 
+import com.coolfreeze23.headinajar.entity.MechaEntity;
+import com.coolfreeze23.headinajar.host.Hosts;
+import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.supplier.Equipment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,7 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -16,17 +23,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import java.util.Optional;
 
 /**
- * 0.8.3, The Company Airship. The happy ghast, the ghastling and the dried ghast exist only when the supplier registers
- * them, so everything here is keyed to their {@code minecraft:} ids and answers "no" when they are absent: a game
- * without them plays as 0.8.2.
- * <p>
- * The weather rules are vanilla 26.2's, written for 1.21.1: the happy ghast heals fast in the cloud band or where there
- * is precipitation at its block under open sky ({@code HappyGhast.continuousHeal}: {@code isInClouds() ||
- * precipitationAt(pos) != NONE}, so snow counts as well as rain). 26.2 reads the cloud height from the dimension's
- * environment attributes (192.33 in the Overworld; no clouds where the cloud colour is clear); 1.21.1's server has no
- * cloud height, so it is hard-coded here for a level with a sky and no ceiling. The band is the 4 blocks from the
- * cloud bottom up, and an entity is in it when its top reaches the bottom and its feet are not above the top
- * ({@code Entity.isInClouds}).
+ * Looks up happy ghasts, ghastlings and dried ghasts by registry ID so the mod can load without them.
+ *
+ * <p>Minecraft 1.21.1 lacks server-side cloud height. To match 26.2, use the Overworld's four-block band
+ * starting at 192.33 in dimensions with a sky and no ceiling. Any part of the body can overlap the band.
+ * Open-sky precipitation at the entity's block also qualifies, including snow.
  */
 public final class Airship {
     public static final ResourceLocation HAPPY_GHAST = ResourceLocation.withDefaultNamespace("happy_ghast");
@@ -88,22 +89,20 @@ public final class Airship {
         return inCloudBand(e) || weatherAt(e.level(), e.blockPosition());
     }
 
-    // --- fl (flight): who is flying, and what stays aboard --------------------------------------------------------
-
     /**
      * In the air by flight, not by a jump or a fall: creative or Propeller flight, an elytra, or riding something that
      * flies and is off the ground (a happy ghast, any flying mob or animal, a flying host, a mecha aloft on its own
      * means, anything with no gravity). A player standing on a mountain top in the clouds is not flying.
      */
-    public static boolean flying(net.minecraft.world.entity.player.Player p) {
+    public static boolean flying(Player p) {
         if (p.getAbilities().flying || p.isFallFlying()) return true;
         Entity root = p.getRootVehicle();
         if (root == p || root.onGround() || root.isInWater()) return false;
-        if (isHappyGhast(root) || root instanceof net.minecraft.world.entity.FlyingMob || root instanceof net.minecraft.world.entity.animal.FlyingAnimal
+        if (isHappyGhast(root) || root instanceof FlyingMob || root instanceof FlyingAnimal
                 || root.isNoGravity()) return true;
-        if (root instanceof com.coolfreeze23.headinajar.entity.MechaEntity m) return com.coolfreeze23.headinajar.mecha.MechaLogic.aloft(m);
-        if (root instanceof net.minecraft.world.entity.Mob mob) {
-            var def = com.coolfreeze23.headinajar.host.Hosts.definition(mob);
+        if (root instanceof MechaEntity m) return MechaLogic.aloft(m);
+        if (root instanceof Mob mob) {
+            var def = Hosts.definition(mob);
             return def != null && def.has("flight");
         }
         return false;

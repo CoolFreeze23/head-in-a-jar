@@ -34,7 +34,7 @@ public class CourierRecoveryGameTests {
 
     @GameTest(template = "platform")
     public static void courierWaitsForASafeSpotWithoutChargingTwice(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, HERE.west(10));
+        var p = TestPlayers.protectedPlayer(h, HERE.west(10));
         p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
         h.assertTrue(FormActions.detach(p, 3), "Could not detach");
         var body = (HeadlessBody) h.getLevel().getEntity(FormActions.state(p).body());
@@ -54,6 +54,6 @@ public class CourierRecoveryGameTests {
         h.assertTrue(Courier.deliver(p) && body.distanceTo(p) < 3, "Could not deliver once the area was safe");
         h.assertTrue(body.getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE), "Lost armour");
         h.assertValueEqual(FormActions.state(p).charge(), charge, "Charged twice");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

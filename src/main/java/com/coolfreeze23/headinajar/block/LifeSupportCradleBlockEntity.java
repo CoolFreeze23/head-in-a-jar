@@ -178,9 +178,9 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         else if (wantsSaline && saline.getFluidAmount() == 0) lamp = com.coolfreeze23.headinajar.machine.MachineLamp.WAIT;
         else if (toppingUp) lamp = com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
         else lamp = com.coolfreeze23.headinajar.machine.MachineLamp.READY;
-        // 0.8.3: a dried ghast in therapy: working while it hydrates, waiting with no saline for the next stage
+        // A ghast or head in therapy waits for enough saline to start each stage.
         boolean working = toppingUp;
-        if (ghastStage > 0 || headStage > 0) {
+        if (inTherapy()) {
             boolean dry = !stageFed && saline.getFluidAmount() < com.coolfreeze23.headinajar.airship.Therapy.STAGE_SALINE;
             lamp = !powered ? com.coolfreeze23.headinajar.machine.MachineLamp.LOW : dry ? com.coolfreeze23.headinajar.machine.MachineLamp.WAIT
                     : com.coolfreeze23.headinajar.machine.MachineLamp.WORK;
@@ -455,19 +455,22 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
+    /** A swap can move a head before the cradle notices. Check the registry before upkeep or ejection. */
+    private static boolean registeredHere(HeadRegistry.Head head, Level level, BlockPos pos) {
+        return head != null && head.where() == HeadRegistry.Where.CRADLE && head.spot().dimension().equals(level.dimension())
+                && BlockPos.containing(head.spot().pos()).equals(pos);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, LifeSupportCradleBlockEntity cradle) {
-        // 0.8.3: a dried ghast in therapy hydrates (no head can be docked meanwhile)
+        // A ghast or creature head occupies the seat without a docked player.
         if (cradle.ghastStage > 0 || cradle.headStage > 0 && cradle.headKind == HEAD_CREATURE) {
             if (level.getGameTime() % 20 == 0 && level instanceof ServerLevel server) com.coolfreeze23.headinajar.airship.Therapy.tick(server, cradle);
             return;
         }
         if (cradle.owner == null && level.getGameTime() % 20 == 0) cradle.restSitter(level, pos);
         if (cradle.owner == null || level.getGameTime() % 20 != 0 || level.getServer() == null) return;
-        // Check ownership before spending resources or charging a player who has left.
-        // the registry is the truth: if the player swapped into this head, the Cradle is empty again
         HeadRegistry.Head head = HeadRegistry.get(level.getServer()).head(cradle.owner);
-        if (head == null || head.where() != HeadRegistry.Where.CRADLE || !head.spot().dimension().equals(level.dimension())
-                || !BlockPos.containing(head.spot().pos()).equals(pos)) {
+        if (!registeredHere(head, level, pos)) {
             cradle.clear();
             return;
         }
@@ -519,10 +522,8 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     /** The Cradle is being broken: its head is set down where it stood. */
     public void ejectHead() {
         if (owner == null || !(level instanceof ServerLevel server)) return;
-        // only a head the registry still has here: one its owner already swapped into is not left behind as a ghost
         HeadRegistry.Head record = HeadRegistry.get(server.getServer()).head(owner);
-        if (record == null || record.where() != HeadRegistry.Where.CRADLE || !record.spot().dimension().equals(server.dimension())
-                || !BlockPos.containing(record.spot().pos()).equals(worldPosition)) {
+        if (!registeredHere(record, server, worldPosition)) {
             owner = null;
             return;
         }
@@ -563,9 +564,9 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
             if (reduced) tag.putBoolean("Reduced", true);
             if (upsideDownUntil > 0) tag.putLong("UpsideDownUntil", upsideDownUntil);
         }
-        if (ghastStage > 0 || headStage > 0) {
+        if (inTherapy()) {
             CompoundTag t = new CompoundTag();
-            t.putInt("Stage", ghastStage > 0 ? ghastStage : headStage);
+            t.putInt("Stage", therapyStage());
             // 0.8.4: a head's therapy says what kind it is (no "Kind": a dried ghast, as 0.8.3 saved it)
             if (headStage > 0) t.putInt("Kind", headKind);
             t.putInt("Ticks", stageTicks);
@@ -611,9 +612,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
     /** Only what a client draws (never the save); never empty: an empty update is skipped by the client, which would keep drawing a head that left. */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = kit.syncTag();
-        tag.putBoolean("Synced", true);
-        return tag;
+        return kit.nonEmptySyncTag();
     }
 
     @Override
@@ -666,9 +665,7 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     /** Client: how much the downsized head in therapy has grown back now (1 as it came in, 1.25 at the end), eased. */
     public float growth(double now) {
-        double t = Math.max(0, Math.min(1, (now - growStart) / LIFT_TICKS));
-        double e = -(Math.cos(Math.PI * t) - 1) / 2;
-        return (float) (growFrom + (growth(headStage) - growFrom) * e);
+        return (float) (growFrom + (growth(headStage) - growFrom) * stageEase(now - growStart));
     }
 
     /** Client: a stage seen (from the sync tag, or a setup verb that drives the look before the therapy exists). */
@@ -707,8 +704,11 @@ public class LifeSupportCradleBlockEntity extends BlockEntity implements com.coo
 
     /** Client: the dried ghast's lift off the seat now (px), eased between stages (easeInOutSine). */
     public float lift(double now) {
-        double t = Math.max(0, Math.min(1, (now - liftStart) / LIFT_TICKS));
-        double e = -(Math.cos(Math.PI * t) - 1) / 2;
-        return (float) (liftFrom + (liftTo - liftFrom) * e);
+        return (float) (liftFrom + (liftTo - liftFrom) * stageEase(now - liftStart));
+    }
+
+    private static double stageEase(double elapsed) {
+        double t = Math.max(0, Math.min(1, elapsed / LIFT_TICKS));
+        return -(Math.cos(Math.PI * t) - 1) / 2;
     }
 }

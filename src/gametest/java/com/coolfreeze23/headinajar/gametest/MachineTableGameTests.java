@@ -26,9 +26,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 
 /**
- * The machine tables of 0.8.0 as a game without the supplier sees them (and with it): the supplied tags are empty
- * without it, a vanilla creature's body meets none of the new lines, a jarred head still fits a shulker box, and a
- * Lookout's alarm with an id the game has no sound for falls back to the creature's own. Pass both ways.
+ * Exercise the machine tables with and without the supplier. Check optional tags, vanilla body
+ * matching, shulker box storage and the fallback sound for an unknown Lookout alarm.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)

@@ -53,12 +53,12 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
- * A stand-in second player on the integrated server (smoke only). It joins through PlayerList.placeNewPlayer like a
- * real player, with a connection that records every packet the server sends it instead of sending it anywhere, and
- * the same NeoForge channel setup as the real client, so the mod's own payloads reach it as they would a second
- * client. Its actions are fed to the server as the packets a client would send (use on a block, use an item,
- * interact with or attack an entity, a container button, a JarAction key payload), so they take the server's real
- * path. It does not fall or walk: place it on the ground.
+ * Smoke-only stand-in for a second player on the integrated server. It joins through
+ * {@code PlayerList.placeNewPlayer} and copies the real client's NeoForge channels. Its connection
+ * records descriptions of outgoing packets without sending them to another client.
+ * <p>
+ * Interaction commands feed packets to the server. Setup commands can change inventory, form and vehicle
+ * positions directly. Place the stand-in on the ground because it has no client to simulate movement.
  */
 final class Bystander {
     static final UUID ID = UUID.fromString("5b7d1c1e-0000-4000-8000-00000000b157");
@@ -107,7 +107,7 @@ final class Bystander {
     private static Vec3 pace;
     private static boolean pacing;
 
-    /** The mecha the stand-in rides, or null. */
+    /** Return the stand-in's current vehicle, or null if it is absent or on foot. */
     static Entity vehicle(MinecraftServer server) {
         return present() ? player.getVehicle() : null;
     }

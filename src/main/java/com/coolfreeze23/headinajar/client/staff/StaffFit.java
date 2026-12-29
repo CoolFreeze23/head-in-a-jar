@@ -25,11 +25,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The per-species staff fit: where {@code StaffLayer} draws the lanyard, the Hard Hat and the carried crate on each
- * creature. Client resources {@code assets/<ns>/staff_fit/<species>.json} (written by the art's fit script, never by
- * hand), keyed by their {@code entity} field. Every number is in model px in the named bone's own space. A species with
- * no file (or whose model has not got the bone the file names, as under a model-replacing pack) is drawn from the host
- * neck table instead.
+ * Loads species-specific lanyard, Hard Hat and crate positions from
+ * {@code assets/<ns>/staff_fit/<species>.json}. Key each fit by its {@code entity} field. Coordinates
+ * are pixels in the named bone's frame. Missing files or bones fall back to the host neck table.
  */
 public final class StaffFit {
     /** A part of the model: a Java field of the model class (or {@code root}: the model's root) and a child path below it. */
@@ -87,7 +85,7 @@ public final class StaffFit {
     }
 
     private static volatile Map<EntityType<?>, Fit> fits = Map.of();
-    /** Each model's resolved parts by bone (null in the map: that model has no such bone). */
+    /** Caches resolved bone chains per model. An empty chain records a missing bone. */
     private static final Map<EntityModel<?>, Map<Bone, ModelPart[]>> CHAINS = new WeakHashMap<>();
     private static final ModelPart[] NONE = new ModelPart[0];
 
@@ -108,11 +106,7 @@ public final class StaffFit {
     /** The part chain of a bone on this model (root first), or null when the model has not got it. */
     public static ModelPart[] chain(EntityModel<?> model, Bone bone) {
         Map<Bone, ModelPart[]> known = CHAINS.computeIfAbsent(model, m -> new HashMap<>());
-        ModelPart[] chain = known.get(bone);
-        if (chain == null) {
-            chain = resolve(model, bone);
-            known.put(bone, chain);
-        }
+        ModelPart[] chain = known.computeIfAbsent(bone, key -> resolve(model, key));
         return chain.length == 0 ? null : chain;
     }
 

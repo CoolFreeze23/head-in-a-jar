@@ -8,15 +8,13 @@ Identify an employee, read the lanyard and find out when you owe back pay.
 
 ![Turning from the grass onto a placed cow head in its jar: Jade shows "Jarred Head", "Title: Canteen Supervisor", "No. 0001 · Livestock · Dev's staff", "Bessie (Cow)", "Morale: Content", "Lunch: 0 mB" and "Not on lunch. It looks at you." to its employer](../../images/jade_staff.gif)
 
-The first time the company touches a creature (a syringe or any sampling tool, the Leech Jar or the Hemo-Syringe, the
-saw, placing a jarred head, fitting one to a station, putting down a Utility Shell) it gets a **staff number** and a
-**Personnel File**: its number (four digits, then five after 9999), a name HR gives it from a pool in your language, its
-species and department (Livestock, Field Office, Logistics, Security, Night Shift, Facilities, Accounts, Legal, Sales,
-Marine Division, Demolitions, Senior Management; heads at a Cerebral Array sit on The Board; Utility Shells come from
-the Temp Agency; creatures from other mods are General Staff), its employer, the day it joined, and its last eight
-history lines ("Sampled day 3.", "Jarred day 5.", "Put on the payroll by Steve day 6."). The first time one of yours is
-numbered, DOLORES writes: "Staff No. 0001 (Cow) has been entered in the register. We do not lose staff. We
-occasionally misplace them."
+A creature gets a **staff number** and a **Personnel File** on first contact with the company. Taking a sample counts, including with a Leech Jar or Hemo-Syringe. So do using the saw, placing a jarred head, fitting one to a station and placing a Utility Shell. Taking a sample alone gives the creature a file without putting it on your payroll.
+
+- **Identity.** HR pads short numbers with zeros, from 0001 to 9999. Longer numbers print in full. HR also assigns a name from a list in your language.
+- **Department.** Species determine most assignments. The departments are Livestock, Field Office, Logistics, Security, Night Shift, Facilities, Accounts, Legal, Sales, Marine Division, Demolitions and Senior Management. Heads at a Cerebral Array sit on The Board. Utility Shells come from the Temp Agency. Creatures without a matching department go to General Staff.
+- **History.** The file lists the employer, starting day and last eight entries, such as “Sampled day 3.”, “Jarred day 5.” and “Put on the payroll by Steve day 6.”
+
+DOLORES announces your first registration. For a cow with number 0001, she writes “Staff No. 0001 (Cow) has been entered in the register. We do not lose staff. We occasionally misplace them.”
 
 - **Who employs it:** whoever sawed it (head or host), placed its head, fitted it to a station or put the shell down.
   A creature that was only sampled works for nobody. Heads and hosts from worlds before 0.6.0 are put on file the first

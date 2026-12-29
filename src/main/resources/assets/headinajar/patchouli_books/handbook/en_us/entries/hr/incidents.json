@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Below 10%% mecha health, the Golden Parachute ejects the pilot.$(br2)Instant destruction ejects them too. The glass takes a hit. About half the modules survive.$(br2)$(l)Next$() Use a Glass Patch.",
+      "text": "Below 10%% mecha health, the Golden Parachute ejects the pilot.$(br2)Instant destruction ejects them too. The glass takes a hit. About half the modules survive.$(br2)$(l)Repairs$()$(br)Use a Glass Patch.",
       "title": "0311 · Wreck"
     },
     {

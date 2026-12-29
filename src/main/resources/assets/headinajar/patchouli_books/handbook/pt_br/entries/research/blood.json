@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(l)Seringa$() 30–60$(br)$(l)Precisão$() 60–90$(br)$(l)Broca de Medula$() Esqueletos, Wither$(br)$(l)Torneira de Óleo$() Golem de ferro$(br)$(l)Armadilha de Ecto$() Vex, allay, breeze, golem de neve$(br)$(l)Agulha Leviatã$() Chefões, guardião-ancião, warden"
+      "text": "$(l)Seringa$() 30–60$(br)$(l)Precisão$() 60–90$(br)$(l)Broca de Medula$() Esqueletos, Wither$(br)$(l)Torneira de Óleo$() Golem de ferro$(br)$(l)Armadilha de Ecto$() Obsessor, sereno, vórtice, golem de neve$(br)$(l)Agulha Leviatã$() Chefões, sentinela, guardião-ancião"
     }
   ]
 }

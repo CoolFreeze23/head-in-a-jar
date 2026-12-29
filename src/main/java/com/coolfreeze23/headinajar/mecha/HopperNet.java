@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.mecha;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -15,9 +16,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * The walking mecha's own messages: the drive key held and let go in the cockpit (the Pogo Protocol, Heavy Lifting), and the Golden
- * Parachute's canopy over an ejected jar (opened at the top of the jar's flight, folded when it lands), which every
- * player who can see the jar is told, including one who arrives while it falls.
+ * Receives cockpit drive key changes and syncs Golden Parachute state to observers, including players who
+ * start tracking the jar during descent.
  */
 public final class HopperNet {
     /** Client to server: the drive key went down (true) or came up. */
@@ -139,10 +139,11 @@ public final class HopperNet {
     /** Fired with the deploy at this rate (1 as drawn, up to {@link #FASTEST}); 0 or less: no time to open, tangled. */
     static void fired(ServerPlayer player, float rate) {
         var data = player.getPersistentData();
-        data.putInt(CHUTE, rate > 0 ? FIRED : TANGLED);
+        int state = rate > 0 ? FIRED : TANGLED;
+        data.putInt(CHUTE, state);
         data.putLong(CHUTE + "_at", player.level().getGameTime());
         data.putFloat(CHUTE + "_rate", rate > 0 ? rate : FASTEST);
-        send(player, rate > 0 ? FIRED : TANGLED, 0);
+        send(player, state, 0);
         if (rate <= 0) player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.headinajar.parachute_short"), true);
     }
 
@@ -192,7 +193,7 @@ public final class HopperNet {
     }
 
     public static boolean open(Player player) {
-        return player.getPersistentData().getInt(CHUTE) == 2;
+        return state(player) == OPEN;
     }
 
     @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
@@ -211,7 +212,7 @@ public final class HopperNet {
         public static void tickChute(ServerPlayer player) {
             var data = player.getPersistentData();
             int state = data.getInt(CHUTE);
-            if (state == 0) return;
+            if (state == FOLDED) return;
             long now = player.level().getGameTime();
             long age = now - data.getLong(CHUTE + "_at");
             // once a tick, however many callers
@@ -220,9 +221,7 @@ public final class HopperNet {
             if (age >= 1 && data.contains(CHUTE + "_vy")) {
                 player.setDeltaMovement(data.getDouble(CHUTE + "_vx"), data.getDouble(CHUTE + "_vy"), data.getDouble(CHUTE + "_vz"));
                 player.hurtMarked = true;
-                data.remove(CHUTE + "_vx");
-                data.remove(CHUTE + "_vy");
-                data.remove(CHUTE + "_vz");
+                clearThrow(data);
                 return;
             }
             boolean down = player.onGround() || player.isInWater() || player.isPassenger() || !player.isAlive();
@@ -232,9 +231,7 @@ public final class HopperNet {
                 data.remove(CHUTE + "_at");
                 data.remove(CHUTE + "_tick");
                 data.remove(CHUTE + "_rate");
-                data.remove(CHUTE + "_vx");
-                data.remove(CHUTE + "_vy");
-                data.remove(CHUTE + "_vz");
+                clearThrow(data);
                 send(player, water ? SUNK : FOLDED, (int) age);
                 sound(player, "parachute_fold");
                 return;
@@ -244,7 +241,7 @@ public final class HopperNet {
             if (slow == null || slow.getDuration() < 20) {
                 player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 60, 0, false, false, true));
             }
-            float rate = data.contains(CHUTE + "_rate") ? data.getFloat(CHUTE + "_rate") : 1;
+            float rate = savedRate(data);
             if (state == FIRED && age == CHECK && !room(player)) {
                 data.putInt(CHUTE, TANGLED);
                 send(player, TANGLED, (int) age);
@@ -259,16 +256,26 @@ public final class HopperNet {
         /** Someone who starts seeing a falling jar sees its parachute as it is, at its age. */
         @SubscribeEvent
         public static void tracking(PlayerEvent.StartTracking event) {
-            if (event.getTarget() instanceof Player target && state(target) != 0 && event.getEntity() instanceof ServerPlayer viewer
+            if (event.getTarget() instanceof Player target && state(target) != FOLDED && event.getEntity() instanceof ServerPlayer viewer
                     && viewer.connection != null && viewer.connection.hasChannel(Chute.TYPE)) {
                 long age = target.level().getGameTime() - target.getPersistentData().getLong(CHUTE + "_at");
-                float rate = target.getPersistentData().contains(CHUTE + "_rate") ? target.getPersistentData().getFloat(CHUTE + "_rate") : 1;
+                float rate = savedRate(target.getPersistentData());
                 PacketDistributor.sendToPlayer(viewer, new Chute(target.getId(), state(target), (int) age, rate));
             }
         }
 
         private Events() {
         }
+    }
+
+    private static float savedRate(CompoundTag data) {
+        return data.contains(CHUTE + "_rate") ? data.getFloat(CHUTE + "_rate") : 1;
+    }
+
+    private static void clearThrow(CompoundTag data) {
+        data.remove(CHUTE + "_vx");
+        data.remove(CHUTE + "_vy");
+        data.remove(CHUTE + "_vz");
     }
 
     /** The throw to give the jar once more on the tick after the eject (its client has left the seat by then). */
@@ -293,7 +300,7 @@ public final class HopperNet {
     private static void send(ServerPlayer player, int state, int age) {
         if (player.connection == null) return;
         var data = player.getPersistentData();
-        Chute msg = new Chute(player.getId(), state, age, data.contains(CHUTE + "_rate") ? data.getFloat(CHUTE + "_rate") : 1);
+        Chute msg = new Chute(player.getId(), state, age, savedRate(data));
         if (player.connection.hasChannel(Chute.TYPE)) PacketDistributor.sendToPlayer(player, msg);
         for (ServerPlayer viewer : player.serverLevel().getChunkSource().chunkMap.getPlayersWatching(player)) {
             if (viewer != player && viewer.connection != null && viewer.connection.hasChannel(Chute.TYPE)) PacketDistributor.sendToPlayer(viewer, msg);

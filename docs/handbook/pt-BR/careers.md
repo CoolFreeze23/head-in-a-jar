@@ -9,15 +9,15 @@ Veja o próximo cargo, faça uma avaliação e resolva as queixas antes que a eq
 *"A Noggin & Sons respeita o direito de organização. A Noggin & Sons também mantém uma lista."* A equipe viva e os
 destacados sobem por tarefas, podem ser promovidos ao Conselho e reclamam quando são negligenciados.
 
-<img src="../../images/promotion.gif" width="420" alt="Em primeira pessoa, com a Serra Cirúrgica na mão e um pote vazio na outra, num local de trabalho com uma lhama, um baú e um Relógio de Ponto: uma vaca da equipe, de crachá com borda dourada, se vira para a câmera e acena com a cabeça, confete verde-azulado e dourado estoura sobre a cabeça dela e cai diante do rosto, a cabeça sai do pescoço voando para a câmera e entra no pote numa nuvem branca, e o corpo sem cabeça continua de pé ao lado da lhama">
+<img src="../../images/promotion.gif" width="420" alt="Uma vaca com um crachá de borda dourada acena enquanto caem confetes. O jogador usa a Serra Cirúrgica para transferir a cabeça dela para o pote. O corpo fica ao lado do Relógio de Ponto.">
 
 ## Cargos e a Avaliação de Desempenho
 
-A equipe ganha tarefas no trabalho (uma viagem de transporte, 8 colheitas ou 4 animais, um hostil afugentado, uma hora
-de guarda). Tarefas suficientes deixam um cargo pendente, e o Quadro de Pessoal do Relógio de Ponto mostra "Avaliação
-pendente" na linha dele. Aperte **Avaliar** nessa linha com Papel no inventário: uma folha vira uma **Avaliação de
-Desempenho**, o cargo vai ao mais alto que as tarefas pagam, e o funcionário ganha +5 de moral. Uma vez por dia por
-funcionário, pelo empregador ou por alguém de confiança dele. Passe o mouse sobre a avaliação para lê-la.
+Cada viagem de transporte conta como uma tarefa. O mesmo vale para oito colheitas, quatro animais, uma criatura hostil afugentada ou uma hora de guarda. Quando o funcionário já pode subir de cargo, o Quadro de Pessoal do Relógio de Ponto mostra **Avaliação pendente**.
+
+1. Leve uma folha de papel ao Relógio de Ponto quando o funcionário estiver por perto.
+2. Aperte **Avaliar** na linha do funcionário. O empregador ou alguém de sua confiança pode fazer isso uma vez por dia por funcionário.
+3. Passe o cursor sobre a **Avaliação de Desempenho** para ler o resultado. O funcionário assume o cargo mais alto que as tarefas permitem e ganha 5 de moral, até o máximo de 100.
 
 | Cargo | Benefícios | Salário |
 | --- | --- | --- |
@@ -26,12 +26,18 @@ funcionário, pelo empregador ou por alguém de confiança dele. Passe o mouse s
 | **Associado Sênior**<br>**Tarefas** 300<br>**Crachá** duas listras | **Ritmo de trabalho** x1,2<br>**Filtros por parada de triagem** 6<br>**Carga** metade a mais | x1 |
 | **Líder de Equipe**<br>**Tarefas** 1.000<br>**Crachá** um cartão dourado e uma gravata azul-marinho | **Ritmo de trabalho** x1,3<br>**Filtros por parada de triagem** 9<br>**Carga** metade a mais | x2 |
 
-Um Líder de Equipe faz a equipe do local dele a até 8 blocos trabalhar 10% mais rápido (dois não se somam). A nota da
-avaliação: "Colocado em Plano de Desempenho" se abriu uma queixa desde a última avaliação; senão, "Acima das
-Expectativas" com 100 tarefas ou mais e Engajado, "Dentro das Expectativas" com 25 ou mais, senão "Precisa Melhorar".
-Cartões de triagem impressos a partir da 0.7.2 abrem mais filtros por Entrega (o **+** verde na Prancheta); a Prancheta
-se recusa a imprimir um que ninguém do local saiba ler. Os cartões impressos antes continuam funcionando. Um pictograma
-numa Entrega ocupa o primeiro dos filtros dela (veja Arquivo por Pictograma). Estagiário não faz greve.
+Os funcionários trabalham 10% mais rápido a até 8 blocos de um Líder de Equipe do mesmo local. Um segundo Líder não aumenta o bônus. Estagiário não faz greve.
+
+**Como ler a avaliação.** A primeira regra que se aplica ao funcionário determina a nota.
+
+| Histórico do funcionário | Avaliação |
+| --- | --- |
+| Abriu uma queixa desde a última avaliação | Colocado em Plano de Desempenho |
+| Completou pelo menos 100 tarefas e está Engajado | Acima das Expectativas |
+| Completou pelo menos 25 tarefas | Dentro das Expectativas |
+| Demais casos | Precisa Melhorar |
+
+**Cartões de triagem.** Desde a 0.7.2, o **+** verde na Prancheta permite acrescentar filtros a uma Entrega. A Prancheta se recusa a imprimir um cartão que ninguém do local saiba ler. Os cartões antigos continuam funcionando. Um pictograma ocupa o primeiro filtro da Entrega (veja Arquivo por Pictograma).
 
 ## Promoção ao Conselho
 
@@ -190,4 +196,4 @@ relógio é."
 
 ---
 
-← [Combinar uma cabeça com um corpo](secondment.md) · [Manual do jogador](README.md) · [Encontrar a próxima conquista](advancements.md) →
+← [Combinar uma cabeça com um corpo](secondment.md) · [Manual do jogador](README.md) · [Ver o próximo progresso](advancements.md) →

@@ -20,7 +20,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +29,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
+
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
 
 /**
  * 0.8.3, 3.22 the Tethered Post (with or without the supplier): a worker tied to a fence knot inside its own site works
@@ -47,17 +48,8 @@ public class TetheredPostGameTests {
         return TestPlayers.at(h, "Post", new BlockPos(1, 6, 1));
     }
 
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner) {
-        h.setBlock(CLOCK, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(CLOCK.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(CLOCK);
-        c.setOwner(owner);
-        return c;
+        return GameTestBlocks.clock(h, owner, CLOCK);
     }
 
     private static Cow worker(GameTestHelper h, ServerPlayer p, TimeClockBlockEntity c, BlockPos at) {
@@ -96,7 +88,7 @@ public class TetheredPostGameTests {
             AABB site = Workforce.box(c.getBlockPos());
             WorkerPaths.Result far = WorkerPaths.go(cow, d, h.absolutePos(new BlockPos(16, 6, 24)), 1.0, site, false);
             h.assertValueEqual(far, WorkerPaths.Result.FAILED, "a walk 10 from the post");
-            h.assertValueEqual(d.status, "staff.headinajar.say.tethered", "its line");
+            h.assertValueEqual(d.status, "staff.headinajar.say.tethered", "worker status when the stop is beyond the tether");
             d.lastPath = Long.MIN_VALUE / 2;
             WorkerPaths.Result near = WorkerPaths.go(cow, d, h.absolutePos(new BlockPos(18, 6, 17)), 1.0, site, false);
             h.assertTrue(near != WorkerPaths.Result.FAILED, "a walk 3 from the post was refused");

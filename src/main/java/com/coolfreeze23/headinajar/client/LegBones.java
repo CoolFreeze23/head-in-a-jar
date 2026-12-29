@@ -13,12 +13,10 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import java.util.function.Function;
 
 /**
- * What code does to a multi-leg skeleton's bones every frame, on top of the clips (the Skitter's and the Spider
- * Walker's renderers both call it). The clips are solved for flat ground; on uneven ground the body tilts by the slope
- * under the pads (to the rig's limit) and every leg is solved again, knee up, so each pad stands on the block under it,
- * swinging pads riding the same ground. A climbing frame's whole model is turned onto its wall about the near foot
- * line, and a hanging one along its line. Everything is in the model's own (Blockbench) frame: x right +, z front -;
- * GeckoLib takes code-set rotations in that sign and positions with x negated.
+ * Adjusts Skitter and Spider Walker clips for terrain. Tilt the body within rig limits, then solve each
+ * knee upward to keep the pad at ground height. Wall and hanging poses rotate the whole model. In model
+ * space +X points right and -Z points forward. GeckoLib negates X positions but keeps the rotation
+ * signs.
  */
 public final class LegBones {
     private LegBones() {
@@ -93,10 +91,7 @@ public final class LegBones {
         for (int i = 0; i < n; i++) {
             if (feet[i] == null) continue;
             Vector3f t = new Vector3f((float) feet[i][0], (float) (feet[i][1] + pose.ground[i]), (float) feet[i][2]);
-            // into the body's rest frame: undo its position and turn about its pivot
-            t.sub(bp).sub(0, (float) spec.bodyY(), 0);
-            back.transform(t);
-            t.add(0, (float) spec.bodyY(), 0);
+            toBodySpace(t, bp, back, (float) spec.bodyY());
             double dx = t.x - spec.hipX()[i], dy = t.y - spec.bodyY(), dz = t.z - spec.hipZ()[i];
             double r = Math.hypot(dx, dz);
             double[] a = Legs.solve(r, dy, spec.femur(), spec.tibia());
@@ -140,10 +135,7 @@ public final class LegBones {
             if (hip == null || leg == null || shin == null) continue;
             double[] f = st.model[i];
             Vector3f t = new Vector3f((float) f[0], (float) f[1], (float) f[2]);
-            // into the body's rest frame: undo its position and turn about its pivot
-            t.sub(bp).sub(0, (float) spec.bodyY(), 0);
-            back.transform(t);
-            t.add(0, (float) spec.bodyY(), 0);
+            toBodySpace(t, bp, back, (float) spec.bodyY());
             double dx = t.x - spec.hipX()[i], dy = t.y - spec.bodyY(), dz = t.z - spec.hipZ()[i];
             double r = Math.hypot(dx, dz);
             // a pad out of reach is reached for with the knee still a little bent, not with a straight stick
@@ -154,6 +146,13 @@ public final class LegBones {
             leg.setRotX(Mth.lerp(w, leg.getRotX(), (float) a[0]));
             shin.setRotX(Mth.lerp(w, shin.getRotX(), (float) (a[1] - a[0])));
         }
+    }
+
+    /** Undo body translation and rotation about its pivot before solving hip-to-pad angles. */
+    private static void toBodySpace(Vector3f pad, Vector3f position, Matrix3f inverseRotation, float pivotY) {
+        pad.sub(position).sub(0, pivotY, 0);
+        inverseRotation.transform(pad);
+        pad.add(0, pivotY, 0);
     }
 
     /** Where leg {@code i}'s pad is as the clip posed it (model px), or null if the model lacks the leg. */

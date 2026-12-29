@@ -24,10 +24,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The company's things that have no use of their own in the air, or on a colleague, say where they do go: a jar, the
- * goggles and the collar go in the Separation Chair, a frame or a mecha module in the Gantry, a jar module in the jar
- * menu, Embalming Fluid and Neural Lace on a host body, the saw on a weakened creature. A friend's jar takes saline and a
- * patch from someone it trusts, as a placed head does. Only items with no use of their own are answered here.
+ * Explains where to use an item when no other interaction handled the click. Trusted players can also use
+ * saline or a patch on another player's jar.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID)
 public final class ItemAnswers {

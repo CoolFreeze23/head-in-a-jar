@@ -11,7 +11,6 @@ import com.coolfreeze23.headinajar.genetics.Gene;
 import com.coolfreeze23.headinajar.genetics.GeneSet;
 import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.item.MechaFrameItem;
-import com.coolfreeze23.headinajar.item.MechaModuleItem;
 import com.coolfreeze23.headinajar.machine.GantryPlan;
 import com.coolfreeze23.headinajar.machine.MachineLamp;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
@@ -29,7 +28,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -38,39 +36,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.FixtureItems.module;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
 /**
- * The Assembly Gantry on the kit: every frame is built on its turntable through the Assemble button's packet; the frame
- * stands on the deck once the arm has stood off, turns with the turntable by the same function the client draws, and
- * ends facing whoever pressed Assemble; boarding cuts the build short; a take-apart is the arm's 60 ticks; a repair is
- * instant and then a weld pass; every refusal says why; an old Gantry loads with what it held.
+ * Build each frame through the Gantry's Assemble handler and compare its yaw with the turntable plan.
+ * Also check boarding, disassembly, repairs, clearance, charging and legacy saves.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GantryGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
 
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
     private static long now(GameTestHelper h) {
         return h.getLevel().getGameTime();
-    }
-
-    private static ItemStack module(MechaModule m) {
-        ItemStack stack = new ItemStack(ModRegistry.mechaModule(m));
-        MechaModuleItem.setSlider(stack, 50);
-        return stack;
     }
 
     private static AssemblyGantryBlockEntity gantry(GameTestHelper h, int energy) {
@@ -166,7 +146,7 @@ public class GantryGameTests {
         });
     }
 
-    // --- every frame ---------------------------------------------------------------------------------------------
+    // Every frame
 
     /**
      * Assemble: the arm stands off; nothing on the deck until the plan's lead, then the frame stands at y + 1.25 facing
@@ -273,7 +253,7 @@ public class GantryGameTests {
         h.succeed();
     }
 
-    // --- boarding, taking apart, repair ---------------------------------------------------------------------------
+    // Boarding, taking apart, repair
 
     /** A jar's real click boards the frame mid-build: the build is skipped, the job ends, the arm folds home from there. */
     @GameTest(template = "platform", timeoutTicks = 120)
@@ -363,7 +343,7 @@ public class GantryGameTests {
         });
     }
 
-    // --- refusals --------------------------------------------------------------------------------------------------
+    // Refusals
 
     /** Every no says why, through the button's packet: no frame, no legs, no power, the pad taken, the space over it blocked. */
     @GameTest(template = "platform", timeoutTicks = 60)
@@ -429,7 +409,7 @@ public class GantryGameTests {
         });
     }
 
-    // --- the lamp, the pad, the update tag ----------------------------------------------------------------------
+    // The lamp, the pad, the update tag
 
     /** A frame on the pad with room in its battery charges (the lamp works, the clients are told); full, it waits. */
     @GameTest(template = "platform", timeoutTicks = 80)
@@ -464,7 +444,7 @@ public class GantryGameTests {
         done(h, p);
     }
 
-    // --- old worlds ----------------------------------------------------------------------------------------------
+    // Old worlds
 
     /**
      * A Gantry saved before the turntable (the 0.4.0 save: energy and items, thirteen module slots, no lamp) loads with
@@ -491,7 +471,8 @@ public class GantryGameTests {
         // where an older Gantry's frames really rest: on its 6 px slab (and one already sunk to the block's base)
         parked.setPos(parked.getX(), h.absolutePos(FLOOR).getY() + 0.375, parked.getZ());
         h.runAfterDelay(20, () -> {
-            h.assertTrue(h.getBlockState(FLOOR).getValue(com.coolfreeze23.headinajar.block.MachineBlock.FACING) == net.minecraft.core.Direction.EAST, "it turned");
+            h.assertTrue(h.getBlockState(FLOOR).getValue(com.coolfreeze23.headinajar.block.MachineBlock.FACING) == net.minecraft.core.Direction.EAST,
+                    "The restored Gantry should still face east");
             h.assertTrue(h.getBlockState(FLOOR).getValue(MachineLamp.LAMP) != MachineLamp.OFF, "the lamp is still off with 40 kFE and a frame parked");
             h.assertTrue(Math.abs(parked.getY() - gantry.deck().y) < 1e-3, "the parked frame was not lifted onto the deck: " + parked.getY());
             parked.discard();

@@ -19,17 +19,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 0.8.4: a Use on one of the mod's blocks whose outline stands out past what vanilla's server takes for a click on a
- * block. The server refuses a click more than one block from the clicked block's centre on any axis
- * ({@code ServerGamePacketListenerImpl.handleUseItemOn}), and judges reach to the block's own cell; the Cerebral Array's
- * jury box (three blocks by three round its cell) and the Employee Mount's cubicle (to 31 px) are clicked out there.
- * For those blocks only, a click anywhere on the block's own outline is taken, and reach is judged to the outline;
- * every other block keeps vanilla's check exactly ({@code mixin.OversizeUseMixin}).
- *
- * <p>Before that, the crosshair has to find them. Vanilla's look walks the cells along the line of sight and stops at
- * the first cell whose own block it hits, so a look at the front row of the jury box over the floor ends on the floor
- * before it ever gets to the Array's cell. {@link #nearer} looks again, for the mod's blocks whose outline stands out of
- * their cell only, and takes theirs when it is nearer ({@code mixin.OversizePickMixin}).
+ * Some machine outlines extend beyond their own cells. Vanilla can hit the floor under the front row of a Cerebral
+ * Array before reaching the block that owns that row. {@link #nearer} checks nearby outlines and keeps the closer
+ * hit.
+ * <p>For a Head in a Jar block that exceeds the vanilla click bounds, the server checks the hit and player reach
+ * against the outline's bounding box. Other blocks retain the vanilla checks.
  */
 public final class OversizeReach {
     /** How far off its outline's box a click may land and still be on it (the client's hit lies on the surface). */
@@ -38,6 +32,11 @@ public final class OversizeReach {
     static final double VANILLA = 1.0000001;
 
     private OversizeReach() {}
+
+    private static boolean insideCell(AABB bounds) {
+        return bounds.minX >= 0 && bounds.minY >= 0 && bounds.minZ >= 0
+                && bounds.maxX <= 1 && bounds.maxY <= 1 && bounds.maxZ <= 1;
+    }
 
     // Keep the palette test conservative: state, neighbours and player can all affect the actual outline.
     private static boolean candidate(BlockState state) {
@@ -116,7 +115,7 @@ public final class OversizeReach {
                                 VoxelShape shape = context.getBlockShape(state, level, p);
                                 if (shape.isEmpty()) continue;
                                 AABB b = shape.bounds();
-                                if (b.minX >= 0 && b.minY >= 0 && b.minZ >= 0 && b.maxX <= 1 && b.maxY <= 1 && b.maxZ <= 1) continue;   // in its cell: vanilla finds it
+                                if (insideCell(b)) continue;   // in its cell: vanilla finds it
                                 BlockHitResult mine = shape.clip(from, context.getTo(), p.immutable());
                                 if (mine == null) continue;
                                 double d = mine.getLocation().distanceToSqr(from);
@@ -160,7 +159,7 @@ public final class OversizeReach {
                     VoxelShape shape = there.getShape(level, p, CollisionContext.empty());
                     if (shape.isEmpty()) continue;
                     AABB b = shape.bounds();
-                    if (b.minX >= 0 && b.minY >= 0 && b.minZ >= 0 && b.maxX <= 1 && b.maxY <= 1 && b.maxZ <= 1) continue;   // in its cell: the room checks see it
+                    if (insideCell(b)) continue;   // in its cell: the room checks see it
                     for (AABB theirs : shape.toAabbs()) {
                         AABB at = theirs.move(p);
                         for (AABB m : mine) if (at.intersects(m)) return true;

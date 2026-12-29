@@ -5,6 +5,8 @@ import com.coolfreeze23.headinajar.feedback.Refusals;
 import com.coolfreeze23.headinajar.feedback.Refuser;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.JarState;
+import com.coolfreeze23.headinajar.fx.HouseSounds;
+import com.coolfreeze23.headinajar.heritage.Heritage;
 import com.coolfreeze23.headinajar.host.Hosts;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import net.minecraft.core.BlockPos;
@@ -13,9 +15,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -72,13 +74,11 @@ public final class MechaLogic {
         float hopDamage;
     }
 
-    // --- weight ---------------------------------------------------------------------------------------
-
     /** Speed multiplier from load: full to 60%, then down to 60% at the rating, 30% overloaded, 0 locked. */
     public static double loadSpeed(float load) {
         if (load <= 0.6f) return 1;
         if (load <= 1.0f) return 1 - (load - 0.6f) / 0.4f * 0.4f;
-        if (load <= 1.25f) return 0.3;
+        if (load <= LOAD_LOCK) return 0.3;
         return 0;
     }
 
@@ -98,7 +98,7 @@ public final class MechaLogic {
         return m.load() > 1.0f;
     }
 
-    // --- movement (both sides) -------------------------------------------------------------------------
+    // Movement on both client and server
 
     public static Vec3 riddenInput(MechaEntity m, Player pilot) {
         boolean swimming = m.isInWater() && m.has(MechaModule.AQUA_FINS);
@@ -192,7 +192,10 @@ public final class MechaLogic {
         if (m.frame().animated()) {
             // the body turns after the pilot (its sensor takes the look at once); a crouched or venting machine holds still
             m.yRotO = m.getYRot();
-            if (m.pogoAt() < 0 && m.vent() == 0 && (!Bulwark.rooted(m) || Bulwark.turnsToGrab(m)) && !Siege.rooted(m) && !Executive.rooted(m) && !Chimera.rooted(m)) m.setYRot(net.minecraft.util.Mth.approachDegrees(m.getYRot(), pilot.getYRot(), BODY_TURN));
+            if (m.pogoAt() < 0 && m.vent() == 0 && (!Bulwark.rooted(m) || Bulwark.turnsToGrab(m))
+                    && !Siege.rooted(m) && !Executive.rooted(m) && !Chimera.rooted(m)) {
+                m.setYRot(Mth.approachDegrees(m.getYRot(), pilot.getYRot(), BODY_TURN));
+            }
             m.yBodyRot = m.getYRot();
             m.yHeadRot = pilot.getYRot();
         } else {
@@ -273,13 +276,11 @@ public final class MechaLogic {
         // the Thrust slider sets the lift: 0.45 to 0.85 (0.65, as before, at the default 50%)
         impulse(m, new Vec3(v.x, 0.45 + 0.4 * m.sliderAt(m.indexOf(MechaModule.JUMP_JETS)) / 100.0, v.z));
         m.fallDistance = 0;
-        m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.JETS.get(), 1, 0.8f);
+        m.playSound(HouseSounds.JETS.get(), 1, 0.8f);
         // the jets' own burst on an animated frame (each client plays it at the socket)
         if (m.frame().animated()) m.level().broadcastEntityEvent(m, MechaEntity.JET_BURST);
         return true;
     }
-
-    // --- every server tick ---------------------------------------------------------------------------------
 
     public static void serverTick(MechaEntity m) {
         ServerLevel level = m.serverLevel();
@@ -298,11 +299,13 @@ public final class MechaLogic {
             heat += 0.2f;
         }
         if (overloaded(m)) drain *= 1.5f;
-        if (pilot == null) drain = 0.5f;
-        // a parked machine's cores and tools make no heat: nobody is running them (it never vents parked)
-        if (pilot == null) heat = 0;
-        // nobody aboard holds a button (an eject, the Golden Parachute or a logout mid-press leaves none held)
-        if (pilot == null) m.armsHeld = 0;
+        if (pilot == null) {
+            // Parked tools generate no heat. Clear any buttons left held by an eject or logout.
+            drain = 0.5f;
+            heat = 0;
+            m.armsHeld = 0;
+        }
+
         // power in
         int gain = 0;
         if (m.has(MechaModule.GALVANIC_STACK)) gain += 10;
@@ -372,8 +375,10 @@ public final class MechaLogic {
             }
             // a button with no arm behind it on this frame
             int pressed = full ? 0 : m.armsHeld & ~m.armsBefore & ~armed & 3;
-            if (pressed != 0) m.dryFire((pressed & 1) != 0 ? 0 : 1);
-            if (pressed != 0) Refusals.deny(sp, Refuser.at(m), "mecha.arm.empty", Component.translatable("block.headinajar.assembly_gantry"));
+            if (pressed != 0) {
+                m.dryFire((pressed & 1) != 0 ? 0 : 1);
+                Refusals.deny(sp, Refuser.at(m), "mecha.arm.empty", Component.translatable("block.headinajar.assembly_gantry"));
+            }
         } else {
             for (int side = 0; side < m.frame().slots(MechaModule.Slot.ARM); side++) MechaArms.release(m, side);
         }
@@ -450,13 +455,11 @@ public final class MechaLogic {
         m.setVent(VENT_TICKS);
         m.setHeat(m.frame().heatCap * 0.5f);
         // an animated frame's blast comes with its clip's tick 3 (Hopper.serverTick)
-        if (!m.frame().animated()) m.playSound(com.coolfreeze23.headinajar.fx.HouseSounds.VENT_STEAM.get(), 2, 0.6f);
+        if (!m.frame().animated()) m.playSound(HouseSounds.VENT_STEAM.get(), 2, 0.6f);
         if (pilot != null && !FormActions.state(pilot).has(ModuleType.HEAT_SHIELD)) {
             pilot.hurt(m.serverLevel().damageSources().hotFloor(), 2);
         }
     }
-
-    // --- damage -------------------------------------------------------------------------------------------
 
     /** Riot Shield, thorns: returns the damage the frame actually takes. */
     public static float incomingDamage(MechaEntity m, DamageSource source, float amount) {
@@ -508,7 +511,7 @@ public final class MechaLogic {
             GoldenParachute.eject(m, pilot);
             var state = FormActions.state(pilot);
             if (state.integrity() > 1) state.setIntegrity(state.integrity() - 1);
-            level.playSound(null, pilot.getX(), pilot.getY(), pilot.getZ(), com.coolfreeze23.headinajar.fx.HouseSounds.JAR_KNOCK.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 0.9f);
+            level.playSound(null, pilot.getX(), pilot.getY(), pilot.getZ(), HouseSounds.JAR_KNOCK.get(), SoundSource.PLAYERS, 1, 0.9f);
             com.coolfreeze23.headinajar.feedback.Warnings.danger(pilot, 1, "mecha.wrecked", m.getDisplayName(), state.integrity(), state.maxIntegrity(),
                     net.minecraft.network.chat.Component.translatable("item.headinajar.glass_patch"));
         }
@@ -537,7 +540,7 @@ public final class MechaLogic {
         for (int i = 0; i < m.cargo().getContainerSize(); i++) m.spawnAtLocation(m.cargo().removeItemNoUpdate(i));
     }
 
-    // --- shared helpers for arms --------------------------------------------------------------------------
+    // Shared arm targeting
 
     static BlockHitResult lookBlock(Player pilot, double range) {
         Vec3 eye = pilot.getEyePosition();
@@ -557,7 +560,7 @@ public final class MechaLogic {
         BlockState state = level.getBlockState(pos);
         if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !level.mayInteract(pilot, pos)) return false;
         // 0.8.2, Heritage Protection, for every tool that breaks through here: never a find, nor the ground one rests on
-        if (com.coolfreeze23.headinajar.heritage.Heritage.find(state) || com.coolfreeze23.headinajar.heritage.Heritage.holdsUp(level, pos)) return false;
+        if (Heritage.find(state) || Heritage.holdsUp(level, pos)) return false;
         if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, pilot)).isCanceled()) return false;
         var be = level.getBlockEntity(pos);
         var drops = Block.getDrops(state, level, pos, be, pilot, new ItemStack(Items.IRON_PICKAXE));
@@ -576,7 +579,8 @@ public final class MechaLogic {
         queue.add(start);
         while (!queue.isEmpty() && seen.size() < 128) {
             BlockPos p = queue.poll();
-            if (!seen.add(p) || !level.getBlockState(p).is(BlockTags.LOGS)) {
+            if (!seen.add(p)) continue;
+            if (!level.getBlockState(p).is(BlockTags.LOGS)) {
                 seen.remove(p);
                 continue;
             }

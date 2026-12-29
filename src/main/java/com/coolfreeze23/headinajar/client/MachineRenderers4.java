@@ -1,12 +1,13 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.block.PowerBlockEntities;
+import com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import software.bernie.geckolib.cache.object.GeoBone;
 
-/** The fourth batch's renderers on the kit ({@link MachineRenderers.Base}). */
+/** Machine renderers for relay masts, the signal jammer, turret pedestal and body locker. */
 public final class MachineRenderers4 {
     private MachineRenderers4() {
     }
@@ -74,7 +75,7 @@ public final class MachineRenderers4 {
 
     // --- Turret Pedestal ------------------------------------------------------------------------------------------
 
-    static class Turret extends MachineRenderers.Base<com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity> {
+    static class Turret extends MachineRenderers.Base<TurretPedestalBlockEntity> {
         Turret() {
             // 0.8.4: room for a Bell M (30 px across, 32 tall on the tray) tilted on the pin
             super("turret_pedestal", -24, 0, -24, 24, 50, 24);
@@ -87,13 +88,13 @@ public final class MachineRenderers4 {
         }
 
         @Override
-        protected boolean awake(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t, double now) {
+        protected boolean awake(TurretPedestalBlockEntity t, double now) {
             return MachineAnimations4.awake(t, now);
         }
 
         /** The mount turned and tilted by code; the cradle's and the barrel's frames kept for the jar and the muzzle. */
         @Override
-        protected void pose(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t, MachineRenderers.Model<com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity> model, float partial) {
+        protected void pose(TurretPedestalBlockEntity t, MachineRenderers.Model<TurretPedestalBlockEntity> model, float partial) {
             double now = MachineAnimations.now(t);
             GeoBone yaw = model.bone("yaw"), pitch = model.bone("pitch"), recoil = model.bone("recoil");
             if (yaw == null || pitch == null) return;
@@ -111,7 +112,7 @@ public final class MachineRenderers4 {
         }
 
         /** How far (px) each jaw stands out past the jar's foot for the vessel on the tray: 0 for a jar, 4 for Bell S, 8 for Bell M. */
-        static float jawOpen(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t) {
+        static float jawOpen(TurretPedestalBlockEntity t) {
             var info = t.headInfo();
             if (info == null || info.type() == null) return 0;
             int bell = JarredHeadRenderer.bell(info.type(), info.size(), info.villagerData(), info.jar());
@@ -120,7 +121,7 @@ public final class MachineRenderers4 {
 
         /** After the bones are drawn: this turret's bore mouth, kept on it for the lock beam (the model's bones are shared by every turret). */
         @Override
-        public void postRender(com.mojang.blaze3d.vertex.PoseStack pose, com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t, software.bernie.geckolib.cache.object.BakedGeoModel model,
+        public void postRender(com.mojang.blaze3d.vertex.PoseStack pose, TurretPedestalBlockEntity t, software.bernie.geckolib.cache.object.BakedGeoModel model,
                                net.minecraft.client.renderer.MultiBufferSource buffers, @org.jetbrains.annotations.Nullable com.mojang.blaze3d.vertex.VertexConsumer buffer,
                                boolean isReRender, float partialTick, int light, int overlay, int colour) {
             super.postRender(pose, t, model, buffers, buffer, isReRender, partialTick, light, overlay, colour);
@@ -133,7 +134,7 @@ public final class MachineRenderers4 {
 
         /** The real jar at full size, standing on the cradle's tray (its anchor 2 px above the pin line), turning and tilting with it. */
         @Override
-        protected void contents(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light, float partial) {
+        protected void contents(TurretPedestalBlockEntity t, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light, float partial) {
             // the staff badge on the base drum, for the head that works here
             StaffBadge.draw(pose, buffers, light, t.badge(), StaffBadge.TURRET);
             if (t.head().isEmpty() || t.getLevel() == null) return;
@@ -154,29 +155,37 @@ public final class MachineRenderers4 {
             pose.popPose();
         }
 
-        /** Per turret: how stirred its saline is now (0-1), and when that was last worked out. */
-        private static final java.util.Map<com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity, float[]> RIPPLE = new java.util.WeakHashMap<>();
+        private static final java.util.Map<TurretPedestalBlockEntity, Ripple> RIPPLE = new java.util.WeakHashMap<>();
+
+        private static final class Ripple {
+            float strength;
+            float lastAge;
+
+            Ripple(float age) {
+                lastAge = age;
+            }
+        }
 
         /**
          * A Lookout raising the alarm stirs its jar's saline: the stir eases in (a third of the way each tick) when the
          * alarm shows and dies away more slowly (a tenth a tick) after it, so the fluid never starts or stops in one frame.
          */
-        private static float ripple(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t, float age) {
+        private static float ripple(TurretPedestalBlockEntity t, float age) {
             boolean on = t.alarmShown();
-            float[] s = RIPPLE.get(t);
-            if (s == null) {
+            Ripple state = RIPPLE.get(t);
+            if (state == null) {
                 if (!on) return 0;
-                s = new float[]{0, age};
-                RIPPLE.put(t, s);
+                state = new Ripple(age);
+                RIPPLE.put(t, state);
             }
-            float dt = Math.max(0, Math.min(20, age - s[1]));
-            s[1] = age;
-            s[0] += ((on ? 1 : 0) - s[0]) * (1 - (float) Math.pow(on ? 2 / 3f : 0.9f, dt));
-            if (!on && s[0] < 0.005f) {
+            float dt = Math.max(0, Math.min(20, age - state.lastAge));
+            state.lastAge = age;
+            state.strength += ((on ? 1 : 0) - state.strength) * (1 - (float) Math.pow(on ? 2 / 3f : 0.9f, dt));
+            if (!on && state.strength < 0.005f) {
                 RIPPLE.remove(t);
                 return 0;
             }
-            return s[0];
+            return state.strength;
         }
     }
 
@@ -184,7 +193,7 @@ public final class MachineRenderers4 {
      * Where the lock beam starts and every shot leaves: the bore's mouth, 6 px in front of the barrel's pivot, in the world,
      * as this turret was last drawn (so it follows the cradle as it slews); the top of the mount until it has been drawn.
      */
-    public static net.minecraft.world.phys.Vec3 muzzle(com.coolfreeze23.headinajar.block.TurretPedestalBlockEntity t) {
+    public static net.minecraft.world.phys.Vec3 muzzle(TurretPedestalBlockEntity t) {
         return t.muzzleSeen != null ? t.muzzleSeen : t.getBlockPos().getCenter().add(0, 0.9, 0);
     }
 

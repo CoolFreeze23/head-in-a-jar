@@ -21,10 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The swap made visible. A bystander sees a teal mote leave the goggles and arc to the collar, or back (straight up and
- * away when the other end is over 32 blocks off), a ring at each end, the body left behind power down and the one
- * entered shake awake. The doer keeps the 10-tick static wipe; under the photosensitive option that wipe is a plain
- * crossfade from the last frame of the old view.
+ * Draws the transfer between goggles and collar for bystanders. The local player sees a ten-tick wipe.
+ * In photosensitive mode, capture the last frame before the swap and crossfade to the new view.
  */
 public final class SwapFx {
     private record Trip(Vec3 from, Vec3 to, long start, int length, boolean away) {
@@ -49,21 +47,24 @@ public final class SwapFx {
         long now = level.getGameTime();
         int dir = Math.round(fx.arg());
         boolean arriveOnly = dir == 2;
+        int wakeDelay = 0;
         if (!arriveOnly) {
             ring(fx.a(), 0.35f);
             boolean away = dir == 0;
             double d = fx.a().distanceTo(fx.b());
             int length = away ? 16 : Mth.clamp((int) (10 + d * 0.5), 10, 20);
             TRIPS.add(new Trip(fx.a(), away ? fx.a().add(0, 12, 0) : fx.b(), now, length, away));
-            if (!away) FxManager.later(length, () -> ring(fx.b(), 0.4f));
+            if (!away) {
+                wakeDelay = length;
+                FxManager.later(length, () -> ring(fx.b(), 0.4f));
+            }
         } else {
             ring(fx.b(), 0.4f);
         }
         // entityA: the body left behind (powers down); entityB: the body entered (shakes awake)
         if (fx.entityA() >= 0) PoseFx.powerDown(fx.entityA());
         if (fx.entityB() >= 0) {
-            int delay = arriveOnly || dir == 0 ? 0 : Mth.clamp((int) (10 + fx.a().distanceTo(fx.b()) * 0.5), 10, 20);
-            FxManager.later(delay, () -> PoseFx.wake(fx.entityB()));
+            FxManager.later(wakeDelay, () -> PoseFx.wake(fx.entityB()));
         }
     }
 

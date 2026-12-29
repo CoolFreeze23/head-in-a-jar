@@ -13,7 +13,6 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -33,8 +32,6 @@ import java.util.UUID;
 public final class QuantumItems {
     private QuantumItems() {
     }
-
-    // --- Collar Cam upgrades ---------------------------------------------------------------------------------
 
     public enum Upgrade {
         WIDE_LENS, PERISCOPE_STALK, NIGHT_OPTICS, WATERPROOF_SEAL, SHIELDED_HOUSING, ANTENNA_WHIP, NOISE_FILTER, THERMAL_OVERLAY, ZOOM_OPTIC;
@@ -122,8 +119,6 @@ public final class QuantumItems {
         }
     }
 
-    // --- Entangled Pair ---------------------------------------------------------------------------------------
-
     public static Optional<UUID> entangled(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return Optional.empty();
@@ -163,6 +158,11 @@ public final class QuantumItems {
         }
     }
 
+    static void addPairId(ItemStack stack, List<Component> tooltip) {
+        entangled(stack).ifPresent(id -> tooltip.add(Component.translatable("item.headinajar.entangled_shard.id",
+                id.toString().substring(0, 8)).withStyle(ChatFormatting.LIGHT_PURPLE)));
+    }
+
     /** One half of a pair. Craft it with Relay Goggles or a Collar Cam to entangle them. */
     public static class ShardItem extends Item {
         public ShardItem(Properties properties) {
@@ -171,8 +171,7 @@ public final class QuantumItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-            entangled(stack).ifPresent(id -> tooltip.add(Component.translatable("item.headinajar.entangled_shard.id", id.toString().substring(0, 8))
-                    .withStyle(ChatFormatting.LIGHT_PURPLE)));
+            addPairId(stack, tooltip);
             tooltip.add(Component.translatable("item.headinajar.entangled_shard.how").withStyle(ChatFormatting.DARK_GRAY));
         }
 

@@ -18,8 +18,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Assembly Gantry: one cell, a louvred pedestal wearing the lamp, with its turntable's deck standing 4 px into the
- * cell above (the frame stands on it, at y + 1.25). The arm and the turntable are drawn by its renderer.
+ * The Gantry occupies one cell. Its turntable extends four pixels into the cell above, putting the frame at y +
+ * 1.25. The renderer draws the arm and turntable.
  */
 public class AssemblyGantryBlock extends MachineBlock<AssemblyGantryBlockEntity> {
     /** Facing north: the pedestal, the hub, the turntable's deck (into the cell above), the module tray. */

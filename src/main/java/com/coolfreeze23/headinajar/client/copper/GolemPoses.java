@@ -22,21 +22,13 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The copper golem's poses, set right after its model's own animation ({@code StaffPoses.after}, from
- * {@code LivingRendererPoseMixin}). The supplier's golem model resets every part each frame before animating, so these
- * may set or add; every move is eased in and out ({@link GolemMotion}). A staff golem keeps vanilla's idle twirl (its
- * synced state stays IDLE); a pose that needs stillness (the lean, the shrug, the scab's hurry, the Wellness ring)
- * takes the twirl out as it comes in, putting the head back where the golem is looking.
- * <p>
- * The golem's glowing eyes are drawn by the supplier's emissive layer through a second copy of the model, which it
- * animates again on its own: before that copy draws, its parts are matched to the posed model's ({@link #match}, from
- * {@code HierarchicalModelPoseMixin}), so the eyes stay on a head that leans, shakes or bows.
- * <p>
- * Side-Eye is posed here too, on any staff worker's head: it follows an unhired golem carrying something past.
+ * Adjusts the golem after its model resets and animates each frame. Fade out the idle twirl during
+ * gestures that need a steady head. The emissive layer animates a second model, so {@link #match} copies
+ * the finished pose before the eyes draw. Staff members can also glance at a passing courier.
  */
 public final class GolemPoses {
     /** The golem model posed this frame (its eyes layer's copy is matched to it), or null. */
-    private static EntityModel<?> source;
+    private static HierarchicalModel<?> source;
     private static final Map<HierarchicalModel<?>, List<ModelPart>> PARTS = new WeakHashMap<>();
 
     private GolemPoses() {
@@ -46,7 +38,7 @@ public final class GolemPoses {
     public static void after(EntityModel<?> model, LivingEntity entity, float pt) {
         source = null;
         if (Copper.isGolem(entity)) {
-            if (model instanceof HierarchicalModel<?> h && golem(h, entity, pt)) source = model;
+            if (model instanceof HierarchicalModel<?> h && golem(h, entity, pt)) source = h;
             return;
         }
         if (WorkerLines.look(entity) != null) sideEye(model, entity, pt);
@@ -59,9 +51,9 @@ public final class GolemPoses {
 
     /** From {@code HierarchicalModelPoseMixin}, as a model draws: a second copy of the posed golem model takes its pose. */
     public static void match(HierarchicalModel<?> model) {
-        EntityModel<?> from = source;
+        HierarchicalModel<?> from = source;
         if (from == null || from == model || from.getClass() != model.getClass()) return;
-        List<ModelPart> a = parts((HierarchicalModel<?>) from), b = parts(model);
+        List<ModelPart> a = parts(from), b = parts(model);
         if (a.size() != b.size()) return;
         for (int i = 0; i < a.size(); i++) b.get(i).copyFrom(a.get(i));
     }
@@ -215,19 +207,16 @@ public final class GolemPoses {
         Entity golem = w.target >= 0 ? worker.level().getEntity(w.target) : null;
         if (golem != null && !GolemLooks.carryingUnhired(golem)) golem = null;
         float bodyYaw = Mth.rotLerp(pt, worker.yBodyRotO, worker.yBodyRot);
+        // Follow the golem and return to the worker's own gaze at the same rate.
+        float targetYaw = golem == null ? Mth.rotLerp(pt, worker.yHeadRotO, worker.yHeadRot) : yawTo(worker, golem.getPosition(pt));
+        float relativeYaw = Mth.wrapDegrees(targetYaw - bodyYaw) * Mth.DEG_TO_RAD;
+        w.yaw = GolemMotion.chase(w.yaw, Mth.clamp(relativeYaw, -GolemMotion.SIDE_MAX, GolemMotion.SIDE_MAX), dt);
         if (golem != null) {
-            float rel = Mth.wrapDegrees(yawTo(worker, golem.getPosition(pt)) - bodyYaw) * Mth.DEG_TO_RAD;
-            w.yaw = GolemMotion.chase(w.yaw, Mth.clamp(rel, -GolemMotion.SIDE_MAX, GolemMotion.SIDE_MAX), dt);
-        } else {
-            // back to where it was looking, at the same rate
-            float own = Mth.wrapDegrees(Mth.rotLerp(pt, worker.yHeadRotO, worker.yHeadRot) - bodyYaw) * Mth.DEG_TO_RAD;
-            w.yaw = GolemMotion.chase(w.yaw, Mth.clamp(own, -GolemMotion.SIDE_MAX, GolemMotion.SIDE_MAX), dt);
-            if (Math.abs(w.yaw - own) < 0.01f) {
-                w.weight = 0;
-                return;
-            }
+            w.weight = 1;
+        } else if (Math.abs(w.yaw - relativeYaw) < 0.01f) {
+            w.weight = 0;
+            return;
         }
-        w.weight = golem != null ? 1 : w.weight;
         head.yRot = Mth.lerp(w.weight, head.yRot, w.yaw);
         if (model instanceof HumanoidModel<?> hm) hm.hat.copyFrom(hm.head);
     }

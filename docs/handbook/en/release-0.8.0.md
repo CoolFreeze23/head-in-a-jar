@@ -4,9 +4,7 @@
 
 [New](#new) · [Updating](#updating)
 
-Head in a Jar now works with Vanilla Backport, which brings the newer Minecraft creatures to 1.21.1. Head Office calls
-it "the supplier". It is optional: without it nothing changes, and with it every new creature gets its proper file
-instead of being treated as a generic one.
+Vanilla Backport brings creatures from newer Minecraft versions to 1.21.1. Head Office calls this optional mod “the supplier”. Install it to give each new arrival a file of its own.
 
 <img src="../../images/new_arrivals_jars.png" width="560" alt="Eight Life Support Jars on grass, each with a new creature's head floating in green saline: a creaking's bark head with orange eyes, a copper golem's head with its antenna, a nautilus and a zombie nautilus with their tentacles, a camel husk's head and neck, a parched skull, a happy ghast's smiling face in an Executive jar and a whole sulfur cube in a Reinforced jar">
 
@@ -45,9 +43,7 @@ instead of being treated as a generic one.
 
 ## Updating
 
-- Without Vanilla Backport the game plays as 0.7.2, and 0.7.2 worlds load with nothing changed. A 0.8.0 game and a
-  0.7.2 server can join each other either way, as long as both have Vanilla Backport or neither does: Vanilla Backport
-  turns away a game or server without it.
+- Worlds from 0.7.2 still load. Without Vanilla Backport, gameplay stays the same as in 0.7.2. Clients and servers on 0.7.2 and 0.8.0 can connect in either direction if both have Vanilla Backport or both omit it.
 - Vanilla Backport 1.2.2 (with its Platform library) is the version tested. It is never required.
 
 <details><summary>Full details</summary>

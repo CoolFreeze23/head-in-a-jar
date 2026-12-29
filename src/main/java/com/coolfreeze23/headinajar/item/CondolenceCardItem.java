@@ -14,10 +14,7 @@ import net.minecraft.world.item.component.CustomData;
 
 import java.util.List;
 
-/**
- * HR's card, dropped where a member of staff left the company. Never crafted; read by hovering. It carries the leaver's
- * number, name and species and the day it left, so each reader sees the name in their own language's pool.
- */
+/** Stores the employee's identity and departure date so each client can translate the card. */
 public class CondolenceCardItem extends Item {
     public CondolenceCardItem(Properties properties) {
         super(properties);
@@ -27,10 +24,7 @@ public class CondolenceCardItem extends Item {
     public static ItemStack of(StaffFile file, long day) {
         ItemStack stack = new ItemStack(ModRegistry.CONDOLENCE_CARD.get());
         CompoundTag tag = new CompoundTag();
-        tag.putInt("Number", file.number);
-        tag.putString("Species", file.species);
-        if (file.customName != null) tag.putString("CustomName", file.customName);
-        else tag.putInt("NameIndex", file.nameIndex);
+        StaffDocument.writeIdentity(tag, file);
         tag.putLong("Day", day);
         CustomData.set(DataComponents.CUSTOM_DATA, stack, tag);
         return stack;
@@ -41,11 +35,7 @@ public class CondolenceCardItem extends Item {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return;
         CompoundTag tag = data.getUnsafe();
-        StaffFile f = new StaffFile();
-        f.number = tag.getInt("Number");
-        f.species = tag.getString("Species");
-        f.customName = tag.contains("CustomName") ? tag.getString("CustomName") : null;
-        f.nameIndex = tag.contains("NameIndex") ? tag.getInt("NameIndex") : 0;
+        StaffFile f = StaffDocument.readIdentity(tag);
         tooltip.add(Component.translatable("item.headinajar.condolence_card.sorry", Staff.name(f)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.headinajar.condolence_card.record", Staff.number(f.number), Staff.species(f),
                 Staff.shown(tag.getLong("Day"))).withStyle(ChatFormatting.DARK_GRAY));

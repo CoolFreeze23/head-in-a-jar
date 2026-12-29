@@ -16,11 +16,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * What a jar sounds like getting about, heard by everyone near it: the Wheels' motor while it drives, the tipped jar
- * rolling, the Propeller while it flies (loops whose pitch and volume follow the jar's speed), and the Hop Springs
- * releasing and the jar landing. And the link heard by the one driving a body over it: static in their own head, in
- * bands by link quality, swelling on exactly the ticks the weak link drops their inputs ({@link LinkStatic}). Every
- * client works it out for every player it can see, from the synced jar state and the player's motion.
+ * Plays movement sounds from synced jar state and speed for each nearby player. Only the pilot hears
+ * link static. Its peaks coincide with dropped inputs.
  */
 public final class JarSounds {
     /** Top speeds the loops are scaled to, blocks a tick: the jar on its wheels, tipped and rolling, flying. */

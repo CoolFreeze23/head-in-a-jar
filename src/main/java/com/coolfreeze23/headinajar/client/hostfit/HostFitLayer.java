@@ -21,9 +21,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 0.8.4: a host's fitting ({@link HostFit}), drawn on the creature's own model as it moves: each piece in its bone's
- * frame, and the seat's frame kept for the jar drawn on it (the pilot's, from the player's own render; a seconded
- * head's, from the host's Post). Added to every living renderer; a creature without a fit costs a map lookup.
+ * Draws each fitting in its host bone's frame. Save the seat transform for the player's jar or the
+ * seconded head drawn after the host. Skip entities without a {@link HostFit}.
  */
 public class HostFitLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final Map<ResourceLocation, GeoPiece> GEOS = new HashMap<>();

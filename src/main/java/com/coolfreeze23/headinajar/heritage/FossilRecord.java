@@ -6,6 +6,7 @@ import com.coolfreeze23.headinajar.genetics.GeneArchive;
 import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.registry.ArchiveRegistry;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
+import com.coolfreeze23.headinajar.supplier.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -25,15 +26,13 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * 0.8.2, the Fossil Record (2.8): one time in 15, a brushed-out suspicious block from one of the six archaeology tables
- * also gives a Fossilised Sample, beside the find. The Centrifuge spins it (12 s, 3,000 FE) into a DNA Fraction of
- * quality 30 to 50 of a creature fitting its site, chosen as the spin starts for the spinner's team (the Centrifuge's
- * last user; its finder's for a machine nobody has opened). A fossil fraction reads like any other, so the three
- * [REDACTED] cells (the giant, the illusioner, and the zombie horse where the supplier's Mounts of Mayhem content is not
- * registered) are filed at last; it is never printed.
+ * Brushing can uncover a Fossilised Sample alongside the usual find. The sample records the site.
+ * The Centrifuge chooses a species when the spin starts, using the last operator's team or, for an
+ * unopened machine, the finder's team. The resulting DNA Fraction can fill the [REDACTED] cells
+ * for the giant, illusioner and, without Mounts of Mayhem, zombie horse. It cannot be printed.
  */
 public final class FossilRecord {
-    /** One completed brushing in this many gives a fossil; one fossil in this many is a site's rare creature. */
+    /** Independent one-in-N rolls for finding a fossil and for selecting a rare species. */
     public static final int ODDS = 15, RARE = 20;
     public static final int MIN_QUALITY = 30, MAX_QUALITY = 50;
     /** The Centrifuge's spin of a fossil: 12 s for 3,000 FE (13 and 12 a tick, turn about). */
@@ -133,24 +132,22 @@ public final class FossilRecord {
 
     /** Whether the supplier's Mounts of Mayhem content is registered here (by its marker id, never by which mod). */
     public static boolean mayhemRegistered() {
-        return com.coolfreeze23.headinajar.supplier.Supplier.registered(MAYHEM_MARKER);
+        return Supplier.registered(MAYHEM_MARKER);
     }
 
     /**
-     * The species a fossil from {@code site} gives a team that has already sampled {@code sampled}: one of the site's
-     * creatures, or one time in {@link #RARE} its rare one (the desert's giant; the trail ruins' illusioner, or half the
-     * time the zombie horse when both are equally known and {@code mayhem} is false). Trail ruins give a land creature the team has not sampled,
-     * while one is left, else any of them. Only creatures this game has are offered.
+     * Roll once for a rare species. Desert sites can yield a giant. Trail ruins can yield an illusioner
+     * or, without Mounts of Mayhem, a zombie horse. Within the chosen trail ruins pool, prefer species
+     * the team has yet to sample.
      */
     public static String species(Excavation.Site site, Set<String> sampled, boolean mayhem, RandomSource random) {
         boolean rare = Odds.hits(random, RARE);
         return switch (site) {
-            case DESERT_WELL, DESERT_PYRAMID -> rare && exists(GIANT) ? GIANT : any(DESERT, random);
+            case DESERT_WELL, DESERT_PYRAMID -> rare && Supplier.registered(GIANT) ? GIANT : any(DESERT, random);
             case TRAIL_RUINS -> {
                 if (rare) {
                     List<String> odd = new ArrayList<>(rareOnes(site, mayhem));
-                    odd.removeIf(id -> !exists(id));
-                    // The same one-in-twenty roll. Prefer a missing file before repeating a rare.
+                    odd.removeIf(id -> !Supplier.registered(id));
                     if (odd.stream().anyMatch(id -> !sampled.contains(id))) odd.removeIf(sampled::contains);
                     if (!odd.isEmpty()) yield odd.get(random.nextInt(odd.size()));
                 }
@@ -185,13 +182,8 @@ public final class FossilRecord {
     }
 
     private static String any(List<String> from, RandomSource random) {
-        List<String> here = from.stream().filter(FossilRecord::exists).toList();
+        List<String> here = from.stream().filter(Supplier::registered).toList();
         return here.isEmpty() ? from.get(0) : here.get(random.nextInt(here.size()));
-    }
-
-    private static boolean exists(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        return rl != null && BuiltInRegistries.ENTITY_TYPE.containsKey(rl);
     }
 
     /**

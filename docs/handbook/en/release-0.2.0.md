@@ -4,8 +4,7 @@
 
 [New](#new) · [Changed](#changed) · [Fixed](#fixed) · [Updating](#updating)
 
-The Separation Chair is rebuilt and fully animated, its attendant DOLORES talks you through the operation, and things
-that did nothing when clicked now say why.
+DOLORES talks you through the rebuilt Separation Chair as the hood scans your head and the claw lowers it into the jar. When a click fails, the game tells you why.
 
 <img src="../../images/operation.gif" width="600" alt="The Separation Chair at work: the barrier comes down, the hood scans the patient, the claw carries the head into the jar on the tray">
 
@@ -36,7 +35,7 @@ that did nothing when clicked now say why.
 
 ## Updating
 
-- Older saves load: a mecha charged above its new battery size starts full.
+- Older saves still load. If a mecha had more charge than its new battery can hold, it starts with a full battery.
 - Players in existing worlds get their handbook at their next login.
 
 <details><summary>Full details</summary>

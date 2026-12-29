@@ -13,15 +13,11 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * The action bar (DOLORES's lines at the chair, the mod's refusals) sits just above the hotbar, where the bottom of a
- * tall chat message (a memo of four or five lines) also reaches: drawn there, each crossed the other. While chat lines
- * are showing under it, the action bar steps up to just above them; with no chat in the way it stays where vanilla puts
- * it. Never higher than a little under the crosshair.
+ * Lift the action bar above visible chat lines when they overlap. Leave a gap below the crosshair.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class ActionBarRoom {
-    /** Vanilla's gap under the chat (ChatComponent's bottom margin) and the action bar's lowest place over the bottom. */
-    private static final int CHAT_BOTTOM = 40, BAR_BOTTOM = 68;
+    private static final int BAR_BOTTOM = 68;
     private static boolean lifted;
 
     private ActionBarRoom() {
@@ -52,10 +48,9 @@ public final class ActionBarRoom {
         Gui gui = mc.gui;
         if (gui.overlayMessageString == null || gui.overlayMessageTime <= 0) return 0;
         int top = chatTop(mc, height);
-        if (top >= height - CHAT_BOTTOM) return 0;
+        if (top >= height - ChatRoom.CHAT_BOTTOM) return 0;
         ChatComponent chat = gui.getChat();
-        double scale = chat.getScale();
-        int chatRight = (int) Math.ceil((Mth.ceil(chat.getWidth() / scale) + 12) * scale);
+        int chatRight = ChatRoom.backdropRight(chat, chat.getScale());
         int text = mc.font.width(gui.overlayMessageString);
         // the bar as vanilla (with NeoForge's lift over taller HUD columns) draws it: its backdrop 6 over and 7 under its line
         int line = height - Math.max(Math.max(gui.leftHeight, gui.rightHeight) + 9, BAR_BOTTOM);
@@ -70,7 +65,7 @@ public final class ActionBarRoom {
     /** The top of the chat lines drawn now (screen y), or the chat's bottom when none is showing. */
     private static int chatTop(Minecraft mc, int height) {
         ChatComponent chat = mc.gui.getChat();
-        if (mc.options.chatVisibility().get() == net.minecraft.world.entity.player.ChatVisiblity.HIDDEN) return height - CHAT_BOTTOM;
+        if (mc.options.chatVisibility().get() == net.minecraft.world.entity.player.ChatVisiblity.HIDDEN) return height - ChatRoom.CHAT_BOTTOM;
         double scale = chat.getScale();
         int lineHeight = (int) (9.0 * (mc.options.chatLineSpacing().get() + 1.0));
         int ticks = mc.gui.getGuiTicks();
@@ -81,8 +76,8 @@ public final class ActionBarRoom {
             // as ChatComponent: a line shows for 200 ticks after it came, fading over its last 20 (counted until it is gone)
             if (line != null && (focused || ticks - line.addedTime() < 200)) shown = i + 1;
         }
-        if (shown == 0) return height - CHAT_BOTTOM;
-        int bottom = Mth.floor((height - CHAT_BOTTOM) / scale);
+        if (shown == 0) return height - ChatRoom.CHAT_BOTTOM;
+        int bottom = Mth.floor((height - ChatRoom.CHAT_BOTTOM) / scale);
         // standing on the jar's bars when they are in its way (ChatRoom)
         return (int) Math.floor((bottom - shown * lineHeight) * scale) - ChatRoom.lift();
     }

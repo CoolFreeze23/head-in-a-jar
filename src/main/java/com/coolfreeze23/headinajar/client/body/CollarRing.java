@@ -17,9 +17,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 /**
- * The bayonet collar between a host's neck and the jar on it: a brass ring with two lugs, just round the jar's base
- * plate. As the jar seats it twists a quarter turn into place, like a bottle cap. The jar and its seat are untouched;
- * the ring is drawn around them. Sized per jar (whole pixels, nothing scaled).
+ * Draws a two-lug bayonet ring around the jar's base. It turns a quarter revolution as the jar seats.
+ * Each size has its own pixel geometry so the seat position stays fixed.
  */
 public final class CollarRing {
     public static final ResourceLocation TEXTURE = HeadInAJar.id("textures/entity/host_collar.png");

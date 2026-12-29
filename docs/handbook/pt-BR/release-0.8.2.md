@@ -4,11 +4,9 @@
 
 [Novidades](#novidades) · [Mudanças](#mudanças) · [Corrigido](#corrigido) · [Atualizando](#atualizando)
 
-A arqueologia entra para a empresa. Pincelar ruínas antigas agora desenterra fósseis para virar DNA, os registros da
-firma que estava aqui antes da Noggin & Sons e ovos de farejador que já chocam na folha de pagamento. Fragmentos de
-cerâmica etiquetam os seus baús, o que você põe em cima de uma mesa muda o humor da cabeça e os mechas deixam o achado
-onde ele está. Nada disso precisa de outro mod: arqueologia, fragmentos de cerâmica, vasos decorados e ovos de farejador
-já estão no Minecraft 1.21.1.
+A arqueologia entra para a empresa. Use o pincel nas ruínas para encontrar fósseis que rendem DNA, registros da firma que veio antes da Noggin & Sons e ovos de farejador. Os filhotes já nascem na folha de pagamento.
+
+Use fragmentos de cerâmica para identificar baús e decore a mesa para mudar o humor da cabeça. Os mechas deixam os achados no lugar. Arqueologia, fragmentos de cerâmica, vasos decorados e ovos de farejador já fazem parte do Minecraft 1.21.1. Não precisa de outro mod.
 
 <img src="../../images/fossil_brush.gif" width="480" alt="Primeira pessoa numa ruína da trilha escavada: um pincel trabalha num bloco de cascalho suspeito entre o cascalho e a terracota da ruína até ele virar cascalho comum e saltarem dois itens, um fragmento de cerâmica e uma Amostra Fossilizada; o rótulo sobre ela diz (em inglês) Fossilised Sample, Sample (Unknown), Found at: Trail Ruins">
 
@@ -120,11 +118,9 @@ já estão no Minecraft 1.21.1.
 
 ## Atualizando
 
-- Mundos da 0.8.1 abrem sem nada mudado, com ou sem o Vanilla Backport. Um jogo 0.8.2 entra num servidor 0.8.1,
-  desde que os dois tenham o Vanilla Backport ou nenhum tenha; lá ele joga como a 0.8.1: um fragmento de cerâmica
-  abre a Entrega como sempre abriu, as cabeças não olham para as fotos, e a Pá Escavadeira e o Braço Broca ainda
-  cavam blocos suspeitos, com achado e tudo. Um jogo 0.8.1 não entra num servidor 0.8.2: para em "Conexão perdida" (o
-  servidor tem itens novos e uma criatura nova: o chamariz da Imagem e Semelhança). Atualize os dois.
+- Mundos da 0.8.1 continuam funcionando com ou sem o Vanilla Backport. Para jogar em grupo, instale o Vanilla Backport nos dois lados ou deixe ambos sem ele.
+- **Cliente 0.8.2 e servidor 0.8.1.** A conexão funciona. Um fragmento de cerâmica ainda abre a Entrega, as cabeças ignoram as fotos e a Pá Escavadeira e o Braço Broca ainda cavam blocos suspeitos, com achado e tudo.
+- **Cliente 0.8.1 e servidor 0.8.2.** Aparece “Conexão perdida”. O servidor tem itens novos e uma criatura nova, o chamariz da Imagem e Semelhança. Atualize os dois lados.
 - A arqueologia funciona sem o Vanilla Backport. Só o arbusto-vaga-lume, a olhoquídea aberta, o cinábrio e o enxofre da
   Decoração de Mesa precisam dele.
 

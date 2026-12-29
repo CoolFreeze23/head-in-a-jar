@@ -12,11 +12,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
 
 /**
- * What each kit machine's clips are and when they play: one chooser per controller, reading only synced state (the
- * kit's clock, its open bit, block events seen, the machine's own few fields), so every player sees the same tick.
+ * Selects machine clips from synced clocks, open state, block events and machine data. Each controller
+ * reads the same timeline on every client.
  */
 public final class MachineAnimations {
     private MachineAnimations() {
@@ -129,23 +128,27 @@ public final class MachineAnimations {
                 && settled(c, "drawer", kit.open(), now, 6) && settled(c, "flag", c.hasOutput(), now, 6);
     }
 
+    static KitController<?> controller(GeoAnimatable machine, String name) {
+        var manager = machine.getAnimatableInstanceCache().getManagerForId(0);
+        return manager.getAnimationControllers().get(name) instanceof KitController<?> kit ? kit : null;
+    }
+
     /** A toggle controller has seen the state {@code bit} and finished playing its change (or, never run, the state is rest). */
     private static boolean settled(GeoAnimatable machine, String name, boolean bit, double now, int length) {
-        AnimationController<?> c = machine.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get(name);
-        if (!(c instanceof KitController<?> k) || k.lastBit == null) return !bit;
+        KitController<?> k = controller(machine, name);
+        if (k == null || k.lastBit == null) return !bit;
         return k.lastBit == bit && now - k.mark >= length;
     }
 
     private static boolean tapResting(SalineMixerBlockEntity mixer, double now) {
-        AnimationController<?> c = mixer.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get("tap");
-        return !(c instanceof KitController<?> k) || k.lastBit == null || !k.lastBit && now - k.mark >= 10;
+        KitController<?> k = controller(mixer, "tap");
+        return k == null || k.lastBit == null || !k.lastBit && now - k.mark >= 10;
     }
 
     /** A toggle controller of this machine is still moving back to rest. */
     static boolean toggling(GeoAnimatable machine, String name, double now, int length) {
-        var manager = machine.getAnimatableInstanceCache().getManagerForId(0);
-        AnimationController<?> c = manager.getAnimationControllers().get(name);
-        return c instanceof KitController<?> k && KitController.toggleAwake(k, now, length);
+        KitController<?> k = controller(machine, name);
+        return k != null && KitController.toggleAwake(k, now, length);
     }
 
     /** The Pile's lamp says it is working (the twitch and the spark only then). */
@@ -244,8 +247,8 @@ public final class MachineAnimations {
 
     /** The Cradle's dock controller has something in the chair, or is still playing what left it. */
     private static boolean chairMoving(com.coolfreeze23.headinajar.block.LifeSupportCradleBlockEntity c, double now) {
-        AnimationController<?> a = c.getAnimatableInstanceCache().getManagerForId(0).getAnimationControllers().get("dock");
-        return a instanceof KitController<?> k && k.lastState >= 0 && (k.lastState != CHAIR_EMPTY || now - k.mark < 24);
+        KitController<?> k = controller(c, "dock");
+        return k != null && k.lastState >= 0 && (k.lastState != CHAIR_EMPTY || now - k.mark < 24);
     }
 
     // --- Body Printer ------------------------------------------------------------------------------------------
@@ -254,7 +257,7 @@ public final class MachineAnimations {
     public static double printTick(com.coolfreeze23.headinajar.block.BodyPrinterBlockEntity p, double now) {
         double t = p.kit().elapsed(now);
         if (t < 0) return -1;
-        return p.waits() ? Math.min(t, 1177) : Math.min(t, 1200);
+        return Math.min(t, p.waits() ? 1177 : 1200);
     }
 
     public static void printer(com.coolfreeze23.headinajar.block.BodyPrinterBlockEntity printer, AnimatableManager.ControllerRegistrar controllers) {

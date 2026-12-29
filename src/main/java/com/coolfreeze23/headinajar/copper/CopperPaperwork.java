@@ -15,8 +15,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 
 /**
- * 0.8.4, the chapter's paperwork where it does something: the Board's "a statue of the chairman" and the staff who can
- * see automation from their desk. Both answer "no" in a game without the copper golem.
+ * Handles the Board's statue motion and checks whether nearby automation is visible to staff. Both features
+ * require copper golems.
  */
 public final class CopperPaperwork {
     /** How far from the Board a statue of the chairman is looked for, and how far staff can see a copper golem at work. */

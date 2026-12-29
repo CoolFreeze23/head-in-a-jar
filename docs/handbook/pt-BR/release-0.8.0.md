@@ -4,9 +4,7 @@
 
 [Novidades](#novidades) · [Atualizando](#atualizando)
 
-O Head in a Jar agora funciona com o Vanilla Backport, que traz as criaturas do Minecraft mais novo para a 1.21.1. A
-Matriz chama ele de "o fornecedor". É opcional: sem ele nada muda, e com ele cada criatura nova ganha a sua própria
-ficha em vez de ser tratada como uma criatura qualquer.
+O Vanilla Backport traz criaturas de versões mais recentes do Minecraft para a 1.21.1. A Sede chama esse mod opcional de “fornecedor”. Instale-o para que cada recém-chegado ganhe uma ficha própria.
 
 <img src="../../images/new_arrivals_jars.png" width="560" alt="Oito Potes de Suporte Vital na grama, cada um com a cabeça de uma criatura nova flutuando no soro verde: a cabeça de casca de um rangedor com olhos laranja, a cabeça de um golem de cobre com a antena, um náutilo e um náutilo zumbi com os tentáculos, a cabeça e o pescoço de um camelo-múmia, um crânio de ressecado, o rosto sorridente de um ghast feliz num pote Executivo e um cubo de enxofre inteiro num pote Reforçado">
 
@@ -45,9 +43,7 @@ ficha em vez de ser tratada como uma criatura qualquer.
 
 ## Atualizando
 
-- Sem o Vanilla Backport o jogo funciona como a 0.7.2, e mundos da 0.7.2 abrem sem nada mudado. Um jogo 0.8.0 e um
-  servidor 0.7.2 se conectam nos dois sentidos, desde que os dois tenham o Vanilla Backport ou nenhum tenha: o próprio
-  Vanilla Backport recusa jogo ou servidor sem ele.
+- Mundos da 0.7.2 continuam funcionando. Sem o Vanilla Backport, a experiência é a mesma da 0.7.2. Clientes e servidores nas versões 0.7.2 e 0.8.0 podem se conectar nos dois sentidos, desde que ambos tenham o Vanilla Backport ou ambos estejam sem ele.
 - A versão testada é o Vanilla Backport 1.2.2 (com a biblioteca Platform). Ele nunca é obrigatório.
 
 <details><summary>Todos os detalhes</summary>

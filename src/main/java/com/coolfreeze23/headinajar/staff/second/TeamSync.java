@@ -17,19 +17,15 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Team sync: a seconded head and its body bond as they work (1% every 24 seconds on shift with a card, half that when
- * their blood does not mix; an oil body at full rate), and the body's traits (25%), Ability (50%), Secondary (75%) and
- * the 100% bonus open with it. The job brain uses the body's abilities on their cooldowns ({@link BodyWork}).
- * <p>
- * Only a tick on the job with a card counts: not awaiting, not in the line, not on a detail, not off site, not on an
- * operator's break, and not dry (a head with no broth does nothing). Each quarter is a pulse down the body for whoever
- * watches (an {@code Fx} of kind {@link Fx#TEAM_SYNC_PULSE}) and a change the collar's watchers are sent; at 100 the
- * employer earns Team Spirit (when they next come by, if they are away).
+ * A seconded pair earns sync while working a card with broth available. Mismatched blood
+ * halves the rate unless the body runs on oil. Each quarter unlocks a benefit, updates the
+ * collar's watchers and sends a pulse. At full sync the employer earns Team Spirit, with
+ * delivery deferred if the employer is away.
  */
 public final class TeamSync {
     /** Team sync earned a tick of work at the full rate (%): 1% every 480 ticks, 100% in 40 minutes. */
     public static final float RATE = 1f / 480f;
-    /** Where each thing opens. */
+    /** Sync percentages that unlock each benefit. */
     public static final int TRAITS = 25, ABILITY = 50, SECONDARY = 75, FULL = 100;
     /** Brain flag bit 0 (saved): the pair reached 100% while its employer was away, and Team Spirit is still owed. */
     public static final int FLAG_SPIRIT_DUE = 1;
@@ -71,8 +67,8 @@ public final class TeamSync {
     }
 
     /**
-     * Whether this tick is work that bonds: on the job with a card (a personal one or a rack posting), the brain running
-     * (no operator's break, staff and secondments on), and broth in the canister.
+     * Count personal cards and rack assignments. Pausing work, disabling secondments or
+     * running out of broth suspends progress.
      */
     public static boolean counts(Mob host, SecondeeData d) {
         WorkerData w = Workforce.data(host);

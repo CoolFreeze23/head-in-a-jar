@@ -2,7 +2,7 @@
 
 # A Cadeira de Separação
 
-Confira o espaço em volta da cadeira, preencha os quatro espaços e descubra por que a DOLORES não deixa você assinar.
+Confira se a bandeja pode sair, coloque os quatro componentes e descubra por que a DOLORES não deixa você assinar.
 
 [Do que ela precisa](#do-que-ela-precisa) · [O que é recusado](#o-que-é-recusado) · [A operação, passo a passo](#a-operação-passo-a-passo) · [Levantando antes do corte](#levantando-antes-do-corte) · [Desgaste da lâmina e o erro](#desgaste-da-lâmina-e-o-erro) · [DOLORES](#dolores) · [Memorandos da DOLORES](#memorandos-da-dolores)
 
@@ -18,22 +18,28 @@ profissional quanto a isso.
   paciente cuja cabeça foi enxugada é cortado para um Pote Reduzido, seja qual for o pote carregado, e o pote carregado
   é gasto do mesmo jeito (veja [O Pote Reduzido](downsizing.md#o-pote-reduzido)).
 - **Alimente a cadeira** com uma [Pilha Galvânica](power.md#pilha-galvânica). De frente para a Pilha, coloque a cadeira no chão, bem em frente à base da Pilha. Acompanhe a barra de energia da cadeira. A Pilha pode marcar zero enquanto transfere energia. A cadeira precisa de **40.000 FE** por padrão, guarda 50.000 e recebe até 2.000 FE por tique.
-- **Espaço** (esquerda e direita do ponto de vista do paciente sentado): o bloco à esquerda do assento e o bloco acima
-  dele (a bandeja: com eles bloqueados, nem dá para colocar um pote), o bloco da frente e os dois acima dele, o bloco
-  da frente à esquerda a um e a dois de altura, e o espaço acima da cadeira.
+- **Espaço.** Deixe oito espaços livres. A bandeja sai à esquerda do paciente, ou seja, **à sua direita quando você olha de frente para o assento**. Se um dos dois espaços da bandeja estiver bloqueado, a cadeira não aceita o pote.
 
-**Antes de colocar a cadeira na prévia**, segure-a e mire no chão. A seta indica para onde a bandeja vai sair. O raio marca a conexão com a Pilha. Uma marca de confirmação indica que as bases se encostam, mesmo com a Pilha vazia. Remova os blocos marcados com um X vermelho, inclusive no teto.
+| Para quem está sentado | Espaços a liberar |
+| --- | --- |
+| À esquerda, para a bandeja | O bloco ao lado do assento e o de cima |
+| Em frente | O bloco na frente do assento e os dois acima dele |
+| Na diagonal à frente, à esquerda | Os dois blocos **acima** do nível do assento. O bloco de baixo pode ficar. |
+| Sobre a cadeira | O bloco logo acima do assento |
 
-**Usar** senta você e abre o console. **Agachar** e **Usar** de mãos vazias o abre sem sentar. Quem clicar enquanto
-alguém está sentado, e qualquer pote, recebe só o console. Só o paciente sentado pode assinar.
+**Antes de colocar a cadeira**, segure-a e mire no chão. A seta indica para onde a bandeja vai sair. O raio marca a conexão com a Pilha. Uma marca de confirmação indica que as bases se encostam, mesmo com a Pilha vazia. Remova os blocos marcados com um X vermelho, inclusive no teto.
 
-**Na prévia**, o console indica uma pendência por vez, da bandeja bloqueada ao último frasco de soro que falta. Se o aviso mencionar o teto, libere o terceiro bloco acima do piso no ponto indicado, à frente ou na diagonal à esquerda de quem está sentado. Passe o cursor sobre o ícone esmaecido de um espaço para ver qual peça vai ali e como colocá-la.
+Aperte **Usar** para sentar e abrir o console. Para abrir o console sem sentar, aperte **Agachar + Usar** de mãos vazias. Se você estiver num pote ou alguém já estiver sentado, ainda pode abrir o console. Só o paciente sentado pode assinar.
+
+Em **Próximo passo**, o console indica uma pendência por vez, da bandeja bloqueada ao último frasco de soro que falta. Se o aviso mencionar o teto, libere o terceiro bloco acima do piso no ponto indicado, à frente ou na diagonal à esquerda de quem está sentado. Passe o cursor sobre o ícone esmaecido de um espaço para ver qual peça vai ali e como colocá-la.
 
 Depois de se sentar, com a cadeira pronta, passe o cursor sobre **Segure e assine** para conferir o custo, a taxa de cancelamento e o risco de erro da lâmina. Pressione o botão por dois segundos para aprovar o **Formulário 27-B**. Se soltar antes ou tirar o cursor do botão, a caneta se levanta e você não paga nada.
 
 ## O que é recusado
 
-Estas são as falas da DOLORES na **0.8.5**. Na prévia, siga a próxima instrução do console.
+Se o botão mostrar **Pendente**, passe o cursor sobre ele para ver o que falta. Quando aparecer **Pode assinar**, passe o cursor de novo para conferir as condições.
+
+Para quem joga na **0.8.5**, estas eram as respostas da DOLORES.
 
 | Falta | Ela diz |
 |---|---|
@@ -73,11 +79,11 @@ ao Berço." Seu pote começa cheio de carga, soro e vidro.
 
 **Agache-se** antes de completar cinco segundos para cancelar. Você fica com todas as peças. A cadeira cobra um quarto do custo da operação (**10.000 FE** por padrão). Depois de cinco segundos, as amarras seguram. Se o paciente sair do jogo depois do corte, a operação termina na hora.
 
-**Na prévia**, se alguém bloquear a cadeira depois da assinatura e a operação precisar parar, você recupera as peças e a energia, sem taxa de cancelamento. A DOLORES já identificou o bloco responsável.
+Se alguém bloquear a cadeira depois da assinatura e a operação precisar parar, você recupera as peças e a energia, sem taxa de cancelamento. A DOLORES já identificou o bloco responsável.
 
 ## Desgaste da lâmina e o erro
 
-**Na prévia**, não há risco de erro na sua primeira separação, mesmo que a lâmina de uma cadeira de uso coletivo já esteja gasta. A operação ainda desgasta a lâmina. Nas próximas visitas, confira o risco antes de assinar.
+**Não há risco de erro na sua primeira separação**, mesmo que a lâmina de uma cadeira de uso coletivo já esteja gasta. A operação ainda desgasta a lâmina. Nas próximas visitas, confira o risco antes de assinar.
 
 Cada operação soma 5% de desgaste à lâmina (3% com um Pedreiro de plantão ao lado da cadeira). Acima de 80%, a lâmina
 pode errar: 10% de chance com 85% de desgaste, subindo até 40% com 100%. Sem Pedreiro, as primeiras 17 operações saem
@@ -103,17 +109,17 @@ o paciente a ouve abafada pela anestesia. Cada recusa dela é falada no máximo 
 
 Em geral, um bipe anuncia a mensagem da DOLORES no chat. A maioria dos memorandos chega uma vez por jogador. Se outro funcionário sumir, ela pode avisar de novo.
 
-**Prévia.** A primeira receita aparece na dica do [manual](book.md). O memorando de boas-vindas se aposentou com todos os benefícios.
+A primeira receita aparece na dica do [manual](book.md). O memorando de boas-vindas se aposentou com todos os benefícios.
 
 | Quando | O que ela diz |
 |---|---|
-| Perdeu o manual ao morrer antes de obter aço | Para repor o [manual](book.md), junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Na prévia, esse lembrete só aparece depois da conquista **Dia de Integração**. |
-| Primeiro lingote de aço | Na bancada, mostre todas as receitas e procure **27-B**. Na prévia, a busca também mostra as [peças da cadeira](first-week.md#dia-1-aço-cirúrgico-e-peças). |
-| Primeira vez que você abastece a Pilha à mão | Na prévia, se você ainda precisa ligar a [cadeira à Pilha](power.md#pilha-galvânica) no modo Sobrevivência, a DOLORES manda uma dica de posicionamento. Com a voz dela ativada, você ouve um agradecimento no seu idioma. |
-| Em segurança após a primeira operação | Na prévia, se ainda houver trabalho, chega um convite curto para fazer hora extra. Passe o cursor sobre **Vagas Abertas** no chat para ver o que falta. Consulte as metas em [Progressos](advancements.md). |
+| Perdeu o manual ao morrer antes de obter aço | Para repor o [manual](book.md), junte um livro e uma Mistura de Aço Cirúrgico antes de fundi-la. Esse lembrete só aparece depois da conquista **Dia de Integração**. |
+| Primeiro lingote de aço | Na bancada, mostre todas as receitas e procure **27-B**. A busca também mostra as [peças da cadeira](first-week.md#dia-1-aço-cirúrgico-e-peças). |
+| Primeira vez que você abastece a Pilha à mão | Se você ainda precisa ligar a [cadeira à Pilha](power.md#pilha-galvânica) no modo Sobrevivência, a DOLORES manda uma dica de posicionamento. Com a voz dela ativada, você ouve um agradecimento no seu idioma. |
+| Em segurança após a primeira operação | Se ainda houver trabalho, chega um convite curto para fazer hora extra. Passe o cursor sobre **Vagas Abertas** no chat para ver o que falta. Consulte as metas em [Progressos](advancements.md). |
 | Conectado, com a cabeça deixada para trás (na bandeja, no chão ou acoplada) | Teste **Trocar** perto da cadeira e tenha um Kit de Sutura à mão. A Bolsa de Cabeça poupa soro na estrada. Um Berço ligado cuida da cabeça em casa. |
 | Conectado, com a cabeça deixada abaixo de um quarto do soro | Quando acabar, o vidro racha, e aí a morte é de verdade: use Soro Craniano nela, ou carregue-a. |
-| Um pote sem Braço Manipulador | Potes não têm mãos; as máquinas da firma atendem você, o resto não. Instale um Braço pelo **Menu do pote**: fabrique-o ainda com as mãos (3 lingotes de ferro, redstone, uma lingote de cobre) e guarde-o no bolso. |
+| Um pote sem Braço Manipulador | Potes não têm mãos; as máquinas da firma atendem você, o resto não. Instale um Braço pelo **Menu do pote**: fabrique-o ainda com as mãos (3 lingotes de ferro, redstone, um lingote de cobre) e guarde-o no bolso. |
 | Em qualquer forma de pote, com a carga abaixo de um quarto | Fique numa Base de Recarga alimentada, ponha redstone no espaço de recarga do menu do pote ou acople num Berço de Suporte Vital. |
 | Sua primeira montaria num hospedeiro | A sincronia sobe uns 5% por minuto; a primeira habilidade abre em 50% (**Habilidade**), a segunda em 75%. **Agachar** faz você descer. |
 | Seu primeiro mecha montado | Está na plataforma: **Trocar** para o pote e **Usar** no mecha para entrar; segure **Agachar** e **Menu do pote** para sair. |

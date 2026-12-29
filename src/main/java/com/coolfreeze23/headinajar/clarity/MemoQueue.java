@@ -14,9 +14,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * DOLORES keeps to the house rules: at most one memo a minute to each reader, and none while a Separation Chair near
- * them is operating. A memo due sooner waits here and goes out on the reader's own tick once both are clear. Waiting
- * memos are dropped at logout and may be earned again later.
+ * Space each player's memos a minute apart and keep the pager quiet during nearby chair operations.
+ * Recheck queued advice before delivery. Logging out clears pending memos so players can earn them again.
  */
 public final class MemoQueue {
     /** Ticks between two memos to one reader. */
@@ -57,7 +56,7 @@ public final class MemoQueue {
         LAST.put(player.getUUID(), now(player));
     }
 
-    /** Tests: as if this player's last memo went out {@code ticks} ago. */
+    /** Tests can move the last delivery earlier by this many ticks. */
     public static void backdate(Player player, int ticks) {
         LAST.computeIfPresent(player.getUUID(), (id, t) -> t - ticks);
     }

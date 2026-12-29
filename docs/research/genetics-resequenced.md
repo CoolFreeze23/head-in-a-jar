@@ -1,12 +1,10 @@
 # Research: Genetics Resequenced (ideas only)
 
-Source studied: the public Genetics Resequenced mod (NeoForge 1.21, LGPL-3.0, a modern remake of Genetics Reborn): its
-documentation pages, its gene and mob data tables and its default recipe tables. Nothing here is copied; this note
-records what the mod does, in our own words, and what we could borrow. Our reference is DESIGN-v2.md section 12.
+These notes compare the public **Genetics Resequenced** mod for NeoForge 1.21 (LGPL-3.0), a remake of Genetics Reborn, with [our proposed Genetics Department](../DESIGN-v2.md#12-genetics). We reviewed its documentation, gene and mob data tables and default recipe tables. The descriptions are our own. No code or assets were copied.
 
-Notation: "w" is the weight a mob has in a gene draw (chance = w / sum of that mob's weights). "Basic" is a filler
-result that nearly every mob can also give. The number in brackets after a gene is its DNA point cost (how full a
-plasmid must be) where the data gives one.
+Sections 1 and 2 describe that mod. Section 3 records ideas for Head in a Jar. See the [player handbook](../handbook/en/genetics.md) for the mechanics in the released game.
+
+In the tables, **w** is the weight of one outcome. Divide it by the sum of that mob’s weights to get its probability. **Basic** is a filler result available from nearly every mob. A number in brackets after a gene gives its DNA point cost, where known.
 
 ---
 
@@ -191,7 +189,7 @@ duplicate-cell trick and the mutation gamble; the rest is plumbing that recipe v
 
 ## 3. Ideas worth adopting
 
-Section numbers are those of DESIGN-v2.md chapter 12.
+References in this section point to chapter 12 of the [v2 proposal](../DESIGN-v2.md#12-genetics).
 
 ### 3.1 New genes for our host and mecha context
 

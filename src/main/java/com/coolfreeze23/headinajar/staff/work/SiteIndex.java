@@ -41,8 +41,9 @@ public final class SiteIndex extends SavedData {
             for (int z = -1; z <= 1; z++) {
                 long chunk = net.minecraft.world.level.ChunkPos.asLong((site.pos.getX() >> 4) + x, (site.pos.getZ() >> 4) + z);
                 if (insert) chunks.computeIfAbsent(chunk, k -> new LinkedHashMap<>()).put(key, site);
-                else if (chunks.containsKey(chunk)) {
+                else {
                     var bucket = chunks.get(chunk);
+                    if (bucket == null) continue;
                     bucket.remove(key);
                     if (bucket.isEmpty()) chunks.remove(chunk);
                 }
@@ -83,7 +84,7 @@ public final class SiteIndex extends SavedData {
     }
 
     /**
-     * The nearest other clock too close to {@code pos} for a new one: within {@code spacing} blocks on x or z (the
+     * The nearest other clock too close to {@code pos} for a new one: within {@code spacing} blocks on both x and z (the
      * Chebyshev distance on the level; any height), or null.
      */
     public Site tooClose(BlockPos pos, int spacing) {

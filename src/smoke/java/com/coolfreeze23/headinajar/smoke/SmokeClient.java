@@ -3,6 +3,9 @@ package com.coolfreeze23.headinajar.smoke;
 import com.mojang.logging.LogUtils;
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.form.FormActions;
+import com.coolfreeze23.headinajar.item.MechaModuleItem;
+import com.coolfreeze23.headinajar.mecha.MechaFrame;
+import com.coolfreeze23.headinajar.mecha.MechaModule;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.module.Telekinesis;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -17,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -45,20 +49,27 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
- * Dev-only client check that runs by itself in a hidden window. It creates a flat creative world,
- * reports missing block and item models and names, then plays a script file:
- * a line is a server command, or "wait N", "shot NAME", "hud on|off", "view 0|1|2", "screen NAME|none", or "report TEXT".
- * a line is a server command, or "wait N", "shot NAME", "hud on|off", "view 0|1|2", "report TEXT",
- * "useblock X Y Z" (the player right-clicks the block), "closegui", "inventory", "book" (toggles the
- * open furnace screen's recipe book), "tooltip on|off" (draws the held item's tooltip over the HUD) or "hitboxes on|off".
+ * Dev-only script runner for the hidden client. The default world is flat and creative.
+ * Directives can select survival, a saved world or a server. Input verbs go through
+ * {@link Harness}. Setup commands and observations share the same report.
  */
 @Mod(value = HeadInAJar.MOD_ID, dist = Dist.CLIENT)
 public class SmokeClient {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String WORLD = "smoke";
+
+    // These commands leave the current input observation open or start their own.
+    private static final Set<String> NON_SETUP_COMMANDS = Set.of(
+            "wait", "waitchant", "shot", "burst", "report", "inspect", "lookat",
+            "riding", "clienthosts", "seatprobe", "hud", "tooltip", "hitboxes", "frames",
+            "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench",
+            "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads", "jcstage",
+            "jctear", "samark", "sapost", "saclerk", "saknown");
 
     private final Deque<String> script = new ArrayDeque<>();
     private final List<String> report = java.util.Collections.synchronizedList(new ArrayList<>());
@@ -270,13 +281,12 @@ public class SmokeClient {
         }
         String[] parts = line.split(" ", 2);
         // commands and setup verbs open an unreported observation window, so their effects are not put on the last input
-        if (!java.util.Set.of("wait", "waitchant", "shot", "burst", "report", "inspect", "lookat", "riding", "clienthosts", "seatprobe", "hud", "tooltip", "hitboxes",
-                "frames", "perf", "flip", "machdebug", "walk", "rightclick", "bystander", "bench", "legbench", "cmdout", "fpscap", "station", "staffed", "chunkloads", "jcstage", "jctear", "samark", "sapost", "saclerk", "saknown").contains(parts[0])) {
+        if (!NON_SETUP_COMMANDS.contains(parts[0])) {
             observer.setup(line);
         }
         switch (parts[0]) {
-            case "jcstage", "jchatch", "jccheer", "jctear" -> report.add(JarsProbe.run(mc, parts)); // the jars and the Cradle (0.8.3), until their server sides merge
-            case "samark", "sapost", "saclerk", "saknown" -> report.add(SaProbe.run(mc, parts)); // the statues' and the furniture's looks (0.8.4), until their server sides merge
+            case "jcstage", "jchatch", "jccheer", "jctear" -> report.add(JarsProbe.run(mc, parts));
+            case "samark", "sapost", "saclerk", "saknown" -> report.add(SaProbe.run(mc, parts));
             case "blockout", "bojar", "boclear" -> report.add(Blockout.run(mc, parts)); // rough boards: a blockout model with real jars at its seats (0.8.4 true size)
             case "chunkloads" -> report.add(ChunkWatch.run(parts)); // server chunk loads, and those while staff think
             case "stateids" -> report.add(StateIdProbe.ids(dir, parts)); // this game's block state ids (the 0.8.3 placard join)
@@ -457,7 +467,7 @@ public class SmokeClient {
                     StringBuilder b = new StringBuilder("muzzles " + m.frame().id());
                     double yaw = Math.toRadians(m.yBodyRot);
                     var left = new net.minecraft.world.phys.Vec3(Math.cos(yaw), 0, Math.sin(yaw));
-                    for (int side = 0; side < m.frame().slots(com.coolfreeze23.headinajar.mecha.MechaModule.Slot.ARM); side++) {
+                    for (int side = 0; side < m.frame().slots(MechaModule.Slot.ARM); side++) {
                         int slot = com.coolfreeze23.headinajar.mecha.ArmAim.slot(m, side);
                         var drawn = m.view.muzzle[slot];
                         var rest = com.coolfreeze23.headinajar.mecha.ArmAim.origin(m, side, 1);
@@ -542,7 +552,7 @@ public class SmokeClient {
                 // waitchant X Y Z LEAD: waits until LEAD ticks before the next strike chant of the clock at X Y Z (a chant
                 // falls when the game time plus the clock's packed position is a multiple of Strikes.CHANT_TICKS)
                 String[] a = parts[1].trim().split(" +");
-                long packed = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2])).asLong();
+                long packed = blockPos(a).asLong();
                 long now = mc.getSingleplayerServer().overworld().getGameTime();
                 int period = com.coolfreeze23.headinajar.staff.Strikes.CHANT_TICKS, lead = Integer.parseInt(a[3]);
                 int until = (int) Math.floorMod(-(now + packed), (long) period) - lead;
@@ -970,24 +980,9 @@ public class SmokeClient {
                             // mecha FRAME X Y Z module,module,...: a fitted mecha owned by the player, battery full
                             // (module@N: that module with its Gantry slider at N, e.g. drill@20 for a low-torque Drill)
                             String[] a = parts[1].split(" ");
-                            var frame = com.coolfreeze23.headinajar.mecha.MechaFrame.valueOf(a[0].toUpperCase(java.util.Locale.ROOT));
+                            var frame = MechaFrame.valueOf(a[0].toUpperCase(java.util.Locale.ROOT));
                             var m = ModRegistry.mechaType(frame).create(player.serverLevel());
-                            java.util.List<ItemStack> slots = new java.util.ArrayList<>();
-                            for (int i = 0; i < frame.totalSlots(); i++) slots.add(ItemStack.EMPTY);
-                            for (String spec : a.length < 5 || a[4].equals("-") ? new String[0] : a[4].split(",")) {
-                                String name = spec.contains("@") ? spec.substring(0, spec.indexOf('@')) : spec;
-                                var type = com.coolfreeze23.headinajar.mecha.MechaModule.valueOf(name.toUpperCase(java.util.Locale.ROOT));
-                                int first = frame.firstIndex(type.slot);
-                                for (int i = first; i < first + frame.slots(type.slot); i++) {
-                                    if (slots.get(i).isEmpty()) {
-                                        ItemStack module = new ItemStack(ModRegistry.mechaModule(type));
-                                        if (spec.contains("@")) com.coolfreeze23.headinajar.item.MechaModuleItem.setSlider(module, Integer.parseInt(spec.substring(spec.indexOf('@') + 1)));
-                                        slots.set(i, module);
-                                        break;
-                                    }
-                                }
-                            }
-                            m.setModules(slots);
+                            m.setModules(modules(frame, a.length < 5 ? "-" : a[4], true));
                             m.setOwner(player.getUUID());
                             m.setBattery(m.batteryCapacity());
                             m.moveTo(Double.parseDouble(a[1]) + 0.5, Double.parseDouble(a[2]), Double.parseDouble(a[3]) + 0.5, 180, 0);
@@ -1005,19 +1000,7 @@ public class SmokeClient {
                             } else {
                                 var m = machines.get(0);
                                 var frame = m.frame();
-                                java.util.List<ItemStack> slots = new java.util.ArrayList<>();
-                                for (int i = 0; i < frame.totalSlots(); i++) slots.add(ItemStack.EMPTY);
-                                for (String name : parts[1].trim().equals("-") ? new String[0] : parts[1].trim().split(",")) {
-                                    var type = com.coolfreeze23.headinajar.mecha.MechaModule.valueOf(name.toUpperCase(java.util.Locale.ROOT));
-                                    int first = frame.firstIndex(type.slot);
-                                    for (int i = first; i < first + frame.slots(type.slot); i++) {
-                                        if (slots.get(i).isEmpty()) {
-                                            slots.set(i, new ItemStack(ModRegistry.mechaModule(type)));
-                                            break;
-                                        }
-                                    }
-                                }
-                                m.setModules(slots);
+                                m.setModules(modules(frame, parts[1].trim(), false));
                                 report.add("refit " + frame.id() + " -> " + parts[1].trim());
                             }
                         }
@@ -1119,7 +1102,7 @@ public class SmokeClient {
                         case "pick" -> {
                             // pick X Y Z ROW GENE: the Splicer there picks GENE in strand row ROW (0-2), as its buttons do
                             String[] a = parts[1].trim().split(" ");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             if (player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.LabMachines.Splicer sp) {
                                 sp.pick(player, Integer.parseInt(a[3]), com.coolfreeze23.headinajar.genetics.Gene.valueOf(a[4].toUpperCase(java.util.Locale.ROOT)));
                                 report.add("pick -> row " + a[3] + " " + a[4]);
@@ -1159,7 +1142,7 @@ public class SmokeClient {
                         case "headblock" -> {
                             // headblock X Y Z ENTITY[,ENTITY...]: stock a turret, array, mount or socket with jarred heads (villagers as librarians; "none" an empty seat)
                             String[] a = parts[1].split(" ");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             java.util.List<ItemStack> heads = new java.util.ArrayList<>();
                             for (String id : a[3].split(",")) {
                                 if (id.equals("none")) {            // 0.8.4: an empty seat (the Array's Gallery boards)
@@ -1209,7 +1192,7 @@ public class SmokeClient {
                             // mastroute X Y Z TX TY TZ: the mast at X Y Z carries a link toward TX TY TZ (as NeuroLink routes it);
                             // jam X Y Z: the jammer at X Y Z has just cut a link
                             String[] a = parts[1].trim().split(" +");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             boolean ok = player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.PowerBlockEntities.Station;
                             if (ok) {
                                 var st = (com.coolfreeze23.headinajar.block.PowerBlockEntities.Station) player.serverLevel().getBlockEntity(pos);
@@ -1261,16 +1244,16 @@ public class SmokeClient {
                         }
                         case "gantry" -> {
                             String[] a = parts[1].split(" ");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             if (player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.AssemblyGantryBlockEntity g) {
-                                var frame = a.length > 3 ? com.coolfreeze23.headinajar.mecha.MechaFrame.valueOf(a[3].toUpperCase(java.util.Locale.ROOT))
-                                        : com.coolfreeze23.headinajar.mecha.MechaFrame.BULWARK;
+                                var frame = a.length > 3 ? MechaFrame.valueOf(a[3].toUpperCase(java.util.Locale.ROOT))
+                                        : MechaFrame.BULWARK;
                                 g.items().setStackInSlot(0, new ItemStack(ModRegistry.frameItem(frame)));
                                 g.items().setStackInSlot(1, new ItemStack(ModRegistry.MECHA_PLATING.get(), 12));
                                 // gantry X Y Z [FRAME [module,module,...]]: the frame, plating, these modules (else a standard loadout) and 100 kFE
                                 String[] mods = a.length > 4 ? a[4].split(",") : new String[]{"hydraulic_legs", "jump_jets", "cargo_hold", "galvanic_stack", "armor_plating", "life_support_recycler", "drill", "hydraulic_fist", "night_optics"};
                                 for (String name : mods) {
-                                    var type = com.coolfreeze23.headinajar.mecha.MechaModule.valueOf(name.toUpperCase(java.util.Locale.ROOT));
+                                    var type = MechaModule.valueOf(name.toUpperCase(java.util.Locale.ROOT));
                                     int first = frame.firstIndex(type.slot);
                                     for (int i = first; i < first + frame.slots(type.slot); i++) {
                                         if (g.items().getStackInSlot(2 + i).isEmpty()) {
@@ -1303,7 +1286,7 @@ public class SmokeClient {
                             // strikeprobe X Y Z: reads (changes nothing) the strike at the clock there: its record, and for each
                             // striker whether it is loaded, held by the strike (clockOf), standing in the ring, its state and status
                             String[] a = parts[1].trim().split(" +");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             if (!(player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.TimeClockBlockEntity c)) {
                                 report.add("strikeprobe -> no clock");
                             } else {
@@ -1325,7 +1308,7 @@ public class SmokeClient {
                             // blockevent X Y Z ID PARAM: the block at X Y Z gets block event ID (a machine's own clips: the Employee
                             // Mount's complaint is MachineKit.EV_OWN, its payday EV_OWN + 1), as its own clock would send it
                             String[] a = parts[1].trim().split(" +");
-                            var at = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var at = blockPos(a);
                             int id = a[3].equals("own") ? com.coolfreeze23.headinajar.machine.MachineKit.EV_OWN : a[3].equals("own1") ? com.coolfreeze23.headinajar.machine.MachineKit.EV_OWN + 1 : Integer.parseInt(a[3]);
                             var st = player.serverLevel().getBlockState(at);
                             player.serverLevel().blockEvent(at, st.getBlock(), id, Integer.parseInt(a[4]));
@@ -1335,7 +1318,7 @@ public class SmokeClient {
                             // boardvote X Y Z AYES MOTION: setup, the Board at X Y Z calls a vote now with that many ayes on that
                             // motion index (a vote comes every 5 minutes by itself; this picks the count, e.g. a tie)
                             String[] a = parts[1].trim().split(" +");
-                            var at = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var at = blockPos(a);
                             if (player.serverLevel().getBlockEntity(at) instanceof com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity arr) {
                                 arr.callVote(player.serverLevel(), Integer.parseInt(a[3]), Integer.parseInt(a[4]));
                                 report.add("boardvote -> called");
@@ -1359,8 +1342,7 @@ public class SmokeClient {
                             report.add("ghastleash -> " + ghasts.size() + " on this player's leads");
                         }
                         case "ghastjingle" -> {
-                            // ghastjingle [TICKS]: a test trigger for the shades until the Executive sends it: the premium
-                            // jingle's effect memo (Fx.JINGLE) as if this player played it, for the ghasts on its leads
+                            // ghastjingle [TICKS] plays the premium jingle and sends its effect for leashed ghasts.
                             float len = parts.length > 1 && !parts[1].isBlank() ? Float.parseFloat(parts[1].trim()) : 30;
                             int n = com.coolfreeze23.headinajar.fx.Fx.send(player.serverLevel(), com.coolfreeze23.headinajar.fx.Fx.of(
                                     com.coolfreeze23.headinajar.fx.Fx.JINGLE, player.position(), null, player.getId(), -1, len));
@@ -1369,7 +1351,7 @@ public class SmokeClient {
                             report.add("ghastjingle -> sent to " + n);
                         }
                         case "ghastwage" -> {
-                            // ghastwage: a test trigger for the Payday Catch until the payday sends it: the nearest adult
+                            // ghastwage simulates Payday Catch. The nearest adult
                             // happy ghast within 24 is thrown its snowball (Fx.WAGE_THROW) from the nearest snow golem
                             // within 16 of it (its hand), or from 1.5 blocks over this player's head
                             var lvl = player.serverLevel();
@@ -1401,13 +1383,7 @@ public class SmokeClient {
                             } else {
                                 var g = ghasts.get(0);
                                 var d = com.coolfreeze23.headinajar.staff.work.Workforce.data(g);
-                                d.carried.clear();
-                                String list = parts.length > 1 ? parts[1].trim() : "";
-                                for (String one : list.isEmpty() ? new String[0] : list.split(",")) {
-                                    String[] ic = one.trim().split("\\*");
-                                    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(ic[0]));
-                                    d.carried.add(new ItemStack(item, ic.length > 1 ? Integer.parseInt(ic[1]) : 1));
-                                }
+                                replaceCargo(d.carried, parts);
                                 com.coolfreeze23.headinajar.staff.work.WorkerLooks.changed(g);
                                 report.add("ghastcargo -> " + d.carried + ", net shows " + com.coolfreeze23.headinajar.airship.CargoNet.now(g));
                             }
@@ -1424,21 +1400,14 @@ public class SmokeClient {
                             } else {
                                 var g = golems.get(0);
                                 var d = com.coolfreeze23.headinajar.staff.work.Workforce.data(g);
-                                d.carried.clear();
-                                String list = parts.length > 1 ? parts[1].trim() : "";
-                                for (String one : list.isEmpty() ? new String[0] : list.split(",")) {
-                                    String[] ic = one.trim().split("\\*");
-                                    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(ic[0]));
-                                    d.carried.add(new ItemStack(item, ic.length > 1 ? Integer.parseInt(ic[1]) : 1));
-                                }
+                                replaceCargo(d.carried, parts);
                                 com.coolfreeze23.headinajar.staff.work.WorkerLooks.changed(g);
                                 report.add("golemcargo -> " + d.carried + ", hands show " + com.coolfreeze23.headinajar.airship.CargoNet.now(g));
                             }
                         }
                         case "golemfx" -> {
-                            // golemfx lean|shrug|scab|wellness|struck [ARG] [TAG]: a stand-in sender for the golem's looks
-                            // until the chest, the union and the Wellness Point send them: the effect memo for the nearest
-                            // copper golem within 16 (or the one tagged TAG), its point two blocks in front of the golem
+                            // golemfx lean|shrug|scab|wellness|struck [ARG] [TAG] sends an effect two blocks
+                            // ahead of the nearest matching copper golem within 16 blocks.
                             String[] a = parts.length > 1 ? parts[1].trim().split(" +") : new String[]{"lean"};
                             int kind = switch (a[0]) {
                                 case "shrug" -> com.coolfreeze23.headinajar.fx.Fx.GOLEM_SHRUG;
@@ -1481,7 +1450,7 @@ public class SmokeClient {
                         case "headfile" -> {
                             // headfile X Y Z: reads (changes nothing) the staff file of the placed head there: morale, grade
                             String[] a = parts[1].trim().split(" +");
-                            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                            var pos = blockPos(a);
                             if (player.serverLevel().getBlockEntity(pos) instanceof com.coolfreeze23.headinajar.block.JarredHeadBlockEntity head && head.staff() != null) {
                                 var f = head.staff();
                                 report.add("headfile " + pos.toShortString() + " -> morale " + f.morale + ", lowDawns " + f.lowDawns + ", grade " + f.career.grade);
@@ -1763,6 +1732,42 @@ public class SmokeClient {
                 });
                 wait = 2;
             }
+        }
+    }
+
+    private static BlockPos blockPos(String[] fields) {
+        return new BlockPos(Integer.parseInt(fields[0]), Integer.parseInt(fields[1]), Integer.parseInt(fields[2]));
+    }
+
+    /** Match the Gantry's first free slot rule. Only the mecha command accepts a slider suffix. */
+    private static List<ItemStack> modules(MechaFrame frame, String specs, boolean allowSliders) {
+        List<ItemStack> slots = new ArrayList<>();
+        for (int i = 0; i < frame.totalSlots(); i++) slots.add(ItemStack.EMPTY);
+        if (specs.equals("-")) return slots;
+        for (String spec : specs.split(",")) {
+            int slider = allowSliders ? spec.indexOf('@') : -1;
+            String name = slider < 0 ? spec : spec.substring(0, slider);
+            MechaModule type = MechaModule.valueOf(name.toUpperCase(Locale.ROOT));
+            int first = frame.firstIndex(type.slot);
+            for (int i = first; i < first + frame.slots(type.slot); i++) {
+                if (!slots.get(i).isEmpty()) continue;
+                ItemStack module = new ItemStack(ModRegistry.mechaModule(type));
+                if (slider >= 0) MechaModuleItem.setSlider(module, Integer.parseInt(spec.substring(slider + 1)));
+                slots.set(i, module);
+                break;
+            }
+        }
+        return slots;
+    }
+
+    private static void replaceCargo(List<ItemStack> carried, String[] parts) {
+        carried.clear();
+        String list = parts.length > 1 ? parts[1].trim() : "";
+        if (list.isEmpty()) return;
+        for (String entry : list.split(",")) {
+            String[] fields = entry.trim().split("\\*");
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(fields[0]));
+            carried.add(new ItemStack(item, fields.length > 1 ? Integer.parseInt(fields[1]) : 1));
         }
     }
 

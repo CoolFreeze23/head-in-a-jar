@@ -52,7 +52,7 @@ import java.util.UUID;
  * The Secondment Collar at work on a host: fitting it, seating a jarred head on it, unseating the head (Sneak + Use
  * with an empty hand: file and grade kept), taking the collar back with shears, and what else a seconded host takes
  * through its collar (a Glass Patch for the jar, a bucket of broth for the canister, a sneak-held syringe for the head).
- * Every refusal in the book's order, the headcount cap, trust, the sixteen pairings DOLORES remarks on, the memo and
+ * Every refusal in the book's order, the headcount cap, trust, the pairings DOLORES remarks on, the memo and
  * the advancement. Called first among a host's instruments ({@code HostInteractions.instrument}); a collar used on
  * anything that is not a host is refused here too.
  */
@@ -221,7 +221,7 @@ public final class Secondment {
         SecondeeSync.changed(host);
     }
 
-    /** Shears on an empty collared host: the collar comes off (with what was in its canister) and goes to the player. */
+    /** Shears on an empty collared host: remove the attachment and return a plain collar to the player. */
     static void collarOff(ServerPlayer player, Mob host, SecondeeData d) {
         if (!mayManage(player, d.employer)) {
             refuse(player, host, "secondment.others", host.getDisplayName(), employerName(player.serverLevel(), host, d));
@@ -354,13 +354,9 @@ public final class Secondment {
         }
         int glass = d.glass;
         CustomData.update(DataComponents.CUSTOM_DATA, head, t -> t.putInt(GLASS, glass));
-        if (d.bodyFile != null) {
-            StaffFile body = StaffFile.load(d.bodyFile);
-            if (body != null) host.setData(ModRegistry.STAFF, body);
-            else host.removeData(ModRegistry.STAFF);
-        } else {
-            host.removeData(ModRegistry.STAFF);
-        }
+        StaffFile body = StaffFile.load(d.bodyFile);
+        if (body != null) host.setData(ModRegistry.STAFF, body);
+        else host.removeData(ModRegistry.STAFF);
         d.bodyFile = null;
         d.head = ItemStack.EMPTY;
         d.dryTicks = 0;

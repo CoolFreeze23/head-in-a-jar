@@ -15,7 +15,6 @@ import com.coolfreeze23.headinajar.genetics.Genetics;
 import com.coolfreeze23.headinajar.genetics.Serum;
 import com.coolfreeze23.headinajar.item.GeneticsItems;
 import com.coolfreeze23.headinajar.item.MechaFrameItem;
-import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.mecha.MechaFrame;
 import com.coolfreeze23.headinajar.menu.AssemblyGantryMenu;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -28,13 +27,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.windcharge.WindCharge;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -42,39 +37,17 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** Phase 5, Genetics Department: collection, the lab, splicing math, injection, rejection and where genes live. */
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.rolls;
+import static com.coolfreeze23.headinajar.gametest.GeneFixtures.serum;
+import static com.coolfreeze23.headinajar.gametest.HostFixtures.host;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.player;
+
+/** Sample collection, sequencing, splicing, injection, rejection and the genes retained by each body. */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class GeneticsGameTests {
     private static final BlockPos FLOOR = new BlockPos(7, 2, 7);
-
-    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.spawnInvulnerableTime = 0;
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(at));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A random source whose float rolls are always {@code roll} (rejection and mutation checks). */
-    private static LegacyRandomSource rolls(float roll) {
-        return new LegacyRandomSource(1) {
-            @Override
-            public float nextFloat() {
-                return roll;
-            }
-        };
-    }
-
-    private static Serum serum(int stability, Gene... genes) {
-        return new Serum(java.util.Arrays.stream(genes).map(g -> new Serum.Entry(g, 1f)).toList(), stability);
-    }
 
     private static ItemStack cassette(Serum serum) {
         ItemStack stack = new ItemStack(ModRegistry.SERUM_CASSETTE.get());
@@ -82,15 +55,7 @@ public class GeneticsGameTests {
         return stack;
     }
 
-    private static <T extends Mob> T host(GameTestHelper h, EntityType<T> type, BlockPos at, ServerPlayer sawyer) {
-        T mob = h.spawn(type, at);
-        mob.setHealth(1);
-        h.assertTrue(SurgicalSawItem.saw(sawyer, new ItemStack(ModRegistry.SURGICAL_SAW.get()), mob, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME,
-                "saw failed on " + type);
-        return mob;
-    }
-
-    // --- collection ----------------------------------------------------------------------------------
+    // Collection
 
     @GameTest(template = "platform")
     public static void bloodlessNeedsRightTool(GameTestHelper h) {
@@ -146,7 +111,7 @@ public class GeneticsGameTests {
         h.succeed();
     }
 
-    // --- the lab -------------------------------------------------------------------------------------
+    // The lab
 
     @GameTest(template = "platform")
     public static void centrifugeSplitsSample(GameTestHelper h) {
@@ -264,7 +229,7 @@ public class GeneticsGameTests {
         done(h, p);
     }
 
-    // --- injection and rejection ---------------------------------------------------------------------
+    // Injection and rejection
 
     @GameTest(template = "platform")
     public static void sameGeneDiminishes(GameTestHelper h) {

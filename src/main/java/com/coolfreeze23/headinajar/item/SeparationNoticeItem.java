@@ -15,10 +15,7 @@ import net.minecraft.world.item.component.CustomData;
 
 import java.util.List;
 
-/**
- * Form 45-S, the Notice of Separation: the paper a worker's employer gets back with the lanyard on Let go. A souvenir;
- * read by hovering (who it was, the day).
- */
+/** Form 45-S records who left and when. The employer receives it with the returned lanyard. */
 public class SeparationNoticeItem extends Item {
     public SeparationNoticeItem(Properties properties) {
         super(properties);
@@ -29,12 +26,7 @@ public class SeparationNoticeItem extends Item {
         ItemStack stack = new ItemStack(WorkRegistry.SEPARATION_NOTICE.get());
         StaffFile f = Staff.of(mob);
         CompoundTag tag = new CompoundTag();
-        if (f != null) {
-            tag.putInt("Number", f.number);
-            tag.putString("Species", f.species);
-            if (f.customName != null) tag.putString("CustomName", f.customName);
-            else tag.putInt("NameIndex", f.nameIndex);
-        }
+        if (f != null) StaffDocument.writeIdentity(tag, f);
         tag.putLong("Day", Staff.day(mob.level()));
         CustomData.set(DataComponents.CUSTOM_DATA, stack, tag);
         return stack;
@@ -46,11 +38,7 @@ public class SeparationNoticeItem extends Item {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null || !data.contains("Number")) return;
         CompoundTag tag = data.getUnsafe();
-        StaffFile f = new StaffFile();
-        f.number = tag.getInt("Number");
-        f.species = tag.getString("Species");
-        f.customName = tag.contains("CustomName") ? tag.getString("CustomName") : null;
-        f.nameIndex = tag.contains("NameIndex") ? tag.getInt("NameIndex") : 0;
+        StaffFile f = StaffDocument.readIdentity(tag);
         tooltip.add(Component.translatable("item.headinajar.separation_notice.record", Staff.number(f.number), Staff.name(f), Staff.species(f),
                 Staff.shown(tag.getLong("Day"))).withStyle(ChatFormatting.DARK_GRAY));
     }

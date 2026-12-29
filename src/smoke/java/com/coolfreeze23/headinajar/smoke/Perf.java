@@ -8,7 +8,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** perf NAME TICKS: frame times measured for TICKS client ticks (the script carries on); the report gets one line. */
+/**
+ * Records frame intervals and camera effects. The smoke client's {@code camlog} command uses this
+ * class for pitch and field of view. Its {@code perf} command uses {@code MachineProbe.PERF}.
+ */
 final class Perf {
     private static String name;
     private static int ticksLeft;
@@ -39,7 +42,7 @@ final class Perf {
         }
     }
 
-    // camlog NAME TICKS: the camera service's pitch kick and field-of-view pull on every frame
+    // Keep only frames with a nonzero camera effect and report the first 40 alongside both peak values.
     private static String camName;
     private static int camLeft;
     private static long camStart;
@@ -58,7 +61,7 @@ final class Perf {
     static void camTick() {
         if (camName == null || --camLeft > 0) return;
         out.accept(String.format(java.util.Locale.ROOT, "camlog %s -> %d frames, max fov change %.2f deg, max pitch kick %.2f deg; nonzero frames (ms fov pitch): %s",
-                camName, CAM.size() == 0 ? 0 : CAM.size(), camMaxFov, camMaxPitch, String.join(" ", CAM.subList(0, Math.min(40, CAM.size())))));
+                camName, CAM.size(), camMaxFov, camMaxPitch, String.join(" ", CAM.subList(0, Math.min(40, CAM.size())))));
         camName = null;
     }
 

@@ -4,9 +4,11 @@
 
 **New employee?** [Make your first steel ingot](first-week.md#day-1-surgical-steel-and-parts). Already in a jar? [Get your body back](life-support.md#putting-your-head-back-on).
 
+**[0.8.6 · Paid Training](releases.md)** — Hover over any Head in a Jar item in your inventory and hold **W** to [watch its Ponder lesson](integrations.md#ponder). Try the Separation Chair first.
+
 ## Your first day
 
-- **[Install the mod](../../../README.md#install)** — Import the 0.8.5 profile or install the JAR and GeckoLib. Match your server’s versions.
+- **[Install the mod](../../../README.md#install)** — Import the 0.8.6 profile or install the JAR and GeckoLib. Match your server’s versions.
 - **[Start a new world](first-week.md)** — Gather supplies, power the chair and get from your first ingot to your first mecha.
 - **[Find the next advancement](advancements.md)** — Open Orientation Day, follow the chair checklist or try a new career. You can earn steps out of order.
 - **[Find a closed branch](book.md#closed-branches)** — Recognise the jar sign, use the brush and pick up the trail of DORIS.

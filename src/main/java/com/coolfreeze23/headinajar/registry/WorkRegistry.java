@@ -26,10 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -43,6 +40,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
+
+import static com.coolfreeze23.headinajar.registry.ModRegistry.item;
 
 /**
  * The workforce's registrations (0.7.0): the Staff Lanyard, the Time Clock, the Clipboard and Job Cards, the Hard Hat,
@@ -61,7 +60,7 @@ public final class WorkRegistry {
             () -> DataComponentType.<Order>builder().persistent(Order.CODEC).networkSynchronized(Order.STREAM).cacheEncoding().build());
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Order.Card>> JOB_CARD_DATA = COMPONENTS.register("job_card",
             () -> DataComponentType.<Order.Card>builder().persistent(Order.Card.CODEC).networkSynchronized(Order.Card.STREAM).cacheEncoding().build());
-    /** Sorting's extra filters a Drop-Off and the print version (0.7.2), on a Clipboard and on a Job Card. */
+    /** Sorting filters, the drop-off and print version shared by the Clipboard and Job Card. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.coolfreeze23.headinajar.staff.work.CardFilters>> FILTERS = COMPONENTS.register("filters",
             () -> DataComponentType.<com.coolfreeze23.headinajar.staff.work.CardFilters>builder().persistent(com.coolfreeze23.headinajar.staff.work.CardFilters.CODEC)
                     .networkSynchronized(com.coolfreeze23.headinajar.staff.work.CardFilters.STREAM).cacheEncoding().build());
@@ -82,8 +81,7 @@ public final class WorkRegistry {
 
     // --- the Time Clock ----------------------------------------------------------------------------------------------
     public static final DeferredBlock<TimeClockBlock> TIME_CLOCK = ModRegistry.BLOCKS.register("time_clock",
-            () -> new TimeClockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL)
-                    .requiresCorrectToolForDrops().noOcclusion()));
+            () -> new TimeClockBlock(ModRegistry.steel().noOcclusion()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TimeClockBlockEntity>> TIME_CLOCK_BE = ModRegistry.BLOCK_ENTITIES.register("time_clock",
             () -> BlockEntityType.Builder.of(TimeClockBlockEntity::new, TIME_CLOCK.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<TimeClockMenu>> TIME_CLOCK_MENU = ModRegistry.MENUS.register("time_clock",
@@ -105,10 +103,6 @@ public final class WorkRegistry {
             () -> new com.coolfreeze23.headinajar.item.PerformanceReviewItem(new Item.Properties().stacksTo(16)));
 
     private WorkRegistry() {
-    }
-
-    private static <T extends Item> DeferredItem<T> item(String name, Supplier<T> sup) {
-        return ModRegistry.tabbed(ModRegistry.ITEMS.register(name, sup));
     }
 
     /** Form 45-S for a worker just let go (its number and name on the form). */

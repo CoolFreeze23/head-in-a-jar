@@ -9,7 +9,6 @@ import com.coolfreeze23.headinajar.host.SnifferHost;
 import com.coolfreeze23.headinajar.item.SurgicalSawItem;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
 import com.coolfreeze23.headinajar.sniffer.SnifferDig;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -23,19 +22,20 @@ import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.earned;
+
 /**
- * 0.8.1, the sniffer host (2.1): Dig at its nose with vanilla's loot and memory, its cooldown (half at full sync), the
- * refusals, the seat going down with the dig, Scent's count, and the built-in Keen Nose. The delivery plan's proof for a
- * host: the dig's cooldown and its explored memory hold (and the memory survives a save).
+ * Checks the 0.8.1 sniffer host's Dig and Scent abilities, Keen Nose, refusals and seat motion.
+ * Dig targets the block under the nose, uses vanilla loot and remembers explored spots across saves.
+ * Full sync halves the cooldown.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -45,16 +45,7 @@ public class SnifferHostGameTests {
     private static final int LAND = 10;
 
     private static ServerPlayer player(GameTestHelper h) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        Vec3 v = h.absoluteVec(Vec3.atBottomCenterOf(new BlockPos(2, 2, 2)));
-        player.moveTo(v.x, v.y, v.z, 0, 0);
-        return player;
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
+        return TestPlayers.protectedPlayer(h, new BlockPos(2, 2, 2));
     }
 
     /** A sniffer host made by the saw, facing south (+z), at {@code sync}, with grass under its nose. */
@@ -75,12 +66,6 @@ public class SnifferHostGameTests {
         s.setYBodyRot(0);
         s.setYHeadRot(0);
         s.setXRot(0);
-    }
-
-    private static boolean earned(GameTestHelper h, ServerPlayer p, String id) {
-        AdvancementHolder holder = h.getLevel().getServer().getAdvancements().get(HeadInAJar.id(id));
-        if (holder == null) throw new net.minecraft.gametest.framework.GameTestAssertException("no advancement " + id);
-        return p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
     @GameTest(template = "platform", timeoutTicks = 280)

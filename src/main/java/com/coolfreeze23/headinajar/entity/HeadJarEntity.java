@@ -1,6 +1,7 @@
 package com.coolfreeze23.headinajar.entity;
 
 import com.coolfreeze23.headinajar.Config;
+import com.coolfreeze23.headinajar.block.ChargingDockBlock;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormActions;
 import com.coolfreeze23.headinajar.form.HeadRegistry;
@@ -27,15 +28,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * A player's head in its jar, set down in the world while the player walks around in their body.
- * Breaking it while they are linked kills them for real.
- */
+/** A placed head while its owner controls their body. Destroying the jar kills a linked owner. */
 public class HeadJarEntity extends Entity {
     private static final EntityDataAccessor<Optional<UUID>> OWNER = SynchedEntityData.defineId(HeadJarEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<String> OWNER_NAME = SynchedEntityData.defineId(HeadJarEntity.class, EntityDataSerializers.STRING);
@@ -145,7 +142,7 @@ public class HeadJarEntity extends Entity {
         return compact() ? com.coolfreeze23.headinajar.form.FormEvents.COMPACT_SIZE : super.getDimensions(pose);
     }
 
-    /** The head floats upside down in the jar (a botched cut), for this many ticks. */
+    /** Whether a botched cut still has the head floating upside down. */
     public boolean upsideDown() {
         return entityData.get(UPSIDE_DOWN);
     }
@@ -200,8 +197,10 @@ public class HeadJarEntity extends Entity {
         registry.moveHead(ownerId(), getUUID(), HeadRegistry.Spot.of(this));
         // set down on a Charging Dock, the head charges like a jar standing on it
         ServerPlayer owner = owner();
-        if (owner != null) com.coolfreeze23.headinajar.block.ChargingDockBlock.chargeHead(this, owner, 10);
-        if (owner != null) showVitals(owner.getData(ModRegistry.JAR_STATE));
+        if (owner != null) {
+            ChargingDockBlock.chargeHead(this, owner, 10);
+            showVitals(owner.getData(ModRegistry.JAR_STATE));
+        }
     }
 
     @Override
@@ -218,8 +217,8 @@ public class HeadJarEntity extends Entity {
         }
         boolean heat = source.is(DamageTypeTags.IS_FIRE);
         if (!bypass && (isInvulnerableTo(source) || (heat ? heatTicks > 0 : hurtTicks > 0))) return false;
-        if (!bypass && Config.get(Config.PROTECT_OFFLINE, true) && owner() == null) return false;
         ServerPlayer owner = owner();
+        if (!bypass && Config.get(Config.PROTECT_OFFLINE, true) && owner == null) return false;
         var state = owner == null ? null : owner.getData(ModRegistry.JAR_STATE);
         // the owner's Heat Shield keeps the jar cool wherever it stands, as it does the jar they are
         // (the owner is out in their body, so the module counts as fitted to this jar, and runs on its charge)

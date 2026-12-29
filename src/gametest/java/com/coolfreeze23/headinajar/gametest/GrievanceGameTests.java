@@ -39,11 +39,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * Chapter 3's Grievance (Form 66-G), 0.7.2: filed at the second dawn running under 15 by a site worker, a plinth head
- * and an Employee Mount's villager (three days unpaid); a site worker stands facing the wall and does no work; it ends
- * once morale is back to 40 (a cake does it, Let Them Eat Cake); nothing is lost. And old saves: a 0.7.1 staff file and
- * a 0.7.1 mount load as they were.
+ * Form 66-G applies to site workers, plinth heads and villager mounts. Check filing, work stoppage
+ * and recovery at 40 morale. Staff and mounts saved in 0.7.1 must load without a grievance.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -52,11 +52,6 @@ public class GrievanceGameTests {
 
     private static ServerPlayer player(GameTestHelper h) {
         return TestPlayers.at(h, "hr", FLOOR.south(3));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
     }
 
     private static boolean noted(StaffFile f, String key) {
@@ -178,7 +173,7 @@ public class GrievanceGameTests {
         h.assertTrue(m.band() == Band.GRIEVANCE, "three days unpaid: " + m.band());
         float bonus = com.coolfreeze23.headinajar.block.HeadJobs.staff(h.getLevel(), h.absolutePos(FLOOR), "librarian");
         m.grievanceBookkeeping();
-        h.assertTrue(m.grievanceFiled(), "not filed");
+        h.assertTrue(m.grievanceFiled(), "The mount did not file a grievance");
         StaffFile f = Staff.of(m.head());
         h.assertTrue(f != null && noted(f, "grievance"), "no history line on the head's file");
         m.grievanceBookkeeping();

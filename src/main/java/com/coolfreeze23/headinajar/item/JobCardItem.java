@@ -37,8 +37,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import java.util.List;
 
 /**
- * A Job Card: an order printed on paper. It goes in a Time Clock's Job Rack (a posting idle staff take), or is given by
- * hand to one worker of its site (Use on the worker): that worker works it alone, before anything on the rack.
+ * A Time Clock offers posted orders to idle staff. A card handed directly to a worker takes priority over the
+ * rack and stays with that worker.
  */
 public class JobCardItem extends Item {
     public JobCardItem(Properties properties) {
@@ -85,11 +85,7 @@ public class JobCardItem extends Item {
         if (no != null) return Refusals.deny(player, StaffShake.at(mob), (String) no[0], java.util.Arrays.copyOfRange(no, 1, no.length));
         // the old personal card goes back to the rack (or to the giver); a rack posting is let go
         Jobs.end(mob, d);
-        if (!d.card.isEmpty()) {
-            ItemStack old = d.card;
-            d.card = ItemStack.EMPTY;
-            if (!Sites.returnCard(level, d.clock, old) && !player.getInventory().add(old)) player.drop(old, false);
-        }
+        returnPersonalCard(player, level, d);
         var clock = Sites.clock(level, d.clock);
         if (clock != null) clock.take(mob.getUUID(), -1);
         d.card = stack.copyWithCount(1);
@@ -102,6 +98,14 @@ public class JobCardItem extends Item {
         player.displayClientMessage(Component.translatable("message.headinajar.card.given", Workforce.name(mob)), true);
         com.coolfreeze23.headinajar.Advance.grant(player, "in_writing");
         return true;
+    }
+
+    /** Replacing a personal card or leaving its site returns it to the old rack first. */
+    static void returnPersonalCard(ServerPlayer player, ServerLevel level, WorkerData worker) {
+        if (worker.card.isEmpty()) return;
+        ItemStack old = worker.card;
+        worker.card = ItemStack.EMPTY;
+        if (!Sites.returnCard(level, worker.clock, old) && !player.getInventory().add(old)) player.drop(old, false);
     }
 
     /** Whether a card's site has closed (its clock is gone; a clock whose chunk is not loaded may still be there). */
@@ -129,8 +133,6 @@ public class JobCardItem extends Item {
         if (context.getPlayer() instanceof ServerPlayer sp) Refusals.deny(sp, "card.how");
         return InteractionResult.CONSUME;
     }
-
-    // --- the tooltip --------------------------------------------------------------------------------------------------
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {

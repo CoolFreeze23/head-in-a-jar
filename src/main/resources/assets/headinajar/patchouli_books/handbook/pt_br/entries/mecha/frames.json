@@ -12,7 +12,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "headinajar:hopper_frame",
-      "text": "Primeiro mecha? Use Pernas Hidráulicas e Pilha Galvânica Compacta. O Saltador tem 60 de vida, anda e se recarrega."
+      "text": "Primeiro mecha? Use Pernas Hidráulicas e Pilha Galvânica Compacta. O Saltador tem 60 de vida, anda e gera energia com esse núcleo."
     },
     {
       "type": "patchouli:text",
@@ -21,7 +21,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Casa sobre Rodas$()$(br)2 nas costas, 2 no torso, sem pernas. Não pula. É lento fora da estrada.$(br)$(l)Rastejador$()$(br)2 no torso, 2 sensores, sem pernas. Sobe paredes.$(br)$(l)Pipa$() voa. 2 braços, nada nas costas.",
+      "text": "$(l)Casa sobre Rodas$()$(br)2 nas costas, 2 no torso, sem pernas. Não pula. É lenta fora da estrada.$(br)$(l)Rastejador$()$(br)2 no torso, 2 sensores, sem pernas. Sobe paredes.$(br)$(l)Pipa$() voa. 2 braços, nada nas costas.",
       "title": "Locomoção própria"
     }
   ]

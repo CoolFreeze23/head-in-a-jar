@@ -24,11 +24,12 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IServerDataProvider;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * Jade's server half of the staff line (no client classes here): the number, department, employer and band for
- * anyone, and the name only for the employer and those they trust; a head's title, lunch and desk status; why a Leech
- * Jar cannot draw the head it touches. It travels on Jade's own channel, so nothing in the mod's network changes; a
- * server without it sends nothing and the line is simply not shown.
+ * Builds server-side staff tooltips over Jade's channel. Only the employer and trusted players may see a
+ * worker's name. Keep client classes out of these providers.
  */
 final class JadeStaffData {
     static final ResourceLocation STAFF = HeadInAJar.id("staff");
@@ -204,8 +205,8 @@ final class JadeStaffData {
     }
 
     /** The lines the client draws from that data. */
-    static java.util.List<Component> lines(CompoundTag data) {
-        java.util.List<Component> out = new java.util.ArrayList<>();
+    static List<Component> lines(CompoundTag data) {
+        List<Component> out = new ArrayList<>();
         if (data.contains("Board")) {
             out.add(Component.translatable("jade.headinajar.staff.board", data.getInt("Board"),
                     data.contains("Emp") ? Component.literal(data.getString("Emp")) : Component.translatable("staff.headinajar.on_file")));
@@ -248,7 +249,7 @@ final class JadeStaffData {
      * A worker's line under the staff lines: its job and status. A status that is a stop line needing its words (a
      * "%s") shows the plain status of its state instead, since the words are not kept.
      */
-    private static void work(CompoundTag data, java.util.List<Component> out) {
+    private static void work(CompoundTag data, List<Component> out) {
         if (!data.contains("WState")) return;
         String status = data.getString("WStatus");
         if (status.isEmpty() || !net.minecraft.locale.Language.getInstance().has(status)
@@ -259,7 +260,7 @@ final class JadeStaffData {
     }
 
     /** The staff lines: number, department and employer; the name for those allowed; the band. */
-    private static void staff(CompoundTag data, java.util.List<Component> out) {
+    private static void staff(CompoundTag data, List<Component> out) {
         if (!data.contains("No")) return;
         Component dept = Staff.departmentName(data.getString("Dept"));
         if (data.getBoolean("WorkExp")) out.add(Component.translatable("jade.headinajar.staff.work_experience", data.getString("No"), dept));

@@ -1,10 +1,13 @@
 package com.coolfreeze23.headinajar.staff.work.jobs;
 
+import com.coolfreeze23.headinajar.HeadInAJar;
+import com.coolfreeze23.headinajar.block.TimeClockBlockEntity;
 import com.coolfreeze23.headinajar.copper.Copper;
 import com.coolfreeze23.headinajar.copper.Inbox;
 import com.coolfreeze23.headinajar.copper.Mailroom;
 import com.coolfreeze23.headinajar.fx.Fx;
 import com.coolfreeze23.headinajar.staff.work.Order;
+import com.coolfreeze23.headinajar.staff.work.Sites;
 import com.coolfreeze23.headinajar.staff.work.WorkTable;
 import com.coolfreeze23.headinajar.staff.work.WorkerData;
 import com.coolfreeze23.headinajar.staff.work.WorkerLooks;
@@ -102,8 +105,8 @@ public final class ContractSorting {
         if (!Copper.present()) return "copper.contract.absent";
         if (o.dropOffs().isEmpty()) return "copper.contract.no_drop_off";
         ServerLevel level = player.serverLevel();
-        boolean here = o.clock().isPresent() && o.clock().get().dimension().equals(level.dimension());
-        if (here) {
+        var site = o.clock().orElse(null);
+        if (site != null && site.dimension().equals(level.dimension())) {
             for (Order.Stop s : o.dropOffs()) {
                 if (level.isLoaded(s.pos()) && !deliversTo(level.getBlockState(s.pos()))) return "copper.contract.chests";
             }
@@ -111,7 +114,7 @@ public final class ContractSorting {
                 if (level.isLoaded(s.pos()) && !Copper.isCopperChest(level.getBlockState(s.pos()))) return "copper.contract.copper";
             }
         }
-        com.coolfreeze23.headinajar.block.TimeClockBlockEntity clock = o.clock().isEmpty() ? null : com.coolfreeze23.headinajar.staff.work.Sites.clock(level, o.clock().get());
+        TimeClockBlockEntity clock = Sites.clock(level, site);
         if (clock != null && clock.getLevel() instanceof ServerLevel at) {
             boolean golem = false;
             for (java.util.UUID id : clock.roster()) {
@@ -189,6 +192,11 @@ public final class ContractSorting {
         if (now < t.retryAt) return;
         float pace = Jobs.pace(mob, spec, WorkTable.CONTRACT_SORTING);
         AABB box = Jobs.box(d);
+        if (t.leg != Leg.FETCH && !d.carrying()) {
+            t.leg = Leg.FETCH;
+            t.target = null;
+            return;
+        }
         switch (t.leg) {
             case FETCH -> fetch(level, mob, d, t, pace, box);
             case DELIVER -> deliver(level, mob, d, t, pace, box);
@@ -291,18 +299,13 @@ public final class ContractSorting {
         if (no != null) level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), no, SoundSource.NEUTRAL, 1, 1);
         else level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), com.coolfreeze23.headinajar.registry.ModSounds.JAR_TINK.get(), SoundSource.NEUTRAL, 0.6f, 0.8f);
         t.nowhere.put(load.getItem(), level.getGameTime() + NOWHERE_TICKS);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE) EVENTS.add("nowhere " + load.getItem());
+        if (HeadInAJar.TRACE) EVENTS.add("nowhere " + load.getItem());
         t.leg = Leg.RETURN;
         t.aim(t.from);
         t.retryAt = level.getGameTime() + SHRUG_TICKS;
     }
 
     private static void deliver(ServerLevel level, Mob mob, WorkerData d, Trip t, float pace, AABB box) {
-        if (!d.carrying()) {
-            t.leg = Leg.FETCH;
-            t.target = null;
-            return;
-        }
         ItemStack load = d.carried.get(0);
         if (t.to == null || !level.isLoaded(t.to) || !deliversTo(level.getBlockState(t.to))) {
             t.to = destination(level, mob, t.card.order(), load);
@@ -321,7 +324,7 @@ public final class ContractSorting {
         ItemStack rest = ItemHandlerHelper.insertItemStacked(into, load.copy(), false);
         mob.swing(InteractionHand.MAIN_HAND);
         Mailroom.lean(level, mob, t.to, false);
-        if (com.coolfreeze23.headinajar.HeadInAJar.TRACE && rest.getCount() < load.getCount()) EVENTS.add("put " + (load.getCount() - rest.getCount()) + " " + load.getItem() + " " + t.to.toShortString());
+        if (HeadInAJar.TRACE && rest.getCount() < load.getCount()) EVENTS.add("put " + (load.getCount() - rest.getCount()) + " " + load.getItem() + " " + t.to.toShortString());
         if (rest.isEmpty()) {
             d.carried.remove(0);
             if (!d.carrying()) {
@@ -342,11 +345,6 @@ public final class ContractSorting {
 
     /** Back to the copper chest it came from with what it could not place; if that is gone or full, set down. */
     private static void putBack(ServerLevel level, Mob mob, WorkerData d, Trip t, float pace, AABB box) {
-        if (!d.carrying()) {
-            t.leg = Leg.FETCH;
-            t.target = null;
-            return;
-        }
         if (t.from == null || !level.isLoaded(t.from) || !Copper.isCopperChest(level.getBlockState(t.from))) {
             setDown(mob, d, t);
             return;

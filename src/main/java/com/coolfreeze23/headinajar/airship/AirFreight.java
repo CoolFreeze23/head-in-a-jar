@@ -18,7 +18,6 @@ import com.coolfreeze23.headinajar.staff.work.Workforce;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -35,24 +34,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import java.util.UUID;
 
 /**
- * 0.8.3, 3.2 Air Freight: the happy ghast on staff (Logistics, title Air Freight, paid one snowball) and the snow golem's
- * jobs that make the snowballs. The ghast's rules are quirks on its staff row, so a game without the happy ghast never
- * meets them; the snow golem's work with or without the supplier.
- * <ul>
- * <li>{@code stood_on}: it stops while a player stands on it (vanilla's own test for "someone is on top", the box over
- * its back): "Please do not stand on colleagues." It is not a failed trip; it carries on when they get off.</li>
- * <li>{@code rain_break}: on the job, when rain or snow starts falling on it, it stops for a minute to stand in it,
- * once a spell of weather.</li>
- * <li>{@code never_strikes}: it never walks out and never counts for the strike test (it still files Form 66-G).</li>
- * <li>{@code slow_whistle}: on a detail it follows the Whistle at {@link #WHISTLE} of the pace.</li>
- * <li>Staff may give lifts, but may not be steered: a player cannot board a working happy ghast (vanilla gives the
- * first player passenger of a harnessed ghast the controls). A ghast someone is riding cannot be hired.</li>
- * <li>Payday: a happy ghast paid at dawn has its snowball thrown to it ({@link Fx#WAGE_THROW}), by a lanyarded snow
- * golem of the same site within {@link #THROWER} if there is one, else from the Pay Drawer.</li>
- * <li>Airmail: its employer's advancement at {@link #AIRMAIL} finished trips.</li>
- * <li>The snow golem on a Farming card drops {@link #GOLEM_SNOWBALLS} snowballs into its clock's Pay Drawer at dawn,
- * before anyone is paid from it.</li>
- * </ul>
+ * Happy ghast shifts and snow golem payroll. The ghast's staff entry selects its movement and strike quirks.
+ * Snow golems can supply the Pay Drawer even when no mod registers happy ghasts.
+ *
+ * <p>Run the Farming deposit before wages at dawn. Keep workers and riders mutually exclusive because the
+ * first passenger can steer a harnessed ghast.
  */
 public final class AirFreight {
     /** The rain break: a minute. */
@@ -80,8 +66,6 @@ public final class AirFreight {
         return spec != null && spec.quirk(id);
     }
 
-    // --- stood on -------------------------------------------------------------------------------------------------------
-
     /**
      * Whether a player stands on it: vanilla's own box over the happy ghast's back (a block out on each side, half its
      * height up), any player not a spectator whose root vehicle is not this creature.
@@ -102,7 +86,8 @@ public final class AirFreight {
      * once in a while). True: it holds this tick.
      */
     public static boolean holdsStill(Mob mob, WorkerData d) {
-        if (d.state != WorkerData.State.ON_JOB && d.state != WorkerData.State.TO_CLOCK || !quirk(mob, "stood_on")) return false;
+        if (d.state != WorkerData.State.ON_JOB && d.state != WorkerData.State.TO_CLOCK) return false;
+        if (!quirk(mob, "stood_on")) return false;
         if ((mob.tickCount & 3) != 0 && !STOOD.containsKey(mob)) return false;
         if (!stoodOn(mob)) {
             STOOD.remove(mob);
@@ -119,8 +104,6 @@ public final class AirFreight {
     }
 
     private static final java.util.Map<Mob, Boolean> STOOD = new java.util.WeakHashMap<>();
-
-    // --- the rain break --------------------------------------------------------------------------------------------------
 
     /**
      * The rain break ({@code rain_break}), at a think: when weather starts falling on it, it holds for {@link #RAIN_BREAK}
@@ -145,8 +128,6 @@ public final class AirFreight {
         return "rain_break";
     }
 
-    // --- strikes and the whistle ---------------------------------------------------------------------------------------
-
     /** Never walks out ({@code never_strikes}). */
     public static boolean neverStrikes(Mob mob) {
         return quirk(mob, "never_strikes");
@@ -156,8 +137,6 @@ public final class AirFreight {
     public static double whistlePace(Mob mob) {
         return quirk(mob, "slow_whistle") ? WHISTLE : 1;
     }
-
-    // --- hiring and riding ------------------------------------------------------------------------------------------------
 
     /** The Lanyard's refusal for a happy ghast someone is riding, or null. */
     public static String hireRefusal(Mob mob) {
@@ -172,8 +151,6 @@ public final class AirFreight {
         event.setCanceled(true);
         if (p instanceof ServerPlayer sp) Refusals.deny(sp, StaffShake.at(mob), "freight.no_steering");
     }
-
-    // --- payday ----------------------------------------------------------------------------------------------------------
 
     /**
      * A happy ghast has just been paid its snowball at its clock's dawn: the throw, from a lanyarded snow golem of the same
@@ -206,8 +183,6 @@ public final class AirFreight {
         }
         return best;
     }
-
-    // --- the snow golem on a Farming card --------------------------------------------------------------------------------
 
     /**
      * At its clock's dawn, before the wages: each lanyarded snow golem of the clock on a Farming card (its own card, or
@@ -242,8 +217,6 @@ public final class AirFreight {
         Order.Card card = Order.card(c.rack().getStackInSlot(slot));
         return card != null && com.coolfreeze23.headinajar.staff.work.WorkTable.FARMING.equals(card.order().job());
     }
-
-    // --- Airmail -----------------------------------------------------------------------------------------------------------
 
     /** One more finished trip on a happy ghast's file: at {@link #AIRMAIL}, Airmail for its employer. */
     public static void tripDone(Mob mob, StaffFile f) {

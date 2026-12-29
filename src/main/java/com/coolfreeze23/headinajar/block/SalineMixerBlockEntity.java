@@ -24,13 +24,14 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Mixes Cranial Saline: 1000 mB water + sugar + kelp + redstone + 2,000 FE over 10 s gives 1000 mB saline.
- * Also bottles saline (250 mB per glass bottle). Water goes in from any side; saline comes out.
+ * A batch turns 1000 mB of water, sugar, fresh or dried kelp and redstone into 1000 mB of Cranial Saline. It uses
+ * 10 FE per tick for 200 ticks by default. A Fisherman shortens the batch. Each glass bottle holds 250 mB.
  */
 public class SalineMixerBlockEntity extends BlockEntity implements MenuProvider, HasItems, com.coolfreeze23.headinajar.machine.KitMachine,
         software.bernie.geckolib.animatable.GeoBlockEntity {
     public static final int SLOT_SUGAR = 0, SLOT_KELP = 1, SLOT_REDSTONE = 2, SLOT_BOTTLE_IN = 3, SLOT_BOTTLE_OUT = 4;
     public static final int TANK = 4000;
+    private static final int BATCH_MB = 1000;
     public static final int BATCH_TICKS = 200;
     public static final int FE_PER_TICK = 10;
 
@@ -174,8 +175,8 @@ public class SalineMixerBlockEntity extends BlockEntity implements MenuProvider,
     /** What stops a batch now (a {@code MachineMenu} stall code), or 0. */
     private int blocked() {
         boolean stocked = !items.getStackInSlot(SLOT_SUGAR).isEmpty() && !items.getStackInSlot(SLOT_KELP).isEmpty() && !items.getStackInSlot(SLOT_REDSTONE).isEmpty();
-        if (water.getFluidAmount() < 1000 || !stocked) return com.coolfreeze23.headinajar.menu.MachineMenu.NO_INPUT;
-        if (saline.getSpace() < 1000) return com.coolfreeze23.headinajar.menu.MachineMenu.OUTPUT_BLOCKED;
+        if (water.getFluidAmount() < BATCH_MB || !stocked) return com.coolfreeze23.headinajar.menu.MachineMenu.NO_INPUT;
+        if (saline.getSpace() < BATCH_MB) return com.coolfreeze23.headinajar.menu.MachineMenu.OUTPUT_BLOCKED;
         if (energy.getEnergyStored() < FE_PER_TICK) return com.coolfreeze23.headinajar.menu.MachineMenu.NO_POWER;
         return 0;
     }
@@ -207,16 +208,17 @@ public class SalineMixerBlockEntity extends BlockEntity implements MenuProvider,
                 mixer.progress = 0;
                 mixer.kit.event(com.coolfreeze23.headinajar.machine.MachineKit.EV_FINISH, 0);
                 level.playSound(null, pos, com.coolfreeze23.headinajar.registry.ModSounds.FEEDBACK_DONE.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
-                mixer.water.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+                mixer.water.drain(BATCH_MB, IFluidHandler.FluidAction.EXECUTE);
                 for (int slot : new int[]{SLOT_SUGAR, SLOT_KELP, SLOT_REDSTONE}) mixer.items.extractItem(slot, 1, false);
-                mixer.saline.fill(new FluidStack(ModFluids.SALINE.source.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+                mixer.saline.fill(new FluidStack(ModFluids.SALINE.source.get(), BATCH_MB), IFluidHandler.FluidAction.EXECUTE);
             }
         }
         // bottling
         ItemStack in = mixer.items.getStackInSlot(SLOT_BOTTLE_IN);
         ItemStack out = mixer.items.getStackInSlot(SLOT_BOTTLE_OUT);
-        if (!in.isEmpty() && mixer.saline.getFluidAmount() >= 250 && (out.isEmpty() || out.is(ModRegistry.SALINE_BOTTLE.get()) && out.getCount() < out.getMaxStackSize())) {
-            mixer.saline.drain(250, IFluidHandler.FluidAction.EXECUTE);
+        if (!in.isEmpty() && mixer.saline.getFluidAmount() >= MachineBlock.BOTTLE_MB
+                && (out.isEmpty() || out.is(ModRegistry.SALINE_BOTTLE.get()) && out.getCount() < out.getMaxStackSize())) {
+            mixer.saline.drain(MachineBlock.BOTTLE_MB, IFluidHandler.FluidAction.EXECUTE);
             mixer.items.extractItem(SLOT_BOTTLE_IN, 1, false);
             if (out.isEmpty()) mixer.items.setStackInSlot(SLOT_BOTTLE_OUT, new ItemStack(ModRegistry.SALINE_BOTTLE.get()));
             else out.grow(1);
@@ -241,7 +243,7 @@ public class SalineMixerBlockEntity extends BlockEntity implements MenuProvider,
                 | (items.getStackInSlot(SLOT_REDSTONE).isEmpty() ? 0 : 8);
         bottlesIn = !items.getStackInSlot(SLOT_BOTTLE_IN).isEmpty();
         int out = items.getStackInSlot(SLOT_BOTTLE_OUT).getCount();
-        bottlesOut = out <= 0 ? 0 : out == 1 ? 1 : out <= 8 ? 2 : 3;
+        bottlesOut = MachineItems.visibleCount(out);
         bottling = level.getGameTime() - lastBottled < 10;
         kit.level(SalineMixerBlock.SALINE, com.coolfreeze23.headinajar.machine.MachineLamp.step(saline.getFluidAmount(), TANK));
         kit.level(SalineMixerBlock.WATER, com.coolfreeze23.headinajar.machine.MachineLamp.step(water.getFluidAmount(), TANK));

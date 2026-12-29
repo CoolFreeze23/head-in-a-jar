@@ -19,7 +19,6 @@ Numbers taken from the game:
   eye 1.62 above that: 52.3 px                         player standing eye height
   chase camera 2.0 x height = 5.0 blocks back          PilotClient.cameraDistance
 """
-import json
 import math
 import os
 import sys

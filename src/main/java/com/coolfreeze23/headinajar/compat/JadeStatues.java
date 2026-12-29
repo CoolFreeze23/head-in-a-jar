@@ -23,10 +23,8 @@ import snownee.jade.api.IServerDataProvider;
 import java.util.List;
 
 /**
- * Jade for the copper workforce (0.8.4), its server half and the lines it adds to the staff line: a retiree's statue
- * reads as its plaque (its number, department and employer, its name for those allowed, the day it retired and whether
- * its pension is owed); a site's Mascot says its week and its Employee of the Month; a waxed staff golem says
- * "Benefits: rust-proofing". Any block entity is asked, and only a statue answers (the supplier's class is not named).
+ * Adds copper staff details to Jade, including retirement, pension, mascot and waxing status. Check for
+ * statues at runtime to avoid a class dependency on the supplier.
  */
 final class JadeStatues {
     static final ResourceLocation STATUE = HeadInAJar.id("statue");

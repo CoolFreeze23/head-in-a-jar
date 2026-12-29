@@ -2,11 +2,15 @@ package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.HeadInAJar;
 import com.coolfreeze23.headinajar.entity.MechaEntity;
+import com.coolfreeze23.headinajar.mecha.DriveSound;
 import com.coolfreeze23.headinajar.mecha.HopperAnimation;
 import com.coolfreeze23.headinajar.mecha.HopperNet;
 import com.coolfreeze23.headinajar.mecha.HopperSounds;
 import com.coolfreeze23.headinajar.mecha.HopperView;
+import com.coolfreeze23.headinajar.mecha.MechaLogic;
 import com.coolfreeze23.headinajar.mecha.MechaModule;
+import com.coolfreeze23.headinajar.mecha.MechaRig;
+import com.coolfreeze23.headinajar.mecha.Wear;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -25,9 +29,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The client's side of the animated walkers: the drive key held and let go in the cockpit (the Pogo Protocol), the motor
- * hum that follows each walker's real speed, the boot's relay clicks (one per fitted module), the drill's spin, a small
- * camera answer to the pilot's own hard landings, and the pilot's player hidden so the frame draws the jar in its collar.
+ * Handles walker controls, motor and relay sounds, the drill, and the pilot's camera. Hide the mounted
+ * player so the frame can draw the jar at its collar.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, value = Dist.CLIENT)
 public final class HopperClient {
@@ -201,10 +204,15 @@ public final class HopperClient {
         m.view.bootTick = t;
     }
 
+    private static float motorPower(Minecraft mc, MechaEntity m) {
+        if (mc.player == null || mc.level != m.level() || m.isSilent() || !m.isAlive() || !HopperAnimation.piloted(m)
+                || mc.player.distanceToSqr(m) >= 24 * 24) return 0;
+        return MechaLogic.effectiveness(m);
+    }
+
     private static void motor(Minecraft mc, MechaEntity m) {
-        boolean wanted = HopperAnimation.piloted(m) && m.isAlive() && mc.player.distanceToSqr(m) < 24 * 24;
         Motor motor = MOTORS.get(m.getId());
-        if (wanted && (motor == null || motor.isStopped()) && m.view.speed > 0.01) {
+        if ((motor == null || motor.isStopped()) && m.view.speed > 0.01 && motorPower(mc, m) > 0) {
             var sound = HopperSounds.get(m.frame(), "motor");
             if (sound == null) return;
             motor = new Motor(m, sound);
@@ -261,9 +269,14 @@ public final class HopperClient {
         if (d < range) trauma = Math.min(1, trauma + amount * (float) (1 - d / range));
     }
 
+    private static boolean canHum(Minecraft mc, MechaEntity m) {
+        return mc.player != null && mc.level == m.level() && !m.isRemoved() && m.isAlive() && !m.isSilent()
+                && mc.player.distanceToSqr(m) < 24 * 24 && com.coolfreeze23.headinajar.mecha.Siege.locked(m);
+    }
+
     /** The anchored Colossus's hum: one loop per sieged machine within 24 blocks, from locked until it lets go. */
     private static void hum(Minecraft mc, MechaEntity m) {
-        if (m.view.humming || !com.coolfreeze23.headinajar.mecha.Siege.locked(m) || mc.player.distanceToSqr(m) > 24 * 24) return;
+        if (m.view.humming || !canHum(mc, m)) return;
         var sound = HopperSounds.get(m.frame(), "siege_hum");
         if (sound == null) return;
         m.view.humming = true;
@@ -322,9 +335,9 @@ public final class HopperClient {
 
         @Override
         public void tick() {
-            boolean on = !m.isRemoved() && m.isAlive() && com.coolfreeze23.headinajar.mecha.Siege.locked(m);
+            boolean on = canHum(Minecraft.getInstance(), m);
             volume += ((on ? 1 : 0) - volume) * 0.15f;
-            if (!on && volume < 0.02f) {
+            if (!on && (m.isSilent() || volume < 0.02f)) {
                 m.view.humming = false;
                 stop();
             }
@@ -336,7 +349,7 @@ public final class HopperClient {
         }
     }
 
-    /** The motor hum of one walker: pitch 0.8 + 0.4 s and volume sqrt(s) from its measured speed, chased. */
+    /** One moving motor. Damage and load bend the running loop without retriggering its attack. */
     static final class Motor extends AbstractTickableSoundInstance {
         private final MechaEntity m;
         private final float offset;
@@ -357,16 +370,18 @@ public final class HopperClient {
 
         @Override
         public void tick() {
-            if (m.isRemoved() || !m.isAlive()) {
+            if (m.isRemoved() || !m.isAlive() || m.isSilent()) {
                 stop();
                 return;
             }
-            float target = HopperAnimation.piloted(m) ? (float) Mth.clamp(m.view.speed / com.coolfreeze23.headinajar.mecha.MechaRig.of(m.frame()).walkDesign, 0, 1) : 0;
+            float power = motorPower(Minecraft.getInstance(), m);
+            float target = power > 0 ? (float) Mth.clamp(m.view.speed / MechaRig.of(m.frame()).walkDesign, 0, 1) : 0;
             s += (target - s) * 0.2f;
-            // a load in the fists pulls the drivetrain down a little
-            float wantPitch = (0.8f + 0.4f * s) * offset * (m.heldId() >= 0 ? 0.92f : 1f);
-            pitch += Mth.clamp(wantPitch - pitch, -0.05f, 0.05f);
-            volume += ((float) Math.sqrt(s) - volume) * 0.2f;
+            int wear = Wear.stage(m.getHealth(), m.getMaxHealth());
+            float stumble = DriveSound.stumble(wear, m.level().getGameTime(), m.getId());
+            float wantPitch = DriveSound.pitch(s, power, m.heldId() >= 0, wear, stumble) * offset;
+            pitch += Mth.clamp(Math.max(0.5f, wantPitch) - pitch, -0.05f, 0.05f);
+            volume += (DriveSound.volume(s, power, stumble) - volume) * 0.2f;
             x = m.getX();
             y = m.getY() + 1;
             z = m.getZ();

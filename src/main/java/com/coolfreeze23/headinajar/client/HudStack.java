@@ -9,11 +9,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
- * The one column every side panel of the mod's HUD writes into: the host's, the pilot's and the gene keys. It lives in
- * the top-left corner, where vanilla draws nothing in play (chat, the hotbar, hearts and the action bar are all at the
- * bottom), and starts under the link bar when that is shown. Each line asks for its row and the column moves down, so
- * two panels or two lines can never be drawn on top of each other, whichever layer draws first. Reset every frame by
- * the first of the mod's layers ({@link ChargeHud#render}).
+ * Stacks host, pilot and gene panels below the link bar. {@link ChargeHud#render} resets the column each
+ * frame. Panels request rows as they draw, so their layer order determines the stacking order.
  */
 public final class HudStack {
     public static final int X = 6;
@@ -57,8 +54,9 @@ public final class HudStack {
     public static void text(GuiGraphics g, Component line, int color) {
         Font font = Minecraft.getInstance().font;
         int max = maxWidth(g);
-        if (font.width(line) <= max) {
-            g.drawString(font, line, X, row(font.width(line), 10), color);
+        int width = font.width(line);
+        if (width <= max) {
+            g.drawString(font, line, X, row(width, 10), color);
             return;
         }
         for (var part : font.split(line, max)) g.drawString(font, part, X, row(font.width(part), 10), color);

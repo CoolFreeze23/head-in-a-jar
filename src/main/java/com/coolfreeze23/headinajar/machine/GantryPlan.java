@@ -17,12 +17,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Assembly Gantry's build plan, one per frame, written with its clips from the same script
- * ({@code assets/headinajar/gantry_plan.json}): how long each job's clip runs, the turntable's angle through the build
- * (a pure function of the build clock, so the server's yaw, the Gantry's turntable and the frame drawn on it never
- * drift apart), when the turntable presents the frame to its owner, the weld contacts and the points of the arcs.
- * <p>
- * Angles are degrees counter-clockwise seen from above, 0 = the frame facing the Gantry's front.
+ * The animation generator writes one build plan per frame to {@code assets/headinajar/gantry_plan.json}. Plans
+ * provide clip lengths, weld contacts, arcs and the turn toward the owner. Server yaw and client rendering both
+ * derive the turntable angle from the build clock.
+ * <p>Angles increase counter-clockwise when viewed from above. Zero faces the front of the Gantry.
  */
 public final class GantryPlan {
     /** Ticks from the Assemble press to the frame standing on the pad (the arm stands off first). */
@@ -49,11 +47,10 @@ public final class GantryPlan {
     private static final Map<String, Vec3[]> ARCS = new HashMap<>();
 
     static {
-        int lead = 10;
         try (InputStream in = GantryPlan.class.getResourceAsStream("/assets/headinajar/gantry_plan.json")) {
             if (in == null) throw new IllegalStateException("the Gantry's plan is missing");
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-            lead = root.get("lead").getAsInt();
+            LEAD = root.get("lead").getAsInt();
             for (var e : root.getAsJsonObject("locators").entrySet()) LOCATORS.put(e.getKey(), vec(e.getValue().getAsJsonArray()));
             for (var e : root.getAsJsonObject("arcs").entrySet()) {
                 JsonObject a = e.getValue().getAsJsonObject();
@@ -78,7 +75,6 @@ public final class GantryPlan {
         } catch (java.io.IOException e) {
             throw new IllegalStateException("the Gantry's plan could not be read", e);
         }
-        LEAD = lead;
     }
 
     private static Vec3 vec(JsonArray a) {
@@ -147,8 +143,8 @@ public final class GantryPlan {
     public static double buildAngle(MechaFrame frame, double t, double face) {
         Frame f = FRAMES.get(frame);
         if (f == null) return 0;
-        double last = along(f.turn(), f.presentFrom(), 0);
         if (t <= f.presentFrom()) return along(f.turn(), t, 0);
+        double last = along(f.turn(), f.presentFrom(), 0);
         double target = near(face, last);
         double k = Math.min(1, (t - f.presentFrom()) / Math.max(1, f.presentTo() - f.presentFrom()));
         return last + (target - last) * easeInOutSine(k);

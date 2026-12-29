@@ -6,7 +6,10 @@ import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import software.bernie.geckolib.cache.object.GeoBone;
 
-/** The third batch's renderers on the kit ({@link MachineRenderers.Base}). */
+/**
+ * Renders the Charging Dock, Tesla Node, Injection Rig, DNA Sequencer, Cerebral Array and Employee Mount
+ * on {@link MachineRenderers.Base}.
+ */
 public final class MachineRenderers3 {
     private MachineRenderers3() {
     }
@@ -23,13 +26,17 @@ public final class MachineRenderers3 {
     /** The gene categories' colours (the Splicer's spools, the Rig's globe). */
     static final int[] CATEGORY = {0x5FA8D3, 0x8E9BA6, 0xB48AD8, 0xD9534F, 0x7CB342, 0xE8B931, 0x9C3FB0};
 
+    static int categoryColour(int index) {
+        return CATEGORY[Math.min(index, CATEGORY.length - 1)];
+    }
+
     /** The Rig's lit globe tinted by the loaded serum's category (on the machine's top cell, where the globe is). */
     public static void colors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> {
             if (tint != 0) return -1;
             int serum = state.hasProperty(com.coolfreeze23.headinajar.block.InjectionRigBlock.SERUM) ? state.getValue(com.coolfreeze23.headinajar.block.InjectionRigBlock.SERUM)
                     : state.getValue(com.coolfreeze23.headinajar.machine.MachineTopBlock.SALINE);
-            return serum <= 0 ? -1 : CATEGORY[Math.min(CATEGORY.length, serum) - 1];
+            return serum <= 0 ? -1 : categoryColour(serum - 1);
         }, ModRegistry.INJECTION_RIG.get(), ModRegistry.MACHINE_TOP.get());
     }
 
@@ -136,18 +143,19 @@ public final class MachineRenderers3 {
             pose.popPose();
         }
 
-        private static void glowBox(com.mojang.blaze3d.vertex.VertexConsumer b, org.joml.Matrix4f m, float h, float red, float green, float blue, float alpha) {
-            float y0 = -h, y1 = h;
-            var v = new net.minecraft.world.phys.Vec3[8];
-            for (int i = 0; i < 8; i++) v[i] = new net.minecraft.world.phys.Vec3((i & 1) == 0 ? -h : h, (i & 2) == 0 ? y0 : y1, (i & 4) == 0 ? -h : h);
-            int[][] faces = {{0, 1, 3, 2}, {4, 6, 7, 5}, {0, 2, 6, 4}, {1, 5, 7, 3}, {0, 4, 5, 1}, {2, 3, 7, 6}};
-            for (int[] f : faces) quad(b, m, v[f[0]], v[f[1]], v[f[2]], v[f[3]], red, green, blue, alpha);
-        }
+        private static final int[][] GLOW_FACES = {
+                {0, 1, 3, 2}, {4, 6, 7, 5}, {0, 2, 6, 4}, {1, 5, 7, 3}, {0, 4, 5, 1}, {2, 3, 7, 6}
+        };
 
-        private static void quad(com.mojang.blaze3d.vertex.VertexConsumer b, org.joml.Matrix4f m, net.minecraft.world.phys.Vec3 p0, net.minecraft.world.phys.Vec3 p1,
-                                 net.minecraft.world.phys.Vec3 p2, net.minecraft.world.phys.Vec3 p3, float red, float green, float blue, float alpha) {
-            for (var p : new net.minecraft.world.phys.Vec3[]{p0, p1, p2, p3, p3, p2, p1, p0}) {
-                b.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setColor(red, green, blue, alpha);
+        private static void glowBox(com.mojang.blaze3d.vertex.VertexConsumer buffer, org.joml.Matrix4f matrix,
+                                    float h, float red, float green, float blue, float alpha) {
+            // Draw each face in both directions. Bits 0, 1 and 2 select the positive X, Y and Z sides.
+            for (int[] face : GLOW_FACES) {
+                for (int i = 0; i < 8; i++) {
+                    int corner = face[i < 4 ? i : 7 - i];
+                    buffer.addVertex(matrix, (corner & 1) == 0 ? -h : h, (corner & 2) == 0 ? -h : h, (corner & 4) == 0 ? -h : h)
+                            .setColor(red, green, blue, alpha);
+                }
             }
         }
     }
@@ -390,18 +398,16 @@ public final class MachineRenderers3 {
         }
 
         /** Which seats vote aye: the ayes shuffled over the occupied seats, the same for every player (seeded by the vote). */
-        private static boolean aye(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int seat) {
-            java.util.List<Integer> occupied = new java.util.ArrayList<>();
-            for (int i = 0; i < com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS; i++) if (!a.items().getStackInSlot(i).isEmpty()) occupied.add(i);
+        private static boolean aye(com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity a, int seat,
+                                   java.util.List<Integer> occupied, int elder) {
             int ayes = MachineAnimations3.ayes(a);
             // 0.8.1, Seniority: a tie decided by the oldest member comes with its casting vote counted (one more than the
             // seats); its card votes the way the motion went, and the others split the tie between them
-            int elder = elder(a, occupied);
             if (elder >= 0) {
                 boolean carried = ayes > MachineAnimations3.nays(a);
                 if (seat == elder) return carried;
                 occupied.remove(Integer.valueOf(elder));
-                ayes = carried ? ayes - 2 : ayes;
+                if (carried) ayes -= 2;
             }
             double at = MachineAnimations.now(a) - MachineAnimations3.vote(a, MachineAnimations.now(a));
             java.util.Collections.shuffle(occupied, new java.util.Random((long) at * 31 + a.getBlockPos().asLong()));
@@ -449,8 +455,9 @@ public final class MachineRenderers3 {
             // the oldest member's card turns last of all (after the ninth seat's)
             java.util.List<Integer> occupied = new java.util.ArrayList<>();
             for (int i = 0; i < com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS; i++) if (!a.items().getStackInSlot(i).isEmpty()) occupied.add(i);
-            int turn = seat == elder(a, occupied) ? com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS + 1 : seat;
-            if (t >= 14 + 3 * turn && t < 56) return aye(a, seat) ? AYE : NAY;
+            int elder = elder(a, occupied);
+            int turn = seat == elder ? com.coolfreeze23.headinajar.block.CerebralArrayBlockEntity.HEAD_SLOTS + 1 : seat;
+            if (t >= 14 + 3 * turn && t < 56) return aye(a, seat, occupied, elder) ? AYE : NAY;
             return BUFF;
         }
 

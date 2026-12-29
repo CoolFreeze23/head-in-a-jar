@@ -11,15 +11,15 @@ R = 'refusal.headinajar.'
 
 LINES = [
     (R + 'array.gallery_only', 'Members in a bell sit in the Gallery, centre back row. It is in the bylaws.',
-     'Membros de campânula sentam na Galeria, centro da última fila. É o estatuto.'),
+     'Membros em campânulas ficam na Galeria, no centro da última fila. É norma.'),
     (R + 'array.gallery_taken', 'The Gallery is occupied. The Board has no further overflow seating.',
-     'A Galeria está ocupada. A Diretoria não tem mais assentos de excesso.'),
+     'Galeria ocupada. O Conselho está sem assentos extras.'),
     (R + 'array.gallery_elbows', 'The bell needs both seats beside the Gallery empty. Elbow room is policy.',
-     'A campânula exige as cadeiras ao lado da Galeria vagas. Cotovelos são norma.'),
+     'Libere os dois lugares ao lado da Galeria. É norma dar folga aos cotovelos.'),
     (R + 'array.seat_withdrawn', 'Seat withdrawn while a bell sits in the Gallery. Do not lean on the placard.',
      'Assento retirado enquanto há campânula na Galeria. Não se apoie na placa.'),
     (R + 'array.no_room', 'The Board needs three by three clear, four high. It does not sit in halls.',
-     'A Diretoria precisa de três por três livres, quatro de altura. Não é corredor.'),
+     'O Conselho exige 3 × 3 blocos livres e 4 de altura. Corredor não serve.'),
 ]
 
 

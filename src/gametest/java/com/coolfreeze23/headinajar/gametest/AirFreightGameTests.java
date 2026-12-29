@@ -39,7 +39,6 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -47,7 +46,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -70,14 +68,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.chest;
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * 0.8.3, Air Freight (3.2) and the Chief Happiness Officer (3.3), with the happy ghast itself: its staff row's rules
- * (stood on, the rain break, no strikes, the slow Whistle, no steering, no hiring a ridden one), a 4 x 4 x 4 flier's
- * work (a trip over a wall, the punch clear of the clock), payday's throw, Airmail, the memo; the head (the saw, the
- * Promotion, the dawn's lift, the cheer with a snowball, the morale floor, the Grief Counsellor's tear, the Array in
- * rain); and a ghast on a lead (the Tethered Post and the quad lead). Registered only when the supplier has delivered
- * the happy ghast, so a game without it runs the old suite. {@code platform32}: 32 x 10 x 32, the floor's top at
- * helper y 5, creatures at y 6; {@code platform}: 15 x 6 x 15, the floor's top at helper y 1.
+ * Air Freight and the Chief Happiness Officer require a registered happy ghast. These tests cover hiring,
+ * flight around obstacles, pay, promotion, morale and leads. The 4 x 4 x 4 worker needs extra overhead
+ * clearance for the wall test. The floor is at helper y=5 on {@code platform32} and y=1 on {@code platform}.
  */
 @EventBusSubscriber(modid = HeadInAJar.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 @PrefixGameTestTemplate(false)
@@ -90,7 +88,7 @@ public class AirFreightGameTests {
         if (Airship.happyGhastType().isPresent()) event.register(AirFreightGameTests.class);
     }
 
-    // --- set-up -------------------------------------------------------------------------------------------------------
+    // Ghast fixtures
 
     @SuppressWarnings("unchecked")
     static EntityType<Mob> ghastType() {
@@ -99,19 +97,6 @@ public class AirFreightGameTests {
 
     private static ServerPlayer boss(GameTestHelper h, BlockPos at) {
         return TestPlayers.at(h, "Freight", at);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
     }
 
     private static Mob ghast(GameTestHelper h, BlockPos at) {
@@ -144,13 +129,6 @@ public class AirFreightGameTests {
         d.shift = WorkerData.Shift.REDSTONE;
         d.state = state;
         return d;
-    }
-
-    private static ChestBlockEntity chest(GameTestHelper h, BlockPos at, ItemStack... items) {
-        h.setBlock(at, Blocks.CHEST);
-        ChestBlockEntity c = (ChestBlockEntity) h.getBlockEntity(at);
-        for (int i = 0; i < items.length; i++) c.setItem(i, items[i]);
-        return c;
     }
 
     private static int count(ChestBlockEntity c, net.minecraft.world.item.Item item) {
@@ -199,7 +177,7 @@ public class AirFreightGameTests {
         return head;
     }
 
-    // --- the row --------------------------------------------------------------------------------------------------------
+    // WorkTable entry
 
     /** The row: Logistics, the four rules, the Air Freight title, the CHO's bells and desk; Airmail on file. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform")
@@ -221,7 +199,7 @@ public class AirFreightGameTests {
         h.succeed();
     }
 
-    // --- hiring and riding ------------------------------------------------------------------------------------------------
+    // Hiring and riding
 
     /** Interviews are held on the ground: a ridden ghast is refused; the first one hired sends the memo. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32")
@@ -249,7 +227,7 @@ public class AirFreightGameTests {
         done(h, p);
     }
 
-    // --- its rules ----------------------------------------------------------------------------------------------------
+    // Staff behaviour and movement rules
 
     /** Stood on, it holds still and says so; it is not a failed trip; off again, it carries on. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32", timeoutTicks = 200)
@@ -325,7 +303,7 @@ public class AirFreightGameTests {
         done(h, p);
     }
 
-    // --- a 4 x 4 x 4 worker -----------------------------------------------------------------------------------------------
+    // Movement and clearance for a 4 x 4 x 4 worker
 
     /**
      * WorkerPaths with a 4 x 4 x 4 flier: it punches in from a spot that keeps its box off the clock, then hauls from a
@@ -415,15 +393,18 @@ public class AirFreightGameTests {
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32")
     public static void aWideFlierArrivesByItsBox(GameTestHelper h) {
         Mob mob = ghast(h, new BlockPos(16, 8, 16));
-        h.assertTrue(Movers.wideFlier(mob) || WorkTable.of(mob) != null, "setup");
+        h.assertTrue(Movers.wideFlier(mob) || WorkTable.of(mob) != null,
+                "The test ghast must be a wide flier or have a WorkTable entry");
         BlockPos spot = h.absolutePos(new BlockPos(16, 6, 16));
-        h.assertTrue(com.coolfreeze23.headinajar.staff.work.WorkerPaths.arrived(mob, spot), "hovering 2 over a spot it is not there");
+        h.assertTrue(com.coolfreeze23.headinajar.staff.work.WorkerPaths.arrived(mob, spot),
+                "The ghast should have arrived two blocks above its target");
         mob.teleportTo(mob.getX(), mob.getY() + 3, mob.getZ());
-        h.assertFalse(com.coolfreeze23.headinajar.staff.work.WorkerPaths.arrived(mob, spot), "hovering 5 over a spot it is there");
+        h.assertFalse(com.coolfreeze23.headinajar.staff.work.WorkerPaths.arrived(mob, spot),
+                "The ghast counted as arrived five blocks above its target");
         h.succeed();
     }
 
-    // --- payday --------------------------------------------------------------------------------------------------------
+    // Payday
 
     /** Paid at dawn, its snowball is thrown: from the Pay Drawer, or by a lanyarded snow golem of the site. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32")
@@ -467,7 +448,7 @@ public class AirFreightGameTests {
         done(h, p);
     }
 
-    // --- the Chief Happiness Officer ---------------------------------------------------------------------------------
+    // The Chief Happiness Officer
 
     /** The saw with an Executive jar in the off hand: a Chief Happiness Officer. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32", timeoutTicks = 100)
@@ -507,7 +488,7 @@ public class AirFreightGameTests {
         });
     }
 
-    /** Fed, it lifts staff within 8 by 2 at dawn (a head, and living staff); not one 12 away. */
+    /** At dawn a fed head raises morale by two within eight blocks. The head 16 blocks away stays unchanged. */
     @GameTest(templateNamespace = HeadInAJar.MOD_ID, template = "platform32")
     public static void itLiftsStaffWithinEightAtDawn(GameTestHelper h) {
         ServerPlayer p = boss(h, new BlockPos(2, 6, 2));
@@ -610,7 +591,7 @@ public class AirFreightGameTests {
         h.succeed();
     }
 
-    // --- on a lead ---------------------------------------------------------------------------------------------------
+    // Leads
 
     /**
      * The Tethered Post with a happy ghast: tied to a fence knot inside its site it works within 5 of it; a cow on staff

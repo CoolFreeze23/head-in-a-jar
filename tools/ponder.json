@@ -8,11 +8,11 @@
     "text": [
       ["Making room for a Separation Chair", "Abrindo espaço para a Cadeira de Separação"],
       ["Start with a Galvanic Pile. Leave two blocks of height for it.", "Comece com a Pilha Galvânica. Reserve dois blocos de altura."],
-      ["Face the Pile. Place the chair on the floor against its base.", "De frente para a Pilha, coloque a cadeira no chão, encostada na base."],
-      ["This barrel blocks the tray. Remove it before loading the jar.", "Este barril bloqueia a bandeja. Retire-o antes de colocar o pote."],
+      ["Face the Pile. Place the chair with its back against the base.", "De frente para a Pilha, ponha a cadeira com o encosto junto à base."],
+      ["This barrel blocks the tray on the sitter's left. Remove it.", "O barril bloqueia a bandeja à esquerda de quem se senta. Tire-o."],
       ["Keep all eight outlined spaces clear for the tray, your feet and the hood.", "Deixe os oito espaços marcados livres para a bandeja, seus pés e a cúpula."],
-      ["Feed ten rotten flesh to the Pile for one operation at default costs.", "Alimente a Pilha com dez carnes podres para uma operação no custo padrão."],
-      ["Watch the chair's bar. Reaching 40,000 FE takes about 100 seconds with no other loads.", "Observe a barra da cadeira. Com a Pilha só para ela, leva cerca de 100 segundos para atingir 40.000 FE."]
+      ["By default, feed the Pile 10 pieces of rotten flesh per operation.", "Por padrão, use 10 carnes podres na Pilha por operação."],
+      ["Sneak and use the chair to check its bar. With no other loads, 40 kFE takes 100 s.", "Agache e use a cadeira para ver a barra. Com a Pilha só para ela, chega a 40 kFE em 100 s."]
     ]
   },
   "separation": {
@@ -22,12 +22,12 @@
     ],
     "text": [
       ["Signing Form 27-B", "Como assinar o Formulário 27-B"],
-      ["Want to carry your jar later? Pack a Head Satchel. Use the charged chair empty-handed to sit.", "Quer carregar o pote depois? Leve uma Bolsa de Cabeça. Use a cadeira carregada com a mão vazia para se sentar."],
+      ["To carry your jar later, bring a Head Satchel. Right-click the chair empty-handed to sit.", "Para levar o pote depois, traga uma Bolsa de Cabeça. Use a cadeira com a mão vazia para se sentar."],
       ["Put a Life Support Jar in the top left slot. Watch the tray.", "Coloque o Pote de Suporte Vital no espaço superior esquerdo. Observe a bandeja."],
       ["Relay Goggles go below the jar. The Collar Cam goes at the top right.", "Os Óculos Retransmissores vão abaixo do pote. A Câmera de Colar vai no canto superior direito."],
-      ["Four bottles of Cranial Saline go below the camera. Check the blade wear.", "Ponha quatro frascos de Soro Craniano abaixo da câmera. Confira o desgaste da lâmina."],
-      ["Hold to sign for two seconds. Sneak in the first five seconds to cancel for a fee.", "Segure o botão por dois segundos para assinar. Agache nos primeiros cinco segundos para cancelar mediante taxa."],
-      ["Your head stays linked. Without a free Cradle nearby, look on the tray.", "Sua cabeça continua conectada. Se não houver um Berço livre por perto, procure na bandeja."]
+      ["Fill the last slot below the camera with four bottles of Cranial Saline.", "Ponha quatro frascos de Soro Craniano abaixo da câmera, no último espaço."],
+      ["Hold to sign for 2 s. Sneak in the first 5 s to cancel for 25% of the energy cost.", "Segure para assinar por 2 s. Agache nos primeiros 5 s para cancelar. A taxa é de 25% da energia."],
+      ["You control the body. Your head goes to a free Cradle nearby or the tray.", "Você controla o corpo. A cabeça vai para um Berço livre por perto ou para a bandeja."]
     ]
   },
   "recovery": {
@@ -38,12 +38,12 @@
     ],
     "text": [
       ["Carrying and docking your head", "Como carregar a cabeça e acomodá-la no Berço"],
-      ["Power a Life Support Cradle by feeding the Galvanic Pile beside it.", "Para dar energia ao Berço de Suporte Vital, abasteça a Pilha Galvânica ao lado."],
+      ["Fuel the Galvanic Pile beside the Life Support Cradle with rotten flesh.", "Use carne podre na Pilha Galvânica ao lado do Berço de Suporte Vital."],
       ["Use two bottles of Cranial Saline on the Cradle to add 500 mB.", "Use dois frascos de Soro Craniano no Berço para adicionar 500 mB."],
       ["Keep a Head Satchel in your inventory. Right-click your jar with an empty hand.", "Com uma Bolsa de Cabeça no inventário e a mão vazia, clique com o botão direito no seu pote."],
-      ["Dry jars lose integrity. Carry your head to pause saline use and keep a perfect link.", "Potes secos perdem integridade. Carregue a cabeça para poupar soro e manter o sinal perfeito."],
+      ["Dry jars lose integrity. Carrying yours saves saline and keeps the link at 100%.", "Potes secos perdem integridade. Carregar o seu poupa soro e mantém o sinal em 100%."],
       ["Right-click the empty Cradle with a free hand to dock your head.", "Com a mão vazia, clique com o botão direito no Berço vazio para acomodar sua cabeça."],
-      ["The Cradle refills your jar. The light on the jar turns green at 25% charge.", "O Berço reabastece o pote. A luz do pote fica verde com 25% de carga."]
+      ["The Cradle refills your jar. The light on the lid turns green at 25% charge.", "O Berço enche o pote. A luz da tampa fica verde com 25% de carga."]
     ]
   },
   "modules": {
@@ -52,10 +52,10 @@
     ],
     "text": [
       ["Driving a jar and opening chests", "Como dirigir um pote e abrir baús"],
-      ["Press Swap (Home by default) to enter your jar. Open the Jar menu with J.", "Use Trocar (Home por padrão) para entrar no pote. Abra o menu do pote com J."],
+      ["After separation, press Swap (Home) to control the jar and J for its menu.", "Após a separação, use Trocar (Home) para controlar o pote e J para o menu."],
       ["Shift-click a Manipulator Arm to fit it. This lets you use blocks.", "Use Shift + clique no Braço Manipulador para instalá-lo. Com ele, você pode usar blocos."],
       ["Fit Wheels in a second slot to drive the jar.", "Instale as Rodinhas no segundo espaço para dirigir o pote."],
-      ["Put a block of redstone in the feed slot. Both modules need charge.", "Ponha um bloco de redstone no espaço de recarga. Os dois módulos precisam de energia."],
+      ["Low charge? Put a redstone block in the feed slot on the right.", "Pouca carga? Ponha um bloco de redstone no espaço de recarga à direita."],
       ["Close the menu. Lower the Wheels (V by default) and use the movement keys.", "Feche o menu. Baixe as Rodinhas (V por padrão) e use as teclas de movimento."],
       ["Right-click the chest. The Manipulator Arm opens it.", "Clique com o botão direito no baú para abri-lo com o Braço Manipulador."]
     ]
@@ -85,13 +85,13 @@
       [3, 2, 3, "minecraft:wheat", {"age": "7"}]
     ],
     "text": [
-      ["One Clipboard, five more jobs", "Uma Prancheta, mais cinco tarefas"],
-      ["Bind to a clock. Mark stops, choose a job in the air and print with paper. Post the card here.", "Vincule ao relógio. Marque paradas, escolha a tarefa no ar e imprima com papel. Ponha o cartão no quadro."],
-      ["Sorting needs one Pick-Up. Sneak-use a chest for Drop-Off and set its filter on the Clipboard.", "Triagem usa uma Coleta. Agache e use a Prancheta num baú para Entrega. Defina o filtro no painel."],
-      ["Farming needs a Drop-Off and a field. Mark opposite corners with the Clipboard.", "Lavoura exige uma Entrega e um campo. Marque dois cantos opostos com a Prancheta."],
+      ["More jobs for your Clipboard", "Mais tarefas com a Prancheta"],
+      ["Bind the Clipboard to the clock. Update marks. Use it in the air to print cards for the Job Rack.", "Vincule a Prancheta ao relógio. Atualize as marcas. Use-a no ar para imprimir cartões para o Quadro."],
+      ["For Sorting, mark one Pick-Up. Sneak and mark a chest for Drop-Off. Set its filter to wheat.", "Na Triagem, marque uma Coleta. Agache e use a Prancheta no baú para Entrega. Filtre por trigo."],
+      ["For Farming, hire a villager. Mark a Drop-Off and opposite field corners.", "Para Lavoura, contrate um aldeão. Marque uma Entrega e cantos opostos do campo."],
       ["For Survey, hire a sniffer first. Mark diggable soil and a Drop-Off for its finds.", "Para Garimpo, contrate um farejador antes. Marque terra para cavar e uma Entrega para os achados."],
-      ["For Security, mark a patrol area or leave it blank. A hired villager can patrol the whole site.", "Para Segurança, marque uma área ou deixe em branco. Um aldeão contratado pode patrulhar todo o local."],
-      ["Contract Sorting needs Vanilla Backport. Hire a copper golem. Mark a regular chest for Drop-Off.", "Triagem Terceirizada exige Vanilla Backport. Contrate um golem de cobre e marque um baú comum para Entrega."]
+      ["For Security, mark a patrol area for a hired villager. Clear all areas to patrol the whole site.", "Para Segurança, marque a área de patrulha do aldeão contratado. Desmarque as áreas para cobrir todo o local."],
+      ["For Contract Sorting with Vanilla Backport, hire a copper golem. Mark a plain chest for Drop-Off.", "Para Triagem Terceirizada com Vanilla Backport, contrate um golem de cobre. Use um baú comum para Entrega."]
     ]
   },
   "dispatch": {
@@ -107,7 +107,7 @@
       ["Use a Clipboard on the clock, then on a stocked barrel to mark the Pick-Up.", "Use uma Prancheta no relógio e depois num barril com itens para marcar a Coleta."],
       ["Sneak and use the Clipboard on a second barrel to mark the Drop-Off.", "Agache-se e use a Prancheta em outro barril para marcar a Entrega."],
       ["Use the Clipboard in the air. Print a Hauling card with one sheet of paper.", "Use a Prancheta no ar. Imprima um cartão de Transporte com uma folha de papel."],
-      ["Give the card to the pig. It carries one stack at a time.", "Dê o cartão ao porco. Ele leva uma pilha de cada vez."]
+      ["Right-click the pig with the card. It hauls one stack at a time.", "Use o cartão no porco. Ele leva uma pilha por vez."]
     ]
   },
   "research": {
@@ -130,10 +130,10 @@
     "text": [
       ["Learn to graze with cow DNA", "Aprenda a pastar com DNA de vaca"],
       ["Use a Syringe on a healthy cow to draw a Blood Sample.", "Use uma Seringa em uma vaca saudável para coletar uma Amostra de Sangue."],
-      ["Power all four machines. Spin each sample in the Centrifuge for a DNA Fraction and plasma.", "Forneça energia às quatro máquinas. Processe cada amostra na Centrífuga para obter uma Fração de DNA e plasma."],
-      ["Load cow DNA into the Sequencer, then press Auto. Add more until Ruminant Gut reaches 30%.", "Insira DNA de vaca no Sequenciador e aperte Auto. Adicione mais até Pança Ruminante chegar a 30%."],
-      ["Pick Ruminant Gut in the Gene Splicer. Add Bio-Gel and a glass bottle, then press Splice.", "Selecione Pança Ruminante no Emendador de Genes. Adicione Biogel e um frasco de vidro e aperte Emendar."],
-      ["In your body, load the Serum Cassette into the Injection Rig. Press Inject and stand still.", "No seu corpo, coloque o Cartucho de Soro Genético na Estação de Injeção. Aperte Injetar e fique parado."],
+      ["Power all four machines. The Centrifuge yields a DNA Fraction and a Plasma Vial per sample.", "Dê energia às quatro máquinas. Na Centrífuga, cada amostra rende uma Fração de DNA e um Frasco de Plasma."],
+      ["Load cow DNA in the Sequencer. Press Auto once. Add more until Ruminant Gut reaches 30%.", "Ponha DNA de vaca no Sequenciador. Aperte Auto uma vez. Adicione mais até Pança Ruminante atingir 30%."],
+      ["In the Gene Splicer, pick Ruminant Gut in Livestock. Add Bio-Gel and a glass bottle. Press Splice.", "No Emendador de Genes, escolha Pança Ruminante em Pecuária. Use Biogel e um frasco de vidro. Aperte Emendar."],
+      ["In your body, load the Serum Cassette in the Injection Rig. Press Inject. Stay still for 1½ s.", "No corpo, ponha o Cartucho de Soro Genético na Estação de Injeção. Aperte Injetar e fique imóvel por 1,5 s."],
       ["Hungry? Sneak and use a grass block with an empty hand. Each bite restores one food point.", "Com fome? Agache-se e use um bloco de grama com a mão vazia. Cada mordida recupera um ponto de fome."]
     ]
   },
@@ -145,11 +145,13 @@
     "text": [
       ["Assembling your first Hopper", "Como montar seu primeiro Saltador"],
       ["Leave three blocks clear above the Assembly Gantry for the Hopper.", "Deixe três blocos livres acima do Pórtico de Montagem para o Saltador."],
-      ["Place a Galvanic Pile against the Gantry. Three rotten flesh yield 12,000 FE in 30 seconds.", "Encoste uma Pilha Galvânica no Pórtico. Três carnes podres geram 12.000 FE em 30 segundos."],
+      ["Place a Galvanic Pile beside the Gantry. Feed it 3 rotten flesh for 12,000 FE in 30 s.", "Encoste a Pilha Galvânica no Pórtico. Use 3 carnes podres nela para gerar 12.000 FE em 30 s."],
       ["Open the Gantry and put the Hopper Frame in the top-left slot.", "Abra o Pórtico e coloque a Estrutura do Saltador no espaço superior esquerdo."],
       ["Fit Hydraulic Legs in the green Legs slot so the Hopper can walk.", "Instale as Pernas Hidráulicas no encaixe verde de Pernas para o Saltador andar."],
-      ["For 10 FE/t on the move, add a Galvanic Stack to the gold Core slot.", "Para gerar 10 FE/t em movimento, instale a Pilha Galvânica Compacta no encaixe dourado do Núcleo."],
-      ["Press Assemble. It costs 10,000 FE and leaves 2,000 FE in the Hopper.", "Aperte Montar. A montagem custa 10.000 FE e sobram 2.000 FE para o Saltador."]
+      ["Fit a Galvanic Stack in the gold Core slot for 10 FE/t, even parked.", "A Pilha Galvânica Compacta no encaixe dourado do Núcleo gera 10 FE/t até com o mecha parado."],
+      ["Press Assemble. It costs 10,000 FE and leaves 2,000 FE in the Hopper.", "Aperte Montar. A montagem custa 10.000 FE e sobram 2.000 FE para o Saltador."],
+      ["As a jar or carrying your head, use the Hopper. Your head takes the pilot seat.", "No pote ou com a cabeça na bolsa, use o Saltador. Sua cabeça vai para a cabine."],
+      ["To climb out, hold Sneak and Jar menu together until the bar fills.", "Para sair, segure Agachar e Menu do pote ao mesmo tempo até a barra encher."]
     ]
   }
 }

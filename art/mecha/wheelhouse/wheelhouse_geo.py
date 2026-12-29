@@ -24,7 +24,6 @@ Numbers taken from the game:
   seat today: host neck (0, 1.125, 0): the jar's base at 8.4 px, inside the body. This model puts the jar's base at
   (0, 22, +9.5) px; the host file must move the neck to match (section 7 of the notes).
 """
-import math
 import os
 import sys
 

@@ -66,6 +66,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.leave;
+
 /**
  * The quirks (0.7.0): vanilla temperaments a worker keeps. {@code platform}: 15 x 6 x 15, the floor's top at helper y 1;
  * {@code platform32}: 32 x 10 x 32, the floor's top at helper y 5. A worker with no clock is awaiting assignment; where a
@@ -81,25 +84,16 @@ public class StaffQuirkGameTests {
         return TestPlayers.at(h, "quirk", at);
     }
 
-    private static void bye(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        bye(h, players);
-        h.succeed();
-    }
-
     private static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, EntityType<T> type, BlockPos at) {
         return hire(h, p, h.spawn(type, at));
     }
 
-    /** Hired through the Lanyard, a hostile worn to half its health first. */
+    /** Reduce hostile mobs to half health before trying the Lanyard. */
     private static <T extends Mob> T hire(GameTestHelper h, ServerPlayer p, T mob) {
         if (mob instanceof Enemy) mob.setHealth(mob.getMaxHealth() / 2);
         if (!Workforce.useLanyard(p, new ItemStack(WorkRegistry.STAFF_LANYARD.get()), mob)) {
-            // the Lanyard refuses a species whose movement family this build does not drive yet (the movers' part);
-            // the quirk is what is tested here, so it is hired as the Lanyard would once that family is driven
+            // Only bypass the Lanyard for an otherwise eligible species with no movement support.
+            // Direct hiring lets this test isolate the worker's quirk.
             WorkTable.Spec spec = WorkTable.of(mob);
             h.assertTrue(spec != null && spec.refusal() == null && !Movers.canMove(mob, spec), "the Lanyard refused a " + mob.getType());
             Workforce.hire(p, mob);
@@ -143,11 +137,11 @@ public class StaffQuirkGameTests {
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(Quirks.holds(e, d), "a stared-at enderman went on"))
                 .thenExecute(() -> {
-                    h.assertValueEqual(d.status, "staff.headinajar.say.do_you_mind", "its status");
+                    h.assertValueEqual(d.status, "staff.headinajar.say.do_you_mind", "enderman status while being watched");
                     look(p, p.getEyePosition().add(-10, 0, 0));
                 })
                 .thenWaitUntil(() -> h.assertFalse(Quirks.holds(e, d), "the enderman stayed stopped after the look away"))
-                .thenExecute(() -> bye(h, p))
+                .thenExecute(() -> leave(h, p))
                 .thenSucceed();
     }
 
@@ -190,7 +184,7 @@ public class StaffQuirkGameTests {
                     h.assertTrue(e.getHealth() == before, "it lost health under its awning");
                 })
                 .thenWaitUntil(() -> h.assertFalse(Quirks.holds(e, d), "dry, and no rain, it still waits"))
-                .thenExecute(() -> bye(h, p))
+                .thenExecute(() -> leave(h, p))
                 .thenSucceed();
     }
 
@@ -217,7 +211,7 @@ public class StaffQuirkGameTests {
                 })
                 .thenWaitUntil(() -> h.assertTrue(!cat.isInSittingPose() && !ChestBlock.isChestBlockedAt(level, chest) && !Quirks.holds(cat, d),
                         "the cat did not get up again"))
-                .thenExecute(() -> bye(h, p))
+                .thenExecute(() -> leave(h, p))
                 .thenSucceed();
     }
 
@@ -237,7 +231,7 @@ public class StaffQuirkGameTests {
                 })
                 .thenExecute(() -> {
                     creeper.discard();
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -302,7 +296,7 @@ public class StaffQuirkGameTests {
             h.assertTrue(z.hasEffect(MobEffects.CONFUSION), "no nausea, as vanilla gives");
             h.assertValueEqual(z.getPersistentData().getInt(com.coolfreeze23.headinajar.staff.work.Uniforms.ISSUED), 1,
                     "the conversion lost the chest issue or marked the personal leggings as issued");
-            bye(h, p);
+            leave(h, p);
         });
     }
 
@@ -327,7 +321,7 @@ public class StaffQuirkGameTests {
                 p, InteractionHand.MAIN_HAND, at, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
         open.run();
         // its line, read at once (the site's next think writes its own status over it)
-        h.assertValueEqual(data(llama).status, "staff.headinajar.say.spit", "its line");
+        h.assertValueEqual(data(llama).status, "staff.headinajar.say.spit", "unpaid llama's status after spitting");
         int spat = level.getEntitiesOfClass(LlamaSpit.class, around, s -> s.getOwner() == llama).size();
         h.assertValueEqual(spat, 1, "spits at whoever opened its clock");
         // one more straight at them, with no spread, so a hit is sure
@@ -340,7 +334,7 @@ public class StaffQuirkGameTests {
                 .thenWaitUntil(() -> h.assertTrue(level.getEntitiesOfClass(LlamaSpit.class, around, s -> s.getOwner() == llama).isEmpty(), "the spit is still flying"))
                 .thenExecute(() -> {
                     h.assertTrue(p.getHealth() == health, "the spit hurt: " + p.getHealth());
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -399,7 +393,7 @@ public class StaffQuirkGameTests {
                 .thenWaitUntil(() -> h.assertFalse(Quirks.holds(worried, data(worried)), "the worried panda still waits with no thunder"))
                 .thenExecute(() -> {
                     intruder.discard();
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -419,7 +413,7 @@ public class StaffQuirkGameTests {
                 .thenExecute(() -> {
                     h.assertTrue(cow.getHealth() == hp, "the ram hurt: " + cow.getHealth());
                     h.assertTrue(Quirks.state(goat).ramTarget == null, "the goat is still lining up");
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -446,7 +440,7 @@ public class StaffQuirkGameTests {
                             "the hauling chicken laid on the ground");
                     h.assertTrue(hauling.eggTime >= 6000 - 40, "its next egg is not on vanilla's timer: " + hauling.eggTime);
                     h.assertValueEqual(d.carried.size(), 2, "stacks carried");
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -463,7 +457,7 @@ public class StaffQuirkGameTests {
                 .thenWaitUntil(() -> h.assertTrue(Quirks.holds(dolphin, d), "a dolphin short of air did not stop to surface"))
                 .thenWaitUntil(() -> h.assertTrue(dolphin.getAirSupply() >= dolphin.getMaxAirSupply() && !Quirks.holds(dolphin, d),
                         "the dolphin never got its air back: " + dolphin.getAirSupply()))
-                .thenExecute(() -> bye(h, p))
+                .thenExecute(() -> leave(h, p))
                 .thenSucceed();
     }
 
@@ -484,7 +478,7 @@ public class StaffQuirkGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.EMERALD));
         p.interactOn(v, InteractionHand.MAIN_HAND);
         h.assertFalse(p.containerMenu instanceof MerchantMenu, "a villager on the job opened its trades");
-        h.assertValueEqual(d.status, "staff.headinajar.say.on_the_clock", "its line");
+        h.assertValueEqual(d.status, "staff.headinajar.say.on_the_clock", "villager status after refusing to trade on shift");
         d.state = WorkerData.State.OFF_SHIFT; // off shift: standing in the line by its clock
         p.interactOn(v, InteractionHand.MAIN_HAND);
         h.assertTrue(p.containerMenu instanceof MerchantMenu, "a villager off shift would not trade");
@@ -514,7 +508,7 @@ public class StaffQuirkGameTests {
                 .thenExecute(() -> {
                     QuirkState q = Quirks.state(v);
                     h.assertValueEqual(q.restockDay, Staff.day(h.getLevel()), "the restock day");
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -532,7 +526,7 @@ public class StaffQuirkGameTests {
                 .thenExecute(() -> {
                     h.assertTrue(Workforce.present(trader), "the staff wandering trader left");
                     h.assertValueEqual(trader.getDespawnDelay(), 0, "its despawn delay");
-                    bye(h, p);
+                    leave(h, p);
                 })
                 .thenSucceed();
     }
@@ -549,7 +543,7 @@ public class StaffQuirkGameTests {
         Quirks.state(golem).hurry();
         h.succeedWhen(() -> {
             h.assertTrue(golem.getOfferFlowerTick() > 0, "the golem held out no poppy to its villager colleague");
-            bye(h, p);
+            leave(h, p);
         });
     }
 
@@ -565,7 +559,7 @@ public class StaffQuirkGameTests {
         h.succeedWhen(() -> {
             h.assertTrue(cow.hasEffect(MobEffects.REGENERATION), "the hurt colleague got no Regeneration (potion ticks seen " + thrown[0]
                     + ", drinking " + witch.isDrinkingPotion() + ", next splash " + Quirks.state(witch).nextSplash + " now " + h.getLevel().getGameTime() + ")");
-            bye(h, p);
+            leave(h, p);
         });
     }
 }

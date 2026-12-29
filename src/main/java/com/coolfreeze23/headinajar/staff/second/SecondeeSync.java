@@ -106,7 +106,10 @@ public final class SecondeeSync {
 
     /** The step this host shows now (0 for no collar). */
     public static int step(Mob host) {
-        SecondeeData d = Secondees.data(host);
+        return packedStep(Secondees.data(host));
+    }
+
+    private static int packedStep(SecondeeData d) {
         if (d == null) return 0;
         int step = COLLAR | canisterStep(d.canister) << CANISTER_SHIFT;
         if (d.seated()) {
@@ -119,7 +122,10 @@ public final class SecondeeSync {
     /** The payload for this host as it is now. */
     public static View view(Mob host) {
         SecondeeData d = Secondees.data(host);
-        int step = step(host);
+        return view(host, d, packedStep(d));
+    }
+
+    private static View view(Mob host, SecondeeData d, int step) {
         if (d == null || !d.seated()) return new View(host.getId(), step, "", "", new CompoundTag(), 0);
         EntityType<?> type = JarredHeadItem.type(d.head);
         CustomData data = d.head.get(DataComponents.CUSTOM_DATA);
@@ -182,12 +188,12 @@ public final class SecondeeSync {
     public static void changed(Mob host) {
         if (!(host.level() instanceof ServerLevel level)) return;
         SecondeeData d = Secondees.data(host);
-        int step = step(host);
+        int step = packedStep(d);
         if (d != null) {
             if (d.sentStep == step) return;
             d.sentStep = step;
         }
-        View view = view(host);
+        View view = view(host, d, step);
         double range = Math.max(2, host.getType().clientTrackingRange()) * 16 + 16;
         int n = 0;
         for (ServerPlayer p : level.players()) {

@@ -45,12 +45,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.List;
 import java.util.UUID;
 
+import static com.coolfreeze23.headinajar.gametest.GameTestBlocks.clock;
+import static com.coolfreeze23.headinajar.gametest.TestPlayers.done;
+
 /**
- * Grades and the Performance Review (0.7.2): the Review press from the Roster (grades by tasks, skipping grades, the four
- * ratings with the Performance Plan first, +5 morale, once a day, no paper, untrusted, the empty review), what grades do
- * at work (speed, the Team Lead's aura over its own site and never stacked, a Senior Associate's carry, a Team Lead's
- * wage, the review-due reminder), Sorting filters by grade on cards printed from 0.7.2 with older cards read as they
- * always were, and a staff file saved by 0.7.1 loading as an Intern with its tasks.
+ * Checks the 0.7.2 Performance Review from the Roster, including who can print a slip and how often.
+ * Reviews can skip grades. A grievance takes precedence over task totals when choosing a rating.
+ * <p>
+ * Also checks wages, carrying capacity, work speed, the Team Lead's local aura and review reminders.
+ * Compatibility cases cover old Sorting cards and 0.7.1 files that keep their tasks and start as Interns.
  */
 @GameTestHolder(HeadInAJar.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -59,20 +62,6 @@ public class ReviewGameTests {
 
     private static ServerPlayer boss(GameTestHelper h) {
         return TestPlayers.at(h, "Reviewer", new BlockPos(16, 6, 19));
-    }
-
-    private static void done(GameTestHelper h, ServerPlayer... players) {
-        for (ServerPlayer p : players) h.getLevel().getServer().getPlayerList().remove(p);
-        h.succeed();
-    }
-
-    /** A Time Clock of {@code owner}'s, powered (the Redstone shift runs). */
-    private static TimeClockBlockEntity clock(GameTestHelper h, ServerPlayer owner, BlockPos at) {
-        h.setBlock(at, WorkRegistry.TIME_CLOCK.get());
-        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
-        TimeClockBlockEntity c = (TimeClockBlockEntity) h.getBlockEntity(at);
-        c.setOwner(owner);
-        return c;
     }
 
     /** A creature hired with the Lanyard, joined to the clock, on the payroll at 50, with these tasks and this grade. */
@@ -206,9 +195,9 @@ public class ReviewGameTests {
         h.assertValueEqual(Reviews.rating(file(100, 80, 0)), PerformanceReviewItem.EXCEEDS, "100 tasks, Engaged");
         h.assertValueEqual(Reviews.rating(file(100, 60, 0)), PerformanceReviewItem.MEETS, "100 tasks, Content");
         h.assertValueEqual(Reviews.rating(file(99, 80, 0)), PerformanceReviewItem.MEETS, "99 tasks, Engaged");
-        h.assertValueEqual(Reviews.rating(file(25, 50, 0)), PerformanceReviewItem.MEETS, "25 tasks");
-        h.assertValueEqual(Reviews.rating(file(24, 80, 0)), PerformanceReviewItem.NEEDS, "24 tasks");
-        h.assertValueEqual(Reviews.rating(file(0, 50, 0)), PerformanceReviewItem.NEEDS, "nothing");
+        h.assertValueEqual(Reviews.rating(file(25, 50, 0)), PerformanceReviewItem.MEETS, "rating at the 25-task threshold");
+        h.assertValueEqual(Reviews.rating(file(24, 80, 0)), PerformanceReviewItem.NEEDS, "rating one task below the threshold");
+        h.assertValueEqual(Reviews.rating(file(0, 50, 0)), PerformanceReviewItem.NEEDS, "rating with no completed tasks");
         h.succeed();
     }
 
@@ -230,7 +219,7 @@ public class ReviewGameTests {
         Mob cow = hire(h, p, clock, EntityType.COW, new BlockPos(14, 6, 20), 1000, Grades.SENIOR);
         givePaper(p, 1);
         pressReview(p, clock, cow);
-        h.assertValueEqual(Grades.of(Staff.of(cow)), Grades.TEAM_LEAD, "the grade");
+        h.assertValueEqual(Grades.of(Staff.of(cow)), Grades.TEAM_LEAD, "worker grade after the review");
         h.assertTrue(Memos.told(p, Memos.Memo.TEAM_LEAD) > 0, "no Team Lead memo");
         done(h, p);
     }
@@ -266,7 +255,7 @@ public class ReviewGameTests {
         GradeWork.forget(clock.site());
         GradeWork.forget(theirs.site());
         h.assertTrue(Math.abs(GradeWork.speed(intern) - 1.0f) < 1e-4, "another site's Team Lead sped an Intern: " + GradeWork.speed(intern));
-        h.assertTrue(visitor.isAlive(), "setup");
+        h.assertTrue(visitor.isAlive(), "the visiting Team Lead died during the aura check");
         // a Team Lead's wage is two of its species'
         StaffTable.Wage base = StaffTable.wage(EntityType.COW);
         h.assertValueEqual(Grades.wage(graded[3]).count(), base.count() * 2, "a Team Lead's wage");
@@ -322,7 +311,7 @@ public class ReviewGameTests {
         h.assertTrue(d.status == null || !d.status.endsWith("review_due"), "reminded before 6,000 ticks of work");
         h.assertTrue(Memos.told(p, Memos.Memo.REVIEW_DUE) > 0, "no first memo to the employer");
         GradeWork.worked(cow, 10);
-        h.assertValueEqual(d.status, "staff.headinajar.say.review_due", "the reminder");
+        h.assertValueEqual(d.status, "staff.headinajar.say.review_due", "worker status when a review is due");
         h.assertValueEqual(GradeWork.worked(cow), 0, "the count did not start again");
         // not due: nothing counts
         Staff.of(cow).career.grade = Grades.ASSOCIATE;
@@ -383,7 +372,7 @@ public class ReviewGameTests {
         givePaper(p, 2);
         // four filters on a Drop-Off need a Senior Associate; the site has an Intern
         h.assertFalse(ClipboardItem.print(p, board), "printed a card nobody on the site can read");
-        h.assertValueEqual(Refusals.lastDelivered(p), "print.grade", "the refusal");
+        h.assertValueEqual(Refusals.lastDelivered(p), "print.grade", "printing refusal when no worker can read four filters");
         h.assertValueEqual(paper(p), 2, "the refused print took paper");
         // a Senior Associate on the roster: printed, by grade, with the extras
         Staff.of(cow).career.grade = Grades.SENIOR;
@@ -466,7 +455,7 @@ public class ReviewGameTests {
         // on a creature
         Mob cow = h.spawn(EntityType.COW, new BlockPos(2, 2, 2));
         cow.setData(ModRegistry.STAFF, f);
-        h.assertValueEqual(Grades.of(Staff.of(cow)), Grades.INTERN, "on the cow");
+        h.assertValueEqual(Grades.of(Staff.of(cow)), Grades.INTERN, "grade on the cow after loading the old file");
         h.succeed();
     }
 }

@@ -26,6 +26,11 @@ import java.util.Locale;
 final class MachineHelp {
     private MachineHelp() {}
 
+    static boolean seatWithdrawn(MachineMenu menu, int slot) {
+        return (slot == CerebralArrayBlockEntity.WING_L || slot == CerebralArrayBlockEntity.WING_R)
+                && CerebralArrayBlockEntity.belled(menu.getSlot(CerebralArrayBlockEntity.GALLERY).getItem());
+    }
+
     static Component hint(String key, Object... args) {
         return Component.translatable("gui.headinajar.machine." + key, args);
     }
@@ -146,8 +151,7 @@ final class MachineHelp {
             case CEREBRAL_ARRAY -> {
                 if (slot == CerebralArrayBlockEntity.SLOT_CORE) yield Component.translatable("item.headinajar.board_room_core");
                 if (slot == CerebralArrayBlockEntity.GALLERY) yield hint("gallery");
-                if ((slot == CerebralArrayBlockEntity.WING_L || slot == CerebralArrayBlockEntity.WING_R)
-                        && CerebralArrayBlockEntity.belled(menu.getSlot(CerebralArrayBlockEntity.GALLERY).getItem()))
+                if (seatWithdrawn(menu, slot))
                     yield Component.translatable("refusal.headinajar.array.seat_withdrawn");
                 yield hint("seat");
             }

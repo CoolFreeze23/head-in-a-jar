@@ -21,12 +21,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The pension (4.6). Each dawn every retiree's statue standing in the site of a Time Clock its old employer owns takes
- * one copper nugget from that clock's Pay Drawer. One a dawn, however many dawns it was away: a statue whose chunk was
- * not loaded at its clock's dawn has the day's dawn when it is back (the clock's tick looks), never the ones it missed.
- * Unpaid, its line floats over the statue (at the dawn, and then at most once a minute while anyone is near), its mark
- * says it is owed, and a run of two unpaid dawns counts as an unpaid member of staff in the strike test. A nugget put in
- * the drawer later is taken (paid late), as a worker's late wage is.
+ * At dawn, a retiree's statue claims one copper nugget from its former employer's Pay Drawer if it stands within
+ * that clock's site. A statue loaded later can claim today's pension, with no back pay for earlier days.
+ * <p>An unpaid statue displays a reminder and carries an overdue mark. Two consecutive unpaid dawns count toward a
+ * strike. A later deposit can settle today's pension.
  */
 public final class Pensions {
     /** How often a clock looks for a retiree to catch up or pay late. */
@@ -81,9 +79,7 @@ public final class Pensions {
         Retiree now = r.dawned(day, paid);
         StatueFiles.setRetiree(be, now);
         BlockPos pos = be.getBlockPos();
-        StaffFile f = now.staff();
-        HISTORY.add((f == null ? "?" : f.number) + ":" + (paid ? "paid" : "unpaid"));
-        if (HISTORY.size() > 256) HISTORY.remove(0);
+        recordPayment(now, paid ? "paid" : "unpaid");
         if (paid) {
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0);
         } else {
@@ -116,9 +112,7 @@ public final class Pensions {
             if (!wage.none() && c.takeWage(wage)) {
                 Retiree paid = r.paidLate(day);
                 StatueFiles.setRetiree(be, paid);
-                StaffFile f = paid.staff();
-                HISTORY.add((f == null ? "?" : f.number) + ":late");
-                if (HISTORY.size() > 256) HISTORY.remove(0);
+                recordPayment(paid, "late");
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0);
                 StatueMarks.changed(level, pos);
                 continue;
@@ -127,6 +121,12 @@ public final class Pensions {
             if ((said == null || now - said >= LINE_TICKS || now < said)
                     && level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, NEAR, false) != null) say(level, pos);
         }
+    }
+
+    private static void recordPayment(Retiree retiree, String outcome) {
+        StaffFile file = retiree.staff();
+        HISTORY.add((file == null ? "?" : file.number) + ":" + outcome);
+        if (HISTORY.size() > 256) HISTORY.remove(0);
     }
 
     /** "What about my pension?", floating over the statue for five seconds. */

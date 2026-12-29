@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The operation is the front door: nothing else that is a moment of its own (a Promotion to the Board) may run while a
- * Separation Chair within {@value #RADIUS} blocks operates. Where chairs are running is {@link ChairQuiet}'s (each
- * running chair marks itself every tick); this adds the moment a chair starts, for whatever has to give way to it.
+ * Give chair operations priority over nearby events such as a Promotion to the Board. Mark the chair in
+ * {@link ChairQuiet} before notifying listeners so a proximity check during the callback includes the new
+ * operation.
  */
 public final class Operations {
     public static final double RADIUS = 32;

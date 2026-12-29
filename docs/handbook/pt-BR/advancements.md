@@ -2,7 +2,7 @@
 
 # Conquistas
 
-**Prévia.** Os seis caminhos dividem uma única aba, **Dia de Integração**, na tela de **Progressos** do Minecraft (**L** por padrão). O [guia da 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/pt-BR/advancements.md) mostra as seis abas separadas da versão estável.
+Na **0.8.6**, os seis caminhos dividem uma única aba, **Dia de Integração**, na tela de **Progressos** do Minecraft (**L** por padrão). O [guia da 0.8.5](https://github.com/CoolFreeze23/head-in-a-jar/blob/v0.8.5/docs/handbook/pt-BR/advancements.md) mostra as seis abas separadas daquela versão.
 
 **Quando a aba aparece?** Pegue uma Mistura de Aço Cirúrgico, atenda ao [telefone de uma filial](book.md#filiais-fechadas) ou colha uma amostra de vaca. Procure o ícone da mistura e passe o cursor sobre cada etapa. No modo Sobrevivência, os lingotes de ferro continuam mostrando a dica da mistura até você liberar a receita da Cadeira de Separação. Só de chegar, você ganha um manual. A folha de pagamento exige mais provas.
 
@@ -10,7 +10,7 @@
 
 [Dia de Integração](#dia-de-integração) · [Vida no Pote](#vida-no-pote) · [Recursos Humanos](#recursos-humanos) · [Pesquisa](#pesquisa) · [Divisão de Mechas](#divisão-de-mechas) · [Sede da Empresa](#sede-da-empresa)
 
-**Comece com um lingote.** Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e pegue o lingote de aço. Mesmo sem o manual, você pode seguir os ícones. Para repor o manual, junte um livro e outra mistura antes de fundi-la.
+**Libere a receita da cadeira.** Junte um lingote de ferro, farinha de osso e carvão mineral ou vegetal. Funda a mistura e retire o lingote de aço da fornalha. Você pode seguir os ícones sem o manual. Se perder o seu exemplar, junte um livro e uma segunda mistura **antes de fundi-la**.
 
 1. Na **bancada**, mostre todas as receitas e procure **27-B** para ver a cadeira e seis receitas de componentes. A cadeira usa dois Servos, já contando o do Cabeçote de Excisão. Reserve o terceiro para a Câmera de Colar. Veja a [lista de compras](first-week.md#lista-de-compras-para-uma-operação) para conferir as quantidades.
 2. Pegue o Pote de Suporte Vital, os Óculos Retransmissores Mk I e a Câmera de Colar. **Bagagem de Mão** registra cada peça, mesmo em visitas diferentes. Reserve **quatro frascos de soro** à parte.
@@ -188,7 +188,7 @@ Pegue uma estrutura para liberar ferramentas e um núcleo de energia para libera
 | --- | --- | --- |
 | **Divisão de Mechas** | Vagas Abertas | Monte um mecha ou entre em um. Colocar ou abrir um Pórtico de Montagem só libera receitas. |
 | **Subindo na Carreira** | Divisão de Mechas | Monte um mecha no Pórtico. Comece com a Estrutura do Saltador e as Pernas Hidráulicas. |
-| **Sala da Diretoria** | Subindo na Carreira | Como pote, use seu mecha para entrar no cockpit. Segure Agachar e Menu do pote juntos para sair. |
+| **Sala da Diretoria** | Subindo na Carreira | Entre no mecha como pote ou carregando a cabeça. Para sair, segure **Agachar** e **Menu do pote** juntos por um segundo. |
 | **Pesada É a Cabeça** | Subindo na Carreira | Pilote um Colosso ou um Executivo. |
 | **Presidente do Conselho** | Pesada É a Cabeça | Melhore a Estrutura do Colosso para a do Executivo. Monte o Executivo no Pórtico. |
 | **Paraquedas Dourado** | Subindo na Carreira | Deixe o Paraquedas Dourado ejetar você quando a vida do mecha cair abaixo de 10% ou ele for destruído. |

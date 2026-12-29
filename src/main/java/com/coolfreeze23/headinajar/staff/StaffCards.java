@@ -151,8 +151,9 @@ public final class StaffCards {
      * the file, never as a vanilla name.
      */
     public static void rename(ServerPlayer player, BlockPos pos, String name) {
-        if (!(player.level().getBlockEntity(pos) instanceof JarredHeadBlockEntity head) || head.staff() == null) return;
+        if (!(player.level().getBlockEntity(pos) instanceof JarredHeadBlockEntity head)) return;
         StaffFile f = head.staff();
+        if (f == null) return;
         Refuser refuser = Refuser.at(head);
         if (player.distanceToSqr(pos.getCenter()) > REACH * REACH) {
             Refusals.deny(player, refuser, "staff.too_far");

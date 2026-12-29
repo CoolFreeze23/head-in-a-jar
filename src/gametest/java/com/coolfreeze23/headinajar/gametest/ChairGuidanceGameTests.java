@@ -48,7 +48,7 @@ public class ChairGuidanceGameTests {
 
     @GameTest(template = "platform")
     public static void shiftClickToppingUpSalineSavesTheNewCount(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT.east(2));
+        var p = TestPlayers.protectedPlayer(h, AT.east(2));
         var chair = chair(h);
         var menu = panel(chair, p);
         chair.items().setStackInSlot(3, new ItemStack(ModRegistry.SALINE_BOTTLE.get(), 2));
@@ -58,12 +58,12 @@ public class ChairGuidanceGameTests {
         menu.quickMoveStack(p, menu.slots.size() - 9);
         h.assertTrue(menu.salineNeeded() == 0 && p.getInventory().getItem(0).isEmpty(), "saline did not merge");
         h.assertTrue(chunk.isUnsaved(), "merged saline was not marked for saving");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void panelFollowsTheMissingPartAndLiveClearance(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT.east(2));
+        var p = TestPlayers.protectedPlayer(h, AT.east(2));
         var chair = chair(h);
         var menu = panel(chair, p);
         h.setBlock(AT.west(), Blocks.STONE);
@@ -99,7 +99,7 @@ public class ChairGuidanceGameTests {
         menu.quickMoveStack(p, 31 + p.getInventory().selected);
         h.assertTrue(chair.items().getStackInSlot(3).getCount() == 4 && p.getMainHandItem().getCount() == 1, "merged into a locked slot");
         chair.abort(p, "abort");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     private static void load(SeparationChairBlockEntity chair) {
@@ -112,17 +112,17 @@ public class ChairGuidanceGameTests {
 
     @GameTest(template = "platform")
     public static void obstructionBeforeOrAfterPaymentReturnsExactlyOneSet(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT);
+        var p = TestPlayers.protectedPlayer(h, AT);
         var chair = chair(h);
         load(chair);
         sit(h, p);
-        h.assertTrue(chair.sign(p), "first signature");
+        h.assertTrue(chair.sign(p), "The patient could not sign before the tray was blocked");
         h.setBlock(AT.west(), Blocks.STONE);
         advance(h, chair, SeparationChairBlockEntity.CUT_TICK + 1);
         h.assertFalse(chair.running(), "signed through an obstructed tray");
         h.assertTrue(chair.energy().getEnergyStored() == SeparationChairBlockEntity.energyCost(), "charged a cancellation fee on mechanical failure");
         h.setBlock(AT.west(), Blocks.AIR);
-        h.assertTrue(chair.sign(p), "retry");
+        h.assertTrue(chair.sign(p), "The patient could not sign again after the tray was cleared");
         advance(h, chair, SeparationChairBlockEntity.CUT_TICK + 1);
         h.assertTrue(chair.committed() && chair.energy().getEnergyStored() == 0 && chair.items().getStackInSlot(3).getCount() == 2, "payment not taken");
         var registries = h.getLevel().registryAccess();
@@ -141,12 +141,12 @@ public class ChairGuidanceGameTests {
         chair.finishNow(p);
         h.assertTrue(FormActions.state(p).form() == Form.LINKED && chair.energy().getEnergyStored() == 0, "retry did not pay");
         h.assertTrue(chair.items().getStackInSlot(3).getCount() == 2 && h.getEntities(ModRegistry.HEAD_JAR.get()).size() == 1, "retry spent or created the wrong count");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 
     @GameTest(template = "platform")
     public static void firstPatientHasNoWearRiskAndFreshBladeIsNotWasted(GameTestHelper h) {
-        var p = SawTableGameTests.player(h, AT.east(2));
+        var p = TestPlayers.protectedPlayer(h, AT.east(2));
         var chair = chair(h);
         var menu = panel(chair, p);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistry.REPLACEMENT_BLADE.get()));
@@ -161,6 +161,6 @@ public class ChairGuidanceGameTests {
         h.assertTrue(menu.botchChance() == (Config.get(Config.BOTCH_ENABLED, true) ? 40 : 0), "return visit ignored wear");
         p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
         h.assertTrue(chair.wear() == 0 && menu.botchChance() == 0 && p.getMainHandItem().isEmpty(), "worn blade not replaced");
-        SawTableGameTests.done(h, p);
+        TestPlayers.done(h, p);
     }
 }

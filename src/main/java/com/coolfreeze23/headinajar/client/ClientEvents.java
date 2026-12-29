@@ -1,9 +1,14 @@
 package com.coolfreeze23.headinajar.client;
 
 import com.coolfreeze23.headinajar.entity.HeadlessBody;
+import com.coolfreeze23.headinajar.feedback.Nudge;
+import com.coolfreeze23.headinajar.form.Downsizing;
 import com.coolfreeze23.headinajar.form.Form;
 import com.coolfreeze23.headinajar.form.FormEvents;
 import com.coolfreeze23.headinajar.form.JarState;
+import com.coolfreeze23.headinajar.host.HostEvents;
+import com.coolfreeze23.headinajar.host.Hosts;
+import com.coolfreeze23.headinajar.item.QuantumItems;
 import com.coolfreeze23.headinajar.module.ModuleType;
 import com.coolfreeze23.headinajar.network.Network;
 import com.coolfreeze23.headinajar.registry.ModRegistry;
@@ -21,8 +26,6 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -47,22 +50,19 @@ public final class ClientEvents {
     public static void renderPlayer(RenderPlayerEvent.Pre event) {
         if (!(event.getEntity() instanceof AbstractClientPlayer player)) return;
         JarState state = state(player);
-        // (a player drawn after one whose render was cancelled before its Post starts at full size all the same)
-        fullSize(event.getRenderer().getModel());
+        // A cancelled render skips Post, so reset the shared model before the next player.
+        var model = event.getRenderer().getModel();
+        scaleHead(model, 1);
         if (JarRenderer.isJar(player, state)) {
             event.setCanceled(true);
             JarRenderer.render(player, state, event.getPartialTick(), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
         } else if (state.form() == Form.LINKED || ChairClock.headTaken(player)) {
             // a headless body: the Collar Cam layer draws what sits on the neck (in the chair, the chair has the head)
-            event.getRenderer().getModel().head.visible = false;
-            event.getRenderer().getModel().hat.visible = false;
-        } else if (com.coolfreeze23.headinajar.form.Downsizing.reduced(player)) {
-            // 0.8.4: a downsized head back on its body is small there too: the head, its hat layer and (copied from
-            // the head by the armour layer and the head layer) the helmet, about the neck, so it sits on the neck
-            float k = com.coolfreeze23.headinajar.form.Downsizing.RATIO;
-            var model = event.getRenderer().getModel();
-            model.head.xScale = model.head.yScale = model.head.zScale = k;
-            model.hat.xScale = model.hat.yScale = model.hat.zScale = k;
+            model.head.visible = false;
+            model.hat.visible = false;
+        } else if (Downsizing.reduced(player)) {
+            // Armour inherits the head scale, keeping the helmet seated on the neck.
+            scaleHead(model, Downsizing.RATIO);
         }
     }
 
@@ -85,12 +85,12 @@ public final class ClientEvents {
         var model = event.getRenderer().getModel();
         model.head.visible = true;
         // the model is shared by every player this renderer draws: back to full size
-        fullSize(model);
+        scaleHead(model, 1);
     }
 
-    private static void fullSize(net.minecraft.client.model.PlayerModel<?> model) {
-        model.head.xScale = model.head.yScale = model.head.zScale = 1;
-        model.hat.xScale = model.hat.yScale = model.hat.zScale = 1;
+    private static void scaleHead(net.minecraft.client.model.PlayerModel<?> model, float scale) {
+        model.head.xScale = model.head.yScale = model.head.zScale = scale;
+        model.hat.xScale = model.hat.yScale = model.hat.zScale = scale;
     }
 
     @SubscribeEvent
@@ -129,7 +129,7 @@ public final class ClientEvents {
             // a host below 25% sync is clumsy: now and then its legs don't listen
             var host = player.getVehicle();
             if (ClientHooks.handshakeActive()) stop(input, true);
-            else if (host != null && com.coolfreeze23.headinajar.host.Hosts.isHost(host) && com.coolfreeze23.headinajar.host.Hosts.data(host).effectiveSync() < 25
+            else if (host != null && Hosts.isHost(host) && Hosts.data(host).effectiveSync() < 25
                     && (player.tickCount / 10 + host.getId()) % 20 == 0) stop(input, false);
         } else if (state.form() == Form.LINKED) {
             // a weak signal makes the body stutter
@@ -156,11 +156,11 @@ public final class ClientEvents {
         }
     }
 
-    private static void stop(Input input, boolean jump) {
+    private static void stop(Input input, boolean stopJumping) {
         input.forwardImpulse = 0;
         input.leftImpulse = 0;
         input.up = input.down = input.left = input.right = false;
-        if (jump) input.jumping = false;
+        if (stopJumping) input.jumping = false;
     }
 
     @SubscribeEvent
@@ -171,16 +171,14 @@ public final class ClientEvents {
         JarState state = state(player);
         if (state.form() == Form.LINKED && state.quality() < 20 && player.getRandom().nextInt(4) == 0) {
             // packet loss: a click doesn't arrive
-            event.setCanceled(true);
-            event.setSwingHand(false);
+            cancelClick(event);
             // shown on the link bar at once; the first few times a line says why, and what makes the link stronger
             LinkHud.packetLost(player, state);
             return;
         }
         if (!state.form().isJarred()) return;
         if (event.isAttack() && state.heldEntity() >= 0) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
+            cancelClick(event);
             PacketDistributor.sendToServer(new Network.JarAction(Network.Action.THROW));
             return;
         }
@@ -190,39 +188,48 @@ public final class ClientEvents {
         if (state.form() == Form.HOSTED && event.isAttack()) return;
         if (state.form() == Form.PILOT) {
             // the mouse buttons belong to the mecha's arms (sent by PilotClient)
-            event.setCanceled(true);
-            event.setSwingHand(false);
+            cancelClick(event);
             return;
         }
-        // without arms a jar can still reach for its own body, a body it can climb into (a host, a shell, a mecha) and the
-        // machines built for heads
-        boolean reachable = event.isUseItem() && (mc.hitResult instanceof EntityHitResult hit
-                && (hit.getEntity() instanceof HeadlessBody || (com.coolfreeze23.headinajar.host.Hosts.isHost(hit.getEntity())
-                        || com.coolfreeze23.headinajar.host.Hosts.headless(hit.getEntity())) && state.form() == Form.JAR
-                || FormEvents.jarCanBoard(player, hit.getEntity()))
-                || headMachine(mc, player) && !(player.isSecondaryUseActive() && (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty())));
+        boolean reachable = event.isUseItem() && canReach(mc, player, state);
         if (!reachable) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
+            cancelClick(event);
             // the Nudge: the server says why (and bystanders hear it), with the line for what the jar reached for
             if (state.form() == Form.JAR) {
                 var held = player.getItemInHand(event.getHand());
                 boolean refill = event.isUseItem() && (mc.hitResult == null || mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.MISS)
                         && (held.is(ModRegistry.SALINE_BOTTLE.get()) || held.is(ModRegistry.GLASS_PATCH.get()));
-                ClientRefusals.deny(refill ? "jar.refill_feed" : event.isUseItem() && headMachine(mc, player) ? com.coolfreeze23.headinajar.feedback.Nudge.USE
-                                : com.coolfreeze23.headinajar.feedback.Nudge.reason(mc.level, mc.hitResult, event.isAttack()),
+                ClientRefusals.deny(refill ? "jar.refill_feed" : event.isUseItem() && headMachine(mc) ? Nudge.USE
+                                : Nudge.reason(mc.level, mc.hitResult, event.isAttack()),
                         mc.hitResult instanceof EntityHitResult hit ? hit.getEntity() : null);
             } else if (state.form() == Form.HOSTED && event.isUseItem()) {
                 // riding a host: no hands, and one body at a time
                 var target = mc.hitResult instanceof EntityHitResult hit ? hit.getEntity() : null;
-                ClientRefusals.deny(target != null && target != player.getVehicle() && com.coolfreeze23.headinajar.host.Hosts.isHost(target)
-                        ? com.coolfreeze23.headinajar.host.HostEvents.SECOND_HOST : com.coolfreeze23.headinajar.host.HostEvents.NO_HANDS, target);
+                ClientRefusals.deny(target != null && target != player.getVehicle() && Hosts.isHost(target)
+                        ? HostEvents.SECOND_HOST : HostEvents.NO_HANDS, target);
             }
         }
     }
 
+    private static void cancelClick(InputEvent.InteractionKeyMappingTriggered event) {
+        event.setCanceled(true);
+        event.setSwingHand(false);
+    }
+
+    /** A jar without arms can still board a body or operate a machine designed for heads. */
+    private static boolean canReach(Minecraft mc, Player player, JarState state) {
+        if (mc.hitResult instanceof EntityHitResult hit) {
+            var target = hit.getEntity();
+            return target instanceof HeadlessBody
+                    || (Hosts.isHost(target) || Hosts.headless(target)) && state.form() == Form.JAR
+                    || FormEvents.jarCanBoard(player, target);
+        }
+        return headMachine(mc) && !(player.isSecondaryUseActive()
+                && (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()));
+    }
+
     /** Whether the crosshair is on one of the mod's blocks that a head can work without an arm. */
-    private static boolean headMachine(Minecraft mc, Player player) {
+    private static boolean headMachine(Minecraft mc) {
         return mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult block && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
                 && mc.level.getBlockState(block.getBlockPos()).is(FormEvents.HEAD_OPERABLE);
     }
@@ -233,8 +240,8 @@ public final class ClientEvents {
         JarState state = state(event.getPlayer());
         if (state.form() != Form.LINKED) return;
         float fov = event.getNewFovModifier();
-        if (com.coolfreeze23.headinajar.item.QuantumItems.has(state.collar(), com.coolfreeze23.headinajar.item.QuantumItems.Upgrade.WIDE_LENS)) fov *= 1.15f;
-        if (ClientSetup.ZOOM.isDown() && com.coolfreeze23.headinajar.item.QuantumItems.has(state.collar(), com.coolfreeze23.headinajar.item.QuantumItems.Upgrade.ZOOM_OPTIC)) fov /= 3f;
+        if (QuantumItems.has(state.collar(), QuantumItems.Upgrade.WIDE_LENS)) fov *= 1.15f;
+        if (ClientSetup.ZOOM.isDown() && QuantumItems.has(state.collar(), QuantumItems.Upgrade.ZOOM_OPTIC)) fov /= 3f;
         event.setNewFovModifier(fov);
     }
 
@@ -259,7 +266,7 @@ public final class ClientEvents {
             if (ClientHooks.handshakeActive()) ClientHooks.press();
             else if (state.form() == Form.SOCKET) SocketClient.pulse();
             else if (state.form() == Form.JAR && state.heldEntity() < 0 && !state.fitted(ModuleType.TELEKINESIS) && ClientSetup.ABILITY.same(mc.options.keySprint)) {
-                // the ability shares its key with sprint and there is no Telekinesis: the press was a sprint, not a request
+                continue; // Shared sprint key with no Telekinesis equipped.
             } else if (state.form().isJarred() || state.form() == Form.BODY || state.form() == Form.LINKED) {
                 // a press of a key that is also sprint says so: the server tells the player once that it does both
                 PacketDistributor.sendToServer(new Network.JarAction(ClientSetup.ABILITY.same(mc.options.keySprint) ? Network.Action.ABILITY_SHARED : Network.Action.ABILITY));
@@ -270,6 +277,7 @@ public final class ClientEvents {
             // on foot, a key another mod also uses and no gene to fire: the press was the other mod's
             else if ((state.form() == Form.BODY || state.form() == Form.LINKED) && KeyShare.withAnother(ClientSetup.SECONDARY)
                     && com.coolfreeze23.headinajar.genetics.GeneEffects.actives(mc.player).isEmpty()) {
+                continue;
             } else if (state.form() == Form.HOSTED || state.form() == Form.BODY || state.form() == Form.LINKED || state.form() == Form.PILOT || state.form() == Form.JAR) {
                 PacketDistributor.sendToServer(new Network.JarAction(Network.Action.SECONDARY));
             }
@@ -280,7 +288,7 @@ public final class ClientEvents {
             if (state.form() == Form.JAR) PacketDistributor.sendToServer(new Network.JarAction(Network.Action.DRIVE));
             else if (state.form() == Form.LINKED) ClientRefusals.deny("drive.linked", null);
             // in an animated frame's cockpit the drive key is the frame's signature (HopperClient reads it held)
-            else if (state.form() == Form.HOSTED || state.form() == Form.PILOT && HopperClient.piloting() == null) ClientRefusals.deny(com.coolfreeze23.headinajar.host.HostEvents.GET_DOWN, null);
+            else if (state.form() == Form.HOSTED || state.form() == Form.PILOT && HopperClient.piloting() == null) ClientRefusals.deny(HostEvents.GET_DOWN, null);
             else if (state.form() == Form.SOCKET) ClientRefusals.deny(com.coolfreeze23.headinajar.form.ItemAnswers.SOCKET_HANDS, null);
             else if (state.form() == Form.BODY && !KeyShare.withAnother(ClientSetup.DRIVE)) ClientRefusals.deny(com.coolfreeze23.headinajar.form.KeyAnswers.DRIVE_BODY, null);
         }

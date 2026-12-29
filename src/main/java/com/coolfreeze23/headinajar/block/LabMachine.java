@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * The genetics lab's shared machine: an FE buffer, a few slots, a progress counter, and the gene library of whoever
- * last started it (so an unattended run still files its results with the right team).
+ * The genetics machines share energy, slots and progress tracking. Save the initiating player's library key as
+ * {@code Owner} so unattended jobs still credit the correct team.
  */
 public abstract class LabMachine extends BlockEntity implements MenuProvider, HasItems {
     protected final Buffer energy;
@@ -34,7 +34,9 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider, Ha
     protected final ContainerData data = new ContainerData() {
         @Override
         public int get(int i) {
-            return i == 0 ? energy.getEnergyStored() / 10 : i == 1 ? shownProgress() : i == kind.data ? stall : value(i);
+            if (i == 0) return energy.getEnergyStored() / 10;
+            if (i == 1) return shownProgress();
+            return i == kind.data ? stall : value(i);
         }
 
         @Override
@@ -172,9 +174,11 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider, Ha
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        if (player instanceof ServerPlayer server) Network.syncArchive(server);
-        // the Sequencer's Staff Directory tab reads the key's Directory too
-        if (kind == LabMenu.Kind.DNA_SEQUENCER && player instanceof ServerPlayer server) com.coolfreeze23.headinajar.genetics.Directory.sync(server);
+        if (player instanceof ServerPlayer server) {
+            Network.syncArchive(server);
+            // The Sequencer's Staff Directory tab also reads the key's directory.
+            if (kind == LabMenu.Kind.DNA_SEQUENCER) com.coolfreeze23.headinajar.genetics.Directory.sync(server);
+        }
         return new LabMenu(kind, id, inventory, items, data, worldPosition);
     }
 }

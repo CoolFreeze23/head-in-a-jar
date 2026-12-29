@@ -16,11 +16,9 @@ it back.
 
 *A Turret Pedestal swinging onto a zombie: fit a jarred mob head and give it power.*
 
-**Turret Pedestal:** a hopper between two gold ingots, a dispenser between Surgical Steel Ingots, redstone at the
-bottom between two more ingots. A brass gun mount, two blocks tall.
+The **Turret Pedestal** stands two blocks tall. Put a hopper between two gold ingots in the top row, a dispenser between two Surgical Steel Ingots in the middle and redstone between two more Surgical Steel Ingots at the bottom.
 
-Fit a jarred mob head and the pedestal guards 16 blocks around it the way that mob fought. It runs on FE: 1 FE/t while
-it watches, 10 FE/t while it has a target. It holds 40,000 FE (up to 2,000 FE a tick). With no head it draws nothing.
+Fit a Jarred Head to the pedestal to guard a 16-block radius. The head uses its old attacks. The pedestal draws **1 FE/t** on watch and **10 FE/t** while tracking a target. Remove the head to stop the draw. The pedestal stores 40,000 FE and accepts up to 2,000 FE per tick.
 
 
 | Head | Attack | Every |

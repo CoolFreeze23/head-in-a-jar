@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Where the fed heads are, per level and per desk job ("cow", "cat", "golem"...): kept as heads are fed, run dry, load
- * and unload, so nothing ever scans for them. A query walks one small set. An empty index costs one map read.
+ * Indexes fed heads by level and desk job. Feeding, hunger and chunk changes update the index so nearby queries
+ * need only inspect heads with the requested job.
  */
 public final class DeskIndex {
     private static final Map<LevelAccessor, Map<String, Set<BlockPos>>> INDEX = new HashMap<>();
@@ -41,7 +41,7 @@ public final class DeskIndex {
         INDEX.remove(level);
     }
 
-    /** The fed heads with this job (an empty set when none). Do not change it. */
+    /** The live set of fed heads with this job, or an empty set. Callers must leave it unchanged. */
     public static Set<BlockPos> all(LevelAccessor level, String job) {
         Map<String, Set<BlockPos>> jobs = INDEX.get(level);
         if (jobs == null) return Set.of();
