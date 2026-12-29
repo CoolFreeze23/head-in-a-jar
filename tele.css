@@ -1,0 +1,70 @@
+/* The copper block has its own camera pass. The jar and the light on the
+   glass stay put even when the specimen has left this department. */
+[data-gear=telekinesis] :is(.render-telekinesis,.render-copper){display:none}
+[data-gear=telekinesis] .bench-tank .render-bare{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) [data-gear=telekinesis] [data-loop=bare]{display:block}
+}
+.tele-flight{
+  position:fixed;inset:0;z-index:4;pointer-events:none;overflow:clip;
+  --ice:#bcffff;--size:108px;color:var(--ice)
+}
+.tele-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor}
+.tele-line path:first-child{stroke:#48e6ff69;stroke-width:7}
+.tele-line path:nth-child(2){stroke-width:1.8}
+.tele-line path:last-child{stroke:white;stroke-width:4;stroke-dasharray:5 60}
+.tele-payload{position:absolute;left:0;top:0;width:var(--size);aspect-ratio:1;will-change:transform}
+.tele-cube{
+  position:absolute;inset:0;cursor:grab;pointer-events:auto;touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  filter:drop-shadow(0 5px 5px #07152057)
+}
+.tele-cube b{display:block;width:100%;height:100%;background:url(m/react/block.webp) center/contain no-repeat}
+.tele-cube b.turn{background-image:url(m/react/cube.webp);background-size:400% 400%}
+.tele-cube:focus-visible{outline:3px solid #ffc339;outline-offset:4px}
+.tele-cube:before{
+  content:"";position:absolute;inset:-1%;z-index:-1;
+  background:radial-gradient(ellipse,#34fcff83,transparent 68%)
+}
+.tele-cube:after{
+  content:"";position:absolute;inset:4%;
+  background:
+    linear-gradient(currentColor,currentColor) left top/14% 2px,
+    linear-gradient(currentColor,currentColor) left top/2px 14%,
+    linear-gradient(currentColor,currentColor) right top/14% 2px,
+    linear-gradient(currentColor,currentColor) right top/2px 14%,
+    linear-gradient(currentColor,currentColor) left bottom/14% 2px,
+    linear-gradient(currentColor,currentColor) left bottom/2px 14%,
+    linear-gradient(currentColor,currentColor) right bottom/14% 2px,
+    linear-gradient(currentColor,currentColor) right bottom/2px 14%;
+  background-repeat:no-repeat;opacity:0;transition:opacity .15s
+}
+.tele-cube:is(:hover,:focus-visible):after,.tele-flight[data-state=drag] .tele-cube:after{opacity:1}
+.tele-flight:is([data-state=flight],[data-state=rest]) .tele-cube:before{display:none}
+.tele-flight[data-state=drag] .tele-cube{cursor:grabbing}
+.tele-shadow{
+  position:absolute;inset:auto auto 0 0;width:var(--size);height:calc(var(--size) * .14);
+  background:radial-gradient(ellipse,#10121794,transparent 70%)
+}
+.tele-return{
+  position:absolute;right:7%;top:0;width:clamp(30px,2.5vw,42px);aspect-ratio:1;
+  display:grid;place-items:center;pointer-events:auto;border-radius:50%;
+  background:#052328;color:#fff8e9;border:2px solid;box-shadow:0 2px 6px #04161650;
+  font:700 20px/1 Arial,sans-serif
+}
+@media(any-pointer:coarse){
+  .tele-return{width:44px;top:-12px}
+}
+.tele-return:is(:hover,:focus-visible){background:#ffbd3e;color:#052328}
+.tele-flight:not([data-state=rest]) .tele-payload .tele-return{display:none}
+.tele-flight>.tele-return{
+  top:auto;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
+  width:auto;height:44px;padding:0 1em;aspect-ratio:auto;border-radius:4px;font:600 14px/1 var(--mono)
+}
+.tele-help{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-off) [data-state=dock] .tele-cube b{animation:tele-float 3.5s ease-in-out infinite}
+  html:not(.motion-off) .tele-line path:last-child{animation:tele-pulse 1.05s linear infinite}
+}
+@keyframes tele-float{0%,100%{translate:0 0}50%{translate:0 -6%}}
+@keyframes tele-pulse{to{stroke-dashoffset:-65}}

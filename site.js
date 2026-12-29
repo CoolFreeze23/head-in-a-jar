@@ -104,7 +104,7 @@ function coverHero(){
       <div class="cover-product">
         <div class="cover-rays"></div><div class="cover-shadow"></div>
         <div class="cover-jar"><img src="m/bench/cover.webp?v=alpine3" width="1200" height="1200" fetchpriority="high" alt="${say('A player&rsquo;s head floating in a Life Support Jar','A cabeça de um jogador flutuando num pote de suporte vital')}">
-          <canvas aria-hidden="true" data-loop="cover"></canvas>
+          <canvas aria-hidden="true" data-loop="cover"></canvas>${paneControl(true)}
         </div>
         <a class="cover-fit" href="#workbench">
           <span>${say('Workbench','Bancada')} ${icon('arrow',19)}</span>
@@ -133,11 +133,11 @@ const benchItems=[
    result:['Press Drive to roll. Four wheels, no knees.','Use a tecla das rodinhas pra andar. Quatro rodas, zero joelhos.']},
   {id:'telekinesis',icon:'telekinesis',name:['Telekinesis','Telecinese'],clip:'telekinesis',
    desc:['Use Ability to grab a block. Attack returns it. At speed.','Use Habilidade para pegar um bloco. Ataque devolve. Com força.'],
-   watch:['Watch the throw','Ver o arremesso'],action:['Throw block','Arremessar bloco'],undo:['Grab a block','Pegar um bloco'],
+   watch:['Watch the throw','Ver o arremesso'],action:['Throw block','Arremessar bloco'],undo:['Recall block','Trazer de volta'],
    result:['The block has been transferred. The wall was not notified.','O bloco foi transferido. A parede não foi avisada.']},
   {id:'laser',icon:'lacrimal_laser',name:['Lacrimal Laser','Laser Lacrimal'],clip:'laser',
    desc:['Press Secondary to fire twin beams of tears.','Use a ação secundária para disparar dois feixes de lágrimas.'],
-   watch:['Watch it fire','Ver os disparos'],action:['Test laser','Testar laser'],undo:['Dry eyes','Secar os olhos'],
+   watch:['Watch it fire','Ver os disparos'],action:['Fire laser','Disparar laser'],
    result:['Two hearts per shot. A perfectly healthy way to vent.','Dois corações por disparo. É bom pôr tudo pra fora.']},
   {id:'goggles',icon:'relay_goggles',name:['Relay Goggles','Óculos Retransmissores'],clip:'head_in_the_clouds',
    desc:['The chair fits these for you. Your head gets the view from your body.','A cadeira coloca os óculos em você. Sua cabeça vê o que o corpo vê.'],
@@ -176,12 +176,12 @@ function workbench(){
         <div class="bench-lift">
           <div class="contact"></div>
           <div class="bench-glow"></div>
-          <div class="bench-machine" aria-hidden="true">
+          <div class="bench-machine">
             <div class="bench-tank">
-              ${['bare','rest','wheels','laser','telekinesis','copper','goggles'].map(id=>`<img class="render-${id}" src="${benchPicture(id)}" alt="" width="1200" height="1200" loading="lazy" decoding="async">`).join('')}
+              ${['bare','rest','wheels','goggles'].map(id=>`<img class="render-${id}" src="${benchPicture(id)}" alt="" width="1200" height="1200" loading="lazy" decoding="async">`).join('')}
               <canvas data-loop="wheels"></canvas>
               <canvas data-loop="bare"></canvas>
-              <canvas data-loop="goggles"></canvas>
+              <canvas data-loop="goggles"></canvas>${paneControl()}
               <span class="arc"></span>
               <span class="bench-fluid">${[0,1,2,3,4,5,6,7].map(i=>`<i style="--i:${i}"></i>`).join('')}</span>
               <div class="turn-strip"></div>
@@ -232,8 +232,13 @@ function fitBench(index,on=false,focus=false,userInput=true){
   root.classList.toggle('seating',userInput&&motionEnabled()&&eq.id==='wheels'&&on);
   for(const b of $$('[data-slot]',root))b.setAttribute('aria-pressed',Number(b.dataset.slot)===benchIndex);
   const pin=$('.fit-part',root);
-  $('b',pin).textContent=say(...(on?eq.undo:eq.action));
-  pin.setAttribute('aria-pressed',String(on));
+  $('b',pin).textContent=say(...(on&&eq.undo?eq.undo:eq.action));
+  if(eq.id==='laser'){
+    // A trigger is an action, not a latched switch.
+    pin.removeAttribute('aria-pressed');
+    root.classList.remove('attached');
+    benchOn=false;
+  }else pin.setAttribute('aria-pressed',String(on));
   $('#fit-info',root).innerHTML=`<h3>${say(...eq.name)}</h3><p>${say(...(on?eq.result:eq.desc))}</p>`;
   $('[data-demo]',root).innerHTML=icon('play',21)+say(...eq.watch);
   const guide=$('.module-guide',root), gear=['goggles','bare'].includes(eq.id);
@@ -241,7 +246,10 @@ function fitBench(index,on=false,focus=false,userInput=true){
   guide.innerHTML=(gear?say('Jar guide','Guia de potes'):say('Module guide','Guia de módulos'))+icon('link',16);
   updateBenchSound();
   $('.bench-pager span',root).textContent=pad(benchIndex+1)+' / '+pad(benchItems.length);
+  if(eq.id==='telekinesis')armTele(on,userInput);else resetTele();
   refreshIdle();
+  if(eq.id==='laser')armLaser(userInput&&on);else resetLaser();
+  updateGlass();
   if(focus)$('[data-slot][aria-pressed=true]',root).focus({preventScroll:true});
 }
 function updateBenchSound(){
@@ -251,7 +259,7 @@ function updateBenchSound(){
 }
 document.addEventListener('click',event=>{
   if(event.target.closest('.bench-machine')){
-    if(!skipBenchTap)fitBench(benchIndex,!benchOn);
+    if(!skipBenchTap&&!event.target.closest('.glass-hit')&&benchItems[benchIndex].id!=='laser')fitBench(benchIndex,!benchOn);
     return;
   }
   const b=event.target.closest('#workbench button');
@@ -308,7 +316,7 @@ document.addEventListener('drop',e=>{
 });
 document.addEventListener('pointerdown',e=>{
   skipBenchTap=false;
-  swipeStart=e.isPrimary&&e.pointerType!=='mouse'&&e.target.closest('.bench-machine')?e:null;
+  swipeStart=e.isPrimary&&e.pointerType!=='mouse'&&e.target.closest('.bench-machine')&&!e.target.closest('.glass-hit')?e:null;
 });
 document.addEventListener('pointercancel',()=>{swipeStart=null;});
 document.addEventListener('pointerup',e=>{
@@ -332,6 +340,7 @@ function applyMotion(){
   observeIdle();
   observeFieldMotion();
   observeOfficeMotion();
+  monitorGlass();
   if(off)$('#workbench')?.classList.remove('turning','seating');
   const btn=$('.lab-motion');
   if(!btn)return;
@@ -725,7 +734,7 @@ document.addEventListener('pointerup',e=>{
 const offices=[
   {id:'staff',title:['We’re hiring','Vagas abertas'],dept:2,scene:'staff',frames:28,
    description:['Pick a recruit and issue a lanyard. This position comes with a head.','Escolha alguém e entregue um crachá. Desta vez, a cabeça fica no lugar.'],
-   alt:['A zombie and a skeleton bump fists while a cow looks on. All three wear staff badges.','Um zumbi e um esqueleto batem os punhos sob o olhar de uma vaca. Os três usam crachá.']},
+   alt:['A zombie and a skeleton bump fists while a cow looks on. Issue a badge to each new hire.','Um zumbi e um esqueleto batem os punhos sob o olhar de uma vaca. Dê um crachá a cada novo funcionário.']},
   {id:'gene-lab',title:['Borrow a gene','Pegue um gene'],dept:3,scene:'genetics',frames:30,
    description:['One cow. One syringe. Enjoy your lunch a second time.','Uma vaca e uma seringa. Já pensou em almoçar a mesma comida duas vezes?'],
    alt:['A technician raises a green vial next to a turning helix. The DNA Sequencer reads four bases.','A técnica ergue um frasco verde junto à hélice. O Sequenciador de DNA lê quatro bases.']},
@@ -739,7 +748,7 @@ const offices=[
 const recruits=[
   {name:['Zombie','Zumbi'],x:16,y:84,clip:'lanyard_hire',
    tip:['Hostile applicants need half health or less before they’ll accept a Staff Lanyard.','Candidatos hostis só aceitam o Crachá de Funcionário com metade da vida ou menos.'],
-   result:['Hired. Issue a Hard Hat for the day shift. Sunburn is a little more serious here.','Contratado. Entregue um Capacete de Obra para o turno do dia. Aqui queimadura de sol é coisa séria.']},
+   result:['Hired. Keep that Hard Hat on for the day shift. Sunburn is a little more serious here.','Contratado. Mantenha o capacete no turno do dia. Aqui, queimadura de sol é coisa séria.']},
   {name:['Skeleton','Esqueleto'],x:48,y:77,clip:'dusk_queue',
    tip:['Get this applicant down to half health. A night shift saves on hard hats.','Reduza a vida desse candidato à metade. O turno da noite economiza capacetes.'],
    result:['Hired. Put a job card in the Time Clock. At dusk the night shift lines up.','Contratado. Ponha um cartão de função no Relógio de Ponto. A fila do turno da noite começa ao anoitecer.']},
@@ -749,24 +758,24 @@ const recruits=[
 ];
 const assay=[
   ['syringe','cow_gene',['Take a sample','Coletar amostra'],['Use a syringe on a cow. The donor survives the paperwork.','Use uma seringa na vaca. A doadora sobrevive à papelada.'],31,50],
-  ['blood_sample','centrifuge',['Spin the sample','Centrifugar'],['Blood Sample collected. Spin it in the Centrifuge to separate out a DNA Fraction.','Amostra de Sangue coletada. Use a Centrífuga para separar uma Fração de DNA.'],39,75],
-  ['dna_fraction','cow_gene',['Read the DNA','Ler o DNA'],['Feed the fraction into the DNA Sequencer. Calling the bases yourself improves the read.','Ponha a fração no Sequenciador de DNA. Identificar as bases à mão melhora a leitura.'],70,38],
-  ['bio_gel','gene_splicer',['Splice the gene','Combinar o gene'],['Ruminant Gut is on file. Add gel and a bottle at the Gene Splicer to make the serum.','Pança Ruminante no arquivo. Ponha gel e uma garrafa no Emendador de Genes para fazer o soro.'],88,58],
-  ['serum_cassette','gene_splicer',['Start again','Recomeçar'],['Use the Injection Rig on yourself. You’ll feel fuller. You’ll also moo when hurt.','Use a Estação de Injeção em você. Dá saciedade. Também faz você mugir ao levar dano.'],31,38]
+  ['blood_sample','centrifuge',['Spin the sample','Centrifugar'],['Blood Sample collected. Spin it in the Centrifuge to separate out a DNA Fraction.','Amostra de Sangue coletada. Use a Centrífuga para separar uma Fração de DNA.'],32,72],
+  ['dna_fraction','cow_gene',['Read the DNA','Ler o DNA'],['Feed the fraction into the DNA Sequencer. Calling the bases yourself improves the read.','Ponha a fração no Sequenciador de DNA. Identificar as bases à mão melhora a leitura.'],69,38],
+  ['bio_gel','gene_splicer',['Splice the gene','Combinar o gene'],['Ruminant Gut is on file. Add gel and a bottle at the Gene Splicer to make the serum.','Pança Ruminante no arquivo. Ponha gel e uma garrafa no Emendador de Genes para fazer o soro.'],91,51],
+  ['serum_cassette','gene_splicer',['Start again','Recomeçar'],['Use the Injection Rig on yourself. You’ll feel fuller. You’ll also moo when hurt.','Use a Estação de Injeção em você. Dá saciedade. Também faz você mugir ao levar dano.'],70,22]
 ];
 const bins=[
-  [['Matching','Mesmo item'],['One chest holds lanyards. Another is empty. Send a lanyard to test which chest gets priority.','Um baú já tem crachás. O outro está vazio. Envie um crachá para testar a prioridade.'],['Filed with the other lanyards. The empty chest remains gloriously empty.','Guardado com os outros crachás. O baú vazio continua gloriosamente vazio.'],'copper-contract-sorting',13,58],
-  [['Empty','Vazio'],['No chest holds lanyards. One chest is empty.','Nenhum baú tem crachás. Sobrou um baú vazio.'],['Filed in the empty chest. It’s the lanyard department now.','Guardado no baú vazio. Agora é o departamento de crachás.'],'copper-contract-sorting',62,81],
-  [['All full','Lotados'],['Every chest is full. Management insists you try anyway.','Todos os baús estão lotados. A diretoria insiste que você tente mesmo assim.'],['Returned to sender. The shrug is included in the daily rate.','Devolvido ao remetente. Dar de ombros já está incluído na diária.'],'copper-shrug',48,66]
+  [['Matching','Mesmo item'],['One chest holds lanyards. Another is empty. Send a lanyard to test which chest gets priority.','Um baú já tem crachás. O outro está vazio. Envie um crachá para testar a prioridade.'],['Filed with the other lanyards. The empty chest remains gloriously empty.','Guardado com os outros crachás. O baú vazio continua gloriosamente vazio.'],'copper-contract-sorting',9,74],
+  [['Empty','Vazio'],['No chest holds lanyards. One chest is empty.','Nenhum baú tem crachás. Sobrou um baú vazio.'],['Filed in the empty chest. It’s the lanyard department now.','Guardado no baú vazio. Agora é o departamento de crachás.'],'copper-contract-sorting',11,45],
+  [['All full','Lotados'],['Every chest is full. Management insists you try anyway.','Todos os baús estão lotados. A diretoria insiste que você tente mesmo assim.'],['Returned to sender. The shrug is included in the daily rate.','Devolvido ao remetente. Dar de ombros já está incluído na diária.'],'copper-shrug',54,88]
 ];
 const flights=[
-  [['Pilot','Piloto'],['Buckle in','Embarcar'],['Harness an adult happy ghast. The front seat is for your jar.','Equipe um ghast feliz adulto com arreios. O assento da frente é para o seu pote.'],['Look to steer. Jump to climb. Sneak to step out onto the roof.','Olhe para onde quer ir. Pule para subir. Agache para sair no teto.'],'rideshare_booster','company-airship',72,44],
+  [['Pilot','Piloto'],['Test flight','Voo de teste'],['Harness an adult happy ghast. The front seat is for your jar.','Equipe um ghast feliz adulto com arreios. O assento da frente é para o seu pote.'],['Look to steer. Jump to climb. Sneak to step out onto the roof.','Olhe para onde quer ir. Pule para subir. Agache para sair no teto.'],'rideshare_booster','company-airship',72,44],
   [['Body','Corpo'],['Call the Courier','Chamar entregador'],['Forgot your body? Leave a seat free and call the Courier mid-flight.','Esqueceu o corpo? Deixe um assento livre e chame o Entregador em pleno voo.'],['Body delivered to the spare seat. On a full flight, delivery waits until landing.','Corpo entregue no assento livre. Se o voo estiver lotado, a entrega espera até o pouso.'],'courier_seat','company-airship',41,24],
   [['Freight','Carga'],['Send freight','Despachar'],['Issue a Hauling card. Mark two chests. Budget one snowball a day.','Entregue um cartão de transporte. Marque dois baús. Reserve uma bola de neve por dia.'],['Cargo airborne. The net shows up to four stacks. Standing on your pilot stops the delivery.','Carga no ar. A rede mostra até quatro pilhas. Ficar em cima do piloto interrompe a entrega.'],'haul_over_wall','air-freight',62,86],
   [['Kite','Pipa'],['Land the Kite','Pousar a Pipa'],['Bring a Kite in over a hovering happy ghast. The runway has opinions.','Aproxime a Pipa por cima de um ghast feliz parado no ar. A pista tem personalidade.'],['Cleared to land on the roof. Please thank the runway.','Pouso liberado no teto. Agradeça à pista, por favor.'],'kite_deck','company-airship',14,57]
 ];
 const deskState={hire:0,team:new Set(),step:0,bin:0,sorted:false,flight:0,aloft:false};
-const officeFile=(o,suffix)=>'m/office/'+o.scene+suffix;
+const officeFile=(o,suffix)=>o.scene==='staff'&&!suffix.startsWith('-')?'m/react/applicants'+suffix:'m/office/'+o.scene+suffix;
 function officeTour(){
   return offices.map((o,i)=>`
     <section class="annex annex-${o.scene}" id="${o.id}" aria-labelledby="${o.id}-title">
@@ -799,7 +808,7 @@ function officeTour(){
       </div>
     </section>`).join('');
 }
-function deskUpdate(i,animate=false){
+function deskUpdate(i){
   const o=offices[i],root=$('#'+o.id),d=deskState;
   const pin=(x,y,key,label,active,face,action=false)=>`<button type="button" class="annex-pin" style="left:${x}%;top:${y}%" ${action?`data-operate="${i}"`:`data-option="${key}" aria-pressed="${active}"`} aria-label="${esc(label)}" title="${esc(label)}"><span class="${face==='✓'?'on-payroll':''}">${face}</span></button>`;
   const choose=(key,text,active,mark='')=>`<button type="button" data-option="${key}" aria-pressed="${active}">${mark}${text}</button>`;
@@ -847,7 +856,6 @@ function deskUpdate(i,animate=false){
   const control=$('.annex-tools',root);
   if(control.innerHTML!==options)control.innerHTML=options;
   const where=$('.annex-notes',root);
-  const prior=i===2&&animate?$('.annex-pin',where)?.getBoundingClientRect():null;
   where.innerHTML=pins;
   const seal=$('.annex-seal',root);
   seal.textContent=stamp;
@@ -855,14 +863,7 @@ function deskUpdate(i,animate=false){
   manual.href='#'+link;
   manual.innerHTML=guide+' '+icon('link',15);
   $('.annex-reply',root).textContent=status;
-  if(animate&&motionEnabled()&&seal.animate){
-    if(stamp)seal.animate([{opacity:0,transform:'scale(1.7) rotate(-16deg)'},{opacity:1,transform:'scale(.94) rotate(-6deg)'},{transform:'rotate(-6deg)'}],{duration:290,delay:i===2?300:0,fill:'backwards'});
-    if(i===2&&prior&&d.sorted){
-      const parcel=$('.annex-pin',where),now=parcel.getBoundingClientRect();
-      const dx=prior.x-now.x,dy=prior.y-now.y;
-      parcel.animate([{translate:dx+'px '+dy+'px'},{translate:(dx/2)+'px '+(dy/2-55)+'px'},{translate:'0px 0px'}],{duration:430,easing:'ease-in-out'});
-    }
-  }
+
 }
 document.addEventListener('click',e=>{
   const target=e.target.closest('.annex button');
@@ -870,6 +871,7 @@ document.addEventListener('click',e=>{
   const root=target.closest('.annex');
   const i=offices.findIndex(o=>o.id===root.id);
   const d=deskState;
+  const prev={...d,team:new Set(d.team)};
   const key=Number(target.dataset.option);
   const isPin=target.matches('.annex-pin');
   if('officeWatch' in target.dataset){
@@ -889,7 +891,8 @@ document.addEventListener('click',e=>{
     if(i===2){d.bin=key;d.sorted=false;}
     if(i===3){d.flight=key;d.aloft=false;}
   }
-  deskUpdate(i,true);
+  deskUpdate(i);
+  reactDesk(i,prev);
   if(!target.isConnected){
     const focus=isPin?'.annex-pin[data-operate]':`.annex-tools [data-option="${key}"]`;
     $(focus,root)?.focus({preventScroll:true});
@@ -911,6 +914,7 @@ function stopOffice(o){
   film.pause();
   film.removeAttribute('src');
   film.load();
+  canvas.parentElement?.classList.remove('idle-ready');
   canvas.remove();
 }
 function playOffice(o,box){
@@ -948,7 +952,8 @@ function playOffice(o,box){
         last=frame;
         const x=(frame%4)*(w+4)+2,y=Math.floor(frame/4)*(h+4)+2;
         ctx.clearRect(0,0,1440,720+crown);
-        ctx.drawImage(film,0,crown,1440,720);
+        ctx.drawImage(film,0,0,1440,720,0,crown,1440,720);
+        if(o.id==='staff')paintStaff(ctx,film);
         ctx.save();
         ctx.beginPath();
         ctx.rect(0,crown,1440,180);
@@ -958,6 +963,7 @@ function playOffice(o,box){
         ctx.restore();
         if(crown)ctx.drawImage(sheet,x,y,w,rise,0,0,1440,crown);
         if(!canvas.isConnected)box.append(canvas);
+        if(o.id==='staff')box.classList.add('idle-ready');
       }
       const next=(_,metadata)=>{
         if(!current())return;
@@ -966,7 +972,21 @@ function playOffice(o,box){
         else requestAnimationFrame(next);
       };
       await film.play();
-      if(current())next();
+      if(!current())return;
+      // The response ends on the rest pose. Cue the matching idle pose
+      // behind it instead of cutting back to an arbitrary point in the loop.
+      job.hold=show=>{
+        if(show){
+          film.pause();
+          film.currentTime=0;
+        }else{
+          last=-1;
+          draw(film.currentTime);
+          film.play().catch(fail);
+        }
+      };
+      next();
+      if(box.parentElement.classList.contains('playing-shot'))job.hold(true);
     }catch{fail();}
   },155);
 }
@@ -992,7 +1012,819 @@ window.addEventListener('pagehide',()=>offices.forEach(stopOffice));
 window.addEventListener('pageshow',e=>{if(e.persisted)observeOfficeMotion();});
 for(const modal of [viewer,sheet])new MutationObserver(observeOfficeMotion).observe(modal,{attributes:true,attributeFilter:['open']});
 
+// Three rows of seven Blender poses, then eleven frames of recoil and recovery.
+function paneControl(cover=false){
+  const name=say('Knock on the glass. Move or drag to look around.','Bata no vidro. Mova o cursor ou arraste para olhar em volta.');
+  return `<canvas class="glass-face" aria-hidden="true"></canvas>
+    <button type="button" class="glass-hit" aria-label="${name}" title="${name}">
+      ${cover?`<span class="glass-tag">${say('Tap or drag','Toque ou arraste')}</span>`:''}
+    </button>`;
+}
+const glassSessions=new Map();
+function stopGlass(){
+  for(const [hit,end] of glassSessions)end();
+  glassSessions.clear();
+}
+function bindGlass(hit){
+  if(glassSessions.has(hit))return glassSessions.get(hit);
+  const box=hit.parentElement,canvas=$('.glass-face',box),cover=box.matches('.cover-jar');
+  const ctx=canvas.getContext('2d'), events=new AbortController(),opts={signal:events.signal};
+  let cursor,art,drag,knock=0,hold=0,previous=-1,raf=0,tx=0,ty=0,x=0,y=0,then=0,timer;
+  function wait(){
+    if(!raf&&art?.naturalWidth)raf=requestAnimationFrame(draw);
+  }
+  function awake(){
+    const id=cover?'cover':$('#workbench').dataset.gear==='goggles'?'goggles':'bare';
+    if(!art||id!==cursor){
+      cursor=id;previous=-1;box.dataset.face=id;
+      art=new Image();art.decoding='async';
+      art.onload=()=>{if(!events.signal.aborted){knock=knock?performance.now():0;wait();}};
+      art.src='m/react/'+id+'.webp';
+    }
+    wait();
+  }
+  function clear(){
+    cancelAnimationFrame(raf);raf=0;previous=-1;knock=hold=0;drag=null;
+    x=y=tx=ty=0;box.classList.remove('awake');
+  }
+  function draw(now){
+    raf=0;
+    if(!box.isConnected||!motionEnabled()||sheet.open||viewer.open||document.hidden||!hit.offsetWidth)return clear();
+    if(!art?.naturalWidth||!ctx)return;
+    const approach=1-Math.exp(-Math.min(50,now-(then||now-20))/60);
+    then=now;
+    x+=(tx-x)*approach;y+=(ty-y)*approach;
+    const age=now-knock;
+    if(knock&&age>730)knock=0;
+    if(!knock&&!drag&&now>=hold){tx=ty=0;if(Math.abs(x)+Math.abs(y)<.03)return clear();}
+    const frame=knock?21+Math.max(0,Math.min(10,Math.floor(age/66))):
+      (Math.round(y)+1)*7+3+Math.round(x*3);
+    if(frame!==previous){
+      const w=art.naturalWidth/4-4,h=art.naturalHeight/8-4;
+      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+      ctx.clearRect(0,0,w,h);
+      ctx.drawImage(art,(frame%4)*(w+4)+2,Math.floor(frame/4)*(h+4)+2,w,h,0,0,w,h);
+      previous=frame;
+      box.classList.add('awake');
+    }
+    wait();
+  }
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  function look(e){
+    const b=hit.getBoundingClientRect();
+    tx=clamp(2.5*((e.clientX-b.left)/b.width-.5));ty=clamp(2.5*((e.clientY-b.top)/b.height-.5));
+    hold=performance.now()+950;
+    if(motionEnabled())awake();
+  }
+  const listen=(kind,fn)=>hit.addEventListener(kind,fn,opts);
+  listen('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
+    hit.setPointerCapture(e.pointerId);
+    look(e);
+  });
+  listen('pointermove',e=>{
+    if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7)drag.moved=true;
+    if(drag||e.pointerType==='mouse'&&!navigator.connection?.saveData)look(e);
+  });
+  let ignore=false;
+  listen('pointerup',()=>{ignore=!!drag?.moved;drag=null;hold=performance.now()+510;});
+  listen('pointercancel',clear);
+  listen('pointerleave',()=>{if(!drag)hold=0;});
+  listen('keydown',e=>{
+    if(!e.key.startsWith('Arrow'))return;
+    e.preventDefault();
+    if(e.key==='ArrowUp'||e.key==='ArrowDown')ty=e.key==='ArrowUp'?-1:1;
+    else tx=clamp(tx+(e.key==='ArrowLeft'?-1:1)/3);
+    hold=performance.now()+850;if(motionEnabled())awake();
+  });
+  listen('click',e=>{
+    if(e.detail&&ignore){ignore=false;return;}
+    const b=hit.getBoundingClientRect();
+    const dot=document.createElement('i');
+    dot.style.left=(e.detail?e.clientX-b.left:b.width*.5)+'px';
+    dot.style.top=(e.detail?e.clientY-b.top:b.height*.5)+'px';
+    hit.append(dot);
+    setTimeout(()=>dot.remove(),670);
+    hit.classList.add('tapped');clearTimeout(timer);
+    timer=setTimeout(()=>hit.classList.remove('tapped'),850);
+    playEffect('clink');
+    if(motionEnabled()){knock=performance.now();hold=knock+720;tx=ty=0;awake();}
+  });
+  const end=()=>{clear();clearTimeout(timer);events.abort();art=null;};
+  glassSessions.set(hit,end);
+  return end;
+}
+function monitorGlass(){
+  stopGlass();
+  for(const hit of $$('.glass-hit'))bindGlass(hit);
+}
+function updateGlass(){
+  const hit=$('#workbench .glass-hit');
+  if(!hit)return;
+  glassSessions.get(hit)?.();glassSessions.delete(hit);bindGlass(hit);
+}
+window.addEventListener('pagehide',stopGlass);
+window.addEventListener('pageshow',e=>{if(e.persisted)monitorGlass();});
+
+// Damage is a transparent, temporary overlay. The underlying page stays interactive.
+const lacrimal=(()=>{
+  let bench,layer,ctx,tick=0,point,shots=[];
+  const blocked='a,button,input,textarea,select,option,summary,label,video,audio,[contenteditable],[role="button"],[role="tab"],[draggable="true"],dialog';
+  const clamp=x=>Math.min(1,Math.max(0,x));
+
+  function aim(){
+    if(!bench?.isConnected||bench.dataset.gear!=='laser'||document.hidden||viewer.open||sheet.open)return;
+    const loop=$('canvas[data-loop="bare"]',bench), plate=idlePlates.get(loop);
+    const moving=plate&&loop.classList.contains('rolling')&&loop.clientWidth;
+    const still=$('.render-bare',bench);
+    if(!moving&&!still.naturalWidth)return;
+    const r=(moving?loop:still).getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    // The Blender idle strip has 16 poses in a ping-pong loop. Its counter is
+    // already one frame ahead. Measured iris centers are local to each crop.
+    const phase=moving?(plate.frame+29)%30:0;
+    const f=.5-.5*Math.cos(phase*Math.PI/15);
+    const uv=moving?
+      [[(198+5.7*f)/570,(377.5-13.9*f)/540],[(320+6.6*f)/570,(366.2-11.2*f)/540]]:
+      [[445/1200,714/1200],[592/1200,702/1200]];
+    const eyes=uv.map(([u,v])=>[r.left+r.width*u,r.top+r.height*v]);
+    const bar=$('#masthead').getBoundingClientRect().bottom;
+    if(eyes.some(([x,y])=>x<0||x>=innerWidth||y<bar||y>=innerHeight))return;
+    return {eyes,scale:Math.max(.66,Math.min(1.3,still.getBoundingClientRect().width/600))};
+  }
+
+  function clear(){
+    cancelAnimationFrame(tick);
+    tick=0;
+    layer?.remove();
+    layer=ctx=null;
+    shots=[];
+  }
+  function sync(){
+    if(!bench)return;
+    const active=!!aim();
+    document.documentElement.classList.toggle('laser-ready',active);
+    if(!active&&layer)clear();
+  }
+  function reset(){
+    bench=null;
+    point=null;
+    clear();
+    document.documentElement.classList.remove('laser-ready');
+  }
+  function arm(test){
+    const root=$('#workbench');
+    if(root?.dataset.gear!=='laser')return reset();
+    if(bench!==root)reset();
+    bench=root;
+    $('#fit-info p',bench).textContent=test?
+      say('Two hearts per shot. Aim anywhere and fire again.','Dois corações por disparo. Mire e dispare de novo.'):
+      say('Click or tap anywhere to fire. Repairs are on us.','Clique ou toque na página para disparar. O conserto é por nossa conta.');
+    sync();
+    if(test){
+      const r=$('.render-bare',bench).getBoundingClientRect();
+      const x=Math.min(innerWidth-30,r.left+r.width*.917);
+      const y=Math.max($('#masthead').getBoundingClientRect().bottom+30,r.top+r.height*.30);
+      shoot(x,y,false);
+    }
+  }
+
+  function damage(){
+    const tiles=[],shards=[],cracks=[];
+    for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){
+      const radius=Math.hypot(x,y);
+      if(radius>2+Math.random()*.65)continue;
+      tiles.push({x,y,depth:Math.random(),start:radius*42,end:1570-radius*120+Math.random()*120});
+    }
+    // Dark inner walls face the light from the upper left.
+    const inside=(x,y)=>tiles.some(t=>t.x===x&&t.y===y);
+    for(const t of tiles){
+      t.top=!inside(t.x,t.y-1);
+      t.left=!inside(t.x-1,t.y);
+      t.right=!inside(t.x+1,t.y);
+      t.bottom=!inside(t.x,t.y+1);
+    }
+    for(let i=0;i<7;i++){
+      const angle=(i+.4*Math.random())*Math.PI*2/7;
+      const dx=Math.cos(angle),dy=Math.sin(angle);
+      const path=[];
+      for(let n=0;n<8;n++){
+        const k=Math.random()*1.4-.7;
+        path.push([Math.round(n*dx+k*dy),Math.round(n*dy-k*dx)]);
+      }
+      cracks.push(path);
+    }
+    for(let i=0;i<18;i++){
+      const a=(i+Math.random())*Math.PI/9, speed=70+Math.random()*162;
+      shards.push({vx:speed*Math.cos(a),vy:speed*Math.sin(a)-125,size:2+Math.random()*6,spin:(Math.random()-.5)*13});
+    }
+    return {tiles,shards,cracks};
+  }
+
+  function impact(hit,ms,scale){
+    const {tiles,shards,cracks}=hit;
+    ctx.save();
+    ctx.scale(scale,scale);
+    const force=clamp((1600-ms)/330);
+    ctx.globalAlpha=force;
+    ctx.beginPath();
+    for(const path of cracks){
+      ctx.moveTo(0,0);
+      let y=0;
+      for(const [a,b] of path){
+        ctx.lineTo(a*6,y);
+        ctx.lineTo(a*6,y=b*6);
+      }
+    }
+    ctx.strokeStyle='#052229';
+    ctx.lineWidth=3;
+    ctx.stroke();
+    ctx.strokeStyle='#a9f8ec';
+    ctx.lineWidth=1;
+    ctx.stroke();
+
+    // Each piece of the top layer exposes a dark recess, then seals from
+    // the rim inwards. Nothing is removed from the page or hit-testing tree.
+    for(const t of tiles){
+      const life=clamp((t.end-ms)/160)*clamp((ms-t.start+55)/60);
+      if(!life)continue;
+      ctx.globalAlpha=life;
+      const x=t.x*10-5,y=t.y*10-5;
+      ctx.fillStyle=t.depth>.55?'#071318':'#101f24';
+      ctx.fillRect(x,y,10.5,10.5);
+      if(t.left){
+        ctx.fillStyle='#3c3530';
+        ctx.fillRect(x,y,5,10);
+        ctx.fillStyle='#221e20';
+        ctx.fillRect(x+3,y,2,10);
+      }
+      if(t.top){
+        ctx.fillStyle=t.depth>.4?'#855240':'#633c34';
+        ctx.fillRect(x,y,10,5);
+        ctx.fillStyle='#e2a060';
+        ctx.fillRect(x,y,10,1.5);
+      }
+      ctx.fillStyle='#5b8181';
+      if(t.right)ctx.fillRect(x+8.5,y,1.5,10);
+      if(t.bottom)ctx.fillRect(x,y+8,10,2);
+      if(t.end-ms<175||ms<180){
+        ctx.fillStyle='#7bf9e4';
+        ctx.fillRect(x,y,10,1.6);
+      }
+    }
+    const seconds=ms/1000;
+    if(seconds<.7)for(const [i,p] of shards.entries()){
+      ctx.save();
+      ctx.globalAlpha=clamp((.7-seconds)*4);
+      ctx.translate(p.vx*seconds,p.vy*seconds+452*seconds*seconds);
+      ctx.rotate(p.spin*seconds);
+      ctx.fillStyle=i%3?'#63e5e5':'#f6ac61';
+      ctx.fillRect(0,0,p.size,p.size);
+      ctx.fillStyle=i%3?'#e8ffff':'#fff2bd';
+      ctx.fillRect(0,0,p.size,p.size*.42);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function glint(x,y,r){
+    const light=ctx.createRadialGradient(x,y,0,x,y,r);
+    light.addColorStop(0,'#ffffff');
+    light.addColorStop(.22,'#bcffff');
+    light.addColorStop(.48,'#15fcf89e');
+    light.addColorStop(1,'#15fcf800');
+    ctx.fillStyle=light;
+    ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function beams(eyes,x,y,ms,scale){
+    ctx.save();
+    ctx.globalAlpha=clamp((275-ms)/145);
+    const r=scale*(1-.52*ms/275);
+    ctx.beginPath();
+    for(const [ox,oy] of eyes){
+      ctx.moveTo(ox,oy);
+      ctx.lineTo(x,y);
+    }
+    for(const [w,c] of [[21,'#16e6ff24'],[12,'#08e5ef75'],[7,'#70ffff'],[3,'#ffffff']]){
+      ctx.lineWidth=w*r;
+      ctx.strokeStyle=c;
+      ctx.stroke();
+    }
+    for(const [ox,oy] of eyes)glint(ox,oy,22*r);
+    glint(x,y,41*r);
+    ctx.fillStyle='#f6ffff';
+    ctx.fillRect(x-23*r,y-2*r,46*r,4*r);
+    ctx.fillRect(x-2*r,y-23*r,4*r,46*r);
+    ctx.restore();
+  }
+  function draw(){
+    tick=0;
+    const pose=aim();
+    if(!pose)return clear();
+    const now=performance.now(),motion=motionEnabled();
+    shots=shots.filter(hit=>now-hit.birth<(motion?1720:640));
+    if(!shots.length)return clear();
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for(const hit of shots){
+      const x=hit.x-scrollX,y=hit.y-scrollY,ms=now-hit.birth;
+      ctx.save();
+      ctx.translate(x,y);
+      impact(hit,motion?ms:900,pose.scale);
+      ctx.restore();
+      if(ms<(motion?275:145))beams(pose.eyes,x,y,motion?ms:160,pose.scale);
+    }
+    tick=requestAnimationFrame(draw);
+  }
+  function shoot(x,y,sound){
+    if(!aim())return;
+    if(!layer){
+      layer=document.createElement('canvas');
+      layer.className='laser-field';
+      layer.setAttribute('aria-hidden','true');
+      const ratio=Math.min(devicePixelRatio,1.5,Math.sqrt(3400000/(innerWidth*innerHeight)));
+      layer.width=Math.round(innerWidth*ratio);
+      layer.height=Math.round(innerHeight*ratio);
+      layer.style.width=innerWidth+'px';
+      layer.style.height=innerHeight+'px';
+      ctx=layer.getContext('2d');
+      if(!ctx)return clear();
+      ctx.scale(layer.width/innerWidth,layer.height/innerHeight);
+      document.body.append(layer);
+    }
+    if(sound)playEffect('laser_fire');
+    if(shots.length===6)shots.shift();
+    shots.push({x:x+scrollX,y:y+scrollY,birth:performance.now(),...damage()});
+    if(!tick)draw();
+  }
+
+  document.addEventListener('pointerdown',e=>{
+    // Remember whether the menu was open before its outside-click handler
+    // dismisses it. Closing it should never also put a hole in the desk.
+    point=bench&&e.isPrimary&&e.button===0&&!e.target.closest(blocked)&&
+      $('#langs').hidden&&!$('#nav').classList.contains('open')?[e.clientX,e.clientY]:null;
+  },{passive:true});
+  document.addEventListener('pointercancel',()=>{point=null;});
+  document.addEventListener('click',e=>{
+    const from=point;
+    point=null;
+    if(!bench||!from||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+    if(e.target.closest(blocked)||Math.hypot(e.clientX-from[0],e.clientY-from[1])>10)return;
+    if(!$('#langs').hidden||$('#nav').classList.contains('open')||draggedSlot!==null||skipBenchTap)return;
+    shoot(e.clientX,e.clientY,true);
+  });
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',()=>{if(layer)clear();sync();});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',clear);
+  window.addEventListener('pageshow',sync);
+  for(const dialog of [sheet,viewer])new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+  document.addEventListener('load',event=>{if(event.target.matches?.('#workbench .render-bare'))sync();},true);
+  return {arm,reset};
+})();
+function armLaser(test=false){lacrimal.arm(test);}
+function resetLaser(){lacrimal.reset();}
+
+// One copper sample is issued to the entire office. Coordinates are in the
+// viewport so the page can scroll under a carried or a thrown block.
+let tele;
+function resetTele(){
+  tele?.dispose();
+  tele=null;
+}
+function armTele(on=benchOn,userInput=true){
+  tele??=teleSample();
+  tele.arm(on,userInput);
+}
+function teleSample(){
+  const host=document.createElement('div');
+  host.className='tele-flight';
+  host.style.visibility='hidden';
+  host.innerHTML=`<svg class="tele-line" aria-hidden="true"><path/><path/><path/></svg>
+    <div class="tele-shadow"></div>
+    <div class="tele-payload">
+      <button class="tele-cube" type="button" aria-describedby="tele-help"><b></b></button>
+      <button class="tele-return" type="button">↩</button>
+    </div><span class="tele-help" id="tele-help"></span>`;
+  const cube=$('.tele-cube',host), sprite=$('b',cube), recall=$('.tele-return',host);
+  const beam=$('.tele-line',host), paths=$$('path',beam), payload=$('.tele-payload',host), shadow=$('.tele-shadow',host);
+  const events=new AbortController(), atlas=new Image();
+  const listen=(node,type,handler)=>node.addEventListener(type,handler,{signal:events.signal});
+  const clamp=(v,lo,hi)=>Math.min(Math.max(lo,v),hi);
+  const moving=()=>motionEnabled()&&!navigator.connection?.saveData;
+  let state,grip,frame,last,origin,berth,side,radius,w,h,ceiling;
+  let x=0,y=0,vx=0,vy=0,spin=0,dx=0,dy=0,goalX=0,goalY=0,lastHit=0;
+  function mode(next){
+    if(state===next)return;
+    state=host.dataset.state=next;
+    const away=['flight','rest','placing'].includes(state),held=['drag','carry','keys'].includes(state);
+    const pin=$('#workbench .fit-part');
+    const free=state==='carry'||state==='keys';
+    const parent=free?host:payload;
+    if(recall.parentElement!==parent)parent.append(recall);
+    recall.textContent=free?'↩ '+say('Return block','Devolver bloco'):'↩';
+    benchOn=away;
+    $('#workbench').classList.toggle('attached',away);
+    pin.setAttribute('aria-pressed',String(away));
+    $('b',pin).textContent=away?say('Recall block','Trazer de volta'):say('Throw block','Arremessar bloco');
+    $('#fit-info p').textContent=away?
+      say('Pick it up again. The wall won’t file a complaint.','Pode pegar de novo. A parede não vai reclamar.'):
+      held?matchMedia('(pointer:coarse)').matches?
+        say('Tap a spot to drop it. Drag and let go to throw.','Toque onde quer soltar o bloco. Arraste e solte para lançar.'):
+        say('Click to drop. Esc returns company property.','Clique para soltar. Esc devolve o bem da empresa.'):
+      say('Tap the block to lift it. Drag and flick to throw.','Toque no bloco para erguer. Arraste e solte para lançar.');
+    cube.setAttribute('aria-pressed',String(held));
+    cube.title=held?say('Drop the block','Soltar o bloco'):say('Lift the copper block','Erguer o bloco de cobre');
+    cube.setAttribute('aria-label',cube.title);
+    recall.title=matchMedia('(pointer:coarse)').matches?say('Return to jar','Devolver ao pote'):say('Return to jar (Esc)','Devolver ao pote (Esc)');
+    recall.setAttribute('aria-label',recall.title);
+    $('#tele-help',host).textContent=say('Move with arrow keys. Enter to lift or release. Escape to recall.','Use as setas para mover. Enter para erguer ou soltar. Esc para devolver.');
+    wake();
+  }
+  function measure(){
+    const r=$('#workbench .bench-tank').getBoundingClientRect();
+    w=host.clientWidth;h=host.clientHeight;
+    ceiling=$('#masthead').getBoundingClientRect().bottom;
+    side=clamp(r.width*.28,76,Math.min(181,w*.3,h*.29));
+    radius=side*.43;
+    host.style.setProperty('--size',side+'px');
+    origin={x:r.left+r.width*.59,y:r.top+r.height*.51};
+    berth={x:r.left+r.width*.91,y:r.top+r.height*.22};
+  }
+  function point(px,py){
+    goalX=clamp(px,radius,w-radius);
+    goalY=clamp(py,ceiling+radius,h-radius);
+  }
+  function draw(){
+    payload.style.transform=`translate3d(${x-side/2}px,${y-side/2}px,0)`;
+    const i=(Math.round(spin)%16+16)%16;
+    const turn=state==='flight'&&atlas.naturalWidth&&moving();
+    sprite.classList.toggle('turn',!!turn);
+    sprite.style.backgroundPosition=turn?`${(i%4)*100/3}% ${Math.floor(i/4)*100/3}%`:'';
+    shadow.hidden=state!=='flight'&&state!=='rest';
+    if(!shadow.hidden){
+      shadow.style.transform=`translateX(${x-side/2}px)`;
+      shadow.style.opacity=clamp(1-(h-radius-y)/(side*2),0,1);
+    }
+    const tether=origin.y>ceiling&&origin.y<h&&shadow.hidden;
+    beam.style.display=tether?'':'none';
+    if(tether){
+      const reach=Math.hypot(x-origin.x,y-origin.y);
+      const mid=(origin.y+y)/2+Math.min(72,reach*.35);
+      const line=`M${origin.x} ${origin.y} Q${(x+origin.x)/2} ${mid} ${x} ${y}`;
+      paths.forEach(path=>path.setAttribute('d',line));
+    }
+  }
+  function wake(){
+    if(!frame&&!document.hidden&&!sheet.open&&!viewer.open)frame=requestAnimationFrame(tick);
+  }
+  function launch(v,u){
+    spin=0;
+    mode('flight');
+    vx=clamp(v,-2000,2000);
+    vy=clamp(u,-1650,1650);
+    if(!moving()){
+      if(Math.abs(vx)>w*.5)x=vx<0?radius+12:w-radius-12;
+      y=h-radius;
+      mode('rest');
+    }
+  }
+  function bounce(dt){
+    vy+=clamp(h*2.3,1300,2350)*dt;
+    x+=vx*dt;y+=vy*dt;
+    spin+=dt*clamp(vx*.027+Math.sign(vx||1)*4,-28,28);
+    if(x<radius||x>w-radius){x=clamp(x,radius,w-radius);vx*=-.69;}
+    if(y<ceiling+radius){y=ceiling+radius;vy=Math.abs(vy)*.57;}
+    if(y>=h-radius){
+      y=h-radius;
+      if(vy>420&&performance.now()-lastHit>460){
+        lastHit=performance.now();
+        if(benchPlayer.paused||benchPlayer.currentTime>.48)playEffect('clink');
+      }
+      vy*=-.49;vx*=.72;
+      if(Math.abs(vy)<95){
+        vy=0;vx*=Math.exp(-8*dt);
+        if(Math.abs(vx)<22)mode('rest');
+      }
+    }
+  }
+  function tick(time){
+    frame=0;
+    if(!host.isConnected||document.hidden||sheet.open||viewer.open)return;
+    const animated=moving();
+    let dt=clamp((time-(last||time-16))/1000,.001,.045);
+    last=time;
+    if(state!=='rest'&&state!=='flight')measure();
+    const docked=state==='dock'||state==='return';
+    if(docked){
+      goalX=berth.x;
+      goalY=berth.y;
+      if(state==='dock'||!animated){
+        x=goalX;y=goalY;
+        mode('dock');
+      }
+    }
+    if(state==='drag'&&grip?.moved&&animated){
+      const edge=grip.py>h-34?1:grip.py<ceiling+30?-1:0;
+      if(edge)window.scrollBy({top:edge*dt*490,behavior:'instant'});
+    }
+    if(!animated&&state==='flight'){y=h-radius;mode('rest');}
+    if(state==='rest'){x=clamp(x,radius,w-radius);y=h-radius;}
+    // Bounded substeps give the same damped follow and bounce on slow phones.
+    while(dt>0&&state!=='dock'&&state!=='rest'){
+      const step=Math.min(dt,1/120);
+      dt-=step;
+      if(state==='flight')bounce(step);
+      else if(!animated){x=goalX;y=goalY;vx=vy=0;}
+      else{
+        const k=state==='return'?15:31;
+        vx+=(k*k*(goalX-x)-1.68*k*vx)*step;
+        vy+=(k*k*(goalY-y)-1.68*k*vy)*step;
+        x+=vx*step;y+=vy*step;
+      }
+    }
+    const settled=Math.hypot(goalX-x,goalY-y)<(state==='return'?2:1.2);
+    if(settled&&(state==='carry'||state==='keys')){x=goalX;y=goalY;vx=vy=0;}
+    if(state==='return'&&settled)mode('dock');
+    if(state==='placing'&&settled)launch(0,0);
+    const visible=y+radius>ceiling&&y-radius<h;
+    host.style.visibility=visible?'':'hidden';
+    draw();
+    if(animated&&state!=='dock'&&state!=='rest'&&(!settled||state==='flight'||state==='drag'))wake();
+  }
+  function home(){
+    if(document.activeElement===recall)cube.focus({preventScroll:true});
+    cancelGrip();playEffect('tk_grab');vx=vy=0;
+    mode('return');
+  }
+  function cancelGrip(){
+    const id=grip?.id;
+    grip=null;
+    if(id!=null&&cube.hasPointerCapture(id))cube.releasePointerCapture(id);
+  }
+  function lift(px,py){
+    playEffect('tk_grab');
+    point(px,py-side*.33);
+    vx=vy=dx=dy=0;
+    mode('carry');
+  }
+  function carry(e){
+    point(e.clientX,e.clientY-side*.33);
+    const t=performance.now(),dt=t-(carry.time||0);
+    if(dt>0){
+      const a=Math.min(1,dt/45);
+      dx+=(1000*(e.clientX-carry.x)/dt-dx)*a;
+      dy+=(1000*(e.clientY-carry.y)/dt-dy)*a;
+    }
+    carry.time=t;carry.x=e.clientX;carry.y=e.clientY;
+    wake();
+  }
+  function release(){
+    const damp=clamp(1-(performance.now()-carry.time)/120,0,1);
+    playEffect('tk_throw');
+    launch(dx*damp,dy*damp);
+  }
+  listen(cube,'pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    e.preventDefault();
+    const picked=state==='carry'||state==='keys';
+    grip={id:e.pointerId,x:e.clientX,y:e.clientY,py:e.clientY,picked};
+    cube.setPointerCapture(e.pointerId);
+    if(!picked)lift(e.clientX,Math.min(e.clientY,y));
+    if(performance.now()-carry.time>120)dx=dy=0;
+    carry.time=performance.now();carry.x=e.clientX;carry.y=e.clientY;
+    mode('drag');
+  });
+  listen(document,'pointermove',e=>{
+    if(viewer.open||sheet.open)return;
+    if(grip?.id===e.pointerId){
+      grip.py=e.clientY;
+      if(Math.hypot(e.clientX-grip.x,e.clientY-grip.y)>5)grip.moved=true;
+      carry(e);
+    }else if(state==='carry'&&e.isPrimary&&e.pointerType!=='touch'&&!e.buttons)carry(e);
+  });
+  listen(cube,'pointerup',e=>{
+    if(grip?.id!==e.pointerId)return;
+    const drop=grip.moved||grip.picked;
+    cancelGrip();
+    if(drop)release();else mode('carry');
+  });
+  listen(cube,'lostpointercapture',()=>{if(grip)home();});
+  listen(document,'click',e=>{
+    if(viewer.open||sheet.open||!e.detail||state!=='carry'||e.target.closest('a,button,input,textarea,select,dialog,summary,#masthead,.bench-machine,[contenteditable]'))return;
+    point(e.clientX,e.clientY);
+    playEffect('tk_throw');
+    mode('placing');
+  });
+  listen(cube,'click',e=>{
+    if(e.detail)return;
+    if(state==='keys'||state==='carry'){
+      playEffect('tk_throw');launch(x>w/2?-w*.48:w*.48,-h*.38);
+    }else{lift(x,y);mode('keys');}
+  });
+  listen(cube,'keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!delta)return;
+    e.preventDefault();
+    if(state!=='keys'){lift(x,y);mode('keys');}
+    const amount=e.shiftKey?72:30;
+    point(goalX+delta[0]*amount,goalY+delta[1]*amount);
+    wake();
+  });
+  listen(document,'keydown',e=>{
+    if(e.key==='Escape'&&!sheet.open&&!viewer.open&&!e.defaultPrevented&&!e.target.closest('input,textarea,select,[contenteditable]')&&state!=='dock')home();
+  });
+  // Right after a flick, mobile browsers can suppress the next synthetic
+  // click. Accept a deliberate tap on the return control itself, leaving
+  // swipes and pinch gestures alone. Mouse and keyboard use native click.
+  let returnTouch;
+  listen(recall,'touchstart',e=>{returnTouch=e.touches.length===1?e.touches[0]:null;});
+  listen(recall,'touchcancel',()=>{returnTouch=null;});
+  listen(recall,'touchend',e=>{
+    const start=returnTouch, end=e.changedTouches[0];
+    returnTouch=null;
+    if(!start||e.touches.length||start.identifier!==end.identifier||!['rest','carry','keys'].includes(state))return;
+    if(Math.hypot(start.clientX-end.clientX,start.clientY-end.clientY)>12)return;
+    if(!recall.contains(document.elementFromPoint(end.clientX,end.clientY)))return;
+    if(e.cancelable)e.preventDefault();
+    home();
+  });
+  listen(recall,'click',()=>{if(['rest','carry','keys'].includes(state))home();});
+  listen(window,'scroll',wake);
+  listen(document,'transitionend',e=>{if(e.target.matches('.bench-tank'))wake();});
+  listen(window,'resize',()=>{measure();point(goalX,goalY);wake();});
+  listen(window,'blur',()=>{if(grip){cancelGrip();mode('return');}});
+  listen(document,'visibilitychange',wake);
+  const resume=new MutationObserver(wake);
+  for(const dialog of [sheet,viewer])resume.observe(dialog,{attributes:true,attributeFilter:['open']});
+  resume.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  function arm(on,input){
+    if(!host.isConnected)$('#workbench').after(host);
+    measure();
+    if(moving()&&!atlas.src)atlas.src='m/react/cube.webp';
+    if(!state){x=berth.x;y=berth.y;}
+    if(!input&&state){
+      const prev=state;
+      state=null;
+      mode(prev);
+    }else{
+      cancelGrip();
+      if(on)launch(-w*.73,-h*.29);
+      else{
+        if(!state)y+=side*.84;
+        vx=vy=0;
+        mode('return');
+      }
+    }
+    wake();
+  }
+  function dispose(){
+    cancelGrip();
+    events.abort();
+    resume.disconnect();
+    cancelAnimationFrame(frame);
+    host.remove();
+  }
+  return {arm,dispose};
+}
+
+// The employee strip at the foot of the film has exactly the same clock,
+// camera, and poses as the unbadged cast at the top. Cut between the actors.
+const castEdges=[0,334,624,1000];
+function paintStaff(ctx,film){
+  for(const j of desks[0]?.wardrobe??deskState.team){
+    const x=Math.round(castEdges[j]*1.44),w=Math.round(castEdges[j+1]*1.44)-x;
+    ctx.drawImage(film,x,720,w,460,x,182,w,460);
+  }
+}
+const desks=[];
+let nearDesk;
+function releaseReactions(){
+  nearDesk?.disconnect();
+  nearDesk=null;
+  for(const slot of desks){
+    cancelAnimationFrame(slot.frame);
+    slot.serial++;
+    slot.preload=null;
+  }
+  desks.length=0;
+}
+function prepareShot(slot,id){
+  if(slot.preload?.id===id)return slot.preload.ready;
+  const img=new Image();
+  img.decoding='async';
+  img.src='m/react/'+id+'.webp';
+  const ready=img.decode().then(()=>img,()=>null);
+  slot.preload={id,ready};
+  return ready;
+}
+function primeDesk(i){
+  const slot=desks[i],d=deskState;
+  if(!slot?.near||!fieldCanMove())return;
+  const id=['hire',d.step<4?'assay'+d.step:null,'sort'+d.bin,'fly'+d.flight][i];
+  if(id)prepareShot(slot,id);
+}
+function mountReactions(){
+  if(window.IntersectionObserver)nearDesk=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      const i=desks.findIndex(slot=>slot.box===target);
+      if(i<0)continue;
+      const slot=desks[i];
+      slot.near=isIntersecting;
+      if(isIntersecting)primeDesk(i);
+      else slot.preload=null;
+    }
+  },{rootMargin:'200px 0px'});
+  offices.forEach(({id},i)=>{
+    const box=$('#'+id+' .annex-print');
+    desks.push({box,serial:0,wardrobe:i?null:new Set(deskState.team)});
+    nearDesk?.observe(box);
+    reactDesk(i);
+  });
+}
+function revealDesk(box){
+  // On a short screen the controls can stay in view after the scene scrolls
+  // behind the masthead. Reveal the action, leaving the buttons within reach.
+  const plate=box.getBoundingClientRect(),edge=$('#masthead').getBoundingClientRect().bottom+12;
+  const top=plate.top-(box.closest('.annex-genetics')?plate.height*.1:0);
+  if(top<edge-8||plate.bottom>innerHeight+8){
+    const dy=top<edge?top-edge:Math.min(top-edge,plate.bottom-innerHeight+12);
+    window.scrollBy({top:dy,behavior:'instant'});
+  }
+}
+async function reactDesk(i,prev){
+  const slot=desks[i],d=deskState;
+  if(!slot)return;
+  // Only an actual change of employment moves the lanyard.
+  if(i===0&&prev&&prev.team.size===d.team.size)return;
+  const {box}=slot,serial=++slot.serial;
+  cancelAnimationFrame(slot.frame);
+  const setView=(busy,show,staff=false)=>{
+    box.classList.toggle('responding',busy);
+    if(!i)slot.wardrobe=new Set(d.team);
+    if(box.classList.contains('playing-shot')!==show){
+      box.classList.toggle('playing-shot',show);
+      annexActive.get(offices[i])?.hold?.(show);
+    }
+    box.classList.toggle('issued',staff);
+  };
+  const actor=d.hire;
+  const back=i===0?!d.team.has(actor):i===3&&!d.aloft;
+  const moving=prev&&[true,d.step===prev.step+1,d.sorted,d.flight===prev.flight&&d.aloft!==prev.aloft][i];
+  const result=[!!d.team.size,!!d.step,false,d.aloft][i];
+  if(!moving&&!result){setView(false,false);primeDesk(i);return;}
+  const shot=['hire','assay'+(d.step-1),'sort'+d.bin,'fly'+d.flight][i];
+  const last=[15,10,19,15][i],h=i===1?550:500;
+  if(moving){
+    revealDesk(box);
+    if(fieldCanMove())box.classList.add('responding');
+  }
+  const art=await prepareShot(slot,shot);
+  if(serial!==slot.serial||!box.isConnected)return;
+  if(!art){slot.preload=null;setView(false,false);return;}
+  if(!slot.canvas){
+    const c=slot.canvas=document.createElement('canvas');
+    c.width=1000;c.height=h;c.className='duty-shot';
+    c.setAttribute('aria-hidden','true');
+    $('.annex-ink',box).after(c);
+    slot.ctx=c.getContext('2d');
+  }
+  const {canvas,ctx}=slot;
+  if(!ctx){setView(false,false);return;}
+  canvas.dataset.shot=shot;
+  function draw(frame,x=0,w=1000){
+    const sx=frame%4*1004+2+x,sy=Math.floor(frame/4)*(h+4)+2;
+    ctx.drawImage(art,sx,sy,w,h,x,0,w,h);
+  }
+  let previous=-1,started=performance.now();
+  function run(now){
+    if(serial!==slot.serial||!box.isConnected)return;
+    const tick=moving&&fieldCanMove()?Math.max(0,Math.floor((now-started)*.012)):last+1;
+    const frame=back?Math.max(0,last-tick):Math.min(last,tick);
+    if(previous!==frame){
+      previous=frame;
+      ctx.clearRect(0,0,1000,h);
+      if(i)draw(frame);
+      else for(let j=0;j<3;j++){
+        draw(actor===j?frame:d.team.has(j)?15:0,castEdges[j],castEdges[j+1]-castEdges[j]);
+      }
+      canvas.dataset.frame=frame;
+    }
+    if(tick<=last){
+      if(!box.classList.contains('playing-shot'))setView(true,true);
+      slot.frame=requestAnimationFrame(run);
+    }else{
+      // Keep the state even when motion is disabled or the video is unloaded.
+      setView(false,i!==0&&result,i===0&&result);
+      primeDesk(i);
+    }
+  }
+  run(started);
+}
+
 function render() {
+  resetLaser();resetTele();stopGlass();releaseReactions();
   stopPreview();
   document.documentElement.lang = say('en','pt-BR');
   document.title = 'Head in a Jar — Noggin & Sons';
@@ -1042,6 +1874,7 @@ function render() {
   memo(0);
   updateNav();
   offices.forEach((_,i)=>deskUpdate(i));
+  mountReactions();
   fitBench(benchIndex,benchOn,false,false);
   applyMotion();
 }
