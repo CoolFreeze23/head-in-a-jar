@@ -98,9 +98,6 @@ html:not(.motion-off) [data-gear=bare] .turn-strip{background-image:url(m/bench/
 .bench-pager{position:absolute;bottom:1.6%;right:3.3%;display:flex;align-items:center;gap:1.1cqw;text-shadow:0 1px 5px #061313}
 .bench-pager button{display:grid;place-items:center;min-width:44px;min-height:44px}
 .bench-pager [data-cycle="-1"]{transform:rotate(180deg)}
-.bench-pager .bench-sound{display:flex;gap:.45em;position:relative;font-size:clamp(13px,1cqw,16px);letter-spacing:.035em}
-.bench-sound[aria-pressed=false]:after{content:"";position:absolute;left:0;width:22px;transform:rotate(-48deg);border-top:2px solid;box-shadow:0 1px 0 #061416}
-.bench-sound[aria-pressed=true]{color:var(--amber)}
 .bench-pager button:hover{color:var(--amber)}
 @keyframes filament{to{opacity:.64}}
 @keyframes float-up{0%,100%{opacity:0;translate:0 0}13%,78%{opacity:.84}88%,100%{opacity:0;translate:0 -17cqw}}

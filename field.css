@@ -163,15 +163,3 @@
   html:not(.motion-off) #mecha[data-ability=loading] .field-trigger svg{animation:field-signal .6s ease-in-out infinite alternate}
 }
 @keyframes field-signal{to{opacity:.28}}
-
-.field-audio{
-  position:absolute;z-index:2;left:3.3%;bottom:9%;padding:.55em .75em;
-  display:inline-flex;align-items:center;justify-content:center;gap:.48em;
-  color:var(--stock);background:var(--navy);border:2px solid var(--navy);
-  font:650 clamp(13px,1.07vw,20px)/1 var(--mono);min-height:40px;
-}
-.field-audio[aria-pressed=true]{background:#ffca37;color:var(--navy)}
-.field-audio[hidden],.field-audio[aria-pressed=true] .speaker-mute,.field-audio[aria-pressed=false] .speaker-wave{display:none}
-.field-audio:focus-visible{outline:3px solid white;outline-offset:4px}
-@media(hover:hover){.field-audio:hover{box-shadow:0 0 0 2px var(--stock)}}
-@media(max-width:790px){.field-audio{left:4%;bottom:7%;min-height:40px;font-size:12px}}

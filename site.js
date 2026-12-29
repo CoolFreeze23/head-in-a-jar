@@ -55,6 +55,223 @@ const action = () => `<a class="btn primary" href="#download">${icon('download',
 const latest = () => say('Orientation Day','Dia de Integração');
 const colTitle = (n) => say('Dept.','Depto.')+' '+pad(n+1);
 
+// Start and length in milliseconds. Each slice is an original Head in a Jar effect.
+const cueBank={
+  switch:[[128,135]],
+  knock:[[359,320],[775,315],[1186,319]],
+  tink:[[1601,288],[1985,296]],
+  fit:[[2377,346],[2819,343]],
+  wheels_down:[[3258,708]],
+  wheels_up:[[4062,470]],
+  tip_over:[[4628,566]],
+  sit_up:[[5290,554]],
+  goggles:[[5940,176]],
+  disconnect:[[6212,361]],
+  lift:[[6669,407],[7172,456]],
+  throw:[[7724,550],[8370,550]],
+  land:[[9016,300],[9412,303]],
+  recall:[[9811,512]],
+  dock:[[10419,160]],
+  fire:[[10675,490],[11261,490],[11847,490]],
+  crack:[[12433,210],[12739,210]],
+  repair:[[13045,340],[13481,340]],
+  hire:[[13917,312]],
+  release:[[14325,411]],
+  badge:[[14832,410]],
+  sample:[[15338,220]],
+  spin:[[15654,750]],
+  settle:[[16500,390]],
+  read:[[16986,270]],
+  splice:[[17352,870]],
+  accept:[[18318,350]],
+  sort:[[18764,500]],
+  toss:[[19360,297]],
+  open:[[19753,304]],
+  shut:[[20153,350],[20599,350]],
+  reject:[[21045,344]],
+  wind:[[21485,1200]],
+  unfurl:[[22781,437]],
+  book:[[23314,140]],
+  freight:[[23550,540]],
+  winch:[[24186,310]],
+  brake:[[24592,594]],
+  latch:[[25282,440]],
+  unlatch:[[25818,450]],
+  turn:[[26364,250],[26710,250]],
+  page:[[27056,136]],
+  tick:[[27288,150]],
+  stamp:[[27534,320]],
+  back:[[27950,280]]
+};
+
+// One choice for the workshop, the field and the footage player. No Web Audio
+// graph or sample download until sound is opted into. Silent loops stay silent.
+const siteSound=(()=>{
+  const key='headinajar-sound';
+  let enabled=false,stamp=0,context,output,loading,bank;
+  try{enabled=localStorage.getItem(key)==='on';}catch{}
+  const playing=new Map(),lastVariant={};
+  function control(){
+    return `<button type="button" class="site-sound" data-site-sound aria-pressed="${enabled}"
+      aria-label="${say('Site sound','Som do site')}" title="${title()}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+        <path d="M2 9h4L13 3v18l-7-6H2z"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <path class="site-mute" d="m16.5 9.5 5 5m0-5-5 5"/>
+          <path class="site-wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+        </g>
+      </svg><span>${say('Sound','Som')}</span></button>`;
+  }
+  const title=()=>enabled?say('Mute site','Silenciar site'):say('Enable sound','Ativar som');
+  function prepare(){
+    if(!enabled||document.hidden)return;
+    const Engine=window.AudioContext||window.webkitAudioContext;
+    if(!Engine)return;
+    try{
+      if(!context){
+        context=new Engine({latencyHint:'interactive'});
+        output=context.createDynamicsCompressor();
+        output.threshold.value=-6;output.knee.value=5;output.ratio.value=10;
+        output.attack.value=.003;output.release.value=.09;
+        output.connect(context.destination);
+      }
+      if(context.state!=='running')context.resume().catch(()=>{});
+      if(!loading&&!bank){
+        loading=fetch('m/sound/field-kit.mp3?v=audio8')
+          .then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+          .then(data=>context.decodeAudioData(data))
+          .then(buffer=>{bank=buffer;})
+          .catch(()=>{loading=null;});
+      }
+    }catch{/* Video and input remain usable on browsers without Web Audio. */}
+  }
+  function stop(id){
+    const job=playing.get(id);
+    if(!job)return;
+    playing.delete(id);
+    const now=context.currentTime;
+    job.gain.gain.setTargetAtTime(0,now,.004);
+    for(const node of job.nodes)node.stop(now+.024);
+  }
+  function quiet(){
+    stamp++;
+    for(const id of playing.keys())stop(id);
+  }
+  // Each independent action owns its delayed cues. Changing a route mid-sort,
+  // muting, or changing tools also cancels notes that haven't started yet.
+  async function mix(id,steps,pan=0){
+    if(!enabled||document.hidden)return;
+    prepare();
+    if(!context||!output||(!loading&&!bank))return;
+    stop(id);
+    const gain=context.createGain();
+    const job={gain,nodes:new Set()};
+    playing.set(id,job);
+    if(!bank)await loading;
+    if(playing.get(id)!==job)return;
+    if(!bank||!enabled||document.hidden){playing.delete(id);return;}
+    let out=gain;
+    if(pan&&context.createStereoPanner){
+      out=context.createStereoPanner();
+      out.pan.value=Math.min(.5,Math.max(-.5,pan));
+      gain.connect(out);
+    }
+    out.connect(output);
+    function clean(){
+      if(job.nodes.size)return;
+      gain.disconnect();if(gain!==out)out.disconnect();
+      if(playing.get(id)===job)playing.delete(id);
+    }
+    const base=context.currentTime;
+    for(const [name,delay=0,level=1] of steps){
+      const takes=cueBank[name];
+      if(!takes)continue;
+      // Cycle real takes without repeating the previous one.
+      const i=lastVariant[name]=((lastVariant[name]??-1)+1)%takes.length;
+      const [offset,length]=takes[i];
+      const node=context.createBufferSource(),trim=context.createGain();
+      node.buffer=bank;
+      trim.gain.value=level;
+      node.connect(trim);trim.connect(gain);
+      job.nodes.add(node);
+      node.onended=()=>{node.disconnect();trim.disconnect();job.nodes.delete(node);clean();};
+      node.start(base+delay/1000,offset/1000,length/1000);
+    }
+    clean();
+  }
+  function set(on,persist=true){
+    enabled=on;
+    if(on)stamp++;
+    if(persist)try{localStorage.setItem(key,on?'on':'off');}catch{}
+    const button=$('[data-site-sound]');
+    if(button){
+      button.setAttribute('aria-pressed',String(on));
+      button.title=title();
+    }
+    if(!enabled)quiet();
+    for(const v of $$('video.field-move,video[data-site-film]')){
+      if(v.muted===enabled)v.muted=!enabled;
+    }
+  }
+  // The browser's built-in speaker in a modal is another way to change
+  // the same preference, including while the header is behind the dialog.
+  document.addEventListener('volumechange',e=>{
+    const v=e.target;
+    if(!v.matches?.('video[data-site-film]')||!v.isConnected)return;
+    if(!v.closest(viewer.open?'#viewer':'#sheet[open]'))return;
+    if(v.muted===enabled)set(!v.muted);
+  },true);
+  window.addEventListener('storage',e=>{if(e.key===key)set(e.newValue==='on',false);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
+  window.addEventListener('pagehide',quiet);
+  // Unlock on the actual input, before any async image decode for a desk.
+  function warm(){
+    if(enabled&&(!bank||context?.state!=='running'))prepare();
+  }
+  document.addEventListener('pointerdown',warm,{capture:true,passive:true});
+  document.addEventListener('keydown',warm,true);
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-site-sound]'))return;
+    set(!enabled);
+    if(enabled)mix('switch',[['switch']]);
+  });
+  return {get stamp(){return stamp;},get on(){return enabled;},control,mix,stop,quiet};
+})();
+function playEffect(key,id='bench',level=1){
+  siteSound.mix(id,[[key,0,level]]);
+}
+function deskSound(i,d,back){
+  const cues=[
+    back?[['release'],['tink',650]]:[['hire'],['badge',530+25*d.hire],['tink',650]],
+    [
+      [['sample'],['tink',410]],
+      [['spin'],['settle',500]],
+      [['read'],['tick',210,.7],['tick',325,.65],['tick',443,.7],['accept',575,.75]],
+      [['splice'],['accept',620]]
+    ][d.step-1],
+    d.bin===2?[['sort'],['toss',295],['reject',810],['shut',1300,.65]]:
+      [['sort'],['toss',295],['open',365],['tink',d.bin?995:910],['shut',d.bin?1270:1185]],
+    back?[['unlatch'],['wind',60,.6],['latch',910,.65]]:[
+      [['wind'],['unfurl',70]],
+      [['book'],['wind',60],['latch',785,.8]],
+      [['freight'],['winch',300],['wind',90,.8]],
+      [['wind',0,.75],['brake',165],['latch',1010]]
+    ][d.flight]
+  ][i];
+  if(cues)siteSound.mix('desk'+i,cues);
+}
+// Only purposeful navigation gets a quiet paper or key sound. Decorative
+// movement, scrolling, typing, initial rendering and hover previews stay silent.
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a');
+  if(!el||el.disabled||viewer.open)return;
+  if(el.matches('[data-day],[data-memo],[data-page],[data-jump],.cover-fit,#nav a[href^="#"],.brand[href="#top"]'))
+    playEffect('page','paper');
+  else if(el.matches('.lang,.hamburger,.lab-motion,[data-clear],[data-still],[data-dismiss]'))
+    playEffect('tick','paper');
+});
+document.addEventListener('change',e=>{if(e.target.id==='reel')playEffect('page','paper');});
+
 // The masthead and handbook cover share the same registration line and paper stock.
 function coverHeader(){
   const links=[
@@ -76,6 +293,7 @@ function coverHeader(){
         <a class="mobile-repo" href="${repo}">GitHub ${icon('link',15)}</a>
       </nav>
       <div class="tools">
+        ${siteSound.control()}
         <button type="button" class="lab-motion" aria-label="${say('Pause animations','Pausar animações')}">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>
         </button>
@@ -148,22 +366,12 @@ const benchItems=[
    watch:['Watch it tip','Ver o tombo'],action:['Tip the jar','Tombar o pote'],undo:['Set upright','Pôr de pé'],
    result:['You can still roll. Allow extra time for hills.','Ainda dá para rolar. Saia mais cedo se tiver ladeira.']}
 ];
-let benchIndex=0,benchOn=false,benchSound=false;
-const benchEffects={
-  wheels:['wheels_up','wheels_down'],telekinesis:['tk_grab','tk_throw'],
-  laser:['clink','laser_fire'],goggles:['clink','goggles'],bare:['clink','tip_over']
-};
+let benchIndex=0,benchOn=false;
 const tipStrip=new Image();
-const benchPlayer=new Audio();
-benchPlayer.volume=.45;
-function playEffect(key){
-  benchPlayer.pause();
-  if(!benchSound||document.hidden||viewer.open)return;
-  benchPlayer.src='m/bench/'+key+'.mp3';
-  benchPlayer.play().catch(()=>{ /* Visual feedback also works without audio. */ });
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)benchPlayer.pause();});
-window.addEventListener('pagehide',()=>benchPlayer.pause());
+const benchEffects={
+  wheels:['wheels_up','wheels_down'],telekinesis:['recall','throw'],
+  goggles:['disconnect','goggles'],bare:['sit_up','tip_over']
+};
 function benchPicture(key){return 'm/bench/'+key+'.webp'+(key.startsWith('ico-')||key.startsWith('loop-')?'':'?v=alpine3');}
 function workbench(){
   return `<section id="workbench" aria-labelledby="bench-title">
@@ -204,9 +412,6 @@ function workbench(){
         </div>
       </div>
       <div class="bench-pager">
-        <button class="bench-sound" type="button" aria-pressed="${benchSound}" aria-label="${say('Workbench sound effects','Efeitos sonoros da bancada')}">
-          ${icon('speaker',19)}${say('SFX','Som')}
-        </button>
         <button data-cycle="-1" aria-label="${say('Previous sample','Amostra anterior')}">${icon('arrow',25)}</button>
         <span></span>
         <button data-cycle="1" aria-label="${say('Next sample','Próxima amostra')}">${icon('arrow',25)}</button>
@@ -225,7 +430,10 @@ function fitBench(index,on=false,focus=false,userInput=true){
     void root.offsetWidth;
     root.classList.add('turning');
   }
-  if(userInput)playEffect(same||on||eq.id==='telekinesis'?benchEffects[eq.id][+on]:'clink');
+  if(userInput){
+    if(!same&&!on)playEffect('fit');
+    else if(eq.id!=='laser')playEffect(benchEffects[eq.id][+on]);
+  }
   if(eq.id==='bare'&&motionEnabled()&&!tipStrip.src)tipStrip.src=benchPicture('tip');
   root.dataset.gear=eq.id;
   root.classList.toggle('attached',on);
@@ -244,18 +452,12 @@ function fitBench(index,on=false,focus=false,userInput=true){
   const guide=$('.module-guide',root), gear=['goggles','bare'].includes(eq.id);
   guide.href=gear?'#jars-and-gear':'#jar-modules';
   guide.innerHTML=(gear?say('Jar guide','Guia de potes'):say('Module guide','Guia de módulos'))+icon('link',16);
-  updateBenchSound();
   $('.bench-pager span',root).textContent=pad(benchIndex+1)+' / '+pad(benchItems.length);
   if(eq.id==='telekinesis')armTele(on,userInput);else resetTele();
   refreshIdle();
   if(eq.id==='laser')armLaser(userInput&&on);else resetLaser();
   updateGlass();
   if(focus)$('[data-slot][aria-pressed=true]',root).focus({preventScroll:true});
-}
-function updateBenchSound(){
-  const audio=$('.bench-sound');
-  audio.title=benchSound?say('Mute workbench','Silenciar bancada'):say('Play workbench sounds','Ativar sons da bancada');
-  audio.setAttribute('aria-pressed',String(benchSound));
 }
 document.addEventListener('click',event=>{
   if(event.target.closest('.bench-machine')){
@@ -264,12 +466,6 @@ document.addEventListener('click',event=>{
   }
   const b=event.target.closest('#workbench button');
   if(!b)return;
-  if(b.matches('.bench-sound')){
-    benchSound=!benchSound;
-    updateBenchSound();
-    playEffect('clink');
-    return;
-  }
   if(b.dataset.slot!=null){
     const n=Number(b.dataset.slot);
     fitBench(n,n===benchIndex?!benchOn:false);
@@ -545,16 +741,7 @@ function fieldBadge(frame){
     </svg><span>${esc(say(...fieldAbilities[frame.id]))}</span>
   </span>`;
 }
-let fieldAction,fieldSound=false;
-function fieldSpeaker(){
-  return `<button class="field-audio" type="button" data-field-sound aria-pressed="${fieldSound}"
-    aria-label="${say('Mech sound effects','Efeitos sonoros dos mechas')}">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="M1 7h4l6-5v16l-6-5H1z"/>
-      <path class="speaker-mute" d="m13 7 1.4-1.4L17 8.2l2-2 1.2 1.4-2 2.2 2 2.2-1.4 1.4-2-2-2.4 2.4-1.4-1.4 2.5-2.6z"/>
-      <path class="speaker-wave" d="M13 6q4 4 0 8m3-11q6 7 0 14" fill="none" stroke="currentColor" stroke-width="1.9"/>
-    </svg>${say('SFX','Som')}</button>`;
-}
+let fieldAction;
 function clearAbility(){
   const take=fieldAction;
   fieldAction=null;
@@ -612,13 +799,14 @@ function playAbility(){
     stopFieldLoop();
     stage.append(pose);
     section.dataset.ability='still';
+    playEffect('latch','chassis');
     take.timer=setTimeout(finish,1500);
   }
   if(!fieldCanMove())return peak();
   const v=take.video=document.createElement('video');
   v.className='field-move';
   v.playsInline=true;
-  v.muted=v.defaultMuted=!fieldSound;
+  v.muted=v.defaultMuted=!siteSound.on;
   v.disablePictureInPicture=true;
   v.onended=finish;
   v.onerror=peak;
@@ -679,8 +867,6 @@ function stopFieldMotion(){
 }
 function observeFieldMotion(){
   stopFieldMotion();
-  const audio=$('#mecha .field-audio');
-  if(audio)audio.hidden=!motionEnabled()||!!navigator.connection?.saveData;
   if(!window.IntersectionObserver||!fieldCanMove())return;
   const image=$('#field-panel:not([aria-busy=true]) .field-sky:not(.field-still)');
   if(!image?.naturalWidth)return;
@@ -773,7 +959,6 @@ function fieldTrip(){
       </div>
       <div class="field-text" aria-live="polite" aria-atomic="true">${fieldHeading(active)}</div>
       <button type="button" class="field-photo" aria-label="${esc(fieldPlayLabel(active))}">${fieldBadge(active)}</button>
-      ${fieldSpeaker()}
     </div>
     <div class="field-nav">
       ${fieldSwitch(-1)}
@@ -789,6 +974,7 @@ function fieldTrip(){
 function fieldSelect(next,focus=false){
   const index=(next+fieldFrames.length)%fieldFrames.length;
   if(index===fieldIndex&&!$('.field-still'))return;
+  playEffect('turn','chassis');
   fieldIndex=index;
   const frame=fieldFrames[fieldIndex], section=$('#mecha');
   const tabs=$$('[data-mech]',section);
@@ -815,13 +1001,6 @@ document.addEventListener('click',e=>{
   const d=trigger.dataset;
   if('mech' in d)fieldSelect(+d.mech);
   if('fieldStep' in d)fieldSelect(fieldIndex+Number(d.fieldStep));
-  if('fieldSound' in d){
-    fieldSound=!fieldSound;
-    trigger.setAttribute('aria-pressed',String(fieldSound));
-    if(fieldAction?.video)fieldAction.video.muted=!fieldSound;
-    else if(fieldSound)playAbility();
-    return;
-  }
   if(trigger.matches('.field-photo')){
     if(!fieldSwiped||!e.detail)playAbility();
     return;
@@ -1016,6 +1195,9 @@ document.addEventListener('click',e=>{
     if(i===2){d.bin=key;d.sorted=false;}
     if(i===3){d.flight=key;d.aloft=false;}
   }
+  if('option' in target.dataset&&!('operate' in target.dataset)&&!(i===1&&d.step===prev.step+1))
+    playEffect('tick','paper');
+  else if(i===1&&!d.step||i===2&&!d.sorted)playEffect('back','paper');
   deskUpdate(i);
   reactDesk(i,prev);
   if(!target.isConnected){
@@ -1233,7 +1415,8 @@ function bindGlass(hit){
     setTimeout(()=>dot.remove(),670);
     hit.classList.add('tapped');clearTimeout(timer);
     timer=setTimeout(()=>hit.classList.remove('tapped'),850);
-    playEffect('clink');
+    const side=e.detail?(e.clientX-b.left)/b.width-.5:0;
+    siteSound.mix('glass',[['knock'],['tink',42,.52]],side*.65);
     if(motionEnabled()){knock=performance.now();hold=knock+720;tx=ty=0;awake();}
   });
   const end=()=>{clear();clearTimeout(timer);events.abort();art=null;};
@@ -1282,6 +1465,7 @@ const lacrimal=(()=>{
   function clear(){
     cancelAnimationFrame(tick);
     tick=0;
+    siteSound.stop('laser');
     layer?.remove();
     layer=ctx=null;
     shots=[];
@@ -1311,7 +1495,7 @@ const lacrimal=(()=>{
       const r=$('.render-bare',bench).getBoundingClientRect();
       const x=Math.min(innerWidth-30,r.left+r.width*.917);
       const y=Math.max($('#masthead').getBoundingClientRect().bottom+30,r.top+r.height*.30);
-      shoot(x,y,false);
+      shoot(x,y);
     }
   }
 
@@ -1461,7 +1645,7 @@ const lacrimal=(()=>{
     }
     tick=requestAnimationFrame(draw);
   }
-  function shoot(x,y,sound){
+  function shoot(x,y){
     if(!aim())return;
     if(!layer){
       layer=document.createElement('canvas');
@@ -1477,7 +1661,9 @@ const lacrimal=(()=>{
       ctx.scale(layer.width/innerWidth,layer.height/innerHeight);
       document.body.append(layer);
     }
-    if(sound)playEffect('laser_fire');
+    siteSound.mix('laser',[
+      ['fire'],['crack',52,.76],['repair',motionEnabled()?1270:410,.83]
+    ],(x/innerWidth-.5)*.63);
     if(shots.length===6)shots.shift();
     shots.push({x:x+scrollX,y:y+scrollY,birth:performance.now(),...damage()});
     if(!tick)draw();
@@ -1496,7 +1682,7 @@ const lacrimal=(()=>{
     if(!bench||!from||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
     if(e.target.closest(blocked)||Math.hypot(e.clientX-from[0],e.clientY-from[1])>10)return;
     if(!$('#langs').hidden||$('#nav').classList.contains('open')||draggedSlot!==null||skipBenchTap)return;
-    shoot(e.clientX,e.clientY,true);
+    shoot(e.clientX,e.clientY);
   });
   window.addEventListener('scroll',sync,{passive:true});
   window.addEventListener('resize',()=>{if(layer)clear();sync();});
@@ -1539,8 +1725,10 @@ function teleSample(){
   const moving=()=>motionEnabled()&&!navigator.connection?.saveData;
   let state,grip,frame,last,origin,berth,side,radius,w,h,ceiling;
   let x=0,y=0,vx=0,vy=0,spin=0,dx=0,dy=0,goalX=0,goalY=0,lastHit=0;
+  let returnStamp=-1;
   function mode(next){
     if(state===next)return;
+    if(next==='return')returnStamp=siteSound.stamp;
     state=host.dataset.state=next;
     const away=['flight','rest','placing'].includes(state),held=['drag','carry','keys'].includes(state);
     const pin=$('#workbench .fit-part');
@@ -1624,7 +1812,7 @@ function teleSample(){
       y=h-radius;
       if(vy>420&&performance.now()-lastHit>460){
         lastHit=performance.now();
-        if(benchPlayer.paused||benchPlayer.currentTime>.48)playEffect('clink');
+        playEffect('land','contact',clamp(vy/1100,.38,1));
       }
       vy*=-.49;vx*=.72;
       if(Math.abs(vy)<95){
@@ -1670,7 +1858,10 @@ function teleSample(){
     }
     const settled=Math.hypot(goalX-x,goalY-y)<(state==='return'?2:1.2);
     if(settled&&(state==='carry'||state==='keys')){x=goalX;y=goalY;vx=vy=0;}
-    if(state==='return'&&settled)mode('dock');
+    if(state==='return'&&settled){
+      mode('dock');
+      if(returnStamp===siteSound.stamp&&y+radius>ceiling&&y-radius<h)playEffect('dock','contact');
+    }
     if(state==='placing'&&settled)launch(0,0);
     const visible=y+radius>ceiling&&y-radius<h;
     host.style.visibility=visible?'':'hidden';
@@ -1679,7 +1870,7 @@ function teleSample(){
   }
   function home(){
     if(document.activeElement===recall)cube.focus({preventScroll:true});
-    cancelGrip();playEffect('tk_grab');vx=vy=0;
+    cancelGrip();playEffect('recall');vx=vy=0;
     mode('return');
   }
   function cancelGrip(){
@@ -1688,7 +1879,7 @@ function teleSample(){
     if(id!=null&&cube.hasPointerCapture(id))cube.releasePointerCapture(id);
   }
   function lift(px,py){
-    playEffect('tk_grab');
+    playEffect('lift');
     point(px,py-side*.33);
     vx=vy=dx=dy=0;
     mode('carry');
@@ -1706,7 +1897,7 @@ function teleSample(){
   }
   function release(){
     const damp=clamp(1-(performance.now()-carry.time)/120,0,1);
-    playEffect('tk_throw');
+    playEffect(Math.hypot(dx,dy)*damp>295?'throw':'disconnect');
     launch(dx*damp,dy*damp);
   }
   listen(cube,'pointerdown',e=>{
@@ -1738,13 +1929,13 @@ function teleSample(){
   listen(document,'click',e=>{
     if(viewer.open||sheet.open||!e.detail||state!=='carry'||e.target.closest('a,button,input,textarea,select,dialog,summary,#masthead,.bench-machine,[contenteditable]'))return;
     point(e.clientX,e.clientY);
-    playEffect('tk_throw');
+    playEffect('disconnect');
     mode('placing');
   });
   listen(cube,'click',e=>{
     if(e.detail)return;
     if(state==='keys'||state==='carry'){
-      playEffect('tk_throw');launch(x>w/2?-w*.48:w*.48,-h*.38);
+      playEffect('throw');launch(x>w/2?-w*.48:w*.48,-h*.38);
     }else{lift(x,y);mode('keys');}
   });
   listen(cube,'keydown',e=>{
@@ -1800,11 +1991,13 @@ function teleSample(){
         if(!state)y+=side*.84;
         vx=vy=0;
         mode('return');
+        if(!input)returnStamp=-1;
       }
     }
     wake();
   }
   function dispose(){
+    siteSound.stop('contact');
     cancelGrip();
     events.abort();
     resume.disconnect();
@@ -1884,6 +2077,8 @@ async function reactDesk(i,prev){
   // Only an actual change of employment moves the lanyard.
   if(i===0&&prev&&prev.team.size===d.team.size)return;
   const {box}=slot,serial=++slot.serial;
+  const soundStamp=siteSound.stamp;
+  siteSound.stop('desk'+i);
   cancelAnimationFrame(slot.frame);
   const setView=(busy,show,staff=false)=>{
     box.classList.toggle('responding',busy);
@@ -1922,6 +2117,8 @@ async function reactDesk(i,prev){
     const sx=frame%4*1004+2+x,sy=Math.floor(frame/4)*(h+4)+2;
     ctx.drawImage(art,sx,sy,w,h,x,0,w,h);
   }
+  // Trigger on the first painted frame, after the artwork is decoded.
+  if(moving&&soundStamp===siteSound.stamp)deskSound(i,d,back);
   let previous=-1,started=performance.now();
   function run(now){
     if(serial!==slot.serial||!box.isConnected)return;
@@ -1949,7 +2146,7 @@ async function reactDesk(i,prev){
 }
 
 function render() {
-  resetLaser();resetTele();stopGlass();releaseReactions();
+  siteSound.quiet();resetLaser();resetTele();stopGlass();releaseReactions();
   stopPreview();
   document.documentElement.lang = say('en','pt-BR');
   document.title = 'Head in a Jar — Noggin & Sons';
@@ -1992,7 +2189,7 @@ function render() {
       <div class="actions">${action()}<a href="${manual()}" class="btn outline">${say('Full handbook','Manual completo')} ${icon('link',17)}</a></div>
     </div></section>`;
   $('#footer').innerHTML = `<div class="wrap bar">${brand()}<small>${say('Heads must be secured at all times.','As cabeças devem estar sempre presas.')}</small>
-    <a href="${repo}">GitHub ${icon('link',15)}</a><a href="#top">${say('Back to top','Voltar ao topo')} ${icon('up',16)}</a></div>`;
+    <a href="${repo}">GitHub ${icon('link',15)}</a><a href="#top">${say('Back to top','Voltar ao topo')} ${icon('up',16)}</a></div><div class="wrap">${disclosure()}</div>`;
   directory();
   day(0);
   gallery();
@@ -2039,6 +2236,7 @@ const tour = [
 ];
 let department=0;
 function selectDepartment(n,focus=false) {
+  if(focus)playEffect('page','paper');
   department=(n+groups.length)%groups.length;
   const group=groups[department], scene=tour[department];
   const tabs=$$('[data-dept]');
@@ -2192,7 +2390,7 @@ const syllabus = [
 function day(i) {
   const [key,,en,pt]=syllabus[i];
   const still=media[key].still, title=say(en,pt);
-  const view=still?say('Enlarge','Ampliar'):say('Play with sound','Ver com som');
+  const view=still?say('Enlarge','Ampliar'):say('Play video','Ver vídeo');
   const steps=$$('[data-day]');
   steps.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
   const next=$('[data-shift="1"]'), last=i===steps.length-1;
@@ -2288,7 +2486,7 @@ function gallery(page=0, focus=false) {
   $('.gallery').innerHTML=reel.slice(start,start+step).map(key=>{
     const item=media[key];
     const time=item.still?'':`<time datetime="PT${item.duration}S">${Math.floor(item.duration/60)}:${pad(item.duration%60)}</time>`;
-    const kind=item.still?say('Screenshot','Captura de tela'):say('Play with sound','Ver com som');
+    const kind=item.still?say('Screenshot','Captura de tela'):say('Play video','Ver vídeo');
     return `<button class="tile" data-film="${key}" aria-label="${t(item.title)} · ${kind}">
       <span class="preview"><img loading="lazy" src="${poster(key)}" alt="">
       ${time}<span>${icon(item.still?'photo':'play',18)}</span></span>
@@ -2329,11 +2527,21 @@ function updates(){
     <a class="text-link" href="${repo}/blob/main/CHANGELOG.md">${say('All release notes','Todas as notas de versão')} ${icon('link',18)}</a></div>`;
 }
 
+function disclosure(){
+  return `<details class="site-disclosure">
+    <summary>${say('Contains AI-generated content','Contém conteúdo gerado por IA')}</summary>
+    <p>${say('Generative AI contributed to code, visuals, animation, writing, translation and this site. DOLORES speaks with a synthetic voice in English and Brazilian Portuguese.','A IA generativa contribuiu para o código, a arte, as animações, os textos, a tradução e este site. A DOLORES usa uma voz sintética em inglês e português do Brasil.')}
+    <a href="${repo}/blob/main/tools/voice/README.md">${say('Voice credits','Créditos da voz')} ${icon('link',14)}</a></p>
+    <p>${say('Some demos preview effects made with OpenAI Sound. The mix differs from the 0.8.5 download.','Algumas demonstrações incluem uma prévia de efeitos feitos com o OpenAI Sound. A mixagem é diferente da versão 0.8.5 disponível para download.')}
+    <a href="m/sound/credits.txt">${say('Sound credits','Créditos de som')} ${icon('link',14)}</a></p>
+  </details>`;
+}
 function download(){
   return `${sheetTop(say('Employee intake','Admissão de pessoal'))}
     <div class="paper">
       <h2 id="sheet-title">${say('Download the mod','Baixar o mod')}</h2>
       <p class="lede">Head in a Jar &nbsp;·&nbsp; v${version} &nbsp;·&nbsp; ${latest()}</p>
+      ${disclosure()}
       <div class="install">
         <a class="btn primary" href="${asset}">${icon('download')} Mod .jar</a>
         <a class="btn primary" href="${profile}">${icon('download')} ${say('Profile','Perfil')} .mrpack</a>
@@ -2395,7 +2603,7 @@ function figure(key,enlarged=false,state){
   if(item.still)return `<img src="${poster(key)}" alt="${alt}">`;
   const autoplay=!state && (enlarged || (!viewer.open && motionEnabled()));
   const captions=item.voiced ? `<track kind="captions" srclang="${say('en','pt-BR')}" label="${say('English','Português (BR)')}" src="${soundPath(key)}.vtt?v=sound1">` : '';
-  return `<video controls playsinline loop preload="metadata" ${item.sound&&enlarged?'':'muted'} ${autoplay?'autoplay':''} aria-label="${alt}" src="${source(key)}" poster="${poster(key)}">${captions}</video>`;
+  return `<video data-site-film controls playsinline loop preload="metadata" ${siteSound.on?'':'muted'} ${autoplay?'autoplay':''} aria-label="${alt}" src="${source(key)}" poster="${poster(key)}">${captions}</video>`;
 }
 function pauseVideo(root){
   const video=$('video',root);
@@ -2408,7 +2616,7 @@ function pauseVideo(root){
 function restoreVideo(root,state){
   const video=$('video',root);
   if(!state || !video)return;
-  video.muted=state.muted;
+  video.muted=!siteSound.on;
   video.volume=state.volume;
   video.defaultPlaybackRate=video.playbackRate=state.playbackRate;
   video.currentTime=state.currentTime;
@@ -2428,7 +2636,7 @@ function showStill(pos,state){
 
 let playlist=[], playing=0, viewerTrigger;
 function watch(keys,index=0,state) {
-  benchPlayer.pause();
+  siteSound.quiet();
   stopPreview();
   playlist=keys;
   playing=(index+keys.length)%keys.length;
@@ -2504,7 +2712,8 @@ function route(scroll=true) {
   if(viewer.open)closeViewer();
   pauseVideo(sheet);
   if (item || id==='download' || id==='updates') {
-    stopPreview();
+    siteSound.quiet();stopPreview();
+    if(scroll&&navigator.userActivation?.isActive)playEffect('stamp','paper');
     if(!sheet.open) {
       originURL=history.state?.from || (location.pathname+location.search);
       sheet.showModal();
@@ -2595,7 +2804,7 @@ document.addEventListener('click',event=>{
     return;
   }
   if(d.lang)return translate(d.lang);
-  if(d.dept!==undefined)return selectDepartment(+d.dept);
+  if(d.dept!==undefined){playEffect('page','paper');return selectDepartment(+d.dept);}
   if('clear' in d){$('#filter').value=''; directory();$('#filter').focus();}
   if(d.day){
     day(+d.day);

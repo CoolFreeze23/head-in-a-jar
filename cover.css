@@ -205,3 +205,35 @@
 #masthead[data-chapter=mecha]{--office-ink:#17154e;--office-red:#302da2}
 #masthead[data-chapter=mecha]:after{background:#211e7259;height:1px}
 #masthead[data-chapter=workbench] #nav a{border-bottom-color:#ffffff2d}
+
+/* One sound preference, paired with the motion control. */
+.office-bar .site-sound{
+  color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.35em;
+  min-height:44px;min-width:44px;font:500 clamp(15px,1.18vw,19px)/1 var(--mono)
+}
+.site-sound[aria-pressed=true] .site-mute,.site-sound[aria-pressed=false] .site-wave{display:none}
+.office-bar .site-sound[aria-pressed=true] svg,.office-bar .site-sound:hover{color:var(--office-red)}
+@media(max-width:1299px){.office-bar .site-sound span{display:none}}
+@media(min-width:961px) and (max-width:1150px){
+  #masthead .office-bar{gap:8px;padding-inline:2%}
+  .office-bar #nav{gap:13px}
+  .office-bar #nav a{font-size:15px}
+  .office-bar .lang{margin-inline:0 7px}
+}
+@media(max-width:410px){
+  #masthead .office-brand{font-size:clamp(16px,5.1vw,21px)}
+  .office-bar .lang{margin-inline:0}
+  .office-bar .lab-motion,.office-bar .site-sound{min-width:clamp(36px,11vw,44px)}
+}
+@media(max-width:349px){
+  #masthead .office-bar{padding-inline:3%}
+  .office-bar .office-brand svg{display:none}
+}
+/* Credits */
+.site-disclosure{font:500 15px/1.5 Archivo,sans-serif}
+.site-disclosure summary{cursor:pointer;font-weight:700;min-height:36px;padding-block:6px}
+.site-disclosure p{max-width:72ch;margin:.28em 0 1em}
+.site-disclosure a{color:inherit;text-decoration:underline;font-weight:700}
+.site-disclosure a svg{vertical-align:middle}
+#footer .site-disclosure{padding-bottom:24px}
+#sheet .site-disclosure{margin:12px 0}
